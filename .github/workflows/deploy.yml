@@ -61,7 +61,7 @@ jobs:
       # them: the Playwright matcher only picked up specs named for layout, so a spec for
       # anything else would never have run.
       - run: npm run test:search
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report
