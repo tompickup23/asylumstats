@@ -1,0 +1,74 @@
+/**
+ * /llms.txt in the llmstxt.org format: a short map of the site for language-model agents.
+ *
+ * Stated plainly, because it is easy to oversell: no search engine documents reading this
+ * file, and Google says Search ignores it and that it neither helps nor harms ranking. It
+ * is here for agents and tools that fetch it when a user points them at the site. It costs
+ * one prerendered file, and the explainer list is built from getExplainers(), so it stays
+ * current without anyone editing it. tests/engine-llms-txt.test.ts checks that it lists
+ * every explainer, that every link resolves to a built page or file, and that it uses no
+ * dashes as punctuation.
+ */
+import type { APIRoute } from "astro";
+import { SITE_NAME, SITE_URL, buildAbsoluteUrl } from "../lib/site";
+import { explainerPath, getExplainers } from "../lib/explainers";
+
+export const prerender = true;
+
+const link = (label: string, path: string, note: string) => `- [${label}](${buildAbsoluteUrl(path)}): ${note}`;
+
+function buildLlmsTxt(): string {
+  const explainers = getExplainers();
+  return [
+    `# ${SITE_NAME}`,
+    "",
+    "> An independent UK site that tracks asylum support, hotel use, Home Office spending and local area " +
+      "pressure from official statistics. Every figure is read from a published source (Home Office, Ministry " +
+      "of Justice, ONS, National Audit Office and others), carries that source and its date, and is refreshed " +
+      "when a new release comes out.",
+    "",
+    "## Main pages",
+    "",
+    link("Places", "/places/", "asylum support and resettlement figures for local authorities across the UK, with a page for each."),
+    link("National picture", "/national/", "UK totals from the latest Home Office immigration statistics release."),
+    link("Regions", "/regional/", "the same figures by English region and nation."),
+    link("Questions answered", "/explained/", "short answers to the questions people search for, each with its figure, source and date."),
+    link("What asylum costs", "/findings/true-cost-of-asylum/", "the annual cost of the asylum system, built from audited accounts and published estimates."),
+    link("Cost by area", "/cost/", "each area's asylum support priced at published Home Office rates."),
+    link("What the Home Office publishes", "/what-the-home-office-publishes/", "Home Office spending over £25,000 on asylum, set against the audited total."),
+    "",
+    "## Questions answered",
+    "",
+    ...explainers.map((e) => link(e.question, explainerPath(e.slug), e.seoDescription)),
+    "",
+    "## Method and sources",
+    "",
+    link("Methodology", "/methodology/", "how each figure is read, and the rules that keep different measures apart."),
+    link("Sources", "/sources/", "every publication the site reads, with its scope."),
+    link("Corrections", "/corrections/", "every correction, dated."),
+    "",
+    "## Data downloads",
+    "",
+    link("figures.json", "/figures.json", "figures printed on the site, each with its page, value, basis and source."),
+    link("local-authority-asylum-support.csv", "/data/local-authority-asylum-support.csv", "people on asylum support in each local authority by accommodation type, from the Home Office release, with rates per 10,000 people."),
+    link("area-cost.csv", "/data/area-cost.csv", "the cost model behind /cost/, one row per area."),
+    link("area-cost-metadata.json", "/data/area-cost-metadata.json", "sources, notes and UK totals for area-cost.csv."),
+    link("ho-asylum-entities.json", "/data/ho-asylum-entities.json", "organisations paid against an asylum classification in Home Office spending over £25,000."),
+    link("RSS feed", "/feed.xml", "new findings and data releases."),
+    "",
+    "## Licence",
+    "",
+    "Home Office and other government figures are Crown copyright, reused under the Open Government Licence v3.0 " +
+      "(https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). National Audit Office figures " +
+      "are National Audit Office copyright, not Open Government Licence; cite them and link the report. " +
+      `Please cite ${SITE_NAME} (${SITE_URL}) and the original source when reusing a figure.`,
+    ""
+  ].join("\n");
+}
+
+export const GET: APIRoute = () =>
+  new Response(buildLlmsTxt(), {
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8"
+    }
+  });
