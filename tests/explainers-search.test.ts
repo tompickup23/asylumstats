@@ -159,6 +159,16 @@ describe("small boats in the last seven days", () => {
   });
 });
 
+describe("the national questions block", () => {
+  it("lists every explainer through the topic groups, and /national/ renders it", async () => {
+    const { explainersByTopic } = await import("../src/lib/explainers");
+    const listed = explainersByTopic().flatMap((group) => group.items.map((item) => item.slug));
+    expect(new Set(listed)).toEqual(new Set(getExplainers().map((item) => item.slug)));
+    const { readFileSync } = await import("node:fs");
+    expect(readFileSync("src/pages/national.astro", "utf8")).toContain("<ExplainerList");
+  });
+});
+
 describe("the grant rate chart", () => {
   it("labels each point with the quarter its window ends in", () => {
     const grants = dynamics.flowSeries.mainApplicantGrants;
