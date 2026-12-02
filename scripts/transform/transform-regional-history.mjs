@@ -137,6 +137,11 @@ async function download(url) {
 }
 
 const existing = existsSync(MART) ? JSON.parse(readFileSync(MART, "utf8")).editions : [];
+if (existing.length === 0 && !process.argv.includes("--backfill")) {
+  // Writing now would publish a history of one edition. The earlier editions are
+  // downloaded only with --backfill.
+  throw new Error(`${path.relative(ROOT, MART)} is missing: run with --backfill to rebuild the earlier editions`);
+}
 const byDate = new Map(existing.map((edition) => [edition.snapshotDate, edition]));
 
 if (process.argv.includes("--backfill")) {
