@@ -40,7 +40,8 @@ const desktopPages = [
   { name: "entities", path: "/entities/", focus: "#supplier-index", hasPageContents: true },
   { name: "national", path: "/national/", focus: "#national-overview", hasPageContents: true },
   { name: "regional", path: "/regional/", focus: ".region-grid", hasPageContents: false },
-  { name: "birmingham-place", path: "/places/birmingham/", focus: "#place-summary", hasPageContents: true }
+  // The search questions lead a place page; the cost block (#place-summary) follows them.
+  { name: "birmingham-place", path: "/places/birmingham/", focus: "#place-questions", hasPageContents: true }
 ] as const;
 
 test.describe("desktop layout snapshots", () => {
