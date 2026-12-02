@@ -109,7 +109,8 @@ describe.skipIf(!built)("every bespoke OG card is actually used", () => {
   it.skipIf(!hasOg)("links a sample of place pages to their generated card", () => {
     const { readdirSync } = require("node:fs") as typeof import("node:fs");
     const placeDirs = readdirSync(join(dist, "places")).filter(
-      (name) => name !== "index.html" && name !== "regions" && name !== "counties"
+      // Area-code folders (E06000001 and so on) are redirect stubs to the slug page, not place pages.
+      (name) => name !== "index.html" && name !== "regions" && name !== "counties" && !/^[A-Z]\d{8}$/.test(name)
     );
     expect(placeDirs.length).toBeGreaterThan(50);
     for (const slug of placeDirs.slice(0, 10)) {
