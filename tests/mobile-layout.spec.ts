@@ -106,8 +106,12 @@ test.describe("mobile place pages", () => {
 
       await expect(pageContents).toBeVisible();
       await expect(stockLogicSection).toBeVisible();
-      await expect(firstContentSection).toHaveAttribute("id", pageConfig.focus.slice(1));
-      await expect(page.locator(".page-contents-links a").first()).toHaveAttribute("href", pageConfig.focus);
+      // The questions people search for now lead the page, ahead of the cost block. What must
+      // hold is that the contents list and the page agree on which section comes first.
+      const firstSectionId = await firstContentSection.getAttribute("id");
+      expect(firstSectionId).toBeTruthy();
+      await expect(page.locator(".page-contents-links a").first()).toHaveAttribute("href", `#${firstSectionId}`);
+      expect(await page.locator(`.page-contents-links a[href="${pageConfig.focus}"]`).count()).toBeGreaterThan(0);
 
       const pageContentsPosition = await pageContents.evaluate((node) => getComputedStyle(node).position);
       expect(pageContentsPosition).toBe("static");
