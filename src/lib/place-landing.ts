@@ -173,7 +173,7 @@ export function placeChangeSentence(change: ReleaseChange): string {
   if (change.comparable) {
     const before = `${n(change.previous)} at ${formatFindingDate(change.previousDate!)}`;
     if (change.direction === "unchanged" && change.current === 0) {
-      return `Nobody was on asylum support there at ${formatFindingDate(change.previousDate!)} either, so that is unchanged.`;
+      return `That is unchanged: nobody was on asylum support there at ${formatFindingDate(change.previousDate!)} either.`;
     }
     return change.direction === "unchanged"
       ? `That is unchanged from ${before}.`
