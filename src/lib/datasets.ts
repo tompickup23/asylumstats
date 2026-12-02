@@ -150,6 +150,54 @@ export function buildLocalAuthorityCsv(): string {
   return `${lines.join("\n")}\n`;
 }
 
+/**
+ * One council's figures, as on its page: one row per measure, each with what kind of
+ * figure it is, its date and its source. Long rather than wide, because the page mixes a
+ * stock (people at the quarter end) with a cumulative count (Homes for Ukraine arrivals),
+ * and a row per measure lets each say which it is. There is no total of the two.
+ */
+export const placeCsvPath = (slug: string) => `/data/places/${slug}.csv`;
+
+export const PLACE_CSV_COLUMNS = [
+  "area_code", "area_name", "measure", "value", "kind", "as_at", "source_table", "source_edition", "source_url", "note"
+] as const;
+
+const PLACE_CSV_MEASURES: ReadonlyArray<{
+  measure: string;
+  pick: (area: CsvArea) => number | null | undefined;
+  kind: string;
+  note: string;
+}> = [
+  { measure: "supported_asylum", pick: (a) => a.supportedAsylum, kind: "people at the date", note: "People in receipt of asylum support under sections 4, 95 and 98" },
+  { measure: "initial_accommodation", pick: (a) => a.initialAccommodation, kind: "people at the date", note: "" },
+  { measure: "dispersal_accommodation", pick: (a) => a.dispersalAccommodation, kind: "people at the date", note: "" },
+  { measure: "contingency_accommodation", pick: (a) => a.contingencyAccommodation, kind: "people at the date", note: "Temporary accommodation including hotels; a count of people, not of hotels" },
+  { measure: "other_accommodation", pick: (a) => a.otherAccommodation ?? null, kind: "people at the date", note: "" },
+  { measure: "subsistence_only", pick: (a) => a.subsistenceOnly, kind: "people at the date", note: "Cash support with no accommodation" },
+  { measure: "population", pick: (a) => a.population, kind: "population estimate", note: "The population the Home Office prints in the same table" },
+  { measure: "supported_asylum_per_10000", pick: (a) => a.supportedAsylumRate, kind: "rate derived by asylumstats.co.uk", note: "supported_asylum divided by population, times 10,000" },
+  { measure: "afghan_resettlement_programme", pick: (a) => a.afghanProgrammePopulation, kind: "people at the date", note: "People in the area at the date, not a cumulative count of people resettled" },
+  { measure: "homes_for_ukraine_arrivals", pick: (a) => a.homesForUkraineArrivals, kind: "cumulative arrivals to the date", note: "Arrivals since the scheme opened, excluding super sponsors; counts under 5 are suppressed by the Home Office and show as 0" }
+];
+
+/** The CSV behind /data/places/<slug>.csv, from the same area record the page reads. */
+export function buildPlaceCsv(area: CsvArea): string {
+  const file = ukRoutes.files.find((entry) => entry.sourceId === "local_immigration_groups");
+  const lines = [PLACE_CSV_COLUMNS.join(",")];
+  for (const row of PLACE_CSV_MEASURES) {
+    lines.push([
+      area.areaCode, area.areaName, row.measure, row.pick(area), row.kind, area.snapshotDate,
+      "Reg_02", `${ukRoutes.release}, regional and local authority data`, file?.sourceUrl ?? ukRoutes.releasePage, row.note
+    ].map((cell) => csvCell(cell as string | number | null | undefined)).join(","));
+  }
+  return `${lines.join("\n")}\n`;
+}
+
+/** The download, for a council page's Dataset node. */
+export function placeCsvDistribution(slug: string) {
+  return [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE_URL}${placeCsvPath(slug)}` }];
+}
+
 /** The national dataset, described once and declared on /places/. */
 export function buildLocalAuthorityDataset(description: string) {
   const { snapshotDate } = loadLocalRouteLatest();

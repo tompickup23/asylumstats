@@ -9,6 +9,7 @@ import { loadLocalRouteLatest } from "../../lib/route-data";
 import { getPublicPlaceAreas } from "../../lib/site";
 import { buildLocalAuthorityDataset } from "../../lib/datasets";
 import { formatFindingDate } from "../../lib/finding-dates";
+import { placesIndexDescription, placesIndexTitle } from "../../lib/serp";
 
 // Derived: this line previously claimed 307 while 152 pages built.
 const placeCount = getPublicPlaceAreas().length;
@@ -22,9 +23,9 @@ const datasetSnapshotLabel = formatFindingDate(loadLocalRouteLatest().snapshotDa
 
 // Written for the searcher. The previous text ("hotel visibility folded into local place
 // pages and the national system logic kept separate") described the site's architecture.
-const pageDescription =
-  `Asylum support in all ${placeCount} UK councils: people supported, rate per 10,000 residents ` +
-  `and how many are in hotels or other contingency sites. Data to ${datasetSnapshotLabel}.`;
+// Answers "how many asylum seekers in my area" in the words it is typed in: the finder
+// on this page is the answer. See placesIndexTitle in src/lib/serp.ts.
+const pageDescription = placesIndexDescription(placeCount, datasetSnapshotLabel);
 const datasetStructuredData = [
   buildLocalAuthorityDataset(
     `People on asylum support in every UK local authority at ${datasetSnapshotLabel}, by type of ` +
@@ -37,7 +38,8 @@ const datasetStructuredData = [
 
 <BaseLayout
   image="/og/places.png"
-  title={`Asylum seekers by local authority: all ${placeCount} UK areas`}
+  title={placesIndexTitle(placeCount)}
+  brandTitle={false}
   description={pageDescription}
   structuredData={datasetStructuredData}
 >

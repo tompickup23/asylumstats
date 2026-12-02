@@ -1,0 +1,73 @@
+---
+/**
+ * "How to cite this page": one copy-ready sentence (the page's stand-alone figure sentence
+ * plus its source), a Harvard reference for the page, and, on council pages, the page's
+ * own figures as a CSV. Plain selectable text; there is no copy button to depend on.
+ */
+interface Props {
+  /** The stand-alone figure sentence, ending in a full stop. */
+  sentence: string;
+  /** "Source: Home Office, ..., via asylumstats.co.uk" from citeSource(). */
+  source: string;
+  /** The page heading, used as the title in the reference. */
+  pageTitle: string;
+  canonicalUrl: string;
+  /** Year the figures were published, for the author-date reference. */
+  year: string;
+  csvPath?: string | null;
+}
+
+const { sentence, source, pageTitle, canonicalUrl, year, csvPath = null } = Astro.props;
+---
+
+<section id="cite" class="section shell place-cite section-anchor">
+  <h2 class="place-cite-head">How to cite this page</h2>
+  <p class="place-cite-label">A sentence you can copy:</p>
+  <p class="place-cite-sentence">{sentence} {source}.</p>
+  <p class="place-cite-label">As a reference:</p>
+  <p class="place-cite-ref">
+    asylumstats.co.uk ({year}) <em>{pageTitle}</em>. Available at: {canonicalUrl} (Accessed: the date you read it).
+  </p>
+  {csvPath && (
+    <p class="place-cite-csv">
+      <a href={csvPath} download>Download these figures (CSV)</a>: every figure in the
+      answers above, one row each, with its date and the Home Office table it comes from.
+    </p>
+  )}
+</section>
+
+<style>
+  .place-cite {
+    border-top: 1px solid var(--border);
+    padding-top: 1.1rem;
+  }
+  .place-cite-head {
+    font-size: 1.05rem;
+    margin: 0 0 0.6rem;
+  }
+  .place-cite-label {
+    margin: 0.6rem 0 0.2rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .place-cite-sentence,
+  .place-cite-ref {
+    margin: 0;
+    max-width: 70ch;
+    line-height: 1.55;
+    user-select: all;
+  }
+  .place-cite-sentence {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm, 6px);
+    background: var(--accent-wash);
+  }
+  .place-cite-ref {
+    user-select: text;
+    word-break: break-word;
+  }
+  .place-cite-csv {
+    margin: 0.9rem 0 0;
+  }
+</style>

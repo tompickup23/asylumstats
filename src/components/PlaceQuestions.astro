@@ -1,0 +1,113 @@
+---
+/**
+ * The question headings on a council page, each with its stand-alone answer, and the
+ * accommodation table under "Where are asylum seekers housed". Questions and answers come
+ * from src/lib/place-questions.ts; this component only lays them out.
+ *
+ * No FAQPage markup: Google stopped showing FAQ rich results on 7 May 2026. The gain is the
+ * wording and the shape of the page, which is what a snippet or an AI answer lifts.
+ */
+import type { AskedAndAnswered } from "../lib/place-questions";
+import type { PlaceFigures } from "../lib/place-landing";
+import { formatFindingDate } from "../lib/finding-dates";
+
+interface Props {
+  id?: string;
+  label: string;
+  items: AskedAndAnswered[];
+  area: PlaceFigures;
+  place: string;
+  snapshotDate: string;
+  /** "Reg_02", from the held release. */
+  table: string;
+}
+
+const { id, label, items, area, place, snapshotDate, table } = Astro.props;
+const rows = [
+  { label: "Initial accommodation", value: area.initialAccommodation ?? 0 },
+  { label: "Dispersal accommodation", value: area.dispersalAccommodation ?? 0 },
+  { label: "Contingency accommodation (includes hotels)", value: area.contingencyAccommodation },
+  { label: "Other accommodation", value: area.otherAccommodation ?? 0 },
+  { label: "Subsistence only (no accommodation)", value: area.subsistenceOnly ?? 0 }
+];
+const fmt = (v: number) => v.toLocaleString("en-GB");
+---
+
+<section id={id} class="section shell place-q section-anchor" aria-label={label}>
+  {items.map((item) => (
+    <article class="place-q-item" id={`q-${item.id}`}>
+      <h2 class="place-q-head">{item.question}</h2>
+      <p class="place-q-answer">{item.answer}</p>
+      {item.id === "housed" && area.supportedAsylum > 0 && (
+        <table class="place-q-table">
+          <caption>
+            People on asylum support in {place} by type of support, {formatFindingDate(snapshotDate)}.
+            Source: Home Office, table {table}.
+          </caption>
+          <thead>
+            <tr><th scope="col">Type of support</th><th scope="col">People</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr><th scope="row">{row.label}</th><td>{fmt(row.value)}</td></tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">On asylum support</th><td>{fmt(area.supportedAsylum)}</td></tr>
+          </tfoot>
+        </table>
+      )}
+    </article>
+  ))}
+</section>
+
+<style>
+  .place-q {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .place-q-item {
+    border-top: 1px solid var(--rule, rgba(0, 0, 0, 0.1));
+    padding-top: 1.1rem;
+  }
+  .place-q-head {
+    font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+  }
+  .place-q-answer {
+    margin: 0;
+    max-width: 62ch;
+    line-height: 1.6;
+  }
+  .place-q-table {
+    margin-top: 0.9rem;
+    width: 100%;
+    max-width: 34rem;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  .place-q-table caption {
+    caption-side: bottom;
+    text-align: left;
+    padding-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .place-q-table th,
+  .place-q-table td {
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-weight: 400;
+  }
+  .place-q-table thead th,
+  .place-q-table tfoot th,
+  .place-q-table tfoot td {
+    font-weight: 600;
+  }
+  .place-q-table td {
+    text-align: right;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+</style>
