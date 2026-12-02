@@ -476,9 +476,15 @@ function combineSeries(seriesList) {
 // exist only in this file: Reg_02 is a snapshot and carries no earlier quarter.
 const heldReleasesPath = path.join(martsDir, "local-route-releases.json");
 const previouslyHeld = existsSync(heldReleasesPath) ? JSON.parse(readFileSync(heldReleasesPath, "utf8")) : null;
+// The regional history is built by transform-regional-history.mjs, not here, and its
+// earlier editions exist only in this file: the refresh job holds just the current
+// workbook. Carry it through the wipe, or every refresh rebuilds it with one edition.
+const regionalHistoryPath = path.join(martsDir, "regional-support-history.json");
+const regionalHistoryText = existsSync(regionalHistoryPath) ? readFileSync(regionalHistoryPath, "utf8") : null;
 
 ensureCleanDir(canonicalDir);
 ensureCleanDir(martsDir);
+if (regionalHistoryText !== null) writeFileSync(regionalHistoryPath, regionalHistoryText);
 
 const localImmigrationHash = fileSha256(sourceFiles.localImmigration);
 const localResettlementHash = fileSha256(sourceFiles.localResettlement);
