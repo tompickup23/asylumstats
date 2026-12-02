@@ -64,12 +64,12 @@ describe.skipIf(!built)("syndication surfaces", () => {
     // See the note in tests/sitemap-lastmod.test.ts.
     const today = new Date().toISOString().slice(0, 10);
     const dates = [...sitemap().matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
-    const stampedToday = dates.filter((d) => d === today).length;
+    const stampedToday = dates.filter((d) => d.slice(0, 10) === today).length;
     expect(
       stampedToday / Math.max(dates.length, 1) < 0.1,
       `${stampedToday} of ${dates.length} URLs dated today: a build stamp, not a day's edits`
     ).toBe(true);
-    expect(dates.every((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))).toBe(true);
+    expect(dates.every((d) => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+0[01]:00$/.test(d))).toBe(true);
   });
 
   it("declares a logo in a format the consumer accepts", () => {

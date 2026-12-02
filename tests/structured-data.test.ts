@@ -127,7 +127,8 @@ describe.skipIf(!built)("structured data in the built site", () => {
     const dataset = national?.nodes.find((node) => node["@type"] === "Dataset");
     expect(dataset, "no Dataset on /national/").toBeDefined();
     expect(dataset!.dateModified).toBe(ukRoutes.releaseDate);
-    expect(dataset!.dateModified).toBe(sitemapLastmod.get(`${SITE_URL}/national/`));
+    // The Dataset carries the day; lastmod carries the day, 09:30 and the UK offset.
+    expect(dataset!.dateModified).toBe(sitemapLastmod.get(`${SITE_URL}/national/`)?.slice(0, 10));
     const sources = dataset!.isBasedOn as Node[];
     expect(sources.length).toBeGreaterThan(0);
     for (const source of sources) {
@@ -140,7 +141,7 @@ describe.skipIf(!built)("structured data in the built site", () => {
     const cost = pages.find((page) => page.path === "/cost/");
     const dataset = cost?.nodes.find((node) => node["@type"] === "Dataset");
     expect(String(dataset?.dateModified)).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(dataset!.dateModified).toBe(sitemapLastmod.get(`${SITE_URL}/cost/`));
+    expect(dataset!.dateModified).toBe(sitemapLastmod.get(`${SITE_URL}/cost/`)?.slice(0, 10));
   });
 
   it("never gives a page one date in its structured data and another in the sitemap", () => {
@@ -149,7 +150,10 @@ describe.skipIf(!built)("structured data in the built site", () => {
       const lastmod = sitemapLastmod.get(`${SITE_URL}${page.path}`);
       if (!lastmod) continue;
       for (const node of page.nodes) {
-        if (typeof node.dateModified === "string" && node.dateModified !== lastmod) {
+        // A date-only dateModified (the Datasets) must be lastmod's UK day; one with a
+        // time (the Articles) must be lastmod exactly. Both come from src/lib/page-dates.ts.
+        const expected = typeof node.dateModified === "string" && node.dateModified.length === 10 ? lastmod.slice(0, 10) : lastmod;
+        if (typeof node.dateModified === "string" && node.dateModified !== expected) {
           problems.push(`${page.path}: ${String(node["@type"])} dateModified ${node.dateModified}, sitemap lastmod ${lastmod}`);
         }
       }
