@@ -121,7 +121,7 @@ function returnsExplainer(): Explainer {
       sourceUrl: url
     },
     basis: [
-      "The count is people returned from the UK, of every nationality and immigration status: people refused asylum, people who overstayed a visa, foreign national offenders and people refused entry at a port. The Home Office publishes asylum-related returns in a separate table that this site does not yet carry, so the total here should not be read as a count of asylum seekers.",
+      `The count is people returned from the UK, of every nationality and immigration status: people refused asylum, people who overstayed a visa, foreign national offenders and people refused entry at a port. The Home Office publishes asylum-related returns in a separate table that this site does not yet carry, so the total here should not be read as a count of asylum seekers. Figures quoted without people refused entry at a port are lower: enforced and voluntary returns together came to ${fmtInt(enforced.value + voluntary.value)} in ${window}.`,
       "Enforced returns are removals the Home Office carries out, from detention or otherwise. Voluntary returns include people who leave with the department's help and people whose departure it later verifies. People who leave without telling the Home Office are not counted, and the department revised the series in November 2020 to show more voluntary and fewer enforced returns than it had published before."
     ],
     questions: [
