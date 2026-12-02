@@ -195,10 +195,10 @@ describe.skipIf(!built)("built council pages", () => {
 });
 
 describe.skipIf(!built)("built county and region pages", () => {
-  const pages = [
-    ...readdirSync(join(DIST, "places", "counties")).map((d) => join(DIST, "places", "counties", d, "index.html")),
-    ...readdirSync(join(DIST, "places", "regions")).map((d) => join(DIST, "places", "regions", d, "index.html"))
-  ].filter((file) => existsSync(file));
+  // The describe body runs even when the suite is skipped, so a missing dist must not throw here.
+  const pagesIn = (dir: string) =>
+    existsSync(dir) ? readdirSync(dir).map((d) => join(dir, d, "index.html")).filter((file) => existsSync(file)) : [];
+  const pages = [...pagesIn(join(DIST, "places", "counties")), ...pagesIn(join(DIST, "places", "regions"))];
 
   it("answer first, ask the hotels, Afghan and Ukraine questions, and hold a real table", () => {
     let read = 0;
