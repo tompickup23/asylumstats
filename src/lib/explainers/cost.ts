@@ -45,6 +45,12 @@ function hotelCostPerNight(): Explainer {
     asAt: "2026-04-30",
     asAtLabel: hotel2026.appliesTo,
     published: hotel2026.published,
+    leadQuestions: [
+      {
+        question: "How much does an asylum hotel cost per day?",
+        answer: `${gbp(hotel2026.value)} per person per day in ${hotel2026.appliesTo}: the Home Office gives the cost per night, and one night in a hotel is one day's cost, so the two are the same figure.`
+      }
+    ],
     sources: [
       { label: hotel2026.source, url: hotel2026.url },
       { label: hotel2025.source, url: hotel2025.url }
@@ -62,7 +68,7 @@ function hotelCostPerNight(): Explainer {
       title: "People in asylum hotels, quarter end",
       description: `${series[0].periodLabel} to ${last.periodLabel}. Fewer people in the same rooms is what drives the cost per person up.`,
       points: series.map((point) => ({ label: point.periodLabel, value: point.value })),
-      source: "Home Office, Asy_D11",
+      source: "Home Office, Asy_D09",
       sourceUrl: LARGE_SITES.occupancyUrl
     },
     basis: [
@@ -98,6 +104,14 @@ function hotelsInUse(): Explainer {
   const supported = loadRouteDashboard().nationalSystemDynamics.latestQuarter;
   if (supported.hotelShareOfSupportPct === null) throw new Error("Explainer data missing: hotel share of support");
   const hotelShare = supported.hotelShareOfSupportPct;
+  const breakdown = loadRouteDashboard().nationalSystemDynamics.latestSupportBreakdown;
+  const breakdownValue = (metricId: string) => {
+    const row = breakdown.find((entry) => entry.metricId === metricId);
+    if (!row) throw new Error(`Explainer data missing: support breakdown "${metricId}"`);
+    return row.value;
+  };
+  const contingencyOther = breakdownValue("contingency_other");
+  const dispersal = breakdownValue("dispersal");
   const areas = [...loadLocalRouteLatest().areas]
     .filter((area) => (area.contingencyAccommodation ?? 0) > 0)
     .sort((a, b) => (b.contingencyAccommodation ?? 0) - (a.contingencyAccommodation ?? 0))
@@ -120,9 +134,19 @@ function hotelsInUse(): Explainer {
     asAt: "2026-08-12",
     asAtLabel: latestCount.appliesTo,
     published: latestCount.published,
+    leadQuestions: [
+      {
+        question: "How many asylum seekers are in hotels?",
+        answer: `${fmtInt(last.value)} people on asylum support were living in hotels at ${asAt}, ${hotelShare.toFixed(1)}% of everyone on support, in what the Home Office records as contingency hotel accommodation; that is a count of people, not of hotels.`
+      },
+      {
+        question: "Are all asylum seekers in temporary accommodation in hotels?",
+        answer: `No: a further ${fmtInt(contingencyOther)} people were in other contingency accommodation at ${asAt}, which the Home Office counts separately from hotels, and most people on support, ${fmtInt(dispersal)}, live in dispersal housing.`
+      }
+    ],
     sources: [
       { label: latestCount.source, url: latestCount.url },
-      { label: "Home Office, immigration system statistics: asylum support (Asy_D11)", url: LARGE_SITES.occupancyUrl }
+      { label: "Home Office, immigration system statistics: asylum support (Asy_D09)", url: LARGE_SITES.occupancyUrl }
     ],
     keyFigures: [
       ...HOTEL_SITE_COUNTS.map((row) => ({ label: `${row.label}, ${row.appliesTo}`, value: label(row), note: row.source })),
@@ -134,7 +158,7 @@ function hotelsInUse(): Explainer {
       title: "People in asylum hotels, quarter end",
       description: `${series[0].periodLabel} to ${last.periodLabel}. People, not hotels: the Home Office publishes no quarterly count of sites.`,
       points: series.map((point) => ({ label: point.periodLabel, value: point.value })),
-      source: "Home Office, Asy_D11",
+      source: "Home Office, Asy_D09",
       sourceUrl: LARGE_SITES.occupancyUrl
     },
     basis: [
@@ -177,6 +201,11 @@ function hotelsInUse(): Explainer {
 function weeklyAllowance(): Explainer {
   const { standard, catered, pregnant, underOne, oneToThree, maternity } = SUPPORT_RATES;
   const perDay = standard.value / 7;
+  // Weekly rate times 52 weeks over 12 months: the usual way a weekly sum is put per month.
+  const perMonth = Math.round(((standard.value * 52) / 12) * 100) / 100;
+  const cateredPerMonth = Math.round(((catered.value * 52) / 12) * 100) / 100;
+  const standardSince = standard.appliesTo.replace(/^since /, "").replace(/ \(.*\)$/, "");
+  const cateredSince = catered.appliesTo.replace(/, up from.*$/, "");
 
   return {
     slug: "how-much-do-asylum-seekers-get-a-week",
@@ -187,12 +216,22 @@ function weeklyAllowance(): Explainer {
     figure: gbp(standard.value),
     figureLabel: "a week per person, standard asylum support",
     answer:
-      `Most asylum seekers on Home Office support get ${gbp(standard.value)} a week per person, about ${gbp(Math.round(perDay * 100) / 100)} a day, ` +
+      `Most asylum seekers on Home Office support get ${gbp(standard.value)} a week per person, the rate since ${standardSince}, about ${gbp(Math.round(perDay * 100) / 100)} a day, ` +
       `paid onto a prepaid card, and live in housing the Home Office provides. People in full-board hotels, where meals are provided, get ${gbp(catered.value)} a week. ` +
       "There are small extra payments for pregnancy and young children.",
     asAt: standard.published,
     asAtLabel: "September 2026",
     published: standard.published,
+    leadQuestions: [
+      {
+        question: "How much do asylum seekers get a month?",
+        answer: `About ${gbp(perMonth)} a month per person: the weekly ${gbp(standard.value)} times 52 weeks, divided by 12 months, because the Home Office sets the allowance by the week, not the month.`
+      },
+      {
+        question: "How much do asylum seekers in hotels get?",
+        answer: `${gbp(catered.value)} a week per person, about ${gbp(cateredPerMonth)} a month on the same arithmetic, for people in full-board hotels where meals are provided; that rate has applied ${cateredSince}.`
+      }
+    ],
     sources: [
       { label: standard.source, url: standard.url },
       { label: catered.source, url: catered.url }

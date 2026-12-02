@@ -1,0 +1,156 @@
+---
+/**
+ * The question sections a county or region page shares: asylum hotels (contingency
+ * accommodation summed across the member councils), the member councils as a table, and
+ * the Afghan and Ukrainian routes, each answered with a stand-alone sentence first and the
+ * caveat second. Sentences come from src/lib/place-landing.ts, where the Home Office
+ * definitions are quoted. No site is ever named, listed or located.
+ */
+import { afghanAnswer, hotelsAnswer, ukraineAnswer } from "../lib/place-landing";
+import { formatFindingDate } from "../lib/finding-dates";
+import { formatRatePer10k } from "../lib/rate-format";
+import { slugifyAreaName } from "../lib/site";
+import { commonAreaName } from "../lib/serp";
+
+export interface GroupMember {
+  areaName: string;
+  supportedAsylum: number;
+  supportedAsylumRate: number | null;
+  contingencyAccommodation: number;
+  afghanProgrammePopulation: number;
+  homesForUkraineArrivals: number;
+}
+
+interface Props {
+  /** "Kent", or "the North West" for a region, as it reads mid-sentence. */
+  groupName: string;
+  /** "county" or "region", for the sentences that say what was summed. */
+  groupKind: "county" | "region";
+  /** Already sorted, highest count first. */
+  members: GroupMember[];
+  snapshotDate: string;
+  /** "Reg_02". */
+  table: string;
+}
+
+const { groupName, groupKind, members, snapshotDate, table } = Astro.props;
+const total = (pick: (m: GroupMember) => number) => members.reduce((t, m) => t + pick(m), 0);
+const contingency = total((m) => m.contingencyAccommodation);
+const supported = total((m) => m.supportedAsylum);
+const councils = members.length === 1 ? "its 1 council" : `its ${members.length} councils`;
+const summed = `The ${groupKind} figure is the sum of the published figures for ${councils}.`;
+const when = formatFindingDate(snapshotDate);
+const fmt = (v: number) => v.toLocaleString("en-GB");
+---
+
+<section class="section shell group-q" aria-label={`Asylum hotels and resettlement routes in ${groupName}`}>
+  <article class="group-q-item" id="hotels">
+    <h2 class="group-q-head">Are there asylum hotels in {groupName}?</h2>
+    <p class="group-q-answer">{hotelsAnswer(contingency, snapshotDate, groupName)} {summed}</p>
+    <table class="group-q-table">
+      <caption>
+        Councils in {groupName}: people on asylum support, rate per 10,000 residents and people
+        in contingency accommodation, {when}. Source: Home Office, table {table}.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Council</th>
+          <th scope="col">On asylum support</th>
+          <th scope="col">Per 10,000 residents</th>
+          <th scope="col">In contingency accommodation</th>
+        </tr>
+      </thead>
+      <tbody>
+        {members.map((m) => (
+          <tr>
+            <th scope="row"><a href={`/places/${slugifyAreaName(m.areaName)}/`}>{commonAreaName(m.areaName)}</a></th>
+            <td>{fmt(m.supportedAsylum)}</td>
+            <td>{formatRatePer10k(m.supportedAsylumRate)}</td>
+            <td>{fmt(m.contingencyAccommodation)}</td>
+          </tr>
+        ))}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">{groupName.replace(/^the /, "The ")}</th>
+          <td>{fmt(supported)}</td>
+          <td></td>
+          <td>{fmt(contingency)}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </article>
+
+  <article class="group-q-item" id="afghan">
+    <h2 class="group-q-head">How many Afghan refugees are in {groupName}?</h2>
+    <p class="group-q-answer">{afghanAnswer(total((m) => m.afghanProgrammePopulation), snapshotDate, groupName)} {summed}</p>
+  </article>
+
+  <article class="group-q-item" id="ukraine">
+    <h2 class="group-q-head">How many Ukrainians came to {groupName} under Homes for Ukraine?</h2>
+    <p class="group-q-answer">
+      {ukraineAnswer(total((m) => m.homesForUkraineArrivals), snapshotDate, groupName)} {summed} Arrivals
+      the Home Office could not place in any council are not in it.
+    </p>
+  </article>
+</section>
+
+<style>
+  .group-q {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .group-q-item {
+    border-top: 1px solid var(--rule, rgba(0, 0, 0, 0.1));
+    padding-top: 1.1rem;
+  }
+  .group-q-head {
+    font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+  }
+  .group-q-answer {
+    margin: 0;
+    max-width: 62ch;
+    line-height: 1.6;
+  }
+  .group-q-table {
+    margin-top: 0.9rem;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .group-q-table caption {
+    caption-side: bottom;
+    text-align: left;
+    padding-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .group-q-table th,
+  .group-q-table td {
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-weight: 400;
+    vertical-align: top;
+  }
+  .group-q-table thead th,
+  .group-q-table tfoot th,
+  .group-q-table tfoot td {
+    font-weight: 600;
+  }
+  .group-q-table td {
+    text-align: right;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  @media (max-width: 600px) {
+    .group-q-table {
+      font-size: 0.82rem;
+    }
+    .group-q-table th,
+    .group-q-table td {
+      padding: 0.35rem 0.3rem;
+    }
+  }
+</style>

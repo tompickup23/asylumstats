@@ -220,7 +220,11 @@ describe.skipIf(!built)("built place pages", () => {
       if (!head || !html.includes('id="place-summary"')) continue;
       const first = /<p class="release-change"[^>]*>([\s\S]*?)<\/p>/.exec(head)?.[1]?.replace(/<[^>]+>/g, "");
       expect(first, name).toBeTruthy();
-      expect(first, name).toMatch(/on asylum support at|No published count/);
+      // Since December 2026 the line opens with the stand-alone answer sentence ("At 30
+      // September 2026, 851 people were on asylum support in Aberdeen, ...") and the change
+      // follows it ("That is up 12 from ..."). See src/lib/place-landing.ts.
+      expect(first, name).toMatch(/^At \d{1,2} \w+ \d{4}, .* on asylum support in /);
+      expect(first, name).toMatch(/That is (up|down|unchanged)|not comparable/);
       expect(first, name).toMatch(/\b(up|down|unchanged)\b|not comparable/);
       read += 1;
     }

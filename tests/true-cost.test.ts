@@ -418,3 +418,46 @@ describe("the answer block and the correction notes", () => {
     expect(component).not.toMatch(/£\d/);
   });
 });
+
+describe("what people search for on the finding", () => {
+  const component = readFileSync(join(process.cwd(), "src/components/TrueCostAnswer.astro"), "utf8");
+  const seoTitle = finding.split("\n").find((line) => line.startsWith("seo_title:"))!;
+
+  it("carries the annual total, UK and a year in the search title, inside the pixel budget", async () => {
+    const { titleWidth, TITLE_LIMIT_PX } = await import("../src/lib/serp");
+    expect(seoTitle).toContain(`£${(TOTAL_GBP_M.central / 1000).toFixed(1)}bn a year`);
+    expect(seoTitle).toContain("UK");
+    const title = seoTitle.replace(/^seo_title: "|"$/g, "");
+    expect(titleWidth(title)).toBeLessThanOrEqual(TITLE_LIMIT_PX);
+  });
+
+  it("asks the total and per-taxpayer questions as headings, and keeps the old anchors", () => {
+    for (const heading of [
+      "## How much does asylum cost the UK a year?",
+      "## How much per taxpayer?",
+      "### How much is that per day?"
+    ]) {
+      expect(finding).toContain(heading);
+    }
+    expect(finding).toContain('<span id="the-total"></span>');
+    expect(finding).toContain('<span id="your-bill"></span>');
+  });
+
+  it("answers the immigration and illegal immigration questions from the module, with no typed figure", () => {
+    expect(component).toContain("Is this the cost of immigration?");
+    expect(component).toContain("Is this the cost of illegal immigration?");
+    expect(component).toMatch(/migrationobservatory\.ox\.ac\.uk/);
+    expect(component).not.toMatch(/£\d/);
+  });
+
+  it("lists three to five key points, each built from the module", () => {
+    const list = component.slice(component.indexOf('id="key-points"'), component.indexOf("</ul>"));
+    const items = list.match(/<li>[\s\S]*?<\/li>/g) ?? [];
+    expect(items.length).toBeGreaterThanOrEqual(3);
+    expect(items.length).toBeLessThanOrEqual(5);
+    for (const item of items) {
+      expect(item).toMatch(/\{[^}]+\}/);
+      expect(item).not.toMatch(/£\d|\b\d{2,}%/);
+    }
+  });
+});

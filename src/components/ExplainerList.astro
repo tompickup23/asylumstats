@@ -1,0 +1,78 @@
+---
+/**
+ * Every /explained/ question as a plain list of links, grouped by topic, with its live
+ * figure. Built from getExplainers(), so a new explainer appears here without an edit,
+ * and the cost question links the finding that answers it.
+ */
+import { explainerPath, explainersByTopic, TOPIC_LABELS } from "../lib/explainers";
+import { TOTAL_GBP_M, TRUE_COST_SOURCE } from "../lib/true-cost";
+
+interface Props {
+  id: string;
+  heading?: string;
+}
+
+const { id, heading = "Every question answered" } = Astro.props;
+const groups = explainersByTopic();
+---
+
+<section id={id} class="section section-anchor">
+  <div class="section-head">
+    <div>
+      <h2>{heading}</h2>
+      <p class="lede">Each answer leads with the latest figure, its date and its source. <a href="/explained/">All explainers</a>.</p>
+    </div>
+  </div>
+  <div class="el-groups">
+    {groups.map((group) => (
+      <div class="el-group">
+        <h3>{TOPIC_LABELS[group.topic]}</h3>
+        <ul>
+          {group.items.map((item) => (
+            <li>
+              <a href={explainerPath(item.slug)}>{item.question}</a>
+              <span class="el-figure">{item.figure}, {item.figureLabel}</span>
+            </li>
+          ))}
+          {group.topic === "accommodation" && (
+            <li>
+              <a href={TRUE_COST_SOURCE.finding}>How much does asylum cost the UK a year?</a>
+              <span class="el-figure">£{(TOTAL_GBP_M.central / 1000).toFixed(1)}bn a year, central estimate, {TRUE_COST_SOURCE.financialYear}</span>
+            </li>
+          )}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .el-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.25rem 2rem;
+  }
+  .el-group h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    margin: 0 0 0.5rem;
+  }
+  .el-group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .el-group a {
+    color: var(--accent);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .el-figure {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+  }
+</style>

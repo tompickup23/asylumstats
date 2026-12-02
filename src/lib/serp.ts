@@ -95,8 +95,10 @@ function ordinal(value: number): string {
  * site held the current count under a title reading "Glasgow City". Only names with one
  * unambiguous everyday form are listed: "Newcastle" is left alone because Newcastle upon
  * Tyne and Newcastle-under-Lyme are both in the data, and "City of London" is the proper
- * name of a different place from London. Used for titles, descriptions and search; the
- * page heading and the data keep the statutory name.
+ * name of a different place from London. Used for titles, descriptions, search and, since
+ * December 2026, the council page's heading, opening sentence and question headings, so
+ * that title, heading and first sentence share their words. The data and the breadcrumb
+ * keep the statutory name.
  */
 const COMMON_AREA_NAMES: Record<string, string> = {
   "Glasgow City": "Glasgow",
@@ -105,7 +107,12 @@ const COMMON_AREA_NAMES: Record<string, string> = {
   "City of Edinburgh": "Edinburgh",
   "Bristol, City of": "Bristol",
   "Kingston upon Hull, City of": "Hull",
-  "Herefordshire, County of": "Herefordshire"
+  "Herefordshire, County of": "Herefordshire",
+  // Shepway was renamed Folkestone and Hythe in 2018 (E07000112). The Home Office's Reg_02
+  // table uses the new name, but the area record takes its name from the resettlement
+  // dataset, which still says Shepway. The data keeps what the mart holds; readers see
+  // the current name.
+  "Shepway": "Folkestone and Hythe"
 };
 
 export const commonAreaName = (areaName: string): string => COMMON_AREA_NAMES[areaName] ?? areaName;
@@ -272,3 +279,23 @@ export function buildPlaceDescription({
     DESCRIPTION_FONT_PX
   );
 }
+
+/**
+ * Title and description for /places/, phrased as "how many asylum seekers in my area",
+ * which autocomplete shows people typing (search plan, 2 December 2026). The place finder
+ * on that page is the answer.
+ */
+export const placesIndexTitle = (count: number) => `How many asylum seekers in my area? All ${count} UK councils`;
+
+export const placesIndexDescription = (count: number, asAt: string) =>
+  firstThatFits(
+    [
+      `How many asylum seekers are in your area? Find any of ${count} UK councils: people on ` +
+        `asylum support and in contingency accommodation at ${asAt}.`,
+      `How many asylum seekers are in your area? Find any of ${count} UK councils for the ` +
+        `number on asylum support at ${asAt}.`,
+      `How many asylum seekers are in your area? Find your council for the number at ${asAt}.`
+    ],
+    DESCRIPTION_LIMIT_PX,
+    DESCRIPTION_FONT_PX
+  );

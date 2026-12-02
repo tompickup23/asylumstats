@@ -10,7 +10,7 @@ verdict: critical
 source_url: "https://www.gov.uk/government/publications/home-office-annual-report-and-accounts-2025-to-2026"
 source_label: "Home Office Annual Report and Accounts 2025-26, NAO, MoJ, HMCTS, DfE"
 summary: "The total annual cost of the UK asylum system is around £7.8 billion, or £197 per income taxpayer per year. The largest component is now an audited figure rather than an estimate: the Home Office spent £4,181 million on asylum support, resettlement and accommodation in 2025-26, down from £4,513 million. Detention is the one line moving the other way, up 21.3%."
-seo_title: "UK asylum cost: £197 a year per income taxpayer, £178 to £215"
+seo_title: "UK asylum £7.8bn a year; £197 per income taxpayer, £178 to £215"
 seo_description: "About £7.8 billion a year, or £197 per income taxpayer in a range of £178 to £215. An audited £4,181 million of that is Home Office spend."
 video_url: "/videos/true_cost_reel.mp4"
 video_poster: "/og/findings/true-cost-of-asylum.png"
@@ -234,7 +234,9 @@ This is the least well evidenced line in the calculation and is probably underst
 
 Source: NRPF Network local authority cost data. NAO, "An analysis of the asylum system," December 2025.
 
-## The total
+<span id="the-total"></span>
+
+## How much does asylum cost the UK a year?
 
 Categories are ordered by central value. The basis column is the point of the table: it says which figures a reader can check against an audited account and which rest on our method.
 
@@ -260,7 +262,9 @@ The conservative column uses the lowest defensible assumption in each estimated 
 
 **The audited rebuild landed within 1% of the estimate-built one.** The second edition put the central total at £8,050M by estimating the departmental costs; the accounts put the same block at a figure that produced £7,973M. That agreement is worth stating because it is the closest thing to a check available on a number nobody else calculates. Both figures included the criminal justice line removed on 12 October 2026; without it the central total is £7,821M.
 
-## YOUR bill
+<span id="your-bill"></span>
+
+## How much per taxpayer?
 
 | | Conservative | Central | Upper |
 |--|-------------|---------|-------|
@@ -272,6 +276,10 @@ The conservative column uses the lowest defensible assumption in each estimated 
 **The central estimate is £197 per income taxpayer per year**, on a range of £178 to £215. Taxpayers: 39.8 million, HMRC projection for 2025-26, matching the cost year. Source: [HMRC Income Tax liabilities statistics, published 15 July 2026](https://www.gov.uk/government/statistics/income-tax-liabilities-statistics-tax-year-2023-to-2024-to-tax-year-2026-to-2027), Table 2.1, sheet `2_1_IT_payers_by_demographic`, cell B39 (39,800 thousand). Note 10 uses OBR March 2026 assumptions. This is a projection, not outturn. Households: 27.8 million, ONS.
 
 56% of that is an audited outturn, and 64% is either audited or attributed from an audited total. The remainder is estimated because the departments that incur it, principally DWP, NHS and DfE, do not record spending by immigration status. If any of them published asylum-specific figures, this article would be shorter and its range narrower.
+
+### How much is that per day?
+
+The per day row in the table above is the annual total divided by the days in the same financial year. It restates the yearly cost on the same basis; it is not a cost per person and must not be divided by a population.
 
 ## What this does NOT include
 

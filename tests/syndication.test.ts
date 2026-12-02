@@ -64,12 +64,12 @@ describe.skipIf(!built)("syndication surfaces", () => {
     // See the note in tests/sitemap-lastmod.test.ts.
     const today = new Date().toISOString().slice(0, 10);
     const dates = [...sitemap().matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
-    const stampedToday = dates.filter((d) => d === today).length;
+    const stampedToday = dates.filter((d) => d.slice(0, 10) === today).length;
     expect(
       stampedToday / Math.max(dates.length, 1) < 0.1,
       `${stampedToday} of ${dates.length} URLs dated today: a build stamp, not a day's edits`
     ).toBe(true);
-    expect(dates.every((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))).toBe(true);
+    expect(dates.every((d) => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+0[01]:00$/.test(d))).toBe(true);
   });
 
   it("declares a logo in a format the consumer accepts", () => {
@@ -109,7 +109,8 @@ describe.skipIf(!built)("every bespoke OG card is actually used", () => {
   it.skipIf(!hasOg)("links a sample of place pages to their generated card", () => {
     const { readdirSync } = require("node:fs") as typeof import("node:fs");
     const placeDirs = readdirSync(join(dist, "places")).filter(
-      (name) => name !== "index.html" && name !== "regions" && name !== "counties"
+      // Area-code folders (E06000001 and so on) are redirect stubs to the slug page, not place pages.
+      (name) => name !== "index.html" && name !== "regions" && name !== "counties" && !/^[A-Z]\d{8}$/.test(name)
     );
     expect(placeDirs.length).toBeGreaterThan(50);
     for (const slug of placeDirs.slice(0, 10)) {

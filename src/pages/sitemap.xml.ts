@@ -5,6 +5,12 @@ import { ROUTES_RELEASE_DATE, newestDate } from "../lib/data-releases";
 import { parseCorrections } from "../lib/corrections-parse";
 import releases from "../data/site/releases.json";
 import { explainerPath, getExplainers } from "../lib/explainers";
+import { areaCostDateModified } from "../lib/area-cost-dataset";
+import { CITATIONS } from "../lib/citations";
+import {
+  editorialDateTime, explainerDateTime, newestDateTime, routesReleaseDateTime, ukDateTime,
+  OFFICIAL_RELEASE_TIME
+} from "../lib/page-dates";
 
 export const prerender = true;
 
@@ -27,6 +33,10 @@ export const GET: APIRoute = async () => {
   // the publication date of the government release the page renders or the date the piece
   // itself was written or revised. No build times. See src/lib/data-releases.ts.
   //
+  // Each date carries a time and the UK offset for that day (src/lib/page-dates.ts): 09:30
+  // for an official statistics release, the start of the day where only the day is known.
+  // The same helper stamps the Article JSON-LD, so the two cannot disagree.
+  //
   // changefreq and priority are deliberately absent: Google ignores both entirely.
   const lastmod = new Map<string, string>();
 
@@ -35,17 +45,26 @@ export const GET: APIRoute = async () => {
   // per-record date rather than a build stamp: it comes from the fetch manifest, so it
   // only moves when the underlying data does. Pages built on data with no published
   // release date, and the editorial pages, are deliberately left without one.
-  if (ROUTES_RELEASE_DATE) {
+  const routesChanged = routesReleaseDateTime(ROUTES_RELEASE_DATE);
+  if (routesChanged) {
     const routeDriven = [
       "/places/", "/places/counties/", "/national/", "/regional/", "/compare/", "/routes/"
     ];
-    for (const path of routeDriven) lastmod.set(path, ROUTES_RELEASE_DATE);
-    for (const area of getPublicPlaceAreas()) lastmod.set(buildPlacePath(area), ROUTES_RELEASE_DATE);
+    for (const path of routeDriven) lastmod.set(path, routesChanged);
+    for (const area of getPublicPlaceAreas()) lastmod.set(buildPlacePath(area), routesChanged);
     for (const path of paths) {
       if (path.startsWith("/places/counties/") || path.startsWith("/places/regions/")) {
-        lastmod.set(path, ROUTES_RELEASE_DATE);
+        lastmod.set(path, routesChanged);
       }
     }
+  }
+
+  // /cost/ prices the Home Office count at published rates, so it changes when any of its
+  // inputs is republished: the date its Dataset carries as dateModified.
+  const costChanged = areaCostDateModified();
+  // When the newest input is the routes release itself, it came out at 09:30.
+  if (costChanged && paths.includes("/cost/")) {
+    lastmod.set("/cost/", ukDateTime(costChanged, costChanged === ROUTES_RELEASE_DATE ? OFFICIAL_RELEASE_TIME : "00:00"));
   }
 
   // A superseded article declares another page canonical, so listing it here would ask
@@ -56,7 +75,7 @@ export const GET: APIRoute = async () => {
     const path = `/findings/${finding.id.replace(/\.md$/, "")}/`;
     paths.push(path);
     const changed = finding.data.updated ?? finding.data.date;
-    if (changed) lastmod.set(path, changed);
+    if (changed) lastmod.set(path, editorialDateTime(changed));
   }
   if (!paths.includes("/findings/")) paths.push("/findings/");
 
@@ -66,22 +85,29 @@ export const GET: APIRoute = async () => {
   for (const explainer of explainers) {
     const path = explainerPath(explainer.slug);
     paths.push(path);
-    lastmod.set(path, explainer.published);
+    lastmod.set(path, explainerDateTime(explainer));
   }
   if (!paths.includes("/explained/")) paths.push("/explained/");
-  const newestExplainer = newestDate(...explainers.map((e) => e.published));
+  const newestExplainer = newestDateTime(...explainers.map(explainerDateTime));
   if (newestExplainer) lastmod.set("/explained/", newestExplainer);
 
   const newestFinding = newestDate(...findings.map((f) => f.data.updated ?? f.data.date));
-  if (newestFinding) lastmod.set("/findings/", newestFinding);
+  // /findings/ lists the explainers under "Questions answered" as well as the findings.
+  const findingsHubChanged = newestDateTime(newestFinding && editorialDateTime(newestFinding), newestExplainer);
+  if (findingsHubChanged) lastmod.set("/findings/", findingsHubChanged);
 
-  // The homepage carries the release KPIs and the newest findings, so it changed on
-  // whichever of the two is later.
-  const homeChanged = newestDate(newestFinding, ROUTES_RELEASE_DATE);
+  // The homepage carries the release KPIs and the newest research (the same "Latest"
+  // helper as /findings/), so it changed on whichever is later.
+  const homeChanged = newestDateTime(findingsHubChanged, routesChanged);
   if (homeChanged) lastmod.set("/", homeChanged);
 
   const newestRelease = newestDate(...releases.map((r) => r.date));
-  if (newestRelease) lastmod.set("/releases/", newestRelease);
+  if (newestRelease) lastmod.set("/releases/", editorialDateTime(newestRelease));
+
+  // /cited-by/ changes when a citation is added or rechecked, and each record carries
+  // both dates and prints the second.
+  const newestCitation = newestDate(...CITATIONS.flatMap((c) => [c.datePublished, c.checked]));
+  if (newestCitation && paths.includes("/cited-by/")) lastmod.set("/cited-by/", editorialDateTime(newestCitation));
 
   // /corrections/ collects every dated correction from two places, and this reads the same
   // two so the date cannot drift from the page: the inline "Correction, <date>." leads in
@@ -90,7 +116,13 @@ export const GET: APIRoute = async () => {
     ...findings.flatMap((f) => parseCorrections(f.body ?? "").map((c) => c.date)),
     ...releases.filter((r) => /correction|withdraw|recalibrat/i.test(r.title)).map((r) => r.date)
   );
-  if (newestCorrection) lastmod.set("/corrections/", newestCorrection);
+  if (newestCorrection) lastmod.set("/corrections/", editorialDateTime(newestCorrection));
+
+  // Left without lastmod, because no honest date exists: /spending/, /entities/ and
+  // /what-the-home-office-publishes/ read the Home Office transparency files, whose
+  // manifest records no publication date and whose mart generatedAt moves on every run
+  // whether or not a figure changed; /methodology/, /sources/ and /glossary/ are prose
+  // with no recorded revision date.
 
   const urlEntries = paths
     .map((path) => {

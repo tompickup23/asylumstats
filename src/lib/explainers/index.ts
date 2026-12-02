@@ -5,6 +5,7 @@
  */
 import { systemExplainers } from "./system";
 import { costExplainers } from "./cost";
+import { returnsAndCouncilExplainers } from "./returns-and-councils";
 import { TOPIC_ORDER, type Explainer, type ExplainerTopic } from "./types";
 
 export type { Explainer, ExplainerTopic } from "./types";
@@ -13,7 +14,7 @@ export { TOPIC_LABELS, TOPIC_ORDER } from "./types";
 let cache: Explainer[] | null = null;
 
 export function getExplainers(): Explainer[] {
-  cache ??= [...systemExplainers(), ...costExplainers()];
+  cache ??= [...systemExplainers(), ...returnsAndCouncilExplainers(), ...costExplainers()];
   return cache;
 }
 

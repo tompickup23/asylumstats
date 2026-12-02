@@ -23,9 +23,8 @@ import { getAreaTrendSummary } from "../../lib/area-series";
 import { getAreaRegionalPrimeProviderCoverage } from "../../lib/entity-analytics";
 import { getEntityProfileByReference, getEntityProfiles } from "../../lib/entities";
 import { loadLocalRouteLatest } from "../../lib/route-data";
-import { countyForAreaCode, buildCountyPath, getCounties } from "../../lib/county-directory";
 import { loadHotelEntityLedger } from "../../lib/hotel-data";
-import { buildAbsoluteUrl, buildPlaceStructuredData, getPublicPlaceAreas, slugifyAreaName } from "../../lib/site";
+import { buildAbsoluteUrl, buildPlaceStructuredData, getPublicPlaceAreas, placeBreadcrumbs, slugifyAreaName } from "../../lib/site";
 import { getUkPlacesRecord, ukPlacesUrl } from "../../lib/ukplaces-registry";
 import {
   getEthnicProjection, getEthnicCompositionTimeline,
@@ -51,10 +50,13 @@ import {
   getDistributionStats,
   getPercentileRank
 } from "../../lib/route-analytics";
-import { buildPlaceDescription, buildPlaceTitle, longDate, shortPeriod } from "../../lib/serp";
-import { changeFirstLine, changeSourceLine, changeTitleClause, releaseChange } from "../../lib/release-change";
+import { buildPlaceDescription, buildPlaceTitle, commonAreaName, longDate, shortPeriod } from "../../lib/serp";
+import { changeSourceLine, changeTitleClause, releaseChange } from "../../lib/release-change";
 import { buildPlaceQuestions } from "../../lib/place-questions";
-import AskedAndAnswered from "../../components/AskedAndAnswered.astro";
+import { citeSource, placeAnswerSentence, placeChangeSentence } from "../../lib/place-landing";
+import { placeCsvDistribution, placeCsvPath } from "../../lib/datasets";
+import PlaceQuestions from "../../components/PlaceQuestions.astro";
+import PlaceCite from "../../components/PlaceCite.astro";
 import { figureAttrs } from "../../lib/figure-manifest";
 const localRouteLatest = loadLocalRouteLatest();
 const freshness = placeFreshness(ukRoutesManifest, localRouteLatest.snapshotDate, await loadPlaceAnnouncement(ukRoutesManifest));
@@ -240,20 +242,21 @@ const primaryMP = areaMPs.length > 0 ? areaMPs[0] : null;
 
 // The three queries this page type exists for, answered in the words they are typed in,
 // each under its own heading. See src/lib/place-questions.ts.
+const snapshotDate = localRouteLatest.snapshotDate ?? area.snapshotDate;
 const askedAndAnswered = buildPlaceQuestions({
-  areaName: area.areaName,
-  supportedAsylum: area.supportedAsylum,
-  ratePer10k: area.supportedAsylumRate ?? null,
+  ...area,
   rank: areaRank,
   areaCount: localRouteLatest.areas.length,
   ratePercentile,
-  contingencyAccommodation: area.contingencyAccommodation,
-  subsistenceOnly: area.subsistenceOnly,
-  namedHotelNames: currentHotelSites.map((site) => site.siteName),
-  unnamedSiteCount,
   primeProviderName: regionalPrimeProviderCoverage?.profile.entityName ?? null,
-  snapshotDate: localRouteLatest.snapshotDate ?? "2026-06-30"
+  snapshotDate
 });
+// The name people type, in the heading and the opening sentence as well as the title,
+// so the three share their words. The data and the breadcrumb keep the statutory name.
+const placeName = commonAreaName(area.areaName);
+const placeHeading = `Asylum seekers in ${placeName}`;
+const answerSentence = placeAnswerSentence(area, snapshotDate);
+const placeSlug = slugifyAreaName(area.areaName);
 
 const pageDescription = buildPlaceDescription({
   areaName: area.areaName,
@@ -278,11 +281,16 @@ const pageStructuredData = buildPlaceStructuredData(area, {
   namedSiteCount,
   unnamedSiteCount
 });
+// The page's own figures as a download, declared on its Dataset node as the area-cost
+// dataset declares its CSV.
+const placeDataset = pageStructuredData.find((node) => node["@type"] === "Dataset");
+if (placeDataset) placeDataset.distribution = placeCsvDistribution(placeSlug);
 
 const placeSections = [
-  { id: "place-summary", label: "Summary" },
+  { id: "place-questions", label: "Questions" },
+  { id: "cite", label: "Cite" },
+  { id: "place-summary", label: "Cost" },
   { id: "housing-pressure", label: "Housing" },
-  ...(askedAndAnswered.length > 0 ? [{ id: "place-questions", label: "Questions" }] : []),
   ...(areaTrend ? [{ id: "recent-trend", label: "Trend" }] : []),
   { id: "local-numbers", label: "Local numbers" },
   ...(ethnicProjection ? [{ id: "tabpanel-demographics", label: "Demographics" }] : []),
@@ -300,15 +308,6 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
   ].filter((profile): profile is NonNullable<typeof profile> => profile !== null && profile !== undefined);
   return [...new Map(matches.map((profile) => [profile.entityId, profile])).values()];
 }
-// County the area sits in, for the breadcrumb link up to the county page. Null outside
-// England, where this site has no county tier.
-// A county that is this authority alone has no page of its own (see countyCanonicalPath),
-// so the crumb would only lead back here.
-const countyOfArea = countyForAreaCode(area.areaCode);
-const areaCountyName =
-  countyOfArea && getCounties().find((county) => county.countyName === countyOfArea)?.areaCount !== 1
-    ? countyOfArea
-    : null;
 
 ---
 
@@ -320,18 +319,13 @@ const areaCountyName =
   structuredData={pageStructuredData}
 >
   <!-- HEADER -->
-  <Breadcrumbs items={[
-    { label: "Places", href: "/places/" },
-    { label: area.regionName, href: `/places/regions/${area.regionName.toLowerCase().replace(/\s+/g, "-")}/` },
-    ...(areaCountyName ? [{ label: areaCountyName, href: buildCountyPath(areaCountyName) }] : []),
-    { label: area.areaName }
-  ]} />
+  <Breadcrumbs items={placeBreadcrumbs(area)} />
 
   <section class="page-top place-top">
     <section class="page-head place-head">
       <span class="kicker place-region">{area.regionName}</span>
-      <h1>{area.areaName}</h1>
-      <p class="release-change">{changeFirstLine(sinceLastRelease)}</p>
+      <h1>{placeHeading}</h1>
+      <p class="release-change">{answerSentence} {placeChangeSentence(sinceLastRelease)}</p>
       <p class="release-change-source tiny">{changeSourceLine(sinceLastRelease)}</p>
       <div class="page-head-meta">
         <DataFreshness
@@ -371,6 +365,25 @@ const areaCountyName =
     <PageContents title="Sections" sections={placeSections} />
   </div>
 
+  <PlaceQuestions
+    id="place-questions"
+    items={askedAndAnswered}
+    label={`Common questions about asylum in ${placeName}`}
+    area={area}
+    place={placeName}
+    snapshotDate={snapshotDate}
+    table={sinceLastRelease.currentRelease.table}
+  />
+
+  <PlaceCite
+    sentence={answerSentence}
+    source={citeSource(sinceLastRelease.currentRelease.release, sinceLastRelease.currentRelease.table)}
+    pageTitle={placeHeading}
+    canonicalUrl={buildAbsoluteUrl(Astro.url.pathname)}
+    year={sinceLastRelease.currentRelease.releaseDate.slice(0, 4)}
+    csvPath={placeCsvPath(placeSlug)}
+  />
+
   <!-- SUMMARY -->
   <section id="place-summary" class="section section-anchor">
     {/*
@@ -383,7 +396,7 @@ const areaCountyName =
       subsistence, or both"; this line had not.
     */}
     <PlainEnglish
-      headline={`${area.supportedAsylum.toLocaleString()} people on asylum support in ${area.areaName}`}
+      headline={`${area.supportedAsylum.toLocaleString()} ${area.supportedAsylum === 1 ? "person" : "people"} on asylum support in ${placeName}`}
       body={`Rank ${areaRank} of ${localRouteLatest.areas.length} councils nationally. The rate of ${formatRatePer10k(area.supportedAsylumRate)} per 10,000 puts ${area.areaName} in the ${ratePercentileLabel} percentile. That means ${ratePercentile >= 70 ? `this area carries more asylum seekers per head than ${ratePercentile}% of the country` : ratePercentile >= 30 ? "a moderate load compared to the national picture" : `fewer than ${100 - ratePercentile}% of areas`}.${area.subsistenceOnly > 0 ? ` ${area.subsistenceOnly.toLocaleString()} of them receive subsistence only and are not in Home Office accommodation.` : ""}${area.contingencyAccommodation > 0 ? ` ${area.contingencyAccommodation.toLocaleString()} in contingency accommodation, a category that includes hotels.` : ""}${estimatedAnnualCostLabel}`}
       tone={ratePercentile >= 80 ? "alert" : ratePercentile >= 50 ? "info" : "success"}
     />
@@ -391,8 +404,6 @@ const areaCountyName =
   </section>
 
   <HousingPressure areaCode={area.areaCode} areaName={area.areaName} countryName={area.countryName} />
-
-  <AskedAndAnswered id="place-questions" items={askedAndAnswered} label={`Common questions about asylum in ${area.areaName}`} />
 
   <!-- TREND -->
   {areaTrend && (
@@ -442,29 +453,9 @@ const areaCountyName =
         <h2>Local numbers</h2>
       </div>
     </div>
+    {/* The accommodation split is the table under "Where are asylum seekers housed", and the
+        three routes are answered under their own questions above (December 2026). */}
     <div class="grid-2">
-      <article class="feature-card accent">
-        <h3>Accommodation split</h3>
-        <div class="data-list">
-          <div class="data-row">
-            <span>Dispersal accommodation</span>
-            <span class="data-row-value">{area.dispersalAccommodation.toLocaleString()}</span>
-          </div>
-          <div class="data-row">
-            <span>Initial accommodation</span>
-            <span class="data-row-value">{area.initialAccommodation.toLocaleString()}</span>
-          </div>
-          <div class="data-row">
-            <span>Subsistence only</span>
-            <span class="data-row-value">{area.subsistenceOnly.toLocaleString()}</span>
-          </div>
-          <div class="data-row">
-            <span>Contingency accommodation</span>
-            <span class="data-row-value">{area.contingencyAccommodation.toLocaleString()}</span>
-          </div>
-        </div>
-      </article>
-
       <article class="feature-card">
         <h3>Pathway breakdown</h3>
         {pathwayBreakdown.map((item) => (
@@ -479,26 +470,6 @@ const areaCountyName =
           </div>
         ))}
       </article>
-    </div>
-
-    <div class="grid-2" style="margin-top: 1rem;">
-      <article class="feature-card">
-        <h3>Other routes</h3>
-        <div class="data-list">
-          <div class="data-row">
-            <span>Homes for Ukraine</span>
-            <span class="data-row-value">{area.homesForUkraineArrivals.toLocaleString()}</span>
-          </div>
-          <div class="data-row">
-            <span>Afghan programme</span>
-            <span class="data-row-value">{area.afghanProgrammePopulation.toLocaleString()}</span>
-          </div>
-          <div class="data-row">
-            <span>Resettlement cumulative</span>
-            <span class="data-row-value">{(area.resettlementCumulativeTotal ?? 0).toLocaleString()}</span>
-          </div>
-        </div>
-      </article>
       <article class="feature-card">
         <h3>Population context</h3>
         <div class="data-list">
@@ -507,7 +478,7 @@ const areaCountyName =
             <span class="data-row-value">{area.allThreePathwaysTotal.toLocaleString()}</span>
           </div>
           <div class="data-row">
-            <span>Share of local population</span>
+            <span>All pathways as share of population</span>
             <span class="data-row-value">{area.shareOfPopulationPct ?? "n/a"}%</span>
           </div>
         </div>

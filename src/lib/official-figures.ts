@@ -192,6 +192,32 @@ export const SUPPORT_CHARGE = {
 };
 
 /**
+ * Asylum-related returns: the Home Office count of returns where there had been an asylum
+ * claim or further submission at some stage before the return. Enforced and voluntary
+ * only, as in the Home Office's own headline; port returns are left out.
+ *
+ * Read on 2 Dec 2026 from section 6 of the release chapter ("there were 13,039
+ * asylum-related returns") and checked against the detailed returns datasets, table
+ * Data_Ret_D05, summed for 2025 Q4 to 2026 Q3 (4,210 enforced and 8,829 voluntary).
+ *
+ * The series is not in the route marts, so this does NOT refresh itself. `periodEnd`
+ * lets a page tell when the quarterly marts have moved on, and stop leading with it.
+ * Replace with a mart series read from Data_Ret_D05 when the routes transform carries it.
+ */
+export const ASYLUM_RELATED_RETURNS = {
+  value: 13039,
+  enforced: 4210,
+  voluntary: 8829,
+  label: "Asylum-related returns from the UK, enforced and voluntary",
+  appliesTo: "the year ending September 2026",
+  periodEnd: "2026-09-30",
+  published: "2026-11-26",
+  source:
+    "Home Office, Immigration system statistics, year ending September 2026: How many people are returned from the UK?, section 6; detailed returns datasets, table Ret_D05",
+  url: "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026/how-many-people-are-returned-from-the-uk"
+};
+
+/**
  * UK-France returns agreement, 6 August 2025 to 30 June 2026.
  *
  * The extension ran to 1 October 2026 and was not renewed. Home Office written answer
@@ -218,6 +244,59 @@ export const UK_FRANCE = {
   endedUrl: "https://questions-statements.parliament.uk/written-questions/detail/2026-10-22/HL4426",
   extensionUrl:
     "https://www.gov.uk/government/publications/ukfrance-exchange-of-letters-amending-and-extending-the-agreement-on-the-prevention-of-dangerous-journeys-ts-no252026"
+};
+
+/**
+ * What the small boats arrivals count includes and leaves out, in the Home Office's words.
+ *
+ * Copied character for character from the "About the data" section of the GOV.UK page,
+ * read on 18 November 2026 (the page said "Updated 18 November 2026"). The time series
+ * file's Notes sheet (edition of 25 September 2026, note 4) gives the first, second and
+ * fourth exclusions in the same words; the third, people stopped in France, is on the
+ * page only. The page is updated daily, so `read` is the day these words were checked,
+ * not the day they were written. Crown copyright, reused under the Open Government
+ * Licence v3.0.
+ *
+ * In the source, the first exclusion joins its two clauses with a dash, which the house
+ * style does not print. It is held as two quotations with the three words between them
+ * ("although these are") outside the marks, so every quoted word is the Home Office's
+ * and in its order, and nothing is reworded.
+ */
+export interface QuotedItem {
+  quote: string;
+  /** Where the source's own dash joined a second clause: plain words, then that clause quoted. */
+  then?: { joiner: string; quote: string };
+}
+
+export const SMALL_BOATS_COUNT_SCOPE: {
+  includes: QuotedItem[];
+  excludes: QuotedItem[];
+  uncontrolledLandings: string;
+  source: string;
+  url: string;
+  read: string;
+  licence: string;
+} = {
+  includes: [
+    { quote: "are detected on arrival in the UK" },
+    { quote: "are detected in the Channel by UK authorities and subsequently brought to the UK" }
+  ],
+  excludes: [
+    {
+      quote:
+        "arrive in the UK on larger vessels, such as go-fast craft, yachts (except those arriving in the area of operations of small boats), motor cruisers, tugs and fishing vessels",
+      then: { joiner: "although these are", quote: "rarely used by people arriving via illegal routes at present" }
+    },
+    { quote: "arrive in the UK clandestinely on larger vessels not referenced above, including where hidden in a vehicle on a ferry" },
+    { quote: "are prevented from departing France, or those intercepted by French authorities and returned to France" },
+    { quote: "arrive in the UK undetected, or where there have been reports of people making the crossing, but no actual encounters" }
+  ],
+  uncontrolledLandings:
+    "Uncontrolled landings are boats which have been recorded as arriving in the UK without interception. Any people detected in uncontrolled landings are counted in ‘migrants arrived’.",
+  source: "Home Office, Small boat arrivals: last 7 days, About the data",
+  url: "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats/migrants-detected-crossing-the-english-channel-in-small-boats-last-7-days",
+  read: "2026-11-18",
+  licence: "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
 };
 
 export const gbp = (value: number) =>

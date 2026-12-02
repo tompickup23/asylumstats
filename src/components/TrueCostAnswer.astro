@@ -7,8 +7,14 @@
  * src/lib/true-cost.ts, the module the article body is tested against, so the answer
  * cannot drift from the breakdown below it. The per-day figure is the annual total over
  * the days in the same financial year (TOTAL_GBP_M_PER_DAY), never typed in.
+ *
+ * Below the answer: a key points list, then the two questions the page is most searched
+ * with that its figure does not answer as asked, "the cost of immigration" and "the cost
+ * of illegal immigration". Both say what the figure covers and point elsewhere for the
+ * rest; neither adds a figure the module does not hold.
  */
 import {
+  BY_BASIS,
   COST_CATEGORIES,
   PER_TAXPAYER_GBP,
   TOTAL_GBP_M,
@@ -32,8 +38,24 @@ const { body, correctionsAnchor } = Astro.props;
 const billions = (gbpM: number) => `£${(gbpM / 1000).toFixed(1)} billion`;
 const millions = (gbpM: number) => `£${gbpM.toFixed(1)} million`;
 
-const asra = COST_CATEGORIES.find((category) => category.id === "asra");
-if (!asra) throw new Error("TrueCostAnswer: no ASRA category in src/lib/true-cost.ts.");
+const category = (id: string) => {
+  const found = COST_CATEGORIES.find((entry) => entry.id === id);
+  if (!found) throw new Error(`TrueCostAnswer: no "${id}" category in src/lib/true-cost.ts.`);
+  return found;
+};
+const asra = category("asra");
+const enforcement = category("immigration_enforcement");
+const borderForce = category("border_force");
+const share = (pct: number) => `${Math.round(pct)}%`;
+
+// The Migration Observatory briefing on the fiscal impact of all immigration, read on
+// 2 December 2026 (Vargas-Silva, Sumption and Brindle, published 23 June 2026).
+const WIDER_FISCAL_QUESTION = {
+  title: "The Fiscal Impact of Immigration in the UK",
+  publisher: "Migration Observatory at the University of Oxford",
+  date: "June 2026",
+  url: "https://migrationobservatory.ox.ac.uk/resources/briefings/the-fiscal-impact-of-immigration-in-the-uk/"
+};
 
 const latestCorrection = parseCorrections(body)
   .map((row) => row.date)
@@ -59,6 +81,34 @@ const latestCorrection = parseCorrections(body)
   )}
 </section>
 
+<section class="tca-points" aria-labelledby="key-points">
+  <h2 id="key-points">Key points</h2>
+  <ul>
+    <li>About {billions(TOTAL_GBP_M.central)} a year in {TRUE_COST_SOURCE.financialYear}, in a range of {billions(TOTAL_GBP_M.conservative)} to {billions(TOTAL_GBP_M.upper)}.</li>
+    <li>About {millions(TOTAL_GBP_M_PER_DAY.central)} a day: the same annual total over the days of the same year.</li>
+    <li>£{PER_TAXPAYER_GBP.central} a year for each of {(UK_TAXPAYERS / 1_000_000).toFixed(1)} million income taxpayers, in a range of £{PER_TAXPAYER_GBP.conservative} to £{PER_TAXPAYER_GBP.upper}.</li>
+    <li>{share(BY_BASIS.audited.sharePct)} of the central total is audited Home Office spending, chiefly £{asra.central.toLocaleString("en-GB")} million on asylum support, resettlement and accommodation.</li>
+    <li>{share(BY_BASIS.estimated.sharePct)} is our own estimate, because the departments that incur those costs do not record spending by immigration status.</li>
+  </ul>
+</section>
+
+<section class="tca-question" aria-labelledby="cost-of-immigration">
+  <h2 id="cost-of-immigration">Is this the cost of immigration?</h2>
+  <p>
+    No. The {billions(TOTAL_GBP_M.central)} is the cost of the asylum system only: people who claim asylum, their support while they wait, and the costs that follow a grant of protection.
+    It does not cover people who come to the UK on work, study and family visas, whose effect on the public finances is a different question with different evidence.
+    For that wider question, the {WIDER_FISCAL_QUESTION.publisher} reviews the research in <a href={WIDER_FISCAL_QUESTION.url} target="_blank" rel="noopener">{WIDER_FISCAL_QUESTION.title}</a> ({WIDER_FISCAL_QUESTION.date}).
+  </p>
+</section>
+
+<section class="tca-question" aria-labelledby="cost-of-illegal-immigration">
+  <h2 id="cost-of-illegal-immigration">Is this the cost of illegal immigration?</h2>
+  <p>
+    Not as such. The figure is the cost of the asylum system, and the people in it are not all irregular arrivals: part of the £{asra.central.toLocaleString("en-GB")} million the Home Office spent on asylum support, resettlement and accommodation in {TRUE_COST_SOURCE.financialYear}, an audited figure, pays for resettlement schemes that bring refugees to the UK by a planned route.
+    Enforcement against people in the UK without permission is counted only in part, as the asylum shares of immigration enforcement (£{enforcement.central.toLocaleString("en-GB")} million) and Border Force (£{borderForce.central.toLocaleString("en-GB")} million) set out below.
+  </p>
+</section>
+
 <style>
   .true-cost-answer {
     margin: 0 0 1.5rem;
@@ -82,7 +132,31 @@ const latestCorrection = parseCorrections(body)
   .tca-meta:last-child {
     margin-bottom: 0;
   }
-  .true-cost-answer a {
+  .true-cost-answer a,
+  .tca-question a {
     color: var(--accent);
+  }
+  .tca-points,
+  .tca-question {
+    margin: 0 0 1.5rem;
+  }
+  .tca-points h2,
+  .tca-question h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    margin: 0 0 0.6rem;
+  }
+  .tca-points ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    line-height: 1.6;
+  }
+  .tca-points li + li {
+    margin-top: 0.3rem;
+  }
+  .tca-question p {
+    line-height: 1.65;
+    max-width: 68ch;
+    margin: 0;
   }
 </style>

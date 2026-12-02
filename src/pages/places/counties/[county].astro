@@ -4,7 +4,11 @@ import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import AskedAndAnswered from "../../../components/AskedAndAnswered.astro";
 import DataFreshness from "../../../components/DataFreshness.astro";
 import PlainEnglish from "../../../components/PlainEnglish.astro";
-import { countyCanonicalPath, slugifyAreaName } from "../../../lib/site";
+import PlaceGroupAnswers from "../../../components/PlaceGroupAnswers.astro";
+import PlaceCite from "../../../components/PlaceCite.astro";
+import { citeSource, placeAnswerSentence } from "../../../lib/place-landing";
+import { heldReleases } from "../../../lib/release-change";
+import { buildAbsoluteUrl, breadcrumbListNode, countyCanonicalPath } from "../../../lib/site";
 import { getCounties, type County } from "../../../lib/county-directory";
 import { loadLocalRouteLatest } from "../../../lib/route-data";
 import { buildPlaceTitle } from "../../../lib/serp";
@@ -25,7 +29,6 @@ const { county } = Astro.props as { county: County };
 // A single-authority county defers to that authority's place page. See countyCanonicalPath.
 const canonicalPath = countyCanonicalPath(county);
 
-const maxAreaAsylum = county.areas[0]?.supportedAsylum || 1;
 
 // The query as typed, answered in the title. See src/lib/serp.ts for why the frame is a
 // question and why there is no rank clause: at 600px there is room for the question and
@@ -103,7 +106,21 @@ const askedAndAnswered = [
   }
 ];
 
+// The stand-alone answer, first under the heading and before any metadata line.
+const snapshotDate = localRouteLatest.snapshotDate ?? "2026-06-30";
+const answerSentence =
+  placeAnswerSentence({ ...county, areaName: county.countyName }, snapshotDate, county.countyName) +
+  ` That is the total across its ${county.areaCount} local authorities.`;
+const currentRelease = heldReleases()[0];
+
+const crumbs = [
+  { label: "Places", href: "/places/" },
+  { label: "Counties", href: "/places/counties/" },
+  { label: county.countyName }
+];
+
 const pageStructuredData = [
+  breadcrumbListNode(crumbs, buildAbsoluteUrl(Astro.url.pathname)),
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -123,16 +140,13 @@ const pageStructuredData = [
   structuredData={pageStructuredData}
   canonicalOverride={canonicalPath === county.countyPath ? undefined : canonicalPath}
 >
-  <Breadcrumbs items={[
-    { label: "Places", href: "/places/" },
-    { label: "Counties", href: "/places/counties/" },
-    { label: county.countyName }
-  ]} />
+  <Breadcrumbs items={crumbs} />
 
   <section class="page-top">
     <section class="page-head">
       <span class="kicker">County</span>
       <h1>Asylum seekers in {county.countyName}</h1>
+      <p class="place-answer">{answerSentence}</p>
       <DataFreshness
         updated={localRouteLatest.snapshotDate ?? "2026-06-30"}
         published={ROUTES_RELEASE_DATE ?? undefined}
@@ -170,69 +184,27 @@ const pageStructuredData = [
     tone={county.supportedAsylum > 10000 ? "alert" : county.supportedAsylum > 3000 ? "info" : "success"}
   />
 
-  <!-- REFUGEE ROUTES, DELIBERATELY NOT ADDED TOGETHER -->
-  <section class="section shell">
-    <h2 class="cty-section-title">Refugees in {county.countyName}: the resettlement routes</h2>
-    <p class="cty-lede">
-      People who arrive through a resettlement route are refugees with status, which is a
-      different thing from an asylum seeker waiting for a decision. The two are published
-      as different kinds of figure and are shown separately here for that reason.
-    </p>
-    <div class="cty-route-grid">
-      <article class="panel panel-pad">
-        <span class="tiny">Afghan Resettlement Programme</span>
-        <strong class="cty-route-value">{county.afghanProgrammePopulation.toLocaleString()}</strong>
-        <p class="cty-route-note">
-          People in the programme in {county.countyName} as at {snapshotLabel}. This is a
-          population, counted at a point in time.
-        </p>
-      </article>
-      <article class="panel panel-pad">
-        <span class="tiny">Homes for Ukraine</span>
-        <strong class="cty-route-value">{county.homesForUkraineArrivals.toLocaleString()}</strong>
-        <p class="cty-route-note">
-          Arrivals recorded in {county.countyName}, counted since the scheme opened. This is
-          an arrivals count, not a headcount of who lives here now, and it excludes super
-          sponsor arrivals.
-        </p>
-      </article>
-    </div>
-    <p class="cty-warn">
-      These two figures and the asylum support figure above measure different things, so
-      adding them together would not give a meaningful total.
-    </p>
-  </section>
-
-  <!-- AUTHORITY RANKING -->
-  <section class="section shell">
-    <h2 class="cty-section-title">Local authorities in {county.countyName}, by asylum seekers on support</h2>
-    <div class="cty-area-list">
-      {county.areas.map((area, i) => (
-        <a href={`/places/${slugifyAreaName(area.areaName)}/`} class="cty-area-row">
-          <span class="cty-area-rank">{i + 1}</span>
-          <div class="cty-area-info">
-            <span class="cty-area-name">{area.areaName}</span>
-            <span class="cty-area-bar-track">
-              <span
-                class="cty-area-bar-fill"
-                style={`width: ${(area.supportedAsylum / maxAreaAsylum) * 100}%`}
-              ></span>
-            </span>
-          </div>
-          <span class="cty-area-count">{area.supportedAsylum.toLocaleString()}</span>
-        </a>
-      ))}
-    </div>
-    <p class="cty-area-caption">
-      Click any authority for its full profile. Figures are people on asylum support at
-      {snapshotLabel}.
-    </p>
-  </section>
+  <!-- HOTELS, THE MEMBER COUNCILS AND THE ROUTES, NEVER ADDED TOGETHER -->
+  <PlaceGroupAnswers
+    groupName={county.countyName}
+    groupKind="county"
+    members={county.areas}
+    snapshotDate={snapshotDate}
+    table={currentRelease.table}
+  />
 
   <!-- THE QUESTIONS PEOPLE ACTUALLY ASK -->
   <AskedAndAnswered
     items={askedAndAnswered.map((row) => ({ question: row.question, answer: row.answer }))}
     label={`Common questions about ${county.countyName}`}
+  />
+
+  <PlaceCite
+    sentence={answerSentence}
+    source={citeSource(currentRelease.release, currentRelease.table)}
+    pageTitle={`Asylum seekers in ${county.countyName}`}
+    canonicalUrl={buildAbsoluteUrl(Astro.url.pathname)}
+    year={currentRelease.releaseDate.slice(0, 4)}
   />
 
   <!-- HOW THE COUNTY IS DEFINED -->
@@ -272,96 +244,5 @@ const pageStructuredData = [
     opacity: 0.85;
     margin-bottom: 0.75rem;
     max-width: 70ch;
-  }
-  .cty-route-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 0.75rem;
-    margin-bottom: 0.75rem;
-  }
-  .cty-route-value {
-    display: block;
-    font-size: 1.6rem;
-    line-height: 1.2;
-    margin: 0.2rem 0 0.4rem;
-  }
-  .cty-route-note {
-    font-size: 0.8rem;
-    line-height: 1.5;
-    opacity: 0.75;
-    margin: 0;
-  }
-  .cty-warn {
-    font-size: 0.8rem;
-    opacity: 0.75;
-    max-width: 70ch;
-  }
-  .cty-area-list {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .cty-area-row {
-    display: grid;
-    grid-template-columns: 2rem 1fr 4.5rem;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.4rem 0.5rem;
-    border-radius: 6px;
-    text-decoration: none;
-    color: inherit;
-  }
-  .cty-area-row:hover {
-    background: rgba(127, 127, 127, 0.12);
-  }
-  .cty-area-rank {
-    font-size: 0.75rem;
-    opacity: 0.6;
-    text-align: right;
-  }
-  .cty-area-info {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
-  }
-  .cty-area-name {
-    font-size: 0.85rem;
-  }
-  .cty-area-bar-track {
-    height: 4px;
-    border-radius: 2px;
-    background: rgba(127, 127, 127, 0.2);
-    overflow: hidden;
-  }
-  .cty-area-bar-fill {
-    display: block;
-    height: 100%;
-    background: currentColor;
-    opacity: 0.55;
-  }
-  .cty-area-count {
-    font-variant-numeric: lining-nums tabular-nums;
-    text-align: right;
-    font-size: 0.85rem;
-  }
-  .cty-qa {
-    margin-bottom: 0.9rem;
-    max-width: 70ch;
-  }
-  .cty-q {
-    font-size: 0.92rem;
-    margin: 0 0 0.25rem;
-  }
-  .cty-a {
-    font-size: 0.87rem;
-    line-height: 1.55;
-    opacity: 0.82;
-    margin: 0;
-  }
-  .cty-area-caption {
-    font-size: 0.78rem;
-    opacity: 0.7;
-    margin-top: 0.6rem;
   }
 </style>
