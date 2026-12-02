@@ -46,6 +46,10 @@ export interface CountyArea {
   afghanProgrammePopulation: number;
   homesForUkraineArrivals: number;
   population: number;
+  /** Per 10,000 residents, as on the area record. */
+  supportedAsylumRate: number | null;
+  /** People in contingency accommodation (the category that includes hotels). A stock. */
+  contingencyAccommodation: number;
 }
 
 export interface County {
@@ -59,6 +63,8 @@ export interface County {
   afghanProgrammePopulation: number;
   /** Cumulative arrivals, excluding super sponsors and unallocated cases. Not a stock. */
   homesForUkraineArrivals: number;
+  /** Stock at the snapshot date: people in contingency accommodation, summed. */
+  contingencyAccommodation: number;
   population: number;
   /** Per 10,000 residents, on the supported asylum stock only. */
   supportedAsylumRate: number | null;
@@ -116,7 +122,9 @@ export function getCounties(): County[] {
       supportedAsylum: area.supportedAsylum ?? 0,
       afghanProgrammePopulation: area.afghanProgrammePopulation ?? 0,
       homesForUkraineArrivals: area.homesForUkraineArrivals ?? 0,
-      population: area.population ?? 0
+      population: area.population ?? 0,
+      supportedAsylumRate: area.supportedAsylumRate ?? null,
+      contingencyAccommodation: area.contingencyAccommodation ?? 0
     });
     buckets.set(county, list);
   }
@@ -134,6 +142,7 @@ export function getCounties(): County[] {
       supportedAsylum,
       afghanProgrammePopulation: sum((a) => a.afghanProgrammePopulation),
       homesForUkraineArrivals: sum((a) => a.homesForUkraineArrivals),
+      contingencyAccommodation: sum((a) => a.contingencyAccommodation),
       population,
       supportedAsylumRate: population > 0
         ? Number(((supportedAsylum / population) * 10_000).toFixed(1))

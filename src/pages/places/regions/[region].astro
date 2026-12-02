@@ -5,6 +5,9 @@ import DataFreshness from "../../../components/DataFreshness.astro";
 import { ROUTES_RELEASE_DATE, ROUTES_RELEASE_PAGE } from "../../../lib/data-releases";
 import PlainEnglish from "../../../components/PlainEnglish.astro";
 import RegionAuthorityList from "../../../components/RegionAuthorityList.astro";
+import PlaceGroupAnswers from "../../../components/PlaceGroupAnswers.astro";
+import { placeAnswerSentence } from "../../../lib/place-landing";
+import { heldReleases } from "../../../lib/release-change";
 import { buildAbsoluteUrl, breadcrumbListNode, regionNameInSentence, buildPublicPlaceRegionSlug } from "../../../lib/site";
 import { getPlaceDirectory, type PlaceDirectoryRegion } from "../../../lib/place-directory";
 import { loadLocalRouteLatest } from "../../../lib/route-data";
@@ -46,6 +49,17 @@ const demographicsRegionPath = DEMOGRAPHICS_REGIONS.has(region.regionName)
   : null;
 
 const pageDescription = `${region.regionName}: ${totalRegional.toLocaleString()} asylum seekers on support across ${region.areas.length} local authorities. Rate: ${region.supportedAsylumRate?.toFixed(1)} per 10,000.`;
+// The stand-alone answer, first under the heading and before any metadata line.
+const regionInSentence = regionNameInSentence(region.regionName);
+const snapshotDate = localRouteLatest.snapshotDate ?? "2026-06-30";
+const answerSentence =
+  placeAnswerSentence(
+    { areaName: region.regionName, supportedAsylum: totalRegional, supportedAsylumRate: region.supportedAsylumRate, contingencyAccommodation: region.contingencyAccommodation },
+    snapshotDate,
+    regionInSentence
+  ) + ` That is the total across its ${region.areas.length} local authorities.`;
+const groupMembers = areasSorted.map((row) => row.area);
+
 const crumbs = [
   { label: "Places", href: "/places/" },
   { label: "Regional", href: "/regional/" },
@@ -67,7 +81,8 @@ const crumbs = [
   <section class="page-top">
     <section class="page-head">
       <span class="kicker">{region.countryName}</span>
-      <h1>{region.regionName}</h1>
+      <h1>Asylum seekers in {regionInSentence}</h1>
+      <p class="place-answer">{answerSentence}</p>
       <DataFreshness
         updated={localRouteLatest.snapshotDate ?? "2026-06-30"}
         published={ROUTES_RELEASE_DATE ?? undefined}
@@ -102,7 +117,7 @@ const crumbs = [
   </section>
 
   <PlainEnglish
-    headline={`${totalRegional.toLocaleString()} people on asylum support in ${region.regionName}`}
+    headline={`${totalRegional.toLocaleString()} people on asylum support in ${regionInSentence}`}
     body={`${region.areas.length} local authorities in this region. Rate of ${region.supportedAsylumRate?.toFixed(1) ?? "-"} per 10,000 residents.${regionWbi2021 !== null ? ` Average White British share: ${regionWbi2021.toFixed(0)}% (2021) projected to ${regionWbi2051?.toFixed(0)}% by 2051.` : ""}${regionalAccommodationCostLabel}`}
     tone={totalRegional > 10000 ? "alert" : totalRegional > 3000 ? "info" : "success"}
   />
@@ -118,6 +133,14 @@ const crumbs = [
       Demographics</a>. This page counts people on asylum support; that one counts everyone.
     </p>
   )}
+
+  <PlaceGroupAnswers
+    groupName={regionInSentence}
+    groupKind="region"
+    members={groupMembers}
+    snapshotDate={snapshotDate}
+    table={heldReleases()[0].table}
+  />
 
   <!-- AREA RANKING -->
   <section class="section shell">
