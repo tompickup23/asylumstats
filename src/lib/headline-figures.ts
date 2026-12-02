@@ -82,7 +82,14 @@ export function initialGrantRate(): GrantRate | null {
   };
 }
 
-/** Year ending grant rates on the same basis, for a chart. One point per June quarter end. */
+const QUARTER_END_MONTH: Record<string, string> = { Q1: "Mar", Q2: "Jun", Q3: "Sep", Q4: "Dec" };
+
+/**
+ * Year ending grant rates on the same basis, for a chart: one point every four quarters,
+ * counted back from the latest, so the last point is the headline rate. Each label names
+ * the quarter its window ends in ("YE Sep 2026"), read from the data: the labels said
+ * "YE Jun" for every point until the September 2026 release moved the window on.
+ */
 export function grantRateSeries(): Array<{ label: string; value: number }> {
   const flow = loadRouteDashboard().nationalSystemDynamics.flowSeries;
   const grants = flow.mainApplicantGrants ?? [];
@@ -92,8 +99,10 @@ export function grantRateSeries(): Array<{ label: string; value: number }> {
     const g = sumWindow(grants, end);
     const r = sumWindow(refusals, end);
     if (g === null || r === null || g + r === 0) break;
-    const year = grants[end - 1].periodLabel.slice(0, 4);
-    points.unshift({ label: `YE Jun ${year}`, value: Number(((g / (g + r)) * 100).toFixed(1)) });
+    const [year, quarter] = grants[end - 1].periodLabel.split(" ");
+    const month = QUARTER_END_MONTH[quarter];
+    if (!month) throw new Error(`grantRateSeries: unreadable quarter "${grants[end - 1].periodLabel}"`);
+    points.unshift({ label: `YE ${month} ${year}`, value: Number(((g / (g + r)) * 100).toFixed(1)) });
   }
   return points;
 }
