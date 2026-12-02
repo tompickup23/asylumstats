@@ -1,4 +1,5 @@
 ---
+import { editorialDateTime } from "../../lib/page-dates";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { formatFindingDate, findingIsRevised } from "../../lib/finding-dates";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
@@ -81,8 +82,8 @@ const verdictLabel: Record<string, string> = {
     "description": finding.data.summary,
     "url": pageUrl,
     "image": `https://asylumstats.co.uk${ogImage}`,
-    "datePublished": finding.data.date,
-    ...(finding.data.updated ? { "dateModified": finding.data.updated } : {}),
+    "datePublished": editorialDateTime(finding.data.date),
+    "dateModified": editorialDateTime(finding.data.updated ?? finding.data.date),
     "author": { "@type": "Organization", "name": "asylumstats", "url": "https://asylumstats.co.uk" },
     "publisher": { "@type": "Organization", "name": "asylumstats", "url": "https://asylumstats.co.uk" }
   }]}

@@ -52,6 +52,7 @@ const {
   hideFooter = false,
   brandTitle = true
 } = Astro.props;
+const bingSiteVerification = process.env.BING_SITE_VERIFICATION?.trim() || null;
 const siteOrigin = Astro.site ?? new URL(SITE_URL);
 const pathname = Astro.url.pathname || "/";
 const pageTitle = brandTitle ? normalisePageTitle(title) : title;
@@ -143,6 +144,8 @@ const structuredData = [
          global.css. The CSP below allows no font host, so a Google Fonts link would be
          blocked at the browser; self-hosting is also the right answer for privacy. -->
     <meta name="google-site-verification" content="adrI-dNLQZ4U-yrUhxHTknbuCZENyMXfgz7M6r7H6aE" />
+    {/* BING_SITE_VERIFICATION: optional Bing Webmaster Tools token, read at build time; unset emits nothing (unused if Bing is verified by importing from Search Console). */}
+    {bingSiteVerification && <meta name="msvalidate.01" content={bingSiteVerification} />}
     <!-- Cloudflare Web Analytics is production-only so local Astro work cannot inflate public traffic. -->
     {import.meta.env.PROD && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: "2dc3cef6e76e40b6a1555008f9774191" })}></script>}
     {structuredData.map((item) => (
@@ -158,7 +161,9 @@ const structuredData = [
     {!hideFooter && (
       <footer class="shell footer">
         <section class="footer-sisters" aria-labelledby="footer-sisters-heading">
-          <h2 id="footer-sisters-heading" class="footer-sisters-eyebrow">Sister sites</h2>
+          <!-- A label, not a heading, so the strip is not the last entry in every page's
+               outline. The section still takes its accessible name from it. -->
+          <p id="footer-sisters-heading" class="footer-sisters-eyebrow">Sister sites</p>
           <div class="footer-sisters-grid">
             <a class="footer-sister-card footer-sister-card--ukd" href="https://ukdemographics.co.uk" rel="noopener">
               <span class="footer-sister-tile" aria-hidden="true">UKD</span>
@@ -211,6 +216,8 @@ const structuredData = [
         margin: 0 0 1.5rem;
       }
       .footer-sisters-eyebrow {
+        /* Was an h2, and took the display face from the global heading rule. */
+        font-family: var(--font-display);
         font-size: 0.72rem;
         font-weight: 600;
         letter-spacing: 0.12em;

@@ -33,7 +33,8 @@ describe.skipIf(!existsSync(DIST))("sitemap lastmod", () => {
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London",
       year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
     const dated = entries.filter((e) => e.lastmod);
-    const stampedToday = dated.filter((e) => e.lastmod === today);
+    // lastmod carries a time and UK offset now; its first ten characters are the UK date.
+    const stampedToday = dated.filter((e) => e.lastmod.slice(0, 10) === today);
     const share = stampedToday.length / Math.max(dated.length, 1);
 
     expect(
@@ -47,12 +48,15 @@ describe.skipIf(!existsSync(DIST))("sitemap lastmod", () => {
   it("never dates a page in the future", () => {
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London",
       year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-    const ahead = entries.filter((e) => e.lastmod && e.lastmod > today);
+    const ahead = entries.filter((e) => e.lastmod && e.lastmod.slice(0, 10) > today);
     expect(ahead.map((e) => `${e.loc} ${e.lastmod}`)).toEqual([]);
   });
 
-  it("emits only whole ISO dates", () => {
-    const malformed = entries.filter((e) => e.lastmod && !/^\d{4}-\d{2}-\d{2}$/.test(e.lastmod));
+  it("emits only W3C datetimes with a UK offset", () => {
+    // Date, time and zone since December 2026: Bing reads a real time as a freshness
+    // signal. The time is 09:30 for an official release or the start of the day, never
+    // the build time. See src/lib/page-dates.ts and tests/engine-sitemap.test.ts.
+    const malformed = entries.filter((e) => e.lastmod && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+0[01]:00$/.test(e.lastmod));
     expect(malformed.map((e) => `${e.loc} ${e.lastmod}`)).toEqual([]);
   });
 
