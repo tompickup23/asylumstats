@@ -1,12 +1,14 @@
 /**
  * Two explainers built on series the route marts already hold: returns from the UK
  * (Home Office returns tables, Ret_D01) and people on asylum support by council (Reg_02).
- * Nothing is typed in; the next refresh rewrites both.
+ * The next refresh rewrites both. One figure is not from a mart: asylum-related returns,
+ * held in official-figures.ts with its period, and shown as dated once the marts move on.
  */
 import { loadRouteDashboard, loadLocalRouteLatest, type RouteSeriesPoint } from "../route-data";
 import { formatRatePer10k } from "../rate-format";
 import { buildPlacePath } from "../site";
 import { fmtInt, formatLongDate, routesRelease } from "../headline-figures";
+import { ASYLUM_RELATED_RETURNS } from "../official-figures";
 import { calendarYearTotals, latestFourQuarters, peakOf } from "./series";
 import type { Explainer } from "./types";
 
@@ -41,22 +43,44 @@ const RETURNS_COMPARABLE_FROM = 2010;
 function returnsExplainer(): Explainer {
   const returns = loadRouteDashboard().nationalSystemDynamics.postDecisionPath.returns;
   const series = returns.series as Record<"total" | "enforced" | "voluntary" | "refusedEntryDeparted", RouteSeriesPoint[]>;
-  const total = must(latestFourQuarters(series.total), "returns, latest four quarters");
   const enforced = must(latestFourQuarters(series.enforced), "enforced returns, latest four quarters");
   const voluntary = must(latestFourQuarters(series.voluntary), "voluntary returns, latest four quarters");
-  const refused = must(latestFourQuarters(series.refusedEntryDeparted), "refused entry returns, latest four quarters");
-  const years = calendarYearTotals(series.total, RETURNS_COMPARABLE_FROM);
-  const enforcedYears = new Map(calendarYearTotals(series.enforced, RETURNS_COMPARABLE_FROM).map((row) => [row.year, row.value]));
+  const port = must(latestFourQuarters(series.refusedEntryDeparted), "port returns, latest four quarters");
+  // The Home Office's headline measure: enforced and voluntary returns. It reports port
+  // returns (refused entry on arrival, then departed) beside that total, never inside it.
+  const removed = enforced.value + voluntary.value;
+  const enforcedYears = calendarYearTotals(series.enforced, RETURNS_COMPARABLE_FROM);
   const voluntaryYears = new Map(calendarYearTotals(series.voluntary, RETURNS_COMPARABLE_FROM).map((row) => [row.year, row.value]));
-  const refusedYears = new Map(calendarYearTotals(series.refusedEntryDeparted, RETURNS_COMPARABLE_FROM).map((row) => [row.year, row.value]));
-  const enforcedPeak = peakOf(calendarYearTotals(series.enforced, RETURNS_COMPARABLE_FROM));
+  const portYears = new Map(calendarYearTotals(series.refusedEntryDeparted, RETURNS_COMPARABLE_FROM).map((row) => [row.year, row.value]));
+  const years = enforcedYears.map((row) => {
+    const voluntaryValue = must(voluntaryYears.get(row.year), `voluntary ${row.year}`);
+    return {
+      year: row.year,
+      enforced: row.value,
+      voluntary: voluntaryValue,
+      removed: row.value + voluntaryValue,
+      port: must(portYears.get(row.year), `port returns ${row.year}`)
+    };
+  });
+  const enforcedPeak = peakOf(enforcedYears);
   const lastYear = must(years.at(-1), "complete years of returns");
   const url = sourceUrl("returns");
-  const asAt = formatLongDate(total.periodEnd);
-  const window = total.label;
+  const window = enforced.label;
 
-  // Refused asylum claimants returned, from the outcome analysis: the latest claim year
-  // whose returns the Home Office treats as settled.
+  // Asylum-related returns arrive from the release text, not the marts. Lead with them
+  // only while they describe the same period as the marts; once a newer release has been
+  // ingested they are shown as a dated figure and the page leads with all returns.
+  const asylum = ASYLUM_RELATED_RETURNS;
+  const asylumInStep = asylum.periodEnd === enforced.periodEnd;
+  const asylumSentence =
+    `There were ${fmtInt(asylum.value)} asylum-related returns from the UK in ${asylum.appliesTo}, the Home Office's count of returns of people who had claimed asylum at some stage. ` +
+    `${fmtInt(asylum.enforced)} were enforced, the nearest official measure to deportation, and ${fmtInt(asylum.voluntary)} were voluntary.`;
+  const allReturnsSentence =
+    `There were ${fmtInt(removed)} enforced and voluntary returns from the UK in ${window}, according to the Home Office: ` +
+    `${fmtInt(enforced.value)} enforced, the nearest official measure to deportation, and ${fmtInt(voluntary.value)} voluntary.`;
+
+  // Returns from one year's asylum claims, from the outcome analysis: the latest claim
+  // year whose returns the Home Office treats as settled.
   const cohorts = loadRouteDashboard().nationalSystemDynamics.outcomeCohorts;
   const settled = cohorts.filter((cohort) => cohort.returnsSettled && cohort.returnRatePct !== null).at(-1);
 
@@ -64,74 +88,77 @@ function returnsExplainer(): Explainer {
     slug: "how-many-asylum-seekers-are-deported-from-the-uk",
     topic: "decisions",
     question: "How many asylum seekers are deported from the UK?",
-    seoTitle: `UK deportations and returns: ${fmtInt(total.value)} in a year`,
-    seoDescription: `${fmtInt(total.value)} people were returned from the UK in ${window}, ${fmtInt(enforced.value)} enforced. What "deported" means here.`,
-    figure: fmtInt(total.value),
-    figureLabel: `returns from the UK, ${window}`,
-    answer:
-      `${fmtInt(total.value)} people were returned from the UK in ${window}, according to the Home Office. ` +
-      `${fmtInt(enforced.value)} were enforced returns, the nearest official measure to deportation; ` +
-      `${fmtInt(voluntary.value)} left voluntarily and ${fmtInt(refused.value)} were refused entry at a port and then left. ` +
-      "The figure covers everyone returned, not only asylum seekers.",
-    asAt: total.periodEnd,
+    seoTitle: asylumInStep
+      ? `Asylum seekers deported or returned from the UK: ${fmtInt(asylum.value)}`
+      : `UK deportations and returns: ${fmtInt(removed)} in a year`,
+    seoDescription: asylumInStep
+      ? `${fmtInt(asylum.value)} asylum-related returns in ${asylum.appliesTo}: ${fmtInt(asylum.enforced)} enforced, ${fmtInt(asylum.voluntary)} voluntary. What "deported" means here.`
+      : `${fmtInt(removed)} enforced and voluntary returns from the UK in ${window}, ${fmtInt(enforced.value)} enforced. What "deported" means here.`,
+    figure: fmtInt(asylumInStep ? asylum.value : removed),
+    figureLabel: asylumInStep ? `asylum-related returns, ${asylum.appliesTo}` : `enforced and voluntary returns, ${window}`,
+    answer: asylumInStep
+      ? `${asylumSentence} All enforced and voluntary returns, asylum-related or not, came to ${fmtInt(removed)}.`
+      : `${allReturnsSentence} That covers everyone returned, not only people who had claimed asylum. In ${asylum.appliesTo}, the latest period checked, ${fmtInt(asylum.value)} returns were asylum-related.`,
+    asAt: enforced.periodEnd,
     ...releaseDates(),
     leadQuestions: [
       {
         question: "What is the difference between deported and returned?",
         answer:
-          "\"Deported\" is the everyday word; the Home Office's word is \"returned\", which covers people it removes by force (enforced returns, including deportations in the legal sense), people who leave voluntarily, and people refused entry at the border who then leave."
+          "\"Deported\" is the everyday word. The Home Office counts \"returns\", in three types: enforced returns, which it carries out itself and which include administrative removals and deportation action, for example after a serious criminal conviction; voluntary returns, where people liable to removal leave of their own accord, sometimes with its help; and port returns, where someone is refused entry on arrival and then leaves."
+      },
+      {
+        question: "How many people are returned from the UK in total?",
+        answer: `${fmtInt(removed)} in ${window}, counting enforced returns (${fmtInt(enforced.value)}) and voluntary returns (${fmtInt(voluntary.value)}), whether or not the person had claimed asylum. The Home Office reports a further ${fmtInt(port.value)} port returns separately: people refused entry on arrival who then left.`
       },
       {
         question: "How many failed asylum seekers are deported?",
         answer: settled
-          ? `Of main applicants who claimed asylum in ${settled.claimYear} and were refused or withdrew, ${settled.returnRatePct}% had been returned by the latest data, ${fmtInt(settled.returnsCount)} people; later claim years are still too recent for most of their returns to have happened, and the yearly returns total is not split by asylum.`
-          : "The Home Office's yearly returns total is not split by asylum, and no claim year in the outcome analysis is yet old enough to give a settled rate."
+          ? `Among main applicants who claimed asylum in ${settled.claimYear}, the Home Office had recorded ${fmtInt(settled.returnsCount)} returns by its latest outcome data: ${fmtInt(settled.enforcedReturns)} enforced and ${fmtInt(settled.voluntaryReturns)} voluntary. That is equal to ${settled.returnRatePct}% of the ${fmtInt(settled.returnableOutcomeCount)} claims from that year that ended in refusal or withdrawal. Later claim years are too recent for most of their returns to have happened.`
+          : "No claim year in the Home Office's outcome analysis is yet old enough to give a settled figure."
       }
     ],
     sources: [
+      { label: asylum.source, url: asylum.url },
       { label: "Home Office, immigration system statistics: returns from the UK (Ret_D01)", url },
-      { label: "Home Office, immigration system statistics: outcome analysis of asylum claims", url: sourceUrl("asylum_outcome_analysis") }
+      { label: "Home Office, immigration system statistics: outcome analysis of asylum claims (Asy_D04)", url: sourceUrl("asylum_outcome_analysis") }
     ],
     keyFigures: [
-      { label: `All returns, ${window}`, value: fmtInt(total.value) },
-      { label: "Enforced returns", value: fmtInt(enforced.value) },
-      { label: "Voluntary returns", value: fmtInt(voluntary.value) },
-      { label: "Refused entry at port and departed", value: fmtInt(refused.value) },
+      { label: "Asylum-related returns", value: fmtInt(asylum.value), note: asylum.appliesTo },
+      { label: "of which enforced", value: fmtInt(asylum.enforced), note: asylum.appliesTo },
+      { label: "of which voluntary", value: fmtInt(asylum.voluntary), note: asylum.appliesTo },
+      { label: "All enforced and voluntary returns", value: fmtInt(removed), note: window },
+      { label: "Port returns, reported separately", value: fmtInt(port.value), note: window },
       { label: `Enforced returns, highest year since ${RETURNS_COMPARABLE_FROM}`, value: fmtInt(enforcedPeak.value), note: enforcedPeak.year }
     ],
     chart: {
-      title: "Returns from the UK, by calendar year",
-      description: `All returns: enforced, voluntary and refused entry at a port, ${years[0].year} to ${lastYear.year}. Complete years only. Years before ${RETURNS_COMPARABLE_FROM} are left out because the Home Office says they are counted differently.`,
-      points: years.map((row) => ({ label: row.year, value: row.value })),
+      title: "Enforced and voluntary returns from the UK, by calendar year",
+      description: `All enforced and voluntary returns, asylum-related or not, ${years[0].year} to ${lastYear.year}. Port returns are not included. Complete years only. Years before ${RETURNS_COMPARABLE_FROM} are left out because the Home Office says they are not directly comparable.`,
+      points: years.map((row) => ({ label: row.year, value: row.removed })),
       source: "Home Office, Ret_D01",
       sourceUrl: url
     },
     table: {
       title: "Returns by type and year",
-      caption: `Returns from the UK in each calendar year, ${years[0].year} to ${lastYear.year}, by the Home Office's three return types.`,
-      columns: ["Year", "Enforced", "Voluntary", "Refused entry and departed", "All returns"],
-      rows: [...years].reverse().map((row) => [
-        row.year,
-        fmtInt(must(enforcedYears.get(row.year), `enforced ${row.year}`)),
-        fmtInt(must(voluntaryYears.get(row.year), `voluntary ${row.year}`)),
-        fmtInt(must(refusedYears.get(row.year), `refused entry ${row.year}`)),
-        fmtInt(row.value)
-      ]),
+      caption: `Returns from the UK in each calendar year, ${years[0].year} to ${lastYear.year}, asylum-related or not. Port returns are shown beside the enforced and voluntary total, not added to it.`,
+      columns: ["Year", "Enforced", "Voluntary", "Enforced and voluntary", "Port returns"],
+      rows: [...years].reverse().map((row) => [row.year, fmtInt(row.enforced), fmtInt(row.voluntary), fmtInt(row.removed), fmtInt(row.port)]),
       source: "Home Office, immigration system statistics, Ret_D01",
       sourceUrl: url
     },
     basis: [
-      `The count is people returned from the UK, of every nationality and immigration status: people refused asylum, people who overstayed a visa, foreign national offenders and people refused entry at a port. The Home Office publishes asylum-related returns in a separate table that this site does not yet carry, so the total here should not be read as a count of asylum seekers. Figures quoted without people refused entry at a port are lower: enforced and voluntary returns together came to ${fmtInt(enforced.value + voluntary.value)} in ${window}.`,
-      "Enforced returns are removals the Home Office carries out, from detention or otherwise. Voluntary returns include people who leave with the department's help and people whose departure it later verifies. People who leave without telling the Home Office are not counted, and the department revised the series in November 2020 to show more voluntary and fewer enforced returns than it had published before."
+      "Asylum-related returns are returns where there had been an asylum claim or further submission at some stage before the return. The Home Office says this covers people whose claims were withdrawn or refused and whose appeal rights are exhausted, people returned under third-country provisions, and a small number who were granted protection but removed for other reasons. The figure counts enforced and voluntary returns; asylum-related port returns are left out, as in the Home Office's own headline.",
+      "These are counts of returns, not of people: someone returned more than once in the period is counted each time. The latest seven quarters are provisional, and voluntary returns are revised upwards over time, because some people leave without telling the Home Office and are only counted later, when their departure is found in passenger data. In November 2020 the department revised the whole series, which now shows more voluntary and fewer enforced returns than it had published before.",
+      "The chart and table cover all enforced and voluntary returns, of every nationality and immigration status, because the asylum-related series is not yet in this site's data: people refused asylum, people who overstayed a visa and foreign national offenders are all in them. Port returns are people refused entry on arrival who then left; the Home Office reports them separately, so they are shown beside the total and never added to it."
     ],
     questions: [
       {
         question: "Are returns going up or down?",
-        answer: `${fmtInt(total.value)} people were returned in ${window}. In whole calendar years the total was ${fmtInt(lastYear.value)} in ${lastYear.year}; enforced returns were highest in ${enforcedPeak.year}, at ${fmtInt(enforcedPeak.value)}, in the years counted the same way since ${RETURNS_COMPARABLE_FROM}.`
+        answer: `There were ${fmtInt(removed)} enforced and voluntary returns in ${window}, and ${fmtInt(lastYear.removed)} in the calendar year ${lastYear.year}; the table above gives every year since ${RETURNS_COMPARABLE_FROM}. Enforced returns were highest in ${enforcedPeak.year}, at ${fmtInt(enforcedPeak.value)}, in the years counted the same way since ${RETURNS_COMPARABLE_FROM}.`
       },
       {
-        question: "Does the returns figure include small boat arrivals?",
-        answer: "It includes anyone returned, however they arrived, but the main returns table does not record how a person entered the UK, so it cannot say how many of those returned came by small boat."
+        question: "Do the returns figures include small boat arrivals?",
+        answer: "Yes, where they have been returned. The Home Office publishes returns of people who arrived by small boat in a separate table, which this site does not yet carry."
       },
       {
         question: "What happens to people whose asylum claim is refused?",

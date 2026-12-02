@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { ASYLUM_RELATED_RETURNS } from "../src/lib/official-figures";
 import { getExplainer, getExplainers } from "../src/lib/explainers";
 import { calendarYearTotals, latestFourQuarters, smallBoatsLastSevenDays } from "../src/lib/explainers/series";
 import { fmtInt, grantRateSeries } from "../src/lib/headline-figures";
@@ -71,27 +72,48 @@ describe("how many asylum seekers are in the UK", () => {
 describe("returns and deportation", () => {
   const explainer = must(getExplainer("how-many-asylum-seekers-are-deported-from-the-uk"), "returns explainer");
   const series = dynamics.postDecisionPath.returns.series as Record<string, RouteSeriesPoint[]>;
+  const enforced = latestFourQuarters(series.enforced)!;
+  const voluntary = latestFourQuarters(series.voluntary)!;
+  const port = latestFourQuarters(series.refusedEntryDeparted)!;
+  const removed = enforced.value + voluntary.value;
+  const text = [explainer.answer, ...(explainer.leadQuestions ?? []).map((item) => item.answer)].join(" ");
 
-  it("publishes all returns for the latest four quarters, and the three types add up to it", () => {
-    const total = latestFourQuarters(series.total)!;
-    const parts = ["enforced", "voluntary", "refusedEntryDeparted"].map((key) => latestFourQuarters(series[key])!.value);
-    expect(parts.reduce((a, b) => a + b, 0)).toBe(total.value);
-    expect(explainer.figure).toBe(fmtInt(total.value));
+  it("never publishes enforced, voluntary and port returns as one total", () => {
+    const all = [text, ...explainer.basis, ...(explainer.keyFigures ?? []).map((item) => item.value)].join(" ");
+    expect(all).toContain(fmtInt(removed));
+    expect(all).toContain(fmtInt(port.value));
+    expect(all).not.toContain(fmtInt(removed + port.value));
+    expect(explainer.figure).not.toBe(fmtInt(removed + port.value));
   });
 
-  it("uses both the searched word and the Home Office's, and says the total is not asylum-only", () => {
-    const text = [explainer.answer, ...(explainer.leadQuestions ?? []).map((item) => item.answer)].join(" ");
+  it("holds an asylum-related figure that fits inside the all-returns figures for the same period", () => {
+    expect(ASYLUM_RELATED_RETURNS.enforced + ASYLUM_RELATED_RETURNS.voluntary).toBe(ASYLUM_RELATED_RETURNS.value);
+    if (ASYLUM_RELATED_RETURNS.periodEnd === enforced.periodEnd) {
+      expect(ASYLUM_RELATED_RETURNS.enforced).toBeLessThanOrEqual(enforced.value);
+      expect(ASYLUM_RELATED_RETURNS.voluntary).toBeLessThanOrEqual(voluntary.value);
+    }
+  });
+
+  it("leads with the asylum-related figure only while it describes the same period as the marts", () => {
+    const inStep = ASYLUM_RELATED_RETURNS.periodEnd === enforced.periodEnd;
+    expect(explainer.figure).toBe(fmtInt(inStep ? ASYLUM_RELATED_RETURNS.value : removed));
+    expect(explainer.answer).toContain(ASYLUM_RELATED_RETURNS.appliesTo);
+  });
+
+  it("uses both the searched word and the Home Office's, and counts returns, not people", () => {
     expect(text).toMatch(/deport/i);
     expect(text).toMatch(/return/i);
-    expect(explainer.answer).toMatch(/not only asylum seekers/);
+    expect(explainer.answer).not.toMatch(/people were returned/);
+    expect(explainer.basis.join(" ")).toMatch(/counts of returns, not of people/);
   });
 
-  it("charts only the years the Home Office counts the same way", () => {
+  it("charts only the years the Home Office counts the same way, with port returns apart", () => {
     expect(Number(explainer.chart!.points[0].label)).toBeGreaterThanOrEqual(2010);
-    for (const row of explainer.table!.rows) {
-      const [, enforced, voluntary, refused, total] = row.map((cell) => Number(cell.replace(/,/g, "")));
-      expect(enforced + voluntary + refused).toBe(total);
-    }
+    explainer.table!.rows.forEach((row, index) => {
+      const [, enforcedYear, voluntaryYear, both] = row.map((cell) => Number(cell.replace(/,/g, "")));
+      expect(enforcedYear + voluntaryYear).toBe(both);
+      expect(explainer.chart!.points.at(-1 - index)!.value).toBe(both);
+    });
   });
 });
 

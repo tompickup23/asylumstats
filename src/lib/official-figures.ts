@@ -192,6 +192,32 @@ export const SUPPORT_CHARGE = {
 };
 
 /**
+ * Asylum-related returns: the Home Office count of returns where there had been an asylum
+ * claim or further submission at some stage before the return. Enforced and voluntary
+ * only, as in the Home Office's own headline; port returns are left out.
+ *
+ * Read on 2 Dec 2026 from section 6 of the release chapter ("there were 13,039
+ * asylum-related returns") and checked against the detailed returns datasets, table
+ * Data_Ret_D05, summed for 2025 Q4 to 2026 Q3 (4,210 enforced and 8,829 voluntary).
+ *
+ * The series is not in the route marts, so this does NOT refresh itself. `periodEnd`
+ * lets a page tell when the quarterly marts have moved on, and stop leading with it.
+ * Replace with a mart series read from Data_Ret_D05 when the routes transform carries it.
+ */
+export const ASYLUM_RELATED_RETURNS = {
+  value: 13039,
+  enforced: 4210,
+  voluntary: 8829,
+  label: "Asylum-related returns from the UK, enforced and voluntary",
+  appliesTo: "the year ending September 2026",
+  periodEnd: "2026-09-30",
+  published: "2026-11-26",
+  source:
+    "Home Office, Immigration system statistics, year ending September 2026: How many people are returned from the UK?, section 6; detailed returns datasets, table Ret_D05",
+  url: "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026/how-many-people-are-returned-from-the-uk"
+};
+
+/**
  * UK-France returns agreement, 6 August 2025 to 30 June 2026.
  *
  * The extension ran to 1 October 2026 and was not renewed. Home Office written answer
