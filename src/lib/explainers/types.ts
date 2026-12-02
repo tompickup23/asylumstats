@@ -42,6 +42,16 @@ export interface ExplainerChart {
   runningTotal?: boolean;
 }
 
+/** A table of the series behind a chart, for readers who want the numbers themselves. */
+export interface ExplainerTable {
+  title: string;
+  caption: string;
+  columns: string[];
+  rows: string[][];
+  source: string;
+  sourceUrl: string;
+}
+
 export interface Explainer {
   slug: string;
   topic: ExplainerTopic;
@@ -84,7 +94,16 @@ export interface Explainer {
    * against last year to the same date. `chart` gives the longer view below it.
    */
   answerChart?: ExplainerChart;
+  /**
+   * The ways people type the same question ("per month", "this week", "in 2026"), each a
+   * heading with a one-sentence answer, drawn straight under the answer block. Every
+   * figure in them is computed from the same data as the answer, never typed.
+   */
+  leadQuestions?: Array<{ question: string; answer: string }>;
   chart?: ExplainerChart;
+  /** Further charts below the main one, such as a long annual series. */
+  moreCharts?: ExplainerChart[];
+  table?: ExplainerTable;
   /** Paragraphs on what the figure counts and what it leaves out. */
   basis: string[];
   questions: Array<{ question: string; answer: string }>;

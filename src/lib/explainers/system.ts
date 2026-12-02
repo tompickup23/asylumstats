@@ -17,6 +17,7 @@ import {
 } from "../headline-figures";
 import { SMALL_BOATS_COUNT_SCOPE } from "../official-figures";
 import type { Explainer } from "./types";
+import { calendarYearTotals, latestFourQuarters, peakOf, smallBoatsLastSevenDays } from "./series";
 
 const pct = (value: number, digits = 0) => `${value.toFixed(digits)}%`;
 
@@ -74,6 +75,13 @@ function howManyAsylumSeekers(): Explainer {
     .sort((a, b) => b.supportedAsylum - a.supportedAsylum)
     .slice(0, 10);
   const asAt = formatLongDate(last.periodEnd);
+  const claimsSeries = dynamics.flowSeries.claims;
+  const claimsYear = requirePoint(latestFourQuarters(claimsSeries), "claims, latest four quarters");
+  const claimsYears = calendarYearTotals(claimsSeries);
+  const claimsPeak = peakOf(claimsYears);
+  const lastClaimsYear = requirePoint(claimsYears.at(-1), "complete calendar years of claims");
+  const claimsUrl = sourceById("asylum_claims");
+  const year = requirePoint(last.periodEnd, "period end").slice(0, 4);
 
   return {
     slug: "how-many-asylum-seekers-are-in-the-uk",
@@ -90,7 +98,28 @@ function howManyAsylumSeekers(): Explainer {
       `Separately, ${fmtInt(latest.awaitingInitialDecision)} people were waiting for a first decision.`,
     asAt: requirePoint(last.periodEnd, "period end"),
     ...routeReleaseDates(),
-    sources: [{ label: "Home Office, immigration system statistics: asylum support (Asy_D11)", url: supportUrl }],
+    leadQuestions: [
+      {
+        question: `How many asylum seekers are in the UK in ${year}?`,
+        answer: `${fmtInt(last.value)} people were on asylum support at ${asAt}, the latest count the Home Office has published for ${year}.`
+      },
+      {
+        question: `How many people claimed asylum in the UK in ${claimsYear.label}?`,
+        answer:
+          `${fmtInt(claimsYear.value)} people claimed asylum in the UK in ${claimsYear.label}, main applicants and dependants. ` +
+          "Claims count people entering the system over a year, while support counts people housed or paid on one day, so the two figures measure different things and must not be added."
+      },
+      {
+        question: "How many asylum seekers has the UK had each year?",
+        answer:
+          `${fmtInt(lastClaimsYear.value)} people claimed asylum in ${lastClaimsYear.year}, the latest complete year; ` +
+          `the highest year since the series began in ${claimsYears[0].year} was ${claimsPeak.year}, with ${fmtInt(claimsPeak.value)}. Every year is in the chart and table below.`
+      }
+    ],
+    sources: [
+      { label: "Home Office, immigration system statistics: asylum support (Asy_D09)", url: supportUrl },
+      { label: "Home Office, immigration system statistics: asylum claims (Asy_D01)", url: claimsUrl }
+    ],
     keyFigures: [
       ...breakdown.map((row) => ({ label: row.label, value: fmtInt(row.value) })),
       { label: "Peak", value: fmtInt(peak.value), note: formatLongDate(peak.periodEnd) }
@@ -99,12 +128,30 @@ function howManyAsylumSeekers(): Explainer {
       title: "People on asylum support, quarter end",
       description: `From ${supportSeries[0].periodLabel} to ${last.periodLabel}. A stock at each quarter end, not a count of arrivals.`,
       points: supportSeries.map((point) => ({ label: point.periodLabel, value: point.value })),
-      source: "Home Office, Asy_D11",
+      source: "Home Office, Asy_D09",
       sourceUrl: supportUrl
+    },
+    moreCharts: [
+      {
+        title: "People claiming asylum in the UK, by calendar year",
+        description: `Main applicants and dependants, ${claimsYears[0].year} to ${lastClaimsYear.year}. Complete years only: ${Number(lastClaimsYear.year) + 1} is not plotted because it is not finished. A count of claims made in each year, not of people in the UK.`,
+        points: claimsYears.map((point) => ({ label: point.year, value: point.value })),
+        source: "Home Office, Asy_D01",
+        sourceUrl: claimsUrl
+      }
+    ],
+    table: {
+      title: "Asylum claims by year",
+      caption: `People claiming asylum in the UK in each calendar year, main applicants and dependants, ${claimsYears[0].year} to ${lastClaimsYear.year}, summed from the Home Office's quarterly figures.`,
+      columns: ["Year", "People claiming asylum"],
+      rows: [...claimsYears].reverse().map((point) => [point.year, fmtInt(point.value)]),
+      source: "Home Office, immigration system statistics, Asy_D01",
+      sourceUrl: claimsUrl
     },
     basis: [
       "Asylum support is what the Home Office provides to people who have claimed asylum and would otherwise be destitute: a room, a weekly cash allowance, or both. It is a count of people at the end of each quarter, including children and other dependants.",
-      "It is not everyone in the asylum system. People who claim and support themselves are not in it, and people leave it when they are granted protection, refused and removed, or stop being eligible. The number waiting for a decision overlaps with it, so the two must not be added together."
+      "It is not everyone in the asylum system. People who claim and support themselves are not in it, and people leave it when they are granted protection, refused and removed, or stop being eligible. The number waiting for a decision overlaps with it, so the two must not be added together.",
+      "Claims are a different measure again: people who asked for asylum during a period, main applicants and dependants together, counted when they claim. A year's claims is a flow into the system, not a count of people in the UK, and many of the people who claimed in earlier years have since been granted, refused or have left."
     ],
     questions: [
       {
@@ -159,11 +206,17 @@ function waitingForADecision(): Explainer {
     figure: fmtInt(last.value),
     figureLabel: `waiting for a first decision, ${asAt}`,
     answer:
-      `${fmtInt(last.value)} people were waiting for an initial decision on an asylum claim at ${asAt}, ` +
+      `The asylum backlog stood at ${fmtInt(last.value)} people waiting for an initial decision on an asylum claim at ${asAt}, ` +
       `${direction(last.value, before.value)} than a year earlier and well below the peak of ${fmtInt(peak.value)} at ${formatLongDate(peak.periodEnd)}. ` +
       `In the latest quarter the Home Office made ${fmtInt(latest.initialDecisions)} initial decisions against ${fmtInt(latest.claims)} new claims.`,
     asAt: requirePoint(last.periodEnd, "period end"),
     ...routeReleaseDates(),
+    leadQuestions: [
+      {
+        question: "What is the asylum backlog?",
+        answer: `The asylum backlog is the number of people who have claimed asylum and are still waiting for the Home Office's first decision on their claim: ${fmtInt(last.value)} people, including dependants, at ${asAt}.`
+      }
+    ],
     sources: [{ label: "Home Office, immigration system statistics: claims awaiting a decision (Asy_D03)", url }],
     keyFigures: [
       { label: "Waiting for an initial decision", value: fmtInt(last.value), note: asAt },
@@ -225,6 +278,9 @@ function smallBoatCrossings(): Explainer {
     .replace(/, ([^,]*)$/, " and $1");
   const dayMonth = asAt.replace(/ \d{4}$/, "");
   const running = smallBoatsRunningTotals();
+  const sevenDays = smallBoatsLastSevenDays();
+  const sevenDaysText = `${fmtInt(sevenDays.arrivals)} ${sevenDays.arrivals === 1 ? "person" : "people"} in ${fmtInt(sevenDays.boats)} ${sevenDays.boats === 1 ? "boat" : "boats"}`;
+  const weekSpan = `${formatLongDate(sevenDays.from).replace(/ \d{4}$/, "")} to ${formatLongDate(sevenDays.to)}`;
   const shortDate = (iso: string) =>
     new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
@@ -241,9 +297,23 @@ function smallBoatCrossings(): Explainer {
     figureLabel: `small boat arrivals, 1 January to ${asAt}`,
     answer:
       `${fmtInt(boats.arrivals)} people crossed the Channel in small boats between 1 January and ${asAt}${changeText}. ` +
-      `The whole of ${lastFullYear[0]} saw ${fmtInt(lastFullYear[1])}. The Home Office publishes the count daily and updates the full series every Friday.`,
+      `In the last seven days of the series, ${weekSpan}, ${sevenDaysText} arrived. The whole of ${lastFullYear[0]} saw ${fmtInt(lastFullYear[1])}.`,
     asAt: boats.asAt,
     published: boats.published,
+    leadQuestions: [
+      {
+        question: "How many small boats crossed in the last seven days?",
+        answer: `${sevenDaysText} crossed the Channel in the seven days from ${weekSpan}, the latest days in the Home Office's published series, which it updates every Friday.`
+      },
+      {
+        question: "How many small boats have crossed this week?",
+        answer: `The latest complete week in the Home Office's series ended on ${formatLongDate(week.weekEnding)}, when ${fmtInt(week.arrivals)} people crossed in ${fmtInt(week.boats)} boats.`
+      },
+      {
+        question: "How many small boats have crossed by year?",
+        answer: `${fmtInt(lastFullYear[1])} people crossed in ${lastFullYear[0]}, the latest complete year, against a record ${fmtInt(peakValue)} in ${peakYear}; every year since ${years[0][0]} is in the chart below.`
+      }
+    ],
     sources: [
       { label: "Home Office, migrants detected crossing the English Channel in small boats", url: boats.sourceUrl },
       ...(yearEnding ? [{ label: "Home Office, immigration system statistics: irregular migration", url: yearEnding.sourceUrl }] : [])
@@ -296,7 +366,7 @@ function smallBoatCrossings(): Explainer {
       {
         question: "What share of irregular arrivals come by small boat?",
         answer: share
-          ? `${pct(share.value, 1)} of detected irregular entry in the ${share.period.toLowerCase()}, according to the Home Office. The rest are ${otherEntryMethods}.`
+          ? `${pct(share.value, 1)} of detected irregular entry in the ${share.period.replace(/^Year/, "year")}, according to the Home Office. The rest are ${otherEntryMethods}.`
           : "Most detected irregular entry is by small boat, according to the Home Office's irregular migration statistics."
       },
       {
@@ -321,6 +391,11 @@ function grantRate(): Explainer {
     "grant series end"
   );
   const previous = rate.previousPct;
+  const seriesPeak = peakOf(series);
+  const MONTHS: Record<string, string> = { Mar: "March", Jun: "June", Sep: "September", Dec: "December" };
+  /** "YE Sep 2022" -> "year ending September 2022". */
+  const yearEnding = (label: string) => label.replace(/^YE (\w{3}) /, (_, month: string) => `year ending ${MONTHS[month] ?? month} `);
+  const yearEndingMonth = formatLongDate(asAt).replace(/^\d+ /, "").replace(/ \d{4}$/, "");
 
   return {
     slug: "uk-asylum-grant-rate",
@@ -345,8 +420,8 @@ function grantRate(): Explainer {
       ...(previous !== null ? [{ label: "A year earlier", value: pct(previous, 1) }] : [])
     ],
     chart: {
-      title: "Grant rate at initial decision, year ending June",
-      description: "Main applicants granted as a share of grants and refusals. Withdrawals and administrative outcomes excluded.",
+      title: `Grant rate at initial decision, year ending ${yearEndingMonth}`,
+      description: `Main applicants granted as a share of grants and refusals, each point the four quarters to ${yearEndingMonth}, so the last point is the headline rate. Withdrawals and administrative outcomes excluded.`,
       points: series,
       valueSuffix: "%",
       source: "Home Office, Asy_D02",
@@ -357,6 +432,10 @@ function grantRate(): Explainer {
       "Different definitions give different numbers. Dividing by every decision, withdrawals included, gives a lower figure, and counting dependants changes it again. A rate quoted without its definition cannot be compared with another."
     ],
     questions: [
+      {
+        question: "How has the UK asylum grant rate changed over time?",
+        answer: `On this measure it peaked at ${pct(seriesPeak.value, 1)} in the ${yearEnding(seriesPeak.label)}, the highest point in a series that begins with the ${yearEnding(series[0].label)}, and it stood at ${pct(rate.pct, 1)} in the ${yearEnding(requirePoint(series.at(-1), "grant rate series").label)}.`
+      },
       {
         question: "What happens if an asylum claim is refused?",
         answer: "Most refused claimants can appeal to the First-tier Tribunal. Many do, and some of those appeals are allowed, so the final grant rate for a group of claims ends up higher than the initial one. That final rate takes years to settle, because appeals take more than a year to clear."

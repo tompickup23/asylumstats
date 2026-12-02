@@ -6,6 +6,7 @@ import ExplainerAnswer from "../../components/ExplainerAnswer.astro";
 import ExplainerScope from "../../components/ExplainerScope.astro";
 import ExplainerFigures from "../../components/ExplainerFigures.astro";
 import ExplainerRelated from "../../components/ExplainerRelated.astro";
+import ExplainerTable from "../../components/ExplainerTable.astro";
 import AskedAndAnswered from "../../components/AskedAndAnswered.astro";
 import TrendChart from "../../components/TrendChart.astro";
 import ShareButton from "../../components/ShareButton.astro";
@@ -25,7 +26,7 @@ const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
 const ogImage = `/og/explained/${explainer.slug}.png`;
 const crumbs = [{ label: "Explained", href: "/explained/" }, { label: explainer.question }];
 // The question as asked first (this year against last), then the longer view.
-const charts = [explainer.answerChart, explainer.chart].filter((chart) => chart !== undefined);
+const charts = [explainer.answerChart, explainer.chart, ...(explainer.moreCharts ?? [])].filter((chart) => chart !== undefined);
 ---
 
 <BaseLayout
@@ -55,6 +56,11 @@ const charts = [explainer.answerChart, explainer.chart].filter((chart) => chart 
     <p class="explainer-kicker">{TOPIC_LABELS[explainer.topic]}</p>
     <h1 class="explainer-question">{explainer.question}</h1>
     <ExplainerAnswer explainer={explainer} />
+    {explainer.leadQuestions && (
+      <div class="explainer-questions explainer-lead">
+        <AskedAndAnswered items={explainer.leadQuestions} label="The question as people ask it" id="as-asked" />
+      </div>
+    )}
     {explainer.scope && <ExplainerScope scope={explainer.scope} />}
 
     {charts.map((chart) => (
@@ -71,6 +77,8 @@ const charts = [explainer.answerChart, explainer.chart].filter((chart) => chart 
         showPeak={!chart.runningTotal}
       />
     ))}
+
+    {explainer.table && <ExplainerTable table={explainer.table} />}
 
     <section class="explainer-basis" aria-labelledby="what-it-counts">
       <h2 id="what-it-counts">What the figure counts</h2>
@@ -130,6 +138,9 @@ const charts = [explainer.answerChart, explainer.chart].filter((chart) => chart 
   .explainer-questions :global(.shell) {
     padding-left: 0;
     padding-right: 0;
+  }
+  .explainer-lead {
+    margin: 0 0 2rem;
   }
   .explainer-share {
     margin: 2rem 0 0;
