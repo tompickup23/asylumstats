@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T00:24:23.871Z",
+  "generatedAt": "2026-12-03T01:52:23.308Z",
   "datasetId": "regional_sources",
   "mediaUrl": "https://northwestrsmp.org.uk/wp-json/wp/v2/media?per_page=100&search=North%20West%20Public&_fields=id,date,date_gmt,title,mime_type,source_url,media_details",
   "pageUrl": "https://northwestrsmp.org.uk/wp-json/wp/v2/pages?slug=data-and-insights&per_page=1&_fields=id,modified,slug,link,title,content",
@@ -21,37 +21,37 @@
       "fileName": "migration-yorkshire-statistics.html",
       "sourceUrl": "https://www.migrationyorkshire.org.uk/statistics",
       "sizeBytes": 105188,
-      "fileSha256": "acf3e85ad23e3c642be5f8709a37966e9393e51cb1b1df6f2c4428d145119352"
+      "fileSha256": "f3c86225f6c26188e57bacd3f9a14bd26e3608cdfb4407fabbf0cbd667be1a50"
     },
     {
       "fileName": "migration-yorkshire-refugee-dashboard.html",
       "sourceUrl": "https://www.migrationyorkshire.org.uk/statistics/refugee-and-asylum-seeker-dashboard",
       "sizeBytes": 101951,
-      "fileSha256": "60249f4942e4ae85f2166cec7586a9e1e2a2443475be35f0cf2b7d290cabfcc9"
+      "fileSha256": "2ffa438c62dc724ab195eac75e74c767c3c5ca8c36e78ba481611c6b1b74f520"
     },
     {
       "fileName": "migration-yorkshire-ukraine-dashboard.html",
       "sourceUrl": "https://www.migrationyorkshire.org.uk/statistics/ukraine-data-dashboard",
       "sizeBytes": 103926,
-      "fileSha256": "3689888a597b755a6b035a8f0f99ef88c4998d26859246301a78d74e4ee1bd52"
+      "fileSha256": "aca2369736d3df9530b58bf2d9b8f2aad736c489c90b1d9fd90de746fa495fad"
     },
     {
       "fileName": "migration-yorkshire-euss-dashboard.html",
       "sourceUrl": "https://www.migrationyorkshire.org.uk/statistics/european-union-settlement-scheme-dashboard",
       "sizeBytes": 100440,
-      "fileSha256": "ac8dff3a185c5ffd67e9b2c9ecacb26076da8ad8d8415365ee8ce02d7854b2a6"
+      "fileSha256": "5b320aa2230a63eea24846c6f4fe4e81105341ebd6e475f042630c85be5dcb80"
     },
     {
       "fileName": "nemp-data-page.html",
       "sourceUrl": "https://www.nemp.org.uk/data/",
-      "sizeBytes": 87290,
-      "fileSha256": "1e1faabfff02b409cfb3a469c96ce3f8fd749de15bd9a7e35ebba81e5ff72752"
+      "sizeBytes": 79253,
+      "fileSha256": "ea9d880dfe44a91adff9ce69160fcdbafde44827fa1f606ca3ffc2debce18e23"
     },
     {
       "fileName": "migration-observatory-local-data-guide.html",
       "sourceUrl": "https://migrationobservatory.ox.ac.uk/projects/local-data-guide/",
       "sizeBytes": 139616,
-      "fileSha256": "136dc43bd0501967eb742715be1f2f1a2c28dbbd1cea93d5c859b79c73e168f1"
+      "fileSha256": "dddbee4b82d3e67c788a8fac924e6bda9766b4051cc4d8d4e89bfa1522767a62"
     },
     {
       "fileName": "nwrsmp-workbook-2026-09-16.xlsx",
