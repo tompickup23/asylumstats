@@ -1,5 +1,29 @@
 [
   {
+    "date": "2026-12-02",
+    "title": "Place pages answer the questions people ask, and two new explainers",
+    "summary": "Place, county and region pages now open with the questions people ask about an area, each answered in one sentence from the Home Office figures: how many people are on asylum support, how many are in contingency accommodation, where they are housed, their share of the population, and the Afghan and Homes for Ukraine programmes. The Home Office publishes no list or number of hotels by council, so the hotels answer gives the count of people in contingency accommodation and says so; council pages no longer name hotel sites. Each council's own figures can be downloaded as a CSV from its page. Two explainers are new: how many people are returned from the UK, and which council has the most people on asylum support. The returns explainer leads with asylum-related returns and keeps port returns separate, because the Home Office does not publish the two as one total.",
+    "sourceUrl": "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026/how-many-people-are-returned-from-the-uk"
+  },
+  {
+    "date": "2026-11-27",
+    "title": "Year ending September 2026: the Home Office figures, and where support has moved",
+    "summary": "The site now carries the Home Office immigration system statistics for the year ending September 2026, published on 26 November. At 30 September 2026, 93,453 people were on asylum support, 13,185 of them in hotels, and 40,887 people were waiting for an initial decision. The grant rate at initial decision for main applicants was 38%, against 45% a year earlier. The figures went live a day after release, on 27 November, because two of the site's own tests held the scheduled refresh back; those tests now read their figures from the data. A new piece follows asylum support by region, built from 13 editions of the Home Office regional table: at 30 September 2026 support was 39% lower in London than a year earlier and 20% higher in Scotland. The North West finding moves to the September figures with a dated note of the old ones, and the pressure index and Blackpool findings are recomputed on the new figures.",
+    "sourceUrl": "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026/summary-of-latest-statistics"
+  },
+  {
+    "date": "2026-11-15",
+    "title": "Cited by: where news outlets have used this site's figures",
+    "summary": "A new page records news articles that quote figures from this site, by outlet and date, with the page each figure came from. The first entry is a Daily Express article of 7 November 2026 on asylum dispersal in Sunderland, which used three figures from the Sunderland page, with AOL's syndicated copy beside it. Each figure was checked against the Home Office local authority data for 30 June 2026 before it was listed.",
+    "sourceUrl": "https://asylumstats.co.uk/cited-by/"
+  },
+  {
+    "date": "2026-11-11",
+    "title": "A plainer design, and a rebuilt places finder",
+    "summary": "The design is flatter and easier to read: decorative gradients, blurred panels and heavy shadows are gone, figures are set in tabular numerals, and colour is kept for meaning. The places finder is rebuilt as one search box with a card for each area, and each place page now opens with a single band giving the latest count. No figure changed.",
+    "sourceUrl": "https://asylumstats.co.uk/places/"
+  },
+  {
     "date": "2026-10-25",
     "title": "New: homelessness and asylum housing on English place pages",
     "summary": "Each English place page now shows council homelessness figures beside the Home Office asylum count: households in temporary accommodation at 31 March 2026, children in them, and people estimated to be sleeping rough on one night in autumn 2025. It also shows how many households came to the council as homeless or threatened with homelessness in January to March 2026 because they had to leave Home Office asylum accommodation, and the council's net spending on homelessness in 2025 to 2026. Households and people are shown side by side with their units and dates, never divided into one another. Figures are read cell by cell from MHCLG's published tables and checked by a separate reader. Values a council did not submit, or MHCLG suppressed, are left blank. Scotland, Wales and Northern Ireland are not yet included.",
