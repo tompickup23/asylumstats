@@ -1,6 +1,6 @@
 {
   "datasetId": "regional_sources",
-  "generatedAt": "2026-12-04T07:38:23.189Z",
+  "generatedAt": "2026-12-04T08:57:18.365Z",
   "inputs": [
     {
       "path": "/home/runner/work/asylumstats/asylumstats/data/manual/regional-source-watch.csv",
@@ -16,7 +16,7 @@
     },
     {
       "path": "/home/runner/work/asylumstats/asylumstats/src/data/live/local-route-latest.json",
-      "fileSha256": "0104ba449b9030ff9516d2bed52b81d956260a0abdcbbdbb565f3a97d1e249d9"
+      "fileSha256": "22bd2a63d94fca326e597a6c87afb28a04de5085229eb015b759187b3cfb05c5"
     },
     {
       "path": "/home/runner/work/asylumstats/asylumstats/data/raw/regional_sources/migration-yorkshire-statistics.html",
@@ -36,7 +36,7 @@
     },
     {
       "path": "/home/runner/work/asylumstats/asylumstats/data/raw/regional_sources/nemp-data-page.html",
-      "fileSha256": "8fe1c5689eaf5470cb0670ac2422db649d75edc74b48c08f16cfdb341bea20e0"
+      "fileSha256": "ed119c620c9de772624c19a162ea9168244da266b124b96c60759c0254bffa7d"
     },
     {
       "path": "/home/runner/work/asylumstats/asylumstats/data/raw/regional_sources/migration-observatory-local-data-guide.html",
