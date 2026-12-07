@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T19:41:37.078Z",
+  "generated_at": "2026-12-07T21:36:57.143Z",
   "dataset_id": "hotel_entities",
   "source_files": [
     {
@@ -30,7 +30,7 @@
     {
       "name": "archiveLeads",
       "path": "data/raw/hotel_entities/archive-hotel-leads.json",
-      "sha256": "7bfe9207f90e9a6dadcabc74b3febef341db610ceedaed738008acb420a6d983"
+      "sha256": "e2dbdda982d1fcc3c143e32abb82d92bdfc4b2bcffdc596e13455eecaee13b98"
     },
     {
       "name": "asylumFinance",
