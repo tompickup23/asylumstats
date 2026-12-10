@@ -1,0 +1,111 @@
+---
+/**
+ * One league table: every row server-rendered in its default order, readable with no
+ * script. src/scripts/league-table.ts adds sort, region filter, search and a CSV of the
+ * current view. Rows arrive ranked and ordered from src/lib/league-tables; nothing here
+ * sorts, clamps or drops a value. Null is drawn "Not published" (or the column's own
+ * nullLabel), never zero. The source is required, and is the table's caption.
+ */
+import type { LeagueColumn, LeagueRow, LeagueSource } from "../lib/league-tables";
+import { formatCell, sourceLine } from "../lib/league-tables";
+import "../styles/league-table.css";
+
+interface Props {
+  id: string;
+  title: string;
+  columns: LeagueColumn[];
+  rows: LeagueRow[];
+  source: LeagueSource;
+  defaultSort: { key: string; direction: "ascending" | "descending" };
+  csvName: string;
+}
+
+const { id, title, columns, rows, source, defaultSort, csvName } = Astro.props;
+const caption = `${title}. Source: ${sourceLine(source)}.`;
+const regions = [...new Set(rows.map((row) => row.regionName))].sort((a, b) => a.localeCompare(b));
+// Bar length is the value over the column's largest value: a drawing scale, not a filter.
+const barColumn = columns.find((column) => column.bar);
+const barMax = barColumn ? Math.max(0, ...rows.map((row) => Number(row.cells[barColumn.key] ?? 0))) : 0;
+const barWidth = (value: unknown) =>
+  typeof value === "number" && barMax > 0 ? (value / barMax).toFixed(4) : "0";
+// The overall rank sits beside the council; every other column follows in registry order.
+const firstRank = columns.find((column) => column.key === "rank");
+const rest = columns.filter((column) => column !== firstRank);
+const ariaSort = (key: string) => (key === defaultSort.key ? defaultSort.direction : "none");
+const textColumns = [
+  { key: "region", label: "Region", value: (row: LeagueRow) => row.regionName },
+  { key: "country", label: "Country", value: (row: LeagueRow) => row.countryName }
+];
+---
+
+<div class="lt" id={id} data-league-table data-csv-name={csvName} data-source={sourceLine(source)}>
+  <div class="lt-controls" data-lt-controls hidden>
+    <label class="lt-field">
+      <span>Find a council</span>
+      <input type="search" data-lt-search autocomplete="off" />
+    </label>
+    <label class="lt-field">
+      <span>Region</span>
+      <select data-lt-region>
+        <option value="">All regions and nations</option>
+        {regions.map((region) => <option value={region}>{region}</option>)}
+      </select>
+    </label>
+    <button type="button" class="lt-download" data-lt-csv>Download this view as CSV</button>
+    <p class="lt-count" data-lt-count aria-live="polite">Showing {rows.length.toLocaleString("en-GB")} of {rows.length.toLocaleString("en-GB")} councils</p>
+  </div>
+  <div class="lt-scroll" role="region" aria-labelledby={`${id}-caption`} tabindex="0">
+    <table class="lt-table">
+      <caption id={`${id}-caption`}><span class="lt-caption-text">{caption}</span></caption>
+      <thead>
+        <tr>
+          <th scope="col" class="lt-council" data-kind="text" data-label="Council" aria-sort="none">
+            <button type="button">Council</button>
+          </th>
+          {firstRank && (
+            <th scope="col" class="lt-num" data-kind="rank" data-label={firstRank.label} aria-sort="none">
+              <button type="button">{firstRank.label}</button>
+            </th>
+          )}
+          {textColumns.map((column) => (
+            <th scope="col" class="lt-text lt-secondary" data-kind="text" data-label={column.label} aria-sort="none">
+              <button type="button">{column.label}</button>
+            </th>
+          ))}
+          {rest.map((column) => (
+            <th scope="col" class:list={["lt-num", { "lt-secondary": column.secondary }]} data-kind={column.kind} data-label={column.label} aria-sort={ariaSort(column.key)}>
+              <button type="button">{column.label}</button>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+            <tr data-region={row.regionName} data-code={row.areaCode} data-search={`${row.displayName} ${row.areaName}`.toLowerCase()}>
+              <th scope="row" class="lt-council"><a href={row.href}>{row.displayName}</a></th>
+              {firstRank && (
+                <td class="lt-num lt-rank" data-label={firstRank.label} data-value={row.cells[firstRank.key] ?? ""}>
+                  {formatCell(firstRank, row.cells[firstRank.key])}
+                </td>
+              )}
+              {textColumns.map((column) => <td class="lt-text lt-secondary" data-label={column.label}>{column.value(row)}</td>)}
+              {rest.map((column) => {
+                const value = row.cells[column.key];
+                return (
+                  <td class:list={["lt-num", { "lt-secondary": column.secondary, "lt-null": value === null, "lt-main": column.bar }]} data-label={column.label} data-value={value ?? ""}>
+                    {column.bar && <span class="lt-bar" style={`--lt-w: ${barWidth(value)}`} aria-hidden="true"></span>}
+                    <span class="lt-val">{formatCell(column, value)}</span>
+                  </td>
+                );
+              })}
+            </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <button type="button" class="lt-more" data-lt-more hidden>Show all {rows.length.toLocaleString("en-GB")} councils</button>
+</div>
+
+<script>
+  import "../scripts/league-table";
+</script>

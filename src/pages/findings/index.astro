@@ -35,7 +35,10 @@ const questions = getExplainers();
   <section class="research-section shell" id="questions" aria-labelledby="questions-title">
     <div class="research-label-row">
       <h2 id="questions-title" class="research-label">Questions answered</h2>
-      <a href="/explained/" class="research-more">All questions &rarr;</a>
+      <span class="research-more-links">
+        <a href="/tables/" class="research-more">League tables &rarr;</a>
+        <a href="/explained/" class="research-more">All questions &rarr;</a>
+      </span>
     </div>
     <div class="research-grid research-grid--questions">
       {questions.map((explainer) => <QuestionCard explainer={explainer} />)}
@@ -97,6 +100,11 @@ const questions = getExplainers();
     letter-spacing: 0.1em;
     color: var(--text-muted);
     margin: 0 0 1rem;
+  }
+  .research-more-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
   }
   .research-more {
     font-size: 0.85rem;

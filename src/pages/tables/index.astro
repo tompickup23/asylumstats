@@ -1,0 +1,131 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { getLeagueTables, sourceLine, tablePath, TABLES_HUB } from "../../lib/league-tables";
+import { SITE_URL, buildAbsoluteUrl, breadcrumbListNode } from "../../lib/site";
+
+const tables = getLeagueTables();
+const crumbs = [{ label: "League tables" }];
+const source = tables[0].source;
+---
+
+<BaseLayout
+  title={TABLES_HUB.title}
+  brandTitle={false}
+  description={TABLES_HUB.description}
+  image="/og/tables.png"
+  structuredData={[
+    breadcrumbListNode(crumbs, buildAbsoluteUrl(Astro.url.pathname)),
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: TABLES_HUB.heading,
+      itemListElement: tables.map((table, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: `${SITE_URL}${tablePath(table.slug)}`,
+        name: table.title
+      }))
+    }
+  ]}
+>
+  <Breadcrumbs items={crumbs} />
+  <section class="shell tables-head">
+    <h1>{TABLES_HUB.heading}</h1>
+    <p>
+      Every council in the Home Office's local authority table, in one list per measure, each
+      council linked to its own page. The tables are built from the latest edition and rewrite
+      themselves when the next one is published.
+    </p>
+    <p class="tables-source">Source: {sourceLine(source)}.</p>
+  </section>
+
+  <section class="shell tables-grid" aria-label="League tables">
+    {tables.map((table) => (
+      <a class="tables-card" href={tablePath(table.slug)}>
+        <span class="tables-card-title">{table.title}</span>
+        <span class="tables-card-figure">{table.figure}</span>
+        <span class="tables-card-label">{table.figureLabel}</span>
+        <span class="tables-card-summary">{table.summary}</span>
+        <span class="tables-card-cta">Open the table &rarr;</span>
+      </a>
+    ))}
+  </section>
+
+  <section class="shell tables-foot">
+    <p>
+      Looking for one council? <a href="/places/">Look up any local authority</a>. For the questions
+      behind these numbers, <a href="/explained/">see the questions answered</a> or{" "}
+      <a href="/findings/">read the research</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .tables-head {
+    padding-top: 2.5rem;
+  }
+  .tables-head h1 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    margin: 0;
+  }
+  .tables-head p {
+    max-width: 640px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .tables-source {
+    font-size: 0.85rem;
+  }
+  .tables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .tables-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    color: inherit;
+    text-decoration: none;
+  }
+  .tables-card:hover,
+  .tables-card:focus-visible {
+    border-color: var(--accent);
+  }
+  .tables-card-title {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+  }
+  .tables-card-figure {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .tables-card-label,
+  .tables-card-summary {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .tables-card-cta {
+    margin-top: auto;
+    padding-top: 0.4rem;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .tables-foot {
+    margin: 2.5rem auto 3rem;
+  }
+  .tables-foot a {
+    color: var(--accent);
+  }
+</style>

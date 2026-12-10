@@ -21,6 +21,7 @@ import { loadRouteDashboard, loadLocalRouteLatest } from "../route-data";
 import { getPublicPlaceAreas, slugifyAreaName } from "../site";
 import { loadAsylumCostReconciliation } from "../ho-spend";
 import { getExplainers } from "../explainers";
+import { getLeagueTables } from "../league-tables";
 
 import { getAllAreaCosts, areaCostCard, AREA_COST_DATES, formatCostDate } from "../area-cost";
 
@@ -200,6 +201,13 @@ export const getStaticPaths: GetStaticPaths = async () => {
       verdict: "info"
     },
     {
+      slug: "tables",
+      title: "Council league tables, from Home Office data",
+      stat: getLeagueTables()[0].rows.length.toLocaleString(),
+      statLabel: "Councils in the Home Office local authority table",
+      verdict: "info"
+    },
+    {
       slug: "findings",
       title: "Findings, each one checked against source",
       stat: findings.filter((f) => !f.data.superseded_by).length.toLocaleString(),
@@ -220,9 +228,16 @@ export const getStaticPaths: GetStaticPaths = async () => {
     ];
   });
 
+  // One card per league table, carrying the figure its answer leads with.
+  const tablePaths = getLeagueTables().map((table) => ({
+    params: { slug: `tables/${table.slug}` },
+    props: { title: table.title, stat: table.figure, statLabel: table.figureLabel, verdict: "info", size: "og" }
+  }));
+
   return [
     ...sectionPaths,
     ...explainerPaths,
+    ...tablePaths,
     {
       params: { slug: "home" },
       props: {

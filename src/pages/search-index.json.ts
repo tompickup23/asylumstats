@@ -2,6 +2,7 @@ import type { APIRoute } from "astro";
 import { getPublicSearchEntries } from "../lib/site-search";
 import { getCollection } from "astro:content";
 import { explainerPath, getExplainers } from "../lib/explainers";
+import { getLeagueTables, tablePath } from "../lib/league-tables";
 
 export const prerender = true;
 
@@ -32,7 +33,18 @@ export const GET: APIRoute = async () => {
     searchText: `${e.question} ${e.figure} ${e.figureLabel} ${e.answer} explained question`.toLowerCase()
   }));
 
-  return new Response(JSON.stringify([...entries, ...explainerEntries, ...findingEntries]), {
+  // League tables are "page" entries too, for the same reason.
+  const tableEntries = getLeagueTables().map((t) => ({
+    href: tablePath(t.slug),
+    title: t.title,
+    kind: "page" as const,
+    kicker: "League table",
+    description: t.answer,
+    priority: 95,
+    searchText: `${t.title} ${t.seoTitle} ${t.summary} league table ranking councils`.toLowerCase()
+  }));
+
+  return new Response(JSON.stringify([...entries, ...explainerEntries, ...tableEntries, ...findingEntries]), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "public, max-age=3600"

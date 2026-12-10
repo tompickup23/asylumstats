@@ -1,0 +1,115 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import LeagueTable from "../../components/LeagueTable.astro";
+import LeagueTableNotes from "../../components/LeagueTableNotes.astro";
+import { getLeagueTable, getLeagueTables, tablePath, type LeagueTable as Table } from "../../lib/league-tables";
+import { leagueStructuredData } from "../../lib/league-tables/page";
+import { buildAbsoluteUrl, breadcrumbListNode } from "../../lib/site";
+
+export function getStaticPaths() {
+  return getLeagueTables().map((table) => ({ params: { slug: table.slug }, props: { table } }));
+}
+
+interface Props {
+  table: Table;
+}
+
+const { table } = Astro.props;
+const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
+const crumbs = [{ label: "League tables", href: "/tables/" }, { label: table.title }];
+const related = table.related.map((slug) => getLeagueTable(slug)).filter((t) => t !== undefined);
+---
+
+<BaseLayout
+  title={table.seoTitle}
+  brandTitle={false}
+  description={table.seoDescription}
+  image={`/og/tables/${table.slug}.png`}
+  structuredData={[breadcrumbListNode(crumbs, pageUrl), ...leagueStructuredData(table)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <article class="league shell">
+    <p class="league-kicker">League table</p>
+    <h1 class="league-title">{table.title}</h1>
+    <p class="league-answer">{table.answer}</p>
+
+    <LeagueTable
+      id={`table-${table.slug}`}
+      title={table.title}
+      columns={table.columns}
+      rows={table.rows}
+      source={table.source}
+      defaultSort={table.defaultSort}
+      csvName={table.slug}
+    />
+    <p class="league-hint">
+      Each council links to its own page. On a phone some columns are left out of each card; the{" "}
+      <a href={table.csvPath} download>full CSV</a> has them all.
+    </p>
+
+    <LeagueTableNotes table={table} canonicalUrl={pageUrl} />
+
+    <nav class="league-related" aria-labelledby="league-related-title">
+      <h2 id="league-related-title">Related tables</h2>
+      <ul>
+        {related.map((other) => (
+          <li><a href={tablePath(other.slug)}>{other.title}</a>: {other.summary}</li>
+        ))}
+        <li><a href="/tables/">All league tables</a></li>
+        <li><a href="/places/">Look up any council</a></li>
+      </ul>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .league {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+  }
+  .league-kicker {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 0 0.5rem;
+  }
+  .league-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 4.2vw, 2.3rem);
+    line-height: 1.15;
+    margin: 0;
+    max-width: 30ch;
+  }
+  .league-answer {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 68ch;
+    margin: 1rem 0 0;
+  }
+  .league-hint {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0.5rem 0 0;
+  }
+  .league-hint a,
+  .league-related a {
+    color: var(--accent);
+  }
+  .league-related h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    margin: 2rem 0 0.6rem;
+  }
+  .league-related li {
+    line-height: 1.6;
+    margin: 0 0 0.4rem;
+  }
+  .league :global(.place-cite) {
+    width: auto;
+    padding-left: 0;
+    padding-right: 0;
+  }
+</style>
