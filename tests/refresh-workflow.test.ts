@@ -42,3 +42,14 @@ describe("refresh job: a parked tribunal edition", () => {
     expect(gate).toContain('if [ "$TRIBUNALS_OUTCOME" = "failure" ]');
   });
 });
+
+describe("refresh job: area comparisons", () => {
+  it("rebuilds the comparisons mart after routes, without stopping the job", () => {
+    const comparisons = step("Build area comparisons");
+    expect(comparisons).toContain("npm run transform:comparisons");
+    expect(comparisons).toMatch(/continue-on-error: true\n/);
+    expect(workflow.indexOf("- name: Fetch and transform routes")).toBeLessThan(
+      workflow.indexOf("- name: Build area comparisons")
+    );
+  });
+});
