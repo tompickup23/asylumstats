@@ -1,0 +1,11 @@
+{
+  "note": "Home Office codes for authorities that the ONS lookup, HMRC and ukdemographics.co.uk key under another code. Barnsley and Sheffield are E08000016 and E08000019 in those, and the Home Office published them as E08000038 and E08000039 from the year ending June 2026 release. One copy, read by src/lib/ethnic-projections.ts (projectionCode) and scripts/transform/transform-area-comparisons.mjs, so the TypeScript and the transform cannot drift apart.",
+  "aliases": {
+    "E08000038": "E08000016",
+    "E08000039": "E08000019"
+  },
+  "names": {
+    "E08000038": "Barnsley",
+    "E08000039": "Sheffield"
+  }
+}

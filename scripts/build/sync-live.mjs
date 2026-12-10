@@ -41,7 +41,10 @@ const SYNCED = {
   "mhclg_homelessness/housing-pressure.json": "housing-pressure.json",
   "ho_spend/ho-asylum-entities.json": "ho-asylum-entities.json",
   "ho_spend/ho-asylum-by-year.json": "ho-asylum-by-year.json",
-  "ho_spend/asylum-cost-reconciliation.json": "asylum-cost-reconciliation.json"
+  "ho_spend/asylum-cost-reconciliation.json": "asylum-cost-reconciliation.json",
+  // Built by transform-area-comparisons.mjs after routes. Its own directory, because
+  // transform-routes empties data/marts/uk_routes/ on every run.
+  "area_comparisons/area-comparisons.json": "area-comparisons.json"
 };
 
 /**
