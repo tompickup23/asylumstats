@@ -41,7 +41,8 @@ const SYNCED = {
   "mhclg_homelessness/housing-pressure.json": "housing-pressure.json",
   "ho_spend/ho-asylum-entities.json": "ho-asylum-entities.json",
   "ho_spend/ho-asylum-by-year.json": "ho-asylum-by-year.json",
-  "ho_spend/asylum-cost-reconciliation.json": "asylum-cost-reconciliation.json"
+  "ho_spend/asylum-cost-reconciliation.json": "asylum-cost-reconciliation.json",
+  "home_office_rio/rio-employment.json": "rio-employment.json"
 };
 
 /**

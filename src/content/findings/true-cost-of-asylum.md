@@ -297,7 +297,7 @@ Each annual cohort of 55,000 grants creates a long-term fiscal liability. Using 
 
 Over a 30-year horizon, one year's cohort of 55,000 grants creates a cumulative fiscal liability of approximately **£2.8 billion** (undiscounted). Five years of grants at current rates = £14 billion in lifetime fiscal cost.
 
-These figures use the static fiscal model. The dynamic model (which accounts for children's future contributions) gives a more favourable picture: the Oxford Economics estimate suggests a £28,000 net benefit per migrant over a full lifetime. Which model you believe depends on assumptions about employment rates, fertility, and integration that are beyond the scope of this analysis.
+These figures use the static fiscal model. The dynamic model (which accounts for children's future contributions) gives a more favourable picture: the Oxford Economics estimate suggests a £28,000 net benefit per migrant over a full lifetime. Which model you believe depends on assumptions about employment rates, fertility, and integration that are beyond the scope of this analysis. The Home Office's measured employment rates for refugees, by years since their grant, are in [Do refugees work in the UK?](/explained/do-refugees-work-in-the-uk/).
 
 Source: Migration Observatory, "The Fiscal Impact of Immigration in the UK" (2024). Oxford Economics, "The Fiscal Impact of Immigration on the UK" (2018). OBR, "Impact of Migration on the Fiscal Forecast."
 
