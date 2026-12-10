@@ -78,6 +78,17 @@ jobs:
           echo "Tribunals parked: the site keeps $(node -p "require('./data/marts/moj_tribunals/tribunal-appeals.json').release.title")."
       - name: Fetch and transform routes
         run: npm run ingest:routes
+      # Area comparisons set each council's routes counts beside HMRC median income, so
+      # this must run after routes. It lives in data/marts/area_comparisons/ because the
+      # routes transform empties data/marts/uk_routes/. It stops, naming the councils, if a
+      # council has no income figure and no listed exception. continue-on-error so that
+      # stop does not cost the other datasets; the held mart then disagrees with the new
+      # routes counts, tests/area-comparisons.test.ts fails, and the refresh is parked.
+      # No GitHub event data is interpolated here.
+      - name: Build area comparisons
+        id: comparisons
+        continue-on-error: true
+        run: npm run transform:comparisons
       # Small boats was missing from this workflow entirely, which is why the site's most
       # newsworthy weekly figure could only ever go stale: the Home Office publishes it on
       # Fridays, this runs on Mondays, and nothing here fetched it. It sat seventeen days

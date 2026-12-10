@@ -41,6 +41,14 @@ const GUARDED_SOURCES = [
     why:
       "owns the year-to-date comparison the homepage card, the small boats explainer and its " +
       "social card all print. Use smallBoats()."
+  },
+  {
+    file: "area-comparisons.json",
+    helper: "src/lib/area-comparisons.ts",
+    why:
+      "owns the code resolver (Barnsley and Sheffield under either code) and the typed view " +
+      "of the income fifths, ranks and correlations. Use loadAreaComparisons, getIncomeFifths, " +
+      "getAreaComparison or rankOf."
   }
 ];
 
