@@ -38,6 +38,17 @@ export async function findAttachment(pageUrl, title, { fetchImpl = fetch } = {})
   };
 }
 
+/** The release date to bank: the announced one. Refuses to guess when none is recorded. */
+function releasedOn(target) {
+  if (!target.releaseTimestamp) {
+    throw new Error(
+      "releaseDay has no releaseTimestamp for this edition. Read the GOV.UK announcement and record it " +
+        "(announcement, statedDate, state, releaseTimestamp) before banking with --write."
+    );
+  }
+  return target.releaseTimestamp.slice(0, 10);
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const titleArg = args.includes("--title") ? args[args.indexOf("--title") + 1] : null;
@@ -84,7 +95,7 @@ async function main() {
     label: `Statutory homelessness: detailed local authority-level tables, ${target.periodLabel}`,
     sourceUrl: attachment.url,
     landing: target.publicationPage,
-    released: target.releaseTimestamp.slice(0, 10),
+    released: releasedOn(target),
     period: target.period,
     retrieved: new Date().toISOString().slice(0, 10),
     sizeBytes: body.length,

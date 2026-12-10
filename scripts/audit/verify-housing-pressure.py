@@ -33,17 +33,39 @@ HEADERS = {
     "TA1": (5, 0, {"C": "Households in TA Total [note 34]", "F": "Households in TA with children Total", "G": "Children in TA Total"}),
     "A2P": (5, 0, {"C": "Owed a prevention duty Total", "AO": "Required to leave accommodation provided by Home Office as asylum support"}),
     "A2R": (5, 0, {"C": "Owed a relief duty Total", "AO": "Required to leave accommodation provided by Home Office as asylum support"}),
+    # From April to June 2026 the totals and the asylum reason sit on _TOTAL sheets, with the
+    # reason retitled; the columns are written out here, not borrowed from the transform.
+    "A2P_TOTAL": (5, 0, {"C": "Owed a prevention duty Total", "V": "Required to leave accommodation following end of Home Office asylum support"}),
+    "A2R_TOTAL": (5, 0, {"C": "Owed a relief duty Total", "V": "Required to leave accommodation following end of Home Office asylum support"}),
     "Table_1_Total": (4, 0, {"T": "2025"}),
     "RO4_LA_Data_202526": (6, 1, {"DO": "TOTAL HOMELESSNESS - Net Current Expenditure (C7 = C3 - C6)"}),
 }
 # Sheet -> the manifest's releaseId for the file it sits in. File names are read from the
 # manifest, as the transform reads them, so a new H-CLIC quarter is checked against the
 # file that was banked rather than the one this script was written against.
-RELEASE_OF_SHEET = {"TA1": "hclic", "A2P": "hclic", "A2R": "hclic", "Table_1_Total": "rough_sleeping", "RO4_LA_Data_202526": "ro4"}
+RELEASE_OF_SHEET = {
+    "TA1": "hclic", "A2P": "hclic", "A2R": "hclic", "A2P_TOTAL": "hclic", "A2R_TOTAL": "hclic",
+    "Table_1_Total": "rough_sleeping", "RO4_LA_Data_202526": "ro4",
+}
 MANIFEST = json.loads((ROOT / "data/raw/manifests/mhclg_homelessness.json").read_text())
+
+
+def mart_cells(mart):
+    """Every cell reference in the mart, so only the sheets it actually cites are opened."""
+    for area in [*mart["areas"].values(), mart["england"]]:
+        for group in ("temporaryAccommodation", "duties"):
+            yield from (fig["cell"] for fig in area[group].values())
+        yield area["roughSleeping"]["cell"]
+        yield area["homelessnessNetSpend"]["cell"]
+
+
+CITED = {ref.split("!")[0] for ref in mart_cells(MART)}
+unknown = CITED - RELEASE_OF_SHEET.keys()
+if unknown:
+    sys.exit(f"verify-housing-pressure: the mart cites sheets this reader does not know: {sorted(unknown)}")
 FILES = {
-    sheet: next(f["file"] for f in MANIFEST["files"] if f["releaseId"] == release)
-    for sheet, release in RELEASE_OF_SHEET.items()
+    sheet: next(f["file"] for f in MANIFEST["files"] if f["releaseId"] == RELEASE_OF_SHEET[sheet])
+    for sheet in CITED
 }
 
 

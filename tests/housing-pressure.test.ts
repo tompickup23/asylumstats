@@ -25,7 +25,7 @@ describe("housing pressure mart", () => {
   it("keeps a source cell for every value and never publishes a null or an unpublished number", () => {
     for (const f of [...english.map(a => getHousingPressure(a.areaCode)!), HOUSING_ENGLAND]) {
       for (const [key, c] of cells(f)) {
-        expect(c.cell, key).toMatch(/^(TA1|A2P|A2R|Table_1_Total|RO4_LA_Data_202526)![A-Z]+\d+$/);
+        expect(c.cell, key).toMatch(/^(TA1|A2P|A2R|A2P_TOTAL|A2R_TOTAL|Table_1_Total|RO4_LA_Data_202526)![A-Z]+\d+$/);
         if (c.status === "published") expect(typeof c.value, key).toBe("number");
         else expect(c.value, key).toBeNull();
       }
@@ -36,8 +36,10 @@ describe("housing pressure mart", () => {
     const f = getHousingPressure("E07000117")!;
     expect(f.temporaryAccommodation.households.cell).toMatch(/^TA1!C/);
     expect(f.temporaryAccommodation.children.cell).toMatch(/^TA1!G/);
-    expect(f.duties.preventionLeavingAsylumSupport.cell).toMatch(/^A2P!AO/);
-    expect(f.duties.reliefLeavingAsylumSupport.cell).toMatch(/^A2R!AO/);
+    // Column AO of A2P and A2R to January to March 2026; column V of the _TOTAL sheets from
+    // April to June 2026, when MHCLG split the tables by tenure.
+    expect(f.duties.preventionLeavingAsylumSupport.cell).toMatch(/^(A2P!AO|A2P_TOTAL!V)\d+$/);
+    expect(f.duties.reliefLeavingAsylumSupport.cell).toMatch(/^(A2R!AO|A2R_TOTAL!V)\d+$/);
     expect(f.roughSleeping.cell).toMatch(/^Table_1_Total!T/);
     expect(f.homelessnessNetSpend.cell).toMatch(/^RO4_LA_Data_202526!DO/);
   });
