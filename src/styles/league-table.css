@@ -176,7 +176,27 @@
 
 /* Phone: each council becomes a card of label and value pairs. Secondary columns are
    left to the CSV and the council's own page, so a card stays a few lines long. */
+.lt-more {
+  display: none;
+}
+
 @media (max-width: 820px) {
+  .lt-folded .lt-table tbody tr:nth-child(n + 26) {
+    display: none;
+  }
+  .lt-more:not([hidden]) {
+    display: block;
+    width: 100%;
+    margin: 0.25rem 0 0.75rem;
+    padding: 0.7rem 1rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
   .lt-scroll {
     max-height: none;
     overflow: visible;

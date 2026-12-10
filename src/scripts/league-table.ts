@@ -59,6 +59,23 @@ function setUp(root: HTMLElement) {
     });
   });
 
+  // On a phone each row is a card, so the full list is very long. The script folds it to
+  // the first 25 until the reader asks for all of them or starts filtering. Without the
+  // script every row stays visible.
+  const more = root.querySelector<HTMLButtonElement>("[data-lt-more]");
+  let expanded = false;
+  function fold() {
+    const filtering = Boolean((search?.value ?? "").trim() || (region?.value ?? ""));
+    const folded = !expanded && !filtering && rows.length > 25;
+    root.classList.toggle("lt-folded", folded);
+    if (more) more.hidden = !folded;
+  }
+  more?.addEventListener("click", () => {
+    expanded = true;
+    fold();
+  });
+  fold();
+
   function filter() {
     const query = (search?.value ?? "").trim().toLowerCase();
     const wanted = region?.value ?? "";
@@ -68,6 +85,7 @@ function setUp(root: HTMLElement) {
       row.hidden = !visible;
       if (visible) shown += 1;
     }
+    fold();
     if (count) count.textContent = `Showing ${shown.toLocaleString("en-GB")} of ${rows.length.toLocaleString("en-GB")} councils`;
   }
   search?.addEventListener("input", filter);
