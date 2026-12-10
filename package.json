@@ -32,6 +32,8 @@
     "fetch:bordersecurity": "node scripts/fetch/fetch-border-security.mjs",
     "transform:bordersecurity": "node scripts/transform/transform-border-security.mjs",
     "transform:housing": "node scripts/transform/transform-housing-pressure.mjs",
+    "fetch:rio": "node scripts/fetch/fetch-rio.mjs",
+    "transform:rio": "node scripts/transform/transform-rio.mjs",
     "audit:housing": "uv run --no-project python -I scripts/audit/verify-housing-pressure.py",
     "audit:headlines": "uv run --no-project python -I scripts/audit/verify-headline-counts.py",
     "ingest:bordersecurity": "npm run fetch:bordersecurity && npm run transform:bordersecurity",
