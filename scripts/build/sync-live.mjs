@@ -44,7 +44,8 @@ const SYNCED = {
   "ho_spend/asylum-cost-reconciliation.json": "asylum-cost-reconciliation.json",
   // Built by transform-area-comparisons.mjs after routes. Its own directory, because
   // transform-routes empties data/marts/uk_routes/ on every run.
-  "area_comparisons/area-comparisons.json": "area-comparisons.json"
+  "area_comparisons/area-comparisons.json": "area-comparisons.json",
+  "home_office_rio/rio-employment.json": "rio-employment.json"
 };
 
 /**
