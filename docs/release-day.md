@@ -75,7 +75,7 @@ The refresh job does **not** fetch these. Since 4 November 2026 the H-CLIC file 
 node scripts/fetch/fetch-housing-release.mjs
 ```
 
-asks "Tables on homelessness" (`/government/statistical-data-sets/live-tables-on-homelessness`) for the attachment titled exactly "Detailed local authority level tables: April to June 2026". Not there, it stops and lists the latest titles on the page. There, it downloads the file and prints its SHA-256; `--write` also replaces the H-CLIC entry and `coverageEnd`. Then `npm run transform:housing` and `npm run audit:housing` (the independent Python reader, run with `uv`; it now reads file names from the manifest, where until 4 November it named the `202603` file and would have checked the old edition). Method and rules: `Asylumstats_Housing_Pressure_Design_2026-10-25.md` in Reports.
+asks "Tables on homelessness" (`/government/statistical-data-sets/live-tables-on-homelessness`) for the attachment titled exactly "Detailed local authority level tables: April to June 2026". Not there, it stops and lists the latest titles on the page. There, it downloads the file and prints its SHA-256; `--write` also replaces the H-CLIC entry and `coverageEnd`, and moves the entry it replaces to `hclic_previous` (its file stays banked), so the mart keeps one previous quarter for comparison. Then `npm run transform:housing` and `npm run audit:housing` (the independent Python reader, run with `uv`; it now reads file names from the manifest, where until 4 November it named the `202603` file and would have checked the old edition). Method and rules: `Asylumstats_Housing_Pressure_Design_2026-10-25.md` in Reports.
 
 What GOV.UK said on 4 November 2026 (Content API, 00:03 UTC):
 
