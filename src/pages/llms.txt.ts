@@ -12,6 +12,7 @@
 import type { APIRoute } from "astro";
 import { SITE_NAME, SITE_URL, buildAbsoluteUrl } from "../lib/site";
 import { explainerPath, getExplainers } from "../lib/explainers";
+import { getLeagueTables, tableCsvPath, tablePath } from "../lib/league-tables";
 
 export const prerender = true;
 
@@ -19,6 +20,7 @@ const link = (label: string, path: string, note: string) => `- [${label}](${buil
 
 function buildLlmsTxt(): string {
   const explainers = getExplainers();
+  const tables = getLeagueTables();
   return [
     `# ${SITE_NAME}`,
     "",
@@ -41,6 +43,11 @@ function buildLlmsTxt(): string {
     "",
     ...explainers.map((e) => link(e.question, explainerPath(e.slug), e.seoDescription)),
     "",
+    "## League tables",
+    "",
+    link("League tables", "/tables/", "every UK council in the Home Office local authority table, one list per measure."),
+    ...tables.map((t) => link(t.title, tablePath(t.slug), t.seoDescription)),
+    "",
     "## Method and sources",
     "",
     link("Methodology", "/methodology/", "how each figure is read, and the rules that keep different measures apart."),
@@ -51,6 +58,7 @@ function buildLlmsTxt(): string {
     "",
     link("figures.json", "/figures.json", "figures printed on the site, each with its page, value, basis and source."),
     link("local-authority-asylum-support.csv", "/data/local-authority-asylum-support.csv", "people on asylum support in each local authority by accommodation type, from the Home Office release, with rates per 10,000 people."),
+    ...tables.map((t) => link(`${t.slug}.csv`, tableCsvPath(t.slug), `the ${t.title.toLowerCase()} table as a file, in its default order.`)),
     link("area-cost.csv", "/data/area-cost.csv", "the cost model behind /cost/, one row per area."),
     link("area-cost-metadata.json", "/data/area-cost-metadata.json", "sources, notes and UK totals for area-cost.csv."),
     link("ho-asylum-entities.json", "/data/ho-asylum-entities.json", "organisations paid against an asylum classification in Home Office spending over £25,000."),

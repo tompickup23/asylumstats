@@ -5,6 +5,7 @@ import { ROUTES_RELEASE_DATE, newestDate } from "../lib/data-releases";
 import { parseCorrections } from "../lib/corrections-parse";
 import releases from "../data/site/releases.json";
 import { explainerPath, getExplainers } from "../lib/explainers";
+import { getLeagueTables, tablePath } from "../lib/league-tables";
 import { areaCostDateModified } from "../lib/area-cost-dataset";
 import { CITATIONS } from "../lib/citations";
 import {
@@ -45,12 +46,16 @@ export const GET: APIRoute = async () => {
   // per-record date rather than a build stamp: it comes from the fetch manifest, so it
   // only moves when the underlying data does. Pages built on data with no published
   // release date, and the editorial pages, are deliberately left without one.
+  const tablePaths = ["/tables/", ...getLeagueTables().map((table) => tablePath(table.slug))];
+  for (const path of tablePaths) if (!paths.includes(path)) paths.push(path);
   const routesChanged = routesReleaseDateTime(ROUTES_RELEASE_DATE);
   if (routesChanged) {
     const routeDriven = [
       "/places/", "/places/counties/", "/national/", "/regional/", "/compare/", "/routes/"
     ];
     for (const path of routeDriven) lastmod.set(path, routesChanged);
+    // The league tables are the same Reg_02 table, so they changed on the same day.
+    for (const path of tablePaths) lastmod.set(path, routesChanged);
     for (const area of getPublicPlaceAreas()) lastmod.set(buildPlacePath(area), routesChanged);
     for (const path of paths) {
       if (path.startsWith("/places/counties/") || path.startsWith("/places/regions/")) {

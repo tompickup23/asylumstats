@@ -1,0 +1,103 @@
+---
+/**
+ * Everything on a /tables/ page below the table: what each column counts, what the table
+ * leaves out, ranks and ties, the source and edition, the next release, the downloads
+ * and the cite line. Every sentence comes from the registry in src/lib/league-tables.
+ */
+import type { LeagueTable } from "../lib/league-tables";
+import { citeLine, nextReleaseLine, publishedYear, rankNotes } from "../lib/league-tables/page";
+import { formatFindingDate } from "../lib/finding-dates";
+import PlaceCite from "./PlaceCite.astro";
+
+interface Props {
+  table: LeagueTable;
+  canonicalUrl: string;
+}
+
+const { table, canonicalUrl } = Astro.props;
+const notes = rankNotes(table);
+const next = nextReleaseLine();
+const { source } = table;
+---
+
+<section class="lt-notes" aria-labelledby="lt-counts">
+  <h2 id="lt-counts">What the table counts</h2>
+  {table.counts.map((paragraph) => <p>{paragraph}</p>)}
+  <dl class="lt-columns">
+    {table.columns.map((column) => (
+      <div>
+        <dt>{column.label}</dt>
+        <dd>{column.counts}</dd>
+      </div>
+    ))}
+  </dl>
+
+  <h2>What it does not count</h2>
+  <ul>
+    {table.excludes.map((item) => <li>{item}</li>)}
+  </ul>
+
+  {notes.length > 0 && (
+    <>
+      <h2>Ranks, ties and gaps</h2>
+      <ul>
+        {notes.map((note) => <li>{note}</li>)}
+        <li>"Not published" means the Home Office printed no number for that council, which is not the same as zero.</li>
+      </ul>
+    </>
+  )}
+
+  <h2>Source and edition</h2>
+  <p>
+    {source.publisher}, <a href={source.releasePage}>{source.title}</a>, table {source.table}, as at
+    {" "}{formatFindingDate(source.asAt)}{source.published ? `, published ${formatFindingDate(source.published)}` : ""}.
+    Crown copyright, reused under the Open Government Licence v3.0.
+    {" "}<a href={source.url}>The Home Office file</a>.
+  </p>
+  {next && <p>{next}</p>}
+  <p>
+    <a href={table.csvPath} download>Download the whole table (CSV)</a>: every council, raw numbers, blank where the
+    Home Office printed none, with the source on each row.
+  </p>
+</section>
+
+<PlaceCite
+  sentence={table.answer.split(/(?<=\.)\s/)[0]}
+  source={citeLine(table)}
+  pageTitle={table.title}
+  canonicalUrl={canonicalUrl}
+  year={publishedYear(table)}
+/>
+
+<style>
+  .lt-notes {
+    margin: 2rem 0;
+  }
+  .lt-notes h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    margin: 1.75rem 0 0.6rem;
+  }
+  .lt-notes p,
+  .lt-notes li {
+    line-height: 1.6;
+    max-width: 70ch;
+  }
+  .lt-notes a {
+    color: var(--accent);
+  }
+  .lt-columns {
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .lt-columns dt {
+    font-weight: 600;
+  }
+  .lt-columns dd {
+    margin: 0.1rem 0 0;
+    color: var(--text-muted);
+    max-width: 70ch;
+    line-height: 1.5;
+  }
+</style>

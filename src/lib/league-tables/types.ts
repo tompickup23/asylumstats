@@ -1,0 +1,102 @@
+/**
+ * A league table lists every council in one Home Office table, one row each, built at
+ * build time from the routes mart (Home Office, Immigration system statistics, regional
+ * and local authority data, table Reg_02). Every string a reader sees is generated from
+ * the data, so the answer sentence, the title and the order all move with each release
+ * without anyone editing prose.
+ *
+ * The shape is the contract LeagueTable.astro draws, and is kept narrow so the component
+ * can be swapped for the Estate Kit's later: rows arrive already ranked and in their
+ * default order, a value the publisher did not print is null (drawn "Not published",
+ * never zero), and the source (publisher, title, table, edition) is required.
+ */
+
+export type ColumnKind = "count" | "rate" | "share" | "rank" | "text";
+
+export interface LeagueColumn {
+  key: string;
+  /** Short heading. */
+  label: string;
+  /** What the column counts, in a sentence: shown under the table and in the CSV notes. */
+  counts: string;
+  kind: ColumnKind;
+  /** Draw a thin bar from zero inside the cell. One column per table at most. */
+  bar?: boolean;
+  /** What a null in this column means, when it is not "the publisher did not print it". */
+  nullLabel?: string;
+  /** Hidden in the phone card layout, to keep a row to a few lines. */
+  secondary?: boolean;
+}
+
+export type CellValue = number | string | null;
+
+export interface LeagueRow {
+  areaCode: string;
+  /** The statutory name, as the Home Office table prints it. */
+  areaName: string;
+  /** The name people type (commonAreaName). */
+  displayName: string;
+  href: string;
+  regionName: string;
+  countryName: string;
+  cells: Record<string, CellValue>;
+}
+
+export interface LeagueSource {
+  publisher: string;
+  title: string;
+  table: string;
+  edition: string;
+  /** The file the figures were read from. */
+  url: string;
+  /** The GOV.UK page of the release. */
+  releasePage: string;
+  /** ISO date the release was published. */
+  published: string | null;
+  /** ISO date the figures describe. */
+  asAt: string;
+}
+
+/** A per-head rank shown beside the counts, with the floor below which it is not given. */
+export interface RateRank {
+  /** The column holding the rate. */
+  rateKey: string;
+  /** The column holding the rank. */
+  rankKey: string;
+  populationFloor: number;
+  /** Councils in the table under the floor: listed, not ranked. */
+  excluded: number;
+}
+
+export interface LeagueTable {
+  slug: string;
+  /** The h1. */
+  title: string;
+  /** Under 600px at 20px Arial, without the brand suffix. */
+  seoTitle: string;
+  /** Under 920px at 14px Arial. */
+  seoDescription: string;
+  /** Two or three sentences, the first answering the search on its own. */
+  answer: string;
+  /** The headline figure for the hub card and the social card. */
+  figure: string;
+  figureLabel: string;
+  /** One line for the hub card. */
+  summary: string;
+  columns: LeagueColumn[];
+  /** Already in default order. */
+  rows: LeagueRow[];
+  defaultSort: { key: string; direction: "ascending" | "descending" };
+  rateRank?: RateRank;
+  source: LeagueSource;
+  /** Paragraphs on what the table counts. */
+  counts: string[];
+  /** Paragraphs on what it does not count. */
+  excludes: string[];
+  /** Notes on ranks, ties and nulls. */
+  notes: string[];
+  /** The number of rows the ItemList in structured data names. */
+  topCount: number;
+  related: string[];
+  csvPath: string;
+}
