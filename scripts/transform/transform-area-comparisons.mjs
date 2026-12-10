@@ -110,7 +110,7 @@ const SOURCES = {
 
 /**
  * What each count is. Column letters are the Reg_02 positions transform-routes reads;
- * the note text was read from the June 2026 edition of the workbook. Column headers are not copied: several contain a spaced hyphen.
+ * the note text was read from the year ending September 2026 edition of the workbook, and is word for word the same in the June 2026 edition. Column headers are not copied: several contain a spaced hyphen.
  */
 const MEASURES = {
   supported: {
@@ -145,7 +145,7 @@ const MEASURES = {
       "Arrivals into the UK under the Homes for Ukraine sponsorship scheme, assigned to the council by the postcode of the sponsor's address (or the accommodation address if the applicant is not staying with the sponsor). A count of arrivals, not of people living in the council now: the Home Office says it is not necessarily where the person is and is not wholly comparable with the asylum and Afghan figures, which are stocks. Excludes the Scottish and Welsh government super sponsor routes and the Ukraine Family Scheme. May include some duplicate records. The workbook does not state the start date of the count in its notes.",
     kind: "arrivals",
     definitionSource:
-      "Home Office, Immigration system statistics: regional and local authority data, workbook Notes sheet, notes relating to Homes for Ukraine 1, 2, 4, 6 and 7, and the Reg_02 column D header; read from the year ending June 2026 edition (published 27 August 2026), the latest edition held locally."
+      "Home Office, Immigration system statistics: regional and local authority data, workbook Notes sheet, notes relating to Homes for Ukraine 1, 2, 4, 6 and 7, and the Reg_02 column D header; read from the year ending September 2026 edition (published 26 November 2026). Homes for Ukraine notes 1 to 9 are word for word the same in the year ending June 2026 edition."
   },
   afghan: {
     field: "afghanProgrammePopulation",
@@ -162,7 +162,7 @@ const POPULATION = {
   column: "P",
   header: "Population",
   counts:
-    "Residents, as published in Reg_02 beside the counts: ONS mid-2025 estimates for England and Wales (table MYE4), NRS mid-2025 estimates for Scotland, and NISRA mid-2024 estimates for Northern Ireland, per the workbook notes. The denominator for every rate."
+    "Residents, as published in Reg_02 beside the counts: ONS mid-2025 estimates for England and Wales (table MYE4), NRS mid-2025 estimates for Scotland, and NISRA mid-2025 estimates for Northern Ireland, per the workbook table notes 6 to 8 (year ending September 2026 edition). The denominator for every rate."
 };
 
 const RATE_DP = 4;
@@ -421,7 +421,7 @@ const reconciliation = {
     reconcileEngland(
       "ukraine",
       published.homesForUkraineArrivals,
-      "The Reg_01 England row is higher than the sum of English councils in Reg_02. In the June 2026 edition (the latest held locally) the nine English region rows of Reg_01 sum exactly to the council rows, so the difference sits between the England row and its regions. The workbook notes say that not all visa records have a postcode that maps to a local authority, and that suppressed council cells (City of London and Isles of Scilly here, carried as null) are counted in Reg_01 totals. The table does not say how much of the difference each accounts for, so none is attributed to any council."
+      "The Reg_01 England row is higher than the sum of English councils in Reg_02. In the September 2026 edition, as in June 2026, the nine English region rows of Reg_01 sum exactly to the council rows, so the difference sits between the England row and its regions. The workbook notes say that not all visa records have a postcode that maps to a local authority, and that suppressed council cells (City of London and Isles of Scilly here, carried as null) are counted in Reg_01 totals. The table does not say how much of the difference each accounts for, so none is attributed to any council."
     )
   ],
   fifthsAgainstAllCouncils: MEASURE_KEYS.map((key) => ({
@@ -449,7 +449,7 @@ const mart = {
     rule:
       "Every council in the Home Office Reg_02 table, across the UK. HMRC publishes median income for England, Scotland, Wales and Northern Ireland councils in the same table 3.14, so no nation is dropped; countryName is carried on each council so a consumer can narrow to one nation. Fifths and correlations are UK-wide.",
     cautions: [
-      "Northern Ireland population is NISRA's mid-2024 estimate; the others are mid-2025 (Home Office workbook notes).",
+      "Population is the mid-2025 estimate for every nation: ONS for England and Wales, NRS for Scotland and NISRA for Northern Ireland (Home Office workbook table notes 6 to 8, year ending September 2026 edition).",
       "The Home Office reports a known undercount of Homes for Ukraine arrivals into Northern Ireland via the Common Travel Area.",
       "Scottish and Welsh government super sponsor arrivals have no council and are not in any council figure.",
       "HMRC says sub-UK income estimates should be treated with particular caution, and table 3.14 does not fully capture people whose sole income is the state pension (table notes 1 and 4)."
