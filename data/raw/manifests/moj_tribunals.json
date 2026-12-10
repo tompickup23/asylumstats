@@ -1,36 +1,36 @@
 {
-  "generatedAt": "2026-12-07T21:35:45.305Z",
+  "generatedAt": "2026-12-10T13:55:03.876Z",
   "dataset": "moj_tribunals",
   "datasetId": "moj_tribunals",
   "publisher": "Ministry of Justice",
   "cadence": "quarterly",
-  "release": "Tribunal Statistics Quarterly: April to June 2026",
-  "releaseTitle": "Tribunal Statistics Quarterly: April to June 2026",
-  "releasePeriodLabel": "Q1 2026/27",
-  "releasePeriodCoverage": "April to June 2026",
+  "release": "Tribunal Statistics Quarterly: July to September 2026",
+  "releaseTitle": "Tribunal Statistics Quarterly: July to September 2026",
+  "releasePeriodLabel": "Q2 2026/27",
+  "releasePeriodCoverage": "July to September 2026",
   "releasePeriodBasis": "financial_year_quarter",
-  "releaseDate": "2026-09-10",
-  "nextEdition": "2026-12-10",
-  "nextEditionDate": "2026-12-10",
-  "nextEditionCoverage": "July to September 2026",
+  "releaseDate": "2026-12-10",
+  "nextEdition": "2027-03-11",
+  "nextEditionDate": "2027-03-11",
+  "nextEditionCoverage": "October to December 2026",
   "nextEditionIsExpected": true,
-  "landing": "https://www.gov.uk/government/statistics/tribunals-statistics-quarterly-april-to-june-2026",
-  "landingUrl": "https://www.gov.uk/government/statistics/tribunals-statistics-quarterly-april-to-june-2026",
+  "landing": "https://www.gov.uk/government/statistics/tribunals-statistics-quarterly-july-to-september-2026",
+  "landingUrl": "https://www.gov.uk/government/statistics/tribunals-statistics-quarterly-july-to-september-2026",
   "fetchedFileCount": 2,
   "files": [
     {
       "sourceId": "moj_tribunals_main_tables",
-      "fileName": "Tribunals_Statistics_Quarterly_Main_Tables_Q1_2026_27.ods",
-      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6aa18eb1c5796a7a179c658d/Tribunals_Statistics_Quarterly_Main_Tables_Q1_2026_27.ods",
-      "sizeBytes": 792256,
-      "fileSha256": "39ee826338ad1b7b7f633103d00894bdef8f8d36fa2e0741b1c8fbb5b368a763"
+      "fileName": "Tribunals_Statistics_Quarterly_Main_Tables_Q2_2026_27.ods",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6b184009f24de84a79fc22fe/Tribunals_Statistics_Quarterly_Main_Tables_Q2_2026_27.ods",
+      "sizeBytes": 754529,
+      "fileSha256": "504af9146be2074e5162821e19282025ebb3e6ff3c6925fa038014d1dab0f202"
     },
     {
       "sourceId": "moj_tribunals_csvs",
       "fileName": "CSVs.zip",
-      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6aa1650f4e17456e2cdf522a/CSVs.zip",
-      "sizeBytes": 83008,
-      "fileSha256": "c02e8946fd41bb7bdbc1200dc7a6aef7a132c3d22c7979f69a5167f26a5eda98"
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6b184082011dafcc51166825/CSVs.zip",
+      "sizeBytes": 84983,
+      "fileSha256": "7b6b6f2c7230a550889c1ae914460783a3d1dc835d88fed03e5241d1b7ae4262"
     }
   ]
 }
