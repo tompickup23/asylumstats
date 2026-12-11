@@ -7,12 +7,12 @@
     "regionalPartnerAssetCount": 12,
     "regionalPartnerDashboardCount": 7,
     "migrationObservatoryGuideLinkCount": 4,
-    "nwrsmpWorkbookCount": 8,
-    "nwrsmpHistoricWorkbookCount": 7,
+    "nwrsmpWorkbookCount": 9,
+    "nwrsmpHistoricWorkbookCount": 8,
     "nwrsmpAuthorityObservationCount": 4126,
-    "nwrsmpLatestGroupRowCount": 2548,
-    "nwrsmpSupportedSeriesAreaCount": 354,
-    "nwrsmpSupportedSeriesPointCount": 12408
+    "nwrsmpLatestGroupRowCount": 2912,
+    "nwrsmpSupportedSeriesAreaCount": 355,
+    "nwrsmpSupportedSeriesPointCount": 12755
   },
   "nwrsmp": {
     "pageTitle": "Data and insights",
@@ -22,6 +22,15 @@
     "introNote": "We have created an interactive data visualizer Tableau that lets you explore the North West migration data released by the Home Office.",
     "provenanceNote": "The data provided in this table set comes from a range of published sources and is not provided by the RSMP. The source file data information is found in the data tab on the Tableau series above and queries should be directed to the source data owners in the first instance.",
     "documents": [
+      {
+        "id": 18154,
+        "title": "North West Public Accessible November 2026 (XLS 6,83KB)",
+        "publishedAt": "2026-12-09",
+        "sourceUrl": "https://northwestrsmp.org.uk/wp-content/uploads/2026/12/North-West-Public-Accessible-November-2026-XLS-683KB.xlsx",
+        "fileSizeBytes": 6996703,
+        "format": "xlsx",
+        "localFileName": "nwrsmp-workbook-2026-12-09.xlsx"
+      },
       {
         "id": 17963,
         "title": "North West Public Accessible August 2026 (XLS, 1691KB)",
@@ -100,20 +109,20 @@
       "latestWorkbookPublishedAt": "2026-02-27"
     },
     "latestGroups": {
-      "rowCount": 2548,
-      "latestWorkbookPublishedAt": "2026-09-16",
-      "latestSnapshotDateHint": null
+      "rowCount": 2912,
+      "latestWorkbookPublishedAt": "2026-12-09",
+      "latestSnapshotDateHint": "2024-12-31"
     },
     "supportedSeries": {
-      "areaCount": 354,
-      "pointCount": 12408,
+      "areaCount": 355,
+      "pointCount": 12755,
       "firstPeriodEnd": "2014-03-31",
-      "latestPeriodEnd": "2026-06-30",
+      "latestPeriodEnd": "2026-09-30",
       "firstPeriodLabel": "31 Mar 2014",
-      "latestPeriodLabel": "30 Jun 2026",
-      "primaryWorkbookTitle": "North West Public Accessible August 2026 (XLS, 1691KB)",
-      "primaryWorkbookPublishedAt": "2026-09-16",
-      "primaryWorkbookUrl": "https://northwestrsmp.org.uk/wp-content/uploads/2026/09/North-West-Public-Accessible-August-2026-XLS-1691KB.xlsx",
+      "latestPeriodLabel": "30 Sept 2026",
+      "primaryWorkbookTitle": "North West Public Accessible November 2026 (XLS 6,83KB)",
+      "primaryWorkbookPublishedAt": "2026-12-09",
+      "primaryWorkbookUrl": "https://northwestrsmp.org.uk/wp-content/uploads/2026/12/North-West-Public-Accessible-November-2026-XLS-683KB.xlsx",
       "contributingWorkbookCount": 4
     }
   },

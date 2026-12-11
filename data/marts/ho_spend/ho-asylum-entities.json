@@ -1,21 +1,21 @@
 {
- "generatedAt": "2026-12-07T21:43:09.309Z",
+ "generatedAt": "2026-12-11T05:27:32.217Z",
  "basis": "published_transaction",
  "licence": "Open Government Licence v3.0 (Crown copyright)",
  "sourceCollection": "https://www.gov.uk/government/collections/home-office-spending",
  "whatThisIsNot": "Not total asylum spending. Only transactions over £25,000 recorded by the Home Office against an asylum classification. The NAO puts actual 2024-25 Home Office and MoJ asylum spend at around £4.9 billion. The difference is reported in aggregate elsewhere, not missing.",
  "coverage": {
   "earliest": "2010-04-06",
-  "latest": "2026-07-31",
+  "latest": "2026-09-30",
   "earliestLabel": "April 2010",
-  "latestLabel": "July 2026"
+  "latestLabel": "September 2026"
  },
  "summary": {
-  "transactions": 17103,
-  "totalGbp": 4328476738.53,
-  "entities": 369,
-  "filesInCorpus": 277,
-  "filesParsed": 277
+  "transactions": 17680,
+  "totalGbp": 4452069170.81,
+  "entities": 430,
+  "filesInCorpus": 279,
+  "filesParsed": 279
  },
  "entities": [
   {
@@ -385,14 +385,15 @@
    "rawSuppliers": [
     "CORPORATE TRAVEL MANAGEMENT (NORTH)"
    ],
-   "amountGbp": 101698497.15,
-   "transactions": 149,
+   "amountGbp": 103976920.8,
+   "transactions": 158,
    "byFy": {
     "2021/22": 1219715,
     "2022/23": 1859875,
     "2023/24": 77887463.76,
     "2024/25": 17967868.4,
-    "2025/26": 2763574.99
+    "2025/26": 2763574.99,
+    "2026/27": 2278423.65
    },
    "topExpenseTypes": [
     {
@@ -405,7 +406,11 @@
     },
     {
      "label": "OTHER TRAVEL",
-     "amountGbp": 4264504.7
+     "amountGbp": 4346740.92
+    },
+    {
+     "label": "FM PROJECTS NON CAPITAL",
+     "amountGbp": 2196187.43
     }
    ]
   },
@@ -448,6 +453,45 @@
    ]
   },
   {
+   "entityId": "alexander-mann-solutions",
+   "name": "Alexander Mann Solutions",
+   "companyNumber": null,
+   "role": "staffing",
+   "mergeBasis": "LTD and LIMITED spellings of one company name.",
+   "rawSuppliers": [
+    "ALEXANDER MANN SOLUTIONS LIMITED",
+    "ALEXANDER MANN SOLUTIONS LTD"
+   ],
+   "amountGbp": 71691103.58,
+   "transactions": 1574,
+   "byFy": {
+    "2021/22": 147081.9,
+    "2022/23": 2661486.71,
+    "2023/24": 17056735.6,
+    "2024/25": 12842318.98,
+    "2025/26": 20983309.85,
+    "2026/27": 18000170.54
+   },
+   "topExpenseTypes": [
+    {
+     "label": "ADVICE",
+     "amountGbp": 44261257.85
+    },
+    {
+     "label": "CONTINGENT LABOUR OTHER",
+     "amountGbp": 22066858.34
+    },
+    {
+     "label": "OTHER",
+     "amountGbp": 4392081.29
+    },
+    {
+     "label": "IT",
+     "amountGbp": 970906.1
+    }
+   ]
+  },
+  {
    "entityId": "treasury-solicitors-office",
    "name": "Treasury Solicitor's Office",
    "companyNumber": null,
@@ -478,45 +522,6 @@
     {
      "label": "ASYLUM PROVISION",
      "amountGbp": 601799.15
-    }
-   ]
-  },
-  {
-   "entityId": "alexander-mann-solutions",
-   "name": "Alexander Mann Solutions",
-   "companyNumber": null,
-   "role": "staffing",
-   "mergeBasis": "LTD and LIMITED spellings of one company name.",
-   "rawSuppliers": [
-    "ALEXANDER MANN SOLUTIONS LIMITED",
-    "ALEXANDER MANN SOLUTIONS LTD"
-   ],
-   "amountGbp": 65897333.88,
-   "transactions": 1304,
-   "byFy": {
-    "2021/22": 147081.9,
-    "2022/23": 2661486.71,
-    "2023/24": 17056735.6,
-    "2024/25": 12842318.98,
-    "2025/26": 20983309.85,
-    "2026/27": 12206400.84
-   },
-   "topExpenseTypes": [
-    {
-     "label": "ADVICE",
-     "amountGbp": 41660357.85
-    },
-    {
-     "label": "CONTINGENT LABOUR OTHER",
-     "amountGbp": 18873988.64
-    },
-    {
-     "label": "OTHER",
-     "amountGbp": 4392081.29
-    },
-    {
-     "label": "IT",
-     "amountGbp": 970906.1
     }
    ]
   },
@@ -615,15 +620,15 @@
     "BLOOM PROCUREMENT SERVICES LIMITED",
     "BLOOM PROCUREMENT SERVICES LTD"
    ],
-   "amountGbp": 47930541.07,
-   "transactions": 106,
+   "amountGbp": 47991313.57,
+   "transactions": 108,
    "byFy": {
     "2021/22": 1347103.39,
     "2022/23": 7876365.62,
     "2023/24": 36767210.94,
     "2024/25": 1078527.82,
     "2025/26": 800538.3,
-    "2026/27": 60795
+    "2026/27": 121567.5
    },
    "topExpenseTypes": [
     {
@@ -645,6 +650,49 @@
     {
      "label": "OCCUPATIONAL HEALTH",
      "amountGbp": 223026.6
+    }
+   ]
+  },
+  {
+   "entityId": "government-legal-department",
+   "name": "Government Legal Department",
+   "companyNumber": null,
+   "role": "public_body",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "GOVERNMENT LEGAL DEPARTMENT"
+   ],
+   "amountGbp": 33920527.13,
+   "transactions": 56,
+   "byFy": {
+    "2016/17": 5386471.19,
+    "2021/22": 11879226.43,
+    "2022/23": 1933919.67,
+    "2023/24": 63905.2,
+    "2024/25": 25188.44,
+    "2025/26": 130000,
+    "2026/27": 14501816.2
+   },
+   "topExpenseTypes": [
+    {
+     "label": "LEGAL ADVICE",
+     "amountGbp": 20475459.21
+    },
+    {
+     "label": "LEGAL SERVICES & FEES",
+     "amountGbp": 5386471.19
+    },
+    {
+     "label": "LEGAL REPRESENTATION",
+     "amountGbp": 4972160.92
+    },
+    {
+     "label": "ADVERSE LEGAL",
+     "amountGbp": 2006020.77
+    },
+    {
+     "label": "UNLAWFUL DETENTION",
+     "amountGbp": 893070
     }
    ]
   },
@@ -735,45 +783,30 @@
    ]
   },
   {
-   "entityId": "government-legal-department",
-   "name": "Government Legal Department",
+   "entityId": "croydon-council-g",
+   "name": "Croydon Council (g)",
    "companyNumber": null,
-   "role": "public_body",
+   "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "GOVERNMENT LEGAL DEPARTMENT"
+    "CROYDON COUNCIL (G)"
    ],
-   "amountGbp": 26884282.33,
-   "transactions": 54,
+   "amountGbp": 22785217.19,
+   "transactions": 26,
    "byFy": {
-    "2016/17": 5386471.19,
-    "2021/22": 11879226.43,
-    "2022/23": 1933919.67,
-    "2023/24": 63905.2,
-    "2024/25": 25188.44,
-    "2025/26": 130000,
-    "2026/27": 7465571.4
+    "2013/14": 2828495.5,
+    "2014/15": 16911420.62,
+    "2016/17": 1379087.5,
+    "2026/27": 1666213.57
    },
    "topExpenseTypes": [
     {
-     "label": "LEGAL ADVICE",
-     "amountGbp": 13439214.41
+     "label": "GRANT",
+     "amountGbp": 18262068.83
     },
     {
-     "label": "LEGAL SERVICES & FEES",
-     "amountGbp": 5386471.19
-    },
-    {
-     "label": "LEGAL REPRESENTATION",
-     "amountGbp": 4972160.92
-    },
-    {
-     "label": "ADVERSE LEGAL",
-     "amountGbp": 2006020.77
-    },
-    {
-     "label": "UNLAWFUL DETENTION",
-     "amountGbp": 893070
+     "label": "GRANTS",
+     "amountGbp": 4523148.36
     }
    ]
   },
@@ -813,33 +846,6 @@
     {
      "label": "ASYLUM PROVISION.ASYLUM ACCOM SECT4 ACCOM",
      "amountGbp": 523608.13
-    }
-   ]
-  },
-  {
-   "entityId": "croydon-council-g",
-   "name": "Croydon Council (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "CROYDON COUNCIL (G)"
-   ],
-   "amountGbp": 21119003.62,
-   "transactions": 23,
-   "byFy": {
-    "2013/14": 2828495.5,
-    "2014/15": 16911420.62,
-    "2016/17": 1379087.5
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 16595855.26
-    },
-    {
-     "label": "GRANTS",
-     "amountGbp": 4523148.36
     }
    ]
   },
@@ -1031,6 +1037,29 @@
    ]
   },
   {
+   "entityId": "portakabin",
+   "name": "Portakabin",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "PORTAKABIN"
+   ],
+   "amountGbp": 18005386.8,
+   "transactions": 15,
+   "byFy": {
+    "2024/25": 15837570,
+    "2025/26": 1834305.6,
+    "2026/27": 333511.2
+   },
+   "topExpenseTypes": [
+    {
+     "label": "CONTRACT OUT SERVICE",
+     "amountGbp": 18005386.8
+    }
+   ]
+  },
+  {
    "entityId": "mitie",
    "name": "Mitie",
    "companyNumber": null,
@@ -1052,29 +1081,6 @@
     {
      "label": "SECURITY GUARDS",
      "amountGbp": 17970206.45
-    }
-   ]
-  },
-  {
-   "entityId": "portakabin",
-   "name": "Portakabin",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "PORTAKABIN"
-   ],
-   "amountGbp": 17894216.4,
-   "transactions": 14,
-   "byFy": {
-    "2024/25": 15837570,
-    "2025/26": 1834305.6,
-    "2026/27": 222340.8
-   },
-   "topExpenseTypes": [
-    {
-     "label": "CONTRACT OUT SERVICE",
-     "amountGbp": 17894216.4
     }
    ]
   },
@@ -1175,14 +1181,14 @@
    "rawSuppliers": [
     "DELOITTE LLP"
    ],
-   "amountGbp": 12706966.15,
-   "transactions": 118,
+   "amountGbp": 12906466.15,
+   "transactions": 119,
    "byFy": {
     "2016/17": 384000,
     "2023/24": 728379.6,
     "2024/25": 4521420,
     "2025/26": 6482291.05,
-    "2026/27": 590875.5
+    "2026/27": 790375.5
    },
    "topExpenseTypes": [
     {
@@ -1194,12 +1200,12 @@
      "amountGbp": 1741500
     },
     {
-     "label": "SYSTEM CLEARING",
-     "amountGbp": 648435.36
+     "label": "FIXED CAPACITY",
+     "amountGbp": 695193
     },
     {
-     "label": "FIXED CAPACITY",
-     "amountGbp": 495693
+     "label": "SYSTEM CLEARING",
+     "amountGbp": 648435.36
     },
     {
      "label": "IT & TELECOMS COMPONENTS",
@@ -1286,8 +1292,8 @@
    "rawSuppliers": [
     "REFUGEE COUNCIL"
    ],
-   "amountGbp": 9853026.42,
-   "transactions": 67,
+   "amountGbp": 10075158.93,
+   "transactions": 69,
    "byFy": {
     "2010/11": 770729,
     "2011/12": 598749.86,
@@ -1299,12 +1305,13 @@
     "2022/23": 1964932.8,
     "2023/24": 878883.05,
     "2024/25": 1998063.44,
-    "2025/26": 1676572.92
+    "2025/26": 1676572.92,
+    "2026/27": 222132.51
    },
    "topExpenseTypes": [
     {
      "label": "CONTRACT OUT SERVICE",
-     "amountGbp": 5294315.29
+     "amountGbp": 5516447.8
     },
     {
      "label": "ASYLUM PROVISION.ASYLUM CONTRACTED OUT SERVICES",
@@ -1352,6 +1359,85 @@
     {
      "label": "UK",
      "amountGbp": 32753.1
+    }
+   ]
+  },
+  {
+   "entityId": "ministry-of-justice",
+   "name": "Ministry of Justice",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "MINISTRY OF JUSTICE"
+   ],
+   "amountGbp": 9063511,
+   "transactions": 43,
+   "byFy": {
+    "2015/16": 250000,
+    "2022/23": 516563.87,
+    "2024/25": 3874407.31,
+    "2025/26": 2287612.52,
+    "2026/27": 2134927.3
+   },
+   "topExpenseTypes": [
+    {
+     "label": "PROJECT",
+     "amountGbp": 3827264.41
+    },
+    {
+     "label": "SYSTEM CLEARING",
+     "amountGbp": 2767160.26
+    },
+    {
+     "label": "MAINTENANCE REACTIVE",
+     "amountGbp": 1618218.4
+    },
+    {
+     "label": "ASYLUM SERVICES",
+     "amountGbp": 250000
+    },
+    {
+     "label": "FM PROJECTS NON CAPITAL",
+     "amountGbp": 245756.65
+    }
+   ]
+  },
+  {
+   "entityId": "constellia-public-ltd",
+   "name": "Constellia Public Ltd",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "CONSTELLIA PUBLIC LTD"
+   ],
+   "amountGbp": 8401990.17,
+   "transactions": 53,
+   "byFy": {
+    "2025/26": 3075503.06,
+    "2026/27": 5326487.11
+   },
+   "topExpenseTypes": [
+    {
+     "label": "ADVICE",
+     "amountGbp": 7165082.83
+    },
+    {
+     "label": "OUTCOME BASED",
+     "amountGbp": 768758.68
+    },
+    {
+     "label": "IT",
+     "amountGbp": 269099.5
+    },
+    {
+     "label": "CONTRACT OUT SERVICE",
+     "amountGbp": 93291.82
+    },
+    {
+     "label": "CONTINGENT LABOUR OTHER",
+     "amountGbp": 84497.14
     }
    ]
   },
@@ -1447,43 +1533,42 @@
    ]
   },
   {
-   "entityId": "ministry-of-justice",
-   "name": "Ministry of Justice",
+   "entityId": "capgemini-uk-plc",
+   "name": "Capgemini UK PLC",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "MINISTRY OF JUSTICE"
+    "CAPGEMINI UK PLC"
    ],
-   "amountGbp": 7139658.63,
-   "transactions": 36,
+   "amountGbp": 7392430.13,
+   "transactions": 94,
    "byFy": {
-    "2015/16": 250000,
-    "2022/23": 516563.87,
-    "2024/25": 3874407.31,
-    "2025/26": 2287612.52,
-    "2026/27": 211074.93
+    "2022/23": 69954.96,
+    "2024/25": 997404.96,
+    "2025/26": 4407635.99,
+    "2026/27": 1917434.22
    },
    "topExpenseTypes": [
     {
-     "label": "PROJECT",
-     "amountGbp": 3827264.41
-    },
-    {
      "label": "SYSTEM CLEARING",
-     "amountGbp": 2561752.85
+     "amountGbp": 2954746.13
     },
     {
-     "label": "ASYLUM SERVICES",
-     "amountGbp": 250000
+     "label": "OUTCOME BASED",
+     "amountGbp": 2342936
     },
     {
-     "label": "MAINTENANCE REACTIVE",
-     "amountGbp": 211074.93
+     "label": "OTHER ICT COSTS",
+     "amountGbp": 866310.96
     },
     {
      "label": "IT RUN COST",
-     "amountGbp": 153735.04
+     "amountGbp": 682332.04
+    },
+    {
+     "label": "ADVICE",
+     "amountGbp": 415800
     }
    ]
   },
@@ -1574,80 +1659,43 @@
    ]
   },
   {
-   "entityId": "capgemini-uk-plc",
-   "name": "Capgemini UK PLC",
+   "entityId": "pa-consulting-services-ltd",
+   "name": "PA Consulting Services Ltd",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "CAPGEMINI UK PLC"
+    "PA CONSULTING SERVICES LTD"
    ],
-   "amountGbp": 6608353.74,
-   "transactions": 87,
+   "amountGbp": 6456278.13,
+   "transactions": 46,
    "byFy": {
-    "2022/23": 69954.96,
-    "2024/25": 997404.96,
-    "2025/26": 4407635.99,
-    "2026/27": 1133357.83
+    "2013/14": 265200,
+    "2014/15": 3177293.61,
+    "2016/17": 1030395.36,
+    "2025/26": 1128815.4,
+    "2026/27": 854573.76
    },
    "topExpenseTypes": [
     {
-     "label": "SYSTEM CLEARING",
-     "amountGbp": 2661016.07
+     "label": "IT & TELECOMS COMPONENTS",
+     "amountGbp": 3500646.76
     },
     {
-     "label": "OUTCOME BASED",
-     "amountGbp": 1877774.67
+     "label": "IT, TELECOMMS COMPONENTS",
+     "amountGbp": 972242.21
     },
     {
      "label": "OTHER ICT COSTS",
-     "amountGbp": 866310.96
-    },
-    {
-     "label": "IT RUN COST",
-     "amountGbp": 682332.04
-    },
-    {
-     "label": "ADVICE",
-     "amountGbp": 415800
-    }
-   ]
-  },
-  {
-   "entityId": "constellia-public-ltd",
-   "name": "Constellia Public Ltd",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "CONSTELLIA PUBLIC LTD"
-   ],
-   "amountGbp": 5902181.19,
-   "transactions": 36,
-   "byFy": {
-    "2025/26": 3075503.06,
-    "2026/27": 2826678.13
-   },
-   "topExpenseTypes": [
-    {
-     "label": "ADVICE",
-     "amountGbp": 5360013.63
-    },
-    {
-     "label": "OUTCOME BASED",
-     "amountGbp": 318758.68
-    },
-    {
-     "label": "CONTRACT OUT SERVICE",
-     "amountGbp": 93291.82
+     "amountGbp": 559166.4
     },
     {
      "label": "IT",
-     "amountGbp": 74314
+     "amountGbp": 468483.76
     },
     {
-     "label": "CONTINGENT LABOUR OTHER",
-     "amountGbp": 34542.86
+     "label": "SYSTEM CLEARING",
+     "amountGbp": 386090
     }
    ]
   },
@@ -1673,42 +1721,96 @@
    ]
   },
   {
-   "entityId": "pa-consulting-services-ltd",
-   "name": "PA Consulting Services Ltd",
+   "entityId": "sopra-steria-ltd",
+   "name": "Sopra Steria Ltd",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "PA CONSULTING SERVICES LTD"
+    "SOPRA STERIA LTD"
    ],
-   "amountGbp": 5601704.37,
-   "transactions": 38,
+   "amountGbp": 5533876.77,
+   "transactions": 64,
    "byFy": {
-    "2013/14": 265200,
-    "2014/15": 3177293.61,
-    "2016/17": 1030395.36,
-    "2025/26": 1128815.4
+    "2022/23": 644857.5,
+    "2025/26": 836226.21,
+    "2026/27": 4052793.06
    },
    "topExpenseTypes": [
     {
-     "label": "IT & TELECOMS COMPONENTS",
-     "amountGbp": 3500646.76
-    },
-    {
-     "label": "IT, TELECOMMS COMPONENTS",
-     "amountGbp": 972242.21
-    },
-    {
-     "label": "OTHER ICT COSTS",
-     "amountGbp": 559166.4
-    },
-    {
-     "label": "SPECIALIST USER SOFTWARE & HARDWARE",
-     "amountGbp": 369756.5
+     "label": "BPO VOLUMETRIC CHARGES",
+     "amountGbp": 3158223.9
     },
     {
      "label": "IT RUN COST",
-     "amountGbp": 152572
+     "amountGbp": 736558.44
+    },
+    {
+     "label": "VISA COMMERCIAL PARTNERS",
+     "amountGbp": 644857.5
+    },
+    {
+     "label": "IT",
+     "amountGbp": 550973.19
+    },
+    {
+     "label": "RECRUITMENT ADVERTISING",
+     "amountGbp": 174310.41
+    }
+   ]
+  },
+  {
+   "entityId": "hertfordshire-county-council-1-g",
+   "name": "Hertfordshire County Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "HERTFORDSHIRE COUNTY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 5323373.14,
+   "transactions": 18,
+   "byFy": {
+    "2013/14": 239246,
+    "2014/15": 1129351.29,
+    "2016/17": 156829,
+    "2026/27": 3797946.85
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 5084127.14
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 239246
+    }
+   ]
+  },
+  {
+   "entityId": "liverpool-city-council-1-g",
+   "name": "Liverpool City Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "LIVERPOOL CITY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 5274068.57,
+   "transactions": 6,
+   "byFy": {
+    "2014/15": 66676,
+    "2016/17": 25399,
+    "2026/27": 5181993.57
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 5247835.57
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 26233
     }
    ]
   },
@@ -1739,41 +1841,30 @@
    ]
   },
   {
-   "entityId": "sopra-steria-ltd",
-   "name": "Sopra Steria Ltd",
+   "entityId": "manchester-city-council-g",
+   "name": "Manchester City Council (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "SOPRA STERIA LTD"
+    "MANCHESTER CITY COUNCIL (G)"
    ],
-   "amountGbp": 5126705.51,
-   "transactions": 55,
+   "amountGbp": 5189245.65,
+   "transactions": 31,
    "byFy": {
-    "2022/23": 644857.5,
-    "2025/26": 836226.21,
-    "2026/27": 3645621.8
+    "2013/14": 263772.49,
+    "2014/15": 1602933.16,
+    "2016/17": 1462396,
+    "2026/27": 1860144
    },
    "topExpenseTypes": [
     {
-     "label": "BPO VOLUMETRIC CHARGES",
-     "amountGbp": 3158223.9
+     "label": "GRANT",
+     "amountGbp": 4252772.58
     },
     {
-     "label": "IT RUN COST",
-     "amountGbp": 736558.44
-    },
-    {
-     "label": "VISA COMMERCIAL PARTNERS",
-     "amountGbp": 644857.5
-    },
-    {
-     "label": "IT",
-     "amountGbp": 298180.7
-    },
-    {
-     "label": "BASIC SALARY",
-     "amountGbp": 171634.56
+     "label": "GRANTS",
+     "amountGbp": 936473.07
     }
    ]
   },
@@ -1836,6 +1927,29 @@
     {
      "label": "ASYLUM PROVISION & ASYLUM SERVICES",
      "amountGbp": 219934.8
+    }
+   ]
+  },
+  {
+   "entityId": "west-sussex-county-council-g",
+   "name": "West Sussex County Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "WEST SUSSEX COUNTY COUNCIL (G)"
+   ],
+   "amountGbp": 4629530.14,
+   "transactions": 7,
+   "byFy": {
+    "2014/15": 238641,
+    "2016/17": 153206,
+    "2026/27": 4237683.14
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 4629530.14
     }
    ]
   },
@@ -1909,6 +2023,34 @@
    ]
   },
   {
+   "entityId": "surrey-county-council-1-g",
+   "name": "Surrey County Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "SURREY COUNTY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 4398538,
+   "transactions": 24,
+   "byFy": {
+    "2013/14": 385677,
+    "2014/15": 1818389.86,
+    "2016/17": 287870,
+    "2026/27": 1906601.14
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 4012861
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 385677
+    }
+   ]
+  },
+  {
    "entityId": "womble-bond-dickinson-uk-llp",
    "name": "Womble Bond Dickinson (UK) LLP",
    "companyNumber": null,
@@ -1931,6 +2073,34 @@
     {
      "label": "LEGAL ADVICE",
      "amountGbp": 40706.63
+    }
+   ]
+  },
+  {
+   "entityId": "birmingham-city-council-g",
+   "name": "Birmingham City Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "BIRMINGHAM CITY COUNCIL (G)"
+   ],
+   "amountGbp": 4317683,
+   "transactions": 14,
+   "byFy": {
+    "2013/14": 61381,
+    "2014/15": 311165,
+    "2016/17": 189957,
+    "2026/27": 3755180
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 4228371
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 89312
     }
    ]
   },
@@ -2073,6 +2243,34 @@
    ]
   },
   {
+   "entityId": "leeds-city-council-1-g",
+   "name": "Leeds City Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "LEEDS CITY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 3686234.72,
+   "transactions": 16,
+   "byFy": {
+    "2013/14": 64649,
+    "2014/15": 366272,
+    "2016/17": 40162,
+    "2026/27": 3215151.72
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 3585356.72
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 100878
+    }
+   ]
+  },
+  {
    "entityId": "thales-dis-uk-ltd",
    "name": "Thales Dis UK Ltd",
    "companyNumber": null,
@@ -2090,6 +2288,62 @@
     {
      "label": "PRINT",
      "amountGbp": 3656816.94
+    }
+   ]
+  },
+  {
+   "entityId": "hampshire-county-council-1-g",
+   "name": "Hampshire County Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "HAMPSHIRE COUNTY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 3601375,
+   "transactions": 18,
+   "byFy": {
+    "2013/14": 171695,
+    "2014/15": 564487,
+    "2016/17": 68308,
+    "2026/27": 2796885
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 3429680
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 171695
+    }
+   ]
+  },
+  {
+   "entityId": "solihull-mbc-g",
+   "name": "Solihull Mbc (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "SOLIHULL MBC (G)"
+   ],
+   "amountGbp": 3506052.71,
+   "transactions": 26,
+   "byFy": {
+    "2013/14": 394072,
+    "2014/15": 2016267.71,
+    "2016/17": 161494,
+    "2026/27": 934219
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 2856785
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 649267.71
     }
    ]
   },
@@ -2143,29 +2397,30 @@
    ]
   },
   {
-   "entityId": "manchester-city-council-g",
-   "name": "Manchester City Council (g)",
+   "entityId": "staffordshire-county-council-1-g",
+   "name": "Staffordshire County Council 1 (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "MANCHESTER CITY COUNCIL (G)"
+    "STAFFORDSHIRE COUNTY COUNCIL 1 (G)"
    ],
-   "amountGbp": 3329101.65,
-   "transactions": 30,
+   "amountGbp": 2975492.86,
+   "transactions": 14,
    "byFy": {
-    "2013/14": 263772.49,
-    "2014/15": 1602933.16,
-    "2016/17": 1462396
+    "2013/14": 136450,
+    "2014/15": 483460,
+    "2016/17": 147273,
+    "2026/27": 2208309.86
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 2392628.58
+     "amountGbp": 2764978.86
     },
     {
      "label": "GRANTS",
-     "amountGbp": 936473.07
+     "amountGbp": 210514
     }
    ]
   },
@@ -2351,29 +2606,52 @@
    ]
   },
   {
-   "entityId": "solihull-mbc-g",
-   "name": "Solihull Mbc (g)",
+   "entityId": "london-borough-of-islington-g",
+   "name": "London Borough of Islington (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "SOLIHULL MBC (G)"
+    "LONDON BOROUGH OF ISLINGTON (G)"
    ],
-   "amountGbp": 2571833.71,
-   "transactions": 25,
+   "amountGbp": 2633542.43,
+   "transactions": 21,
    "byFy": {
-    "2013/14": 394072,
-    "2014/15": 2016267.71,
-    "2016/17": 161494
+    "2013/14": 246263,
+    "2014/15": 841248.86,
+    "2016/17": 123344,
+    "2026/27": 1422686.57
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 1922566
+     "amountGbp": 2289417.57
     },
     {
      "label": "GRANTS",
-     "amountGbp": 649267.71
+     "amountGbp": 344124.86
+    }
+   ]
+  },
+  {
+   "entityId": "cambridgeshire-county-council-g",
+   "name": "Cambridgeshire County Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "CAMBRIDGESHIRE COUNTY COUNCIL (G)"
+   ],
+   "amountGbp": 2612071.57,
+   "transactions": 3,
+   "byFy": {
+    "2016/17": 114024,
+    "2026/27": 2498047.57
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 2612071.57
     }
    ]
   },
@@ -2434,29 +2712,75 @@
    ]
   },
   {
-   "entityId": "surrey-county-council-1-g",
-   "name": "Surrey County Council 1 (g)",
+   "entityId": "coventry-city-council-1-g",
+   "name": "Coventry City Council 1 (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "SURREY COUNTY COUNCIL 1 (G)"
+    "COVENTRY CITY COUNCIL 1 (G)"
    ],
-   "amountGbp": 2491936.86,
-   "transactions": 22,
+   "amountGbp": 2479402.99,
+   "transactions": 12,
    "byFy": {
-    "2013/14": 385677,
-    "2014/15": 1818389.86,
-    "2016/17": 287870
+    "2014/15": 208664,
+    "2016/17": 112389.28,
+    "2026/27": 2158349.71
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 2106259.86
+     "amountGbp": 2479402.99
+    }
+   ]
+  },
+  {
+   "entityId": "derbyshire-county-council-g",
+   "name": "Derbyshire County Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "DERBYSHIRE COUNTY COUNCIL (G)"
+   ],
+   "amountGbp": 2407092.57,
+   "transactions": 4,
+   "byFy": {
+    "2016/17": 25396,
+    "2026/27": 2381696.57
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 2407092.57
+    }
+   ]
+  },
+  {
+   "entityId": "london-borough-of-southwark-1-g",
+   "name": "London Borough of Southwark 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "LONDON BOROUGH OF SOUTHWARK 1 (G)"
+   ],
+   "amountGbp": 2351161.43,
+   "transactions": 11,
+   "byFy": {
+    "2013/14": 25418,
+    "2014/15": 352265,
+    "2016/17": 26412,
+    "2026/27": 1947066.43
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 2248687.43
     },
     {
      "label": "GRANTS",
-     "amountGbp": 385677
+     "amountGbp": 102474
     }
    ]
   },
@@ -2614,6 +2938,34 @@
    ]
   },
   {
+   "entityId": "oxfordshire-county-council-1-g",
+   "name": "Oxfordshire County Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "OXFORDSHIRE COUNTY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 2036709,
+   "transactions": 15,
+   "byFy": {
+    "2013/14": 129454,
+    "2014/15": 722144,
+    "2016/17": 113612,
+    "2026/27": 1071499
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 1907255
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 129454
+    }
+   ]
+  },
+  {
    "entityId": "big-word-interpreting-services-ltd-the",
    "name": "Big Word Interpreting Services Ltd (the)",
    "companyNumber": null,
@@ -2633,6 +2985,50 @@
     {
      "label": "TRANSLATOR",
      "amountGbp": 2015623.9
+    }
+   ]
+  },
+  {
+   "entityId": "london-borough-of-hillingdon-g",
+   "name": "London Borough of Hillingdon (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "LONDON BOROUGH OF HILLINGDON (G)"
+   ],
+   "amountGbp": 1971956.57,
+   "transactions": 4,
+   "byFy": {
+    "2016/17": 238801,
+    "2026/27": 1733155.57
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 1971956.57
+    }
+   ]
+  },
+  {
+   "entityId": "gloucestershire-county-council-1-g",
+   "name": "Gloucestershire County Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "GLOUCESTERSHIRE COUNTY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 1956848.57,
+   "transactions": 3,
+   "byFy": {
+    "2014/15": 33130,
+    "2026/27": 1923718.57
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 1956848.57
     }
    ]
   },
@@ -2672,6 +3068,34 @@
     {
      "label": "ASYLUM PROVISION.ASYLUM ACCOM SEC 95",
      "amountGbp": 63343.62
+    }
+   ]
+  },
+  {
+   "entityId": "leicestershire-county-council-1-g",
+   "name": "Leicestershire County Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "LEICESTERSHIRE COUNTY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 1939039,
+   "transactions": 15,
+   "byFy": {
+    "2013/14": 54846,
+    "2014/15": 359739,
+    "2016/17": 40059,
+    "2026/27": 1484395
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 1831899
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 107140
     }
    ]
   },
@@ -2741,6 +3165,116 @@
     {
      "label": "PUBLIC ADMINSTRATION SERVICES",
      "amountGbp": 134323.4
+    }
+   ]
+  },
+  {
+   "entityId": "buckinghamshire-county-council-1-g",
+   "name": "Buckinghamshire County Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "BUCKINGHAMSHIRE COUNTY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 1732157.14,
+   "transactions": 14,
+   "byFy": {
+    "2013/14": 110222,
+    "2014/15": 487954,
+    "2016/17": 40783,
+    "2026/27": 1093198.14
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 1553240.14
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 178917
+    }
+   ]
+  },
+  {
+   "entityId": "london-borough-of-enfield-1-g",
+   "name": "London Borough of Enfield 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "LONDON BOROUGH OF ENFIELD 1 (G)"
+   ],
+   "amountGbp": 1667715.29,
+   "transactions": 14,
+   "byFy": {
+    "2013/14": 121507,
+    "2014/15": 871124,
+    "2016/17": 137773,
+    "2026/27": 537311.29
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 1546208.29
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 121507
+    }
+   ]
+  },
+  {
+   "entityId": "worcestershire-county-council-1-g",
+   "name": "Worcestershire County Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "WORCESTERSHIRE COUNTY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 1657564.57,
+   "transactions": 6,
+   "byFy": {
+    "2014/15": 198520.57,
+    "2026/27": 1459044
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 1626836
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 30728.57
+    }
+   ]
+  },
+  {
+   "entityId": "luton-borough-council-g",
+   "name": "Luton Borough Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "LUTON BOROUGH COUNCIL (G)"
+   ],
+   "amountGbp": 1656313.86,
+   "transactions": 8,
+   "byFy": {
+    "2013/14": 27122,
+    "2014/15": 152366,
+    "2016/17": 30448,
+    "2026/27": 1446377.86
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 1629191.86
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 27122
     }
    ]
   },
@@ -2841,6 +3375,77 @@
    ]
   },
   {
+   "entityId": "brighton-and-hove-council-g",
+   "name": "Brighton & Hove Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "BRIGHTON & HOVE COUNCIL (G)"
+   ],
+   "amountGbp": 1594376.28,
+   "transactions": 6,
+   "byFy": {
+    "2014/15": 62796,
+    "2016/17": 54882,
+    "2026/27": 1476698.28
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 1594376.28
+    }
+   ]
+  },
+  {
+   "entityId": "city-of-edinburgh-the-g",
+   "name": "City of Edinburgh (the) (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "CITY OF EDINBURGH (THE) (G)"
+   ],
+   "amountGbp": 1586157.14,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 1586157.14
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 1586157.14
+    }
+   ]
+  },
+  {
+   "entityId": "lancashire-county-council-1-g",
+   "name": "Lancashire County Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "LANCASHIRE COUNTY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 1585800.86,
+   "transactions": 5,
+   "byFy": {
+    "2013/14": 52114,
+    "2014/15": 47570,
+    "2026/27": 1486116.86
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 1533686.86
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 52114
+    }
+   ]
+  },
+  {
    "entityId": "legal-services-commission",
    "name": "Legal Services Commission",
    "companyNumber": null,
@@ -2867,6 +3472,33 @@
    ]
   },
   {
+   "entityId": "cushman-and-wakefield-debenham-tie-leung-ltd",
+   "name": "Cushman & Wakefield Debenham Tie Leung Ltd",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "CUSHMAN & WAKEFIELD DEBENHAM TIE LEUNG LTD"
+   ],
+   "amountGbp": 1566568.91,
+   "transactions": 14,
+   "byFy": {
+    "2024/25": 253732.8,
+    "2025/26": 1040054.77,
+    "2026/27": 272781.34
+   },
+   "topExpenseTypes": [
+    {
+     "label": "FM PROJECTS NON CAPITAL",
+     "amountGbp": 866300.34
+    },
+    {
+     "label": "IT LICENCES (PFI)",
+     "amountGbp": 700268.57
+    }
+   ]
+  },
+  {
    "entityId": "palladium-international-limited",
    "name": "Palladium International Limited",
    "companyNumber": null,
@@ -2889,56 +3521,74 @@
    ]
   },
   {
-   "entityId": "hertfordshire-county-council-1-g",
-   "name": "Hertfordshire County Council 1 (g)",
+   "entityId": "peterborough-city-council-g",
+   "name": "Peterborough City Council (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "HERTFORDSHIRE COUNTY COUNCIL 1 (G)"
+    "PETERBOROUGH CITY COUNCIL (G)"
    ],
-   "amountGbp": 1525426.29,
-   "transactions": 16,
+   "amountGbp": 1542336.14,
+   "transactions": 3,
    "byFy": {
-    "2013/14": 239246,
-    "2014/15": 1129351.29,
-    "2016/17": 156829
+    "2016/17": 49659,
+    "2026/27": 1492677.14
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 1286180.29
-    },
-    {
-     "label": "GRANTS",
-     "amountGbp": 239246
+     "amountGbp": 1542336.14
     }
    ]
   },
   {
-   "entityId": "cushman-and-wakefield-debenham-tie-leung-ltd",
-   "name": "Cushman & Wakefield Debenham Tie Leung Ltd",
+   "entityId": "landmarc-support-services-ltd",
+   "name": "Landmarc Support Services Ltd",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "CUSHMAN & WAKEFIELD DEBENHAM TIE LEUNG LTD"
+    "LANDMARC SUPPORT SERVICES LTD"
    ],
-   "amountGbp": 1417311.82,
-   "transactions": 13,
+   "amountGbp": 1511184.73,
+   "transactions": 20,
    "byFy": {
-    "2024/25": 253732.8,
-    "2025/26": 1040054.77,
-    "2026/27": 123524.25
+    "2025/26": 304432.79,
+    "2026/27": 1206751.94
    },
    "topExpenseTypes": [
     {
      "label": "FM PROJECTS NON CAPITAL",
-     "amountGbp": 717043.25
+     "amountGbp": 1511184.73
+    }
+   ]
+  },
+  {
+   "entityId": "glasgow-city-council-1-g",
+   "name": "Glasgow City Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "GLASGOW CITY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 1470439.32,
+   "transactions": 18,
+   "byFy": {
+    "2013/14": 163382,
+    "2014/15": 709587,
+    "2016/17": 170186.32,
+    "2026/27": 427284
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 1156444.32
     },
     {
-     "label": "IT LICENCES (PFI)",
-     "amountGbp": 700268.57
+     "label": "GRANTS",
+     "amountGbp": 313995
     }
    ]
   },
@@ -2966,6 +3616,33 @@
     {
      "label": "CONT OUT SERV OTHER",
      "amountGbp": 107238
+    }
+   ]
+  },
+  {
+   "entityId": "scotland-office",
+   "name": "Scotland Office",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "SCOTLAND OFFICE"
+   ],
+   "amountGbp": 1322247.46,
+   "transactions": 13,
+   "byFy": {
+    "2021/22": 564790.5,
+    "2022/23": 51706,
+    "2026/27": 705750.96
+   },
+   "topExpenseTypes": [
+    {
+     "label": "LEGAL ADVICE",
+     "amountGbp": 1040082.28
+    },
+    {
+     "label": "LEGAL REPRESENTATION",
+     "amountGbp": 282165.18
     }
    ]
   },
@@ -3037,56 +3714,110 @@
    ]
   },
   {
-   "entityId": "scotland-office",
-   "name": "Scotland Office",
+   "entityId": "trafford-metropolitan-borough-council-g",
+   "name": "Trafford Metropolitan Borough Council (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "SCOTLAND OFFICE"
+    "TRAFFORD METROPOLITAN BOROUGH COUNCIL (G)"
    ],
-   "amountGbp": 1235220.68,
-   "transactions": 11,
+   "amountGbp": 1249001.57,
+   "transactions": 2,
    "byFy": {
-    "2021/22": 564790.5,
-    "2022/23": 51706,
-    "2026/27": 618724.18
-   },
-   "topExpenseTypes": [
-    {
-     "label": "LEGAL ADVICE",
-     "amountGbp": 953055.5
-    },
-    {
-     "label": "LEGAL REPRESENTATION",
-     "amountGbp": 282165.18
-    }
-   ]
-  },
-  {
-   "entityId": "london-borough-of-islington-g",
-   "name": "London Borough of Islington (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "LONDON BOROUGH OF ISLINGTON (G)"
-   ],
-   "amountGbp": 1210855.86,
-   "transactions": 19,
-   "byFy": {
-    "2013/14": 246263,
-    "2014/15": 841248.86,
-    "2016/17": 123344
+    "2026/27": 1249001.57
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 866731
-    },
+     "amountGbp": 1249001.57
+    }
+   ]
+  },
+  {
+   "entityId": "wiltshire-county-council-1-g",
+   "name": "Wiltshire County Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "WILTSHIRE COUNTY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 1244293.15,
+   "transactions": 3,
+   "byFy": {
+    "2014/15": 35746,
+    "2026/27": 1208547.15
+   },
+   "topExpenseTypes": [
     {
-     "label": "GRANTS",
-     "amountGbp": 344124.86
+     "label": "GRANT",
+     "amountGbp": 1244293.15
+    }
+   ]
+  },
+  {
+   "entityId": "london-borough-of-newham-g",
+   "name": "London Borough of Newham (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "LONDON BOROUGH OF NEWHAM (G)"
+   ],
+   "amountGbp": 1242305,
+   "transactions": 10,
+   "byFy": {
+    "2014/15": 508947,
+    "2016/17": 109735,
+    "2026/27": 623623
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 1242305
+    }
+   ]
+  },
+  {
+   "entityId": "calderdale-mbc-g",
+   "name": "Calderdale Mbc (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "CALDERDALE MBC (G)"
+   ],
+   "amountGbp": 1207684.42,
+   "transactions": 5,
+   "byFy": {
+    "2026/27": 1207684.42
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 1207684.42
+    }
+   ]
+  },
+  {
+   "entityId": "dorset-council-g",
+   "name": "Dorset Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "DORSET COUNCIL (G)"
+   ],
+   "amountGbp": 1168050.14,
+   "transactions": 3,
+   "byFy": {
+    "2026/27": 1168050.14
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 1168050.14
     }
    ]
   },
@@ -3145,29 +3876,24 @@
    ]
   },
   {
-   "entityId": "london-borough-of-enfield-1-g",
-   "name": "London Borough of Enfield 1 (g)",
+   "entityId": "sandwell-metropolitan-borough-council-g",
+   "name": "Sandwell Metropolitan Borough Council (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "LONDON BOROUGH OF ENFIELD 1 (G)"
+    "SANDWELL METROPOLITAN BOROUGH COUNCIL (G)"
    ],
-   "amountGbp": 1130404,
-   "transactions": 12,
+   "amountGbp": 1090466.43,
+   "transactions": 3,
    "byFy": {
-    "2013/14": 121507,
-    "2014/15": 871124,
-    "2016/17": 137773
+    "2016/17": 31681,
+    "2026/27": 1058785.43
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 1008897
-    },
-    {
-     "label": "GRANTS",
-     "amountGbp": 121507
+     "amountGbp": 1090466.43
     }
    ]
   },
@@ -3277,6 +4003,27 @@
    ]
   },
   {
+   "entityId": "somerset-county-council-1-g",
+   "name": "Somerset County Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "SOMERSET COUNTY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 1055899.86,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 1055899.86
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 1055899.86
+    }
+   ]
+  },
+  {
    "entityId": "kriminal-varden",
    "name": "Kriminal Varden",
    "companyNumber": null,
@@ -3298,29 +4045,91 @@
    ]
   },
   {
-   "entityId": "glasgow-city-council-1-g",
-   "name": "Glasgow City Council 1 (g)",
+   "entityId": "newcastle-city-council-g",
+   "name": "Newcastle City Council (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "GLASGOW CITY COUNCIL 1 (G)"
+    "NEWCASTLE CITY COUNCIL (G)"
    ],
-   "amountGbp": 1043155.32,
-   "transactions": 17,
+   "amountGbp": 1007959.72,
+   "transactions": 4,
    "byFy": {
-    "2013/14": 163382,
-    "2014/15": 709587,
-    "2016/17": 170186.32
+    "2014/15": 28964,
+    "2026/27": 978995.72
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 729160.32
+     "amountGbp": 978995.72
     },
     {
      "label": "GRANTS",
-     "amountGbp": 313995
+     "amountGbp": 28964
+    }
+   ]
+  },
+  {
+   "entityId": "west-northamptonshire-council-g",
+   "name": "West Northamptonshire Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "WEST NORTHAMPTONSHIRE COUNCIL (G)"
+   ],
+   "amountGbp": 1007438.57,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 1007438.57
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 1007438.57
+    }
+   ]
+  },
+  {
+   "entityId": "doncaster-mbc-1-g",
+   "name": "Doncaster Mbc 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "DONCASTER MBC 1 (G)"
+   ],
+   "amountGbp": 1005068.72,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 1005068.72
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 1005068.72
+    }
+   ]
+  },
+  {
+   "entityId": "brent-council-g",
+   "name": "Brent Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "BRENT COUNCIL (G)"
+   ],
+   "amountGbp": 999774.42,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 999774.42
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 999774.42
     }
    ]
   },
@@ -3346,51 +4155,149 @@
    ]
   },
   {
-   "entityId": "oxfordshire-county-council-1-g",
-   "name": "Oxfordshire County Council 1 (g)",
+   "entityId": "oldham-council-g",
+   "name": "Oldham Council (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "OXFORDSHIRE COUNTY COUNCIL 1 (G)"
+    "OLDHAM COUNCIL (G)"
    ],
-   "amountGbp": 965210,
-   "transactions": 14,
+   "amountGbp": 914802.86,
+   "transactions": 2,
    "byFy": {
-    "2013/14": 129454,
-    "2014/15": 722144,
-    "2016/17": 113612
+    "2026/27": 914802.86
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 835756
-    },
-    {
-     "label": "GRANTS",
-     "amountGbp": 129454
+     "amountGbp": 914802.86
     }
    ]
   },
   {
-   "entityId": "landmarc-support-services-ltd",
-   "name": "Landmarc Support Services Ltd",
+   "entityId": "sheffield-city-council-g",
+   "name": "Sheffield City Council (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "LANDMARC SUPPORT SERVICES LTD"
+    "SHEFFIELD CITY COUNCIL (G)"
    ],
-   "amountGbp": 861932.26,
-   "transactions": 11,
+   "amountGbp": 896794.29,
+   "transactions": 3,
    "byFy": {
-    "2025/26": 304432.79,
-    "2026/27": 557499.47
+    "2016/17": 31014,
+    "2026/27": 865780.29
    },
    "topExpenseTypes": [
     {
-     "label": "FM PROJECTS NON CAPITAL",
-     "amountGbp": 861932.26
+     "label": "GRANT",
+     "amountGbp": 896794.29
+    }
+   ]
+  },
+  {
+   "entityId": "london-borough-of-sutton-1-g",
+   "name": "London Borough of Sutton 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "LONDON BOROUGH OF SUTTON 1 (G)"
+   ],
+   "amountGbp": 882846.43,
+   "transactions": 6,
+   "byFy": {
+    "2014/15": 164133,
+    "2016/17": 32873,
+    "2026/27": 685840.43
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 799298.43
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 83548
+    }
+   ]
+  },
+  {
+   "entityId": "north-yorkshire-county-council-g",
+   "name": "North Yorkshire County Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "NORTH YORKSHIRE COUNTY COUNCIL (G)"
+   ],
+   "amountGbp": 863084.86,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 863084.86
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 863084.86
+    }
+   ]
+  },
+  {
+   "entityId": "plymouth-city-council-1-g",
+   "name": "Plymouth City Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "PLYMOUTH CITY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 858434.52,
+   "transactions": 7,
+   "byFy": {
+    "2013/14": 25986,
+    "2014/15": 27426,
+    "2016/17": 115322.95,
+    "2026/27": 689699.57
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 832448.52
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 25986
+    }
+   ]
+  },
+  {
+   "entityId": "hammersmith-and-fulham-community-g",
+   "name": "Hammersmith & Fulham Community (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "HAMMERSMITH & FULHAM COMMUNITY (G)"
+   ],
+   "amountGbp": 856433.86,
+   "transactions": 8,
+   "byFy": {
+    "2013/14": 36930,
+    "2014/15": 145478,
+    "2016/17": 49331,
+    "2026/27": 624694.86
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 819503.86
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 36930
     }
    ]
   },
@@ -3435,6 +4342,27 @@
     {
      "label": "POLITICS & CIVIC AFFAIRS.REFUGEE PROG. SECT 95",
      "amountGbp": 854638.61
+    }
+   ]
+  },
+  {
+   "entityId": "north-somerset-district-council-1-g",
+   "name": "North Somerset District Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "NORTH SOMERSET DISTRICT COUNCIL 1 (G)"
+   ],
+   "amountGbp": 848706.29,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 848706.29
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 848706.29
     }
    ]
   },
@@ -3500,29 +4428,51 @@
    ]
   },
   {
-   "entityId": "hampshire-county-council-1-g",
-   "name": "Hampshire County Council 1 (g)",
+   "entityId": "cardiff-county-council-1-g",
+   "name": "Cardiff County Council 1 (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "HAMPSHIRE COUNTY COUNCIL 1 (G)"
+    "CARDIFF COUNTY COUNCIL 1 (G)"
    ],
-   "amountGbp": 804490,
-   "transactions": 15,
+   "amountGbp": 810476.29,
+   "transactions": 12,
    "byFy": {
-    "2013/14": 171695,
-    "2014/15": 564487,
-    "2016/17": 68308
+    "2013/14": 81869,
+    "2014/15": 259718,
+    "2016/17": 37275,
+    "2026/27": 431614.29
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 632795
+     "amountGbp": 672833.29
     },
     {
      "label": "GRANTS",
-     "amountGbp": 171695
+     "amountGbp": 137643
+    }
+   ]
+  },
+  {
+   "entityId": "newport-county-borough-council-1-g",
+   "name": "Newport County Borough Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "NEWPORT COUNTY BOROUGH COUNCIL 1 (G)"
+   ],
+   "amountGbp": 796737.57,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 796737.57
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 796737.57
     }
    ]
   },
@@ -3544,6 +4494,27 @@
     {
      "label": "ASYLUM SERVICES.ASYLUM SERVICES",
      "amountGbp": 787913.03
+    }
+   ]
+  },
+  {
+   "entityId": "medway-council-g",
+   "name": "Medway Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "MEDWAY COUNCIL (G)"
+   ],
+   "amountGbp": 787777.15,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 787777.15
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 787777.15
     }
    ]
   },
@@ -3600,29 +4571,57 @@
    ]
   },
   {
-   "entityId": "staffordshire-county-council-1-g",
-   "name": "Staffordshire County Council 1 (g)",
+   "entityId": "london-borough-of-harrow-1-g",
+   "name": "London Borough of Harrow 1 (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "STAFFORDSHIRE COUNTY COUNCIL 1 (G)"
+    "LONDON BOROUGH OF HARROW 1 (G)"
    ],
-   "amountGbp": 767183,
-   "transactions": 12,
+   "amountGbp": 763465.86,
+   "transactions": 13,
    "byFy": {
-    "2013/14": 136450,
-    "2014/15": 483460,
-    "2016/17": 147273
+    "2013/14": 87282,
+    "2014/15": 431660,
+    "2016/17": 64781,
+    "2026/27": 179742.86
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 556669
+     "amountGbp": 637099.86
     },
     {
      "label": "GRANTS",
-     "amountGbp": 210514
+     "amountGbp": 126366
+    }
+   ]
+  },
+  {
+   "entityId": "bolton-mbc-1-g",
+   "name": "Bolton Mbc 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "BOLTON MBC 1 (G)"
+   ],
+   "amountGbp": 757840.86,
+   "transactions": 6,
+   "byFy": {
+    "2013/14": 81000,
+    "2014/15": 207000,
+    "2026/27": 469840.86
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 676840.86
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 81000
     }
    ]
   },
@@ -3672,6 +4671,71 @@
    ]
   },
   {
+   "entityId": "powys-county-council-1-g",
+   "name": "Powys County Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "POWYS COUNTY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 751326.42,
+   "transactions": 5,
+   "byFy": {
+    "2026/27": 751326.42
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 751326.42
+    }
+   ]
+  },
+  {
+   "entityId": "city-of-bradford-metropolitan-district-council-g",
+   "name": "City of Bradford Metropolitan District Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "CITY OF BRADFORD METROPOLITAN DISTRICT COUNCIL (G)"
+   ],
+   "amountGbp": 746434.19,
+   "transactions": 1,
+   "byFy": {
+    "2026/27": 746434.19
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 746434.19
+    }
+   ]
+  },
+  {
+   "entityId": "london-borough-of-haringey-g",
+   "name": "London Borough of Haringey (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "LONDON BOROUGH OF HARINGEY (G)"
+   ],
+   "amountGbp": 742859.43,
+   "transactions": 6,
+   "byFy": {
+    "2014/15": 223157,
+    "2016/17": 69439,
+    "2026/27": 450263.43
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 742859.43
+    }
+   ]
+  },
+  {
    "entityId": "london-borough-of-barnet-1-g",
    "name": "London Borough of Barnet 1 (g)",
    "companyNumber": null,
@@ -3698,6 +4762,53 @@
    ]
   },
   {
+   "entityId": "mitie-care-and-custody",
+   "name": "Mitie Care & Custody",
+   "companyNumber": null,
+   "role": "custodial",
+   "mergeBasis": "Mitie group companies are kept separate. Mitie FM, Mitie Ltd and Mitie Care & Custody are distinct registered companies doing different work.",
+   "rawSuppliers": [
+    "MITIE CARE & CUSTODY LTD"
+   ],
+   "amountGbp": 722821.11,
+   "transactions": 16,
+   "byFy": {
+    "2023/24": 26201,
+    "2026/27": 696620.11
+   },
+   "topExpenseTypes": [
+    {
+     "label": "CONTRACTS",
+     "amountGbp": 457930.91
+    },
+    {
+     "label": "IN COUNTRY ESCORT",
+     "amountGbp": 264890.2
+    }
+   ]
+  },
+  {
+   "entityId": "city-of-york-council-1-g",
+   "name": "City of York Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "CITY OF YORK COUNCIL 1 (G)"
+   ],
+   "amountGbp": 721346.86,
+   "transactions": 4,
+   "byFy": {
+    "2026/27": 721346.86
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 721346.86
+    }
+   ]
+  },
+  {
    "entityId": "mabway-ltd",
    "name": "Mabway Ltd",
    "companyNumber": null,
@@ -3715,6 +4826,104 @@
     {
      "label": "CONT OUT SERV OTHER",
      "amountGbp": 711645.47
+    }
+   ]
+  },
+  {
+   "entityId": "allied-publicity-services-manchester-limited",
+   "name": "Allied Publicity Services (manchester) Limited",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "ALLIED PUBLICITY SERVICES (MANCHESTER) LIMITED"
+   ],
+   "amountGbp": 700264.65,
+   "transactions": 14,
+   "byFy": {
+    "2022/23": 75129.6,
+    "2023/24": 181459.2,
+    "2026/27": 443675.85
+   },
+   "topExpenseTypes": [
+    {
+     "label": "MARKETING & MEDIA",
+     "amountGbp": 256588.8
+    },
+    {
+     "label": "OTHER",
+     "amountGbp": 179188.77
+    },
+    {
+     "label": "OFFICE MACHINERY",
+     "amountGbp": 170970.68
+    },
+    {
+     "label": "PRINTING",
+     "amountGbp": 93516.4
+    }
+   ]
+  },
+  {
+   "entityId": "durham-county-council-1-g",
+   "name": "Durham County Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "DURHAM COUNTY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 696316.14,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 696316.14
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 696316.14
+    }
+   ]
+  },
+  {
+   "entityId": "rotherham-metropolitan-borough-council-g",
+   "name": "Rotherham Metropolitan Borough Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "ROTHERHAM METROPOLITAN BOROUGH COUNCIL (G)"
+   ],
+   "amountGbp": 694274.72,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 694274.72
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 694274.72
+    }
+   ]
+  },
+  {
+   "entityId": "tetra-tech-ltd",
+   "name": "Tetra Tech Ltd",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "TETRA TECH LTD"
+   ],
+   "amountGbp": 689229.24,
+   "transactions": 4,
+   "byFy": {
+    "2026/27": 689229.24
+   },
+   "topExpenseTypes": [
+    {
+     "label": "FM PROJECTS NON CAPITAL",
+     "amountGbp": 689229.24
     }
    ]
   },
@@ -3793,6 +5002,27 @@
    ]
   },
   {
+   "entityId": "carmarthenshire-county-council-1-g",
+   "name": "Carmarthenshire County Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "CARMARTHENSHIRE COUNTY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 660773.42,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 660773.42
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 660773.42
+    }
+   ]
+  },
+  {
    "entityId": "get-skills-employment-and-training-ltd",
    "name": "Get Skills Employment & Training Ltd",
    "companyNumber": null,
@@ -3811,68 +5041,6 @@
     {
      "label": "PERSONNEL RELATED",
      "amountGbp": 648662.28
-    }
-   ]
-  },
-  {
-   "entityId": "buckinghamshire-county-council-1-g",
-   "name": "Buckinghamshire County Council 1 (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "BUCKINGHAMSHIRE COUNTY COUNCIL 1 (G)"
-   ],
-   "amountGbp": 638959,
-   "transactions": 12,
-   "byFy": {
-    "2013/14": 110222,
-    "2014/15": 487954,
-    "2016/17": 40783
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 460042
-    },
-    {
-     "label": "GRANTS",
-     "amountGbp": 178917
-    }
-   ]
-  },
-  {
-   "entityId": "allied-publicity-services-manchester-limited",
-   "name": "Allied Publicity Services (manchester) Limited",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "ALLIED PUBLICITY SERVICES (MANCHESTER) LIMITED"
-   ],
-   "amountGbp": 627742.67,
-   "transactions": 12,
-   "byFy": {
-    "2022/23": 75129.6,
-    "2023/24": 181459.2,
-    "2026/27": 371153.87
-   },
-   "topExpenseTypes": [
-    {
-     "label": "MARKETING & MEDIA",
-     "amountGbp": 256588.8
-    },
-    {
-     "label": "OFFICE MACHINERY",
-     "amountGbp": 170970.68
-    },
-    {
-     "label": "OTHER",
-     "amountGbp": 106666.79
-    },
-    {
-     "label": "PRINTING",
-     "amountGbp": 93516.4
     }
    ]
   },
@@ -3904,6 +5072,28 @@
    ]
   },
   {
+   "entityId": "london-borough-of-barnet-g",
+   "name": "London Borough of Barnet (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "LONDON BOROUGH OF BARNET (G)"
+   ],
+   "amountGbp": 620197.71,
+   "transactions": 2,
+   "byFy": {
+    "2016/17": 86292,
+    "2026/27": 533905.71
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 620197.71
+    }
+   ]
+  },
+  {
    "entityId": "nhs-surrey-and-sussex-icb",
    "name": "NHS Surrey & Sussex Icb",
    "companyNumber": null,
@@ -3921,28 +5111,6 @@
     {
      "label": "FM PROJECTS NON CAPITAL",
      "amountGbp": 618833.6
-    }
-   ]
-  },
-  {
-   "entityId": "london-borough-of-newham-g",
-   "name": "London Borough of Newham (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "LONDON BOROUGH OF NEWHAM (G)"
-   ],
-   "amountGbp": 618682,
-   "transactions": 9,
-   "byFy": {
-    "2014/15": 508947,
-    "2016/17": 109735
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 618682
     }
    ]
   },
@@ -3994,6 +5162,69 @@
    ]
   },
   {
+   "entityId": "vf-services-uk-ltd",
+   "name": "Vf Services UK Ltd",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "VF SERVICES UK LTD"
+   ],
+   "amountGbp": 604318.7,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 604318.7
+   },
+   "topExpenseTypes": [
+    {
+     "label": "BUILDING SERVICE CHARGES",
+     "amountGbp": 604318.7
+    }
+   ]
+  },
+  {
+   "entityId": "warrington-borough-council-g",
+   "name": "Warrington Borough Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "WARRINGTON BOROUGH COUNCIL (G)"
+   ],
+   "amountGbp": 602173,
+   "transactions": 1,
+   "byFy": {
+    "2026/27": 602173
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 602173
+    }
+   ]
+  },
+  {
+   "entityId": "south-tyneside-council-g",
+   "name": "South Tyneside Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "SOUTH TYNESIDE COUNCIL (G)"
+   ],
+   "amountGbp": 600268.71,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 600268.71
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 600268.71
+    }
+   ]
+  },
+  {
    "entityId": "unhcr-g",
    "name": "Unhcr (g)",
    "companyNumber": null,
@@ -4011,6 +5242,27 @@
     {
      "label": "GRANT",
      "amountGbp": 600000
+    }
+   ]
+  },
+  {
+   "entityId": "northumberland-county-council-1-g",
+   "name": "Northumberland County Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "NORTHUMBERLAND COUNTY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 597150,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 597150
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 597150
     }
    ]
   },
@@ -4040,29 +5292,44 @@
    ]
   },
   {
-   "entityId": "london-borough-of-harrow-1-g",
-   "name": "London Borough of Harrow 1 (g)",
+   "entityId": "fife-council-g",
+   "name": "Fife Council (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "LONDON BOROUGH OF HARROW 1 (G)"
+    "FIFE COUNCIL (G)"
    ],
-   "amountGbp": 583723,
-   "transactions": 12,
+   "amountGbp": 583265.29,
+   "transactions": 2,
    "byFy": {
-    "2013/14": 87282,
-    "2014/15": 431660,
-    "2016/17": 64781
+    "2026/27": 583265.29
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 457357
-    },
+     "amountGbp": 583265.29
+    }
+   ]
+  },
+  {
+   "entityId": "gleeds-cost-management-ltd",
+   "name": "Gleeds Cost Management Ltd",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "GLEEDS COST MANAGEMENT LTD"
+   ],
+   "amountGbp": 582232.23,
+   "transactions": 5,
+   "byFy": {
+    "2026/27": 582232.23
+   },
+   "topExpenseTypes": [
     {
-     "label": "GRANTS",
-     "amountGbp": 126366
+     "label": "FM PROJECTS NON CAPITAL",
+     "amountGbp": 582232.23
     }
    ]
   },
@@ -4168,33 +5435,6 @@
    ]
   },
   {
-   "entityId": "birmingham-city-council-g",
-   "name": "Birmingham City Council (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "BIRMINGHAM CITY COUNCIL (G)"
-   ],
-   "amountGbp": 562503,
-   "transactions": 13,
-   "byFy": {
-    "2013/14": 61381,
-    "2014/15": 311165,
-    "2016/17": 189957
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 473191
-    },
-    {
-     "label": "GRANTS",
-     "amountGbp": 89312
-    }
-   ]
-  },
-  {
    "entityId": "refugee-action-g",
    "name": "Refugee Action (g)",
    "companyNumber": null,
@@ -4239,6 +5479,27 @@
     {
      "label": "ASYLUM PROVISION.ASYLUM CONT OUT SERV",
      "amountGbp": 558079.88
+    }
+   ]
+  },
+  {
+   "entityId": "north-northamptonshire-council-g",
+   "name": "North Northamptonshire Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "NORTH NORTHAMPTONSHIRE COUNCIL (G)"
+   ],
+   "amountGbp": 555272.43,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 555272.43
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 555272.43
     }
    ]
   },
@@ -4314,6 +5575,27 @@
     {
      "label": "GRANTS",
      "amountGbp": 52612
+    }
+   ]
+  },
+  {
+   "entityId": "north-tyneside-council-g",
+   "name": "North Tyneside Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "NORTH TYNESIDE COUNCIL (G)"
+   ],
+   "amountGbp": 547148.86,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 547148.86
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 547148.86
     }
    ]
   },
@@ -4410,6 +5692,27 @@
    ]
   },
   {
+   "entityId": "cheshire-east-borough-council-g",
+   "name": "Cheshire East Borough Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "CHESHIRE EAST BOROUGH COUNCIL (G)"
+   ],
+   "amountGbp": 526240,
+   "transactions": 1,
+   "byFy": {
+    "2026/27": 526240
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 526240
+    }
+   ]
+  },
+  {
    "entityId": "scottish-refugee-council-scotland",
    "name": "Scottish Refugee Council ( Scotland )",
    "companyNumber": null,
@@ -4428,6 +5731,96 @@
     {
      "label": "ASYLUM PROVISION.ASYLUM CONT OUT SERV",
      "amountGbp": 522258.97
+    }
+   ]
+  },
+  {
+   "entityId": "salford-city-council-g",
+   "name": "Salford City Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "SALFORD CITY COUNCIL (G)"
+   ],
+   "amountGbp": 518724.71,
+   "transactions": 3,
+   "byFy": {
+    "2014/15": 110250,
+    "2026/27": 408474.71
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 518724.71
+    }
+   ]
+  },
+  {
+   "entityId": "caerphilly-county-borough-council-g",
+   "name": "Caerphilly County Borough Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "CAERPHILLY COUNTY BOROUGH COUNCIL (G)"
+   ],
+   "amountGbp": 517276.14,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 517276.14
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 517276.14
+    }
+   ]
+  },
+  {
+   "entityId": "city-of-stoke-on-trent-g",
+   "name": "City of Stoke on Trent (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "CITY OF STOKE ON TRENT (G)"
+   ],
+   "amountGbp": 515388,
+   "transactions": 3,
+   "byFy": {
+    "2014/15": 58646,
+    "2026/27": 456742
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 482728
+    },
+    {
+     "label": "GRANTS",
+     "amountGbp": 32660
+    }
+   ]
+  },
+  {
+   "entityId": "bath-and-north-east-somerset-council-g",
+   "name": "Bath & North East Somerset Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "BATH & NORTH EAST SOMERSET COUNCIL (G)"
+   ],
+   "amountGbp": 515363.57,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 515363.57
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 515363.57
     }
    ]
   },
@@ -4453,6 +5846,49 @@
     {
      "label": "END USER COMPUTER SOFTWARE",
      "amountGbp": 177922.8
+    }
+   ]
+  },
+  {
+   "entityId": "herefordshire-council-g",
+   "name": "Herefordshire Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "HEREFORDSHIRE COUNCIL (G)"
+   ],
+   "amountGbp": 509536.86,
+   "transactions": 3,
+   "byFy": {
+    "2016/17": 51657,
+    "2026/27": 457879.86
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 509536.86
+    }
+   ]
+  },
+  {
+   "entityId": "ministry-of-defence",
+   "name": "Ministry of Defence",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "MINISTRY OF DEFENCE"
+   ],
+   "amountGbp": 500419.5,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 500419.5
+   },
+   "topExpenseTypes": [
+    {
+     "label": "FM PROJECTS NON CAPITAL",
+     "amountGbp": 500419.5
     }
    ]
   },
@@ -4538,6 +5974,27 @@
    ]
   },
   {
+   "entityId": "aberdeen-city-council-g",
+   "name": "Aberdeen City Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "ABERDEEN CITY COUNCIL (G)"
+   ],
+   "amountGbp": 481643,
+   "transactions": 3,
+   "byFy": {
+    "2026/27": 481643
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 481643
+    }
+   ]
+  },
+  {
    "entityId": "london-borough-of-ealing-1-g",
    "name": "London Borough of Ealing 1 (g)",
    "companyNumber": null,
@@ -4586,29 +6043,23 @@
    ]
   },
   {
-   "entityId": "leeds-city-council-1-g",
-   "name": "Leeds City Council 1 (g)",
+   "entityId": "gateshead-council-g",
+   "name": "Gateshead Council (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "LEEDS CITY COUNCIL 1 (G)"
+    "GATESHEAD COUNCIL (G)"
    ],
-   "amountGbp": 471083,
-   "transactions": 14,
+   "amountGbp": 472955.71,
+   "transactions": 2,
    "byFy": {
-    "2013/14": 64649,
-    "2014/15": 366272,
-    "2016/17": 40162
+    "2026/27": 472955.71
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 370205
-    },
-    {
-     "label": "GRANTS",
-     "amountGbp": 100878
+     "amountGbp": 472955.71
     }
    ]
   },
@@ -4655,33 +6106,6 @@
    ]
   },
   {
-   "entityId": "leicestershire-county-council-1-g",
-   "name": "Leicestershire County Council 1 (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "LEICESTERSHIRE COUNTY COUNCIL 1 (G)"
-   ],
-   "amountGbp": 454644,
-   "transactions": 12,
-   "byFy": {
-    "2013/14": 54846,
-    "2014/15": 359739,
-    "2016/17": 40059
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 347504
-    },
-    {
-     "label": "GRANTS",
-     "amountGbp": 107140
-    }
-   ]
-  },
-  {
    "entityId": "cabinet-office",
    "name": "Cabinet Office",
    "companyNumber": null,
@@ -4709,6 +6133,33 @@
     {
      "label": "RUN COST DEVICE PFI",
      "amountGbp": 89971.23
+    }
+   ]
+  },
+  {
+   "entityId": "aecom-ltd",
+   "name": "AECOM Ltd",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "AECOM LTD"
+   ],
+   "amountGbp": 446919.56,
+   "transactions": 6,
+   "byFy": {
+    "2024/25": 205783.27,
+    "2025/26": 81363.29,
+    "2026/27": 159773
+   },
+   "topExpenseTypes": [
+    {
+     "label": "FM PROJECTS NON CAPITAL",
+     "amountGbp": 241136.29
+    },
+    {
+     "label": "PROJECT",
+     "amountGbp": 205783.27
     }
    ]
   },
@@ -4761,28 +6212,44 @@
    ]
   },
   {
-   "entityId": "mitie-care-and-custody",
-   "name": "Mitie Care & Custody",
+   "entityId": "rochdale-borough-council-g",
+   "name": "Rochdale Borough Council (g)",
    "companyNumber": null,
-   "role": "custodial",
-   "mergeBasis": "Mitie group companies are kept separate. Mitie FM, Mitie Ltd and Mitie Care & Custody are distinct registered companies doing different work.",
+   "role": "other",
+   "mergeBasis": null,
    "rawSuppliers": [
-    "MITIE CARE & CUSTODY LTD"
+    "ROCHDALE BOROUGH COUNCIL (G)"
    ],
-   "amountGbp": 434060.57,
-   "transactions": 10,
+   "amountGbp": 435658.29,
+   "transactions": 2,
    "byFy": {
-    "2023/24": 26201,
-    "2026/27": 407859.57
+    "2026/27": 435658.29
    },
    "topExpenseTypes": [
     {
-     "label": "CONTRACTS",
-     "amountGbp": 279652.61
-    },
+     "label": "GRANT",
+     "amountGbp": 435658.29
+    }
+   ]
+  },
+  {
+   "entityId": "conwy-county-borough-council-g",
+   "name": "Conwy County Borough Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "CONWY COUNTY BOROUGH COUNCIL (G)"
+   ],
+   "amountGbp": 430089.29,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 430089.29
+   },
+   "topExpenseTypes": [
     {
-     "label": "IN COUNTRY ESCORT",
-     "amountGbp": 154407.96
+     "label": "GRANT",
+     "amountGbp": 430089.29
     }
    ]
   },
@@ -4829,27 +6296,6 @@
    ]
   },
   {
-   "entityId": "tetra-tech-ltd",
-   "name": "Tetra Tech Ltd",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "TETRA TECH LTD"
-   ],
-   "amountGbp": 418357.83,
-   "transactions": 2,
-   "byFy": {
-    "2026/27": 418357.83
-   },
-   "topExpenseTypes": [
-    {
-     "label": "FM PROJECTS NON CAPITAL",
-     "amountGbp": 418357.83
-    }
-   ]
-  },
-  {
    "entityId": "ipsos-market-research-ltd",
    "name": "Ipsos (market Research) Ltd",
    "companyNumber": null,
@@ -4869,6 +6315,27 @@
     {
      "label": "RESEARCH AND DEVELOPMENT",
      "amountGbp": 417536.78
+    }
+   ]
+  },
+  {
+   "entityId": "cumberland-council-g",
+   "name": "Cumberland Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "CUMBERLAND COUNCIL (G)"
+   ],
+   "amountGbp": 417227.14,
+   "transactions": 1,
+   "byFy": {
+    "2026/27": 417227.14
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 417227.14
     }
    ]
   },
@@ -4912,33 +6379,6 @@
     {
      "label": "IT & TELECOMS COMPONENTS",
      "amountGbp": 409504.44
-    }
-   ]
-  },
-  {
-   "entityId": "london-borough-of-southwark-1-g",
-   "name": "London Borough of Southwark 1 (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "LONDON BOROUGH OF SOUTHWARK 1 (G)"
-   ],
-   "amountGbp": 404095,
-   "transactions": 9,
-   "byFy": {
-    "2013/14": 25418,
-    "2014/15": 352265,
-    "2016/17": 26412
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 301621
-    },
-    {
-     "label": "GRANTS",
-     "amountGbp": 102474
     }
    ]
   },
@@ -4994,28 +6434,6 @@
    ]
   },
   {
-   "entityId": "west-sussex-county-council-g",
-   "name": "West Sussex County Council (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "WEST SUSSEX COUNTY COUNCIL (G)"
-   ],
-   "amountGbp": 391847,
-   "transactions": 5,
-   "byFy": {
-    "2014/15": 238641,
-    "2016/17": 153206
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 391847
-    }
-   ]
-  },
-  {
    "entityId": "london-borough-of-lambeth-1-g",
    "name": "London Borough of Lambeth 1 (g)",
    "companyNumber": null,
@@ -5063,6 +6481,27 @@
    ]
   },
   {
+   "entityId": "east-dunbartonshire-council-g",
+   "name": "East Dunbartonshire Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "EAST DUNBARTONSHIRE COUNCIL (G)"
+   ],
+   "amountGbp": 386386,
+   "transactions": 1,
+   "byFy": {
+    "2026/27": 386386
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 386386
+    }
+   ]
+  },
+  {
    "entityId": "thurrock-council-g",
    "name": "Thurrock Council (g)",
    "companyNumber": null,
@@ -5081,33 +6520,6 @@
     {
      "label": "GRANT",
      "amountGbp": 383027
-    }
-   ]
-  },
-  {
-   "entityId": "cardiff-county-council-1-g",
-   "name": "Cardiff County Council 1 (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "CARDIFF COUNTY COUNCIL 1 (G)"
-   ],
-   "amountGbp": 378862,
-   "transactions": 11,
-   "byFy": {
-    "2013/14": 81869,
-    "2014/15": 259718,
-    "2016/17": 37275
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 241219
-    },
-    {
-     "label": "GRANTS",
-     "amountGbp": 137643
     }
    ]
   },
@@ -5181,6 +6593,27 @@
    ]
   },
   {
+   "entityId": "department-for-science-innovation-and-technology",
+   "name": "Department for Science Innovation & Technology",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "DEPARTMENT FOR SCIENCE INNOVATION & TECHNOLOGY"
+   ],
+   "amountGbp": 371753.12,
+   "transactions": 3,
+   "byFy": {
+    "2026/27": 371753.12
+   },
+   "topExpenseTypes": [
+    {
+     "label": "POSTAGE",
+     "amountGbp": 371753.12
+    }
+   ]
+  },
+  {
    "entityId": "london-borough-of-hackney-g",
    "name": "London Borough of Hackney (g)",
    "companyNumber": null,
@@ -5208,6 +6641,61 @@
    ]
   },
   {
+   "entityId": "stockton-on-tees-borough-council-1-g",
+   "name": "Stockton on Tees Borough Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "STOCKTON ON TEES BOROUGH COUNCIL 1 (G)"
+   ],
+   "amountGbp": 356320.86,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 356320.86
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 356320.86
+    }
+   ]
+  },
+  {
+   "entityId": "crown-solicitors-office",
+   "name": "Crown Solicitors Office",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "CROWN SOLICITORS OFFICE"
+   ],
+   "amountGbp": 353607.14,
+   "transactions": 11,
+   "byFy": {
+    "2021/22": 56853.48,
+    "2026/27": 296753.66
+   },
+   "topExpenseTypes": [
+    {
+     "label": "LEGAL ADVICE",
+     "amountGbp": 231030.06
+    },
+    {
+     "label": "LEGAL REPRESENTATION",
+     "amountGbp": 90091.08
+    },
+    {
+     "label": "PUBLIC",
+     "amountGbp": 23000
+    },
+    {
+     "label": "ADVERSE LEGAL",
+     "amountGbp": 9486
+    }
+   ]
+  },
+  {
    "entityId": "london-borough-of-redbridge-g",
    "name": "London Borough of Redbridge (g)",
    "companyNumber": null,
@@ -5226,6 +6714,27 @@
     {
      "label": "GRANT",
      "amountGbp": 350699
+    }
+   ]
+  },
+  {
+   "entityId": "east-renfrewshire-council-g",
+   "name": "East Renfrewshire Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "EAST RENFREWSHIRE COUNCIL (G)"
+   ],
+   "amountGbp": 349614.71,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 349614.71
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 349614.71
     }
    ]
   },
@@ -5319,45 +6828,44 @@
    ]
   },
   {
-   "entityId": "department-for-science-innovation-and-technology",
-   "name": "Department for Science Innovation & Technology",
+   "entityId": "flintshire-county-council-1-g",
+   "name": "Flintshire County Council 1 (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "DEPARTMENT FOR SCIENCE INNOVATION & TECHNOLOGY"
+    "FLINTSHIRE COUNTY COUNCIL 1 (G)"
    ],
-   "amountGbp": 326535.74,
+   "amountGbp": 337396.43,
    "transactions": 2,
    "byFy": {
-    "2026/27": 326535.74
-   },
-   "topExpenseTypes": [
-    {
-     "label": "POSTAGE",
-     "amountGbp": 326535.74
-    }
-   ]
-  },
-  {
-   "entityId": "coventry-city-council-1-g",
-   "name": "Coventry City Council 1 (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "COVENTRY CITY COUNCIL 1 (G)"
-   ],
-   "amountGbp": 321053.28,
-   "transactions": 10,
-   "byFy": {
-    "2014/15": 208664,
-    "2016/17": 112389.28
+    "2026/27": 337396.43
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 321053.28
+     "amountGbp": 337396.43
+    }
+   ]
+  },
+  {
+   "entityId": "east-lothian-council-g",
+   "name": "East Lothian Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "EAST LOTHIAN COUNCIL (G)"
+   ],
+   "amountGbp": 316462.72,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 316462.72
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 316462.72
     }
    ]
   },
@@ -5414,6 +6922,29 @@
    ]
   },
   {
+   "entityId": "london-borough-of-richmond-upon-thames-g",
+   "name": "London Borough of Richmond Upon Thames (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "LONDON BOROUGH OF RICHMOND UPON THAMES (G)"
+   ],
+   "amountGbp": 311753,
+   "transactions": 4,
+   "byFy": {
+    "2014/15": 73570,
+    "2016/17": 57553,
+    "2026/27": 180630
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 311753
+    }
+   ]
+  },
+  {
    "entityId": "london-borough-of-wandsworth-g",
    "name": "London Borough of Wandsworth (g)",
    "companyNumber": null,
@@ -5436,45 +6967,65 @@
    ]
   },
   {
-   "entityId": "vf-services-uk-ltd",
-   "name": "Vf Services UK Ltd",
+   "entityId": "west-lothian-council-g",
+   "name": "West Lothian Council (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "VF SERVICES UK LTD"
+    "WEST LOTHIAN COUNCIL (G)"
    ],
-   "amountGbp": 302159.35,
-   "transactions": 1,
+   "amountGbp": 305664.15,
+   "transactions": 2,
    "byFy": {
-    "2026/27": 302159.35
-   },
-   "topExpenseTypes": [
-    {
-     "label": "BUILDING SERVICE CHARGES",
-     "amountGbp": 302159.35
-    }
-   ]
-  },
-  {
-   "entityId": "london-borough-of-haringey-g",
-   "name": "London Borough of Haringey (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "LONDON BOROUGH OF HARINGEY (G)"
-   ],
-   "amountGbp": 292596,
-   "transactions": 4,
-   "byFy": {
-    "2014/15": 223157,
-    "2016/17": 69439
+    "2026/27": 305664.15
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 292596
+     "amountGbp": 305664.15
+    }
+   ]
+  },
+  {
+   "entityId": "east-riding-of-yorkshire-council-1-g",
+   "name": "East Riding of Yorkshire Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "EAST RIDING OF YORKSHIRE COUNCIL 1 (G)"
+   ],
+   "amountGbp": 301821.42,
+   "transactions": 1,
+   "byFy": {
+    "2026/27": 301821.42
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 301821.42
+    }
+   ]
+  },
+  {
+   "entityId": "cornwall-county-council-1-g",
+   "name": "Cornwall County Council 1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "CORNWALL COUNTY COUNCIL 1 (G)"
+   ],
+   "amountGbp": 294222.86,
+   "transactions": 1,
+   "byFy": {
+    "2026/27": 294222.86
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 294222.86
     }
    ]
   },
@@ -5501,88 +7052,50 @@
    ]
   },
   {
-   "entityId": "bolton-mbc-1-g",
-   "name": "Bolton Mbc 1 (g)",
+   "entityId": "clarasys-ltd",
+   "name": "Clarasys Ltd",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "BOLTON MBC 1 (G)"
+    "CLARASYS LTD"
    ],
-   "amountGbp": 288000,
-   "transactions": 3,
+   "amountGbp": 284880,
+   "transactions": 8,
    "byFy": {
-    "2013/14": 81000,
-    "2014/15": 207000
+    "2024/25": 166578,
+    "2025/26": 67569,
+    "2026/27": 50733
+   },
+   "topExpenseTypes": [
+    {
+     "label": "OTHER ICT COSTS",
+     "amountGbp": 234147
+    },
+    {
+     "label": "FIXED CAPACITY",
+     "amountGbp": 50733
+    }
+   ]
+  },
+  {
+   "entityId": "bury-metropolitan-borough-council1-g",
+   "name": "Bury Metropolitan Borough COUNCIL1 (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "BURY METROPOLITAN BOROUGH COUNCIL1 (G)"
+   ],
+   "amountGbp": 270914.71,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 270914.71
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 207000
-    },
-    {
-     "label": "GRANTS",
-     "amountGbp": 81000
-    }
-   ]
-  },
-  {
-   "entityId": "aecom-ltd",
-   "name": "AECOM Ltd",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "AECOM LTD"
-   ],
-   "amountGbp": 287146.56,
-   "transactions": 4,
-   "byFy": {
-    "2024/25": 205783.27,
-    "2025/26": 81363.29
-   },
-   "topExpenseTypes": [
-    {
-     "label": "PROJECT",
-     "amountGbp": 205783.27
-    },
-    {
-     "label": "FM PROJECTS NON CAPITAL",
-     "amountGbp": 81363.29
-    }
-   ]
-  },
-  {
-   "entityId": "crown-solicitors-office",
-   "name": "Crown Solicitors Office",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "CROWN SOLICITORS OFFICE"
-   ],
-   "amountGbp": 274055.77,
-   "transactions": 8,
-   "byFy": {
-    "2021/22": 56853.48,
-    "2026/27": 217202.29
-   },
-   "topExpenseTypes": [
-    {
-     "label": "LEGAL ADVICE",
-     "amountGbp": 151478.69
-    },
-    {
-     "label": "LEGAL REPRESENTATION",
-     "amountGbp": 90091.08
-    },
-    {
-     "label": "PUBLIC",
-     "amountGbp": 23000
-    },
-    {
-     "label": "ADVERSE LEGAL",
-     "amountGbp": 9486
+     "amountGbp": 270914.71
     }
    ]
   },
@@ -5671,27 +7184,6 @@
    ]
   },
   {
-   "entityId": "gleeds-cost-management-ltd",
-   "name": "Gleeds Cost Management Ltd",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "GLEEDS COST MANAGEMENT LTD"
-   ],
-   "amountGbp": 255605.8,
-   "transactions": 3,
-   "byFy": {
-    "2026/27": 255605.8
-   },
-   "topExpenseTypes": [
-    {
-     "label": "FM PROJECTS NON CAPITAL",
-     "amountGbp": 255605.8
-    }
-   ]
-  },
-  {
    "entityId": "interserve-facilities-management-ltd",
    "name": "Interserve (facilities Management) Ltd",
    "companyNumber": null,
@@ -5770,6 +7262,27 @@
    ]
   },
   {
+   "entityId": "westmorland-and-furness-council-g",
+   "name": "Westmorland & Furness Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "WESTMORLAND & FURNESS COUNCIL (G)"
+   ],
+   "amountGbp": 240756.57,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 240756.57
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 240756.57
+    }
+   ]
+  },
+  {
    "entityId": "london-borough-of-enfield",
    "name": "London Borough of Enfield",
    "companyNumber": null,
@@ -5788,27 +7301,6 @@
     {
      "label": "ASYLUM PROVISION.ASYLUM CONT OUT SERV",
      "amountGbp": 239860.72
-    }
-   ]
-  },
-  {
-   "entityId": "london-borough-of-hillingdon-g",
-   "name": "London Borough of Hillingdon (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "LONDON BOROUGH OF HILLINGDON (G)"
-   ],
-   "amountGbp": 238801,
-   "transactions": 1,
-   "byFy": {
-    "2016/17": 238801
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 238801
     }
    ]
   },
@@ -5834,51 +7326,29 @@
    ]
   },
   {
-   "entityId": "clarasys-ltd",
-   "name": "Clarasys Ltd",
+   "entityId": "middlesbrough-borough-council-1-g",
+   "name": "Middlesbrough Borough Council 1 (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "CLARASYS LTD"
+    "MIDDLESBROUGH BOROUGH COUNCIL 1 (G)"
    ],
-   "amountGbp": 234147,
-   "transactions": 7,
+   "amountGbp": 231295,
+   "transactions": 5,
    "byFy": {
-    "2024/25": 166578,
-    "2025/26": 67569
-   },
-   "topExpenseTypes": [
-    {
-     "label": "OTHER ICT COSTS",
-     "amountGbp": 234147
-    }
-   ]
-  },
-  {
-   "entityId": "hammersmith-and-fulham-community-g",
-   "name": "Hammersmith & Fulham Community (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "HAMMERSMITH & FULHAM COMMUNITY (G)"
-   ],
-   "amountGbp": 231739,
-   "transactions": 6,
-   "byFy": {
-    "2013/14": 36930,
-    "2014/15": 145478,
-    "2016/17": 49331
+    "2013/14": 49416,
+    "2014/15": 86904,
+    "2026/27": 94975
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 194809
+     "amountGbp": 181879
     },
     {
      "label": "GRANTS",
-     "amountGbp": 36930
+     "amountGbp": 49416
     }
    ]
   },
@@ -5934,29 +7404,23 @@
    ]
   },
   {
-   "entityId": "luton-borough-council-g",
-   "name": "Luton Borough Council (g)",
+   "entityId": "walsall-borough-council-g",
+   "name": "Walsall Borough Council (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "LUTON BOROUGH COUNCIL (G)"
+    "WALSALL BOROUGH COUNCIL (G)"
    ],
-   "amountGbp": 209936,
-   "transactions": 6,
+   "amountGbp": 212784,
+   "transactions": 1,
    "byFy": {
-    "2013/14": 27122,
-    "2014/15": 152366,
-    "2016/17": 30448
+    "2026/27": 212784
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 182814
-    },
-    {
-     "label": "GRANTS",
-     "amountGbp": 27122
+     "amountGbp": 212784
     }
    ]
   },
@@ -6056,6 +7520,48 @@
    ]
   },
   {
+   "entityId": "stirling-council-g",
+   "name": "Stirling Council(g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "STIRLING COUNCIL(G)"
+   ],
+   "amountGbp": 204552.57,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 204552.57
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 204552.57
+    }
+   ]
+  },
+  {
+   "entityId": "hartlepool-council-g",
+   "name": "Hartlepool Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "HARTLEPOOL COUNCIL (G)"
+   ],
+   "amountGbp": 198800.71,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 198800.71
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 198800.71
+    }
+   ]
+  },
+  {
    "entityId": "qa-consulting-services-ltd",
    "name": "Qa Consulting Services Ltd",
    "companyNumber": null,
@@ -6073,31 +7579,6 @@
     {
      "label": "IT & TELECOMS COMPONENTS",
      "amountGbp": 198765
-    }
-   ]
-  },
-  {
-   "entityId": "worcestershire-county-council-1-g",
-   "name": "Worcestershire County Council 1 (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "WORCESTERSHIRE COUNTY COUNCIL 1 (G)"
-   ],
-   "amountGbp": 198520.57,
-   "transactions": 4,
-   "byFy": {
-    "2014/15": 198520.57
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 167792
-    },
-    {
-     "label": "GRANTS",
-     "amountGbp": 30728.57
     }
    ]
   },
@@ -6124,32 +7605,6 @@
     {
      "label": "PROJECT",
      "amountGbp": 92898.96
-    }
-   ]
-  },
-  {
-   "entityId": "london-borough-of-sutton-1-g",
-   "name": "London Borough of Sutton 1 (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "LONDON BOROUGH OF SUTTON 1 (G)"
-   ],
-   "amountGbp": 197006,
-   "transactions": 4,
-   "byFy": {
-    "2014/15": 164133,
-    "2016/17": 32873
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 113458
-    },
-    {
-     "label": "GRANTS",
-     "amountGbp": 83548
     }
    ]
   },
@@ -6219,6 +7674,48 @@
     {
      "label": "IT & TELECOMS COMPONENTS",
      "amountGbp": 185173.04
+    }
+   ]
+  },
+  {
+   "entityId": "angus-council-g",
+   "name": "Angus Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "ANGUS COUNCIL (G)"
+   ],
+   "amountGbp": 184347,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 184347
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 184347
+    }
+   ]
+  },
+  {
+   "entityId": "vale-of-glamorgan-g",
+   "name": "Vale of Glamorgan (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "VALE OF GLAMORGAN (G)"
+   ],
+   "amountGbp": 183755,
+   "transactions": 1,
+   "byFy": {
+    "2026/27": 183755
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 183755
     }
    ]
   },
@@ -6370,33 +7867,6 @@
    ]
   },
   {
-   "entityId": "plymouth-city-council-1-g",
-   "name": "Plymouth City Council 1 (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "PLYMOUTH CITY COUNCIL 1 (G)"
-   ],
-   "amountGbp": 168734.95,
-   "transactions": 5,
-   "byFy": {
-    "2013/14": 25986,
-    "2014/15": 27426,
-    "2016/17": 115322.95
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 142748.95
-    },
-    {
-     "label": "GRANTS",
-     "amountGbp": 25986
-    }
-   ]
-  },
-  {
    "entityId": "kpmg-llp",
    "name": "KPMG LLP",
    "companyNumber": null,
@@ -6456,6 +7926,27 @@
     {
      "label": "LEGAL ADVICE",
      "amountGbp": 161917.65
+    }
+   ]
+  },
+  {
+   "entityId": "falkirk-council-g",
+   "name": "Falkirk Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "FALKIRK COUNCIL (G)"
+   ],
+   "amountGbp": 160966,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 160966
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 160966
     }
    ]
   },
@@ -6539,6 +8030,27 @@
     {
      "label": "TRANSPORT, STORAGE & MAIL SERVICES",
      "amountGbp": 62100
+    }
+   ]
+  },
+  {
+   "entityId": "argyll-and-bute-council-g",
+   "name": "Argyll & Bute Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "ARGYLL & BUTE COUNCIL (G)"
+   ],
+   "amountGbp": 154921,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 154921
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 154921
     }
    ]
   },
@@ -6723,50 +8235,24 @@
    ]
   },
   {
-   "entityId": "middlesbrough-borough-council-1-g",
-   "name": "Middlesbrough Borough Council 1 (g)",
+   "entityId": "east-midlands-council-g",
+   "name": "East Midlands Council(g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "MIDDLESBROUGH BOROUGH COUNCIL 1 (G)"
+    "EAST MIDLANDS COUNCIL(G)"
    ],
-   "amountGbp": 136320,
-   "transactions": 3,
+   "amountGbp": 136875,
+   "transactions": 4,
    "byFy": {
-    "2013/14": 49416,
-    "2014/15": 86904
+    "2014/15": 52500,
+    "2026/27": 84375
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 86904
-    },
-    {
-     "label": "GRANTS",
-     "amountGbp": 49416
-    }
-   ]
-  },
-  {
-   "entityId": "london-borough-of-richmond-upon-thames-g",
-   "name": "London Borough of Richmond Upon Thames (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "LONDON BOROUGH OF RICHMOND UPON THAMES (G)"
-   ],
-   "amountGbp": 131123,
-   "transactions": 3,
-   "byFy": {
-    "2014/15": 73570,
-    "2016/17": 57553
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 131123
+     "amountGbp": 136875
     }
    ]
   },
@@ -6788,6 +8274,27 @@
     {
      "label": "GRANTS",
      "amountGbp": 128811.75
+    }
+   ]
+  },
+  {
+   "entityId": "west-dunbartonshire-council-g",
+   "name": "West Dunbartonshire Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "WEST DUNBARTONSHIRE COUNCIL (G)"
+   ],
+   "amountGbp": 128700,
+   "transactions": 1,
+   "byFy": {
+    "2026/27": 128700
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 128700
     }
    ]
   },
@@ -6891,24 +8398,44 @@
    ]
   },
   {
-   "entityId": "brighton-and-hove-council-g",
-   "name": "Brighton & Hove Council (g)",
+   "entityId": "gwynedd-council-g",
+   "name": "Gwynedd Council (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "BRIGHTON & HOVE COUNCIL (G)"
+    "GWYNEDD COUNCIL (G)"
    ],
-   "amountGbp": 117678,
-   "transactions": 3,
+   "amountGbp": 119769,
+   "transactions": 2,
    "byFy": {
-    "2014/15": 62796,
-    "2016/17": 54882
+    "2026/27": 119769
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 117678
+     "amountGbp": 119769
+    }
+   ]
+  },
+  {
+   "entityId": "knowsley-metropolitan-borough-council-g",
+   "name": "Knowsley Metropolitan Borough Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "KNOWSLEY METROPOLITAN BOROUGH COUNCIL (G)"
+   ],
+   "amountGbp": 119610,
+   "transactions": 1,
+   "byFy": {
+    "2026/27": 119610
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 119610
     }
    ]
   },
@@ -6981,27 +8508,6 @@
    ]
   },
   {
-   "entityId": "cambridgeshire-county-council-g",
-   "name": "Cambridgeshire County Council (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "CAMBRIDGESHIRE COUNTY COUNCIL (G)"
-   ],
-   "amountGbp": 114024,
-   "transactions": 1,
-   "byFy": {
-    "2016/17": 114024
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 114024
-    }
-   ]
-  },
-  {
    "entityId": "northern-ireland-local-government-association-g",
    "name": "Northern Ireland Local Government Association (g)",
    "companyNumber": null,
@@ -7049,23 +8555,23 @@
    ]
   },
   {
-   "entityId": "salford-city-council-g",
-   "name": "Salford City Council (g)",
+   "entityId": "akhter-computers-ltd",
+   "name": "Akhter Computers Ltd",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "SALFORD CITY COUNCIL (G)"
+    "AKHTER COMPUTERS LTD"
    ],
-   "amountGbp": 110250,
+   "amountGbp": 107333.33,
    "transactions": 1,
    "byFy": {
-    "2014/15": 110250
+    "2026/27": 107333.33
    },
    "topExpenseTypes": [
     {
-     "label": "GRANT",
-     "amountGbp": 110250
+     "label": "END USER SOFTWARE & HARDWARE",
+     "amountGbp": 107333.33
     }
    ]
   },
@@ -7087,6 +8593,27 @@
     {
      "label": "ASYLUM SERVICES & PROVISION",
      "amountGbp": 106790.4
+    }
+   ]
+  },
+  {
+   "entityId": "sign-solutions-slia-ltd",
+   "name": "Sign Solutions Slia Ltd",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "SIGN SOLUTIONS SLIA LTD"
+   ],
+   "amountGbp": 101061.45,
+   "transactions": 3,
+   "byFy": {
+    "2026/27": 101061.45
+   },
+   "topExpenseTypes": [
+    {
+     "label": "TRANSLATOR",
+     "amountGbp": 101061.45
     }
    ]
   },
@@ -7133,54 +8660,23 @@
    ]
   },
   {
-   "entityId": "lancashire-county-council-1-g",
-   "name": "Lancashire County Council 1 (g)",
+   "entityId": "south-east-england-councils-g",
+   "name": "South East England Councils (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "LANCASHIRE COUNTY COUNCIL 1 (G)"
+    "SOUTH EAST ENGLAND COUNCILS (G)"
    ],
-   "amountGbp": 99684,
+   "amountGbp": 97750,
    "transactions": 2,
    "byFy": {
-    "2013/14": 52114,
-    "2014/15": 47570
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANTS",
-     "amountGbp": 52114
-    },
-    {
-     "label": "GRANT",
-     "amountGbp": 47570
-    }
-   ]
-  },
-  {
-   "entityId": "liverpool-city-council-1-g",
-   "name": "Liverpool City Council 1 (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "LIVERPOOL CITY COUNCIL 1 (G)"
-   ],
-   "amountGbp": 92075,
-   "transactions": 3,
-   "byFy": {
-    "2014/15": 66676,
-    "2016/17": 25399
+    "2026/27": 97750
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 65842
-    },
-    {
-     "label": "GRANTS",
-     "amountGbp": 26233
+     "amountGbp": 97750
     }
    ]
   },
@@ -7223,27 +8719,6 @@
     {
      "label": "CONT OUT SERV OTHER",
      "amountGbp": 90565.38
-    }
-   ]
-  },
-  {
-   "entityId": "ministry-of-defence",
-   "name": "Ministry of Defence",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "MINISTRY OF DEFENCE"
-   ],
-   "amountGbp": 90015.66,
-   "transactions": 1,
-   "byFy": {
-    "2026/27": 90015.66
-   },
-   "topExpenseTypes": [
-    {
-     "label": "FM PROJECTS NON CAPITAL",
-     "amountGbp": 90015.66
     }
    ]
   },
@@ -7337,27 +8812,6 @@
    ]
   },
   {
-   "entityId": "london-borough-of-barnet-g",
-   "name": "London Borough of Barnet (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "LONDON BOROUGH OF BARNET (G)"
-   ],
-   "amountGbp": 86292,
-   "transactions": 1,
-   "byFy": {
-    "2016/17": 86292
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 86292
-    }
-   ]
-  },
-  {
    "entityId": "magic-milestones-ltd",
    "name": "Magic Milestones Ltd",
    "companyNumber": null,
@@ -7375,6 +8829,48 @@
     {
      "label": "IT, BROADCASTING & TELECOMMS",
      "amountGbp": 85021.2
+    }
+   ]
+  },
+  {
+   "entityId": "east-of-england-local-government-association-g",
+   "name": "East of England Local Government Association (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "EAST OF ENGLAND LOCAL GOVERNMENT ASSOCIATION (G)"
+   ],
+   "amountGbp": 83192,
+   "transactions": 2,
+   "byFy": {
+    "2026/27": 83192
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 83192
+    }
+   ]
+  },
+  {
+   "entityId": "blackburn-with-darwen-borough-council-g",
+   "name": "Blackburn With Darwen Borough Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "BLACKBURN WITH DARWEN BOROUGH COUNCIL (G)"
+   ],
+   "amountGbp": 80730,
+   "transactions": 1,
+   "byFy": {
+    "2026/27": 80730
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 80730
     }
    ]
   },
@@ -7401,6 +8897,27 @@
     {
      "label": "ASYLUM PROVISION",
      "amountGbp": 30364.94
+    }
+   ]
+  },
+  {
+   "entityId": "merthyr-tydfil-borough-council-g",
+   "name": "Merthyr Tydfil Borough Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "MERTHYR TYDFIL BOROUGH COUNCIL (G)"
+   ],
+   "amountGbp": 78507,
+   "transactions": 1,
+   "byFy": {
+    "2026/27": 78507
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 78507
     }
    ]
   },
@@ -7531,27 +9048,6 @@
     {
      "label": "GRANT",
      "amountGbp": 67027.5
-    }
-   ]
-  },
-  {
-   "entityId": "sign-solutions-slia-ltd",
-   "name": "Sign Solutions Slia Ltd",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "SIGN SOLUTIONS SLIA LTD"
-   ],
-   "amountGbp": 65475.5,
-   "transactions": 2,
-   "byFy": {
-    "2026/27": 65475.5
-   },
-   "topExpenseTypes": [
-    {
-     "label": "TRANSLATOR",
-     "amountGbp": 65475.5
     }
    ]
   },
@@ -7738,31 +9234,6 @@
    ]
   },
   {
-   "entityId": "city-of-stoke-on-trent-g",
-   "name": "City of Stoke on Trent (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "CITY OF STOKE ON TRENT (G)"
-   ],
-   "amountGbp": 58646,
-   "transactions": 2,
-   "byFy": {
-    "2014/15": 58646
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANTS",
-     "amountGbp": 32660
-    },
-    {
-     "label": "GRANT",
-     "amountGbp": 25986
-    }
-   ]
-  },
-  {
    "entityId": "bury-metropolitan-borough-council-g",
    "name": "Bury Metropolitan Borough Council (g)",
    "companyNumber": null,
@@ -7940,48 +9411,6 @@
    ]
   },
   {
-   "entityId": "east-midlands-council-g",
-   "name": "East Midlands Council(g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "EAST MIDLANDS COUNCIL(G)"
-   ],
-   "amountGbp": 52500,
-   "transactions": 2,
-   "byFy": {
-    "2014/15": 52500
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 52500
-    }
-   ]
-  },
-  {
-   "entityId": "herefordshire-council-g",
-   "name": "Herefordshire Council (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "HEREFORDSHIRE COUNCIL (G)"
-   ],
-   "amountGbp": 51657,
-   "transactions": 1,
-   "byFy": {
-    "2016/17": 51657
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 51657
-    }
-   ]
-  },
-  {
    "entityId": "nottingham-city-council",
    "name": "Nottingham City Council",
    "companyNumber": null,
@@ -8071,27 +9500,6 @@
     {
      "label": "BLDNG MAINT & REPAIRS",
      "amountGbp": 23141.9
-    }
-   ]
-  },
-  {
-   "entityId": "peterborough-city-council-g",
-   "name": "Peterborough City Council (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "PETERBOROUGH CITY COUNCIL (G)"
-   ],
-   "amountGbp": 49659,
-   "transactions": 1,
-   "byFy": {
-    "2016/17": 49659
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 49659
     }
    ]
   },
@@ -8412,27 +9820,6 @@
    ]
   },
   {
-   "entityId": "wiltshire-county-council-1-g",
-   "name": "Wiltshire County Council 1 (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "WILTSHIRE COUNTY COUNCIL 1 (G)"
-   ],
-   "amountGbp": 35746,
-   "transactions": 1,
-   "byFy": {
-    "2014/15": 35746
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 35746
-    }
-   ]
-  },
-  {
    "entityId": "derby-city-council1-g",
    "name": "Derby City COUNCIL1 (g)",
    "companyNumber": null,
@@ -8517,27 +9904,6 @@
    ]
   },
   {
-   "entityId": "gloucestershire-county-council-1-g",
-   "name": "Gloucestershire County Council 1 (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "GLOUCESTERSHIRE COUNTY COUNCIL 1 (G)"
-   ],
-   "amountGbp": 33130,
-   "transactions": 1,
-   "byFy": {
-    "2014/15": 33130
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 33130
-    }
-   ]
-  },
-  {
    "entityId": "the-national-institute-of-adult-continuing-education",
    "name": "The National Institute of Adult Continuing Education",
    "companyNumber": null,
@@ -8555,6 +9921,27 @@
     {
      "label": "ERF 2009 NIACE, LEARNING AND REFUGEE FAMILIES (LARF), YEAR 1 INTERIM 30% PAYMENT",
      "amountGbp": 32218.71
+    }
+   ]
+  },
+  {
+   "entityId": "devon-county-council-g",
+   "name": "Devon County Council (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "DEVON COUNTY COUNCIL (G)"
+   ],
+   "amountGbp": 32130,
+   "transactions": 1,
+   "byFy": {
+    "2026/27": 32130
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 32130
     }
    ]
   },
@@ -8580,23 +9967,23 @@
    ]
   },
   {
-   "entityId": "sandwell-metropolitan-borough-council-g",
-   "name": "Sandwell Metropolitan Borough Council (g)",
+   "entityId": "department-of-health-sppg-g",
+   "name": "Department of Health Sppg (g)",
    "companyNumber": null,
    "role": "other",
    "mergeBasis": null,
    "rawSuppliers": [
-    "SANDWELL METROPOLITAN BOROUGH COUNCIL (G)"
+    "DEPARTMENT OF HEALTH SPPG (G)"
    ],
-   "amountGbp": 31681,
+   "amountGbp": 31260,
    "transactions": 1,
    "byFy": {
-    "2016/17": 31681
+    "2026/27": 31260
    },
    "topExpenseTypes": [
     {
      "label": "GRANT",
-     "amountGbp": 31681
+     "amountGbp": 31260
     }
    ]
   },
@@ -8618,27 +10005,6 @@
     {
      "label": "GRANT",
      "amountGbp": 31170
-    }
-   ]
-  },
-  {
-   "entityId": "sheffield-city-council-g",
-   "name": "Sheffield City Council (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "SHEFFIELD CITY COUNCIL (G)"
-   ],
-   "amountGbp": 31014,
-   "transactions": 1,
-   "byFy": {
-    "2016/17": 31014
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 31014
     }
    ]
   },
@@ -8832,27 +10198,6 @@
    ]
   },
   {
-   "entityId": "newcastle-city-council-g",
-   "name": "Newcastle City Council (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "NEWCASTLE CITY COUNCIL (G)"
-   ],
-   "amountGbp": 28964,
-   "transactions": 1,
-   "byFy": {
-    "2014/15": 28964
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANTS",
-     "amountGbp": 28964
-    }
-   ]
-  },
-  {
    "entityId": "electronic-immigration-network",
    "name": "Electronic Immigration Network",
    "companyNumber": null,
@@ -8912,6 +10257,27 @@
     {
      "label": "IT & TELECOMS COMPONENTS",
      "amountGbp": 28200
+    }
+   ]
+  },
+  {
+   "entityId": "corporation-of-london-g",
+   "name": "Corporation of London (g)",
+   "companyNumber": null,
+   "role": "other",
+   "mergeBasis": null,
+   "rawSuppliers": [
+    "CORPORATION OF LONDON (G)"
+   ],
+   "amountGbp": 28080,
+   "transactions": 1,
+   "byFy": {
+    "2026/27": 28080
+   },
+   "topExpenseTypes": [
+    {
+     "label": "GRANT",
+     "amountGbp": 28080
     }
    ]
   },
@@ -9206,27 +10572,6 @@
     {
      "label": "GRANT",
      "amountGbp": 25404
-    }
-   ]
-  },
-  {
-   "entityId": "derbyshire-county-council-g",
-   "name": "Derbyshire County Council (g)",
-   "companyNumber": null,
-   "role": "other",
-   "mergeBasis": null,
-   "rawSuppliers": [
-    "DERBYSHIRE COUNTY COUNCIL (G)"
-   ],
-   "amountGbp": 25396,
-   "transactions": 1,
-   "byFy": {
-    "2016/17": 25396
-   },
-   "topExpenseTypes": [
-    {
-     "label": "GRANT",
-     "amountGbp": 25396
     }
    ]
   },
