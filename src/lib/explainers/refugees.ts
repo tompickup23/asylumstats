@@ -44,6 +44,8 @@ function refugeeEmploymentExplainer(): Explainer {
   const earningsUrl = rio.sources.earnings.url;
   const people = rio.people;
   const resettledPeople = people.vprsVcrs.value + people.ukrs.value + people.acrs.value;
+  // People behind a rate: the two published counts it is worked out from, added together.
+  const behind = (point: RioRatePoint) => point.employed.value + point.notEmployed.value;
 
   return {
     slug: "do-refugees-work-in-the-uk",
@@ -51,15 +53,14 @@ function refugeeEmploymentExplainer(): Explainer {
     question: "Do refugees work in the UK?",
     seoTitle: `Do refugees work in the UK? ${pct(lastAll.employedPct.value)} employed after ${last} years`,
     seoDescription:
-      `${pct(first.employedPct.value)} of refugees had a payroll job in the year of their grant, ${pct(lastAll.employedPct.value)} after ${last} years. ` +
-      "Home Office and HMRC records, England and Wales.",
+      `${pct(lastAll.employedPct.value)} of refugees followed for ${last} years after their grant had a payroll job. In the year of the grant it was ${pct(first.employedPct.value)}. ` +
+      "Home Office and HMRC records.",
     figure: pct(lastAll.employedPct.value),
-    figureLabel: `of refugees with a payroll job ${last} years after their grant`,
+    figureLabel: `of refugees followed for ${last} years after their grant had a payroll job`,
     answer:
-      `${pct(lastAll.employedPct.value)} of refugees in England and Wales had a payroll job ${last} years after being granted refugee status, ` +
-      `against ${pct(first.employedPct.value)} in the year of the grant, according to linked Home Office and HMRC records. ` +
-      `For refugees who claimed asylum it was ${pct(lastAsylum.employedPct.value)}; for resettled refugees, ${pct(lastResettled.employedPct.value)}. ` +
-      "Self-employment is not counted.",
+      `${pct(lastAll.employedPct.value)} of the ${fmtInt(behind(lastAll))} refugees in England and Wales who could be followed for ${last} years after their grant had a payroll job, on linked Home Office and HMRC records. ` +
+      `In the year of the grant it was ${pct(first.employedPct.value)} of ${fmtInt(behind(first))}: a larger, different group, not the same people over time. ` +
+      `At ${last} years it was ${pct(lastAsylum.employedPct.value)} on the asylum route and ${pct(lastResettled.employedPct.value)} for resettled refugees (${fmtInt(behind(lastResettled))} people).`,
     asAt: "2023-12-31",
     asAtLabel: "2015 to 2023",
     published: rio.published,
@@ -92,7 +93,7 @@ function refugeeEmploymentExplainer(): Explainer {
       { label: "Payroll job in the year of the grant", value: pct(first.employedPct.value), note: "all refugees aged 16 to 64" },
       { label: "Two years after the grant", value: pct(two.employedPct.value), note: "all refugees aged 16 to 64" },
       { label: `${last} years after, asylum route`, value: pct(lastAsylum.employedPct.value) },
-      { label: `${last} years after, resettled`, value: pct(lastResettled.employedPct.value) },
+      { label: `${last} years after, resettled`, value: pct(lastResettled.employedPct.value), note: `rests on ${fmtInt(behind(lastResettled))} people` },
       { label: `Median earnings, full time, ${last} years after`, value: pounds(fullTime.medianEarnings.value), note: "30 hours or more a week" },
       { label: "Refugees in the study", value: fmtInt(people.all.value), note: "granted status or resettled, 2015 to 2023" }
     ],
@@ -138,7 +139,7 @@ function refugeeEmploymentExplainer(): Explainer {
     basis: [
       `The figures cover ${fmtInt(people.all.value)} refugees aged 16 to 64 living in England and Wales: ${fmtInt(people.asylum.value)} granted refugee status after an asylum claim, and ${fmtInt(resettledPeople)} resettled to the UK on a scheme. They do not cover people still waiting for an asylum decision, people granted other forms of protection, or Scotland and Northern Ireland. The Home Office says the findings "should not be used to make inferences about the wider refugee population".`,
       "\"Employed\" means HMRC holds a PAYE payroll record for the person in that year. Self-employment is not in PAYE, so a refugee working for themselves counts as not employed. The Home Office notes that people without a PAYE record may include those unable to work through disability or long-term illness.",
-      `Many refugees in payroll work had no regular pattern of hours, as reported by employers: ${pct(hoursFirst.noRegularPatternPct.value)} in the year of the grant and ${pct(hoursLast.noRegularPatternPct.value)} ${last} years on. Earnings are for the year, so a year in which someone started work part way through reads low.`,
+      `Many refugees in payroll work had no regular pattern of hours, as reported by employers: ${pct(hoursFirst.noRegularPatternPct.value)} in the year of the grant and ${pct(hoursLast.noRegularPatternPct.value)} ${last} years on. Earnings are for the year. A year in which someone started work part way through would therefore read low; that is this site's reading of the measure, not a statement by the Home Office.`,
       "The Home Office suppressed counts under 10, rounded the rest to the nearest 5 and computed percentages and medians from the rounded counts, with earnings rounded to the nearest £1,000. Later years rest on fewer people: only refugees granted status in 2015 can be followed for eight years.",
       "The Home Office's own page sets these rates beside the ONS Labour Market Statistics rate for everyone aged 16 to 64, which it gives as between 73% and 74% over the period. That is a different source measured a different way (a survey, which counts self-employment), so the two are a comparison, not one series.",
       "The release is Official Statistics in Development, the Home Office's label for new statistics still being tested with users."
@@ -151,7 +152,7 @@ function refugeeEmploymentExplainer(): Explainer {
       },
       {
         question: "Why is the rate so much lower for resettled refugees?",
-        answer: `The tables show the gap (${pct(lastResettled.employedPct.value)} against ${pct(lastAsylum.employedPct.value)} after ${last} years) but not its causes. Resettlement schemes select people for need and vulnerability, which the Home Office notes when it compares the two groups.`
+        answer: `The tables show the gap (${pct(lastResettled.employedPct.value)} against ${pct(lastAsylum.employedPct.value)} after ${last} years) but not its causes. The resettled figure at ${last} years rests on ${fmtInt(behind(lastResettled))} people, against ${fmtInt(behind(lastAsylum))} on the asylum route, so it is the less sturdy of the two. Resettlement schemes select people for need and vulnerability, which the Home Office notes when it compares the two groups.`
       },
       {
         question: "Does this show what refugees pay in tax?",

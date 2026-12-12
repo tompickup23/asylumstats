@@ -75,6 +75,19 @@ describe("Do refugees work in the UK?", () => {
     expect(explainer.answer.startsWith(`${last.employedPct.value}%`)).toBe(true);
   });
 
+  it("names the size of each group and says they are not the same people", () => {
+    const people = (point: { employed: { value: number }; notEmployed: { value: number } }) =>
+      (point.employed.value + point.notEmployed.value).toLocaleString("en-GB");
+    const first = mart.employmentRate.all[0];
+    const resettled = mart.employmentRate.resettled.at(-1)!;
+    expect(explainer.answer).toContain(people(last));
+    expect(explainer.answer).toContain(people(first));
+    expect(explainer.answer).toContain(`${people(resettled)} people`);
+    expect(explainer.answer).toMatch(/not the same people over time/);
+    expect(explainer.seoDescription).toMatch(/followed for/);
+    expect(explainer.basis.join(" ")).toMatch(/this site's reading of the measure, not a statement by the Home Office/);
+  });
+
   it("says what is not counted and what it does not cover", () => {
     const text = [explainer.answer, ...explainer.basis].join(" ");
     expect(text).toMatch(/Self-employment is not/);
