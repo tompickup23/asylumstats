@@ -298,6 +298,9 @@ export const GET: APIRoute = async ({ props }) => {
         style: {
           width: `${S.width}px`,
           height: `${S.height}px`,
+          // Satori sizes boxes content-box by default, so without this the padding is
+          // added to the canvas size and the footer is laid out below the visible edge.
+          boxSizing: "border-box",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
