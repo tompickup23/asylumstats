@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { REFUSAL_MAX_AGE_DAYS, REFUSED_EXIT_CODE, refusalStatus, refusalVerdict } from "../lib/fetch-refusal.mjs";
 
 const rawDir = path.resolve("data/raw/regional_sources");
 const manifestDir = path.resolve("data/raw/manifests");
@@ -61,11 +62,55 @@ const CURL_LIMITS = [
   "-f"
 ];
 
+// A 403 or 429 means the host is up and has turned this client away, which GitHub runners
+// meet often and which says nothing about the source. See scripts/lib/fetch-refusal.mjs.
+// Nothing has been written when this is called from the first two requests, and nothing
+// that matters has when it is called later: the manifest is only written at the end, and
+// in CI the raw directory starts empty, so the marts already committed stay as they are.
+function stopRefused(refusals) {
+  let lastFetchedAt = null;
+  try {
+    lastFetchedAt = JSON.parse(readFileSync(path.join(manifestDir, "regional_sources.json"), "utf8")).generatedAt;
+  } catch {
+    // No manifest on record: refusalVerdict treats that as nothing to fall back on.
+  }
+  const { skip, ageDays } = refusalVerdict({ lastFetchedAt, now: new Date() });
+  const list = refusals.map((refusal) => `  ${refusal.status}  ${refusal.sourceUrl}`).join("\n");
+  if (skip) {
+    console.warn(
+      `\nREFUSED: ${refusals.length} regional source request(s) were turned away:\n${list}\n\n` +
+        `The host answered, so this is a skip and not a failure. Regional sources keep the ` +
+        `data already held (last fetched ${lastFetchedAt}, ${ageDays} day(s) ago). ` +
+        `This becomes a failure once that is more than ${REFUSAL_MAX_AGE_DAYS} days old.`
+    );
+    process.exit(REFUSED_EXIT_CODE);
+  }
+  console.error(
+    `\nFAIL: ${refusals.length} regional source request(s) were turned away:\n${list}\n\n` +
+      (ageDays === null
+        ? `There is no earlier fetch on record to fall back on.`
+        : `The last fetch that worked was ${lastFetchedAt}, ${ageDays} days ago, past the ` +
+          `${REFUSAL_MAX_AGE_DAYS} day limit.`) +
+      ` Fetch from a connection the host accepts, repoint the source, or retire it in ` +
+      `data/manual/regional-source-watch.csv.`
+  );
+  process.exit(1);
+}
+
 function curlJson(url) {
-  const output = execFileSync("curl", ["-sS", "-L", ...CURL_LIMITS, "-A", "Mozilla/5.0", url], {
-    encoding: "utf8",
-    maxBuffer: 1024 * 1024 * 64
-  });
+  let output;
+  try {
+    output = execFileSync("curl", ["-sS", "-L", ...CURL_LIMITS, "-A", "Mozilla/5.0", url], {
+      encoding: "utf8",
+      maxBuffer: 1024 * 1024 * 64
+    });
+  } catch (error) {
+    const status = refusalStatus(error);
+    if (status) {
+      stopRefused([{ status, sourceUrl: url }]);
+    }
+    throw error;
+  }
 
   if (output.trimStart().startsWith("<!DOCTYPE") || output.trimStart().startsWith("<html")) {
     console.warn(`WARN: ${url} returned HTML instead of JSON (possible 403/captcha). Skipping.`);
@@ -80,10 +125,20 @@ function curlJson(url) {
 }
 
 function downloadFile(url, destination) {
-  execFileSync("curl", ["-sS", "-L", ...CURL_LIMITS, "-A", "Mozilla/5.0", url, "-o", destination], {
-    stdio: "inherit",
-    maxBuffer: 1024 * 1024 * 64
-  });
+  // stderr is captured, not inherited, so a refusal can be told from a dead host. It is
+  // printed on failure so the log reads as it did before.
+  try {
+    execFileSync("curl", ["-sS", "-L", ...CURL_LIMITS, "-A", "Mozilla/5.0", url, "-o", destination], {
+      stdio: ["ignore", "inherit", "pipe"],
+      encoding: "utf8",
+      maxBuffer: 1024 * 1024 * 64
+    });
+  } catch (error) {
+    if (error.stderr) {
+      process.stderr.write(error.stderr);
+    }
+    throw error;
+  }
 }
 
 function fileSha256(filePath) {
@@ -172,7 +227,15 @@ for (const existingFile of readdirSync(rawDir)) {
 
 for (const document of workbookDocuments) {
   const fileName = buildWorkbookFileName(document, dateCounts);
-  downloadFile(document.sourceUrl, path.join(rawDir, fileName));
+  try {
+    downloadFile(document.sourceUrl, path.join(rawDir, fileName));
+  } catch (error) {
+    const status = refusalStatus(error);
+    if (status) {
+      stopRefused([{ status, sourceUrl: document.sourceUrl }]);
+    }
+    throw error;
+  }
 }
 
 // Attempt every page before failing on any of them. Previously the first dead host threw out
@@ -180,13 +243,25 @@ for (const document of workbookDocuments) {
 // the run was red either way and told you nothing about which one had gone. Sources that go
 // dark still fail the run, they just no longer mask each other.
 const downloadFailures = [];
+const pageRefusals = [];
 for (const page of pageDownloads) {
   try {
     downloadFile(page.sourceUrl, path.join(rawDir, page.fileName));
   } catch (error) {
+    const status = refusalStatus(error);
+    if (status) {
+      pageRefusals.push({ status, sourceUrl: page.sourceUrl });
+      continue;
+    }
     console.error(`FAIL: ${page.sourceUrl} could not be fetched: ${error.message}`);
     downloadFailures.push({ fileName: page.fileName, sourceUrl: page.sourceUrl });
   }
+}
+
+// A dead source outranks a refused one: with both, fall through to the failure report
+// below. With refusals only, stop here, before the manifest is written.
+if (pageRefusals.length && !downloadFailures.length) {
+  stopRefused(pageRefusals);
 }
 
 const manifest = {
@@ -210,6 +285,7 @@ const manifest = {
     },
     ...pageDownloads
       .filter((page) => !downloadFailures.some((failure) => failure.fileName === page.fileName))
+      .filter((page) => !pageRefusals.some((refusal) => refusal.sourceUrl === page.sourceUrl))
       .map((page) => ({
         fileName: page.fileName,
         sourceUrl: page.sourceUrl,
@@ -236,7 +312,7 @@ writeFileSync(path.join(manifestDir, "regional_sources.json"), `${JSON.stringify
 
 console.log(
   `Fetched ${workbookDocuments.length} North West RSMP workbook snapshots plus ` +
-    `${pageDownloads.length - downloadFailures.length} of ${pageDownloads.length} regional source pages.`
+    `${pageDownloads.length - downloadFailures.length - pageRefusals.length} of ${pageDownloads.length} regional source pages.`
 );
 
 // A source going dark is a real failure and still reddens the run. What changed is that every
