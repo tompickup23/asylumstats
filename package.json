@@ -77,8 +77,8 @@
     "@fontsource/source-serif-4": "^5.3.1",
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.4.4",
-    "satori": "^0.63.2",
+    "astro": "^7.4.7",
+    "satori": "^0.33.5",
     "sharp": "^0.35.4",
     "svgo": "^4.1.0",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
@@ -88,7 +88,7 @@
     "@playwright/test": "^1.64.1",
     "@types/node": "^26.6.6",
     "typescript": "^5.9.3",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   },
   "overrides": {
     "fast-uri": "^3.1.6",
