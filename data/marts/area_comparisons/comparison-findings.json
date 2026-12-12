@@ -1,0 +1,1421 @@
+{
+  "schemaVersion": 1,
+  "register": "R756",
+  "snapshotDate": "2026-09-30",
+  "inputs": {
+    "mart": "data/marts/area_comparisons/area-comparisons.json",
+    "homeOffice": {
+      "edition": "Year ending September 2026",
+      "date": "2026-09-30",
+      "publishedAt": "2026-11-26",
+      "table": "Reg_02: Immigration groups, by Local Authority"
+    },
+    "iod": {
+      "edition": "2025, File 10 version 2",
+      "publishedAt": "2025-10-30",
+      "reissuedAt": "2025-11-17",
+      "measure": "rankOfAverageScore",
+      "sha256": "6c38a2fd3998e0caf76a3ef8da331613d52d6d0320065ccef346103fd9770a7e"
+    },
+    "hmrc": {
+      "edition": "2023 to 2024",
+      "publishedAt": "2026-04-29",
+      "table": "3.14: Income and tax, by borough and district or unitary authority (median total income of taxpayers)"
+    }
+  },
+  "sources": {
+    "homeOffice": {
+      "publisher": "Home Office",
+      "title": "Immigration system statistics: regional and local authority data (Immigration groups)",
+      "table": "Reg_02: Immigration groups, by Local Authority",
+      "edition": "Year ending September 2026",
+      "date": "2026-09-30",
+      "dateMeaning": "Snapshot date the counts are as at (last day of the quarter).",
+      "publishedAt": "2026-11-26",
+      "sourceUrl": "https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-regional-and-local-authority-data",
+      "attachmentUrl": "https://assets.publishing.service.gov.uk/media/6b04824b992d28898996bcb4/regional-and-local-authority-dataset-sep-2026.ods",
+      "rowNote": "Read by scripts/transform/transform-routes.mjs from the column positions given on each measure. The worksheet row of each council is not held."
+    },
+    "iod": {
+      "publisher": "Ministry of Housing, Communities and Local Government",
+      "title": "English indices of deprivation 2025",
+      "table": "File 10: Local Authority District summaries (lower tier), version 2, worksheet IMD",
+      "sheet": "IMD",
+      "file": "File_10_-_IoD2025_Local_Authority_District_Summaries__lower-tier__v2.xlsx",
+      "edition": "2025, File 10 version 2",
+      "date": "2025-10-30",
+      "dateMeaning": "First publication date of the 2025 indices. The time points of the indicators behind them are set out in Annex A of the Technical Report (File 10, Notes sheet).",
+      "publishedAt": "2025-10-30",
+      "reissuedAt": "2025-11-17",
+      "reissueNote": "Version 2. Reissued after the ONS corrected the allocation of LSOA E01027305 (West Northamptonshire 048E) from Cherwell to West Northamptonshire; File 10 was updated with minor changes (workbook Notes sheet and GOV.UK change history, 17 November 2025).",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6917412ebc34c86ce4e6e7fc/File_10_-_IoD2025_Local_Authority_District_Summaries__lower-tier__v2.xlsx",
+      "landingPage": "https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025",
+      "licence": "Open Government Licence v3.0",
+      "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "sha256": "6c38a2fd3998e0caf76a3ef8da331613d52d6d0320065ccef346103fd9770a7e",
+      "coverage": "England only: the 296 local authority districts (lower tier) in England at the time of publication. Scotland, Wales and Northern Ireland have their own separate indices, which are not carried here.",
+      "rowNote": "Each English council's worksheet row is carried on its deprivation block; the column of each value is in definitions.deprivation."
+    },
+    "hmrc": {
+      "publisher": "HM Revenue & Customs",
+      "title": "Personal Incomes Statistics for the tax year 2023 to 2024",
+      "table": "3.14: Income and tax, by borough and district or unitary authority (median total income of taxpayers)",
+      "sheet": "Table_3_14",
+      "edition": "2023 to 2024",
+      "date": "2026-04-29",
+      "dateMeaning": "Publication date. The figures are for the tax year named in the edition.",
+      "publishedAt": "2026-04-29",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/69f1f17cc42061e837e3ac3b/Collated_Tables_3_12_to_3_15a_2324.ods",
+      "landingPage": "https://www.gov.uk/government/statistics/personal-incomes-statistics-for-the-tax-year-2023-to-2024",
+      "rowNote": "Each council's worksheet row and cell are carried on its income block."
+    }
+  },
+  "coverage": {
+    "country": "England",
+    "councils": 296,
+    "rule": "English councils only, because the English indices of deprivation 2025 rank the 296 English lower-tier councils and no others. Income results leave out any council with no HMRC median; Homes for Ukraine results leave out councils whose count the Home Office suppressed."
+  },
+  "definitions": {
+    "deprivationMeasure": "MHCLG's published rank of the IMD average score (File 10, IMD worksheet, column F): 1 is the most deprived of 296. Used as published, never re-ranked.",
+    "fifths": "English councils sorted by that rank, then split into five groups of equal council count; the first groups take one extra council each when the count does not divide by five. Fifth 1 is the most deprived.",
+    "fifthRate": "Sum of the fifth's counts divided by the summed Reg_02 population of its councils that have a count, times 10,000.",
+    "share": "The fifth's count as a percentage of the England total of the same measure, summed from the councils.",
+    "correlation": "Spearman's rank correlation, average ranks for ties, pairs with a null left out. Deprivation enters as the published rank with its sign turned, so a positive rho means more deprived councils tend to have higher values. Significance from the t approximation on n - 2 degrees of freedom, two-sided, at the 5% level. A correlation describes a pattern across councils; it says nothing about cause or about any one council.",
+    "supportFifths": "English councils sorted by people on asylum support per 10,000 residents, highest first (ties by area code), split into fifths the same way. The script stops if a tie straddles a boundary.",
+    "basis": "Counts, populations, median incomes and deprivation ranks are published. Rates, shares, fifths, correlations and the cross-tabulation are derived by this site from them. Homes for Ukraine is cumulative arrivals; the asylum measures are stocks on the snapshot date: shown side by side, never added."
+  },
+  "england": {
+    "councils": 296,
+    "population": 58834812,
+    "totals": {
+      "supported": {
+        "count": 80081,
+        "population": 58834812,
+        "ratePer10k": 13.611159325196791,
+        "councilsWithCount": 296
+      },
+      "dispersal": {
+        "count": 60630,
+        "population": 58834812,
+        "ratePer10k": 10.305123436104463,
+        "councilsWithCount": 296
+      },
+      "contingency": {
+        "count": 13064,
+        "population": 58834812,
+        "ratePer10k": 2.2204541080202653,
+        "councilsWithCount": 296
+      },
+      "ukraine": {
+        "count": 143524,
+        "population": 58816882,
+        "ratePer10k": 24.401837554054634,
+        "councilsWithCount": 294
+      }
+    },
+    "publishedRankTies": 0,
+    "incomeTiedCouncils": 244,
+    "incomeMissing": [
+      "Isles of Scilly"
+    ],
+    "basis": "derived"
+  },
+  "fifths": [
+    {
+      "fifth": 1,
+      "label": "Most deprived fifth",
+      "councils": 60,
+      "rankFrom": 1,
+      "rankTo": 60,
+      "population": 16215898,
+      "populationSharePct": 27.561740147992655,
+      "measures": {
+        "supported": {
+          "count": 38639,
+          "sharePct": 48.24989697930845,
+          "ratePer10k": 23.827850915194457,
+          "councilsWithCount": 60
+        },
+        "dispersal": {
+          "count": 31739,
+          "sharePct": 52.348672274451594,
+          "ratePer10k": 19.5727674162726,
+          "councilsWithCount": 60
+        },
+        "contingency": {
+          "count": 4159,
+          "sharePct": 31.835578689528475,
+          "ratePer10k": 2.5647669959443506,
+          "councilsWithCount": 60
+        },
+        "ukraine": {
+          "count": 24488,
+          "sharePct": 17.06195479501686,
+          "ratePer10k": 15.101229669796886,
+          "councilsWithCount": 60
+        }
+      },
+      "areaCodes": [
+        "E06000009",
+        "E06000002",
+        "E07000117",
+        "E08000003",
+        "E08000025",
+        "E06000001",
+        "E07000062",
+        "E06000010",
+        "E08000012",
+        "E06000008",
+        "E08000004",
+        "E08000032",
+        "E08000011",
+        "E07000120",
+        "E07000122",
+        "E06000016",
+        "E08000005",
+        "E07000145",
+        "E08000028",
+        "E06000018",
+        "E06000021",
+        "E08000024",
+        "E08000031",
+        "E08000006",
+        "E07000076",
+        "E07000114",
+        "E09000012",
+        "E08000030",
+        "E09000025",
+        "E08000001",
+        "E06000006",
+        "E08000023",
+        "E09000014",
+        "E09000030",
+        "E08000017",
+        "E07000137",
+        "E06000003",
+        "E09000002",
+        "E06000012",
+        "E08000038",
+        "E09000005",
+        "E09000010",
+        "E08000018",
+        "E08000008",
+        "E06000032",
+        "E08000013",
+        "E07000138",
+        "E08000021",
+        "E06000047",
+        "E07000123",
+        "E07000136",
+        "E06000015",
+        "E08000037",
+        "E06000031",
+        "E08000033",
+        "E08000039",
+        "E08000026",
+        "E08000015",
+        "E08000036",
+        "E06000027"
+      ],
+      "basis": "derived"
+    },
+    {
+      "fifth": 2,
+      "label": "Second",
+      "councils": 59,
+      "rankFrom": 61,
+      "rankTo": 119,
+      "population": 12826838,
+      "populationSharePct": 21.80144299602759,
+      "measures": {
+        "supported": {
+          "count": 18212,
+          "sharePct": 22.741973751576527,
+          "ratePer10k": 14.198355042762682,
+          "councilsWithCount": 59
+        },
+        "dispersal": {
+          "count": 14137,
+          "sharePct": 23.31683984825994,
+          "ratePer10k": 11.021422426945753,
+          "councilsWithCount": 59
+        },
+        "contingency": {
+          "count": 2701,
+          "sharePct": 20.675137783221064,
+          "ratePer10k": 2.1057411031463875,
+          "councilsWithCount": 59
+        },
+        "ukraine": {
+          "count": 29988,
+          "sharePct": 20.894066497589254,
+          "ratePer10k": 23.379105590949226,
+          "councilsWithCount": 59
+        }
+      },
+      "areaCodes": [
+        "E07000174",
+        "E07000113",
+        "E09000019",
+        "E06000044",
+        "E07000148",
+        "E07000010",
+        "E07000125",
+        "E09000009",
+        "E06000004",
+        "E08000034",
+        "E07000033",
+        "E06000005",
+        "E06000045",
+        "E07000170",
+        "E09000023",
+        "E07000202",
+        "E07000034",
+        "E08000010",
+        "E07000112",
+        "E08000014",
+        "E07000108",
+        "E09000018",
+        "E06000046",
+        "E06000020",
+        "E06000035",
+        "E08000035",
+        "E06000026",
+        "E07000146",
+        "E06000033",
+        "E08000002",
+        "E07000219",
+        "E09000033",
+        "E07000061",
+        "E07000046",
+        "E06000063",
+        "E09000007",
+        "E07000109",
+        "E09000011",
+        "E06000013",
+        "E09000031",
+        "E07000088",
+        "E09000028",
+        "E08000027",
+        "E09000022",
+        "E06000039",
+        "E07000066",
+        "E09000008",
+        "E07000171",
+        "E07000064",
+        "E06000023",
+        "E07000121",
+        "E06000052",
+        "E07000239",
+        "E07000043",
+        "E06000057",
+        "E07000073",
+        "E07000081",
+        "E07000142",
+        "E07000090"
+      ],
+      "basis": "derived"
+    },
+    {
+      "fifth": 3,
+      "label": "Middle",
+      "councils": 59,
+      "rankFrom": 120,
+      "rankTo": 178,
+      "population": 11431751,
+      "populationSharePct": 19.430249900348112,
+      "measures": {
+        "supported": {
+          "count": 13525,
+          "sharePct": 16.88914973589241,
+          "ratePer10k": 11.831083444697143,
+          "councilsWithCount": 59
+        },
+        "dispersal": {
+          "count": 8875,
+          "sharePct": 14.637968002638958,
+          "ratePer10k": 7.763465106963928,
+          "councilsWithCount": 59
+        },
+        "contingency": {
+          "count": 3265,
+          "sharePct": 24.99234537660747,
+          "ratePer10k": 2.856080402730955,
+          "councilsWithCount": 59
+        },
+        "ukraine": {
+          "count": 31204,
+          "sharePct": 21.741311557648896,
+          "ratePer10k": 27.295905937769287,
+          "councilsWithCount": 59
+        }
+      },
+      "areaCodes": [
+        "E09000013",
+        "E07000147",
+        "E06000034",
+        "E07000140",
+        "E08000022",
+        "E07000128",
+        "E07000226",
+        "E07000036",
+        "E09000017",
+        "E07000143",
+        "E09000020",
+        "E07000244",
+        "E07000236",
+        "E06000043",
+        "E07000199",
+        "E07000218",
+        "E07000192",
+        "E09000026",
+        "E06000055",
+        "E07000105",
+        "E09000003",
+        "E07000224",
+        "E07000106",
+        "E06000066",
+        "E07000080",
+        "E07000237",
+        "E07000047",
+        "E07000175",
+        "E07000193",
+        "E07000195",
+        "E07000042",
+        "E07000243",
+        "E06000019",
+        "E07000038",
+        "E07000032",
+        "E06000038",
+        "E06000042",
+        "E06000061",
+        "E08000007",
+        "E07000127",
+        "E07000110",
+        "E06000064",
+        "E07000095",
+        "E06000050",
+        "E07000037",
+        "E07000069",
+        "E06000051",
+        "E06000030",
+        "E09000015",
+        "E06000058",
+        "E07000107",
+        "E07000071",
+        "E07000045",
+        "E08000029",
+        "E06000007",
+        "E07000063",
+        "E09000016",
+        "E06000062",
+        "E07000067"
+      ],
+      "basis": "derived"
+    },
+    {
+      "fifth": 4,
+      "label": "Fourth",
+      "councils": 59,
+      "rankFrom": 179,
+      "rankTo": 237,
+      "population": 9943505,
+      "populationSharePct": 16.900716874900528,
+      "measures": {
+        "supported": {
+          "count": 5889,
+          "sharePct": 7.353804273173412,
+          "ratePer10k": 5.922458931734836,
+          "councilsWithCount": 59
+        },
+        "dispersal": {
+          "count": 4194,
+          "sharePct": 6.917367639782286,
+          "ratePer10k": 4.217828622804534,
+          "councilsWithCount": 59
+        },
+        "contingency": {
+          "count": 1440,
+          "sharePct": 11.022657685241887,
+          "ratePer10k": 1.4481815013921149,
+          "councilsWithCount": 59
+        },
+        "ukraine": {
+          "count": 28026,
+          "sharePct": 19.527047741144337,
+          "ratePer10k": 28.18523247084403,
+          "councilsWithCount": 59
+        }
+      },
+      "areaCodes": [
+        "E07000118",
+        "E06000059",
+        "E07000103",
+        "E07000245",
+        "E07000235",
+        "E07000074",
+        "E07000041",
+        "E07000229",
+        "E07000238",
+        "E06000065",
+        "E06000011",
+        "E07000119",
+        "E07000225",
+        "E06000024",
+        "E07000200",
+        "E07000134",
+        "E09000004",
+        "E07000141",
+        "E09000032",
+        "E07000092",
+        "E07000044",
+        "E07000223",
+        "E08000009",
+        "E07000133",
+        "E07000213",
+        "E07000198",
+        "E07000040",
+        "E07000173",
+        "E07000203",
+        "E07000178",
+        "E09000024",
+        "E07000111",
+        "E07000039",
+        "E06000049",
+        "E07000126",
+        "E07000098",
+        "E07000072",
+        "E07000220",
+        "E07000096",
+        "E07000197",
+        "E07000116",
+        "E07000241",
+        "E09000029",
+        "E07000035",
+        "E07000172",
+        "E07000132",
+        "E06000054",
+        "E07000196",
+        "E07000135",
+        "E07000130",
+        "E07000139",
+        "E07000070",
+        "E07000149",
+        "E06000056",
+        "E07000115",
+        "E07000078",
+        "E07000084",
+        "E07000091",
+        "E07000194"
+      ],
+      "basis": "derived"
+    },
+    {
+      "fifth": 5,
+      "label": "Least deprived fifth",
+      "councils": 59,
+      "rankFrom": 238,
+      "rankTo": 296,
+      "population": 8416820,
+      "populationSharePct": 14.305850080731116,
+      "measures": {
+        "supported": {
+          "count": 3816,
+          "sharePct": 4.7651752600492,
+          "ratePer10k": 4.533778790564607,
+          "councilsWithCount": 59
+        },
+        "dispersal": {
+          "count": 1685,
+          "sharePct": 2.7791522348672273,
+          "ratePer10k": 2.001943726965766,
+          "councilsWithCount": 59
+        },
+        "contingency": {
+          "count": 1499,
+          "sharePct": 11.474280465401103,
+          "ratePer10k": 1.7809576538407619,
+          "councilsWithCount": 59
+        },
+        "ukraine": {
+          "count": 29818,
+          "sharePct": 20.77561940860065,
+          "ratePer10k": 35.502310424353695,
+          "councilsWithCount": 57
+        }
+      },
+      "areaCodes": [
+        "E09000006",
+        "E07000065",
+        "E06000053",
+        "E07000082",
+        "E07000177",
+        "E07000215",
+        "E07000212",
+        "E06000022",
+        "E07000144",
+        "E07000009",
+        "E07000093",
+        "E07000079",
+        "E06000060",
+        "E06000014",
+        "E07000011",
+        "E07000221",
+        "E06000025",
+        "E07000083",
+        "E07000217",
+        "E07000008",
+        "E07000075",
+        "E07000099",
+        "E09000021",
+        "E06000037",
+        "E07000234",
+        "E07000086",
+        "E07000068",
+        "E07000222",
+        "E07000129",
+        "E07000094",
+        "E09000001",
+        "E07000181",
+        "E07000211",
+        "E06000036",
+        "E07000124",
+        "E07000102",
+        "E07000077",
+        "E07000085",
+        "E06000017",
+        "E07000242",
+        "E07000210",
+        "E07000227",
+        "E09000027",
+        "E07000180",
+        "E07000209",
+        "E07000012",
+        "E07000131",
+        "E06000040",
+        "E07000228",
+        "E07000179",
+        "E07000216",
+        "E07000240",
+        "E07000087",
+        "E07000207",
+        "E07000214",
+        "E07000208",
+        "E07000176",
+        "E06000041",
+        "E07000089"
+      ],
+      "basis": "derived"
+    }
+  ],
+  "correlations": [
+    {
+      "id": "deprivation_supported",
+      "label": "Deprivation and people on asylum support per 10,000 residents",
+      "x": "MHCLG IoD 2025 rank of IMD average score, sign turned so higher is more deprived",
+      "y": "People on asylum support per 10,000 residents (Home Office Reg_02 count / Reg_02 population)",
+      "rho": 0.5995397833507562,
+      "n": 296,
+      "t": 12.844418864915387,
+      "df": 294,
+      "p": 2.8216474754842084e-30,
+      "significantAt5pct": true,
+      "method": "spearman",
+      "basis": "derived",
+      "inputs": [
+        "deprivation.rankOfAverageScore",
+        "measures.supported.count",
+        "population.value"
+      ],
+      "dates": {
+        "homeOffice": "2026-09-30",
+        "iod": "2025, File 10 version 2"
+      }
+    },
+    {
+      "id": "deprivation_dispersal",
+      "label": "Deprivation and people in dispersal accommodation per 10,000 residents",
+      "x": "MHCLG IoD 2025 rank of IMD average score, sign turned so higher is more deprived",
+      "y": "People in dispersal accommodation per 10,000 residents (Home Office Reg_02 count / Reg_02 population)",
+      "rho": 0.624251675007602,
+      "n": 296,
+      "t": 13.701186982327997,
+      "df": 294,
+      "p": 2.2165334065293614e-33,
+      "significantAt5pct": true,
+      "method": "spearman",
+      "basis": "derived",
+      "inputs": [
+        "deprivation.rankOfAverageScore",
+        "measures.dispersal.count",
+        "population.value"
+      ],
+      "dates": {
+        "homeOffice": "2026-09-30",
+        "iod": "2025, File 10 version 2"
+      }
+    },
+    {
+      "id": "deprivation_contingency",
+      "label": "Deprivation and people in contingency accommodation (hotels and other) per 10,000 residents",
+      "x": "MHCLG IoD 2025 rank of IMD average score, sign turned so higher is more deprived",
+      "y": "People in contingency accommodation (hotels and other) per 10,000 residents (Home Office Reg_02 count / Reg_02 population)",
+      "rho": 0.09833758964369119,
+      "n": 296,
+      "t": 1.6943507466156604,
+      "df": 294,
+      "p": 0.09125761556946854,
+      "significantAt5pct": false,
+      "method": "spearman",
+      "basis": "derived",
+      "inputs": [
+        "deprivation.rankOfAverageScore",
+        "measures.contingency.count",
+        "population.value"
+      ],
+      "dates": {
+        "homeOffice": "2026-09-30",
+        "iod": "2025, File 10 version 2"
+      }
+    },
+    {
+      "id": "deprivation_ukraine",
+      "label": "Deprivation and homes for ukraine arrivals per 10,000 residents",
+      "x": "MHCLG IoD 2025 rank of IMD average score, sign turned so higher is more deprived",
+      "y": "Homes for Ukraine arrivals per 10,000 residents (Home Office Reg_02 count / Reg_02 population)",
+      "rho": -0.5309491737922681,
+      "n": 294,
+      "t": -10.70666060603896,
+      "df": 292,
+      "p": 8.760273704804576e-23,
+      "significantAt5pct": true,
+      "method": "spearman",
+      "basis": "derived",
+      "inputs": [
+        "deprivation.rankOfAverageScore",
+        "measures.ukraine.count",
+        "population.value"
+      ],
+      "dates": {
+        "homeOffice": "2026-09-30",
+        "iod": "2025, File 10 version 2"
+      }
+    },
+    {
+      "id": "income_dispersal",
+      "label": "Median taxpayer income and people in dispersal accommodation per 10,000 residents",
+      "x": "HMRC table 3.14 median total income of taxpayers",
+      "y": "People in dispersal accommodation per 10,000 residents (Home Office Reg_02 count / Reg_02 population)",
+      "rho": -0.5371476532161775,
+      "n": 295,
+      "t": -10.900551337447412,
+      "df": 293,
+      "p": 1.886424441455921e-23,
+      "significantAt5pct": true,
+      "method": "spearman",
+      "basis": "derived",
+      "inputs": [
+        "income.medianIncome",
+        "measures.dispersal.count",
+        "population.value"
+      ],
+      "dates": {
+        "homeOffice": "2026-09-30",
+        "hmrc": "2023 to 2024"
+      }
+    },
+    {
+      "id": "income_contingency",
+      "label": "Median taxpayer income and people in contingency accommodation (hotels and other) per 10,000 residents",
+      "x": "HMRC table 3.14 median total income of taxpayers",
+      "y": "People in contingency accommodation (hotels and other) per 10,000 residents (Home Office Reg_02 count / Reg_02 population)",
+      "rho": 0.13222576183206194,
+      "n": 295,
+      "t": 2.283389478067615,
+      "df": 293,
+      "p": 0.023123251001512204,
+      "significantAt5pct": true,
+      "method": "spearman",
+      "basis": "derived",
+      "inputs": [
+        "income.medianIncome",
+        "measures.contingency.count",
+        "population.value"
+      ],
+      "dates": {
+        "homeOffice": "2026-09-30",
+        "hmrc": "2023 to 2024"
+      }
+    },
+    {
+      "id": "ukraine_dispersal",
+      "label": "Homes for Ukraine arrivals and people in dispersal accommodation, both per 10,000 residents",
+      "x": "Homes for Ukraine arrivals per 10,000 residents (Home Office Reg_02 count / Reg_02 population)",
+      "y": "People in dispersal accommodation per 10,000 residents (Home Office Reg_02 count / Reg_02 population)",
+      "rho": -0.6321937957718333,
+      "n": 294,
+      "t": -13.94268027319406,
+      "df": 292,
+      "p": 3.2425605186481e-34,
+      "significantAt5pct": true,
+      "method": "spearman",
+      "basis": "derived",
+      "inputs": [
+        "measures.ukraine.count",
+        "measures.dispersal.count",
+        "population.value"
+      ],
+      "dates": {
+        "homeOffice": "2026-09-30"
+      }
+    }
+  ],
+  "crossTab": [
+    {
+      "deprivationFifth": 1,
+      "bySupportFifth": [
+        32,
+        17,
+        9,
+        1,
+        1
+      ]
+    },
+    {
+      "deprivationFifth": 2,
+      "bySupportFifth": [
+        13,
+        18,
+        13,
+        8,
+        7
+      ]
+    },
+    {
+      "deprivationFifth": 3,
+      "bySupportFifth": [
+        8,
+        14,
+        16,
+        15,
+        6
+      ]
+    },
+    {
+      "deprivationFifth": 4,
+      "bySupportFifth": [
+        5,
+        5,
+        14,
+        19,
+        16
+      ]
+    },
+    {
+      "deprivationFifth": 5,
+      "bySupportFifth": [
+        2,
+        5,
+        7,
+        16,
+        29
+      ]
+    }
+  ],
+  "mostDeprivedBelowEnglandRate": [
+    {
+      "areaCode": "E07000062",
+      "areaName": "Hastings",
+      "rankOfAverageScore": 7,
+      "supported": 102,
+      "dispersal": 99,
+      "population": 90855,
+      "ratePer10k": 11.226679874525342
+    },
+    {
+      "areaCode": "E07000145",
+      "areaName": "Great Yarmouth",
+      "rankOfAverageScore": 18,
+      "supported": 15,
+      "dispersal": 5,
+      "population": 100957,
+      "ratePer10k": 1.485781075111186
+    },
+    {
+      "areaCode": "E07000114",
+      "areaName": "Thanet",
+      "rankOfAverageScore": 26,
+      "supported": 74,
+      "dispersal": 36,
+      "population": 143618,
+      "ratePer10k": 5.152557478867552
+    },
+    {
+      "areaCode": "E09000012",
+      "areaName": "Hackney",
+      "rankOfAverageScore": 27,
+      "supported": 321,
+      "dispersal": 22,
+      "population": 266241,
+      "ratePer10k": 12.056745580132286
+    },
+    {
+      "areaCode": "E09000014",
+      "areaName": "Haringey",
+      "rankOfAverageScore": 33,
+      "supported": 145,
+      "dispersal": 75,
+      "population": 266218,
+      "ratePer10k": 5.446664012200527
+    },
+    {
+      "areaCode": "E07000137",
+      "areaName": "East Lindsey",
+      "rankOfAverageScore": 36,
+      "supported": 133,
+      "dispersal": 121,
+      "population": 146756,
+      "ratePer10k": 9.062661833247022
+    },
+    {
+      "areaCode": "E09000002",
+      "areaName": "Barking and Dagenham",
+      "rankOfAverageScore": 38,
+      "supported": 283,
+      "dispersal": 255,
+      "population": 238295,
+      "ratePer10k": 11.876036005791143
+    },
+    {
+      "areaCode": "E08000038",
+      "areaName": "Barnsley",
+      "rankOfAverageScore": 40,
+      "supported": 263,
+      "dispersal": 245,
+      "population": 252784,
+      "ratePer10k": 10.404139502500158
+    },
+    {
+      "areaCode": "E09000010",
+      "areaName": "Enfield",
+      "rankOfAverageScore": 42,
+      "supported": 368,
+      "dispersal": 220,
+      "population": 329400,
+      "ratePer10k": 11.171827565270187
+    },
+    {
+      "areaCode": "E08000018",
+      "areaName": "Rotherham",
+      "rankOfAverageScore": 43,
+      "supported": 377,
+      "dispersal": 365,
+      "population": 279161,
+      "ratePer10k": 13.50475173824424
+    },
+    {
+      "areaCode": "E06000032",
+      "areaName": "Luton",
+      "rankOfAverageScore": 45,
+      "supported": 314,
+      "dispersal": 126,
+      "population": 236380,
+      "ratePer10k": 13.28369574414079
+    },
+    {
+      "areaCode": "E07000138",
+      "areaName": "Lincoln",
+      "rankOfAverageScore": 47,
+      "supported": 70,
+      "dispersal": 64,
+      "population": 103351,
+      "ratePer10k": 6.773035577788313
+    },
+    {
+      "areaCode": "E06000047",
+      "areaName": "County Durham",
+      "rankOfAverageScore": 49,
+      "supported": 626,
+      "dispersal": 616,
+      "population": 539146,
+      "ratePer10k": 11.610955103070411
+    },
+    {
+      "areaCode": "E06000027",
+      "areaName": "Torbay",
+      "rankOfAverageScore": 60,
+      "supported": 54,
+      "dispersal": 51,
+      "population": 139486,
+      "ratePer10k": 3.871356265144889
+    }
+  ],
+  "topSupportFifth": [
+    {
+      "areaCode": "E07000120",
+      "areaName": "Hyndburn",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E07000067",
+      "areaName": "Braintree",
+      "deprivationFifth": 3
+    },
+    {
+      "areaCode": "E06000008",
+      "areaName": "Blackburn with Darwen",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E06000006",
+      "areaName": "Halton",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E08000026",
+      "areaName": "Coventry",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E06000002",
+      "areaName": "Middlesbrough",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E07000117",
+      "areaName": "Burnley",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E07000122",
+      "areaName": "Pendle",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E08000028",
+      "areaName": "Sandwell",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E08000023",
+      "areaName": "South Tyneside",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E06000015",
+      "areaName": "Derby",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E06000018",
+      "areaName": "Nottingham",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E08000012",
+      "areaName": "Liverpool",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E06000001",
+      "areaName": "Hartlepool",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E06000004",
+      "areaName": "Stockton-on-Tees",
+      "deprivationFifth": 2
+    },
+    {
+      "areaCode": "E06000021",
+      "areaName": "Stoke-on-Trent",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E07000220",
+      "areaName": "Rugby",
+      "deprivationFifth": 4
+    },
+    {
+      "areaCode": "E08000010",
+      "areaName": "Wigan",
+      "deprivationFifth": 2
+    },
+    {
+      "areaCode": "E08000031",
+      "areaName": "Wolverhampton",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E06000016",
+      "areaName": "Leicester",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E09000018",
+      "areaName": "Hounslow",
+      "deprivationFifth": 2
+    },
+    {
+      "areaCode": "E08000001",
+      "areaName": "Bolton",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E07000127",
+      "areaName": "West Lancashire",
+      "deprivationFifth": 3
+    },
+    {
+      "areaCode": "E08000005",
+      "areaName": "Rochdale",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E07000128",
+      "areaName": "Wyre",
+      "deprivationFifth": 3
+    },
+    {
+      "areaCode": "E08000037",
+      "areaName": "Gateshead",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E08000004",
+      "areaName": "Oldham",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E07000125",
+      "areaName": "Rossendale",
+      "deprivationFifth": 2
+    },
+    {
+      "areaCode": "E08000013",
+      "areaName": "St Helens",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E08000003",
+      "areaName": "Manchester",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E07000126",
+      "areaName": "South Ribble",
+      "deprivationFifth": 4
+    },
+    {
+      "areaCode": "E08000024",
+      "areaName": "Sunderland",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E09000017",
+      "areaName": "Hillingdon",
+      "deprivationFifth": 3
+    },
+    {
+      "areaCode": "E06000044",
+      "areaName": "Portsmouth",
+      "deprivationFifth": 2
+    },
+    {
+      "areaCode": "E07000065",
+      "areaName": "Wealden",
+      "deprivationFifth": 5
+    },
+    {
+      "areaCode": "E06000038",
+      "areaName": "Reading",
+      "deprivationFifth": 3
+    },
+    {
+      "areaCode": "E08000021",
+      "areaName": "Newcastle upon Tyne",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E09000009",
+      "areaName": "Ealing",
+      "deprivationFifth": 2
+    },
+    {
+      "areaCode": "E06000020",
+      "areaName": "Telford and Wrekin",
+      "deprivationFifth": 2
+    },
+    {
+      "areaCode": "E07000123",
+      "areaName": "Preston",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E09000008",
+      "areaName": "Croydon",
+      "deprivationFifth": 2
+    },
+    {
+      "areaCode": "E07000172",
+      "areaName": "Broxtowe",
+      "deprivationFifth": 4
+    },
+    {
+      "areaCode": "E06000040",
+      "areaName": "Windsor and Maidenhead",
+      "deprivationFifth": 5
+    },
+    {
+      "areaCode": "E08000006",
+      "areaName": "Salford",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E08000030",
+      "areaName": "Walsall",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E09000025",
+      "areaName": "Newham",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E07000219",
+      "areaName": "Nuneaton and Bedworth",
+      "deprivationFifth": 2
+    },
+    {
+      "areaCode": "E08000008",
+      "areaName": "Tameside",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E08000033",
+      "areaName": "Calderdale",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E07000243",
+      "areaName": "Stevenage",
+      "deprivationFifth": 3
+    },
+    {
+      "areaCode": "E06000057",
+      "areaName": "Northumberland",
+      "deprivationFifth": 2
+    },
+    {
+      "areaCode": "E06000030",
+      "areaName": "Swindon",
+      "deprivationFifth": 3
+    },
+    {
+      "areaCode": "E08000022",
+      "areaName": "North Tyneside",
+      "deprivationFifth": 3
+    },
+    {
+      "areaCode": "E09000005",
+      "areaName": "Brent",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E07000081",
+      "areaName": "Gloucester",
+      "deprivationFifth": 2
+    },
+    {
+      "areaCode": "E08000015",
+      "areaName": "Wirral",
+      "deprivationFifth": 1
+    },
+    {
+      "areaCode": "E07000118",
+      "areaName": "Chorley",
+      "deprivationFifth": 4
+    },
+    {
+      "areaCode": "E07000141",
+      "areaName": "South Kesteven",
+      "deprivationFifth": 4
+    },
+    {
+      "areaCode": "E07000170",
+      "areaName": "Ashfield",
+      "deprivationFifth": 2
+    },
+    {
+      "areaCode": "E07000066",
+      "areaName": "Basildon",
+      "deprivationFifth": 2
+    }
+  ],
+  "display": {
+    "hoDate": "30 September 2026",
+    "hoPublished": "26 November 2026",
+    "hoEdition": "year ending September 2026",
+    "hoTable": "Reg_02",
+    "hoUrl": "https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-regional-and-local-authority-data",
+    "iodTitle": "English indices of deprivation 2025",
+    "iodPublished": "30 October 2025",
+    "iodReissued": "17 November 2025",
+    "iodFile": "File 10 (local authority district summaries, lower tier), version 2, IMD worksheet",
+    "iodUrl": "https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025",
+    "hmrcTitle": "Personal Incomes Statistics for the tax year 2023 to 2024",
+    "hmrcTable": "table 3.14",
+    "hmrcPublished": "29 April 2026",
+    "hmrcEdition": "2023 to 2024",
+    "hmrcUrl": "https://www.gov.uk/government/statistics/personal-incomes-statistics-for-the-tax-year-2023-to-2024",
+    "englandCouncils": "296",
+    "fifthLargest": "60",
+    "fifthSmallest": "59",
+    "mostDeprivedCount": "60",
+    "englandPopulation": "58,834,812",
+    "incomeN": "295",
+    "incomeTied": "244",
+    "incomeMissing": "Isles of Scilly",
+    "ukraineN": "294",
+    "englandSupportRate": "13.6",
+    "englandSupported": "80,081",
+    "englandDispersal": "60,630",
+    "englandContingency": "13,064",
+    "englandUkraine": "143,524",
+    "belowCount": "14",
+    "topSupportCount": "60",
+    "topSupportFromMostDeprived": "32",
+    "topSupportFromLeastDeprived": "2",
+    "mostDeprivedInTopSupport": "32",
+    "mostDeprivedInBottomTwoSupport": "2",
+    "f1Councils": "60",
+    "f1Ranks": "1 to 60",
+    "f1PopShare": "27.6%",
+    "f1supportedCount": "38,639",
+    "f1supportedShare": "48.2%",
+    "f1supportedRate": "23.8",
+    "f1dispersalCount": "31,739",
+    "f1dispersalShare": "52.3%",
+    "f1dispersalRate": "19.6",
+    "f1contingencyCount": "4,159",
+    "f1contingencyShare": "31.8%",
+    "f1contingencyRate": "2.6",
+    "f1ukraineCount": "24,488",
+    "f1ukraineShare": "17.1%",
+    "f1ukraineRate": "15.1",
+    "f2Councils": "59",
+    "f2Ranks": "61 to 119",
+    "f2PopShare": "21.8%",
+    "f2supportedCount": "18,212",
+    "f2supportedShare": "22.7%",
+    "f2supportedRate": "14.2",
+    "f2dispersalCount": "14,137",
+    "f2dispersalShare": "23.3%",
+    "f2dispersalRate": "11.0",
+    "f2contingencyCount": "2,701",
+    "f2contingencyShare": "20.7%",
+    "f2contingencyRate": "2.1",
+    "f2ukraineCount": "29,988",
+    "f2ukraineShare": "20.9%",
+    "f2ukraineRate": "23.4",
+    "f3Councils": "59",
+    "f3Ranks": "120 to 178",
+    "f3PopShare": "19.4%",
+    "f3supportedCount": "13,525",
+    "f3supportedShare": "16.9%",
+    "f3supportedRate": "11.8",
+    "f3dispersalCount": "8,875",
+    "f3dispersalShare": "14.6%",
+    "f3dispersalRate": "7.8",
+    "f3contingencyCount": "3,265",
+    "f3contingencyShare": "25.0%",
+    "f3contingencyRate": "2.9",
+    "f3ukraineCount": "31,204",
+    "f3ukraineShare": "21.7%",
+    "f3ukraineRate": "27.3",
+    "f4Councils": "59",
+    "f4Ranks": "179 to 237",
+    "f4PopShare": "16.9%",
+    "f4supportedCount": "5,889",
+    "f4supportedShare": "7.4%",
+    "f4supportedRate": "5.9",
+    "f4dispersalCount": "4,194",
+    "f4dispersalShare": "6.9%",
+    "f4dispersalRate": "4.2",
+    "f4contingencyCount": "1,440",
+    "f4contingencyShare": "11.0%",
+    "f4contingencyRate": "1.4",
+    "f4ukraineCount": "28,026",
+    "f4ukraineShare": "19.5%",
+    "f4ukraineRate": "28.2",
+    "f5Councils": "59",
+    "f5Ranks": "238 to 296",
+    "f5PopShare": "14.3%",
+    "f5supportedCount": "3,816",
+    "f5supportedShare": "4.8%",
+    "f5supportedRate": "4.5",
+    "f5dispersalCount": "1,685",
+    "f5dispersalShare": "2.8%",
+    "f5dispersalRate": "2.0",
+    "f5contingencyCount": "1,499",
+    "f5contingencyShare": "11.5%",
+    "f5contingencyRate": "1.8",
+    "f5ukraineCount": "29,818",
+    "f5ukraineShare": "20.8%",
+    "f5ukraineRate": "35.5",
+    "deprivation_supportedRho": "+0.60",
+    "deprivation_supportedN": "296",
+    "deprivation_supportedP": "p < 0.001",
+    "deprivation_supportedSig": "significant at the 5% level",
+    "deprivation_dispersalRho": "+0.62",
+    "deprivation_dispersalN": "296",
+    "deprivation_dispersalP": "p < 0.001",
+    "deprivation_dispersalSig": "significant at the 5% level",
+    "deprivation_contingencyRho": "+0.10",
+    "deprivation_contingencyN": "296",
+    "deprivation_contingencyP": "p = 0.09",
+    "deprivation_contingencySig": "not significant at the 5% level",
+    "deprivation_ukraineRho": "-0.53",
+    "deprivation_ukraineN": "294",
+    "deprivation_ukraineP": "p < 0.001",
+    "deprivation_ukraineSig": "significant at the 5% level",
+    "income_dispersalRho": "-0.54",
+    "income_dispersalN": "295",
+    "income_dispersalP": "p < 0.001",
+    "income_dispersalSig": "significant at the 5% level",
+    "income_contingencyRho": "+0.13",
+    "income_contingencyN": "295",
+    "income_contingencyP": "p = 0.02",
+    "income_contingencySig": "significant at the 5% level",
+    "ukraine_dispersalRho": "-0.63",
+    "ukraine_dispersalN": "294",
+    "ukraine_dispersalP": "p < 0.001",
+    "ukraine_dispersalSig": "significant at the 5% level",
+    "cross11": "32",
+    "cross12": "17",
+    "cross13": "9",
+    "cross14": "1",
+    "cross15": "1",
+    "cross21": "13",
+    "cross22": "18",
+    "cross23": "13",
+    "cross24": "8",
+    "cross25": "7",
+    "cross31": "8",
+    "cross32": "14",
+    "cross33": "16",
+    "cross34": "15",
+    "cross35": "6",
+    "cross41": "5",
+    "cross42": "5",
+    "cross43": "14",
+    "cross44": "19",
+    "cross45": "16",
+    "cross51": "2",
+    "cross52": "5",
+    "cross53": "7",
+    "cross54": "16",
+    "cross55": "29",
+    "belowTable": "| Council | Deprivation rank (1 = most deprived) | People on asylum support | Per 10,000 residents | Of whom in dispersal accommodation |\n|---|--:|--:|--:|--:|\n| Hastings | 7 | 102 | 11.2 | 99 |\n| Great Yarmouth | 18 | 15 | 1.5 | 5 |\n| Thanet | 26 | 74 | 5.2 | 36 |\n| Hackney | 27 | 321 | 12.1 | 22 |\n| Haringey | 33 | 145 | 5.4 | 75 |\n| East Lindsey | 36 | 133 | 9.1 | 121 |\n| Barking and Dagenham | 38 | 283 | 11.9 | 255 |\n| Barnsley | 40 | 263 | 10.4 | 245 |\n| Enfield | 42 | 368 | 11.2 | 220 |\n| Rotherham | 43 | 377 | 13.5 | 365 |\n| Luton | 45 | 314 | 13.3 | 126 |\n| Lincoln | 47 | 70 | 6.8 | 64 |\n| County Durham | 49 | 626 | 11.6 | 616 |\n| Torbay | 60 | 54 | 3.9 | 51 |"
+  }
+}
