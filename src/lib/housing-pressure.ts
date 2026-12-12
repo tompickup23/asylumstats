@@ -35,7 +35,7 @@ export const getHousingPressure = (code: string) => mart.areas[code] ?? null;
 
 export const STATUS_NOTE: Record<Exclude<CellStatus, "published">, string> = {
   suppressed: "suppressed by MHCLG (fewer than 5)",
-  not_submitted: "not submitted by the council",
+  not_submitted: "missing from the published tables",
   not_applicable: "not applicable"
 };
 

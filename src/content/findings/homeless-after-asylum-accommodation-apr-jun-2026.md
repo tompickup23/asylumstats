@@ -13,7 +13,7 @@ seo_title: "3,470 homeless after asylum accommodation, April to June 2026"
 seo_description: "3,470 households in England were homeless or at risk in April to June 2026 after leaving Home Office asylum accommodation. Every council."
 ---
 
-**When Home Office asylum accommodation ends, finding the household a home falls to the council.** In April to June 2026, English councils assessed **3,470** households as homeless or threatened with homelessness because they had to leave Home Office asylum accommodation. That is **4.3%** of the 80,600 households owed a prevention or relief duty in England in the quarter.
+**When Home Office asylum accommodation ends, finding the household a home falls to the council.** In April to June 2026, **3,470** households in England were assessed by their council as homeless or threatened with homelessness because they had to leave Home Office asylum accommodation. That is **4.3%** of the 80,600 households owed a prevention or relief duty in England in the quarter. Both are MHCLG's England totals, which are weighted to allow for councils whose data is missing, so they are a little higher than the sum of the council figures.
 
 In January to March 2026 the figure was **4,660**, 5.5% of 85,210, on MHCLG's revised figures. The two quarters are not counted on quite the same rules (see below), so the gap of 1,190 is not a like-for-like fall.
 
@@ -32,7 +32,7 @@ More than half were already homeless by the time they reached the council: 2,010
 
 ## Where
 
-225 of the 296 English councils covered here recorded at least one such household in April to June 2026. 65 recorded none, and 6 did not submit figures. The 20 councils below account for 1,309 households between them.
+225 of the 296 English councils covered here recorded at least one such household in April to June 2026. 65 recorded none, and 6 have no figures: MHCLG marks their data as missing, without saying whether the council sent no return or the return failed its quality checks. The 20 councils below account for 1,309 households between them.
 
 | Council | April to June 2026 | Share of households owed a duty | January to March 2026 (revised) |
 |---|---|---|---|
@@ -51,7 +51,7 @@ More than half were already homeless by the time they reached the council: 2,010
 | Leicester | 51 | 7.0% | 81 |
 | Coventry | 49 | 7.2% | 49 |
 | Derby | 49 | 8.6% | 73 |
-| Bristol, City of | 47 | 7.9% | not submitted |
+| Bristol, City of | 47 | 7.9% | missing |
 | Salford | 45 | 6.0% | 58 |
 | Newcastle upon Tyne | 44 | 7.3% | 88 |
 | Wigan | 43 | 6.7% | 50 |
@@ -66,6 +66,7 @@ Every English council's figures for both quarters are in the "Homelessness and a
 - **The Renters' Rights Act 2025.** Its main reforms began on 1 May 2026. MHCLG says the Act also changed "the circumstances in which a household is considered threatened with homelessness", which is the test for the prevention duty. April to June is the first quarter partly under the new rules.
 - **Provisional against revised.** April to June 2026 is provisional; MHCLG publishes a revised edition of each quarter alongside the next one. January to March 2026 is MHCLG's revised edition, published on 26 November 2026, not the provisional one first published in August.
 - **A new label.** From these editions MHCLG publishes the reason as "Required to leave accommodation following end of Home Office asylum support". Before them it read "Required to leave accommodation provided by Home Office as asylum support". Both quarters here use the new label, and the workbooks' notes record no change of definition.
+- **New tables.** MHCLG restructured the workbook with these editions. The reason for homelessness is now in tables A2P_TOTAL and A2R_TOTAL; the provisional January to March edition published it in tables A2P and A2R. Both quarters here are read from the new tables.
 
 ## What it does not show
 

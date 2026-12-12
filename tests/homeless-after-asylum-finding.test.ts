@@ -38,7 +38,8 @@ describe.skipIf(!(current && previous))(`${SLUG}: figures match the mart for the
 
   it("quotes England's totals, duties and shares for both quarters", () => {
     expect(md).toContain(`stat_value: "${fmt(now.leaving)}"`);
-    expect(flat).toContain(`assessed ${fmt(now.leaving)} households as homeless`);
+    expect(flat).toContain(`${fmt(now.leaving)} households in England were assessed by their council as homeless`);
+    expect(flat).toMatch(/weighted to allow for councils whose data is missing/);
     expect(md).toMatch(new RegExp(`summary: "[^"]*${fmt(now.leaving)} households[^"]*recorded ${fmt(before.leaving)} \\(${pct1(before.share!)}\\), but the two quarters are not counted`));
     expect(flat).toContain(`That is ${pct1(now.share!)} of the ${fmt(now.owed)} households owed`);
     expect(flat).toContain(`the figure was ${fmt(before.leaving)}, ${pct1(before.share!)} of ${fmt(before.owed)}`);
@@ -66,7 +67,7 @@ describe.skipIf(!(current && previous))(`${SLUG}: figures match the mart for the
       const b = leavingAsylumSupportPrevious(area);
       expect(count, name).toBe(fmt(a.leaving));
       expect(share, name).toBe(pct1(a.share!));
-      expect(prev.trim(), name).toBe(b ? fmt(b.leaving) : area.previousQuarterDuties?.prevention.status === "not_submitted" ? "not submitted" : "not available");
+      expect(prev.trim(), name).toBe(b ? fmt(b.leaving) : area.previousQuarterDuties?.prevention.status === "not_submitted" ? "missing" : "not available");
       sum += a.leaving;
     }
     expect(flat).toContain(`The 20 councils below account for ${fmt(sum)} households`);
@@ -78,7 +79,7 @@ describe.skipIf(!(current && previous))(`${SLUG}: figures match the mart for the
     expect(flat).toContain(
       `${published.filter((x) => x.leaving > 0).length} of the ${all.length} English councils covered here recorded at least one`
     );
-    expect(flat).toContain(`${published.filter((x) => x.leaving === 0).length} recorded none, and ${all.length - published.length} did not submit`);
+    expect(flat).toContain(`${published.filter((x) => x.leaving === 0).length} recorded none, and ${all.length - published.length} have no figures`);
   });
 });
 
