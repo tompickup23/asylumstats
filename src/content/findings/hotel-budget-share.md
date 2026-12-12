@@ -23,7 +23,7 @@ The 76 per cent is the share of the **accommodation contracts**, not of all asyl
 
 Hotels cost roughly **ten times more** per person per night than dispersal accommodation. Yet nearly a third of the supported population remains in hotels.
 
-**197 hotels.** The Home Office publishes the number of asylum hotels in use but not a complete list of sites. Parliamentary questions, FOI requests, and local council disclosures have identified some locations, but the full estate remains partially opaque.
+**197 hotels.** The Home Office publishes no regular count of asylum hotels and no list of sites. The 197 is the number in use on 5 January 2026, which the Government gave in its [response to the Home Affairs Committee](https://committees.parliament.uk/publications/51202/documents/284170/default/) (HC 1642, 22 January 2026). Parliamentary questions, FOI requests, and local council disclosures have identified some locations, but the full estate remains partially opaque.
 
 **31,000 people.** This is the contingency accommodation population as at the latest published snapshot. It includes hotels, former military sites, and large-scale accommodation centres.
 
