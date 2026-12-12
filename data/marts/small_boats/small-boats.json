@@ -1,25 +1,25 @@
 {
   "source": "Home Office, migrants detected crossing the English Channel in small boats",
-  "sourceFile": "04_December_2026_Small_boats_-_time_series.ods",
+  "sourceFile": "11_December_2026_Small_boats_-_time_series.ods",
   "landing": "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats",
   "cadence": "weekly (Fridays)",
   "coverageStart": "2018-01-01",
-  "coverageEnd": "2026-12-03",
-  "latestWeekEnding": "2026-11-29",
+  "coverageEnd": "2026-12-10",
+  "latestWeekEnding": "2026-12-06",
   "yearToDate": {
-    "asAt": "2026-12-03",
+    "asAt": "2026-12-10",
     "year": 2026,
-    "arrivals": 23983,
+    "arrivals": 25636,
     "priorYear": 2025,
     "priorYearArrivals": 39292,
-    "changePct": -39
+    "changePct": -34.8
   },
   "latestWeek": {
-    "weekEnding": "2026-11-29",
-    "arrivals": 0,
-    "boats": 0,
-    "migrantsPrevented": 50,
-    "eventsPrevented": 2
+    "weekEnding": "2026-12-06",
+    "arrivals": 1248,
+    "boats": 19,
+    "migrantsPrevented": 227,
+    "eventsPrevented": 18
   },
   "completeCalendarYears": {
     "2018": 299,
@@ -3286,6 +3286,13 @@
       "boats": 0,
       "migrantsPrevented": 50,
       "eventsPrevented": 2
+    },
+    {
+      "weekEnding": "2026-12-06",
+      "arrivals": 1248,
+      "boats": 19,
+      "migrantsPrevented": 227,
+      "eventsPrevented": 18
     }
   ],
   "daily": [
@@ -19581,6 +19588,41 @@
     },
     {
       "date": "2026-12-03",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-04",
+      "arrivals": 303,
+      "boats": 4
+    },
+    {
+      "date": "2026-12-05",
+      "arrivals": 823,
+      "boats": 13
+    },
+    {
+      "date": "2026-12-06",
+      "arrivals": 122,
+      "boats": 2
+    },
+    {
+      "date": "2026-12-07",
+      "arrivals": 320,
+      "boats": 5
+    },
+    {
+      "date": "2026-12-08",
+      "arrivals": 85,
+      "boats": 2
+    },
+    {
+      "date": "2026-12-09",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-10",
       "arrivals": 0,
       "boats": 0
     }

@@ -4,18 +4,18 @@
   "release": "Migrants detected crossing the English Channel in small boats, time series",
   "cadence": "weekly (Fridays)",
   "landing": "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats",
-  "sourceUrl": "https://assets.publishing.service.gov.uk/media/6b12df602e2e489d043d19ae/04_December_2026_Small_boats_-_time_series.ods",
+  "sourceUrl": "https://assets.publishing.service.gov.uk/media/6b1bd57d32c9f5eec411ee0d/11_December_2026_Small_boats_-_time_series.ods",
   "bank": "home-office/weekly",
   "areaTier": "national",
   "fileCount": 1,
-  "totalBytes": 77580,
+  "totalBytes": 77720,
   "files": [
     {
-      "file": "04_December_2026_Small_boats_-_time_series.ods",
-      "sizeBytes": 77580,
-      "sha256": "ad66a7e2a7769c34f69a5c504089952789e7fd2de93d43ce9f7187be2e31a905"
+      "file": "11_December_2026_Small_boats_-_time_series.ods",
+      "sizeBytes": 77720,
+      "sha256": "a18c3d587ea557b00a799230657c8535a8b88c6c2d7c6448bead148b2505f583"
     }
   ],
-  "coverageEnd": "2026-12-03",
+  "coverageEnd": "2026-12-10",
   "maxAgeDays": 10
 }
