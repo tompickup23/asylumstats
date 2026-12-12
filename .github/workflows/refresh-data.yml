@@ -167,7 +167,26 @@ jobs:
       - name: Fetch and transform regional sources
         id: regional
         continue-on-error: true
-        run: npm run ingest:regionalsources
+        # Exit 75 from the fetch means a host answered 403 or 429: it is up and turned
+        # this runner away (northwestrsmp.org.uk did on 11 and 12 December 2026). That
+        # is a skip: the transform does not run and the marts already committed stay.
+        # The fetch itself turns it into a failure once the last good fetch is more
+        # than 21 days old. See scripts/lib/fetch-refusal.mjs. No GitHub event data is
+        # interpolated here.
+        run: |
+          set +e
+          node scripts/fetch/fetch-regional-sources.mjs
+          code=$?
+          set -e
+          if [ "$code" -eq 75 ]; then
+            echo "refused=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::Regional sources: a host turned this runner away. Skipped; the data already held stays."
+            exit 0
+          fi
+          if [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi
+          npm run transform:regionalsources
       # Runs after the ingests so a fetch failure does not mask a stale source, and
       # the date is passed in rather than read inside the script so a local run of the
       # same commit gives the same answer. No GitHub event data is interpolated here.
@@ -348,6 +367,7 @@ jobs:
         if: always()
         env:
           REGIONAL_OUTCOME: ${{ steps.regional.outcome }}
+          REGIONAL_REFUSED: ${{ steps.regional.outputs.refused }}
           HOTELS_OUTCOME: ${{ steps.hotels.outcome }}
           HOSPEND_OUTCOME: ${{ steps.hospend.outcome }}
           ASYLUMFINANCE_OUTCOME: ${{ steps.asylumfinance.outcome }}
@@ -359,6 +379,9 @@ jobs:
             exit 1
           fi
           skipped=""
+          if [ "$REGIONAL_REFUSED" = "true" ]; then
+            echo "Regional sources were skipped: a host turned this runner away. Not a failure; the data already held stays."
+          fi
           if [ "$REGIONAL_OUTCOME" = "failure" ]; then
             skipped="$skipped regional-sources"
           fi
