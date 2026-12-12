@@ -106,6 +106,7 @@ export function formatCell(column: LeagueColumn, value: CellValue): string {
   if (value === null || value === undefined) return column.nullLabel ?? "Not published";
   if (typeof value === "string") return value;
   if (column.kind === "rate") return formatRatePer10k(value);
+  if (column.kind === "proportion") return `${(value * 100).toFixed(2)}%`;
   if (column.kind === "share") return `${value.toLocaleString("en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
   return n(value);
 }
@@ -121,14 +122,19 @@ function csvCell(value: string | number | null | undefined): string {
  * printed none), each column headed with what it counts, the source on every row.
  */
 export function buildLeagueCsv(table: LeagueTable): string {
-  const header = ["area_code", "area_name", "region", "country", ...table.columns.map((c) => c.label), "as_at", "source_table", "source_edition", "source_url"];
+  const extra = table.columnSources ?? [];
+  const header = [
+    "area_code", "area_name", "region", "country", ...table.columns.map((c) => c.label), "as_at", "source_table", "source_edition", "source_url",
+    ...extra.flatMap((s) => [`${s.id}_source`, `${s.id}_source_url`])
+  ];
   const lines = [header.map(csvCell).join(",")];
   for (const row of table.rows) {
     lines.push(
       [
         row.areaCode, row.areaName, row.regionName, row.countryName,
         ...table.columns.map((c) => row.cells[c.key]),
-        table.source.asAt, table.source.table, table.source.title, table.source.url
+        table.source.asAt, table.source.table, table.source.title, table.source.url,
+        ...extra.flatMap((s) => [s.line, s.url])
       ].map((cell) => csvCell(cell as string | number | null)).join(",")
     );
   }

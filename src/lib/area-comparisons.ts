@@ -11,6 +11,9 @@
  * correlations are "derived" and name their inputs. Homes for Ukraine is a count of
  * arrivals, while the asylum and Afghan figures are stocks on the snapshot date: compare
  * them side by side with that said, never as one measure.
+ *
+ * Deprivation is the MHCLG English indices of deprivation 2025 (File 10, IMD worksheet),
+ * England only: councils elsewhere carry nulls and a note. Rank 1 is the most deprived.
  */
 import data from "../data/live/area-comparisons.json";
 import { projectionCode } from "./ethnic-projections";
@@ -18,6 +21,8 @@ import { projectionCode } from "./ethnic-projections";
 export type ComparisonMeasure = "supported" | "dispersal" | "contingency" | "ukraine" | "afghan";
 export type RankedMeasure = ComparisonMeasure | "income";
 export const COMPARISON_MEASURES: readonly ComparisonMeasure[] = ["supported", "dispersal", "contingency", "ukraine", "afghan"];
+
+export type SourceKey = "homeOffice" | "homeOfficeEngland" | "hmrc" | "iod";
 
 export interface ComparisonSource {
   publisher: string;
@@ -45,6 +50,21 @@ export interface MeasureValue {
   rankBasis: "derived";
 }
 
+export type DeprivationMeasure =
+  | "averageRank" | "rankOfAverageRank" | "averageScore" | "rankOfAverageScore"
+  | "proportionMostDeprived10" | "rankOfProportionMostDeprived10"
+  | "extent" | "rankOfExtent" | "localConcentration" | "rankOfLocalConcentration";
+
+/** Published IoD 2025 values, as stored in File 10. All null outside England. */
+export type Deprivation = Record<DeprivationMeasure, number | null> & {
+  basis: "published";
+  source: "iod";
+  code: string | null;
+  sheet: string | null;
+  row: number | null;
+  note?: string;
+};
+
 export interface AreaComparison {
   areaCode: string;
   incomeCode: string;
@@ -68,6 +88,7 @@ export interface AreaComparison {
     fifthBasis: "derived";
     note?: string | null;
   };
+  deprivation: Deprivation;
 }
 
 export interface FifthMeasure {
@@ -105,12 +126,19 @@ export interface AreaComparisons {
   snapshotDate: string;
   incomeEdition: string;
   coverage: { countries: string[]; councils: number; rule: string; cautions: string[] };
-  sources: Record<"homeOffice" | "homeOfficeEngland" | "hmrc", ComparisonSource>;
+  sources: Record<SourceKey, ComparisonSource>;
   definitions: {
     measures: Record<ComparisonMeasure, { label: string; column: string; counts: string; kind: "stock" | "arrivals"; inputField: string; date: string; dateMeaning: string; definitionSource?: string }>;
     [key: string]: unknown;
   };
   incomeExceptions: { areaCode: string; areaName: string; reason: string }[];
+  deprivationJoin: {
+    fileCouncils: number; englishCouncilsInHomeOffice: number; joined: number; outsideEngland: number; rule: string;
+    joinedThroughAlias: { areaCode: string; areaName: string; fileCode: string }[];
+    englishCouncilsNotJoined: string[];
+    fileCouncilsNotJoined: string[];
+    nameDifferences: { areaCode: string; homeOfficeName: string; fileName: string }[];
+  };
   suppressedCells: { areaCode: string; areaName: string; measure: ComparisonMeasure; reason: string }[];
   totals: { councils: number; population: number; measures: Record<ComparisonMeasure, Omit<FifthMeasure, "sharePct">>; basis: "derived"; note: string };
   fifths: IncomeFifth[];
@@ -158,6 +186,11 @@ export function rankOf(code: string, measure: RankedMeasure): number | null {
 }
 
 /** The source record behind a value block's `source` key. */
-export function comparisonSource(key: "homeOffice" | "homeOfficeEngland" | "hmrc"): ComparisonSource {
+export function comparisonSource(key: SourceKey): ComparisonSource {
   return comparisons.sources[key];
+}
+
+/** A council's IoD 2025 block, or null when the council is not in the mart. */
+export function deprivationOf(code: string): Deprivation | null {
+  return getAreaComparison(code)?.deprivation ?? null;
 }

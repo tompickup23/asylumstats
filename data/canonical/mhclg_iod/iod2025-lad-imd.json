@@ -1,0 +1,5137 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "publisher": "Ministry of Housing, Communities and Local Government",
+    "title": "English indices of deprivation 2025",
+    "file": "File_10_-_IoD2025_Local_Authority_District_Summaries__lower-tier__v2.xlsx",
+    "fileTitle": "File 10: Local Authority District summaries (lower tier), version 2",
+    "sheet": "IMD",
+    "published": "2025-10-30",
+    "reissued": "2025-11-17",
+    "reissueNote": "Version 2. Reissued after the ONS corrected the allocation of LSOA E01027305 (West Northamptonshire 048E) from Cherwell to West Northamptonshire; File 10 was updated with minor changes (workbook Notes sheet and GOV.UK change history, 17 November 2025).",
+    "sourceUrl": "https://assets.publishing.service.gov.uk/media/6917412ebc34c86ce4e6e7fc/File_10_-_IoD2025_Local_Authority_District_Summaries__lower-tier__v2.xlsx",
+    "landingPage": "https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025",
+    "licence": "Open Government Licence v3.0",
+    "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "statisticsStatus": "accredited official statistics",
+    "sha256": "6c38a2fd3998e0caf76a3ef8da331613d52d6d0320065ccef346103fd9770a7e",
+    "coverage": "England only: the 296 local authority districts (lower tier) in England at the time of publication. Scotland, Wales and Northern Ireland have their own separate indices, which are not carried here."
+  },
+  "reading": "A higher score is more deprived. On every rank, 1 is the most deprived council and 296 the least (File 10, Notes sheet). Values are the numbers stored in the workbook cells.",
+  "measures": [
+    {
+      "key": "averageRank",
+      "column": "C",
+      "header": "IMD: Average rank",
+      "kind": "score",
+      "label": "Average rank",
+      "counts": "Population weighted average of the ranks of the council's neighbourhoods (LSOAs), where the most deprived LSOA in England is ranked 33,755. A higher value is more deprived."
+    },
+    {
+      "key": "rankOfAverageRank",
+      "column": "D",
+      "header": "IMD: Rank of average rank",
+      "kind": "rank",
+      "label": "Rank of average rank",
+      "counts": "The council's rank on average rank among the 296 councils: 1 is the most deprived."
+    },
+    {
+      "key": "averageScore",
+      "column": "E",
+      "header": "IMD: Average score",
+      "kind": "score",
+      "label": "Average score",
+      "counts": "Population weighted average of the IMD scores of the council's neighbourhoods (LSOAs). A higher score is more deprived."
+    },
+    {
+      "key": "rankOfAverageScore",
+      "column": "F",
+      "header": "IMD: Rank of average score",
+      "kind": "rank",
+      "label": "Rank of average score",
+      "counts": "The council's rank on average score among the 296 councils: 1 is the most deprived."
+    },
+    {
+      "key": "proportionMostDeprived10",
+      "column": "G",
+      "header": "IMD: Proportion of LSOAs in most deprived 10% nationally",
+      "kind": "proportion",
+      "label": "Proportion of LSOAs in the most deprived 10% nationally",
+      "counts": "The share of the council's neighbourhoods (LSOAs) that are among the most deprived 10% of LSOAs in England, as a proportion from 0 to 1. Zero where none are."
+    },
+    {
+      "key": "rankOfProportionMostDeprived10",
+      "column": "H",
+      "header": "IMD: Rank of proportion of LSOAs in most deprived 10% nationally",
+      "kind": "rank",
+      "label": "Rank of proportion of LSOAs in the most deprived 10%",
+      "counts": "The council's rank on that proportion among the 296 councils: 1 is the most deprived. Councils with none share a rank."
+    },
+    {
+      "key": "extent",
+      "column": "I",
+      "header": "IMD25: Extent",
+      "kind": "proportion",
+      "label": "Extent",
+      "counts": "The proportion of the council's population living in the most deprived 30% of LSOAs in England, weighted 1.0 in the most deprived 10% and sliding from 0.95 to 0.05 across the 11th to 30th percentiles."
+    },
+    {
+      "key": "rankOfExtent",
+      "column": "J",
+      "header": "IMD25: Rank of extent",
+      "kind": "rank",
+      "label": "Rank of extent",
+      "counts": "The council's rank on extent among the 296 councils: 1 is the most deprived."
+    },
+    {
+      "key": "localConcentration",
+      "column": "K",
+      "header": "IMD25: Local concentration",
+      "kind": "score",
+      "label": "Local concentration",
+      "counts": "Population weighted average of the ranks of the council's most deprived LSOAs that hold exactly 10% of its population."
+    },
+    {
+      "key": "rankOfLocalConcentration",
+      "column": "L",
+      "header": "IMD25: Rank of local concentration",
+      "kind": "rank",
+      "label": "Rank of local concentration",
+      "counts": "The council's rank on local concentration among the 296 councils: 1 is the most deprived."
+    }
+  ],
+  "councils": [
+    {
+      "code": "E06000001",
+      "name": "Hartlepool",
+      "row": 2,
+      "values": {
+        "averageRank": 23075.98,
+        "rankOfAverageRank": 30,
+        "averageScore": 37.58,
+        "rankOfAverageScore": 6,
+        "proportionMostDeprived10": 0.4211,
+        "rankOfProportionMostDeprived10": 3,
+        "extent": 0.5259,
+        "rankOfExtent": 8,
+        "localConcentration": 33623.27,
+        "rankOfLocalConcentration": 3
+      }
+    },
+    {
+      "code": "E06000002",
+      "name": "Middlesbrough",
+      "row": 3,
+      "values": {
+        "averageRank": 23840.54,
+        "rankOfAverageRank": 21,
+        "averageScore": 40.037,
+        "rankOfAverageScore": 2,
+        "proportionMostDeprived10": 0.5,
+        "rankOfProportionMostDeprived10": 1,
+        "extent": 0.5657,
+        "rankOfExtent": 3,
+        "localConcentration": 33672.1,
+        "rankOfLocalConcentration": 2
+      }
+    },
+    {
+      "code": "E06000003",
+      "name": "Redcar and Cleveland",
+      "row": 4,
+      "values": {
+        "averageRank": 20592.69,
+        "rankOfAverageRank": 62,
+        "averageScore": 30.336,
+        "rankOfAverageScore": 37,
+        "proportionMostDeprived10": 0.25,
+        "rankOfProportionMostDeprived10": 25,
+        "extent": 0.3665,
+        "rankOfExtent": 44,
+        "localConcentration": 33529.27,
+        "rankOfLocalConcentration": 7
+      }
+    },
+    {
+      "code": "E06000004",
+      "name": "Stockton-on-Tees",
+      "row": 5,
+      "values": {
+        "averageRank": 17658.71,
+        "rankOfAverageRank": 119,
+        "averageScore": 25.83,
+        "rankOfAverageScore": 69,
+        "proportionMostDeprived10": 0.1935,
+        "rankOfProportionMostDeprived10": 41,
+        "extent": 0.3182,
+        "rankOfExtent": 59,
+        "localConcentration": 33332.64,
+        "rankOfLocalConcentration": 17
+      }
+    },
+    {
+      "code": "E06000005",
+      "name": "Darlington",
+      "row": 6,
+      "values": {
+        "averageRank": 18611.35,
+        "rankOfAverageRank": 103,
+        "averageScore": 25.713,
+        "rankOfAverageScore": 72,
+        "proportionMostDeprived10": 0.197,
+        "rankOfProportionMostDeprived10": 40,
+        "extent": 0.2814,
+        "rankOfExtent": 69,
+        "localConcentration": 33117.99,
+        "rankOfLocalConcentration": 30
+      }
+    },
+    {
+      "code": "E06000006",
+      "name": "Halton",
+      "row": 7,
+      "values": {
+        "averageRank": 20886.57,
+        "rankOfAverageRank": 55,
+        "averageScore": 31.117,
+        "rankOfAverageScore": 31,
+        "proportionMostDeprived10": 0.3125,
+        "rankOfProportionMostDeprived10": 16,
+        "extent": 0.429,
+        "rankOfExtent": 27,
+        "localConcentration": 33327.38,
+        "rankOfLocalConcentration": 18
+      }
+    },
+    {
+      "code": "E06000007",
+      "name": "Warrington",
+      "row": 8,
+      "values": {
+        "averageRank": 13072.02,
+        "rankOfAverageRank": 199,
+        "averageScore": 16.835,
+        "rankOfAverageScore": 174,
+        "proportionMostDeprived10": 0.0606,
+        "rankOfProportionMostDeprived10": 114,
+        "extent": 0.1561,
+        "rankOfExtent": 121,
+        "localConcentration": 30722.59,
+        "rankOfLocalConcentration": 114
+      }
+    },
+    {
+      "code": "E06000008",
+      "name": "Blackburn with Darwen",
+      "row": 9,
+      "values": {
+        "averageRank": 24567.65,
+        "rankOfAverageRank": 11,
+        "averageScore": 36.899,
+        "rankOfAverageScore": 10,
+        "proportionMostDeprived10": 0.3736,
+        "rankOfProportionMostDeprived10": 9,
+        "extent": 0.5702,
+        "rankOfExtent": 2,
+        "localConcentration": 33262.48,
+        "rankOfLocalConcentration": 24
+      }
+    },
+    {
+      "code": "E06000009",
+      "name": "Blackpool",
+      "row": 10,
+      "values": {
+        "averageRank": 26536.86,
+        "rankOfAverageRank": 1,
+        "averageScore": 43.467,
+        "rankOfAverageScore": 1,
+        "proportionMostDeprived10": 0.4043,
+        "rankOfProportionMostDeprived10": 6,
+        "extent": 0.5217,
+        "rankOfExtent": 9,
+        "localConcentration": 33748.14,
+        "rankOfLocalConcentration": 1
+      }
+    },
+    {
+      "code": "E06000010",
+      "name": "Kingston upon Hull, City of",
+      "row": 11,
+      "values": {
+        "averageRank": 24324.73,
+        "rankOfAverageRank": 14,
+        "averageScore": 37.206,
+        "rankOfAverageScore": 8,
+        "proportionMostDeprived10": 0.4167,
+        "rankOfProportionMostDeprived10": 4,
+        "extent": 0.52,
+        "rankOfExtent": 11,
+        "localConcentration": 33340.11,
+        "rankOfLocalConcentration": 16
+      }
+    },
+    {
+      "code": "E06000011",
+      "name": "East Riding of Yorkshire",
+      "row": 12,
+      "values": {
+        "averageRank": 12648.72,
+        "rankOfAverageRank": 203,
+        "averageScore": 15.755,
+        "rankOfAverageScore": 189,
+        "proportionMostDeprived10": 0.061,
+        "rankOfProportionMostDeprived10": 113,
+        "extent": 0.0982,
+        "rankOfExtent": 155,
+        "localConcentration": 30438.49,
+        "rankOfLocalConcentration": 120
+      }
+    },
+    {
+      "code": "E06000012",
+      "name": "North East Lincolnshire",
+      "row": 13,
+      "values": {
+        "averageRank": 19754.27,
+        "rankOfAverageRank": 81,
+        "averageScore": 30.213,
+        "rankOfAverageScore": 39,
+        "proportionMostDeprived10": 0.271,
+        "rankOfProportionMostDeprived10": 21,
+        "extent": 0.3698,
+        "rankOfExtent": 38,
+        "localConcentration": 33609.96,
+        "rankOfLocalConcentration": 4
+      }
+    },
+    {
+      "code": "E06000013",
+      "name": "North Lincolnshire",
+      "row": 14,
+      "values": {
+        "averageRank": 18590.12,
+        "rankOfAverageRank": 104,
+        "averageScore": 23.473,
+        "rankOfAverageScore": 99,
+        "proportionMostDeprived10": 0.1165,
+        "rankOfProportionMostDeprived10": 77,
+        "extent": 0.2107,
+        "rankOfExtent": 98,
+        "localConcentration": 32214.66,
+        "rankOfLocalConcentration": 63
+      }
+    },
+    {
+      "code": "E06000014",
+      "name": "York",
+      "row": 15,
+      "values": {
+        "averageRank": 9512.5,
+        "rankOfAverageRank": 261,
+        "averageScore": 11.814,
+        "rankOfAverageScore": 251,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0682,
+        "rankOfExtent": 179,
+        "localConcentration": 27798.04,
+        "rankOfLocalConcentration": 176
+      }
+    },
+    {
+      "code": "E06000015",
+      "name": "Derby",
+      "row": 16,
+      "values": {
+        "averageRank": 19898.13,
+        "rankOfAverageRank": 79,
+        "averageScore": 28.155,
+        "rankOfAverageScore": 52,
+        "proportionMostDeprived10": 0.1842,
+        "rankOfProportionMostDeprived10": 46,
+        "extent": 0.3611,
+        "rankOfExtent": 45,
+        "localConcentration": 33110.37,
+        "rankOfLocalConcentration": 32
+      }
+    },
+    {
+      "code": "E06000016",
+      "name": "Leicester",
+      "row": 17,
+      "values": {
+        "averageRank": 25204.55,
+        "rankOfAverageRank": 6,
+        "averageScore": 34.449,
+        "rankOfAverageScore": 16,
+        "proportionMostDeprived10": 0.2,
+        "rankOfProportionMostDeprived10": 38,
+        "extent": 0.495,
+        "rankOfExtent": 16,
+        "localConcentration": 32821.38,
+        "rankOfLocalConcentration": 43
+      }
+    },
+    {
+      "code": "E06000017",
+      "name": "Rutland",
+      "row": 18,
+      "values": {
+        "averageRank": 8552.38,
+        "rankOfAverageRank": 272,
+        "averageScore": 9.851,
+        "rankOfAverageScore": 276,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0,
+        "rankOfExtent": 282,
+        "localConcentration": 15058.78,
+        "rankOfLocalConcentration": 294
+      }
+    },
+    {
+      "code": "E06000018",
+      "name": "Nottingham",
+      "row": 19,
+      "values": {
+        "averageRank": 24079.07,
+        "rankOfAverageRank": 18,
+        "averageScore": 33.747,
+        "rankOfAverageScore": 20,
+        "proportionMostDeprived10": 0.3073,
+        "rankOfProportionMostDeprived10": 18,
+        "extent": 0.5039,
+        "rankOfExtent": 15,
+        "localConcentration": 32737.58,
+        "rankOfLocalConcentration": 46
+      }
+    },
+    {
+      "code": "E06000019",
+      "name": "Herefordshire, County of",
+      "row": 20,
+      "values": {
+        "averageRank": 16764.48,
+        "rankOfAverageRank": 136,
+        "averageScore": 18.762,
+        "rankOfAverageScore": 152,
+        "proportionMostDeprived10": 0.0085,
+        "rankOfProportionMostDeprived10": 185,
+        "extent": 0.0714,
+        "rankOfExtent": 178,
+        "localConcentration": 28211.49,
+        "rankOfLocalConcentration": 167
+      }
+    },
+    {
+      "code": "E06000020",
+      "name": "Telford and Wrekin",
+      "row": 21,
+      "values": {
+        "averageRank": 19007.58,
+        "rankOfAverageRank": 95,
+        "averageScore": 24.423,
+        "rankOfAverageScore": 84,
+        "proportionMostDeprived10": 0.1304,
+        "rankOfProportionMostDeprived10": 66,
+        "extent": 0.252,
+        "rankOfExtent": 80,
+        "localConcentration": 32109.44,
+        "rankOfLocalConcentration": 66
+      }
+    },
+    {
+      "code": "E06000021",
+      "name": "Stoke-on-Trent",
+      "row": 22,
+      "values": {
+        "averageRank": 23586.1,
+        "rankOfAverageRank": 26,
+        "averageScore": 33.614,
+        "rankOfAverageScore": 21,
+        "proportionMostDeprived10": 0.2883,
+        "rankOfProportionMostDeprived10": 19,
+        "extent": 0.4945,
+        "rankOfExtent": 17,
+        "localConcentration": 32889.75,
+        "rankOfLocalConcentration": 39
+      }
+    },
+    {
+      "code": "E06000022",
+      "name": "Bath and North East Somerset",
+      "row": 23,
+      "values": {
+        "averageRank": 10247.52,
+        "rankOfAverageRank": 252,
+        "averageScore": 12.281,
+        "rankOfAverageScore": 245,
+        "proportionMostDeprived10": 0.0254,
+        "rankOfProportionMostDeprived10": 151,
+        "extent": 0.0384,
+        "rankOfExtent": 214,
+        "localConcentration": 26239.75,
+        "rankOfLocalConcentration": 209
+      }
+    },
+    {
+      "code": "E06000023",
+      "name": "Bristol, City of",
+      "row": 24,
+      "values": {
+        "averageRank": 17434.22,
+        "rankOfAverageRank": 123,
+        "averageScore": 22.496,
+        "rankOfAverageScore": 110,
+        "proportionMostDeprived10": 0.1119,
+        "rankOfProportionMostDeprived10": 84,
+        "extent": 0.213,
+        "rankOfExtent": 97,
+        "localConcentration": 32343.28,
+        "rankOfLocalConcentration": 62
+      }
+    },
+    {
+      "code": "E06000024",
+      "name": "North Somerset",
+      "row": 25,
+      "values": {
+        "averageRank": 12208.97,
+        "rankOfAverageRank": 215,
+        "averageScore": 15.456,
+        "rankOfAverageScore": 192,
+        "proportionMostDeprived10": 0.0652,
+        "rankOfProportionMostDeprived10": 111,
+        "extent": 0.0956,
+        "rankOfExtent": 158,
+        "localConcentration": 30756.72,
+        "rankOfLocalConcentration": 113
+      }
+    },
+    {
+      "code": "E06000025",
+      "name": "South Gloucestershire",
+      "row": 26,
+      "values": {
+        "averageRank": 10114.56,
+        "rankOfAverageRank": 253,
+        "averageScore": 11.614,
+        "rankOfAverageScore": 254,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0102,
+        "rankOfExtent": 258,
+        "localConcentration": 22743.04,
+        "rankOfLocalConcentration": 253
+      }
+    },
+    {
+      "code": "E06000026",
+      "name": "Plymouth",
+      "row": 27,
+      "values": {
+        "averageRank": 18688.94,
+        "rankOfAverageRank": 101,
+        "averageScore": 24.087,
+        "rankOfAverageScore": 87,
+        "proportionMostDeprived10": 0.1159,
+        "rankOfProportionMostDeprived10": 80,
+        "extent": 0.257,
+        "rankOfExtent": 74,
+        "localConcentration": 31881.1,
+        "rankOfLocalConcentration": 77
+      }
+    },
+    {
+      "code": "E06000027",
+      "name": "Torbay",
+      "row": 28,
+      "values": {
+        "averageRank": 21271.67,
+        "rankOfAverageRank": 50,
+        "averageScore": 26.917,
+        "rankOfAverageScore": 60,
+        "proportionMostDeprived10": 0.1099,
+        "rankOfProportionMostDeprived10": 87,
+        "extent": 0.2552,
+        "rankOfExtent": 76,
+        "localConcentration": 32441.4,
+        "rankOfLocalConcentration": 58
+      }
+    },
+    {
+      "code": "E06000030",
+      "name": "Swindon",
+      "row": 29,
+      "values": {
+        "averageRank": 14096.54,
+        "rankOfAverageRank": 180,
+        "averageScore": 17.554,
+        "rankOfAverageScore": 167,
+        "proportionMostDeprived10": 0.0714,
+        "rankOfProportionMostDeprived10": 109,
+        "extent": 0.1328,
+        "rankOfExtent": 132,
+        "localConcentration": 31025.9,
+        "rankOfLocalConcentration": 110
+      }
+    },
+    {
+      "code": "E06000031",
+      "name": "Peterborough",
+      "row": 30,
+      "values": {
+        "averageRank": 21226.31,
+        "rankOfAverageRank": 51,
+        "averageScore": 27.799,
+        "rankOfAverageScore": 54,
+        "proportionMostDeprived10": 0.1322,
+        "rankOfProportionMostDeprived10": 65,
+        "extent": 0.3665,
+        "rankOfExtent": 43,
+        "localConcentration": 31817.21,
+        "rankOfLocalConcentration": 80
+      }
+    },
+    {
+      "code": "E06000032",
+      "name": "Luton",
+      "row": 31,
+      "values": {
+        "averageRank": 22777.92,
+        "rankOfAverageRank": 33,
+        "averageScore": 29.548,
+        "rankOfAverageScore": 45,
+        "proportionMostDeprived10": 0.136,
+        "rankOfProportionMostDeprived10": 60,
+        "extent": 0.3669,
+        "rankOfExtent": 41,
+        "localConcentration": 32093.18,
+        "rankOfLocalConcentration": 67
+      }
+    },
+    {
+      "code": "E06000033",
+      "name": "Southend-on-Sea",
+      "row": 32,
+      "values": {
+        "averageRank": 18080.37,
+        "rankOfAverageRank": 113,
+        "averageScore": 24.027,
+        "rankOfAverageScore": 89,
+        "proportionMostDeprived10": 0.1111,
+        "rankOfProportionMostDeprived10": 85,
+        "extent": 0.2645,
+        "rankOfExtent": 71,
+        "localConcentration": 32512.81,
+        "rankOfLocalConcentration": 55
+      }
+    },
+    {
+      "code": "E06000034",
+      "name": "Thurrock",
+      "row": 33,
+      "values": {
+        "averageRank": 17963.05,
+        "rankOfAverageRank": 114,
+        "averageScore": 21.032,
+        "rankOfAverageScore": 122,
+        "proportionMostDeprived10": 0.03,
+        "rankOfProportionMostDeprived10": 145,
+        "extent": 0.1391,
+        "rankOfExtent": 129,
+        "localConcentration": 29766.73,
+        "rankOfLocalConcentration": 139
+      }
+    },
+    {
+      "code": "E06000035",
+      "name": "Medway",
+      "row": 34,
+      "values": {
+        "averageRank": 19136.32,
+        "rankOfAverageRank": 91,
+        "averageScore": 24.354,
+        "rankOfAverageScore": 85,
+        "proportionMostDeprived10": 0.0888,
+        "rankOfProportionMostDeprived10": 97,
+        "extent": 0.2531,
+        "rankOfExtent": 78,
+        "localConcentration": 31939.66,
+        "rankOfLocalConcentration": 75
+      }
+    },
+    {
+      "code": "E06000036",
+      "name": "Bracknell Forest",
+      "row": 35,
+      "values": {
+        "averageRank": 8640.96,
+        "rankOfAverageRank": 271,
+        "averageScore": 10.084,
+        "rankOfAverageScore": 271,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0,
+        "rankOfExtent": 282,
+        "localConcentration": 20769.77,
+        "rankOfLocalConcentration": 273
+      }
+    },
+    {
+      "code": "E06000037",
+      "name": "West Berkshire",
+      "row": 36,
+      "values": {
+        "averageRank": 9686.36,
+        "rankOfAverageRank": 257,
+        "averageScore": 11.049,
+        "rankOfAverageScore": 261,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0092,
+        "rankOfExtent": 262,
+        "localConcentration": 20782.11,
+        "rankOfLocalConcentration": 272
+      }
+    },
+    {
+      "code": "E06000038",
+      "name": "Reading",
+      "row": 37,
+      "values": {
+        "averageRank": 16030.61,
+        "rankOfAverageRank": 147,
+        "averageScore": 18.558,
+        "rankOfAverageScore": 155,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.1039,
+        "rankOfExtent": 150,
+        "localConcentration": 28786.82,
+        "rankOfLocalConcentration": 161
+      }
+    },
+    {
+      "code": "E06000039",
+      "name": "Slough",
+      "row": 38,
+      "values": {
+        "averageRank": 20246.11,
+        "rankOfAverageRank": 72,
+        "averageScore": 22.967,
+        "rankOfAverageScore": 105,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.122,
+        "rankOfExtent": 140,
+        "localConcentration": 27966.25,
+        "rankOfLocalConcentration": 171
+      }
+    },
+    {
+      "code": "E06000040",
+      "name": "Windsor and Maidenhead",
+      "row": 39,
+      "values": {
+        "averageRank": 7338.72,
+        "rankOfAverageRank": 285,
+        "averageScore": 8.881,
+        "rankOfAverageScore": 285,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0,
+        "rankOfExtent": 282,
+        "localConcentration": 20386.36,
+        "rankOfLocalConcentration": 275
+      }
+    },
+    {
+      "code": "E06000041",
+      "name": "Wokingham",
+      "row": 40,
+      "values": {
+        "averageRank": 4328.48,
+        "rankOfAverageRank": 295,
+        "averageScore": 6.102,
+        "rankOfAverageScore": 295,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0042,
+        "rankOfExtent": 271,
+        "localConcentration": 16487.21,
+        "rankOfLocalConcentration": 292
+      }
+    },
+    {
+      "code": "E06000042",
+      "name": "Milton Keynes",
+      "row": 41,
+      "values": {
+        "averageRank": 15478.75,
+        "rankOfAverageRank": 157,
+        "averageScore": 18.503,
+        "rankOfAverageScore": 156,
+        "proportionMostDeprived10": 0.0482,
+        "rankOfProportionMostDeprived10": 125,
+        "extent": 0.1202,
+        "rankOfExtent": 143,
+        "localConcentration": 30250.04,
+        "rankOfLocalConcentration": 126
+      }
+    },
+    {
+      "code": "E06000043",
+      "name": "Brighton and Hove",
+      "row": 42,
+      "values": {
+        "averageRank": 16380.88,
+        "rankOfAverageRank": 143,
+        "averageScore": 20.266,
+        "rankOfAverageScore": 133,
+        "proportionMostDeprived10": 0.0788,
+        "rankOfProportionMostDeprived10": 103,
+        "extent": 0.1528,
+        "rankOfExtent": 124,
+        "localConcentration": 31382.57,
+        "rankOfLocalConcentration": 99
+      }
+    },
+    {
+      "code": "E06000044",
+      "name": "Portsmouth",
+      "row": 43,
+      "values": {
+        "averageRank": 20239.91,
+        "rankOfAverageRank": 73,
+        "averageScore": 26.378,
+        "rankOfAverageScore": 64,
+        "proportionMostDeprived10": 0.12,
+        "rankOfProportionMostDeprived10": 72,
+        "extent": 0.2533,
+        "rankOfExtent": 77,
+        "localConcentration": 32824.24,
+        "rankOfLocalConcentration": 41
+      }
+    },
+    {
+      "code": "E06000045",
+      "name": "Southampton",
+      "row": 44,
+      "values": {
+        "averageRank": 20194.24,
+        "rankOfAverageRank": 76,
+        "averageScore": 25.611,
+        "rankOfAverageScore": 73,
+        "proportionMostDeprived10": 0.1184,
+        "rankOfProportionMostDeprived10": 73,
+        "extent": 0.2391,
+        "rankOfExtent": 83,
+        "localConcentration": 32164.22,
+        "rankOfLocalConcentration": 64
+      }
+    },
+    {
+      "code": "E06000046",
+      "name": "Isle of Wight",
+      "row": 45,
+      "values": {
+        "averageRank": 20855.08,
+        "rankOfAverageRank": 56,
+        "averageScore": 24.599,
+        "rankOfAverageScore": 83,
+        "proportionMostDeprived10": 0.0337,
+        "rankOfProportionMostDeprived10": 139,
+        "extent": 0.2006,
+        "rankOfExtent": 106,
+        "localConcentration": 30108.81,
+        "rankOfLocalConcentration": 130
+      }
+    },
+    {
+      "code": "E06000047",
+      "name": "County Durham",
+      "row": 46,
+      "values": {
+        "averageRank": 21488.54,
+        "rankOfAverageRank": 47,
+        "averageScore": 28.808,
+        "rankOfAverageScore": 49,
+        "proportionMostDeprived10": 0.1697,
+        "rankOfProportionMostDeprived10": 53,
+        "extent": 0.3602,
+        "rankOfExtent": 46,
+        "localConcentration": 32636.06,
+        "rankOfLocalConcentration": 49
+      }
+    },
+    {
+      "code": "E06000049",
+      "name": "Cheshire East",
+      "row": 47,
+      "values": {
+        "averageRank": 11388.25,
+        "rankOfAverageRank": 231,
+        "averageScore": 14.169,
+        "rankOfAverageScore": 212,
+        "proportionMostDeprived10": 0.0246,
+        "rankOfProportionMostDeprived10": 153,
+        "extent": 0.0952,
+        "rankOfExtent": 159,
+        "localConcentration": 29412.3,
+        "rankOfLocalConcentration": 145
+      }
+    },
+    {
+      "code": "E06000050",
+      "name": "Cheshire West and Chester",
+      "row": 48,
+      "values": {
+        "averageRank": 13879.12,
+        "rankOfAverageRank": 186,
+        "averageScore": 17.736,
+        "rankOfAverageScore": 163,
+        "proportionMostDeprived10": 0.0856,
+        "rankOfProportionMostDeprived10": 98,
+        "extent": 0.1467,
+        "rankOfExtent": 127,
+        "localConcentration": 31296.82,
+        "rankOfLocalConcentration": 105
+      }
+    },
+    {
+      "code": "E06000051",
+      "name": "Shropshire",
+      "row": 49,
+      "values": {
+        "averageRank": 15695.07,
+        "rankOfAverageRank": 154,
+        "averageScore": 17.604,
+        "rankOfAverageScore": 166,
+        "proportionMostDeprived10": 0.0101,
+        "rankOfProportionMostDeprived10": 184,
+        "extent": 0.0533,
+        "rankOfExtent": 189,
+        "localConcentration": 27206.63,
+        "rankOfLocalConcentration": 186
+      }
+    },
+    {
+      "code": "E06000052",
+      "name": "Cornwall",
+      "row": 50,
+      "values": {
+        "averageRank": 19456.45,
+        "rankOfAverageRank": 86,
+        "averageScore": 22.321,
+        "rankOfAverageScore": 112,
+        "proportionMostDeprived10": 0.0327,
+        "rankOfProportionMostDeprived10": 141,
+        "extent": 0.1171,
+        "rankOfExtent": 146,
+        "localConcentration": 29429.71,
+        "rankOfLocalConcentration": 144
+      }
+    },
+    {
+      "code": "E06000053",
+      "name": "Isles of Scilly",
+      "row": 51,
+      "values": {
+        "averageRank": 11924,
+        "rankOfAverageRank": 221,
+        "averageScore": 12.65,
+        "rankOfAverageScore": 240,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0,
+        "rankOfExtent": 282,
+        "localConcentration": 11924,
+        "rankOfLocalConcentration": 296
+      }
+    },
+    {
+      "code": "E06000054",
+      "name": "Wiltshire",
+      "row": 52,
+      "values": {
+        "averageRank": 11989.35,
+        "rankOfAverageRank": 219,
+        "averageScore": 13.608,
+        "rankOfAverageScore": 225,
+        "proportionMostDeprived10": 0.0065,
+        "rankOfProportionMostDeprived10": 189,
+        "extent": 0.0287,
+        "rankOfExtent": 226,
+        "localConcentration": 25105.87,
+        "rankOfLocalConcentration": 229
+      }
+    },
+    {
+      "code": "E06000055",
+      "name": "Bedford",
+      "row": 53,
+      "values": {
+        "averageRank": 16413.2,
+        "rankOfAverageRank": 141,
+        "averageScore": 19.747,
+        "rankOfAverageScore": 138,
+        "proportionMostDeprived10": 0.0427,
+        "rankOfProportionMostDeprived10": 131,
+        "extent": 0.1528,
+        "rankOfExtent": 123,
+        "localConcentration": 30589.04,
+        "rankOfLocalConcentration": 115
+      }
+    },
+    {
+      "code": "E06000056",
+      "name": "Central Bedfordshire",
+      "row": 54,
+      "values": {
+        "averageRank": 11409.7,
+        "rankOfAverageRank": 230,
+        "averageScore": 13.102,
+        "rankOfAverageScore": 232,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0267,
+        "rankOfExtent": 228,
+        "localConcentration": 25196.55,
+        "rankOfLocalConcentration": 226
+      }
+    },
+    {
+      "code": "E06000057",
+      "name": "Northumberland",
+      "row": 55,
+      "values": {
+        "averageRank": 17154.36,
+        "rankOfAverageRank": 128,
+        "averageScore": 21.963,
+        "rankOfAverageScore": 115,
+        "proportionMostDeprived10": 0.11,
+        "rankOfProportionMostDeprived10": 86,
+        "extent": 0.2014,
+        "rankOfExtent": 105,
+        "localConcentration": 32003.41,
+        "rankOfLocalConcentration": 73
+      }
+    },
+    {
+      "code": "E06000058",
+      "name": "Bournemouth, Christchurch and Poole",
+      "row": 56,
+      "values": {
+        "averageRank": 14728.21,
+        "rankOfAverageRank": 169,
+        "averageScore": 17.513,
+        "rankOfAverageScore": 169,
+        "proportionMostDeprived10": 0.05,
+        "rankOfProportionMostDeprived10": 124,
+        "extent": 0.1039,
+        "rankOfExtent": 151,
+        "localConcentration": 29777.21,
+        "rankOfLocalConcentration": 137
+      }
+    },
+    {
+      "code": "E06000059",
+      "name": "Dorset",
+      "row": 57,
+      "values": {
+        "averageRank": 14451.08,
+        "rankOfAverageRank": 174,
+        "averageScore": 16.268,
+        "rankOfAverageScore": 180,
+        "proportionMostDeprived10": 0.0224,
+        "rankOfProportionMostDeprived10": 156,
+        "extent": 0.0404,
+        "rankOfExtent": 210,
+        "localConcentration": 26390.71,
+        "rankOfLocalConcentration": 204
+      }
+    },
+    {
+      "code": "E06000060",
+      "name": "Buckinghamshire",
+      "row": 58,
+      "values": {
+        "averageRank": 10315.59,
+        "rankOfAverageRank": 250,
+        "averageScore": 11.921,
+        "rankOfAverageScore": 250,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0209,
+        "rankOfExtent": 240,
+        "localConcentration": 24636.59,
+        "rankOfLocalConcentration": 237
+      }
+    },
+    {
+      "code": "E06000061",
+      "name": "North Northamptonshire",
+      "row": 59,
+      "values": {
+        "averageRank": 15417.41,
+        "rankOfAverageRank": 160,
+        "averageScore": 18.472,
+        "rankOfAverageScore": 157,
+        "proportionMostDeprived10": 0.0439,
+        "rankOfProportionMostDeprived10": 127,
+        "extent": 0.1289,
+        "rankOfExtent": 135,
+        "localConcentration": 29819.72,
+        "rankOfLocalConcentration": 136
+      }
+    },
+    {
+      "code": "E06000062",
+      "name": "West Northamptonshire",
+      "row": 60,
+      "values": {
+        "averageRank": 13988.3,
+        "rankOfAverageRank": 182,
+        "averageScore": 16.646,
+        "rankOfAverageScore": 177,
+        "proportionMostDeprived10": 0.021,
+        "rankOfProportionMostDeprived10": 158,
+        "extent": 0.1016,
+        "rankOfExtent": 153,
+        "localConcentration": 29073.38,
+        "rankOfLocalConcentration": 151
+      }
+    },
+    {
+      "code": "E06000063",
+      "name": "Cumberland",
+      "row": 61,
+      "values": {
+        "averageRank": 18871.62,
+        "rankOfAverageRank": 98,
+        "averageScore": 23.807,
+        "rankOfAverageScore": 95,
+        "proportionMostDeprived10": 0.1017,
+        "rankOfProportionMostDeprived10": 91,
+        "extent": 0.2327,
+        "rankOfExtent": 87,
+        "localConcentration": 31894.38,
+        "rankOfLocalConcentration": 76
+      }
+    },
+    {
+      "code": "E06000064",
+      "name": "Westmorland and Furness",
+      "row": 62,
+      "values": {
+        "averageRank": 14870.31,
+        "rankOfAverageRank": 165,
+        "averageScore": 17.836,
+        "rankOfAverageScore": 161,
+        "proportionMostDeprived10": 0.0634,
+        "rankOfProportionMostDeprived10": 112,
+        "extent": 0.0904,
+        "rankOfExtent": 162,
+        "localConcentration": 30499.01,
+        "rankOfLocalConcentration": 118
+      }
+    },
+    {
+      "code": "E06000065",
+      "name": "North Yorkshire",
+      "row": 63,
+      "values": {
+        "averageRank": 13523.03,
+        "rankOfAverageRank": 189,
+        "averageScore": 15.799,
+        "rankOfAverageScore": 188,
+        "proportionMostDeprived10": 0.0264,
+        "rankOfProportionMostDeprived10": 148,
+        "extent": 0.0647,
+        "rankOfExtent": 180,
+        "localConcentration": 28429.79,
+        "rankOfLocalConcentration": 165
+      }
+    },
+    {
+      "code": "E06000066",
+      "name": "Somerset",
+      "row": 64,
+      "values": {
+        "averageRank": 16776.04,
+        "rankOfAverageRank": 134,
+        "averageScore": 19.137,
+        "rankOfAverageScore": 143,
+        "proportionMostDeprived10": 0.0206,
+        "rankOfProportionMostDeprived10": 159,
+        "extent": 0.089,
+        "rankOfExtent": 165,
+        "localConcentration": 29008.44,
+        "rankOfLocalConcentration": 153
+      }
+    },
+    {
+      "code": "E07000008",
+      "name": "Cambridge",
+      "row": 65,
+      "values": {
+        "averageRank": 9840.08,
+        "rankOfAverageRank": 255,
+        "averageScore": 11.471,
+        "rankOfAverageScore": 257,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0206,
+        "rankOfExtent": 241,
+        "localConcentration": 24135.24,
+        "rankOfLocalConcentration": 244
+      }
+    },
+    {
+      "code": "E07000009",
+      "name": "East Cambridgeshire",
+      "row": 66,
+      "values": {
+        "averageRank": 10996.11,
+        "rankOfAverageRank": 242,
+        "averageScore": 12.217,
+        "rankOfAverageScore": 247,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0021,
+        "rankOfExtent": 278,
+        "localConcentration": 21150.79,
+        "rankOfLocalConcentration": 270
+      }
+    },
+    {
+      "code": "E07000010",
+      "name": "Fenland",
+      "row": 67,
+      "values": {
+        "averageRank": 21985.08,
+        "rankOfAverageRank": 42,
+        "averageScore": 26.1,
+        "rankOfAverageScore": 66,
+        "proportionMostDeprived10": 0.0893,
+        "rankOfProportionMostDeprived10": 95,
+        "extent": 0.2073,
+        "rankOfExtent": 101,
+        "localConcentration": 30784.03,
+        "rankOfLocalConcentration": 112
+      }
+    },
+    {
+      "code": "E07000011",
+      "name": "Huntingdonshire",
+      "row": 68,
+      "values": {
+        "averageRank": 10441.25,
+        "rankOfAverageRank": 249,
+        "averageScore": 11.804,
+        "rankOfAverageScore": 252,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.006,
+        "rankOfExtent": 269,
+        "localConcentration": 22026.99,
+        "rankOfLocalConcentration": 259
+      }
+    },
+    {
+      "code": "E07000012",
+      "name": "South Cambridgeshire",
+      "row": 69,
+      "values": {
+        "averageRank": 7928.12,
+        "rankOfAverageRank": 281,
+        "averageScore": 9.338,
+        "rankOfAverageScore": 283,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0,
+        "rankOfExtent": 282,
+        "localConcentration": 17551.73,
+        "rankOfLocalConcentration": 289
+      }
+    },
+    {
+      "code": "E07000032",
+      "name": "Amber Valley",
+      "row": 70,
+      "values": {
+        "averageRank": 15416.02,
+        "rankOfAverageRank": 161,
+        "averageScore": 18.593,
+        "rankOfAverageScore": 154,
+        "proportionMostDeprived10": 0.038,
+        "rankOfProportionMostDeprived10": 135,
+        "extent": 0.1228,
+        "rankOfExtent": 139,
+        "localConcentration": 30405.82,
+        "rankOfLocalConcentration": 122
+      }
+    },
+    {
+      "code": "E07000033",
+      "name": "Bolsover",
+      "row": 71,
+      "values": {
+        "averageRank": 21151.94,
+        "rankOfAverageRank": 52,
+        "averageScore": 25.728,
+        "rankOfAverageScore": 71,
+        "proportionMostDeprived10": 0.06,
+        "rankOfProportionMostDeprived10": 115,
+        "extent": 0.2223,
+        "rankOfExtent": 94,
+        "localConcentration": 31299.08,
+        "rankOfLocalConcentration": 103
+      }
+    },
+    {
+      "code": "E07000034",
+      "name": "Chesterfield",
+      "row": 72,
+      "values": {
+        "averageRank": 19824.62,
+        "rankOfAverageRank": 80,
+        "averageScore": 25.388,
+        "rankOfAverageScore": 77,
+        "proportionMostDeprived10": 0.1159,
+        "rankOfProportionMostDeprived10": 78,
+        "extent": 0.2817,
+        "rankOfExtent": 68,
+        "localConcentration": 31778.3,
+        "rankOfLocalConcentration": 86
+      }
+    },
+    {
+      "code": "E07000035",
+      "name": "Derbyshire Dales",
+      "row": 73,
+      "values": {
+        "averageRank": 12267.26,
+        "rankOfAverageRank": 213,
+        "averageScore": 13.761,
+        "rankOfAverageScore": 222,
+        "proportionMostDeprived10": 0.0233,
+        "rankOfProportionMostDeprived10": 155,
+        "extent": 0.0214,
+        "rankOfExtent": 239,
+        "localConcentration": 23485.22,
+        "rankOfLocalConcentration": 248
+      }
+    },
+    {
+      "code": "E07000036",
+      "name": "Erewash",
+      "row": 74,
+      "values": {
+        "averageRank": 16252.29,
+        "rankOfAverageRank": 144,
+        "averageScore": 20.726,
+        "rankOfAverageScore": 127,
+        "proportionMostDeprived10": 0.0822,
+        "rankOfProportionMostDeprived10": 101,
+        "extent": 0.1855,
+        "rankOfExtent": 109,
+        "localConcentration": 31740.47,
+        "rankOfLocalConcentration": 88
+      }
+    },
+    {
+      "code": "E07000037",
+      "name": "High Peak",
+      "row": 75,
+      "values": {
+        "averageRank": 14857.49,
+        "rankOfAverageRank": 167,
+        "averageScore": 17.642,
+        "rankOfAverageScore": 164,
+        "proportionMostDeprived10": 0.0508,
+        "rankOfProportionMostDeprived10": 121,
+        "extent": 0.098,
+        "rankOfExtent": 156,
+        "localConcentration": 29548.06,
+        "rankOfLocalConcentration": 143
+      }
+    },
+    {
+      "code": "E07000038",
+      "name": "North East Derbyshire",
+      "row": 76,
+      "values": {
+        "averageRank": 15478.53,
+        "rankOfAverageRank": 158,
+        "averageScore": 18.689,
+        "rankOfAverageScore": 153,
+        "proportionMostDeprived10": 0.0469,
+        "rankOfProportionMostDeprived10": 126,
+        "extent": 0.1298,
+        "rankOfExtent": 134,
+        "localConcentration": 30107.33,
+        "rankOfLocalConcentration": 131
+      }
+    },
+    {
+      "code": "E07000039",
+      "name": "South Derbyshire",
+      "row": 77,
+      "values": {
+        "averageRank": 12308.24,
+        "rankOfAverageRank": 210,
+        "averageScore": 14.369,
+        "rankOfAverageScore": 211,
+        "proportionMostDeprived10": 0.0161,
+        "rankOfProportionMostDeprived10": 175,
+        "extent": 0.0537,
+        "rankOfExtent": 188,
+        "localConcentration": 27111.72,
+        "rankOfLocalConcentration": 188
+      }
+    },
+    {
+      "code": "E07000040",
+      "name": "East Devon",
+      "row": 78,
+      "values": {
+        "averageRank": 13234.3,
+        "rankOfAverageRank": 195,
+        "averageScore": 14.548,
+        "rankOfAverageScore": 205,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.014,
+        "rankOfExtent": 250,
+        "localConcentration": 23889.57,
+        "rankOfLocalConcentration": 246
+      }
+    },
+    {
+      "code": "E07000041",
+      "name": "Exeter",
+      "row": 79,
+      "values": {
+        "averageRank": 13807.01,
+        "rankOfAverageRank": 187,
+        "averageScore": 15.946,
+        "rankOfAverageScore": 185,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.063,
+        "rankOfExtent": 182,
+        "localConcentration": 27435.59,
+        "rankOfLocalConcentration": 183
+      }
+    },
+    {
+      "code": "E07000042",
+      "name": "Mid Devon",
+      "row": 80,
+      "values": {
+        "averageRank": 17272.33,
+        "rankOfAverageRank": 126,
+        "averageScore": 18.984,
+        "rankOfAverageScore": 150,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0441,
+        "rankOfExtent": 205,
+        "localConcentration": 26211.59,
+        "rankOfLocalConcentration": 211
+      }
+    },
+    {
+      "code": "E07000043",
+      "name": "North Devon",
+      "row": 81,
+      "values": {
+        "averageRank": 18856.77,
+        "rankOfAverageRank": 99,
+        "averageScore": 22.002,
+        "rankOfAverageScore": 114,
+        "proportionMostDeprived10": 0.0508,
+        "rankOfProportionMostDeprived10": 121,
+        "extent": 0.1254,
+        "rankOfExtent": 138,
+        "localConcentration": 30392.95,
+        "rankOfLocalConcentration": 123
+      }
+    },
+    {
+      "code": "E07000044",
+      "name": "South Hams",
+      "row": 82,
+      "values": {
+        "averageRank": 14013.15,
+        "rankOfAverageRank": 181,
+        "averageScore": 15.115,
+        "rankOfAverageScore": 199,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0065,
+        "rankOfExtent": 266,
+        "localConcentration": 21909.2,
+        "rankOfLocalConcentration": 260
+      }
+    },
+    {
+      "code": "E07000045",
+      "name": "Teignbridge",
+      "row": 83,
+      "values": {
+        "averageRank": 15446.44,
+        "rankOfAverageRank": 159,
+        "averageScore": 17.18,
+        "rankOfAverageScore": 172,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0508,
+        "rankOfExtent": 193,
+        "localConcentration": 26856.76,
+        "rankOfLocalConcentration": 193
+      }
+    },
+    {
+      "code": "E07000046",
+      "name": "Torridge",
+      "row": 84,
+      "values": {
+        "averageRank": 20911.35,
+        "rankOfAverageRank": 54,
+        "averageScore": 23.865,
+        "rankOfAverageScore": 94,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.1027,
+        "rankOfExtent": 152,
+        "localConcentration": 28846.98,
+        "rankOfLocalConcentration": 160
+      }
+    },
+    {
+      "code": "E07000047",
+      "name": "West Devon",
+      "row": 85,
+      "values": {
+        "averageRank": 17675.39,
+        "rankOfAverageRank": 117,
+        "averageScore": 19.096,
+        "rankOfAverageScore": 146,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0123,
+        "rankOfExtent": 253,
+        "localConcentration": 24159.14,
+        "rankOfLocalConcentration": 243
+      }
+    },
+    {
+      "code": "E07000061",
+      "name": "Eastbourne",
+      "row": 86,
+      "values": {
+        "averageRank": 18944.08,
+        "rankOfAverageRank": 96,
+        "averageScore": 23.904,
+        "rankOfAverageScore": 93,
+        "proportionMostDeprived10": 0.1333,
+        "rankOfProportionMostDeprived10": 63,
+        "extent": 0.2178,
+        "rankOfExtent": 96,
+        "localConcentration": 31798.17,
+        "rankOfLocalConcentration": 83
+      }
+    },
+    {
+      "code": "E07000062",
+      "name": "Hastings",
+      "row": 87,
+      "values": {
+        "averageRank": 25467.53,
+        "rankOfAverageRank": 3,
+        "averageScore": 37.255,
+        "rankOfAverageScore": 7,
+        "proportionMostDeprived10": 0.3396,
+        "rankOfProportionMostDeprived10": 14,
+        "extent": 0.4812,
+        "rankOfExtent": 20,
+        "localConcentration": 33482.06,
+        "rankOfLocalConcentration": 10
+      }
+    },
+    {
+      "code": "E07000063",
+      "name": "Lewes",
+      "row": 88,
+      "values": {
+        "averageRank": 14661.52,
+        "rankOfAverageRank": 170,
+        "averageScore": 16.774,
+        "rankOfAverageScore": 175,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0723,
+        "rankOfExtent": 176,
+        "localConcentration": 27591.54,
+        "rankOfLocalConcentration": 181
+      }
+    },
+    {
+      "code": "E07000064",
+      "name": "Rother",
+      "row": 89,
+      "values": {
+        "averageRank": 19086.86,
+        "rankOfAverageRank": 93,
+        "averageScore": 22.519,
+        "rankOfAverageScore": 109,
+        "proportionMostDeprived10": 0.0517,
+        "rankOfProportionMostDeprived10": 120,
+        "extent": 0.1523,
+        "rankOfExtent": 125,
+        "localConcentration": 30458.89,
+        "rankOfLocalConcentration": 119
+      }
+    },
+    {
+      "code": "E07000065",
+      "name": "Wealden",
+      "row": 90,
+      "values": {
+        "averageRank": 11185.6,
+        "rankOfAverageRank": 238,
+        "averageScore": 12.655,
+        "rankOfAverageScore": 239,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0244,
+        "rankOfExtent": 233,
+        "localConcentration": 23215.31,
+        "rankOfLocalConcentration": 250
+      }
+    },
+    {
+      "code": "E07000066",
+      "name": "Basildon",
+      "row": 91,
+      "values": {
+        "averageRank": 17615.34,
+        "rankOfAverageRank": 120,
+        "averageScore": 22.599,
+        "rankOfAverageScore": 106,
+        "proportionMostDeprived10": 0.0804,
+        "rankOfProportionMostDeprived10": 102,
+        "extent": 0.2521,
+        "rankOfExtent": 79,
+        "localConcentration": 31244.65,
+        "rankOfLocalConcentration": 107
+      }
+    },
+    {
+      "code": "E07000067",
+      "name": "Braintree",
+      "row": 92,
+      "values": {
+        "averageRank": 15016,
+        "rankOfAverageRank": 164,
+        "averageScore": 16.638,
+        "rankOfAverageScore": 178,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0338,
+        "rankOfExtent": 221,
+        "localConcentration": 25833.56,
+        "rankOfLocalConcentration": 219
+      }
+    },
+    {
+      "code": "E07000068",
+      "name": "Brentwood",
+      "row": 93,
+      "values": {
+        "averageRank": 9499.77,
+        "rankOfAverageRank": 262,
+        "averageScore": 10.942,
+        "rankOfAverageScore": 264,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0076,
+        "rankOfExtent": 264,
+        "localConcentration": 22941.52,
+        "rankOfLocalConcentration": 251
+      }
+    },
+    {
+      "code": "E07000069",
+      "name": "Castle Point",
+      "row": 94,
+      "values": {
+        "averageRank": 15200.88,
+        "rankOfAverageRank": 162,
+        "averageScore": 17.64,
+        "rankOfAverageScore": 165,
+        "proportionMostDeprived10": 0.0175,
+        "rankOfProportionMostDeprived10": 166,
+        "extent": 0.0868,
+        "rankOfExtent": 166,
+        "localConcentration": 28921.57,
+        "rankOfLocalConcentration": 155
+      }
+    },
+    {
+      "code": "E07000070",
+      "name": "Chelmsford",
+      "row": 95,
+      "values": {
+        "averageRank": 11282.76,
+        "rankOfAverageRank": 233,
+        "averageScore": 13.122,
+        "rankOfAverageScore": 230,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0449,
+        "rankOfExtent": 204,
+        "localConcentration": 26617.32,
+        "rankOfLocalConcentration": 201
+      }
+    },
+    {
+      "code": "E07000071",
+      "name": "Colchester",
+      "row": 96,
+      "values": {
+        "averageRank": 14827.59,
+        "rankOfAverageRank": 168,
+        "averageScore": 17.339,
+        "rankOfAverageScore": 171,
+        "proportionMostDeprived10": 0.0171,
+        "rankOfProportionMostDeprived10": 173,
+        "extent": 0.0864,
+        "rankOfExtent": 167,
+        "localConcentration": 29097.83,
+        "rankOfLocalConcentration": 150
+      }
+    },
+    {
+      "code": "E07000072",
+      "name": "Epping Forest",
+      "row": 97,
+      "values": {
+        "averageRank": 12591.81,
+        "rankOfAverageRank": 205,
+        "averageScore": 14.101,
+        "rankOfAverageScore": 215,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0137,
+        "rankOfExtent": 251,
+        "localConcentration": 24174.84,
+        "rankOfLocalConcentration": 242
+      }
+    },
+    {
+      "code": "E07000073",
+      "name": "Harlow",
+      "row": 98,
+      "values": {
+        "averageRank": 19106.71,
+        "rankOfAverageRank": 92,
+        "averageScore": 21.659,
+        "rankOfAverageScore": 116,
+        "proportionMostDeprived10": 0.0172,
+        "rankOfProportionMostDeprived10": 171,
+        "extent": 0.0979,
+        "rankOfExtent": 157,
+        "localConcentration": 27627.46,
+        "rankOfLocalConcentration": 180
+      }
+    },
+    {
+      "code": "E07000074",
+      "name": "Maldon",
+      "row": 99,
+      "values": {
+        "averageRank": 14651.01,
+        "rankOfAverageRank": 171,
+        "averageScore": 15.976,
+        "rankOfAverageScore": 184,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0063,
+        "rankOfExtent": 267,
+        "localConcentration": 23797.84,
+        "rankOfLocalConcentration": 247
+      }
+    },
+    {
+      "code": "E07000075",
+      "name": "Rochford",
+      "row": 100,
+      "values": {
+        "averageRank": 9526.62,
+        "rankOfAverageRank": 260,
+        "averageScore": 11.423,
+        "rankOfAverageScore": 258,
+        "proportionMostDeprived10": 0.0189,
+        "rankOfProportionMostDeprived10": 163,
+        "extent": 0.0263,
+        "rankOfExtent": 229,
+        "localConcentration": 24522.98,
+        "rankOfLocalConcentration": 238
+      }
+    },
+    {
+      "code": "E07000076",
+      "name": "Tendring",
+      "row": 101,
+      "values": {
+        "averageRank": 23237.65,
+        "rankOfAverageRank": 28,
+        "averageScore": 32.08,
+        "rankOfAverageScore": 25,
+        "proportionMostDeprived10": 0.2022,
+        "rankOfProportionMostDeprived10": 36,
+        "extent": 0.3369,
+        "rankOfExtent": 51,
+        "localConcentration": 33363.62,
+        "rankOfLocalConcentration": 15
+      }
+    },
+    {
+      "code": "E07000077",
+      "name": "Uttlesford",
+      "row": 102,
+      "values": {
+        "averageRank": 8667.39,
+        "rankOfAverageRank": 269,
+        "averageScore": 9.968,
+        "rankOfAverageScore": 274,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0,
+        "rankOfExtent": 282,
+        "localConcentration": 15463.13,
+        "rankOfLocalConcentration": 293
+      }
+    },
+    {
+      "code": "E07000078",
+      "name": "Cheltenham",
+      "row": 103,
+      "values": {
+        "averageRank": 10306.3,
+        "rankOfAverageRank": 251,
+        "averageScore": 12.961,
+        "rankOfAverageScore": 234,
+        "proportionMostDeprived10": 0.026,
+        "rankOfProportionMostDeprived10": 150,
+        "extent": 0.0842,
+        "rankOfExtent": 169,
+        "localConcentration": 28722.68,
+        "rankOfLocalConcentration": 162
+      }
+    },
+    {
+      "code": "E07000079",
+      "name": "Cotswold",
+      "row": 104,
+      "values": {
+        "averageRank": 10928.22,
+        "rankOfAverageRank": 243,
+        "averageScore": 12.052,
+        "rankOfAverageScore": 249,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0037,
+        "rankOfExtent": 273,
+        "localConcentration": 19248.68,
+        "rankOfLocalConcentration": 283
+      }
+    },
+    {
+      "code": "E07000080",
+      "name": "Forest of Dean",
+      "row": 105,
+      "values": {
+        "averageRank": 17517.86,
+        "rankOfAverageRank": 121,
+        "averageScore": 19.129,
+        "rankOfAverageScore": 144,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0499,
+        "rankOfExtent": 195,
+        "localConcentration": 26414.08,
+        "rankOfLocalConcentration": 203
+      }
+    },
+    {
+      "code": "E07000081",
+      "name": "Gloucester",
+      "row": 106,
+      "values": {
+        "averageRank": 16397.89,
+        "rankOfAverageRank": 142,
+        "averageScore": 21.534,
+        "rankOfAverageScore": 117,
+        "proportionMostDeprived10": 0.1098,
+        "rankOfProportionMostDeprived10": 88,
+        "extent": 0.2386,
+        "rankOfExtent": 84,
+        "localConcentration": 31837.84,
+        "rankOfLocalConcentration": 79
+      }
+    },
+    {
+      "code": "E07000082",
+      "name": "Stroud",
+      "row": 107,
+      "values": {
+        "averageRank": 11250.16,
+        "rankOfAverageRank": 234,
+        "averageScore": 12.629,
+        "rankOfAverageScore": 241,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0198,
+        "rankOfExtent": 243,
+        "localConcentration": 23283.34,
+        "rankOfLocalConcentration": 249
+      }
+    },
+    {
+      "code": "E07000083",
+      "name": "Tewkesbury",
+      "row": 108,
+      "values": {
+        "averageRank": 9841.54,
+        "rankOfAverageRank": 254,
+        "averageScore": 11.549,
+        "rankOfAverageScore": 255,
+        "proportionMostDeprived10": 0.0179,
+        "rankOfProportionMostDeprived10": 165,
+        "extent": 0.0237,
+        "rankOfExtent": 235,
+        "localConcentration": 24485.37,
+        "rankOfLocalConcentration": 239
+      }
+    },
+    {
+      "code": "E07000084",
+      "name": "Basingstoke and Deane",
+      "row": 109,
+      "values": {
+        "averageRank": 11220.01,
+        "rankOfAverageRank": 237,
+        "averageScore": 12.953,
+        "rankOfAverageScore": 235,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0254,
+        "rankOfExtent": 230,
+        "localConcentration": 25174.41,
+        "rankOfLocalConcentration": 227
+      }
+    },
+    {
+      "code": "E07000085",
+      "name": "East Hampshire",
+      "row": 110,
+      "values": {
+        "averageRank": 8300.38,
+        "rankOfAverageRank": 278,
+        "averageScore": 9.881,
+        "rankOfAverageScore": 275,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.005,
+        "rankOfExtent": 270,
+        "localConcentration": 21485.43,
+        "rankOfLocalConcentration": 266
+      }
+    },
+    {
+      "code": "E07000086",
+      "name": "Eastleigh",
+      "row": 111,
+      "values": {
+        "averageRank": 9327.1,
+        "rankOfAverageRank": 263,
+        "averageScore": 10.996,
+        "rankOfAverageScore": 263,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0247,
+        "rankOfExtent": 232,
+        "localConcentration": 24283.04,
+        "rankOfLocalConcentration": 241
+      }
+    },
+    {
+      "code": "E07000087",
+      "name": "Fareham",
+      "row": 112,
+      "values": {
+        "averageRank": 6244.64,
+        "rankOfAverageRank": 291,
+        "averageScore": 8.067,
+        "rankOfAverageScore": 290,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0178,
+        "rankOfExtent": 247,
+        "localConcentration": 21321,
+        "rankOfLocalConcentration": 268
+      }
+    },
+    {
+      "code": "E07000088",
+      "name": "Gosport",
+      "row": 113,
+      "values": {
+        "averageRank": 18904.9,
+        "rankOfAverageRank": 97,
+        "averageScore": 23.45,
+        "rankOfAverageScore": 101,
+        "proportionMostDeprived10": 0.0893,
+        "rankOfProportionMostDeprived10": 95,
+        "extent": 0.2273,
+        "rankOfExtent": 89,
+        "localConcentration": 31395.17,
+        "rankOfLocalConcentration": 98
+      }
+    },
+    {
+      "code": "E07000089",
+      "name": "Hart",
+      "row": 114,
+      "values": {
+        "averageRank": 4236.16,
+        "rankOfAverageRank": 296,
+        "averageScore": 5.914,
+        "rankOfAverageScore": 296,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0,
+        "rankOfExtent": 282,
+        "localConcentration": 13527.99,
+        "rankOfLocalConcentration": 295
+      }
+    },
+    {
+      "code": "E07000090",
+      "name": "Havant",
+      "row": 115,
+      "values": {
+        "averageRank": 16449.59,
+        "rankOfAverageRank": 139,
+        "averageScore": 21.459,
+        "rankOfAverageScore": 119,
+        "proportionMostDeprived10": 0.1139,
+        "rankOfProportionMostDeprived10": 81,
+        "extent": 0.2336,
+        "rankOfExtent": 85,
+        "localConcentration": 31688.89,
+        "rankOfLocalConcentration": 89
+      }
+    },
+    {
+      "code": "E07000091",
+      "name": "New Forest",
+      "row": 116,
+      "values": {
+        "averageRank": 11096.91,
+        "rankOfAverageRank": 239,
+        "averageScore": 12.941,
+        "rankOfAverageScore": 236,
+        "proportionMostDeprived10": 0.0175,
+        "rankOfProportionMostDeprived10": 166,
+        "extent": 0.0346,
+        "rankOfExtent": 218,
+        "localConcentration": 25952.98,
+        "rankOfLocalConcentration": 217
+      }
+    },
+    {
+      "code": "E07000092",
+      "name": "Rushmoor",
+      "row": 117,
+      "values": {
+        "averageRank": 13183.28,
+        "rankOfAverageRank": 197,
+        "averageScore": 15.157,
+        "rankOfAverageScore": 198,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0533,
+        "rankOfExtent": 190,
+        "localConcentration": 27008.74,
+        "rankOfLocalConcentration": 190
+      }
+    },
+    {
+      "code": "E07000093",
+      "name": "Test Valley",
+      "row": 118,
+      "values": {
+        "averageRank": 10496.99,
+        "rankOfAverageRank": 247,
+        "averageScore": 12.166,
+        "rankOfAverageScore": 248,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0321,
+        "rankOfExtent": 224,
+        "localConcentration": 25086.27,
+        "rankOfLocalConcentration": 230
+      }
+    },
+    {
+      "code": "E07000094",
+      "name": "Winchester",
+      "row": 119,
+      "values": {
+        "averageRank": 8709.28,
+        "rankOfAverageRank": 268,
+        "averageScore": 10.218,
+        "rankOfAverageScore": 267,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0119,
+        "rankOfExtent": 254,
+        "localConcentration": 21868.76,
+        "rankOfLocalConcentration": 261
+      }
+    },
+    {
+      "code": "E07000095",
+      "name": "Broxbourne",
+      "row": 120,
+      "values": {
+        "averageRank": 15812.06,
+        "rankOfAverageRank": 152,
+        "averageScore": 17.8,
+        "rankOfAverageScore": 162,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0552,
+        "rankOfExtent": 185,
+        "localConcentration": 26137.86,
+        "rankOfLocalConcentration": 213
+      }
+    },
+    {
+      "code": "E07000096",
+      "name": "Dacorum",
+      "row": 121,
+      "values": {
+        "averageRank": 12294.02,
+        "rankOfAverageRank": 211,
+        "averageScore": 14.031,
+        "rankOfAverageScore": 217,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0336,
+        "rankOfExtent": 222,
+        "localConcentration": 25766.8,
+        "rankOfLocalConcentration": 222
+      }
+    },
+    {
+      "code": "E07000098",
+      "name": "Hertsmere",
+      "row": 122,
+      "values": {
+        "averageRank": 12233.33,
+        "rankOfAverageRank": 214,
+        "averageScore": 14.123,
+        "rankOfAverageScore": 214,
+        "proportionMostDeprived10": 0.0159,
+        "rankOfProportionMostDeprived10": 176,
+        "extent": 0.0384,
+        "rankOfExtent": 215,
+        "localConcentration": 26279.34,
+        "rankOfLocalConcentration": 207
+      }
+    },
+    {
+      "code": "E07000099",
+      "name": "North Hertfordshire",
+      "row": 123,
+      "values": {
+        "averageRank": 9701.1,
+        "rankOfAverageRank": 256,
+        "averageScore": 11.312,
+        "rankOfAverageScore": 259,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0198,
+        "rankOfExtent": 244,
+        "localConcentration": 24715.78,
+        "rankOfLocalConcentration": 236
+      }
+    },
+    {
+      "code": "E07000102",
+      "name": "Three Rivers",
+      "row": 124,
+      "values": {
+        "averageRank": 8474.95,
+        "rankOfAverageRank": 275,
+        "averageScore": 9.978,
+        "rankOfAverageScore": 273,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0117,
+        "rankOfExtent": 255,
+        "localConcentration": 22570.61,
+        "rankOfLocalConcentration": 255
+      }
+    },
+    {
+      "code": "E07000103",
+      "name": "Watford",
+      "row": 125,
+      "values": {
+        "averageRank": 14446.32,
+        "rankOfAverageRank": 175,
+        "averageScore": 16.254,
+        "rankOfAverageScore": 181,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0493,
+        "rankOfExtent": 197,
+        "localConcentration": 26543.74,
+        "rankOfLocalConcentration": 202
+      }
+    },
+    {
+      "code": "E07000105",
+      "name": "Ashford",
+      "row": 126,
+      "values": {
+        "averageRank": 16881.1,
+        "rankOfAverageRank": 133,
+        "averageScore": 19.717,
+        "rankOfAverageScore": 139,
+        "proportionMostDeprived10": 0.037,
+        "rankOfProportionMostDeprived10": 136,
+        "extent": 0.1192,
+        "rankOfExtent": 145,
+        "localConcentration": 29754,
+        "rankOfLocalConcentration": 140
+      }
+    },
+    {
+      "code": "E07000106",
+      "name": "Canterbury",
+      "row": 127,
+      "values": {
+        "averageRank": 15870.85,
+        "rankOfAverageRank": 149,
+        "averageScore": 19.219,
+        "rankOfAverageScore": 142,
+        "proportionMostDeprived10": 0.0435,
+        "rankOfProportionMostDeprived10": 128,
+        "extent": 0.1584,
+        "rankOfExtent": 120,
+        "localConcentration": 30344.89,
+        "rankOfLocalConcentration": 124
+      }
+    },
+    {
+      "code": "E07000107",
+      "name": "Dartford",
+      "row": 128,
+      "values": {
+        "averageRank": 15079.12,
+        "rankOfAverageRank": 163,
+        "averageScore": 17.375,
+        "rankOfAverageScore": 170,
+        "proportionMostDeprived10": 0.0149,
+        "rankOfProportionMostDeprived10": 177,
+        "extent": 0.0735,
+        "rankOfExtent": 175,
+        "localConcentration": 28463.07,
+        "rankOfLocalConcentration": 164
+      }
+    },
+    {
+      "code": "E07000108",
+      "name": "Dover",
+      "row": 129,
+      "values": {
+        "averageRank": 20097.95,
+        "rankOfAverageRank": 78,
+        "averageScore": 24.869,
+        "rankOfAverageScore": 81,
+        "proportionMostDeprived10": 0.1159,
+        "rankOfProportionMostDeprived10": 78,
+        "extent": 0.2245,
+        "rankOfExtent": 93,
+        "localConcentration": 31801.48,
+        "rankOfLocalConcentration": 82
+      }
+    },
+    {
+      "code": "E07000109",
+      "name": "Gravesham",
+      "row": 130,
+      "values": {
+        "averageRank": 19077.72,
+        "rankOfAverageRank": 94,
+        "averageScore": 23.624,
+        "rankOfAverageScore": 97,
+        "proportionMostDeprived10": 0.0923,
+        "rankOfProportionMostDeprived10": 93,
+        "extent": 0.2248,
+        "rankOfExtent": 92,
+        "localConcentration": 31525.89,
+        "rankOfLocalConcentration": 93
+      }
+    },
+    {
+      "code": "E07000110",
+      "name": "Maidstone",
+      "row": 131,
+      "values": {
+        "averageRank": 15572.46,
+        "rankOfAverageRank": 155,
+        "averageScore": 18.093,
+        "rankOfAverageScore": 160,
+        "proportionMostDeprived10": 0.0303,
+        "rankOfProportionMostDeprived10": 143,
+        "extent": 0.0891,
+        "rankOfExtent": 163,
+        "localConcentration": 29168.78,
+        "rankOfLocalConcentration": 148
+      }
+    },
+    {
+      "code": "E07000111",
+      "name": "Sevenoaks",
+      "row": 132,
+      "values": {
+        "averageRank": 12546.49,
+        "rankOfAverageRank": 206,
+        "averageScore": 14.37,
+        "rankOfAverageScore": 210,
+        "proportionMostDeprived10": 0.0133,
+        "rankOfProportionMostDeprived10": 179,
+        "extent": 0.0467,
+        "rankOfExtent": 200,
+        "localConcentration": 26685.19,
+        "rankOfLocalConcentration": 197
+      }
+    },
+    {
+      "code": "E07000112",
+      "name": "Folkestone and Hythe",
+      "row": 133,
+      "values": {
+        "averageRank": 20407.28,
+        "rankOfAverageRank": 66,
+        "averageScore": 25.193,
+        "rankOfAverageScore": 79,
+        "proportionMostDeprived10": 0.0746,
+        "rankOfProportionMostDeprived10": 106,
+        "extent": 0.2282,
+        "rankOfExtent": 88,
+        "localConcentration": 31562.24,
+        "rankOfLocalConcentration": 90
+      }
+    },
+    {
+      "code": "E07000113",
+      "name": "Swale",
+      "row": 134,
+      "values": {
+        "averageRank": 20715.83,
+        "rankOfAverageRank": 59,
+        "averageScore": 26.683,
+        "rankOfAverageScore": 62,
+        "proportionMostDeprived10": 0.1444,
+        "rankOfProportionMostDeprived10": 59,
+        "extent": 0.2469,
+        "rankOfExtent": 81,
+        "localConcentration": 32826.8,
+        "rankOfLocalConcentration": 40
+      }
+    },
+    {
+      "code": "E07000114",
+      "name": "Thanet",
+      "row": 135,
+      "values": {
+        "averageRank": 22856.68,
+        "rankOfAverageRank": 32,
+        "averageScore": 32.017,
+        "rankOfAverageScore": 26,
+        "proportionMostDeprived10": 0.186,
+        "rankOfProportionMostDeprived10": 45,
+        "extent": 0.3675,
+        "rankOfExtent": 39,
+        "localConcentration": 33537.94,
+        "rankOfLocalConcentration": 6
+      }
+    },
+    {
+      "code": "E07000115",
+      "name": "Tonbridge and Malling",
+      "row": 136,
+      "values": {
+        "averageRank": 11244.09,
+        "rankOfAverageRank": 235,
+        "averageScore": 13.023,
+        "rankOfAverageScore": 233,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0345,
+        "rankOfExtent": 219,
+        "localConcentration": 25797.69,
+        "rankOfLocalConcentration": 221
+      }
+    },
+    {
+      "code": "E07000116",
+      "name": "Tunbridge Wells",
+      "row": 137,
+      "values": {
+        "averageRank": 12282.24,
+        "rankOfAverageRank": 212,
+        "averageScore": 13.894,
+        "rankOfAverageScore": 219,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0254,
+        "rankOfExtent": 231,
+        "localConcentration": 24973.33,
+        "rankOfLocalConcentration": 231
+      }
+    },
+    {
+      "code": "E07000117",
+      "name": "Burnley",
+      "row": 138,
+      "values": {
+        "averageRank": 25410.62,
+        "rankOfAverageRank": 4,
+        "averageScore": 38.681,
+        "rankOfAverageScore": 3,
+        "proportionMostDeprived10": 0.4,
+        "rankOfProportionMostDeprived10": 7,
+        "extent": 0.5568,
+        "rankOfExtent": 5,
+        "localConcentration": 33409.88,
+        "rankOfLocalConcentration": 14
+      }
+    },
+    {
+      "code": "E07000118",
+      "name": "Chorley",
+      "row": 139,
+      "values": {
+        "averageRank": 13355.99,
+        "rankOfAverageRank": 190,
+        "averageScore": 16.381,
+        "rankOfAverageScore": 179,
+        "proportionMostDeprived10": 0.0429,
+        "rankOfProportionMostDeprived10": 130,
+        "extent": 0.1217,
+        "rankOfExtent": 141,
+        "localConcentration": 29863.4,
+        "rankOfLocalConcentration": 135
+      }
+    },
+    {
+      "code": "E07000119",
+      "name": "Fylde",
+      "row": 140,
+      "values": {
+        "averageRank": 13580.56,
+        "rankOfAverageRank": 188,
+        "averageScore": 15.712,
+        "rankOfAverageScore": 190,
+        "proportionMostDeprived10": 0.0392,
+        "rankOfProportionMostDeprived10": 134,
+        "extent": 0.0518,
+        "rankOfExtent": 192,
+        "localConcentration": 27271.88,
+        "rankOfLocalConcentration": 184
+      }
+    },
+    {
+      "code": "E07000120",
+      "name": "Hyndburn",
+      "row": 141,
+      "values": {
+        "averageRank": 24251.07,
+        "rankOfAverageRank": 16,
+        "averageScore": 35.43,
+        "rankOfAverageScore": 14,
+        "proportionMostDeprived10": 0.3208,
+        "rankOfProportionMostDeprived10": 15,
+        "extent": 0.5066,
+        "rankOfExtent": 14,
+        "localConcentration": 33167.18,
+        "rankOfLocalConcentration": 26
+      }
+    },
+    {
+      "code": "E07000121",
+      "name": "Lancaster",
+      "row": 142,
+      "values": {
+        "averageRank": 16770.21,
+        "rankOfAverageRank": 135,
+        "averageScore": 22.408,
+        "rankOfAverageScore": 111,
+        "proportionMostDeprived10": 0.1136,
+        "rankOfProportionMostDeprived10": 82,
+        "extent": 0.2092,
+        "rankOfExtent": 99,
+        "localConcentration": 32906.26,
+        "rankOfLocalConcentration": 37
+      }
+    },
+    {
+      "code": "E07000122",
+      "name": "Pendle",
+      "row": 143,
+      "values": {
+        "averageRank": 24347.02,
+        "rankOfAverageRank": 13,
+        "averageScore": 35.285,
+        "rankOfAverageScore": 15,
+        "proportionMostDeprived10": 0.3509,
+        "rankOfProportionMostDeprived10": 13,
+        "extent": 0.4782,
+        "rankOfExtent": 21,
+        "localConcentration": 32822.83,
+        "rankOfLocalConcentration": 42
+      }
+    },
+    {
+      "code": "E07000123",
+      "name": "Preston",
+      "row": 144,
+      "values": {
+        "averageRank": 20849.23,
+        "rankOfAverageRank": 57,
+        "averageScore": 28.762,
+        "rankOfAverageScore": 50,
+        "proportionMostDeprived10": 0.1724,
+        "rankOfProportionMostDeprived10": 50,
+        "extent": 0.4139,
+        "rankOfExtent": 32,
+        "localConcentration": 32417.34,
+        "rankOfLocalConcentration": 59
+      }
+    },
+    {
+      "code": "E07000124",
+      "name": "Ribble Valley",
+      "row": 145,
+      "values": {
+        "averageRank": 8521.67,
+        "rankOfAverageRank": 273,
+        "averageScore": 9.997,
+        "rankOfAverageScore": 272,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0012,
+        "rankOfExtent": 280,
+        "localConcentration": 19776.82,
+        "rankOfLocalConcentration": 280
+      }
+    },
+    {
+      "code": "E07000125",
+      "name": "Rossendale",
+      "row": 146,
+      "values": {
+        "averageRank": 20705.63,
+        "rankOfAverageRank": 60,
+        "averageScore": 25.988,
+        "rankOfAverageScore": 67,
+        "proportionMostDeprived10": 0.093,
+        "rankOfProportionMostDeprived10": 92,
+        "extent": 0.3027,
+        "rankOfExtent": 65,
+        "localConcentration": 31245.3,
+        "rankOfLocalConcentration": 106
+      }
+    },
+    {
+      "code": "E07000126",
+      "name": "South Ribble",
+      "row": 147,
+      "values": {
+        "averageRank": 11514.27,
+        "rankOfAverageRank": 227,
+        "averageScore": 14.136,
+        "rankOfAverageScore": 213,
+        "proportionMostDeprived10": 0.0286,
+        "rankOfProportionMostDeprived10": 147,
+        "extent": 0.0854,
+        "rankOfExtent": 168,
+        "localConcentration": 29159.23,
+        "rankOfLocalConcentration": 149
+      }
+    },
+    {
+      "code": "E07000127",
+      "name": "West Lancashire",
+      "row": 148,
+      "values": {
+        "averageRank": 14339.88,
+        "rankOfAverageRank": 176,
+        "averageScore": 18.265,
+        "rankOfAverageScore": 159,
+        "proportionMostDeprived10": 0.0548,
+        "rankOfProportionMostDeprived10": 117,
+        "extent": 0.155,
+        "rankOfExtent": 122,
+        "localConcentration": 31358.24,
+        "rankOfLocalConcentration": 101
+      }
+    },
+    {
+      "code": "E07000128",
+      "name": "Wyre",
+      "row": 149,
+      "values": {
+        "averageRank": 15841.7,
+        "rankOfAverageRank": 150,
+        "averageScore": 20.864,
+        "rankOfAverageScore": 125,
+        "proportionMostDeprived10": 0.1304,
+        "rankOfProportionMostDeprived10": 66,
+        "extent": 0.1474,
+        "rankOfExtent": 126,
+        "localConcentration": 33037.89,
+        "rankOfLocalConcentration": 34
+      }
+    },
+    {
+      "code": "E07000129",
+      "name": "Blaby",
+      "row": 150,
+      "values": {
+        "averageRank": 9191.26,
+        "rankOfAverageRank": 265,
+        "averageScore": 10.5,
+        "rankOfAverageScore": 266,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0,
+        "rankOfExtent": 282,
+        "localConcentration": 19006.11,
+        "rankOfLocalConcentration": 284
+      }
+    },
+    {
+      "code": "E07000130",
+      "name": "Charnwood",
+      "row": 151,
+      "values": {
+        "averageRank": 11308.29,
+        "rankOfAverageRank": 232,
+        "averageScore": 13.272,
+        "rankOfAverageScore": 228,
+        "proportionMostDeprived10": 0.0196,
+        "rankOfProportionMostDeprived10": 161,
+        "extent": 0.0429,
+        "rankOfExtent": 208,
+        "localConcentration": 26747.64,
+        "rankOfLocalConcentration": 195
+      }
+    },
+    {
+      "code": "E07000131",
+      "name": "Harborough",
+      "row": 152,
+      "values": {
+        "averageRank": 7859.43,
+        "rankOfAverageRank": 283,
+        "averageScore": 9.224,
+        "rankOfAverageScore": 284,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0,
+        "rankOfExtent": 282,
+        "localConcentration": 16880.88,
+        "rankOfLocalConcentration": 290
+      }
+    },
+    {
+      "code": "E07000132",
+      "name": "Hinckley and Bosworth",
+      "row": 153,
+      "values": {
+        "averageRank": 12057.39,
+        "rankOfAverageRank": 218,
+        "averageScore": 13.703,
+        "rankOfAverageScore": 224,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.024,
+        "rankOfExtent": 234,
+        "localConcentration": 25118.02,
+        "rankOfLocalConcentration": 228
+      }
+    },
+    {
+      "code": "E07000133",
+      "name": "Melton",
+      "row": 154,
+      "values": {
+        "averageRank": 13123.92,
+        "rankOfAverageRank": 198,
+        "averageScore": 14.866,
+        "rankOfAverageScore": 202,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0465,
+        "rankOfExtent": 201,
+        "localConcentration": 26657.18,
+        "rankOfLocalConcentration": 199
+      }
+    },
+    {
+      "code": "E07000134",
+      "name": "North West Leicestershire",
+      "row": 155,
+      "values": {
+        "averageRank": 13269.84,
+        "rankOfAverageRank": 194,
+        "averageScore": 15.307,
+        "rankOfAverageScore": 194,
+        "proportionMostDeprived10": 0.0167,
+        "rankOfProportionMostDeprived10": 174,
+        "extent": 0.0487,
+        "rankOfExtent": 199,
+        "localConcentration": 27152.99,
+        "rankOfLocalConcentration": 187
+      }
+    },
+    {
+      "code": "E07000135",
+      "name": "Oadby and Wigston",
+      "row": 156,
+      "values": {
+        "averageRank": 11425.7,
+        "rankOfAverageRank": 229,
+        "averageScore": 13.428,
+        "rankOfAverageScore": 227,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0463,
+        "rankOfExtent": 202,
+        "localConcentration": 26282.87,
+        "rankOfLocalConcentration": 206
+      }
+    },
+    {
+      "code": "E07000136",
+      "name": "Boston",
+      "row": 157,
+      "values": {
+        "averageRank": 22656.79,
+        "rankOfAverageRank": 36,
+        "averageScore": 28.459,
+        "rankOfAverageScore": 51,
+        "proportionMostDeprived10": 0.1282,
+        "rankOfProportionMostDeprived10": 70,
+        "extent": 0.3182,
+        "rankOfExtent": 60,
+        "localConcentration": 31419.33,
+        "rankOfLocalConcentration": 96
+      }
+    },
+    {
+      "code": "E07000137",
+      "name": "East Lindsey",
+      "row": 158,
+      "values": {
+        "averageRank": 23262.04,
+        "rankOfAverageRank": 27,
+        "averageScore": 30.392,
+        "rankOfAverageScore": 36,
+        "proportionMostDeprived10": 0.1463,
+        "rankOfProportionMostDeprived10": 58,
+        "extent": 0.3341,
+        "rankOfExtent": 52,
+        "localConcentration": 32819.43,
+        "rankOfLocalConcentration": 44
+      }
+    },
+    {
+      "code": "E07000138",
+      "name": "Lincoln",
+      "row": 159,
+      "values": {
+        "averageRank": 21464.76,
+        "rankOfAverageRank": 48,
+        "averageScore": 28.872,
+        "rankOfAverageScore": 47,
+        "proportionMostDeprived10": 0.2,
+        "rankOfProportionMostDeprived10": 38,
+        "extent": 0.3416,
+        "rankOfExtent": 50,
+        "localConcentration": 33115.99,
+        "rankOfLocalConcentration": 31
+      }
+    },
+    {
+      "code": "E07000139",
+      "name": "North Kesteven",
+      "row": 160,
+      "values": {
+        "averageRank": 11620.74,
+        "rankOfAverageRank": 226,
+        "averageScore": 13.168,
+        "rankOfAverageScore": 229,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0232,
+        "rankOfExtent": 236,
+        "localConcentration": 24894.96,
+        "rankOfLocalConcentration": 233
+      }
+    },
+    {
+      "code": "E07000140",
+      "name": "South Holland",
+      "row": 161,
+      "values": {
+        "averageRank": 18826.66,
+        "rankOfAverageRank": 100,
+        "averageScore": 20.984,
+        "rankOfAverageScore": 123,
+        "proportionMostDeprived10": 0.0196,
+        "rankOfProportionMostDeprived10": 161,
+        "extent": 0.0747,
+        "rankOfExtent": 172,
+        "localConcentration": 27480.99,
+        "rankOfLocalConcentration": 182
+      }
+    },
+    {
+      "code": "E07000141",
+      "name": "South Kesteven",
+      "row": 162,
+      "values": {
+        "averageRank": 12928.87,
+        "rankOfAverageRank": 201,
+        "averageScore": 15.161,
+        "rankOfAverageScore": 196,
+        "proportionMostDeprived10": 0.0357,
+        "rankOfProportionMostDeprived10": 137,
+        "extent": 0.0495,
+        "rankOfExtent": 196,
+        "localConcentration": 27258.26,
+        "rankOfLocalConcentration": 185
+      }
+    },
+    {
+      "code": "E07000142",
+      "name": "West Lindsey",
+      "row": 163,
+      "values": {
+        "averageRank": 17009.94,
+        "rankOfAverageRank": 131,
+        "averageScore": 21.492,
+        "rankOfAverageScore": 118,
+        "proportionMostDeprived10": 0.1132,
+        "rankOfProportionMostDeprived10": 83,
+        "extent": 0.1705,
+        "rankOfExtent": 114,
+        "localConcentration": 32091.93,
+        "rankOfLocalConcentration": 68
+      }
+    },
+    {
+      "code": "E07000143",
+      "name": "Breckland",
+      "row": 164,
+      "values": {
+        "averageRank": 18092.91,
+        "rankOfAverageRank": 112,
+        "averageScore": 20.374,
+        "rankOfAverageScore": 129,
+        "proportionMostDeprived10": 0.0125,
+        "rankOfProportionMostDeprived10": 181,
+        "extent": 0.089,
+        "rankOfExtent": 164,
+        "localConcentration": 28654.3,
+        "rankOfLocalConcentration": 163
+      }
+    },
+    {
+      "code": "E07000144",
+      "name": "Broadland",
+      "row": 165,
+      "values": {
+        "averageRank": 11003.96,
+        "rankOfAverageRank": 240,
+        "averageScore": 12.222,
+        "rankOfAverageScore": 246,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0,
+        "rankOfExtent": 282,
+        "localConcentration": 20520.4,
+        "rankOfLocalConcentration": 274
+      }
+    },
+    {
+      "code": "E07000145",
+      "name": "Great Yarmouth",
+      "row": 166,
+      "values": {
+        "averageRank": 23697.24,
+        "rankOfAverageRank": 25,
+        "averageScore": 34.228,
+        "rankOfAverageScore": 18,
+        "proportionMostDeprived10": 0.25,
+        "rankOfProportionMostDeprived10": 25,
+        "extent": 0.3725,
+        "rankOfExtent": 37,
+        "localConcentration": 33591.91,
+        "rankOfLocalConcentration": 5
+      }
+    },
+    {
+      "code": "E07000146",
+      "name": "King's Lynn and West Norfolk",
+      "row": 167,
+      "values": {
+        "averageRank": 20364.86,
+        "rankOfAverageRank": 69,
+        "averageScore": 24.054,
+        "rankOfAverageScore": 88,
+        "proportionMostDeprived10": 0.0543,
+        "rankOfProportionMostDeprived10": 118,
+        "extent": 0.1674,
+        "rankOfExtent": 116,
+        "localConcentration": 30524.85,
+        "rankOfLocalConcentration": 116
+      }
+    },
+    {
+      "code": "E07000147",
+      "name": "North Norfolk",
+      "row": 168,
+      "values": {
+        "averageRank": 19348.27,
+        "rankOfAverageRank": 89,
+        "averageScore": 21.114,
+        "rankOfAverageScore": 121,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0386,
+        "rankOfExtent": 213,
+        "localConcentration": 26007.57,
+        "rankOfLocalConcentration": 216
+      }
+    },
+    {
+      "code": "E07000148",
+      "name": "Norwich",
+      "row": 169,
+      "values": {
+        "averageRank": 20585.2,
+        "rankOfAverageRank": 64,
+        "averageScore": 26.262,
+        "rankOfAverageScore": 65,
+        "proportionMostDeprived10": 0.1176,
+        "rankOfProportionMostDeprived10": 74,
+        "extent": 0.3126,
+        "rankOfExtent": 62,
+        "localConcentration": 31365.26,
+        "rankOfLocalConcentration": 100
+      }
+    },
+    {
+      "code": "E07000149",
+      "name": "South Norfolk",
+      "row": 170,
+      "values": {
+        "averageRank": 11946.35,
+        "rankOfAverageRank": 220,
+        "averageScore": 13.115,
+        "rankOfAverageScore": 231,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0,
+        "rankOfExtent": 282,
+        "localConcentration": 21686.04,
+        "rankOfLocalConcentration": 265
+      }
+    },
+    {
+      "code": "E07000170",
+      "name": "Ashfield",
+      "row": 171,
+      "values": {
+        "averageRank": 20205.43,
+        "rankOfAverageRank": 75,
+        "averageScore": 25.568,
+        "rankOfAverageScore": 74,
+        "proportionMostDeprived10": 0.1169,
+        "rankOfProportionMostDeprived10": 76,
+        "extent": 0.2563,
+        "rankOfExtent": 75,
+        "localConcentration": 31947.98,
+        "rankOfLocalConcentration": 74
+      }
+    },
+    {
+      "code": "E07000171",
+      "name": "Bassetlaw",
+      "row": 172,
+      "values": {
+        "averageRank": 18287.97,
+        "rankOfAverageRank": 111,
+        "averageScore": 22.54,
+        "rankOfAverageScore": 108,
+        "proportionMostDeprived10": 0.0725,
+        "rankOfProportionMostDeprived10": 108,
+        "extent": 0.1992,
+        "rankOfExtent": 107,
+        "localConcentration": 31412.55,
+        "rankOfLocalConcentration": 97
+      }
+    },
+    {
+      "code": "E07000172",
+      "name": "Broxtowe",
+      "row": 173,
+      "values": {
+        "averageRank": 11483.72,
+        "rankOfAverageRank": 228,
+        "averageScore": 13.752,
+        "rankOfAverageScore": 223,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0637,
+        "rankOfExtent": 181,
+        "localConcentration": 27943.83,
+        "rankOfLocalConcentration": 172
+      }
+    },
+    {
+      "code": "E07000173",
+      "name": "Gedling",
+      "row": 174,
+      "values": {
+        "averageRank": 12368.1,
+        "rankOfAverageRank": 209,
+        "averageScore": 14.485,
+        "rankOfAverageScore": 206,
+        "proportionMostDeprived10": 0.013,
+        "rankOfProportionMostDeprived10": 180,
+        "extent": 0.0501,
+        "rankOfExtent": 194,
+        "localConcentration": 26863.96,
+        "rankOfLocalConcentration": 192
+      }
+    },
+    {
+      "code": "E07000174",
+      "name": "Mansfield",
+      "row": 175,
+      "values": {
+        "averageRank": 20108.67,
+        "rankOfAverageRank": 77,
+        "averageScore": 26.909,
+        "rankOfAverageScore": 61,
+        "proportionMostDeprived10": 0.1324,
+        "rankOfProportionMostDeprived10": 64,
+        "extent": 0.3164,
+        "rankOfExtent": 61,
+        "localConcentration": 32483.79,
+        "rankOfLocalConcentration": 57
+      }
+    },
+    {
+      "code": "E07000175",
+      "name": "Newark and Sherwood",
+      "row": 176,
+      "values": {
+        "averageRank": 15815.79,
+        "rankOfAverageRank": 151,
+        "averageScore": 19.056,
+        "rankOfAverageScore": 147,
+        "proportionMostDeprived10": 0.0405,
+        "rankOfProportionMostDeprived10": 132,
+        "extent": 0.1399,
+        "rankOfExtent": 128,
+        "localConcentration": 30243.64,
+        "rankOfLocalConcentration": 127
+      }
+    },
+    {
+      "code": "E07000176",
+      "name": "Rushcliffe",
+      "row": 177,
+      "values": {
+        "averageRank": 6207.46,
+        "rankOfAverageRank": 294,
+        "averageScore": 7.838,
+        "rankOfAverageScore": 294,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0026,
+        "rankOfExtent": 276,
+        "localConcentration": 18643.46,
+        "rankOfLocalConcentration": 287
+      }
+    },
+    {
+      "code": "E07000177",
+      "name": "Cherwell",
+      "row": 178,
+      "values": {
+        "averageRank": 10900.53,
+        "rankOfAverageRank": 244,
+        "averageScore": 12.624,
+        "rankOfAverageScore": 242,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0304,
+        "rankOfExtent": 225,
+        "localConcentration": 25545.49,
+        "rankOfLocalConcentration": 224
+      }
+    },
+    {
+      "code": "E07000178",
+      "name": "Oxford",
+      "row": 179,
+      "values": {
+        "averageRank": 12110.23,
+        "rankOfAverageRank": 217,
+        "averageScore": 14.423,
+        "rankOfAverageScore": 208,
+        "proportionMostDeprived10": 0.0238,
+        "rankOfProportionMostDeprived10": 154,
+        "extent": 0.076,
+        "rankOfExtent": 170,
+        "localConcentration": 28084.04,
+        "rankOfLocalConcentration": 169
+      }
+    },
+    {
+      "code": "E07000179",
+      "name": "South Oxfordshire",
+      "row": 180,
+      "values": {
+        "averageRank": 7046.39,
+        "rankOfAverageRank": 287,
+        "averageScore": 8.546,
+        "rankOfAverageScore": 287,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0,
+        "rankOfExtent": 282,
+        "localConcentration": 16751.01,
+        "rankOfLocalConcentration": 291
+      }
+    },
+    {
+      "code": "E07000180",
+      "name": "Vale of White Horse",
+      "row": 181,
+      "values": {
+        "averageRank": 8049.8,
+        "rankOfAverageRank": 280,
+        "averageScore": 9.472,
+        "rankOfAverageScore": 281,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0062,
+        "rankOfExtent": 268,
+        "localConcentration": 17974.3,
+        "rankOfLocalConcentration": 288
+      }
+    },
+    {
+      "code": "E07000181",
+      "name": "West Oxfordshire",
+      "row": 182,
+      "values": {
+        "averageRank": 8641.18,
+        "rankOfAverageRank": 270,
+        "averageScore": 10.148,
+        "rankOfAverageScore": 269,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0068,
+        "rankOfExtent": 265,
+        "localConcentration": 19965.45,
+        "rankOfLocalConcentration": 279
+      }
+    },
+    {
+      "code": "E07000192",
+      "name": "Cannock Chase",
+      "row": 183,
+      "values": {
+        "averageRank": 16960.75,
+        "rankOfAverageRank": 132,
+        "averageScore": 19.899,
+        "rankOfAverageScore": 136,
+        "proportionMostDeprived10": 0.0328,
+        "rankOfProportionMostDeprived10": 140,
+        "extent": 0.1287,
+        "rankOfExtent": 136,
+        "localConcentration": 29281.38,
+        "rankOfLocalConcentration": 146
+      }
+    },
+    {
+      "code": "E07000193",
+      "name": "East Staffordshire",
+      "row": 184,
+      "values": {
+        "averageRank": 15520.06,
+        "rankOfAverageRank": 156,
+        "averageScore": 19.021,
+        "rankOfAverageScore": 148,
+        "proportionMostDeprived10": 0.0556,
+        "rankOfProportionMostDeprived10": 116,
+        "extent": 0.1696,
+        "rankOfExtent": 115,
+        "localConcentration": 30162.44,
+        "rankOfLocalConcentration": 128
+      }
+    },
+    {
+      "code": "E07000194",
+      "name": "Lichfield",
+      "row": 185,
+      "values": {
+        "averageRank": 10996.25,
+        "rankOfAverageRank": 241,
+        "averageScore": 12.737,
+        "rankOfAverageScore": 237,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.043,
+        "rankOfExtent": 207,
+        "localConcentration": 26217.88,
+        "rankOfLocalConcentration": 210
+      }
+    },
+    {
+      "code": "E07000195",
+      "name": "Newcastle-under-Lyme",
+      "row": 186,
+      "values": {
+        "averageRank": 16217.06,
+        "rankOfAverageRank": 146,
+        "averageScore": 19.001,
+        "rankOfAverageScore": 149,
+        "proportionMostDeprived10": 0.025,
+        "rankOfProportionMostDeprived10": 152,
+        "extent": 0.116,
+        "rankOfExtent": 147,
+        "localConcentration": 28914.93,
+        "rankOfLocalConcentration": 156
+      }
+    },
+    {
+      "code": "E07000196",
+      "name": "South Staffordshire",
+      "row": 187,
+      "values": {
+        "averageRank": 11890.68,
+        "rankOfAverageRank": 222,
+        "averageScore": 13.527,
+        "rankOfAverageScore": 226,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0392,
+        "rankOfExtent": 212,
+        "localConcentration": 26024.87,
+        "rankOfLocalConcentration": 215
+      }
+    },
+    {
+      "code": "E07000197",
+      "name": "Stafford",
+      "row": 188,
+      "values": {
+        "averageRank": 11750.56,
+        "rankOfAverageRank": 225,
+        "averageScore": 13.901,
+        "rankOfAverageScore": 218,
+        "proportionMostDeprived10": 0.0123,
+        "rankOfProportionMostDeprived10": 182,
+        "extent": 0.0719,
+        "rankOfExtent": 177,
+        "localConcentration": 27975.2,
+        "rankOfLocalConcentration": 170
+      }
+    },
+    {
+      "code": "E07000198",
+      "name": "Staffordshire Moorlands",
+      "row": 189,
+      "values": {
+        "averageRank": 12834.74,
+        "rankOfAverageRank": 202,
+        "averageScore": 14.829,
+        "rankOfAverageScore": 204,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0522,
+        "rankOfExtent": 191,
+        "localConcentration": 26656.53,
+        "rankOfLocalConcentration": 200
+      }
+    },
+    {
+      "code": "E07000199",
+      "name": "Tamworth",
+      "row": 190,
+      "values": {
+        "averageRank": 16417.46,
+        "rankOfAverageRank": 140,
+        "averageScore": 20.233,
+        "rankOfAverageScore": 134,
+        "proportionMostDeprived10": 0.1176,
+        "rankOfProportionMostDeprived10": 74,
+        "extent": 0.1672,
+        "rankOfExtent": 117,
+        "localConcentration": 31142.75,
+        "rankOfLocalConcentration": 108
+      }
+    },
+    {
+      "code": "E07000200",
+      "name": "Babergh",
+      "row": 191,
+      "values": {
+        "averageRank": 13985.49,
+        "rankOfAverageRank": 184,
+        "averageScore": 15.388,
+        "rankOfAverageScore": 193,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0217,
+        "rankOfExtent": 237,
+        "localConcentration": 24956.62,
+        "rankOfLocalConcentration": 232
+      }
+    },
+    {
+      "code": "E07000202",
+      "name": "Ipswich",
+      "row": 192,
+      "values": {
+        "averageRank": 19600.75,
+        "rankOfAverageRank": 84,
+        "averageScore": 25.457,
+        "rankOfAverageScore": 76,
+        "proportionMostDeprived10": 0.1294,
+        "rankOfProportionMostDeprived10": 69,
+        "extent": 0.3085,
+        "rankOfExtent": 63,
+        "localConcentration": 31788.33,
+        "rankOfLocalConcentration": 85
+      }
+    },
+    {
+      "code": "E07000203",
+      "name": "Mid Suffolk",
+      "row": 193,
+      "values": {
+        "averageRank": 13278.81,
+        "rankOfAverageRank": 191,
+        "averageScore": 14.429,
+        "rankOfAverageScore": 207,
+        "proportionMostDeprived10": 0.0175,
+        "rankOfProportionMostDeprived10": 166,
+        "extent": 0.0205,
+        "rankOfExtent": 242,
+        "localConcentration": 21434.16,
+        "rankOfLocalConcentration": 267
+      }
+    },
+    {
+      "code": "E07000207",
+      "name": "Elmbridge",
+      "row": 194,
+      "values": {
+        "averageRank": 6241.47,
+        "rankOfAverageRank": 292,
+        "averageScore": 8.047,
+        "rankOfAverageScore": 291,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0114,
+        "rankOfExtent": 256,
+        "localConcentration": 21830.12,
+        "rankOfLocalConcentration": 262
+      }
+    },
+    {
+      "code": "E07000208",
+      "name": "Epsom and Ewell",
+      "row": 195,
+      "values": {
+        "averageRank": 6217.99,
+        "rankOfAverageRank": 293,
+        "averageScore": 7.975,
+        "rankOfAverageScore": 293,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0154,
+        "rankOfExtent": 248,
+        "localConcentration": 22607.42,
+        "rankOfLocalConcentration": 254
+      }
+    },
+    {
+      "code": "E07000209",
+      "name": "Guildford",
+      "row": 196,
+      "values": {
+        "averageRank": 7826.94,
+        "rankOfAverageRank": 284,
+        "averageScore": 9.468,
+        "rankOfAverageScore": 282,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0079,
+        "rankOfExtent": 263,
+        "localConcentration": 22457.74,
+        "rankOfLocalConcentration": 257
+      }
+    },
+    {
+      "code": "E07000210",
+      "name": "Mole Valley",
+      "row": 197,
+      "values": {
+        "averageRank": 8300.63,
+        "rankOfAverageRank": 277,
+        "averageScore": 9.77,
+        "rankOfAverageScore": 278,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0129,
+        "rankOfExtent": 252,
+        "localConcentration": 20179.14,
+        "rankOfLocalConcentration": 277
+      }
+    },
+    {
+      "code": "E07000211",
+      "name": "Reigate and Banstead",
+      "row": 198,
+      "values": {
+        "averageRank": 8500.47,
+        "rankOfAverageRank": 274,
+        "averageScore": 10.14,
+        "rankOfAverageScore": 270,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0108,
+        "rankOfExtent": 257,
+        "localConcentration": 22827.82,
+        "rankOfLocalConcentration": 252
+      }
+    },
+    {
+      "code": "E07000212",
+      "name": "Runnymede",
+      "row": 199,
+      "values": {
+        "averageRank": 10877.1,
+        "rankOfAverageRank": 245,
+        "averageScore": 12.394,
+        "rankOfAverageScore": 244,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.015,
+        "rankOfExtent": 249,
+        "localConcentration": 24110.8,
+        "rankOfLocalConcentration": 245
+      }
+    },
+    {
+      "code": "E07000213",
+      "name": "Spelthorne",
+      "row": 200,
+      "values": {
+        "averageRank": 13185.89,
+        "rankOfAverageRank": 196,
+        "averageScore": 14.861,
+        "rankOfAverageScore": 203,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0349,
+        "rankOfExtent": 217,
+        "localConcentration": 25803.28,
+        "rankOfLocalConcentration": 220
+      }
+    },
+    {
+      "code": "E07000214",
+      "name": "Surrey Heath",
+      "row": 201,
+      "values": {
+        "averageRank": 6353.43,
+        "rankOfAverageRank": 290,
+        "averageScore": 8.037,
+        "rankOfAverageScore": 292,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0028,
+        "rankOfExtent": 275,
+        "localConcentration": 20926.18,
+        "rankOfLocalConcentration": 271
+      }
+    },
+    {
+      "code": "E07000215",
+      "name": "Tandridge",
+      "row": 202,
+      "values": {
+        "averageRank": 11232.29,
+        "rankOfAverageRank": 236,
+        "averageScore": 12.532,
+        "rankOfAverageScore": 243,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0024,
+        "rankOfExtent": 277,
+        "localConcentration": 22188.44,
+        "rankOfLocalConcentration": 258
+      }
+    },
+    {
+      "code": "E07000216",
+      "name": "Waverley",
+      "row": 203,
+      "values": {
+        "averageRank": 6584.4,
+        "rankOfAverageRank": 289,
+        "averageScore": 8.128,
+        "rankOfAverageScore": 288,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0,
+        "rankOfExtent": 282,
+        "localConcentration": 18653.16,
+        "rankOfLocalConcentration": 286
+      }
+    },
+    {
+      "code": "E07000217",
+      "name": "Woking",
+      "row": 204,
+      "values": {
+        "averageRank": 9658.72,
+        "rankOfAverageRank": 258,
+        "averageScore": 11.508,
+        "rankOfAverageScore": 256,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0181,
+        "rankOfExtent": 246,
+        "localConcentration": 24736.81,
+        "rankOfLocalConcentration": 235
+      }
+    },
+    {
+      "code": "E07000218",
+      "name": "North Warwickshire",
+      "row": 205,
+      "values": {
+        "averageRank": 17450.49,
+        "rankOfAverageRank": 122,
+        "averageScore": 20.081,
+        "rankOfAverageScore": 135,
+        "proportionMostDeprived10": 0.0263,
+        "rankOfProportionMostDeprived10": 149,
+        "extent": 0.0926,
+        "rankOfExtent": 160,
+        "localConcentration": 29240.76,
+        "rankOfLocalConcentration": 147
+      }
+    },
+    {
+      "code": "E07000219",
+      "name": "Nuneaton and Bedworth",
+      "row": 206,
+      "values": {
+        "averageRank": 19393.16,
+        "rankOfAverageRank": 88,
+        "averageScore": 23.971,
+        "rankOfAverageScore": 91,
+        "proportionMostDeprived10": 0.0833,
+        "rankOfProportionMostDeprived10": 99,
+        "extent": 0.208,
+        "rankOfExtent": 100,
+        "localConcentration": 31472.8,
+        "rankOfLocalConcentration": 94
+      }
+    },
+    {
+      "code": "E07000220",
+      "name": "Rugby",
+      "row": 207,
+      "values": {
+        "averageRank": 12170.81,
+        "rankOfAverageRank": 216,
+        "averageScore": 14.059,
+        "rankOfAverageScore": 216,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0375,
+        "rankOfExtent": 216,
+        "localConcentration": 26070.32,
+        "rankOfLocalConcentration": 214
+      }
+    },
+    {
+      "code": "E07000221",
+      "name": "Stratford-on-Avon",
+      "row": 208,
+      "values": {
+        "averageRank": 10620.9,
+        "rankOfAverageRank": 246,
+        "averageScore": 11.767,
+        "rankOfAverageScore": 253,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0,
+        "rankOfExtent": 282,
+        "localConcentration": 19475.25,
+        "rankOfLocalConcentration": 282
+      }
+    },
+    {
+      "code": "E07000222",
+      "name": "Warwick",
+      "row": 209,
+      "values": {
+        "averageRank": 9291.22,
+        "rankOfAverageRank": 264,
+        "averageScore": 10.799,
+        "rankOfAverageScore": 265,
+        "proportionMostDeprived10": 0.0114,
+        "rankOfProportionMostDeprived10": 183,
+        "extent": 0.0096,
+        "rankOfExtent": 259,
+        "localConcentration": 22564,
+        "rankOfLocalConcentration": 256
+      }
+    },
+    {
+      "code": "E07000223",
+      "name": "Adur",
+      "row": 210,
+      "values": {
+        "averageRank": 13273.81,
+        "rankOfAverageRank": 192,
+        "averageScore": 14.99,
+        "rankOfAverageScore": 200,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0329,
+        "rankOfExtent": 223,
+        "localConcentration": 25569.67,
+        "rankOfLocalConcentration": 223
+      }
+    },
+    {
+      "code": "E07000224",
+      "name": "Arun",
+      "row": 211,
+      "values": {
+        "averageRank": 16592,
+        "rankOfAverageRank": 137,
+        "averageScore": 19.416,
+        "rankOfAverageScore": 141,
+        "proportionMostDeprived10": 0.0505,
+        "rankOfProportionMostDeprived10": 123,
+        "extent": 0.1151,
+        "rankOfExtent": 148,
+        "localConcentration": 30303.55,
+        "rankOfLocalConcentration": 125
+      }
+    },
+    {
+      "code": "E07000225",
+      "name": "Chichester",
+      "row": 212,
+      "values": {
+        "averageRank": 14286.9,
+        "rankOfAverageRank": 177,
+        "averageScore": 15.599,
+        "rankOfAverageScore": 191,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0192,
+        "rankOfExtent": 245,
+        "localConcentration": 24305.46,
+        "rankOfLocalConcentration": 240
+      }
+    },
+    {
+      "code": "E07000226",
+      "name": "Crawley",
+      "row": 213,
+      "values": {
+        "averageRank": 18486.19,
+        "rankOfAverageRank": 109,
+        "averageScore": 20.786,
+        "rankOfAverageScore": 126,
+        "proportionMostDeprived10": 0.0149,
+        "rankOfProportionMostDeprived10": 177,
+        "extent": 0.0751,
+        "rankOfExtent": 171,
+        "localConcentration": 26724.11,
+        "rankOfLocalConcentration": 196
+      }
+    },
+    {
+      "code": "E07000227",
+      "name": "Horsham",
+      "row": 214,
+      "values": {
+        "averageRank": 8178.03,
+        "rankOfAverageRank": 279,
+        "averageScore": 9.611,
+        "rankOfAverageScore": 279,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0009,
+        "rankOfExtent": 281,
+        "localConcentration": 19555.42,
+        "rankOfLocalConcentration": 281
+      }
+    },
+    {
+      "code": "E07000228",
+      "name": "Mid Sussex",
+      "row": 215,
+      "values": {
+        "averageRank": 7111.69,
+        "rankOfAverageRank": 286,
+        "averageScore": 8.658,
+        "rankOfAverageScore": 286,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0035,
+        "rankOfExtent": 274,
+        "localConcentration": 20112.35,
+        "rankOfLocalConcentration": 278
+      }
+    },
+    {
+      "code": "E07000229",
+      "name": "Worthing",
+      "row": 216,
+      "values": {
+        "averageRank": 13978.12,
+        "rankOfAverageRank": 185,
+        "averageScore": 15.928,
+        "rankOfAverageScore": 186,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.054,
+        "rankOfExtent": 187,
+        "localConcentration": 26955.9,
+        "rankOfLocalConcentration": 191
+      }
+    },
+    {
+      "code": "E07000234",
+      "name": "Bromsgrove",
+      "row": 217,
+      "values": {
+        "averageRank": 9144.95,
+        "rankOfAverageRank": 266,
+        "averageScore": 11.003,
+        "rankOfAverageScore": 262,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.034,
+        "rankOfExtent": 220,
+        "localConcentration": 25948.97,
+        "rankOfLocalConcentration": 218
+      }
+    },
+    {
+      "code": "E07000235",
+      "name": "Malvern Hills",
+      "row": 218,
+      "values": {
+        "averageRank": 14121.13,
+        "rankOfAverageRank": 179,
+        "averageScore": 16.051,
+        "rankOfAverageScore": 183,
+        "proportionMostDeprived10": 0.0222,
+        "rankOfProportionMostDeprived10": 157,
+        "extent": 0.0566,
+        "rankOfExtent": 184,
+        "localConcentration": 27645.44,
+        "rankOfLocalConcentration": 179
+      }
+    },
+    {
+      "code": "E07000236",
+      "name": "Redditch",
+      "row": 219,
+      "values": {
+        "averageRank": 15935.76,
+        "rankOfAverageRank": 148,
+        "averageScore": 20.306,
+        "rankOfAverageScore": 132,
+        "proportionMostDeprived10": 0.0702,
+        "rankOfProportionMostDeprived10": 110,
+        "extent": 0.2197,
+        "rankOfExtent": 95,
+        "localConcentration": 30935.82,
+        "rankOfLocalConcentration": 111
+      }
+    },
+    {
+      "code": "E07000237",
+      "name": "Worcester",
+      "row": 220,
+      "values": {
+        "averageRank": 14860.8,
+        "rankOfAverageRank": 166,
+        "averageScore": 19.112,
+        "rankOfAverageScore": 145,
+        "proportionMostDeprived10": 0.125,
+        "rankOfProportionMostDeprived10": 71,
+        "extent": 0.1751,
+        "rankOfExtent": 111,
+        "localConcentration": 31444.89,
+        "rankOfLocalConcentration": 95
+      }
+    },
+    {
+      "code": "E07000238",
+      "name": "Wychavon",
+      "row": 221,
+      "values": {
+        "averageRank": 14172.04,
+        "rankOfAverageRank": 178,
+        "averageScore": 15.828,
+        "rankOfAverageScore": 187,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0394,
+        "rankOfExtent": 211,
+        "localConcentration": 26182.1,
+        "rankOfLocalConcentration": 212
+      }
+    },
+    {
+      "code": "E07000239",
+      "name": "Wyre Forest",
+      "row": 222,
+      "values": {
+        "averageRank": 17663.93,
+        "rankOfAverageRank": 118,
+        "averageScore": 22.053,
+        "rankOfAverageScore": 113,
+        "proportionMostDeprived10": 0.0746,
+        "rankOfProportionMostDeprived10": 106,
+        "extent": 0.2018,
+        "rankOfExtent": 104,
+        "localConcentration": 31349.28,
+        "rankOfLocalConcentration": 102
+      }
+    },
+    {
+      "code": "E07000240",
+      "name": "St Albans",
+      "row": 223,
+      "values": {
+        "averageRank": 6600.09,
+        "rankOfAverageRank": 288,
+        "averageScore": 8.102,
+        "rankOfAverageScore": 289,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0015,
+        "rankOfExtent": 279,
+        "localConcentration": 21755.11,
+        "rankOfLocalConcentration": 264
+      }
+    },
+    {
+      "code": "E07000241",
+      "name": "Welwyn Hatfield",
+      "row": 224,
+      "values": {
+        "averageRank": 12370.86,
+        "rankOfAverageRank": 208,
+        "averageScore": 13.866,
+        "rankOfAverageScore": 220,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0215,
+        "rankOfExtent": 238,
+        "localConcentration": 24765.71,
+        "rankOfLocalConcentration": 234
+      }
+    },
+    {
+      "code": "E07000242",
+      "name": "East Hertfordshire",
+      "row": 225,
+      "values": {
+        "averageRank": 8372.79,
+        "rankOfAverageRank": 276,
+        "averageScore": 9.831,
+        "rankOfAverageScore": 277,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0038,
+        "rankOfExtent": 272,
+        "localConcentration": 20331.06,
+        "rankOfLocalConcentration": 276
+      }
+    },
+    {
+      "code": "E07000243",
+      "name": "Stevenage",
+      "row": 226,
+      "values": {
+        "averageRank": 17284.52,
+        "rankOfAverageRank": 125,
+        "averageScore": 18.919,
+        "rankOfAverageScore": 151,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0278,
+        "rankOfExtent": 227,
+        "localConcentration": 25460.92,
+        "rankOfLocalConcentration": 225
+      }
+    },
+    {
+      "code": "E07000244",
+      "name": "East Suffolk",
+      "row": 227,
+      "values": {
+        "averageRank": 16526.68,
+        "rankOfAverageRank": 138,
+        "averageScore": 20.316,
+        "rankOfAverageScore": 131,
+        "proportionMostDeprived10": 0.0759,
+        "rankOfProportionMostDeprived10": 105,
+        "extent": 0.1275,
+        "rankOfExtent": 137,
+        "localConcentration": 31526.23,
+        "rankOfLocalConcentration": 92
+      }
+    },
+    {
+      "code": "E07000245",
+      "name": "West Suffolk",
+      "row": 228,
+      "values": {
+        "averageRank": 14559.15,
+        "rankOfAverageRank": 172,
+        "averageScore": 16.165,
+        "rankOfAverageScore": 182,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0462,
+        "rankOfExtent": 203,
+        "localConcentration": 26683.31,
+        "rankOfLocalConcentration": 198
+      }
+    },
+    {
+      "code": "E08000001",
+      "name": "Bolton",
+      "row": 229,
+      "values": {
+        "averageRank": 21894.64,
+        "rankOfAverageRank": 43,
+        "averageScore": 31.41,
+        "rankOfAverageScore": 30,
+        "proportionMostDeprived10": 0.2599,
+        "rankOfProportionMostDeprived10": 23,
+        "extent": 0.4384,
+        "rankOfExtent": 24,
+        "localConcentration": 33020.61,
+        "rankOfLocalConcentration": 36
+      }
+    },
+    {
+      "code": "E08000002",
+      "name": "Bury",
+      "row": 230,
+      "values": {
+        "averageRank": 18496.3,
+        "rankOfAverageRank": 107,
+        "averageScore": 24.008,
+        "rankOfAverageScore": 90,
+        "proportionMostDeprived10": 0.1083,
+        "rankOfProportionMostDeprived10": 90,
+        "extent": 0.2591,
+        "rankOfExtent": 72,
+        "localConcentration": 32142.55,
+        "rankOfLocalConcentration": 65
+      }
+    },
+    {
+      "code": "E08000003",
+      "name": "Manchester",
+      "row": 231,
+      "values": {
+        "averageRank": 25957.3,
+        "rankOfAverageRank": 2,
+        "averageScore": 38.677,
+        "rankOfAverageScore": 4,
+        "proportionMostDeprived10": 0.4068,
+        "rankOfProportionMostDeprived10": 5,
+        "extent": 0.5877,
+        "rankOfExtent": 1,
+        "localConcentration": 33273.23,
+        "rankOfLocalConcentration": 22
+      }
+    },
+    {
+      "code": "E08000004",
+      "name": "Oldham",
+      "row": 232,
+      "values": {
+        "averageRank": 24286.25,
+        "rankOfAverageRank": 15,
+        "averageScore": 36.83,
+        "rankOfAverageScore": 11,
+        "proportionMostDeprived10": 0.3732,
+        "rankOfProportionMostDeprived10": 10,
+        "extent": 0.5397,
+        "rankOfExtent": 7,
+        "localConcentration": 33454.44,
+        "rankOfLocalConcentration": 11
+      }
+    },
+    {
+      "code": "E08000005",
+      "name": "Rochdale",
+      "row": 233,
+      "values": {
+        "averageRank": 23877.78,
+        "rankOfAverageRank": 19,
+        "averageScore": 34.331,
+        "rankOfAverageScore": 17,
+        "proportionMostDeprived10": 0.3111,
+        "rankOfProportionMostDeprived10": 17,
+        "extent": 0.4752,
+        "rankOfExtent": 22,
+        "localConcentration": 33124.08,
+        "rankOfLocalConcentration": 29
+      }
+    },
+    {
+      "code": "E08000006",
+      "name": "Salford",
+      "row": 234,
+      "values": {
+        "averageRank": 22764.19,
+        "rankOfAverageRank": 34,
+        "averageScore": 32.345,
+        "rankOfAverageScore": 24,
+        "proportionMostDeprived10": 0.2547,
+        "rankOfProportionMostDeprived10": 24,
+        "extent": 0.4315,
+        "rankOfExtent": 26,
+        "localConcentration": 33303.12,
+        "rankOfLocalConcentration": 20
+      }
+    },
+    {
+      "code": "E08000007",
+      "name": "Stockport",
+      "row": 235,
+      "values": {
+        "averageRank": 13988.18,
+        "rankOfAverageRank": 183,
+        "averageScore": 18.404,
+        "rankOfAverageScore": 158,
+        "proportionMostDeprived10": 0.0785,
+        "rankOfProportionMostDeprived10": 104,
+        "extent": 0.1618,
+        "rankOfExtent": 118,
+        "localConcentration": 31806.05,
+        "rankOfLocalConcentration": 81
+      }
+    },
+    {
+      "code": "E08000008",
+      "name": "Tameside",
+      "row": 236,
+      "values": {
+        "averageRank": 22321.02,
+        "rankOfAverageRank": 41,
+        "averageScore": 29.836,
+        "rankOfAverageScore": 44,
+        "proportionMostDeprived10": 0.1761,
+        "rankOfProportionMostDeprived10": 49,
+        "extent": 0.3857,
+        "rankOfExtent": 35,
+        "localConcentration": 32525.82,
+        "rankOfLocalConcentration": 54
+      }
+    },
+    {
+      "code": "E08000009",
+      "name": "Trafford",
+      "row": 237,
+      "values": {
+        "averageRank": 11881.22,
+        "rankOfAverageRank": 223,
+        "averageScore": 14.972,
+        "rankOfAverageScore": 201,
+        "proportionMostDeprived10": 0.0432,
+        "rankOfProportionMostDeprived10": 129,
+        "extent": 0.0984,
+        "rankOfExtent": 154,
+        "localConcentration": 29770.82,
+        "rankOfLocalConcentration": 138
+      }
+    },
+    {
+      "code": "E08000010",
+      "name": "Wigan",
+      "row": 238,
+      "values": {
+        "averageRank": 18652.76,
+        "rankOfAverageRank": 102,
+        "averageScore": 25.206,
+        "rankOfAverageScore": 78,
+        "proportionMostDeprived10": 0.155,
+        "rankOfProportionMostDeprived10": 56,
+        "extent": 0.2964,
+        "rankOfExtent": 66,
+        "localConcentration": 32654.12,
+        "rankOfLocalConcentration": 48
+      }
+    },
+    {
+      "code": "E08000011",
+      "name": "Knowsley",
+      "row": 239,
+      "values": {
+        "averageRank": 24167.14,
+        "rankOfAverageRank": 17,
+        "averageScore": 36.157,
+        "rankOfAverageScore": 13,
+        "proportionMostDeprived10": 0.4,
+        "rankOfProportionMostDeprived10": 7,
+        "extent": 0.5104,
+        "rankOfExtent": 12,
+        "localConcentration": 33320.46,
+        "rankOfLocalConcentration": 19
+      }
+    },
+    {
+      "code": "E08000012",
+      "name": "Liverpool",
+      "row": 240,
+      "values": {
+        "averageRank": 24476.3,
+        "rankOfAverageRank": 12,
+        "averageScore": 37.11,
+        "rankOfAverageScore": 9,
+        "proportionMostDeprived10": 0.3675,
+        "rankOfProportionMostDeprived10": 12,
+        "extent": 0.5402,
+        "rankOfExtent": 6,
+        "localConcentration": 33440.72,
+        "rankOfLocalConcentration": 13
+      }
+    },
+    {
+      "code": "E08000013",
+      "name": "St. Helens",
+      "row": 241,
+      "values": {
+        "averageRank": 20369.74,
+        "rankOfAverageRank": 68,
+        "averageScore": 28.953,
+        "rankOfAverageScore": 46,
+        "proportionMostDeprived10": 0.2314,
+        "rankOfProportionMostDeprived10": 29,
+        "extent": 0.3673,
+        "rankOfExtent": 40,
+        "localConcentration": 33216.62,
+        "rankOfLocalConcentration": 25
+      }
+    },
+    {
+      "code": "E08000014",
+      "name": "Sefton",
+      "row": 242,
+      "values": {
+        "averageRank": 18364.97,
+        "rankOfAverageRank": 110,
+        "averageScore": 25.15,
+        "rankOfAverageScore": 80,
+        "proportionMostDeprived10": 0.1885,
+        "rankOfProportionMostDeprived10": 44,
+        "extent": 0.2715,
+        "rankOfExtent": 70,
+        "localConcentration": 33025.89,
+        "rankOfLocalConcentration": 35
+      }
+    },
+    {
+      "code": "E08000015",
+      "name": "Wirral",
+      "row": 243,
+      "values": {
+        "averageRank": 18517.76,
+        "rankOfAverageRank": 106,
+        "averageScore": 27.473,
+        "rankOfAverageScore": 58,
+        "proportionMostDeprived10": 0.2344,
+        "rankOfProportionMostDeprived10": 28,
+        "extent": 0.3229,
+        "rankOfExtent": 54,
+        "localConcentration": 33487.86,
+        "rankOfLocalConcentration": 9
+      }
+    },
+    {
+      "code": "E08000016",
+      "name": "Barnsley",
+      "row": 244,
+      "values": {
+        "averageRank": 22428.44,
+        "rankOfAverageRank": 40,
+        "averageScore": 30.057,
+        "rankOfAverageScore": 40,
+        "proportionMostDeprived10": 0.2162,
+        "rankOfProportionMostDeprived10": 33,
+        "extent": 0.3927,
+        "rankOfExtent": 34,
+        "localConcentration": 32556.05,
+        "rankOfLocalConcentration": 53
+      }
+    },
+    {
+      "code": "E08000017",
+      "name": "Doncaster",
+      "row": 245,
+      "values": {
+        "averageRank": 21877.3,
+        "rankOfAverageRank": 44,
+        "averageScore": 30.523,
+        "rankOfAverageScore": 35,
+        "proportionMostDeprived10": 0.2312,
+        "rankOfProportionMostDeprived10": 30,
+        "extent": 0.3794,
+        "rankOfExtent": 36,
+        "localConcentration": 33156.1,
+        "rankOfLocalConcentration": 27
+      }
+    },
+    {
+      "code": "E08000018",
+      "name": "Rotherham",
+      "row": 246,
+      "values": {
+        "averageRank": 20913.02,
+        "rankOfAverageRank": 53,
+        "averageScore": 29.836,
+        "rankOfAverageScore": 43,
+        "proportionMostDeprived10": 0.2118,
+        "rankOfProportionMostDeprived10": 35,
+        "extent": 0.3594,
+        "rankOfExtent": 47,
+        "localConcentration": 33445.68,
+        "rankOfLocalConcentration": 12
+      }
+    },
+    {
+      "code": "E08000019",
+      "name": "Sheffield",
+      "row": 247,
+      "values": {
+        "averageRank": 19277.22,
+        "rankOfAverageRank": 90,
+        "averageScore": 27.574,
+        "rankOfAverageScore": 56,
+        "proportionMostDeprived10": 0.2187,
+        "rankOfProportionMostDeprived10": 31,
+        "extent": 0.3469,
+        "rankOfExtent": 49,
+        "localConcentration": 33133.69,
+        "rankOfLocalConcentration": 28
+      }
+    },
+    {
+      "code": "E08000021",
+      "name": "Newcastle upon Tyne",
+      "row": 248,
+      "values": {
+        "averageRank": 19744.45,
+        "rankOfAverageRank": 82,
+        "averageScore": 28.834,
+        "rankOfAverageScore": 48,
+        "proportionMostDeprived10": 0.2611,
+        "rankOfProportionMostDeprived10": 22,
+        "extent": 0.3667,
+        "rankOfExtent": 42,
+        "localConcentration": 33285.64,
+        "rankOfLocalConcentration": 21
+      }
+    },
+    {
+      "code": "E08000022",
+      "name": "North Tyneside",
+      "row": 249,
+      "values": {
+        "averageRank": 16251.46,
+        "rankOfAverageRank": 145,
+        "averageScore": 20.932,
+        "rankOfAverageScore": 124,
+        "proportionMostDeprived10": 0.0827,
+        "rankOfProportionMostDeprived10": 100,
+        "extent": 0.2055,
+        "rankOfExtent": 102,
+        "localConcentration": 31552.49,
+        "rankOfLocalConcentration": 91
+      }
+    },
+    {
+      "code": "E08000023",
+      "name": "South Tyneside",
+      "row": 250,
+      "values": {
+        "averageRank": 22741.19,
+        "rankOfAverageRank": 35,
+        "averageScore": 31.061,
+        "rankOfAverageScore": 32,
+        "proportionMostDeprived10": 0.2136,
+        "rankOfProportionMostDeprived10": 34,
+        "extent": 0.429,
+        "rankOfExtent": 28,
+        "localConcentration": 32595.72,
+        "rankOfLocalConcentration": 50
+      }
+    },
+    {
+      "code": "E08000024",
+      "name": "Sunderland",
+      "row": 251,
+      "values": {
+        "averageRank": 22974.73,
+        "rankOfAverageRank": 31,
+        "averageScore": 32.76,
+        "rankOfAverageScore": 22,
+        "proportionMostDeprived10": 0.2757,
+        "rankOfProportionMostDeprived10": 20,
+        "extent": 0.4566,
+        "rankOfExtent": 23,
+        "localConcentration": 33110.15,
+        "rankOfLocalConcentration": 33
+      }
+    },
+    {
+      "code": "E08000025",
+      "name": "Birmingham",
+      "row": 252,
+      "values": {
+        "averageRank": 25089.35,
+        "rankOfAverageRank": 8,
+        "averageScore": 38.115,
+        "rankOfAverageScore": 5,
+        "proportionMostDeprived10": 0.4279,
+        "rankOfProportionMostDeprived10": 2,
+        "extent": 0.5596,
+        "rankOfExtent": 4,
+        "localConcentration": 33268.15,
+        "rankOfLocalConcentration": 23
+      }
+    },
+    {
+      "code": "E08000026",
+      "name": "Coventry",
+      "row": 253,
+      "values": {
+        "averageRank": 20616.29,
+        "rankOfAverageRank": 61,
+        "averageScore": 27.528,
+        "rankOfAverageScore": 57,
+        "proportionMostDeprived10": 0.1773,
+        "rankOfProportionMostDeprived10": 48,
+        "extent": 0.3204,
+        "rankOfExtent": 57,
+        "localConcentration": 32679.65,
+        "rankOfLocalConcentration": 47
+      }
+    },
+    {
+      "code": "E08000027",
+      "name": "Dudley",
+      "row": 254,
+      "values": {
+        "averageRank": 17942.87,
+        "rankOfAverageRank": 115,
+        "averageScore": 23.174,
+        "rankOfAverageScore": 103,
+        "proportionMostDeprived10": 0.1084,
+        "rankOfProportionMostDeprived10": 89,
+        "extent": 0.2578,
+        "rankOfExtent": 73,
+        "localConcentration": 31791.02,
+        "rankOfLocalConcentration": 84
+      }
+    },
+    {
+      "code": "E08000028",
+      "name": "Sandwell",
+      "row": 255,
+      "values": {
+        "averageRank": 25389.96,
+        "rankOfAverageRank": 5,
+        "averageScore": 33.772,
+        "rankOfAverageScore": 19,
+        "proportionMostDeprived10": 0.1632,
+        "rankOfProportionMostDeprived10": 54,
+        "extent": 0.5095,
+        "rankOfExtent": 13,
+        "localConcentration": 32009.52,
+        "rankOfLocalConcentration": 72
+      }
+    },
+    {
+      "code": "E08000029",
+      "name": "Solihull",
+      "row": 256,
+      "values": {
+        "averageRank": 12647.41,
+        "rankOfAverageRank": 204,
+        "averageScore": 17.04,
+        "rankOfAverageScore": 173,
+        "proportionMostDeprived10": 0.1343,
+        "rankOfProportionMostDeprived10": 62,
+        "extent": 0.1706,
+        "rankOfExtent": 113,
+        "localConcentration": 32035.34,
+        "rankOfLocalConcentration": 70
+      }
+    },
+    {
+      "code": "E08000030",
+      "name": "Walsall",
+      "row": 257,
+      "values": {
+        "averageRank": 22512.04,
+        "rankOfAverageRank": 38,
+        "averageScore": 31.732,
+        "rankOfAverageScore": 28,
+        "proportionMostDeprived10": 0.2485,
+        "rankOfProportionMostDeprived10": 27,
+        "extent": 0.4822,
+        "rankOfExtent": 19,
+        "localConcentration": 32556.41,
+        "rankOfLocalConcentration": 52
+      }
+    },
+    {
+      "code": "E08000031",
+      "name": "Wolverhampton",
+      "row": 258,
+      "values": {
+        "averageRank": 23727.39,
+        "rankOfAverageRank": 24,
+        "averageScore": 32.552,
+        "rankOfAverageScore": 23,
+        "proportionMostDeprived10": 0.2174,
+        "rankOfProportionMostDeprived10": 32,
+        "extent": 0.486,
+        "rankOfExtent": 18,
+        "localConcentration": 32498.43,
+        "rankOfLocalConcentration": 56
+      }
+    },
+    {
+      "code": "E08000032",
+      "name": "Bradford",
+      "row": 259,
+      "values": {
+        "averageRank": 23730,
+        "rankOfAverageRank": 23,
+        "averageScore": 36.713,
+        "rankOfAverageScore": 12,
+        "proportionMostDeprived10": 0.3686,
+        "rankOfProportionMostDeprived10": 11,
+        "extent": 0.5204,
+        "rankOfExtent": 10,
+        "localConcentration": 33502.6,
+        "rankOfLocalConcentration": 8
+      }
+    },
+    {
+      "code": "E08000033",
+      "name": "Calderdale",
+      "row": 260,
+      "values": {
+        "averageRank": 20325.12,
+        "rankOfAverageRank": 71,
+        "averageScore": 27.582,
+        "rankOfAverageScore": 55,
+        "proportionMostDeprived10": 0.2016,
+        "rankOfProportionMostDeprived10": 37,
+        "extent": 0.3224,
+        "rankOfExtent": 56,
+        "localConcentration": 32901.34,
+        "rankOfLocalConcentration": 38
+      }
+    },
+    {
+      "code": "E08000034",
+      "name": "Kirklees",
+      "row": 261,
+      "values": {
+        "averageRank": 19464.14,
+        "rankOfAverageRank": 85,
+        "averageScore": 25.805,
+        "rankOfAverageScore": 70,
+        "proportionMostDeprived10": 0.1346,
+        "rankOfProportionMostDeprived10": 61,
+        "extent": 0.3067,
+        "rankOfExtent": 64,
+        "localConcentration": 32344.5,
+        "rankOfLocalConcentration": 61
+      }
+    },
+    {
+      "code": "E08000035",
+      "name": "Leeds",
+      "row": 262,
+      "values": {
+        "averageRank": 17398.17,
+        "rankOfAverageRank": 124,
+        "averageScore": 24.115,
+        "rankOfAverageScore": 86,
+        "proportionMostDeprived10": 0.1721,
+        "rankOfProportionMostDeprived10": 51,
+        "extent": 0.2849,
+        "rankOfExtent": 67,
+        "localConcentration": 32798.75,
+        "rankOfLocalConcentration": 45
+      }
+    },
+    {
+      "code": "E08000036",
+      "name": "Wakefield",
+      "row": 263,
+      "values": {
+        "averageRank": 20586.9,
+        "rankOfAverageRank": 63,
+        "averageScore": 27.247,
+        "rankOfAverageScore": 59,
+        "proportionMostDeprived10": 0.1721,
+        "rankOfProportionMostDeprived10": 52,
+        "extent": 0.3263,
+        "rankOfExtent": 53,
+        "localConcentration": 32393.82,
+        "rankOfLocalConcentration": 60
+      }
+    },
+    {
+      "code": "E08000037",
+      "name": "Gateshead",
+      "row": 264,
+      "values": {
+        "averageRank": 20798.24,
+        "rankOfAverageRank": 58,
+        "averageScore": 28.128,
+        "rankOfAverageScore": 53,
+        "proportionMostDeprived10": 0.1905,
+        "rankOfProportionMostDeprived10": 42,
+        "extent": 0.3471,
+        "rankOfExtent": 48,
+        "localConcentration": 32569,
+        "rankOfLocalConcentration": 51
+      }
+    },
+    {
+      "code": "E09000001",
+      "name": "City of London",
+      "row": 265,
+      "values": {
+        "averageRank": 8781.75,
+        "rankOfAverageRank": 267,
+        "averageScore": 10.21,
+        "rankOfAverageScore": 268,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0,
+        "rankOfExtent": 282,
+        "localConcentration": 18949,
+        "rankOfLocalConcentration": 285
+      }
+    },
+    {
+      "code": "E09000002",
+      "name": "Barking and Dagenham",
+      "row": 266,
+      "values": {
+        "averageRank": 25038.67,
+        "rankOfAverageRank": 9,
+        "averageScore": 30.266,
+        "rankOfAverageScore": 38,
+        "proportionMostDeprived10": 0.0174,
+        "rankOfProportionMostDeprived10": 169,
+        "extent": 0.319,
+        "rankOfExtent": 58,
+        "localConcentration": 29685.66,
+        "rankOfLocalConcentration": 142
+      }
+    },
+    {
+      "code": "E09000003",
+      "name": "Barnet",
+      "row": 267,
+      "values": {
+        "averageRank": 17134.88,
+        "rankOfAverageRank": 129,
+        "averageScore": 19.499,
+        "rankOfAverageScore": 140,
+        "proportionMostDeprived10": 0.0045,
+        "rankOfProportionMostDeprived10": 192,
+        "extent": 0.0913,
+        "rankOfExtent": 161,
+        "localConcentration": 27855.96,
+        "rankOfLocalConcentration": 174
+      }
+    },
+    {
+      "code": "E09000004",
+      "name": "Bexley",
+      "row": 268,
+      "values": {
+        "averageRank": 12983.4,
+        "rankOfAverageRank": 200,
+        "averageScore": 15.302,
+        "rankOfAverageScore": 195,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0744,
+        "rankOfExtent": 173,
+        "localConcentration": 27813.43,
+        "rankOfLocalConcentration": 175
+      }
+    },
+    {
+      "code": "E09000005",
+      "name": "Brent",
+      "row": 269,
+      "values": {
+        "averageRank": 23737.65,
+        "rankOfAverageRank": 22,
+        "averageScore": 30.046,
+        "rankOfAverageScore": 41,
+        "proportionMostDeprived10": 0.1547,
+        "rankOfProportionMostDeprived10": 57,
+        "extent": 0.3226,
+        "rankOfExtent": 55,
+        "localConcentration": 32042.29,
+        "rankOfLocalConcentration": 69
+      }
+    },
+    {
+      "code": "E09000006",
+      "name": "Bromley",
+      "row": 270,
+      "values": {
+        "averageRank": 10479.35,
+        "rankOfAverageRank": 248,
+        "averageScore": 12.673,
+        "rankOfAverageScore": 238,
+        "proportionMostDeprived10": 0.005,
+        "rankOfProportionMostDeprived10": 191,
+        "extent": 0.0624,
+        "rankOfExtent": 183,
+        "localConcentration": 27757.16,
+        "rankOfLocalConcentration": 178
+      }
+    },
+    {
+      "code": "E09000007",
+      "name": "Camden",
+      "row": 271,
+      "values": {
+        "averageRank": 19647.6,
+        "rankOfAverageRank": 83,
+        "averageScore": 23.695,
+        "rankOfAverageScore": 96,
+        "proportionMostDeprived10": 0.0308,
+        "rankOfProportionMostDeprived10": 142,
+        "extent": 0.2255,
+        "rankOfExtent": 91,
+        "localConcentration": 30119.6,
+        "rankOfLocalConcentration": 129
+      }
+    },
+    {
+      "code": "E09000008",
+      "name": "Croydon",
+      "row": 272,
+      "values": {
+        "averageRank": 18551.98,
+        "rankOfAverageRank": 105,
+        "averageScore": 22.562,
+        "rankOfAverageScore": 107,
+        "proportionMostDeprived10": 0.0349,
+        "rankOfProportionMostDeprived10": 138,
+        "extent": 0.2033,
+        "rankOfExtent": 103,
+        "localConcentration": 30406.71,
+        "rankOfLocalConcentration": 121
+      }
+    },
+    {
+      "code": "E09000009",
+      "name": "Ealing",
+      "row": 273,
+      "values": {
+        "averageRank": 21688.64,
+        "rankOfAverageRank": 45,
+        "averageScore": 25.947,
+        "rankOfAverageScore": 68,
+        "proportionMostDeprived10": 0.0302,
+        "rankOfProportionMostDeprived10": 144,
+        "extent": 0.2469,
+        "rankOfExtent": 82,
+        "localConcentration": 30001.17,
+        "rankOfLocalConcentration": 133
+      }
+    },
+    {
+      "code": "E09000010",
+      "name": "Enfield",
+      "row": 274,
+      "values": {
+        "averageRank": 22538.62,
+        "rankOfAverageRank": 37,
+        "averageScore": 29.888,
+        "rankOfAverageScore": 42,
+        "proportionMostDeprived10": 0.1803,
+        "rankOfProportionMostDeprived10": 47,
+        "extent": 0.4205,
+        "rankOfExtent": 30,
+        "localConcentration": 31852.73,
+        "rankOfLocalConcentration": 78
+      }
+    },
+    {
+      "code": "E09000011",
+      "name": "Greenwich",
+      "row": 275,
+      "values": {
+        "averageRank": 20217.62,
+        "rankOfAverageRank": 74,
+        "averageScore": 23.539,
+        "rankOfAverageScore": 98,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.1797,
+        "rankOfExtent": 110,
+        "localConcentration": 28959.79,
+        "rankOfLocalConcentration": 154
+      }
+    },
+    {
+      "code": "E09000012",
+      "name": "Hackney",
+      "row": 276,
+      "values": {
+        "averageRank": 24813.48,
+        "rankOfAverageRank": 10,
+        "averageScore": 31.795,
+        "rankOfAverageScore": 27,
+        "proportionMostDeprived10": 0.1611,
+        "rankOfProportionMostDeprived10": 55,
+        "extent": 0.4,
+        "rankOfExtent": 33,
+        "localConcentration": 31775.7,
+        "rankOfLocalConcentration": 87
+      }
+    },
+    {
+      "code": "E09000013",
+      "name": "Hammersmith and Fulham",
+      "row": 277,
+      "values": {
+        "averageRank": 18491.87,
+        "rankOfAverageRank": 108,
+        "averageScore": 21.202,
+        "rankOfAverageScore": 120,
+        "proportionMostDeprived10": 0.0174,
+        "rankOfProportionMostDeprived10": 169,
+        "extent": 0.1385,
+        "rankOfExtent": 130,
+        "localConcentration": 28900.98,
+        "rankOfLocalConcentration": 158
+      }
+    },
+    {
+      "code": "E09000014",
+      "name": "Haringey",
+      "row": 278,
+      "values": {
+        "averageRank": 23134.61,
+        "rankOfAverageRank": 29,
+        "averageScore": 30.856,
+        "rankOfAverageScore": 33,
+        "proportionMostDeprived10": 0.1905,
+        "rankOfProportionMostDeprived10": 42,
+        "extent": 0.4372,
+        "rankOfExtent": 25,
+        "localConcentration": 32018.76,
+        "rankOfLocalConcentration": 71
+      }
+    },
+    {
+      "code": "E09000015",
+      "name": "Harrow",
+      "row": 279,
+      "values": {
+        "averageRank": 15791.19,
+        "rankOfAverageRank": 153,
+        "averageScore": 17.527,
+        "rankOfAverageScore": 168,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0436,
+        "rankOfExtent": 206,
+        "localConcentration": 26244.07,
+        "rankOfLocalConcentration": 208
+      }
+    },
+    {
+      "code": "E09000016",
+      "name": "Havering",
+      "row": 280,
+      "values": {
+        "averageRank": 14471.72,
+        "rankOfAverageRank": 173,
+        "averageScore": 16.755,
+        "rankOfAverageScore": 176,
+        "proportionMostDeprived10": 0.0065,
+        "rankOfProportionMostDeprived10": 188,
+        "extent": 0.0742,
+        "rankOfExtent": 174,
+        "localConcentration": 28138.95,
+        "rankOfLocalConcentration": 168
+      }
+    },
+    {
+      "code": "E09000017",
+      "name": "Hillingdon",
+      "row": 281,
+      "values": {
+        "averageRank": 17826.91,
+        "rankOfAverageRank": 116,
+        "averageScore": 20.653,
+        "rankOfAverageScore": 128,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.1201,
+        "rankOfExtent": 144,
+        "localConcentration": 28414.26,
+        "rankOfLocalConcentration": 166
+      }
+    },
+    {
+      "code": "E09000018",
+      "name": "Hounslow",
+      "row": 282,
+      "values": {
+        "averageRank": 21445.12,
+        "rankOfAverageRank": 49,
+        "averageScore": 24.859,
+        "rankOfAverageScore": 82,
+        "proportionMostDeprived10": 0.02,
+        "rankOfProportionMostDeprived10": 160,
+        "extent": 0.1746,
+        "rankOfExtent": 112,
+        "localConcentration": 29072.42,
+        "rankOfLocalConcentration": 152
+      }
+    },
+    {
+      "code": "E09000019",
+      "name": "Islington",
+      "row": 283,
+      "values": {
+        "averageRank": 22487.79,
+        "rankOfAverageRank": 39,
+        "averageScore": 26.651,
+        "rankOfAverageScore": 63,
+        "proportionMostDeprived10": 0.0397,
+        "rankOfProportionMostDeprived10": 133,
+        "extent": 0.2267,
+        "rankOfExtent": 90,
+        "localConcentration": 29997.14,
+        "rankOfLocalConcentration": 134
+      }
+    },
+    {
+      "code": "E09000020",
+      "name": "Kensington and Chelsea",
+      "row": 284,
+      "values": {
+        "averageRank": 17076.3,
+        "rankOfAverageRank": 130,
+        "averageScore": 20.339,
+        "rankOfAverageScore": 130,
+        "proportionMostDeprived10": 0.0297,
+        "rankOfProportionMostDeprived10": 146,
+        "extent": 0.1613,
+        "rankOfExtent": 119,
+        "localConcentration": 30013.8,
+        "rankOfLocalConcentration": 132
+      }
+    },
+    {
+      "code": "E09000021",
+      "name": "Kingston upon Thames",
+      "row": 285,
+      "values": {
+        "averageRank": 9596.44,
+        "rankOfAverageRank": 259,
+        "averageScore": 11.063,
+        "rankOfAverageScore": 260,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0096,
+        "rankOfExtent": 260,
+        "localConcentration": 21782.13,
+        "rankOfLocalConcentration": 263
+      }
+    },
+    {
+      "code": "E09000022",
+      "name": "Lambeth",
+      "row": 286,
+      "values": {
+        "averageRank": 20360.2,
+        "rankOfAverageRank": 70,
+        "averageScore": 23.041,
+        "rankOfAverageScore": 104,
+        "proportionMostDeprived10": 0.0055,
+        "rankOfProportionMostDeprived10": 190,
+        "extent": 0.1216,
+        "rankOfExtent": 142,
+        "localConcentration": 27760.16,
+        "rankOfLocalConcentration": 177
+      }
+    },
+    {
+      "code": "E09000023",
+      "name": "Lewisham",
+      "row": 287,
+      "values": {
+        "averageRank": 21676.6,
+        "rankOfAverageRank": 46,
+        "averageScore": 25.472,
+        "rankOfAverageScore": 75,
+        "proportionMostDeprived10": 0.0171,
+        "rankOfProportionMostDeprived10": 172,
+        "extent": 0.1981,
+        "rankOfExtent": 108,
+        "localConcentration": 29746.01,
+        "rankOfLocalConcentration": 141
+      }
+    },
+    {
+      "code": "E09000024",
+      "name": "Merton",
+      "row": 288,
+      "values": {
+        "averageRank": 12518.56,
+        "rankOfAverageRank": 207,
+        "averageScore": 14.384,
+        "rankOfAverageScore": 209,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0404,
+        "rankOfExtent": 209,
+        "localConcentration": 26319.24,
+        "rankOfLocalConcentration": 205
+      }
+    },
+    {
+      "code": "E09000025",
+      "name": "Newham",
+      "row": 289,
+      "values": {
+        "averageRank": 25157.21,
+        "rankOfAverageRank": 7,
+        "averageScore": 31.583,
+        "rankOfAverageScore": 29,
+        "proportionMostDeprived10": 0.0541,
+        "rankOfProportionMostDeprived10": 119,
+        "extent": 0.4251,
+        "rankOfExtent": 29,
+        "localConcentration": 30519.22,
+        "rankOfLocalConcentration": 117
+      }
+    },
+    {
+      "code": "E09000026",
+      "name": "Redbridge",
+      "row": 290,
+      "values": {
+        "averageRank": 17221.45,
+        "rankOfAverageRank": 127,
+        "averageScore": 19.854,
+        "rankOfAverageScore": 137,
+        "proportionMostDeprived10": 0.0183,
+        "rankOfProportionMostDeprived10": 164,
+        "extent": 0.1071,
+        "rankOfExtent": 149,
+        "localConcentration": 28877.65,
+        "rankOfLocalConcentration": 159
+      }
+    },
+    {
+      "code": "E09000027",
+      "name": "Richmond upon Thames",
+      "row": 291,
+      "values": {
+        "averageRank": 7866.61,
+        "rankOfAverageRank": 282,
+        "averageScore": 9.532,
+        "rankOfAverageScore": 280,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0094,
+        "rankOfExtent": 261,
+        "localConcentration": 21182.75,
+        "rankOfLocalConcentration": 269
+      }
+    },
+    {
+      "code": "E09000028",
+      "name": "Southwark",
+      "row": 292,
+      "values": {
+        "averageRank": 20380.68,
+        "rankOfAverageRank": 67,
+        "averageScore": 23.328,
+        "rankOfAverageScore": 102,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.1379,
+        "rankOfExtent": 131,
+        "localConcentration": 27927.59,
+        "rankOfLocalConcentration": 173
+      }
+    },
+    {
+      "code": "E09000029",
+      "name": "Sutton",
+      "row": 293,
+      "values": {
+        "averageRank": 11826.33,
+        "rankOfAverageRank": 224,
+        "averageScore": 13.85,
+        "rankOfAverageScore": 221,
+        "proportionMostDeprived10": 0.0081,
+        "rankOfProportionMostDeprived10": 186,
+        "extent": 0.0489,
+        "rankOfExtent": 198,
+        "localConcentration": 26810.11,
+        "rankOfLocalConcentration": 194
+      }
+    },
+    {
+      "code": "E09000030",
+      "name": "Tower Hamlets",
+      "row": 294,
+      "values": {
+        "averageRank": 23847.49,
+        "rankOfAverageRank": 20,
+        "averageScore": 30.554,
+        "rankOfAverageScore": 34,
+        "proportionMostDeprived10": 0.1302,
+        "rankOfProportionMostDeprived10": 68,
+        "extent": 0.4148,
+        "rankOfExtent": 31,
+        "localConcentration": 31107.1,
+        "rankOfLocalConcentration": 109
+      }
+    },
+    {
+      "code": "E09000031",
+      "name": "Waltham Forest",
+      "row": 295,
+      "values": {
+        "averageRank": 20500.1,
+        "rankOfAverageRank": 65,
+        "averageScore": 23.453,
+        "rankOfAverageScore": 100,
+        "proportionMostDeprived10": 0.0068,
+        "rankOfProportionMostDeprived10": 187,
+        "extent": 0.1322,
+        "rankOfExtent": 133,
+        "localConcentration": 28908.92,
+        "rankOfLocalConcentration": 157
+      }
+    },
+    {
+      "code": "E09000032",
+      "name": "Wandsworth",
+      "row": 296,
+      "values": {
+        "averageRank": 13272.79,
+        "rankOfAverageRank": 193,
+        "averageScore": 15.157,
+        "rankOfAverageScore": 197,
+        "proportionMostDeprived10": 0,
+        "rankOfProportionMostDeprived10": 193,
+        "extent": 0.0545,
+        "rankOfExtent": 186,
+        "localConcentration": 27096.69,
+        "rankOfLocalConcentration": 189
+      }
+    },
+    {
+      "code": "E09000033",
+      "name": "Westminster",
+      "row": 297,
+      "values": {
+        "averageRank": 19406.31,
+        "rankOfAverageRank": 87,
+        "averageScore": 23.931,
+        "rankOfAverageScore": 92,
+        "proportionMostDeprived10": 0.0894,
+        "rankOfProportionMostDeprived10": 94,
+        "extent": 0.2328,
+        "rankOfExtent": 86,
+        "localConcentration": 31297.11,
+        "rankOfLocalConcentration": 104
+      }
+    }
+  ]
+}

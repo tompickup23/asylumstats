@@ -9,7 +9,22 @@ import { formatFindingDate } from "../finding-dates";
 import { routesRelease } from "../headline-figures";
 import { SITE_URL } from "../site-identity";
 import { n, sourceLine, tableCsvPath, tablePath } from "./shared";
-import type { LeagueTable } from "./types";
+import type { ColumnSource, LeagueTable } from "./types";
+
+/** A column source as the Dataset it was read from. */
+function columnSourceNode(source: ColumnSource) {
+  const publisher = { "@type": "Organization", name: source.publisher };
+  return {
+    "@type": "Dataset",
+    name: `${source.title}: ${source.table}`,
+    url: source.releasePage,
+    sameAs: source.url,
+    creator: publisher,
+    publisher,
+    license: OGL_V3,
+    datePublished: source.published
+  };
+}
 
 /** Dataset for the whole table, plus an ItemList naming its first rows in default order. */
 export function leagueStructuredData(table: LeagueTable) {
@@ -25,7 +40,9 @@ export function leagueStructuredData(table: LeagueTable) {
       license: OGL_V3,
       creator: SITE_ORGANIZATION,
       publisher: SITE_ORGANIZATION,
-      isBasedOn: HOME_OFFICE_LOCAL_AUTHORITY_SOURCE,
+      isBasedOn: table.columnSources?.length
+        ? [HOME_OFFICE_LOCAL_AUTHORITY_SOURCE, ...table.columnSources.map(columnSourceNode)]
+        : HOME_OFFICE_LOCAL_AUTHORITY_SOURCE,
       ...(ROUTES_RELEASE_DATE ? { dateModified: ROUTES_RELEASE_DATE } : {}),
       temporalCoverage: table.source.asAt,
       spatialCoverage: { "@type": "Country", name: "United Kingdom" },
