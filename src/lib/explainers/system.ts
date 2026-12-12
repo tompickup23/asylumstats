@@ -474,7 +474,7 @@ function appealWaitingTime(): Explainer {
     topic: "decisions",
     question: "How long does an asylum appeal take?",
     seoTitle: `How long does an asylum appeal take? ${asylum.meanWeeksToClear} weeks on average`,
-    seoDescription: `Asylum and protection appeals took an average of ${asylum.meanWeeksToClear} weeks to clear in ${coverage}. ${fmtInt(lastOpen.value)} tribunal cases were open at ${asAt}.`,
+    seoDescription: `Asylum and protection appeals averaged ${asylum.meanWeeksToClear} weeks to clear in ${coverage}. ${fmtInt(lastOpen.value)} tribunal cases were open at ${asAt}.`,
     figure: `${asylum.meanWeeksToClear} weeks`,
     figureLabel: `average time to clear an asylum appeal, ${coverage}`,
     answer:

@@ -530,7 +530,7 @@ for (const row of timelinessCaseTypeRows.slice(caseTypeTimelinessStart + 1, case
 // are the only thing establishing that the ODS parse is reading the right cells. MOJ moves
 // columns between editions, so they are deliberately release-specific and the transform
 // refuses to run when they stop matching.
-const ANCHORS_RECORDED_FOR = "Q1 2026/27";
+const ANCHORS_RECORDED_FOR = "Q2 2026/27";
 
 const reconciliationChecks = [];
 
@@ -538,17 +538,20 @@ function check(label, actual, expected) {
   reconciliationChecks.push({ label, actual, expected, ok: actual === expected });
 }
 
-// Read off FIA_1 to FIA_4, T_1 and T_2 of the April to June 2026 main tables, and checked
-// against the bulletin: receipts down 21% to 22,000, disposals up 30% to 17,000, open
-// caseload up 48% to 156,000. 2025/26 annual receipts were revised from 117,697 to 117,722.
-check(`receipts, ${latestPeriodLabel}`, findPoint(quarterly.receipts, latestPeriodLabel)?.value, 21762);
-check(`receipts, ${previousPeriodLabel}`, findPoint(quarterly.receipts, previousPeriodLabel)?.value, 27534);
-check(`disposals, ${latestPeriodLabel}`, findPoint(quarterly.disposals, latestPeriodLabel)?.value, 16786);
-check(`disposals, ${previousPeriodLabel}`, findPoint(quarterly.disposals, previousPeriodLabel)?.value, 12893);
-check(`open caseload, ${latestPeriodLabel}`, findPoint(quarterly.openCaseload, latestPeriodLabel)?.value, 155798);
-check(`open caseload, ${previousPeriodLabel}`, findPoint(quarterly.openCaseload, previousPeriodLabel)?.value, 105522);
-check(`allowed rate, ${latestPeriodLabel}`, findPoint(quarterly.allowedRatePct, latestPeriodLabel)?.value, 38);
-check(`allowed rate, ${previousPeriodLabel}`, findPoint(quarterly.allowedRatePct, previousPeriodLabel)?.value, 40);
+// Read off FIA_1 to FIA_4, T_1, T_2 and T_3 of the July to September 2026 main tables on
+// 10 December 2026, and checked against the bulletin: receipts down 34% to 20,000, disposals
+// up 33% to 20,000, open caseload up 28% to 154,000, mean time to clear 61 weeks, 9 longer.
+// 2025/26 and 2024/25 annual receipts unchanged from the April to June edition.
+check(`receipts, ${latestPeriodLabel}`, findPoint(quarterly.receipts, latestPeriodLabel)?.value, 19877);
+check(`receipts, ${previousPeriodLabel}`, findPoint(quarterly.receipts, previousPeriodLabel)?.value, 30309);
+check(`disposals, ${latestPeriodLabel}`, findPoint(quarterly.disposals, latestPeriodLabel)?.value, 19659);
+check(`disposals, ${previousPeriodLabel}`, findPoint(quarterly.disposals, previousPeriodLabel)?.value, 14756);
+check(`open caseload, ${latestPeriodLabel}`, findPoint(quarterly.openCaseload, latestPeriodLabel)?.value, 154366);
+check(`open caseload, ${previousPeriodLabel}`, findPoint(quarterly.openCaseload, previousPeriodLabel)?.value, 121015);
+// FIA_3 shows 37%; the cell holds 0.36599 (MOJ stores this quarter unrounded, the year-ago
+// quarter as 0.38), and the site keeps the cell to one decimal, as for the older quarters.
+check(`allowed rate, ${latestPeriodLabel}`, findPoint(quarterly.allowedRatePct, latestPeriodLabel)?.value, 36.6);
+check(`allowed rate, ${previousPeriodLabel}`, findPoint(quarterly.allowedRatePct, previousPeriodLabel)?.value, 38);
 check(`annual receipts, ${latestAnnualLabel}`, findPoint(annual.receipts, latestAnnualLabel)?.value, 117722);
 check(`annual receipts, ${previousAnnualLabel}`, findPoint(annual.receipts, previousAnnualLabel)?.value, 79074);
 // A quarter must never be read as a year. This is what the unrecognised "Q4ʳ" marker did.
@@ -562,14 +565,14 @@ const asylumProtection = caseTypeSeries.find((entry) => entry.id === "asylum_pro
 check(
   `asylum and protection open caseload, ${latestPeriodLabel}`,
   findPoint(asylumProtection.openCaseload, latestPeriodLabel)?.value,
-  90341
+  89273
 );
 check(
   `asylum and protection open caseload, ${previousPeriodLabel}`,
   findPoint(asylumProtection.openCaseload, previousPeriodLabel)?.value,
-  59925
+  69670
 );
-check(`mean weeks to clear, ${latestQuarterCoverage}`, quarterlyTimeliness.latestMeanWeeks, 65);
+check(`mean weeks to clear, ${latestQuarterCoverage}`, quarterlyTimeliness.latestMeanWeeks, 61);
 check(`mean weeks to clear, ${latestAnnualLabel}`, annualTimeliness.latestMeanWeeks, 56);
 check(`mean weeks to clear, ${previousAnnualLabel}`, annualTimeliness.previousMeanWeeks, 47);
 for (const caseType of CASE_TYPES) {
@@ -580,6 +583,7 @@ for (const caseType of CASE_TYPES) {
   );
 }
 check(`mean weeks to clear, ${previousQuarterCoverage}`, quarterlyTimeliness.previousMeanWeeks, 52);
+// 52 is unchanged on purpose: it is now July to September 2025, which T_2 also gives as 52.
 
 // Independent cross-check of the ODS parse against the published national CSV, which also
 // carries the per-quarter revision status.

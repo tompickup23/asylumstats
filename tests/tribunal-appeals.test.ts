@@ -83,7 +83,9 @@ describe("MOJ tribunal appeals mart", () => {
         expect(block[key]).toBeGreaterThanOrEqual(0);
         expect(block[key]).toBe(point.value);
       }
-      expect(block.change).toBe(block.latest - block.previous);
+      // The transform rounds every change to one decimal (deltaBlock), which matters once a
+      // rate is held to one decimal: 36.6 - 38 is -1.3999999999999986 in floating point.
+      expect(block.change).toBe(Number((block.latest - block.previous).toFixed(1)));
     };
     for (const [key, series] of Object.entries(tribunal.series)) {
       checkBlock(tribunal.headline[key], series as any[], tribunal.latestPeriodLabel, tribunal.previousPeriodLabel);
@@ -110,7 +112,7 @@ describe("MOJ tribunal appeals mart", () => {
           expect(caseType[key][side]).toBe(point.value);
           if (key === "allowedRatePct") expect(point.value).toBeLessThanOrEqual(100);
         }
-        expect(caseType[key].change).toBe(caseType[key].latest - caseType[key].previous);
+        expect(caseType[key].change).toBe(Number((caseType[key].latest - caseType[key].previous).toFixed(1)));
       }
     }
   });

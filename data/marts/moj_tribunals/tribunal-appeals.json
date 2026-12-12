@@ -1,54 +1,54 @@
 {
-  "generatedAt": "2026-12-07T21:35:50.727Z",
+  "generatedAt": "2026-12-10T13:57:55.184Z",
   "datasetId": "moj_tribunals",
   "chamberLabel": "First-tier Tribunal, Immigration and Asylum Chamber",
   "chamberShortLabel": "FtTIAC",
   "release": {
-    "title": "Tribunal Statistics Quarterly: April to June 2026",
-    "periodLabel": "Q1 2026/27",
-    "periodCoverage": "April to June 2026",
-    "publishedDate": "2026-09-10",
-    "nextEditionDate": "2026-12-10",
-    "nextEditionCoverage": "July to September 2026"
+    "title": "Tribunal Statistics Quarterly: July to September 2026",
+    "periodLabel": "Q2 2026/27",
+    "periodCoverage": "July to September 2026",
+    "publishedDate": "2026-12-10",
+    "nextEditionDate": "2027-03-11",
+    "nextEditionCoverage": "October to December 2026"
   },
   "periodBasis": "financial_year_quarter",
-  "periodBasisNote": "MOJ publishes tribunal statistics on financial-year quarters, so Q1 2026/27 covers April to June 2026. The Home Office claims, decisions, backlog, support and returns series elsewhere on this site use calendar quarters. The two bases are not interchangeable and should not be plotted on a single axis.",
+  "periodBasisNote": "MOJ publishes tribunal statistics on financial-year quarters, so Q2 2026/27 covers July to September 2026. The Home Office claims, decisions, backlog, support and returns series elsewhere on this site use calendar quarters. The two bases are not interchangeable and should not be plotted on a single axis.",
   "continuityNote": "This series is not a like-for-like continuation of the Home Office asylum-appeals-lodged dataset that ended at 2023 Q1. It counts every appeal lodged with the First-tier Tribunal Immigration and Asylum Chamber, including human rights and EEA free movement cases, so the volumes are much larger than the old asylum-only figures. The two series should not be spliced into one continuous line.",
-  "provisionalNote": "Q1 2026/27 figures are provisional and subject to revision. MOJ marks Q4 2025/26 as revised in this edition. Earlier periods are final.",
-  "latestPeriodLabel": "Q1 2026/27",
-  "previousPeriodLabel": "Q1 2025/26",
+  "provisionalNote": "Q1 2026/27 and Q2 2026/27 figures are provisional and subject to revision. Earlier periods are final.",
+  "latestPeriodLabel": "Q2 2026/27",
+  "previousPeriodLabel": "Q2 2025/26",
   "latestAnnualLabel": "2025/26",
   "previousAnnualLabel": "2024/25",
   "headline": {
     "receipts": {
-      "latest": 21762,
-      "previous": 27534,
-      "change": -5772,
-      "changePct": -21
+      "latest": 19877,
+      "previous": 30309,
+      "change": -10432,
+      "changePct": -34.4
     },
     "disposals": {
-      "latest": 16786,
-      "previous": 12893,
-      "change": 3893,
-      "changePct": 30.2
+      "latest": 19659,
+      "previous": 14756,
+      "change": 4903,
+      "changePct": 33.2
     },
     "openCaseload": {
-      "latest": 155798,
-      "previous": 105522,
-      "change": 50276,
-      "changePct": 47.6
+      "latest": 154366,
+      "previous": 121015,
+      "change": 33351,
+      "changePct": 27.6
     },
     "determinedAtHearing": {
-      "latest": 7512,
-      "previous": 6478,
-      "change": 1034,
-      "changePct": 16
+      "latest": 7380,
+      "previous": 6120,
+      "change": 1260,
+      "changePct": 20.6
     },
     "allowedRatePct": {
-      "latest": 38,
-      "previous": 40,
-      "change": -2,
-      "changePct": -5
+      "latest": 36.6,
+      "previous": 38,
+      "change": -1.4,
+      "changePct": -3.7
     },
     "annualReceipts": {
       "latest": 117722,
@@ -66,22 +66,22 @@
   "latestBreakdown": [
     {
       "label": "Receipts",
-      "value": 21762,
+      "value": 19877,
       "metricId": "fttiac_receipts"
     },
     {
       "label": "Disposals",
-      "value": 16786,
+      "value": 19659,
       "metricId": "fttiac_disposals"
     },
     {
       "label": "Determined at hearing or on paper",
-      "value": 7512,
+      "value": 7380,
       "metricId": "fttiac_determined_at_hearing"
     },
     {
       "label": "Open caseload at quarter end",
-      "value": 155798,
+      "value": 154366,
       "metricId": "fttiac_open_caseload"
     }
   ],
@@ -90,30 +90,30 @@
       "id": "asylum_protection",
       "label": "Asylum, protection and revocation of protection",
       "sourceColumn": "Asylum/Protection/Revocation of Protection",
-      "meanWeeksToClear": 72,
+      "meanWeeksToClear": 71,
       "receipts": {
-        "latest": 11596,
-        "previous": 14574,
-        "change": -2978,
-        "changePct": -20.4
+        "latest": 8557,
+        "previous": 16485,
+        "change": -7928,
+        "changePct": -48.1
       },
       "disposals": {
-        "latest": 8709,
-        "previous": 6099,
-        "change": 2610,
-        "changePct": 42.8
+        "latest": 9590,
+        "previous": 7004,
+        "change": 2586,
+        "changePct": 36.9
       },
       "openCaseload": {
-        "latest": 90341,
-        "previous": 59925,
-        "change": 30416,
-        "changePct": 50.8
+        "latest": 89273,
+        "previous": 69670,
+        "change": 19603,
+        "changePct": 28.1
       },
       "allowedRatePct": {
-        "latest": 39,
-        "previous": 40,
-        "change": -1,
-        "changePct": -2.5
+        "latest": 37.8,
+        "previous": 39,
+        "change": -1.2,
+        "changePct": -3.1
       },
       "series": {
         "receipts": [
@@ -571,12 +571,18 @@
             "periodLabel": "Q4 2025/26",
             "periodEnd": "2026-03-31",
             "value": 14749,
-            "seriesStatus": "revised"
+            "seriesStatus": "final"
           },
           {
             "periodLabel": "Q1 2026/27",
             "periodEnd": "2026-06-30",
             "value": 11596,
+            "seriesStatus": "provisional"
+          },
+          {
+            "periodLabel": "Q2 2026/27",
+            "periodEnd": "2026-09-30",
+            "value": 8557,
             "seriesStatus": "provisional"
           }
         ],
@@ -1035,12 +1041,18 @@
             "periodLabel": "Q4 2025/26",
             "periodEnd": "2026-03-31",
             "value": 7789,
-            "seriesStatus": "revised"
+            "seriesStatus": "final"
           },
           {
             "periodLabel": "Q1 2026/27",
             "periodEnd": "2026-06-30",
             "value": 8709,
+            "seriesStatus": "provisional"
+          },
+          {
+            "periodLabel": "Q2 2026/27",
+            "periodEnd": "2026-09-30",
+            "value": 9590,
             "seriesStatus": "provisional"
           }
         ],
@@ -1313,6 +1325,12 @@
             "periodLabel": "Q1 2026/27",
             "periodEnd": "2026-06-30",
             "value": 90341,
+            "seriesStatus": "final"
+          },
+          {
+            "periodLabel": "Q2 2026/27",
+            "periodEnd": "2026-09-30",
+            "value": 89273,
             "seriesStatus": "final"
           }
         ],
@@ -1771,12 +1789,18 @@
             "periodLabel": "Q4 2025/26",
             "periodEnd": "2026-03-31",
             "value": 40,
-            "seriesStatus": "revised"
+            "seriesStatus": "final"
           },
           {
             "periodLabel": "Q1 2026/27",
             "periodEnd": "2026-06-30",
             "value": 39,
+            "seriesStatus": "provisional"
+          },
+          {
+            "periodLabel": "Q2 2026/27",
+            "periodEnd": "2026-09-30",
+            "value": 37.8,
             "seriesStatus": "provisional"
           }
         ]
@@ -1786,30 +1810,30 @@
       "id": "human_rights",
       "label": "Human rights",
       "sourceColumn": "Human Rights",
-      "meanWeeksToClear": 74,
+      "meanWeeksToClear": 72,
       "receipts": {
-        "latest": 3762,
-        "previous": 4956,
-        "change": -1194,
-        "changePct": -24.1
+        "latest": 3632,
+        "previous": 5264,
+        "change": -1632,
+        "changePct": -31
       },
       "disposals": {
-        "latest": 3013,
-        "previous": 3170,
-        "change": -157,
-        "changePct": -5
+        "latest": 3212,
+        "previous": 2978,
+        "change": 234,
+        "changePct": 7.9
       },
       "openCaseload": {
-        "latest": 31459,
-        "previous": 23887,
-        "change": 7572,
-        "changePct": 31.7
+        "latest": 31743,
+        "previous": 26158,
+        "change": 5585,
+        "changePct": 21.4
       },
       "allowedRatePct": {
-        "latest": 42,
-        "previous": 46,
-        "change": -4,
-        "changePct": -8.7
+        "latest": 39.7,
+        "previous": 45,
+        "change": -5.3,
+        "changePct": -11.8
       },
       "series": {
         "receipts": [
@@ -2081,12 +2105,18 @@
             "periodLabel": "Q4 2025/26",
             "periodEnd": "2026-03-31",
             "value": 4713,
-            "seriesStatus": "revised"
+            "seriesStatus": "final"
           },
           {
             "periodLabel": "Q1 2026/27",
             "periodEnd": "2026-06-30",
             "value": 3762,
+            "seriesStatus": "provisional"
+          },
+          {
+            "periodLabel": "Q2 2026/27",
+            "periodEnd": "2026-09-30",
+            "value": 3632,
             "seriesStatus": "provisional"
           }
         ],
@@ -2353,12 +2383,18 @@
             "periodLabel": "Q4 2025/26",
             "periodEnd": "2026-03-31",
             "value": 2879,
-            "seriesStatus": "revised"
+            "seriesStatus": "final"
           },
           {
             "periodLabel": "Q1 2026/27",
             "periodEnd": "2026-06-30",
             "value": 3013,
+            "seriesStatus": "provisional"
+          },
+          {
+            "periodLabel": "Q2 2026/27",
+            "periodEnd": "2026-09-30",
+            "value": 3212,
             "seriesStatus": "provisional"
           }
         ],
@@ -2632,6 +2668,12 @@
             "periodEnd": "2026-06-30",
             "value": 31459,
             "seriesStatus": "final"
+          },
+          {
+            "periodLabel": "Q2 2026/27",
+            "periodEnd": "2026-09-30",
+            "value": 31743,
+            "seriesStatus": "final"
           }
         ],
         "allowedRatePct": [
@@ -2897,12 +2939,18 @@
             "periodLabel": "Q4 2025/26",
             "periodEnd": "2026-03-31",
             "value": 44,
-            "seriesStatus": "revised"
+            "seriesStatus": "final"
           },
           {
             "periodLabel": "Q1 2026/27",
             "periodEnd": "2026-06-30",
             "value": 42,
+            "seriesStatus": "provisional"
+          },
+          {
+            "periodLabel": "Q2 2026/27",
+            "periodEnd": "2026-09-30",
+            "value": 39.7,
             "seriesStatus": "provisional"
           }
         ]
@@ -2912,30 +2960,30 @@
       "id": "eea_free_movement",
       "label": "EEA free movement",
       "sourceColumn": "EEA Free Movement",
-      "meanWeeksToClear": 48,
+      "meanWeeksToClear": 41,
       "receipts": {
-        "latest": 6328,
-        "previous": 7958,
-        "change": -1630,
-        "changePct": -20.5
+        "latest": 7614,
+        "previous": 8505,
+        "change": -891,
+        "changePct": -10.5
       },
       "disposals": {
-        "latest": 5015,
-        "previous": 3586,
-        "change": 1429,
-        "changePct": 39.8
+        "latest": 6803,
+        "previous": 4731,
+        "change": 2072,
+        "changePct": 43.8
       },
       "openCaseload": {
-        "latest": 33671,
-        "previous": 21433,
-        "change": 12238,
-        "changePct": 57.1
+        "latest": 33004,
+        "previous": 24892,
+        "change": 8112,
+        "changePct": 32.6
       },
       "allowedRatePct": {
-        "latest": 26,
-        "previous": 32,
-        "change": -6,
-        "changePct": -18.8
+        "latest": 24.6,
+        "previous": 29,
+        "change": -4.4,
+        "changePct": -15.2
       },
       "series": {
         "receipts": [
@@ -3207,12 +3255,18 @@
             "periodLabel": "Q4 2025/26",
             "periodEnd": "2026-03-31",
             "value": 8209,
-            "seriesStatus": "revised"
+            "seriesStatus": "final"
           },
           {
             "periodLabel": "Q1 2026/27",
             "periodEnd": "2026-06-30",
             "value": 6328,
+            "seriesStatus": "provisional"
+          },
+          {
+            "periodLabel": "Q2 2026/27",
+            "periodEnd": "2026-09-30",
+            "value": 7614,
             "seriesStatus": "provisional"
           }
         ],
@@ -3479,12 +3533,18 @@
             "periodLabel": "Q4 2025/26",
             "periodEnd": "2026-03-31",
             "value": 4579,
-            "seriesStatus": "revised"
+            "seriesStatus": "final"
           },
           {
             "periodLabel": "Q1 2026/27",
             "periodEnd": "2026-06-30",
             "value": 5015,
+            "seriesStatus": "provisional"
+          },
+          {
+            "periodLabel": "Q2 2026/27",
+            "periodEnd": "2026-09-30",
+            "value": 6803,
             "seriesStatus": "provisional"
           }
         ],
@@ -3758,6 +3818,12 @@
             "periodEnd": "2026-06-30",
             "value": 33671,
             "seriesStatus": "final"
+          },
+          {
+            "periodLabel": "Q2 2026/27",
+            "periodEnd": "2026-09-30",
+            "value": 33004,
+            "seriesStatus": "final"
           }
         ],
         "allowedRatePct": [
@@ -4023,12 +4089,18 @@
             "periodLabel": "Q4 2025/26",
             "periodEnd": "2026-03-31",
             "value": 30,
-            "seriesStatus": "revised"
+            "seriesStatus": "final"
           },
           {
             "periodLabel": "Q1 2026/27",
             "periodEnd": "2026-06-30",
             "value": 26,
+            "seriesStatus": "provisional"
+          },
+          {
+            "periodLabel": "Q2 2026/27",
+            "periodEnd": "2026-09-30",
+            "value": 24.6,
             "seriesStatus": "provisional"
           }
         ]
@@ -4037,10 +4109,10 @@
   ],
   "timeliness": {
     "quarterly": {
-      "basisLabel": "April to June 2026 against April to June 2025",
-      "latestMeanWeeks": 65,
+      "basisLabel": "July to September 2026 against July to September 2025",
+      "latestMeanWeeks": 61,
       "previousMeanWeeks": 52,
-      "changeWeeks": 13
+      "changeWeeks": 9
     },
     "annual": {
       "basisLabel": "2025/26 against 2024/25",
@@ -4051,11 +4123,6 @@
     "note": "Mean time from receipt to clearance. MOJ has withdrawn the quartile measures for First-tier Tribunal figures pending a review of how aggregate timeliness is derived from caseload data. Means are unaffected."
   },
   "revisionStatusByPeriod": [
-    {
-      "periodLabel": "Q2 2024/25",
-      "status": "final",
-      "publishedStatus": "final"
-    },
     {
       "periodLabel": "Q3 2024/25",
       "status": "final",
@@ -4083,11 +4150,16 @@
     },
     {
       "periodLabel": "Q4 2025/26",
-      "status": "revised",
-      "publishedStatus": "revised"
+      "status": "final",
+      "publishedStatus": "final"
     },
     {
       "periodLabel": "Q1 2026/27",
+      "status": "provisional",
+      "publishedStatus": "provisional"
+    },
+    {
+      "periodLabel": "Q2 2026/27",
       "status": "provisional",
       "publishedStatus": "provisional"
     }
@@ -4548,12 +4620,18 @@
         "periodLabel": "Q4 2025/26",
         "periodEnd": "2026-03-31",
         "value": 27714,
-        "seriesStatus": "revised"
+        "seriesStatus": "final"
       },
       {
         "periodLabel": "Q1 2026/27",
         "periodEnd": "2026-06-30",
         "value": 21762,
+        "seriesStatus": "provisional"
+      },
+      {
+        "periodLabel": "Q2 2026/27",
+        "periodEnd": "2026-09-30",
+        "value": 19877,
         "seriesStatus": "provisional"
       }
     ],
@@ -5012,12 +5090,18 @@
         "periodLabel": "Q4 2025/26",
         "periodEnd": "2026-03-31",
         "value": 15293,
-        "seriesStatus": "revised"
+        "seriesStatus": "final"
       },
       {
         "periodLabel": "Q1 2026/27",
         "periodEnd": "2026-06-30",
         "value": 16786,
+        "seriesStatus": "provisional"
+      },
+      {
+        "periodLabel": "Q2 2026/27",
+        "periodEnd": "2026-09-30",
+        "value": 19659,
         "seriesStatus": "provisional"
       }
     ],
@@ -5290,6 +5374,12 @@
         "periodLabel": "Q1 2026/27",
         "periodEnd": "2026-06-30",
         "value": 155798,
+        "seriesStatus": "final"
+      },
+      {
+        "periodLabel": "Q2 2026/27",
+        "periodEnd": "2026-09-30",
+        "value": 154366,
         "seriesStatus": "final"
       }
     ],
@@ -5748,12 +5838,18 @@
         "periodLabel": "Q4 2025/26",
         "periodEnd": "2026-03-31",
         "value": 6978,
-        "seriesStatus": "revised"
+        "seriesStatus": "final"
       },
       {
         "periodLabel": "Q1 2026/27",
         "periodEnd": "2026-06-30",
         "value": 7512,
+        "seriesStatus": "provisional"
+      },
+      {
+        "periodLabel": "Q2 2026/27",
+        "periodEnd": "2026-09-30",
+        "value": 7380,
         "seriesStatus": "provisional"
       }
     ],
@@ -6212,12 +6308,18 @@
         "periodLabel": "Q4 2025/26",
         "periodEnd": "2026-03-31",
         "value": 39,
-        "seriesStatus": "revised"
+        "seriesStatus": "final"
       },
       {
         "periodLabel": "Q1 2026/27",
         "periodEnd": "2026-06-30",
         "value": 38,
+        "seriesStatus": "provisional"
+      },
+      {
+        "periodLabel": "Q2 2026/27",
+        "periodEnd": "2026-09-30",
+        "value": 36.6,
         "seriesStatus": "provisional"
       }
     ]
@@ -6336,7 +6438,7 @@
         "periodLabel": "2025/26",
         "periodEnd": "2026-03-31",
         "value": 117722,
-        "seriesStatus": "revised"
+        "seriesStatus": "final"
       }
     ],
     "disposals": [
@@ -6452,28 +6554,28 @@
         "periodLabel": "2025/26",
         "periodEnd": "2026-03-31",
         "value": 56845,
-        "seriesStatus": "revised"
+        "seriesStatus": "final"
       }
     ]
   },
   "readingNotes": [
     "This series is not a like-for-like continuation of the Home Office asylum-appeals-lodged dataset that ended at 2023 Q1. It counts every appeal lodged with the First-tier Tribunal Immigration and Asylum Chamber, including human rights and EEA free movement cases, so the volumes are much larger than the old asylum-only figures. The two series should not be spliced into one continuous line.",
-    "MOJ publishes tribunal statistics on financial-year quarters, so Q1 2026/27 covers April to June 2026. The Home Office claims, decisions, backlog, support and returns series elsewhere on this site use calendar quarters. The two bases are not interchangeable and should not be plotted on a single axis.",
-    "Q1 2026/27 figures are provisional and subject to revision. MOJ marks Q4 2025/26 as revised in this edition. Earlier periods are final.",
+    "MOJ publishes tribunal statistics on financial-year quarters, so Q2 2026/27 covers July to September 2026. The Home Office claims, decisions, backlog, support and returns series elsewhere on this site use calendar quarters. The two bases are not interchangeable and should not be plotted on a single axis.",
+    "Q1 2026/27 and Q2 2026/27 figures are provisional and subject to revision. Earlier periods are final.",
     "Open caseload is a quarter-end snapshot taken at the point of data extraction, so it cannot be reconstructed by adding receipts and subtracting disposals across quarters.",
     "Disposals include appeals withdrawn, struck out or found invalid. The allowed rate is calculated only on the smaller group determined at a hearing or on paper."
   ],
   "sources": [
     {
       "source_id": "moj_tribunals",
-      "source_url": "https://www.gov.uk/government/statistics/tribunals-statistics-quarterly-april-to-june-2026",
-      "attachment_url": "https://assets.publishing.service.gov.uk/media/6aa18eb1c5796a7a179c658d/Tribunals_Statistics_Quarterly_Main_Tables_Q1_2026_27.ods",
+      "source_url": "https://www.gov.uk/government/statistics/tribunals-statistics-quarterly-july-to-september-2026",
+      "attachment_url": "https://assets.publishing.service.gov.uk/media/6b184009f24de84a79fc22fe/Tribunals_Statistics_Quarterly_Main_Tables_Q2_2026_27.ods",
       "methodology_url": "https://www.gov.uk/government/collections/tribunals-statistics",
-      "release_date": "2026-09-10"
+      "release_date": "2026-12-10"
     }
   ],
   "reconciliation": {
-    "checkedAt": "2026-12-07T21:35:50.727Z",
+    "checkedAt": "2026-12-10T13:57:55.184Z",
     "checkCount": 20,
     "allPassed": true
   }
