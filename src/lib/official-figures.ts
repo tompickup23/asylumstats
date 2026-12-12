@@ -11,7 +11,9 @@
  *   - the Home Office's £144 hotel figure, repeated undated in its 30 June 2026 press
  *     release, is the end of June 2025 cost, from a letter of 8 October 2025;
  *   - there is no official count of 160 hotels at the end of June 2026. "Less than 160"
- *     is dated 12 August 2026.
+ *     is dated 12 August 2026;
+ *   - "around 140" hotels, said on 19 November 2026, has no as-at date and comes only from
+ *     the Home Office and its ministers. No independent body has published a hotel count.
  *
  * Basis rule (see CLAUDE.md): these may be set beside the quarterly statistics with both
  * named, never summed with them or drawn as one series.
@@ -118,13 +120,47 @@ export const ASYLUM_DISPERSAL_GRANT = {
   licence: "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
 } satisfies OfficialFigure & Record<string, string | number>;
 
-/** Hotels in use: sites, not people. Mixed sources, so each carries its own. */
-export const HOTEL_SITE_COUNTS: Array<OfficialFigure & { qualifier: string }> = [
+/** A later statement of the same figure, kept so a reader can trace it. */
+export interface Restatement {
+  source: string;
+  url: string;
+  /** ISO date of the restatement. */
+  published: string;
+  /** The words used, verbatim. */
+  quote: string;
+}
+
+export interface HotelSiteCount extends OfficialFigure {
+  /** "over", "fewer than", "around" or empty, as the source words it. */
+  qualifier: string;
+  /** Who said it, as the explainer attributes it. */
+  saidBy: string;
+  /**
+   * True only where the source names the date the count applies to. Where it does not,
+   * `appliesTo` is the day the figure was said, and the explainer says so.
+   */
+  asAtGiven: boolean;
+  /** The source's own words for the figure, where read and recorded. */
+  quote?: string;
+  /**
+   * Later statements of the same figure. All from the Home Office or its ministers, so
+   * none of them is independent corroboration.
+   */
+  restatedBy?: Restatement[];
+}
+
+/**
+ * Hotels in use: sites, not people. The Home Office publishes no series of hotel counts,
+ * so each row is a separate statement with its own source, oldest first.
+ */
+export const HOTEL_SITE_COUNTS: HotelSiteCount[] = [
   {
     value: 400,
     qualifier: "over",
     label: "Hotels in use at the peak",
     appliesTo: "summer 2023",
+    saidBy: "the Government",
+    asAtGiven: true,
     source: "Government response to the Home Affairs Committee, HC 1642",
     url: "https://committees.parliament.uk/publications/51202/documents/284170/default/",
     published: "2026-01-22"
@@ -134,6 +170,8 @@ export const HOTEL_SITE_COUNTS: Array<OfficialFigure & { qualifier: string }> = 
     qualifier: "fewer than",
     label: "Hotels in use",
     appliesTo: "17 November 2025",
+    saidBy: "the Home Secretary",
+    asAtGiven: false,
     source: "Home Secretary, House of Commons, 17 November 2025",
     url: "https://hansard.parliament.uk/commons/2025-11-17/debates/527CB714-58DE-4B8E-8CFD-3C166FFE0D9D/ChannelCrossings",
     published: "2025-11-17"
@@ -143,6 +181,8 @@ export const HOTEL_SITE_COUNTS: Array<OfficialFigure & { qualifier: string }> = 
     qualifier: "",
     label: "Hotels in use",
     appliesTo: "5 January 2026",
+    saidBy: "the Government",
+    asAtGiven: true,
     source: "Government response to the Home Affairs Committee, HC 1642",
     url: "https://committees.parliament.uk/publications/51202/documents/284170/default/",
     published: "2026-01-22"
@@ -152,14 +192,66 @@ export const HOTEL_SITE_COUNTS: Array<OfficialFigure & { qualifier: string }> = 
     qualifier: "fewer than",
     label: "Hotels in use",
     appliesTo: "12 August 2026",
+    saidBy: "the Home Office",
+    asAtGiven: false,
+    quote: "meaning less than 160 now remain in use",
     source: "Home Office, 13 asylum hotels exited and returned to local communities",
     url: "https://www.gov.uk/government/news/13-asylum-hotels-exited-and-returned-to-local-communities",
-    published: "2026-08-12"
+    published: "2026-08-12",
+    restatedBy: [
+      {
+        source: "Anna Turley MP, House of Commons, 16 November 2026",
+        url: "https://hansard.parliament.uk/commons/2026-11-16/debates/481B46BC-52A2-4A98-B45D-A1F3C527BBFB/MODBicesterAsylumAccommodation",
+        published: "2026-11-16",
+        quote: "fewer than 160 hotels in operation today"
+      }
+    ]
+  },
+  {
+    value: 140,
+    qualifier: "around",
+    label: "Hotels in use",
+    appliesTo: "19 November 2026",
+    saidBy: "the Home Office",
+    asAtGiven: false,
+    quote: "a total of 52 hotels have closed so far this year, leaving around 140 open",
+    source: "Home Office, More asylum hotels closed as reforms ease pressure on communities",
+    url: "https://www.gov.uk/government/news/more-asylum-hotels-closed-as-reforms-ease-pressure-on-communities",
+    published: "2026-11-19",
+    restatedBy: [
+      {
+        source: "Home Office, How the government has gripped the migration system in 6 charts",
+        url: "https://www.gov.uk/government/news/how-the-government-has-gripped-the-migration-system-in-6-charts",
+        published: "2026-11-26",
+        quote: "closed around 70 asylum hotels, leaving around 140 in use"
+      },
+      {
+        source: "Anna Turley MP, oral answer, House of Commons, 7 December 2026",
+        url: "https://hansard.parliament.uk/commons/2026-12-07/debates/3DADFA47-8B67-4A62-9C26-A893DD4910EB/AsylumHotels",
+        published: "2026-12-07",
+        quote: "around 140 hotels are still in use"
+      },
+      {
+        source: "Anna Turley MP, written answer UIN 49570, 11 December 2026",
+        url: "https://questions-statements.parliament.uk/written-questions/detail/2026-12-03/49570",
+        published: "2026-12-11",
+        quote: "In total, there are around 140 hotels in use."
+      }
+    ]
   }
 ];
 
 /** Hotels closed in 2026, by the month the Home Office announced the exits. */
-export const HOTEL_EXITS_2026 = { april: 11, june: 20, august: 13 };
+export const HOTEL_EXITS_2026 = { april: 11, june: 20, august: 13, november: 8 };
+
+/** The Home Office's own running total of 2026 closures, to check the months against. */
+export const HOTEL_EXITS_2026_STATED = {
+  value: 52,
+  quote: "a total of 52 hotels have closed so far this year",
+  source: "Home Office, More asylum hotels closed as reforms ease pressure on communities",
+  url: "https://www.gov.uk/government/news/more-asylum-hotels-closed-as-reforms-ease-pressure-on-communities",
+  published: "2026-11-19"
+};
 
 /** Large sites. Occupancy is from the year ending June 2026 statistics release. */
 export const LARGE_SITES = {
