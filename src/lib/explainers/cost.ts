@@ -126,6 +126,10 @@ function hotelsInUse(): Explainer {
   const latestClause = latestCount.asAtGiven
     ? `${latestLabel} hotels were housing asylum seekers on ${latestCount.appliesTo}, according to ${latestCount.saidBy}`
     : `${latestLabel} hotels were housing asylum seekers, ${latestCount.saidBy} said on ${latestSaid}, without giving the date the count applies to`;
+  // Where the first statement was undated and a later one supplied the date, say which.
+  const datedNote = latestCount.asAtSource
+    ? ` That statement gave no date; a written answer of ${formatLongDate(latestCount.asAtSource.published)} said the count was as of ${latestCount.appliesTo}.`
+    : "";
   const restated = latestCount.restatedBy ?? [];
   const listDates = (dates: string[]) =>
     dates.length > 1 ? `${dates.slice(0, -1).join(", ")} and ${dates.at(-1)}` : dates.join("");
@@ -188,7 +192,7 @@ function hotelsInUse(): Explainer {
     },
     basis: [
       "The Home Office does not publish a regular count of hotels. The site counts here come from ministers' statements, a response to the Home Affairs Committee and Home Office press releases, each on its own date, so they show the direction rather than a smooth series.",
-      `The latest, ${label(latestCount)}, is what ${latestCount.saidBy} said on ${latestSaid}.${latestCount.asAtGiven ? "" : " It gave no date the count applies to."}${restatedNote} No independent body, such as the National Audit Office or a select committee, has published its own count of hotels, so the figure rests on the Home Office's word.`,
+      `The latest, ${label(latestCount)}, is what ${latestCount.saidBy} said on ${latestSaid}.${latestCount.asAtGiven ? "" : " It gave no date the count applies to."}${datedNote}${restatedNote} No independent body, such as the National Audit Office or a select committee, has published its own count of hotels, so the figure rests on the Home Office's word.`,
       "The number of people in hotels is published every quarter, and is the more reliable measure of how much the system depends on them. The Home Office does not publish which hotels it uses."
     ],
     questions: [

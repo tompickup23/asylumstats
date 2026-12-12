@@ -12,8 +12,9 @@
  *     release, is the end of June 2025 cost, from a letter of 8 October 2025;
  *   - there is no official count of 160 hotels at the end of June 2026. "Less than 160"
  *     is dated 12 August 2026;
- *   - "around 140" hotels, said on 19 November 2026, has no as-at date and comes only from
- *     the Home Office and its ministers. No independent body has published a hotel count.
+ *   - "around 140" hotels was said on 19 November 2026 without a date; a written answer
+ *     of 23 November (UIN 41698) dated it to 19 November. It comes only from the Home
+ *     Office and its ministers. No independent body has published a hotel count.
  *
  * Basis rule (see CLAUDE.md): these may be set beside the quarterly statistics with both
  * named, never summed with them or drawn as one series.
@@ -136,10 +137,16 @@ export interface HotelSiteCount extends OfficialFigure {
   /** Who said it, as the explainer attributes it. */
   saidBy: string;
   /**
-   * True only where the source names the date the count applies to. Where it does not,
-   * `appliesTo` is the day the figure was said, and the explainer says so.
+   * True only where the source, or a later statement recorded in `asAtSource`, names the
+   * date the count applies to. Where neither does, `appliesTo` is the day the figure was
+   * said, and the explainer says so.
    */
   asAtGiven: boolean;
+  /**
+   * The later statement that dated the count, where the original source did not. It is
+   * also listed in `restatedBy`, so the explainer links it.
+   */
+  asAtSource?: Restatement;
   /** The source's own words for the figure, where read and recorded. */
   quote?: string;
   /**
@@ -153,6 +160,18 @@ export interface HotelSiteCount extends OfficialFigure {
  * Hotels in use: sites, not people. The Home Office publishes no series of hotel counts,
  * so each row is a separate statement with its own source, oldest first.
  */
+/**
+ * The news story of 19 November 2026 gave "around 140" with no date. This written answer,
+ * four days later, dated it. Read from the Parliament written questions API on
+ * 12 December 2026.
+ */
+const HOTELS_140_DATED: Restatement = {
+  source: "Home Office, written answer UIN 41698, answered 23 November 2026",
+  url: "https://questions-statements.parliament.uk/written-questions/detail/2026-11-10/41698",
+  published: "2026-11-23",
+  quote: "As of the 19 November, there are around 140 hotels in use."
+};
+
 export const HOTEL_SITE_COUNTS: HotelSiteCount[] = [
   {
     value: 400,
@@ -213,12 +232,14 @@ export const HOTEL_SITE_COUNTS: HotelSiteCount[] = [
     label: "Hotels in use",
     appliesTo: "19 November 2026",
     saidBy: "the Home Office",
-    asAtGiven: false,
+    asAtGiven: true,
+    asAtSource: HOTELS_140_DATED,
     quote: "a total of 52 hotels have closed so far this year, leaving around 140 open",
     source: "Home Office, More asylum hotels closed as reforms ease pressure on communities",
     url: "https://www.gov.uk/government/news/more-asylum-hotels-closed-as-reforms-ease-pressure-on-communities",
     published: "2026-11-19",
     restatedBy: [
+      HOTELS_140_DATED,
       {
         source: "Home Office, How the government has gripped the migration system in 6 charts",
         url: "https://www.gov.uk/government/news/how-the-government-has-gripped-the-migration-system-in-6-charts",

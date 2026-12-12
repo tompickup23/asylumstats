@@ -34,6 +34,17 @@ describe("hotel site counts", () => {
     }
   });
 
+  it("claim an as-at date only where a recorded statement gives one", () => {
+    for (const row of HOTEL_SITE_COUNTS) {
+      if (!row.asAtSource) continue;
+      expect(row.asAtGiven, row.appliesTo).toBe(true);
+      expect(row.asAtSource.quote, row.appliesTo).toMatch(/\bas (of|at)\b/i);
+      expect(row.asAtSource.quote).toContain(String(row.value));
+      expect(row.asAtSource.published >= row.published).toBe(true);
+      expect(row.restatedBy ?? [], "the dating statement is also linked").toContain(row.asAtSource);
+    }
+  });
+
   it("run oldest statement first, so the last one is the latest", () => {
     const dates = HOTEL_SITE_COUNTS.map((row) => row.published);
     // The peak and January counts share a source published after the November 2025 statement,
@@ -70,6 +81,14 @@ describe("hotels explainer", () => {
       expect(explainer.seoDescription).toMatch(/no as-at date/);
       expect(explainer.basis.join(" ")).toMatch(/no date the count applies to/);
     }
+  });
+
+  it("says where the as-at date came from when the first statement had none", () => {
+    if (!latest.asAtSource) return;
+    const basis = explainer.basis.join(" ");
+    expect(basis).toContain(formatLongDate(latest.asAtSource.published));
+    expect(basis).toMatch(/gave no date/);
+    expect(explainer.sources.map((source) => source.url)).toContain(latest.asAtSource.url);
   });
 
   it("says plainly that no independent count exists", () => {
