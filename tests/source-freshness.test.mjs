@@ -66,20 +66,34 @@ describe("source freshness manifests", () => {
 
 describe("housing release calendar", () => {
   const housing = manifests.mhclg_homelessness;
-  it("records the publisher and access date for the next edition", () => {
-    expect(new URL(housing.nextEditionSource).hostname).toBe("www.gov.uk");
-    expect(housing.nextEditionSource).toContain("/statistics/announcements/");
-    expect(housing.nextEditionCheckedAt <= housing.nextEdition).toBe(true);
+  // Between an edition landing and MHCLG announcing the next one there is no date to
+  // record (docs/release-day.md section 3): the manifest then says so, and the fallback
+  // age limit decides when the source is overdue. Both states are shape-checked.
+  const announced = Boolean(housing.nextEdition);
+
+  it("records the publisher and access date for the next edition, or says none is announced", () => {
+    expect(housing.nextEditionCheckedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(housing.coverageEnd).toBe(housing.files.find((file) => file.releaseId === "hclic").stockDate);
+    if (announced) {
+      expect(new URL(housing.nextEditionSource).hostname).toBe("www.gov.uk");
+      expect(housing.nextEditionSource).toContain("/statistics/announcements/");
+      expect(housing.nextEditionCheckedAt <= housing.nextEdition).toBe(true);
+    } else {
+      expect(housing.nextEditionSource).toBeUndefined();
+      expect(housing.nextEditionStatus).toMatch(/^Not announced/);
+      expect(housing.maxAgeDays).toBeGreaterThan(0);
+    }
   });
 
-  it("uses the announced release and still reports an overdue edition afterwards", () => {
+  it("uses the announced release, or the age limit, and reports an overdue edition afterwards", () => {
     const audit = (day) => spawnSync(process.execPath, ["scripts/audit/source-freshness.mjs", day], { encoding: "utf8" });
     const current = audit(housing.nextEditionCheckedAt);
     expect(current.status).toBe(0);
     expect(current.stdout).toMatch(/mhclg_homelessness\s+current/);
-    const tomorrow = new Date(Date.parse(housing.nextEdition) + 86400000).toISOString().slice(0, 10);
-    expect(audit(tomorrow).stdout).toMatch(/mhclg_homelessness\s+OVERDUE/);
+    const after = announced
+      ? Date.parse(housing.nextEdition) + 86400000
+      : Date.parse(housing.coverageEnd) + (housing.maxAgeDays + 1) * 86400000;
+    expect(audit(new Date(after).toISOString().slice(0, 10)).stdout).toMatch(/mhclg_homelessness\s+OVERDUE/);
   });
 
   it("passes the strict gate with the confirmed calendar and fails when that edition is overdue", () => {

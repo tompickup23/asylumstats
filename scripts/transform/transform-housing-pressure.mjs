@@ -33,8 +33,27 @@ const fileFor = (id) => {
   const bytes = readFileSync(resolve(RAW_DIR, entry.file));
   const sha256 = createHash("sha256").update(bytes).digest("hex");
   if (sha256 !== entry.sha256) throw new Error(`${entry.file}: sha256 ${sha256} does not match the manifest`);
-  return { entry, workbook: XLSX.read(bytes, { type: "buffer" }) };
+  return { entry, workbook: XLSX.read(withoutErrorCells(bytes, entry.file), { type: "buffer" }) };
 };
+
+/**
+ * SheetJS throws "Unsupported value type error" on any ODS cell typed as a spreadsheet
+ * error, on any sheet. The April to June 2026 H-CLIC workbook has four (#N/A formulas on
+ * its interactive Assessments_Dropdown sheet, which this transform never reads). Retype
+ * them as text in memory, after the hash check, so the banked bytes stay as published.
+ * A retyped cell keeps its "#N/A" text, so if one ever lands on a cell read below,
+ * read() throws on the unexpected value rather than publishing it.
+ */
+function withoutErrorCells(bytes, file) {
+  if (!file.endsWith(".ods")) return bytes;
+  const zip = XLSX.CFB.read(bytes, { type: "buffer" });
+  const content = XLSX.CFB.find(zip, "content.xml");
+  const xml = Buffer.from(content.content).toString("utf8");
+  const errorType = 'office:value-type="error"';
+  if (!xml.includes(errorType)) return bytes;
+  content.content = Buffer.from(xml.replaceAll(errorType, 'office:value-type="string"'), "utf8");
+  return XLSX.CFB.write(zip, { type: "buffer", fileType: "zip" });
+}
 
 const STATUS = { "[c]": "suppressed", "[x]": "not_submitted", "[z]": "not_applicable", "[n]": "not_applicable", M: "not_submitted" };
 
@@ -69,9 +88,21 @@ const hclic = fileFor("hclic");
 const rough = fileFor("rough_sleeping");
 const ro4 = fileFor("ro4");
 
+// From April to June 2026 MHCLG split A2P and A2R into a _TOTAL sheet plus one sheet per
+// tenure; the totals and the asylum reason column are on the _TOTAL sheets. Earlier
+// editions have the single sheets. Whichever exists is read; a workbook with neither fails.
+const sheetOf = (workbook, names) => {
+  const name = names.find((candidate) => workbook.Sheets[candidate]);
+  if (!name) throw new Error(`H-CLIC workbook has none of ${names.join(", ")}`);
+  return name;
+};
 const ta1 = table(hclic.workbook, "TA1", 5, 0);
-const a2p = table(hclic.workbook, "A2P", 5, 0);
-const a2r = table(hclic.workbook, "A2R", 5, 0);
+const a2p = table(hclic.workbook, sheetOf(hclic.workbook, ["A2P_TOTAL", "A2P"]), 5, 0);
+const a2r = table(hclic.workbook, sheetOf(hclic.workbook, ["A2R_TOTAL", "A2R"]), 5, 0);
+// The asylum reason was retitled in April to June 2026 with no change of definition noted
+// in the workbook's Notes or Definitions sheets.
+const ASYLUM_REASON =
+  /^Required to leave accommodation (provided by Home Office as asylum support|following end of Home Office asylum support)$/;
 const rs = table(rough.workbook, "Table_1_Total", 4, 0);
 const ro = table(ro4.workbook, "RO4_LA_Data_202526", 6, 1);
 
@@ -80,9 +111,9 @@ const COLS = {
   taWithChildren: ta1.col(/^Households in TA with children Total$/),
   taChildren: ta1.col(/^Children in TA Total$/),
   preventionTotal: a2p.col(/^Owed a prevention duty Total$/),
-  preventionAsylum: a2p.col(/^Required to leave accommodation provided by Home Office as asylum support$/),
+  preventionAsylum: a2p.col(ASYLUM_REASON),
   reliefTotal: a2r.col(/^Owed a relief duty Total$/),
-  reliefAsylum: a2r.col(/^Required to leave accommodation provided by Home Office as asylum support$/),
+  reliefAsylum: a2r.col(ASYLUM_REASON),
   roughSleeping: rs.col(/^2025$/),
   homelessnessNet: ro.col(/^TOTAL HOMELESSNESS - Net Current Expenditure \(C7 = C3 - C6\)$/)
 };

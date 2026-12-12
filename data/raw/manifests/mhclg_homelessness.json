@@ -7,25 +7,25 @@
   "bank": "gov.uk",
   "areaTier": "local authority (England)",
   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "coverageEnd": "2026-03-31",
+  "coverageEnd": "2026-06-30",
   "maxAgeDays": 200,
   "fileCount": 3,
-  "totalBytes": 1921394,
+  "totalBytes": 2160641,
   "files": [
     {
-      "file": "Statutory_Homelessness_Detailed_Local_Authority_Data_202603.ods",
+      "file": "StatutoryHomelessness_Apr-Jun2026_DetailedLocalAuthorityData_202606.ods",
       "releaseId": "hclic",
-      "label": "Statutory homelessness: detailed local authority-level tables, January to March 2026",
-      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6a82ee2c92ec93e1e0329a7f/Statutory_Homelessness_Detailed_Local_Authority_Data_202603.ods",
-      "landing": "https://www.gov.uk/government/statistics/statutory-homelessness-in-england-january-to-march-2026",
-      "released": "2026-08-13",
-      "period": "January to March 2026; temporary accommodation at 31 March 2026",
+      "label": "Statutory homelessness: detailed local authority-level tables, April to June 2026",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6b05a39cd2f0c0b2b3138ef4/StatutoryHomelessness_Apr-Jun2026_DetailedLocalAuthorityData_202606.ods",
+      "landing": "https://www.gov.uk/government/statistics/statutory-homelessness-in-england-april-to-june-2026",
+      "released": "2026-11-26",
+      "period": "April to June 2026; temporary accommodation at 30 June 2026",
       "statisticsStatus": "accredited official statistics, provisional",
-      "retrieved": "2026-10-25",
-      "sizeBytes": 1180681,
-      "sha256": "f77eebd761455169626dc04c70f45177b11704999a6094384b59f37fa56d1881",
-      "periodLabel": "January to March 2026",
-      "stockDate": "2026-03-31"
+      "retrieved": "2026-12-10",
+      "sizeBytes": 1419928,
+      "sha256": "fa9157c89bbcc91785ee7187af5ad3fbff56ba9bf6e9ea5cf5b5e1dbdb79a22d",
+      "periodLabel": "April to June 2026",
+      "stockDate": "2026-06-30"
     },
     {
       "file": "Rough_sleeping_snapshot_in_England__autumn_2025.ods",
@@ -56,12 +56,9 @@
       "periodLabel": "2025 to 2026"
     }
   ],
-  "nextEdition": "2026-11-26",
-  "nextEditionSource": "https://www.gov.uk/government/statistics/announcements/statutory-homelessness-in-england-april-to-june-2026",
-  "nextEditionCheckedAt": "2026-11-02",
-  "nextEditionNote": "MHCLG confirms the April to June 2026 release for 26 November 2026 at 09:30. The official tables page still lists January to March 2026 as the latest detailed local authority edition. Coverage remains 31 March 2026; the release calendar takes precedence over the fallback age limit.",
+  "nextEditionCheckedAt": "2026-12-10",
   "releaseDay": {
-    "checkedAt": "2026-11-04T00:03:33Z",
+    "checkedAt": "2026-12-10T03:40:00Z",
     "checkedVia": "GOV.UK Content API, https://www.gov.uk/api/content/<page path>, one read per page on 4 November 2026",
     "note": "Read once so that release day is a fetch, not a search: scripts/fetch/fetch-housing-release.mjs asks tablesPage for attachmentTitle and stops if it is not there. Titles, states and dates below are GOV.UK's own fields as read. publicationPage and attachmentTitle for April to June 2026 do not exist yet and were not fetched; each says what it is based on.",
     "collection": {
@@ -71,24 +68,23 @@
     "sources": [
       {
         "releaseId": "hclic",
-        "title": "Statutory homelessness in England: April to June 2026",
-        "announcement": "https://www.gov.uk/government/statistics/announcements/statutory-homelessness-in-england-april-to-june-2026",
-        "statedDate": "26 November 2026 9:30am",
-        "state": "confirmed",
-        "releaseTimestamp": "2026-11-26T09:30:00.000+00:00",
-        "publicationPage": "https://www.gov.uk/government/statistics/statutory-homelessness-in-england-april-to-june-2026",
-        "publicationPageBasis": "Not yet published. The announcement's path without /announcements: the January to March 2026 announcement redirects to /government/statistics/statutory-homelessness-in-england-january-to-march-2026 (read 4 November 2026).",
+        "title": "Statutory homelessness in England: July to September 2026",
+        "announcement": null,
+        "statedDate": null,
+        "state": "not announced",
+        "releaseTimestamp": null,
+        "publicationPage": "https://www.gov.uk/government/statistics/statutory-homelessness-in-england-july-to-september-2026",
+        "publicationPageBasis": "Not yet announced on 10 December 2026. The pattern of the April to June 2026 release page, which is live at /government/statistics/statutory-homelessness-in-england-april-to-june-2026.",
         "tablesPage": "https://www.gov.uk/government/statistical-data-sets/live-tables-on-homelessness",
         "tablesPageTitle": "Tables on homelessness",
-        "attachmentTitle": "Detailed local authority level tables: April to June 2026",
-        "attachmentTitleBasis": "The held edition is attached to both its release page and Tables on homelessness as \"Detailed local authority level tables: January to March 2026\" (read 4 November 2026). The fetch stops if the April to June title differs.",
+        "attachmentTitle": "Detailed local authority level tables: July to September 2026",
+        "attachmentTitleBasis": "The April to June 2026 edition is attached to Tables on homelessness as \"Detailed local authority level tables: April to June 2026\" (fetched 10 December 2026). The fetch stops if the July to September title differs.",
         "heldEditionAttachments": {
-          "releasePage": "https://assets.publishing.service.gov.uk/media/6a82ee2c92ec93e1e0329a7f/Statutory_Homelessness_Detailed_Local_Authority_Data_202603.ods",
-          "tablesPage": "https://assets.publishing.service.gov.uk/media/6a82eeb83bd75b81e2329a7a/Statutory_Homelessness_Detailed_Local_Authority_Data_202603.ods"
+          "tablesPage": "https://assets.publishing.service.gov.uk/media/6b05a39cd2f0c0b2b3138ef4/StatutoryHomelessness_Apr-Jun2026_DetailedLocalAuthorityData_202606.ods"
         },
-        "period": "April to June 2026; temporary accommodation at 30 June 2026",
-        "periodLabel": "April to June 2026",
-        "stockDate": "2026-06-30",
+        "period": "July to September 2026; temporary accommodation at 30 September 2026",
+        "periodLabel": "July to September 2026",
+        "stockDate": "2026-09-30",
         "onReleaseDay": "fetch"
       },
       {
@@ -115,5 +111,6 @@
         "onReleaseDay": "no change on 26 November 2026; check on 25 February 2027"
       }
     ]
-  }
+  },
+  "nextEditionStatus": "Not announced. On 10 December 2026 GOV.UK had no announcement for Statutory homelessness in England: July to September 2026 (the announcement path returned 404). No date is set; coverage ends 30 June 2026 and maxAgeDays 200 makes it overdue from 17 January 2027."
 }

@@ -15,9 +15,16 @@ describe("housing release-day sources", () => {
     expect(releaseDay.checkedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
     for (const source of releaseDay.sources) {
       expect(source.title).toBeTruthy();
+      expect(["confirmed", "provisional", "not announced"]).toContain(source.state);
+      if (source.state === "not announced") {
+        // docs/release-day.md section 3: with no announcement, no date is written down.
+        expect(source.announcement).toBeNull();
+        expect(source.statedDate).toBeNull();
+        expect(source.releaseTimestamp).toBeNull();
+        continue;
+      }
       expect(source.announcement).toMatch(/^https:\/\/www\.gov\.uk\/government\/statistics\/announcements\//);
       expect(source.statedDate).toBeTruthy();
-      expect(["confirmed", "provisional"]).toContain(source.state);
       expect(Number.isFinite(Date.parse(source.releaseTimestamp))).toBe(true);
     }
   });
