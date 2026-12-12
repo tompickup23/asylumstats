@@ -33,7 +33,7 @@ function rfc822(date: string): string {
 }
 
 export const GET: APIRoute = async () => {
-  const findings = (await getCollection("findings")).filter((f) => !f.data.superseded_by);
+  const findings = (await getCollection("findings")).filter((f) => !f.data.superseded_by && !f.data.draft);
 
   const items = [
     ...findings.map((finding) => ({

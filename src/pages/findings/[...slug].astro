@@ -34,7 +34,8 @@ const relatedFindings = allFindings
     (f) =>
       f.data.category === finding.data.category &&
       f.id !== finding.id &&
-      !f.data.superseded_by
+      !f.data.superseded_by &&
+      !f.data.draft
   )
   .slice(0, 3);
 
@@ -74,7 +75,7 @@ const verdictLabel: Record<string, string> = {
   description={finding.data.seo_description ?? finding.data.summary}
   image={ogImage}
   canonicalOverride={replacementHref}
-  noIndex={finding.data.withdrawn}
+  noIndex={finding.data.withdrawn || finding.data.draft}
   structuredData={[breadcrumbListNode(crumbs, pageUrl), {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -97,6 +98,12 @@ const verdictLabel: Record<string, string> = {
         an earlier data release. The current version, on the latest figures, is
         <a href={replacementHref}>{replacement.data.headline}</a>. This page is kept so
         existing links to it still work.
+      </aside>
+    )}
+    {finding.data.draft && (
+      <aside class="superseded-note">
+        <strong>Draft.</strong> This finding has not yet been fact-checked for publication.
+        It is not listed on the site and is not offered to search engines.
       </aside>
     )}
 

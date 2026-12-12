@@ -64,6 +64,13 @@ const findings = defineCollection({
      * left out of the sitemap: a withdrawn result serves no searcher.
      */
     withdrawn: z.boolean().default(false),
+    /**
+     * Written and built, not yet published. The page is built at its URL so it can be
+     * fact-checked, but it is noindex and left out of /findings/, the homepage Latest
+     * strip, the sitemap, the search index, the feed and related links. The owner removes
+     * the flag once the figures have been fact-checked and a second implementation agrees.
+     */
+    draft: z.boolean().default(false),
         // SR integration
     sr_article_id: z.string().optional(),
     sr_published: z.boolean().default(false),

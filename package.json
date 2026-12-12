@@ -23,6 +23,8 @@
     "transform:comparisons": "node scripts/transform/transform-area-comparisons.mjs",
     "fetch:iod": "node scripts/fetch/fetch-iod.mjs",
     "transform:iod": "node scripts/transform/transform-iod.mjs",
+    "findings:comparisons": "node scripts/findings/comparison-findings.mjs",
+    "findings:comparisons:check": "node scripts/findings/comparison-findings.mjs --check",
     "ingest:iod": "npm run fetch:iod && npm run transform:iod && npm run transform:comparisons",
     "ingest:routes": "npm run fetch:routes && npm run transform:routes && npm run transform:regionalhistory",
     "fetch:tribunals": "node scripts/fetch/fetch-tribunals.mjs",

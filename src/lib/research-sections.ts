@@ -31,6 +31,7 @@ export interface ResearchItem {
     featured?: number;
     content_type: "finding" | "article" | "news";
     superseded_by?: string;
+    draft?: boolean;
   };
 }
 
@@ -49,7 +50,8 @@ const byDisplayDate = <T extends ResearchItem>(a: T, b: T) =>
   b.data.date.localeCompare(a.data.date);
 
 export function arrangeResearch<T extends ResearchItem>(items: T[]) {
-  const live = items.filter((item) => !item.data.superseded_by);
+  // Drafts are built at their URL for checking but are not promoted anywhere until published.
+  const live = items.filter((item) => !item.data.superseded_by && !item.data.draft);
   const latest = [...live].sort(byDisplayDate).slice(0, 3);
   const featured = live
     .filter((item) => item.data.featured !== undefined)
