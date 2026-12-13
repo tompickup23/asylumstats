@@ -1,0 +1,60 @@
+---
+/**
+ * The ten areas with the most people on asylum support, as bars from zero. It ranks a
+ * Home Office count (Reg_02), never a cost: the model withholds complete costs where
+ * accommodation is unpriced, so no cost is ranked here. The SVG uses percentage units
+ * rather than a viewBox, so its text stays at reading size on a phone instead of shrinking
+ * with the drawing. The table twin carries the same rows for screen readers.
+ */
+import { getAllAreaCosts, AREA_COST_SOURCES as sources, AREA_COST_DATES as dates, formatCostDate } from "../lib/area-cost";
+
+const top = getAllAreaCosts()
+  .sort((a, b) => b.counts.supported - a.counts.supported || a.areaName.localeCompare(b.areaName))
+  .slice(0, 10);
+const max = Math.max(...top.map((c) => c.counts.supported));
+// The longest bar takes 80% of the width, leaving room for its value label.
+const pct = (n: number) => ((n / max) * 80).toFixed(2);
+const row = 46;
+const height = top.length * row + 4;
+const count = (n: number) => n.toLocaleString("en-GB");
+---
+<figure class="cost-chart" aria-labelledby="cost-chart-title">
+  <h2 id="cost-chart-title">Where most people on support live</h2>
+  <p class="cost-chart-sub">People on asylum support, the ten local authorities with the most, at {formatCostDate(dates.count)}. A count of people, not a cost.</p>
+  <svg width="100%" height={height} role="img" aria-labelledby="cost-chart-title" aria-describedby="cost-chart-twin">
+    <line class="axis" x1="0" x2="0" y1="0" y2={height} />
+    {top.map((c, i) => {
+      const y = i * row;
+      return (
+        <g>
+          <title>{`${c.areaName}: ${count(c.counts.supported)} people on support`}</title>
+          <text class="name" x="6" y={y + 14}>{c.areaName}</text>
+          <rect class="bar" x="0" y={y + 20} width={`${pct(c.counts.supported)}%`} height="16" rx="3" />
+          <text class="value" x={`${pct(c.counts.supported)}%`} dx="6" y={y + 33}>{count(c.counts.supported)}</text>
+        </g>
+      );
+    })}
+  </svg>
+  <figcaption>Source: <a href={sources.counts.source_url}>Home Office, Immigration system statistics regional and local authority data, table Reg_02</a>, count at {formatCostDate(dates.count)}, published {formatCostDate(sources.counts.release_date)}.</figcaption>
+  <div class="sr-only"><table id="cost-chart-twin">
+    <caption>People on asylum support, ten local authorities with the most, {formatCostDate(dates.count)}</caption>
+    <thead><tr><th scope="col">Local authority</th><th scope="col">People on support</th></tr></thead>
+    <tbody>{top.map((c) => <tr><th scope="row">{c.areaName}</th><td>{count(c.counts.supported)}</td></tr>)}</tbody>
+  </table></div>
+</figure>
+<style>
+  .cost-chart { margin: 2.5rem 0 0; padding: 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); max-width: 46rem; }
+  .cost-chart h2 { margin: 0 0 .4rem; font-family: var(--font-display); font-size: clamp(1.35rem, 2.2vw, 1.7rem); line-height: 1.15; }
+  .cost-chart-sub { margin: 0 0 1rem; color: var(--text-muted); font-size: .92rem; }
+  svg { display: block; overflow: visible; font-variant-numeric: tabular-nums; }
+  .axis { stroke: var(--border-strong); stroke-width: 1; }
+  .bar { fill: var(--series-1); }
+  .name { fill: var(--text); font-size: 14px; }
+  .value { fill: var(--text); font-size: 13px; font-weight: 600; }
+  figcaption { margin-top: 1rem; font-size: .82rem; color: var(--text-muted); }
+  figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  /* A div wrapper, because a table ignores width: 1px and spills past the page edge. */
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .cost-chart { position: relative; }
+  @media (forced-colors: active) { .bar { fill: CanvasText; } .name, .value { fill: CanvasText; } }
+</style>
