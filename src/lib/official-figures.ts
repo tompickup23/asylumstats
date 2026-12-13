@@ -274,7 +274,11 @@ export const HOTEL_EXITS_2026_STATED = {
   published: "2026-11-19"
 };
 
-/** Large sites. Occupancy is from the year ending June 2026 statistics release. */
+/**
+ * Large sites. Occupancy is from the year ending June 2026 statistics release, and
+ * occupancyUrl is the source for these site figures only. The hotel population series
+ * links to its own release through asylumSupportReleaseUrl() in explainers/cost.ts.
+ */
 export const LARGE_SITES = {
   occupancyDate: "30 June 2026",
   occupancySource: "Home Office, immigration system statistics, year ending June 2026",

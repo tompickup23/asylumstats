@@ -18,17 +18,28 @@ import {
 } from "../official-figures";
 import type { Explainer } from "./types";
 
+/**
+ * The asylum support chapter (Asy_D09) of the quarterly release the series ends on.
+ * Derived from the data's own period end, so the link moves with each refresh.
+ */
+export function asylumSupportReleaseUrl(periodEnd: string | null): string {
+  const end = new Date(`${periodEnd}T00:00:00Z`);
+  if (!periodEnd || Number.isNaN(end.getTime())) throw new Error(`Explainer data: bad period end ${periodEnd}`);
+  const month = end.toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" }).toLowerCase();
+  return `https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-${month}-${end.getUTCFullYear()}/how-many-people-are-in-the-uk-asylum-system`;
+}
+
 function hotelPopulation() {
   const series = loadRouteDashboard().nationalSystemDynamics.stockSeries.hotelAccommodation;
   const last = series.at(-1);
   if (!last) throw new Error("Explainer data missing: hotel population series");
   const peak = series.reduce((max, point) => (point.value > max.value ? point : max));
-  return { series, last, peak };
+  return { series, last, peak, sourceUrl: asylumSupportReleaseUrl(last.periodEnd) };
 }
 
 function hotelCostPerNight(): Explainer {
   const { hotel2026, hotelPerBed2026, dispersal2026, hotel2025, dispersal2025, wethersfield2025 } = COST_PER_NIGHT;
-  const { series, last } = hotelPopulation();
+  const { series, last, sourceUrl: seriesUrl } = hotelPopulation();
 
   return {
     slug: "asylum-hotel-cost-per-night",
@@ -69,7 +80,7 @@ function hotelCostPerNight(): Explainer {
       description: `${series[0].periodLabel} to ${last.periodLabel}. Fewer people in the same rooms is what drives the cost per person up.`,
       points: series.map((point) => ({ label: point.periodLabel, value: point.value })),
       source: "Home Office, Asy_D09",
-      sourceUrl: LARGE_SITES.occupancyUrl
+      sourceUrl: seriesUrl
     },
     basis: [
       `The per person figure divides what the Home Office pays for its hotels by the people staying in them. The same letter gives ${gbp(hotelPerBed2026.value)} per bed, which divides by capacity instead. The gap between the two is the cost of empty beds, and it widens as hotels empty ahead of closing.`,
@@ -96,7 +107,7 @@ function hotelCostPerNight(): Explainer {
 }
 
 function hotelsInUse(): Explainer {
-  const { series, last, peak } = hotelPopulation();
+  const { series, last, peak, sourceUrl: seriesUrl } = hotelPopulation();
   const latestCount = HOTEL_SITE_COUNTS.at(-1)!;
   const january = HOTEL_SITE_COUNTS.find((row) => row.appliesTo === "5 January 2026")!;
   const peakCount = HOTEL_SITE_COUNTS[0];
@@ -171,7 +182,7 @@ function hotelsInUse(): Explainer {
     sources: [
       { label: latestCount.source, url: latestCount.url },
       ...restated.map((item) => ({ label: item.source, url: item.url })),
-      { label: "Home Office, immigration system statistics: asylum support (Asy_D09)", url: LARGE_SITES.occupancyUrl }
+      { label: "Home Office, immigration system statistics: asylum support (Asy_D09)", url: seriesUrl }
     ],
     keyFigures: [
       ...HOTEL_SITE_COUNTS.map((row) => ({
@@ -188,7 +199,7 @@ function hotelsInUse(): Explainer {
       description: `${series[0].periodLabel} to ${last.periodLabel}. People, not hotels: the Home Office publishes no quarterly count of sites.`,
       points: series.map((point) => ({ label: point.periodLabel, value: point.value })),
       source: "Home Office, Asy_D09",
-      sourceUrl: LARGE_SITES.occupancyUrl
+      sourceUrl: seriesUrl
     },
     basis: [
       "The Home Office does not publish a regular count of hotels. The site counts here come from ministers' statements, a response to the Home Affairs Committee and Home Office press releases, each on its own date, so they show the direction rather than a smooth series.",
