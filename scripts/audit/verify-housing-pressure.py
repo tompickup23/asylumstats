@@ -50,23 +50,31 @@ RELEASE_OF_SHEET = {
 MANIFEST = json.loads((ROOT / "data/raw/manifests/mhclg_homelessness.json").read_text())
 
 
+# previousQuarterDuties cite the same sheet names as duties, in the quarter before's file,
+# so each cell is resolved to (file, sheet) and not to the sheet name alone.
+PREVIOUS = "previousQuarterDuties"
+
+
+def release_of(group, sheet):
+    return "hclic_previous" if group == PREVIOUS else RELEASE_OF_SHEET[sheet]
+
+
 def mart_cells(mart):
-    """Every cell reference in the mart, so only the sheets it actually cites are opened."""
+    """(group, cell reference) for every value in the mart, so only cited sheets are opened."""
     for area in [*mart["areas"].values(), mart["england"]]:
-        for group in ("temporaryAccommodation", "duties"):
-            yield from (fig["cell"] for fig in area[group].values())
-        yield area["roughSleeping"]["cell"]
-        yield area["homelessnessNetSpend"]["cell"]
+        for group in ("temporaryAccommodation", "duties", PREVIOUS):
+            yield from ((group, fig["cell"]) for fig in (area.get(group) or {}).values())
+        yield "roughSleeping", area["roughSleeping"]["cell"]
+        if area["homelessnessNetSpend"]:
+            yield "homelessnessNetSpend", area["homelessnessNetSpend"]["cell"]
 
 
-CITED = {ref.split("!")[0] for ref in mart_cells(MART)}
-unknown = CITED - RELEASE_OF_SHEET.keys()
+CITED = {(group, ref.split("!")[0]) for group, ref in mart_cells(MART)}
+unknown = {sheet for _, sheet in CITED} - RELEASE_OF_SHEET.keys()
 if unknown:
     sys.exit(f"verify-housing-pressure: the mart cites sheets this reader does not know: {sorted(unknown)}")
-FILES = {
-    sheet: next(f["file"] for f in MANIFEST["files"] if f["releaseId"] == RELEASE_OF_SHEET[sheet])
-    for sheet in CITED
-}
+FILE_OF = {f["releaseId"]: f["file"] for f in MANIFEST["files"]}
+KEYS = {(FILE_OF[release_of(group, sheet)], sheet) for group, sheet in CITED}
 
 
 def cell_value(cell):
@@ -106,16 +114,16 @@ def parse_ref(ref):
     return sheet, int(digits) - 1, col_index(letters), letters
 
 
-sheets = {name: read_sheet(RAW / file, name) for name, file in FILES.items()}
+sheets = {(file, name): read_sheet(RAW / file, name) for file, name in KEYS}
 norm = lambda s: re.sub(r"\s+", " ", s or "").strip()
 errors, checked = [], 0
 
 
-def check(code, label, fig, scale):
+def check(code, label, fig, scale, group=None):
     global checked
     sheet, r, c, letters = parse_ref(fig["cell"])
     header_row, code_col, headers = HEADERS[sheet]
-    rows = sheets[sheet]
+    rows = sheets[(FILE_OF[release_of(group, sheet)], sheet)]
     expected_header = headers.get(letters)
     got_header = norm(rows[header_row][c][1] if rows[header_row][c][0] is None else str(int(rows[header_row][c][0])))
     if expected_header is None or got_header != expected_header:
@@ -138,11 +146,12 @@ def check(code, label, fig, scale):
 
 
 def check_area(code, area):
-    for group in ("temporaryAccommodation", "duties"):
-        for key, fig in area[group].items():
-            check(code, f"{group}.{key}", fig, 1)
+    for group in ("temporaryAccommodation", "duties", PREVIOUS):
+        for key, fig in (area.get(group) or {}).items():
+            check(code, f"{group}.{key}", fig, 1, group)
     check(code, "roughSleeping", area["roughSleeping"], 1)
-    check(code, "homelessnessNetSpend", area["homelessnessNetSpend"], 1000)
+    if area["homelessnessNetSpend"]:
+        check(code, "homelessnessNetSpend", area["homelessnessNetSpend"], 1000)
 
 
 for code, area in MART["areas"].items():

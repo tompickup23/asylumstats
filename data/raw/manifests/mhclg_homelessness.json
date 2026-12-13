@@ -9,8 +9,8 @@
   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
   "coverageEnd": "2026-06-30",
   "maxAgeDays": 200,
-  "fileCount": 3,
-  "totalBytes": 2160641,
+  "fileCount": 4,
+  "totalBytes": 3571584,
   "files": [
     {
       "file": "StatutoryHomelessness_Apr-Jun2026_DetailedLocalAuthorityData_202606.ods",
@@ -26,6 +26,21 @@
       "sha256": "fa9157c89bbcc91785ee7187af5ad3fbff56ba9bf6e9ea5cf5b5e1dbdb79a22d",
       "periodLabel": "April to June 2026",
       "stockDate": "2026-06-30"
+    },
+    {
+      "file": "StatutoryHomelessness_JanMar2026revised_DetailedLocalAuthorityData_202603.ods",
+      "releaseId": "hclic_previous",
+      "label": "Statutory homelessness: detailed local authority-level tables, January to March 2026 (revised)",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6b05a317a585c9f851e13b3d/StatutoryHomelessness_JanMar2026revised_DetailedLocalAuthorityData_202603.ods",
+      "landing": "https://www.gov.uk/government/statistical-data-sets/live-tables-on-homelessness",
+      "released": "2026-11-26",
+      "period": "January to March 2026; temporary accommodation at 31 March 2026",
+      "statisticsStatus": "accredited official statistics, revised",
+      "retrieved": "2026-12-10",
+      "sizeBytes": 1410943,
+      "sha256": "c2b4662225b74e58649e8125da58c50620d126edba08b74d1b26269b8a3cabc9",
+      "periodLabel": "January to March 2026",
+      "stockDate": "2026-03-31"
     },
     {
       "file": "Rough_sleeping_snapshot_in_England__autumn_2025.ods",

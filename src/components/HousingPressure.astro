@@ -1,5 +1,5 @@
 ---
-import { getHousingPressure, leavingAsylumSupport, HOUSING_ENGLAND, HOUSING_SOURCES as src,
+import { getHousingPressure, leavingAsylumSupport, leavingAsylumSupportPrevious, HOUSING_ENGLAND, HOUSING_SOURCES as src,
   STATUS_NOTE, type SourceCell } from "../lib/housing-pressure";
 import { getAreaCost, AREA_COST_SOURCES, formatAreaCostCompact, formatCostDate } from "../lib/area-cost";
 interface Props { areaCode: string; areaName: string; countryName: string }
@@ -12,6 +12,8 @@ const why = (c: SourceCell) => c.status === "published" ? null : STATUS_NOTE[c.s
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 const bridge = h ? leavingAsylumSupport(h) : null;
 const englandBridge = leavingAsylumSupport(HOUSING_ENGLAND)!;
+const before = h ? leavingAsylumSupportPrevious(h) : null;
+const beforeLabel = src.hclicPrevious ? `${src.hclicPrevious.periodLabel}${/revised/.test(src.hclicPrevious.title) ? " (revised figures)" : ""}` : null;
 const spend = h?.homelessnessNetSpend ?? null;
 const spendText = spend?.value == null ? null : spend.value < 0
   ? `income exceeded spending by ${formatAreaCostCompact(-spend.value)}` : formatAreaCostCompact(spend.value);
@@ -59,6 +61,9 @@ const taDate = formatCostDate(src.hclic.stockDate!);
       <p class="hp-bridge-lede"><strong>{n(bridge.leaving)} {bridge.leaving === 1 ? "household" : "households"}</strong> came to the council in {place} as homeless or threatened with homelessness in {quarter} because they had to leave Home Office asylum accommodation.</p>
       <p>{n(bridge.relief)} were already homeless (relief duty) and {n(bridge.prevention)} were threatened with it (prevention duty). That is {bridge.share === null ? "not a share that can be calculated" : pct(bridge.share)} of the {n(bridge.owed)} households owed either duty here, against {pct(englandBridge.share!)} across England.</p>
     </>)}
+    {bridge !== null && before !== null && beforeLabel && (
+      <p>In {beforeLabel} the figure here was {n(before.leaving)}{before.leaving === 1 ? " household" : " households"}, {before.share === null ? "of no households owed a duty" : `${pct(before.share)} of the ${n(before.owed)} owed either duty`}.</p>
+    )}
     <p class="tiny">Councils record this as the reason the household lost, or was about to lose, its last settled home. England: {n(englandBridge.leaving)} households in the quarter, from totals MHCLG rounds to the nearest 10.</p>
   </div>
 
@@ -76,7 +81,8 @@ const taDate = formatCostDate(src.hclic.stockDate!);
   <details class="hp-sources">
     <summary>Sources and cells</summary>
     <ul>
-      <li><a href={src.hclic.url}>{src.hclic.title}</a>, MHCLG, released {formatCostDate(src.hclic.released)} ({src.hclic.status}). Temporary accommodation: {ta!.households.cell}, {ta!.householdsWithChildren.cell}, {ta!.children.cell}. Duties: {h.duties.prevention.cell}, {h.duties.relief.cell}; leaving asylum support, reason "Required to leave accommodation provided by Home Office as asylum support": {h.duties.preventionLeavingAsylumSupport.cell}, {h.duties.reliefLeavingAsylumSupport.cell}.</li>
+      <li><a href={src.hclic.url}>{src.hclic.title}</a>, MHCLG, released {formatCostDate(src.hclic.released)} ({src.hclic.status}). Temporary accommodation: {ta!.households.cell}, {ta!.householdsWithChildren.cell}, {ta!.children.cell}. Duties: {h.duties.prevention.cell}, {h.duties.relief.cell}; leaving asylum support, reason "Required to leave accommodation following end of Home Office asylum support" (before April 2026, "Required to leave accommodation provided by Home Office as asylum support"): {h.duties.preventionLeavingAsylumSupport.cell}, {h.duties.reliefLeavingAsylumSupport.cell}.</li>
+      {src.hclicPrevious && h.previousQuarterDuties && <li><a href={src.hclicPrevious.url}>{src.hclicPrevious.title}</a>, MHCLG, released {formatCostDate(src.hclicPrevious.released)} ({src.hclicPrevious.status}). Duties: {h.previousQuarterDuties.prevention.cell}, {h.previousQuarterDuties.relief.cell}; leaving asylum support: {h.previousQuarterDuties.preventionLeavingAsylumSupport.cell}, {h.previousQuarterDuties.reliefLeavingAsylumSupport.cell}.</li>}
       <li><a href={src.roughSleeping.url}>{src.roughSleeping.title}</a>, MHCLG, released {formatCostDate(src.roughSleeping.released)}: {h.roughSleeping.cell}. Councils estimate one night between 1 October and 30 November.</li>
       <li><a href={src.ro4.url}>{src.ro4.title}</a>, MHCLG, released {formatCostDate(src.ro4.released)}: {h.homelessnessNetSpend.cell}, £ thousand. Council returns, not audited accounts.</li>
       <li><a href={AREA_COST_SOURCES.counts.attachment_url}>Home Office {AREA_COST_SOURCES.counts.table}</a>, people on asylum support at {formatCostDate(cost.dates.count)}.</li>

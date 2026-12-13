@@ -27,8 +27,9 @@ const RAW_DIR = resolve(ROOT, "data/raw/mhclg_homelessness");
 const MART = resolve(ROOT, "data/marts/mhclg_homelessness/housing-pressure.json");
 const MANIFEST = resolve(ROOT, "data/raw/manifests/mhclg_homelessness.json");
 const manifest = JSON.parse(readFileSync(MANIFEST, "utf8"));
-const fileFor = (id) => {
+const fileFor = (id, { optional = false } = {}) => {
   const entry = manifest.files.find((file) => file.releaseId === id);
+  if (!entry && optional) return null;
   if (!entry) throw new Error(`Manifest has no file for ${id}`);
   const bytes = readFileSync(resolve(RAW_DIR, entry.file));
   const sha256 = createHash("sha256").update(bytes).digest("hex");
@@ -97,12 +98,37 @@ const sheetOf = (workbook, names) => {
   return name;
 };
 const ta1 = table(hclic.workbook, "TA1", 5, 0);
-const a2p = table(hclic.workbook, sheetOf(hclic.workbook, ["A2P_TOTAL", "A2P"]), 5, 0);
-const a2r = table(hclic.workbook, sheetOf(hclic.workbook, ["A2R_TOTAL", "A2R"]), 5, 0);
 // The asylum reason was retitled in April to June 2026 with no change of definition noted
 // in the workbook's Notes or Definitions sheets.
 const ASYLUM_REASON =
   /^Required to leave accommodation (provided by Home Office as asylum support|following end of Home Office asylum support)$/;
+
+/** The four duty columns of one H-CLIC workbook: totals and the asylum reason, per duty. */
+function dutyTables(workbook) {
+  const p = table(workbook, sheetOf(workbook, ["A2P_TOTAL", "A2P"]), 5, 0);
+  const r = table(workbook, sheetOf(workbook, ["A2R_TOTAL", "A2R"]), 5, 0);
+  const cols = {
+    preventionTotal: p.col(/^Owed a prevention duty Total$/),
+    preventionAsylum: p.col(ASYLUM_REASON),
+    reliefTotal: r.col(/^Owed a relief duty Total$/),
+    reliefAsylum: r.col(ASYLUM_REASON)
+  };
+  return (code) => {
+    const pr = p.byCode.get(code), rr = r.byCode.get(code);
+    if (pr === undefined || rr === undefined) return null;
+    return {
+      prevention: p.read(pr, cols.preventionTotal),
+      relief: r.read(rr, cols.reliefTotal),
+      preventionLeavingAsylumSupport: p.read(pr, cols.preventionAsylum),
+      reliefLeavingAsylumSupport: r.read(rr, cols.reliefAsylum)
+    };
+  };
+}
+const duties = dutyTables(hclic.workbook);
+// The quarter before, banked on the last release day, so each council's asylum figure can
+// be set beside its own previous quarter. Absent from the manifest means no comparison.
+const previous = fileFor("hclic_previous", { optional: true });
+const previousDuties = previous ? dutyTables(previous.workbook) : null;
 const rs = table(rough.workbook, "Table_1_Total", 4, 0);
 const ro = table(ro4.workbook, "RO4_LA_Data_202526", 6, 1);
 
@@ -110,10 +136,6 @@ const COLS = {
   taHouseholds: ta1.col(/^Households in TA Total \[note 34\]$/),
   taWithChildren: ta1.col(/^Households in TA with children Total$/),
   taChildren: ta1.col(/^Children in TA Total$/),
-  preventionTotal: a2p.col(/^Owed a prevention duty Total$/),
-  preventionAsylum: a2p.col(ASYLUM_REASON),
-  reliefTotal: a2r.col(/^Owed a relief duty Total$/),
-  reliefAsylum: a2r.col(ASYLUM_REASON),
   roughSleeping: rs.col(/^2025$/),
   homelessnessNet: ro.col(/^TOTAL HOMELESSNESS - Net Current Expenditure \(C7 = C3 - C6\)$/)
 };
@@ -124,7 +146,9 @@ function figures(code, roRowOverride) {
     if (row === undefined) throw new Error(`${label}: no row for ${code}`);
     return row;
   };
-  const ta = at(ta1, "TA1"), p = at(a2p, "A2P"), r = at(a2r, "A2R"), s = at(rs, "Table_1_Total");
+  const ta = at(ta1, "TA1"), s = at(rs, "Table_1_Total");
+  const d = duties(code);
+  if (!d) throw new Error(`A2P/A2R: no row for ${code}`);
   const o = roRowOverride ?? at(ro, "RO4");
   return {
     temporaryAccommodation: {
@@ -132,12 +156,10 @@ function figures(code, roRowOverride) {
       householdsWithChildren: ta1.read(ta, COLS.taWithChildren),
       children: ta1.read(ta, COLS.taChildren)
     },
-    duties: {
-      prevention: a2p.read(p, COLS.preventionTotal),
-      relief: a2r.read(r, COLS.reliefTotal),
-      preventionLeavingAsylumSupport: a2p.read(p, COLS.preventionAsylum),
-      reliefLeavingAsylumSupport: a2r.read(r, COLS.reliefAsylum)
-    },
+    duties: d,
+    // null when there is no banked previous quarter, or the council has no row in it
+    // (a council created or merged between quarters): never filled in.
+    previousQuarterDuties: previousDuties ? previousDuties(code) : null,
     roughSleeping: rs.read(s, COLS.roughSleeping),
     // RO4 reports £ thousand; stored in pounds so callers never rescale.
     homelessnessNetSpend: o === null ? null : ro.read(o, COLS.homelessnessNet, 1000)
@@ -168,10 +190,16 @@ const mart = {
     "temporaryAccommodation.householdsWithChildren": "households, at the end of the quarter",
     "temporaryAccommodation.children": "children (people), at the end of the quarter",
     duties: "households assessed as owed the duty during the quarter",
+    previousQuarterDuties: "the same four duty counts for the quarter before, from sources.hclicPrevious",
     roughSleeping: "people, single night snapshot",
     homelessnessNetSpend: "pounds, net current expenditure after income, financial year"
   },
-  sources: { hclic: source(hclic), roughSleeping: source(rough), ro4: source(ro4) },
+  sources: {
+    hclic: source(hclic),
+    ...(previous ? { hclicPrevious: source(previous) } : {}),
+    roughSleeping: source(rough),
+    ro4: source(ro4)
+  },
   england,
   areas: out
 };
