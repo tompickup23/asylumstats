@@ -1,0 +1,57 @@
+---
+/**
+ * The three trend figures for a place, as one compact row in the trend chart's header.
+ * They used to sit in their own "Trend" panel beside the chart, a tall card that was
+ * mostly empty. Same figures, same labels, same order.
+ */
+interface Props {
+  deltaFromPrevious: number | null;
+  deltaFromFirst: number;
+  officialAnchorCount: number;
+}
+
+const { deltaFromPrevious, deltaFromFirst, officialAnchorCount } = Astro.props;
+const signed = (v: number) => `${v >= 0 ? "+" : ""}${v.toLocaleString()}`;
+---
+
+<dl class="trend-figures">
+  <div>
+    <dt>Latest quarter change</dt>
+    <dd>{deltaFromPrevious !== null ? signed(deltaFromPrevious) : "n/a"}</dd>
+  </div>
+  <div>
+    <dt>Change across series</dt>
+    <dd>{signed(deltaFromFirst)}</dd>
+  </div>
+  <div>
+    <dt>Official data points</dt>
+    <dd>{officialAnchorCount}</dd>
+  </div>
+</dl>
+
+<style>
+  .trend-figures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin: 0;
+  }
+  .trend-figures div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.1rem;
+  }
+  .trend-figures dt {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .trend-figures dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--text);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+</style>

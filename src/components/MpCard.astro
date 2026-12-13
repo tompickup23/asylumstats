@@ -42,12 +42,9 @@ function voteClass(vote: string): string {
 
 <div class="mp-card" style={`--party-color: ${color}`}>
   <div class="mp-top">
-    {photoUrl ? (
+    {/* No photo, no slot: an empty 56 px box beside the name read as a broken image. */}
+    {photoUrl && (
       <img src={photoUrl} alt={name} class="mp-photo" width="56" height="56" loading="lazy" />
-    ) : (
-      <div class="mp-photo mp-photo-placeholder">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 00-16 0"/></svg>
-      </div>
     )}
     <div class="mp-info">
       <span class="mp-name">{name}</span>
@@ -94,13 +91,6 @@ function voteClass(vote: string): string {
     border-radius: 12px;
     object-fit: cover;
     flex-shrink: 0;
-  }
-  .mp-photo-placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg-subtle);
-    color: var(--text-muted);
   }
   .mp-info {
     display: flex;

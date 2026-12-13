@@ -33,12 +33,12 @@ const groupLabels: Record<string, string> = {
 };
 
 const groupColors: Record<string, string> = {
-  white_british: "#1a6ba8",
-  white_other: "#8b939c",
-  asian: "#b45309",
-  black: "#6d28d9",
-  mixed: "#a51d5c",
-  other: "#6b7280"
+  white_british: "var(--series-1)",
+  white_other: "var(--series-neutral-soft)",
+  asian: "var(--series-2)",
+  black: "var(--series-3)",
+  mixed: "var(--series-4)",
+  other: "var(--series-neutral)"
 };
 
 const groupKeys = ["white_british", "white_other", "asian", "black", "mixed", "other"] as const;
@@ -163,8 +163,9 @@ const barData = timeline.map(snap => {
   .eth-seg-label {
     font-size: 0.7rem;
     font-weight: 600;
-    color: var(--text);
-    text-shadow: 0 0 3px rgba(255, 255, 255, 0.3);
+    /* --bg is white in light mode and near black in dark, the opposite of the series
+       hues in each, so the figure stays readable on the segment in both. */
+    color: var(--bg);
     pointer-events: none;
   }
   .eth-projected {
@@ -190,7 +191,7 @@ const barData = timeline.map(snap => {
     flex-shrink: 0;
   }
   @media (max-width: 640px) {
-    .eth-bar-row { grid-template-columns: 55px 1fr; }
+    .eth-bar-row { grid-template-columns: 68px 1fr; }
     .eth-bar-track { height: 26px; }
     .eth-year { font-size: 0.78rem; }
     .eth-seg-label { font-size: 0.62rem; }
