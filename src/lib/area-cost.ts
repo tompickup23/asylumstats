@@ -195,13 +195,16 @@ export const AREA_COST_INPUT_RATES = {
 };
 /** "At least" only where people are unpriced and no hotel-rate scenario could overstate. */
 export const isLowerBound = (cost: AreaCost) => cost.m2.unpricedPeople > 0 && cost.counts.contingency === 0;
+/** "1 person on support", "2,557 people on support": one wording for the page and the card. */
+export const peopleOnSupport = (count: number) =>
+  count === 1 ? "1 person on support" : `${count.toLocaleString("en-GB")} people on support`;
 export function areaCostCard(cost: AreaCost) {
   return {
     title: cost.areaName,
     stat: `${isLowerBound(cost) ? "At least " : ""}${formatAreaCostCompact(cost.m2.pricedSubtotal)}`,
     statLabel: "A year for asylum housing and support, paid by the Home Office",
     details: [
-      `${cost.counts.supported.toLocaleString("en-GB")} people on support. ${cost.m2.status}.`,
+      `${peopleOnSupport(cost.counts.supported)}. ${cost.m2.status}.`,
       `Priced from published rates, not recorded expenditure. ${cost.m1.burdenShare === null ? cost.m1.note : `Burden share against the UK: ${formatBurden(cost.m1.burdenShare)}.`}`,
       `Home Office count ${formatCostDate(cost.dates.count)}, rates ${cost.dates.rate}. HMRC taxpayers ${cost.dates.taxpayers}.`
     ],

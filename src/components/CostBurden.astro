@@ -1,5 +1,5 @@
 ---
-import { type AreaCost, AREA_COST_SOURCES, formatBurden, formatSupportRate, formatCostDate } from "../lib/area-cost";
+import { type AreaCost, AREA_COST_SOURCES, formatBurden, formatSupportRate, formatCostDate, peopleOnSupport } from "../lib/area-cost";
 interface Props { cost: AreaCost }
 const { cost } = Astro.props;
 ---
@@ -11,7 +11,7 @@ const { cost } = Astro.props;
     <div><dt>Burden share against the UK</dt><dd>{formatBurden(cost.m1.burdenShare)}</dd></div>
   </dl>
   <p class="tiny">{cost.m1.note}</p>
-  <p class="tiny">{cost.counts.supported.toLocaleString("en-GB")} people on support. <a href={AREA_COST_SOURCES.counts.source_url}>Home Office, Reg_02, {formatCostDate(cost.dates.count)}</a>. <a href={AREA_COST_SOURCES.taxpayers.landingPage}>HMRC Personal Incomes Statistics, Tables 3.14 and 3.14a, tax year {cost.dates.taxpayers}</a>. Taxpayer counts are sample estimates.</p>
+  <p class="tiny">{peopleOnSupport(cost.counts.supported)}. <a href={AREA_COST_SOURCES.counts.source_url}>Home Office, Reg_02, {formatCostDate(cost.dates.count)}</a>. <a href={AREA_COST_SOURCES.taxpayers.landingPage}>HMRC Personal Incomes Statistics, Tables 3.14 and 3.14a, tax year {cost.dates.taxpayers}</a>. Taxpayer counts are sample estimates.</p>
 </div>
 <style>
   .cost-burden { margin: 1.5rem 0 1rem; padding: 1rem; border-radius: var(--radius-sm); background: var(--accent-wash); }

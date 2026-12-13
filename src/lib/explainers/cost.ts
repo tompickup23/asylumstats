@@ -111,7 +111,8 @@ function hotelsInUse(): Explainer {
   const latestCount = HOTEL_SITE_COUNTS.at(-1)!;
   const january = HOTEL_SITE_COUNTS.find((row) => row.appliesTo === "5 January 2026")!;
   const peakCount = HOTEL_SITE_COUNTS[0];
-  const exits = HOTEL_EXITS_2026.april + HOTEL_EXITS_2026.june + HOTEL_EXITS_2026.august;
+  const exits = Object.values(HOTEL_EXITS_2026).reduce((sum, value) => sum + value, 0);
+  const exitMonths = Object.keys(HOTEL_EXITS_2026).map((month) => month[0].toUpperCase() + month.slice(1));
   const supported = loadRouteDashboard().nationalSystemDynamics.latestQuarter;
   if (supported.hotelShareOfSupportPct === null) throw new Error("Explainer data missing: hotel share of support");
   const hotelShare = supported.hotelShareOfSupportPct;
@@ -129,21 +130,44 @@ function hotelsInUse(): Explainer {
     .slice(0, 10);
   const asAt = formatLongDate(last.periodEnd);
   const label = (row: (typeof HOTEL_SITE_COUNTS)[number]) => `${row.qualifier ? `${row.qualifier} ` : ""}${row.value}`;
+  const capital = (text: string) => text[0].toUpperCase() + text.slice(1);
+  const latestLabel = capital(label(latestCount));
+  const latestSaid = formatLongDate(latestCount.published);
+  // A count with no as-at date is reported as what was said, and on which day, never as a dated stock.
+  const latestClause = latestCount.asAtGiven
+    ? `${latestLabel} hotels were housing asylum seekers on ${latestCount.appliesTo}, according to ${latestCount.saidBy}`
+    : `${latestLabel} hotels were housing asylum seekers, ${latestCount.saidBy} said on ${latestSaid}, without giving the date the count applies to`;
+  // Where the first statement was undated and a later one supplied the date, say which.
+  const datedNote = latestCount.asAtSource
+    ? ` That statement gave no date; a written answer of ${formatLongDate(latestCount.asAtSource.published)} said the count was as of ${latestCount.appliesTo}.`
+    : "";
+  const restated = latestCount.restatedBy ?? [];
+  const listDates = (dates: string[]) =>
+    dates.length > 1 ? `${dates.slice(0, -1).join(", ")} and ${dates.at(-1)}` : dates.join("");
+  const restatedNote = restated.length
+    ? ` The same figure was repeated on ${listDates(restated.map((item) => formatLongDate(item.published)))}, each time by the Home Office or a Home Office minister.`
+    : "";
 
   return {
     slug: "how-many-asylum-hotels-are-there",
     topic: "accommodation",
     question: "How many asylum hotels are there in the UK?",
-    seoTitle: `How many asylum hotels are there? Fewer than ${latestCount.value}`,
-    seoDescription: `Fewer than ${latestCount.value} hotels housed asylum seekers on ${latestCount.appliesTo}, down from over ${peakCount.value} in 2023. ${fmtInt(last.value)} people were in them at ${asAt}.`,
-    figure: `Under ${latestCount.value}`,
-    figureLabel: `asylum hotels in use, ${latestCount.appliesTo}`,
+    seoTitle: `How many asylum hotels are there? ${latestLabel}`,
+    seoDescription: latestCount.asAtGiven
+      ? `${latestLabel} hotels were in use on ${latestCount.appliesTo}, according to ${latestCount.saidBy}. There were over ${peakCount.value} at the peak in 2023.`
+      : `${latestLabel} hotels were in use, ${latestCount.saidBy} said on ${latestSaid}, giving no as-at date. There were over ${peakCount.value} at the peak in 2023.`,
+    figure: latestLabel,
+    figureLabel: latestCount.asAtGiven
+      ? `asylum hotels in use, ${latestCount.appliesTo}`
+      : `asylum hotels in use, as said on ${latestSaid}`,
     answer:
-      `Fewer than ${latestCount.value} hotels were housing asylum seekers on ${latestCount.appliesTo}, according to the Home Office, ` +
-      `down from ${january.value} in January 2026 and over ${peakCount.value} at the peak in ${peakCount.appliesTo}. ` +
+      `${latestClause}. ` +
+      `That is down from ${january.value} in January 2026 and over ${peakCount.value} at the peak in ${peakCount.appliesTo}. ` +
       `They held ${fmtInt(last.value)} people at ${asAt}, against ${fmtInt(peak.value)} at the peak on ${formatLongDate(peak.periodEnd)}.`,
-    asAt: "2026-08-12",
-    asAtLabel: latestCount.appliesTo,
+    asAt: latestCount.published,
+    asAtLabel: latestCount.asAtGiven
+      ? `hotels on ${latestCount.appliesTo}, people at ${asAt}`
+      : `hotels as said on ${latestSaid}, people at ${asAt}`,
     published: latestCount.published,
     leadQuestions: [
       {
@@ -157,11 +181,16 @@ function hotelsInUse(): Explainer {
     ],
     sources: [
       { label: latestCount.source, url: latestCount.url },
+      ...restated.map((item) => ({ label: item.source, url: item.url })),
       { label: "Home Office, immigration system statistics: asylum support (Asy_D09)", url: seriesUrl }
     ],
     keyFigures: [
-      ...HOTEL_SITE_COUNTS.map((row) => ({ label: `${row.label}, ${row.appliesTo}`, value: label(row), note: row.source })),
-      { label: "Hotels exited in 2026", value: fmtInt(exits), note: "announced April, June and August" },
+      ...HOTEL_SITE_COUNTS.map((row) => ({
+        label: `${row.label}, ${row.asAtGiven ? row.appliesTo : `as said on ${row.appliesTo}`}`,
+        value: label(row),
+        note: row.source
+      })),
+      { label: "Hotels exited in 2026", value: fmtInt(exits), note: `announced ${listDates(exitMonths)}` },
       { label: "People in hotels", value: fmtInt(last.value), note: asAt },
       { label: "Share of people on asylum support", value: `${hotelShare.toFixed(1)}%`, note: asAt }
     ],
@@ -174,6 +203,7 @@ function hotelsInUse(): Explainer {
     },
     basis: [
       "The Home Office does not publish a regular count of hotels. The site counts here come from ministers' statements, a response to the Home Affairs Committee and Home Office press releases, each on its own date, so they show the direction rather than a smooth series.",
+      `The latest, ${label(latestCount)}, is what ${latestCount.saidBy} said on ${latestSaid}.${latestCount.asAtGiven ? "" : " It gave no date the count applies to."}${datedNote}${restatedNote} No independent body, such as the National Audit Office or a select committee, has published its own count of hotels, so the figure rests on the Home Office's word.`,
       "The number of people in hotels is published every quarter, and is the more reliable measure of how much the system depends on them. The Home Office does not publish which hotels it uses."
     ],
     questions: [

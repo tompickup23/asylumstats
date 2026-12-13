@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
-import { getAllAreaCosts, areaCostCard, calculateAreaCost, isLowerBound, roundTaxpayerCost, AREA_COST_SOURCES } from "../src/lib/area-cost";
+import { getAllAreaCosts, areaCostCard, peopleOnSupport, calculateAreaCost, isLowerBound, roundTaxpayerCost, AREA_COST_SOURCES } from "../src/lib/area-cost";
 import { areaCostExportRows, buildAreaCostCsv, buildAreaCostDataset, buildAreaCostMetadata } from "../src/lib/area-cost-dataset";
 import { loadLocalRouteLatest } from "../src/lib/route-data";
 import { parseCsvGrid } from "../scripts/lib/csv-parser.mjs";
@@ -67,6 +67,16 @@ describe("cost table, card and export contracts", () => {
       expect(text).not.toMatch(/[—–]| - /);
       expect(card.stat.startsWith("At least ")).toBe(isLowerBound(c));
       if (c.m1.burdenShare === null) expect(text).toContain(c.m1.note);
+    }
+  });
+  it("says person for one and people for more, on every card", () => {
+    expect(peopleOnSupport(1)).toBe("1 person on support");
+    expect(peopleOnSupport(0)).toBe("0 people on support");
+    expect(peopleOnSupport(2557)).toBe("2,557 people on support");
+    for (const c of costs) {
+      const text = JSON.stringify(areaCostCard(c));
+      expect(text, c.areaName).not.toMatch(/(^|[^0-9,.])1 people/);
+      expect(text, c.areaName).toContain(peopleOnSupport(c.counts.supported));
     }
   });
   it("publishes a downloadable, sourced Dataset", () => {
