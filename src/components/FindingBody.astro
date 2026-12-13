@@ -1,0 +1,175 @@
+---
+/**
+ * A finding's article body, with the typography every finding shares.
+ *
+ * The markdown is rendered by the content layer; this component takes that HTML, wraps
+ * and aligns its tables (src/lib/finding-body-html.ts) and, for the true-cost finding,
+ * places the category chart under the "How much does asylum cost the UK a year?" heading
+ * at the `#the-total` anchor, so the chart needs no edit to the article text.
+ *
+ * Headings: h2 in the display face with a rule and space above, so a new section is
+ * obvious when scrolling; h3 clearly larger than body text with its own space above.
+ * Lists keep their markers (the site's CSS reset removes them everywhere else).
+ */
+import TrueCostCategoryChart from "./TrueCostCategoryChart.astro";
+import { enhanceArticleTables, splitAtAnchor } from "../lib/finding-body-html";
+
+interface Props {
+  slug: string;
+  /** The content layer's rendered HTML for the finding. */
+  html: string | undefined;
+}
+
+const { slug, html } = Astro.props;
+if (html === undefined) {
+  throw new Error(`FindingBody: finding "${slug}" has no rendered HTML.`);
+}
+
+const body = enhanceArticleTables(html);
+const chartAt = "the-total";
+const parts = slug === "true-cost-of-asylum" ? splitAtAnchor(body, chartAt) : null;
+if (slug === "true-cost-of-asylum" && !parts) {
+  throw new Error(
+    `FindingBody: the true-cost finding has lost its #${chartAt} anchor, which places the ` +
+      `category chart. Restore <span id="${chartAt}"></span> above the total section.`
+  );
+}
+---
+
+<div class="finding-body">
+  {parts ? (
+    <>
+      <Fragment set:html={parts[0]} />
+      <TrueCostCategoryChart />
+      <Fragment set:html={parts[1]} />
+    </>
+  ) : (
+    <Fragment set:html={body} />
+  )}
+</div>
+
+<style>
+  .finding-body {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+  .finding-body :global(p) {
+    margin: 0 0 1rem;
+  }
+  .finding-body :global(strong) {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .finding-body :global(a) {
+    color: var(--accent);
+  }
+
+  .finding-body :global(h2) {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+    margin: 3rem 0 0.85rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 6rem;
+  }
+  .finding-body :global(h3) {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.35rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+    margin: 2.25rem 0 0.6rem;
+    scroll-margin-top: 6rem;
+  }
+  .finding-body :global(h4) {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    margin: 1.75rem 0 0.4rem;
+  }
+  .finding-body :global(h2 + h3) {
+    margin-top: 1.25rem;
+  }
+  .finding-body > :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .finding-body :global(ul),
+  .finding-body :global(ol) {
+    margin: 0 0 1.25rem;
+    padding-left: 1.5rem;
+  }
+  .finding-body :global(ul) {
+    list-style: disc;
+  }
+  .finding-body :global(ol) {
+    list-style: decimal;
+  }
+  .finding-body :global(li) {
+    padding-left: 0.2rem;
+  }
+  .finding-body :global(li + li) {
+    margin-top: 0.4rem;
+  }
+  .finding-body :global(li > ul),
+  .finding-body :global(li > ol) {
+    margin: 0.4rem 0 0;
+  }
+
+  .finding-body :global(blockquote) {
+    margin: 0 0 1.25rem;
+    padding: 0.25rem 0 0.25rem 1rem;
+    border-left: 3px solid var(--border-strong);
+    color: var(--text-muted);
+  }
+
+  .finding-body :global(.article-table-scroll) {
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 0 0 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .finding-body :global(.article-table-scroll:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .finding-body :global(.article-table-scroll table) {
+    width: 100%;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  .finding-body :global(.article-table-scroll th),
+  .finding-body :global(.article-table-scroll td) {
+    padding: 0.6rem 0.75rem;
+  }
+  .finding-body :global(.article-table-scroll th) {
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+  }
+  .finding-body :global(.article-table-scroll tbody tr:last-child > *) {
+    border-bottom: 0;
+  }
+  .finding-body :global(.article-table-scroll .num) {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  @media (max-width: 480px) {
+    .finding-body :global(h2) {
+      margin-top: 2.5rem;
+    }
+    .finding-body :global(.article-table-scroll th),
+    .finding-body :global(.article-table-scroll td) {
+      padding: 0.5rem 0.55rem;
+    }
+    .finding-body :global(.article-table-scroll table) {
+      font-size: 0.86rem;
+    }
+  }
+</style>

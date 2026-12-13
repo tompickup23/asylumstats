@@ -1,0 +1,240 @@
+---
+/**
+ * The 14 cost categories of the true-cost finding as horizontal bars, drawn on the server.
+ *
+ * Every number comes from src/lib/true-cost.ts: bars at the central value from zero,
+ * largest first, a thin whisker from the conservative to the upper value where the two
+ * differ, and colour by `basis`. The four bases sit side by side, each named in the legend
+ * and in the table twin; the chart never adds them into one series. The total is stated
+ * in the caption, as the module states it, beside its split by basis.
+ *
+ * Geometry is in percentages of the SVG's own width, so the text stays at its real size
+ * on a phone instead of shrinking with a viewBox. Names and values sit on a line above
+ * each bar, which is what keeps a 46-character label legible at 390 px.
+ */
+import {
+  BY_BASIS,
+  COST_CATEGORIES,
+  TOTAL_GBP_M,
+  TRUE_COST_SOURCE,
+  type CostBasis
+} from "../lib/true-cost";
+
+const BASES: { id: CostBasis; label: string; detail: string; series: string }[] = [
+  { id: "audited", label: "Audited", detail: "outturn in the Home Office accounts", series: "var(--series-1)" },
+  { id: "attributed", label: "Attributed", detail: "a stated share of an audited total", series: "var(--series-3)" },
+  { id: "published", label: "Published", detail: "another body's figure, not an asylum total", series: "var(--series-2)" },
+  { id: "estimated", label: "Estimated", detail: "our estimate, method in the article", series: "var(--series-4)" }
+];
+const basisOf = (id: CostBasis) => {
+  const found = BASES.find((basis) => basis.id === id);
+  if (!found) throw new Error(`TrueCostCategoryChart: no legend entry for basis "${id}".`);
+  return found;
+};
+for (const category of COST_CATEGORIES) basisOf(category.basis);
+
+const rows = [...COST_CATEGORIES].sort((a, b) => b.central - a.central || a.label.localeCompare(b.label));
+const domainMax = Math.max(...rows.map((row) => Math.max(row.central, row.upper)));
+const pct = (value: number) => `${((value / domainMax) * 100).toFixed(3)}%`;
+
+const gbpM = (value: number) => `£${value.toLocaleString("en-GB")}m`;
+const gbpMillion = (value: number) => `£${value.toLocaleString("en-GB")} million`;
+
+const ROW_H = 48;
+const LABEL_Y = 16;
+const BAR_Y = 24;
+const BAR_H = 14;
+const height = rows.length * ROW_H + 4;
+const figureId = "true-cost-categories";
+---
+
+<figure class="tcc" aria-labelledby={`${figureId}-caption`}>
+  <figcaption id={`${figureId}-caption`} class="tcc-caption">
+    <strong>Where the {gbpMillion(TOTAL_GBP_M.central)} goes, {TRUE_COST_SOURCE.financialYear}.</strong>
+    The {rows.length} cost categories at their central values in £ million, largest first. Thin lines show the conservative to upper range where the two differ.
+    The central total is {gbpMillion(TOTAL_GBP_M.central)}, in a range of {gbpMillion(TOTAL_GBP_M.conservative)} to {gbpMillion(TOTAL_GBP_M.upper)}, made up of{" "}
+    {BASES.map((basis, index) => (
+      <span>{index === BASES.length - 1 ? "and " : ""}{gbpM(BY_BASIS[basis.id].gbpM)} {basis.label.toLowerCase()}{index < BASES.length - 1 ? ", " : "."}</span>
+    ))}
+  </figcaption>
+
+  <ul class="tcc-legend" aria-label="Basis of each figure">
+    {BASES.map((basis) => (
+      <li>
+        <span class="tcc-swatch" style={`background: ${basis.series};`} aria-hidden="true"></span>
+        <span><strong>{basis.label}</strong>: {basis.detail}</span>
+      </li>
+    ))}
+  </ul>
+
+  <svg class="tcc-chart" width="100%" height={height} aria-hidden="true" focusable="false">
+    <line class="tcc-zero" x1="0.5" x2="0.5" y1="0" y2={height} />
+    {rows.map((row, index) => {
+      const top = index * ROW_H;
+      const mid = top + BAR_Y + BAR_H / 2;
+      const ranged = row.conservative !== row.upper;
+      return (
+        <g data-category={row.id} data-basis={row.basis}>
+          <text class="tcc-label" x="0" y={top + LABEL_Y}>{row.label}</text>
+          <text class="tcc-value" x="100%" y={top + LABEL_Y} text-anchor="end">{gbpM(row.central)}</text>
+          <rect x="0" y={top + BAR_Y} width={pct(row.central)} height={BAR_H} rx="2" style={`fill: ${basisOf(row.basis).series};`} />
+          {ranged && (
+            <g class="tcc-range">
+              <line x1={pct(row.conservative)} x2={pct(row.upper)} y1={mid} y2={mid} />
+              <line x1={pct(row.conservative)} x2={pct(row.conservative)} y1={mid - 5} y2={mid + 5} />
+              <line x1={pct(row.upper)} x2={pct(row.upper)} y1={mid - 5} y2={mid + 5} />
+            </g>
+          )}
+        </g>
+      );
+    })}
+  </svg>
+
+  <p class="tcc-source">
+    Source: <a href={TRUE_COST_SOURCE.url} target="_blank" rel="noopener">{TRUE_COST_SOURCE.release}</a>, for the audited rows and the totals the attributed shares are taken from.
+    Published and estimated rows: the sources under each category in this article and in its <a href="#sources">source list</a>. Attribution shares and estimates are asylumstats calculations.
+  </p>
+
+  <div class="tcc-twin">
+  <table>
+    <caption>Cost categories, {TRUE_COST_SOURCE.financialYear}, £ million, largest central value first</caption>
+    <thead>
+      <tr>
+        <th scope="col">Category</th>
+        <th scope="col">Basis</th>
+        <th scope="col">Conservative</th>
+        <th scope="col">Central</th>
+        <th scope="col">Upper</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          <th scope="row">{row.label}</th>
+          <td>{basisOf(row.basis).label}</td>
+          <td>{gbpM(row.conservative)}</td>
+          <td>{gbpM(row.central)}</td>
+          <td>{gbpM(row.upper)}</td>
+        </tr>
+      ))}
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">Total, all bases</th>
+        <td></td>
+        <td>{gbpM(TOTAL_GBP_M.conservative)}</td>
+        <td>{gbpM(TOTAL_GBP_M.central)}</td>
+        <td>{gbpM(TOTAL_GBP_M.upper)}</td>
+      </tr>
+    </tfoot>
+  </table>
+  </div>
+</figure>
+
+<style>
+  .tcc {
+    margin: 1.5rem 0 2rem;
+    padding: 1.25rem 1.25rem 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .tcc .tcc-caption {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+    margin: 0 0 0.85rem;
+  }
+  .tcc-caption strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+  .tcc .tcc-legend {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.35rem 1.25rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
+  .tcc .tcc-legend li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+  }
+  .tcc-legend strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .tcc-swatch {
+    flex: none;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 2px;
+    transform: translateY(0.1rem);
+  }
+  .tcc-chart {
+    display: block;
+    overflow: visible;
+    font-family: var(--font-sans);
+  }
+  .tcc-label {
+    font-size: 14px;
+    fill: var(--text);
+  }
+  .tcc-value {
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--text);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .tcc-zero {
+    stroke: var(--border-strong);
+    stroke-width: 1;
+  }
+  .tcc-range line {
+    stroke: var(--text);
+    stroke-width: 1.25;
+    opacity: 0.75;
+  }
+  .tcc .tcc-source {
+    margin: 0.85rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+  .tcc-source a {
+    color: var(--accent);
+  }
+  /* Visually hidden, read by screen readers. On a wrapper, because a table ignores
+     overflow clipping and would widen the page. */
+  .tcc-twin {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (max-width: 480px) {
+    .tcc {
+      padding: 1rem 0.85rem 0.85rem;
+    }
+    .tcc-label,
+    .tcc-value {
+      font-size: 13px;
+    }
+  }
+</style>
