@@ -65,6 +65,10 @@ export function computeComparisonFindings(mart) {
   const england = mart.councils.filter((c) => c.countryName === "England");
   const iod = mart.sources.iod;
   const ho = mart.sources.homeOffice;
+  // The year of the population estimates, read from the mart's own definition, never typed.
+  const populationYear = mart.definitions.population.counts.match(/mid-\d{4}/)?.[0];
+  if (!populationYear) throw new Error("comparison-findings: the mart no longer states the population estimate year");
+  const populationBasis = `Office for National Statistics ${populationYear} population estimate`;
   const hmrc = mart.sources.hmrc;
 
   const missingRank = england.filter((c) => c.deprivation.rankOfAverageScore === null);
@@ -185,6 +189,8 @@ export function computeComparisonFindings(mart) {
     hoEdition: ho.edition.charAt(0).toLowerCase() + ho.edition.slice(1),
     hoTable: ho.table.split(":")[0],
     hoUrl: ho.sourceUrl,
+    hoFileUrl: ho.attachmentUrl,
+    populationBasis,
     iodTitle: iod.title,
     iodPublished: longDate(iod.publishedAt),
     iodReissued: longDate(iod.reissuedAt),

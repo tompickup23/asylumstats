@@ -1258,6 +1258,8 @@
     "hoEdition": "year ending September 2026",
     "hoTable": "Reg_02",
     "hoUrl": "https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-regional-and-local-authority-data",
+    "hoFileUrl": "https://assets.publishing.service.gov.uk/media/6b04824b992d28898996bcb4/regional-and-local-authority-dataset-sep-2026.ods",
+    "populationBasis": "Office for National Statistics mid-2025 population estimate",
     "iodTitle": "English indices of deprivation 2025",
     "iodPublished": "30 October 2025",
     "iodReissued": "17 November 2025",
