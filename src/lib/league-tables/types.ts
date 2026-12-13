@@ -11,8 +11,17 @@
  * never zero), and the source (publisher, title, table, edition) is required.
  */
 
-/** "share" is a percentage computed here; "proportion" is a published 0 to 1 value, drawn as a percentage. */
-export type ColumnKind = "count" | "rate" | "share" | "proportion" | "rank" | "text";
+/**
+ * "share" is a percentage computed here; "proportion" is a published 0 to 1 value, drawn as
+ * a percentage; "ratio" is one computed value over another, drawn to two decimal places.
+ */
+export type ColumnKind = "count" | "rate" | "share" | "proportion" | "ratio" | "rank" | "text";
+
+/**
+ * The basis rule from CLAUDE.md: a value the publisher printed is "published"; one this
+ * site computes is "derived", and names the columns or figures it was computed from.
+ */
+export type ColumnBasis = { basis: "published" } | { basis: "derived"; from: string };
 
 export interface LeagueColumn {
   key: string;
@@ -27,6 +36,10 @@ export interface LeagueColumn {
   nullLabel?: string;
   /** Hidden in the phone card layout, to keep a row to a few lines. */
   secondary?: boolean;
+  /** Decimal places for a "share" column; one when not given. */
+  decimals?: number;
+  /** Published or derived, and from what; shown under the table when given. */
+  basis?: ColumnBasis;
 }
 
 export type CellValue = number | string | null;
