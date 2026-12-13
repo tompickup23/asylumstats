@@ -1,7 +1,7 @@
 ---
 headline: "What asylum costs: £197 per income taxpayer a year, in a range of £178 to £215"
 date: "2026-08-13"
-updated: "2026-10-24"
+updated: "2026-12-13"
 category: spending
 content_type: "article"
 stat_value: "£7.8B"
@@ -86,8 +86,8 @@ Within this, three private companies run every asylum hotel, dispersal house, an
 
 The original forecast was £4.5 billion. It has more than tripled.
 
-- Hotels: £2.1 billion, housing 30,657 people at the end of December 2025 (a figure the accounts confirm, down 19% on 2024 and 45% below the September 2023 peak of 56,018). That implies roughly **£190 per person per night**. The Migration Observatory independently estimates about £170 per night for 2024/25. A previous edition of this article stated £119 per night; we can no longer source that figure and have withdrawn it.
-- Dispersal accommodation: approximately £500 million (68,538 people). Cost: approximately **£27 per person per day**. That is six times cheaper than hotels.
+- Hotels: £2.1 billion in 2024/25. 30,657 people were in hotels at the end of December 2025 (a figure the accounts confirm, down 19% on 2024 and 45% below the September 2023 peak of 56,018). The Home Office's own figure for a contingency hotel place is **£199 per person per night** in April 2026, up from £144.98 at the end of June 2025 ([letter to the Home Affairs Committee, 26 August 2026](https://committees.parliament.uk/publications/55072/documents/305271/default/); [letter of 8 October 2025](https://committees.parliament.uk/publications/49663/documents/265736/default/)). The Migration Observatory independently estimates about £170 per night for 2024/25. Earlier editions stated £119 per night, which we could not source, and then about £190, which divided 2024/25 spending by the December 2025 hotel population; both are withdrawn.
+- Dispersal accommodation: approximately £500 million. 68,538 people were in dispersal accommodation at the end of December 2025. The Home Office puts dispersal housing at **£25 per person per night** in April 2026 and £23.25 at the end of June 2025 (same letters). On the department's own figures a hotel place cost about eight times as much as dispersal housing in April 2026, and about six times as much in June 2025.
 - Initial and contingency accommodation: approximately £100 million.
 
 Hotels house 29% of the asylum population and took **76% of the cost of the accommodation contracts** in the first seven months of 2024-25, £1.3 billion of an estimated £1.7 billion (NAO HC 874, as corrected on 1 July 2025).
@@ -120,13 +120,13 @@ Border Force's audited outturn was £1,359 million. It protects all UK borders, 
 
 Source: Home Office Annual Report and Accounts 2025-26.
 
-### Healthcare (NHS): estimated £200-300 million
+### Healthcare (NHS): estimated £204 million to £259 million
 
-Asylum seekers are entitled to free GP registration, hospital treatment, mental health services, maternity care, and prescriptions. They are **exempt from the Immigration Health Surcharge** (IHS), which other visa holders pay at £1,035 per year (£470 for students). The IHS raised £1.7 billion in 2023-24 and £6.9 billion cumulatively since 2015.
+Asylum seekers are entitled to free GP registration, hospital treatment, mental health services, maternity care, and prescriptions. They are **exempt from the Immigration Health Surcharge** (IHS), which other visa holders pay at £1,035 per year, or £776 for students, their dependants, applicants under 18 and Youth Mobility Scheme applicants ([GOV.UK, "Pay for UK healthcare as part of your immigration application"](https://www.gov.uk/healthcare-immigration-application/how-much-pay)). Both rates apply from 6 February 2024 under the [Immigration (Health Charge) (Amendment) Order 2024, SI 2024/55](https://www.legislation.gov.uk/uksi/2024/55/contents/made), article 1(2). The IHS raised £1.7 billion in 2023-24 and £6.9 billion cumulatively since 2015.
 
 **No government body publishes asylum-specific NHS costs.** This is the biggest data gap in the entire calculation.
 
-Our estimate: the average NHS cost per capita in England is £3,462 per year (House of Commons Library). The population figure below is the 107,003 on support at 31 December 2025; the mean across the whole financial year is 106,719, a difference of 0.3 per cent and far inside the range this estimate carries. The asylum population is younger and healthier on average than the general population (59% are single adult males, predominantly aged 18-40). We estimate asylum seekers use approximately 55-65% of per-capita NHS resources, reflecting lower secondary care usage but higher demand for mental health and maternity services.
+Our estimate: the average NHS cost per capita in England is £3,462 per year (House of Commons Library). The population figure below is the 107,003 on support at 31 December 2025; the mean across the whole financial year is 106,719, a difference of 0.3 per cent and far inside the range this estimate carries. The asylum population is younger and healthier on average than the general population (59% are single adult males, predominantly aged 18-40). We estimate asylum seekers use between 55% and 70% of per-capita NHS resources, with a central case of 60%, reflecting lower secondary care usage but higher demand for mental health and maternity services.
 
 - Conservative estimate: 107,003 x £3,462 x 0.55 = **£204 million**
 - Central estimate: 107,003 x £3,462 x 0.60 = **£222 million**
@@ -134,7 +134,7 @@ Our estimate: the average NHS cost per capita in England is £3,462 per year (Ho
 
 We use £222 million as the central figure. This could be materially wrong in either direction. Proper data would require NHS Digital to publish asylum-specific cost data, which it currently does not.
 
-### Education: estimated £120-180 million
+### Education: estimated £105 million to £185 million
 
 Approximately 15,000-25,000 children of asylum-seeking families attend UK schools. Neither the Home Office nor the DfE publishes this number. We estimate from the 46,824 people in family groups (13,986 families), of whom roughly 50-55% are likely to be children based on typical family composition.
 
@@ -158,13 +158,13 @@ Source: MOJ Tribunal Statistics Quarterly, April to June 2026 (caseload and clea
 
 Immigration is the largest non-family category of civil legal aid. The Legal Aid Agency spent **£51 million** on immigration and asylum cases in 2023-24. The 2024-25 figure is not yet published but quarterly returns suggest approximately £60 million.
 
-A **30% fee increase** for controlled legal aid work took effect on **4 July 2025**. It was the first increase since 1996. London rates rose from £52.65/hour to £69.30/hour. This was forced by judicial review (Duncan Lewis Solicitors v LAA). The increase is projected to add £20 million per year to the legal aid bill.
+Fees for immigration and asylum controlled work rose to at least **£69.30 an hour in London** and £65.35 elsewhere from **22 December 2025**, under the [Civil Legal Aid (Procedure and Remuneration) (Amendment) Regulations 2025, SI 2025/1248](https://www.legislation.gov.uk/uksi/2025/1248/contents/made), regulations 1(2) and 3. The Ministry of Justice announced the change in its [consultation response of 2 July 2025](https://www.gov.uk/government/consultations/civil-legal-aid-towards-a-sustainable-future), calling it the first increase since 1996 and putting its cost at £20 million a year once fully implemented. It followed a judicial review, R (Duncan Lewis) v Lord Chancellor, which was withdrawn under a consent order in September 2024 after the Lord Chancellor committed to a decision on the rates.
 
 More than half of people seeking asylum or appealing a refusal at the First-tier Tribunal were **unable to secure legal aid representation** in 2023-24. This has created provider deserts in parts of the country.
 
 Legal aid for asylum appeals specifically rose 56% to £6.2 million in 2024-25.
 
-Source: Legal Aid Agency Annual Report 2023-24. Duncan Lewis confirmation of 30% fee increase (July 2025). NAO December 2025.
+Source: Legal Aid Agency Annual Report 2023-24. SI 2025/1248. Ministry of Justice, "Civil Legal Aid: Towards a Sustainable Future", consultation response, 2 July 2025. NAO December 2025.
 
 ### Post-decision welfare costs: approximately £924 million
 
@@ -176,15 +176,15 @@ Approximately 55,000 people are granted refugee status or humanitarian protectio
 
 This is the annual cost of **one year's cohort** entering the welfare system. The cumulative cost of all refugees granted status in the past 5 years is approximately £4.6 billion per year. We count only one year's intake to avoid double-counting with historic cohorts.
 
-The **28-day move-on period** (when asylum support ends after a positive decision) creates an immediate homelessness crisis. In 2024-25, **19,310 newly recognised refugees** were homeless or at risk of homelessness. That is up from 3,560 in 2021-22, a 442% increase. A pilot extending the period to 56 days found that less than half of refugees secured housing even with the extra time.
+The **28-day move-on period** (when asylum support ends after a positive decision) creates an immediate homelessness crisis. In 2024-25, councils in England owed a homelessness prevention duty to **4,920 households** and a relief duty to **13,630 households** because they had been required to leave Home Office asylum support accommodation ([MHCLG, Statutory homelessness: detailed local authority data 2024-25, corrected](https://www.gov.uk/government/statistics/statutory-homelessness-in-england-financial-year-2024-25), tables A2P and A2R, England row, published 27 November 2025). These count households, not people, and a household can be owed both duties, so the two are not added. A pilot extending the period to 56 days found that less than half of refugees secured housing even with the extra time.
 
-Source: Home Office asylum outcomes data (year ending December 2025). DWP benefit expenditure tables. House of Commons Library SN01909. Inside Housing, refugee homelessness data 2025.
+Source: Home Office asylum outcomes data (year ending December 2025). DWP benefit expenditure tables. House of Commons Library SN01909. MHCLG, Statutory homelessness in England 2024-25, tables A2P and A2R.
 
 ### Family reunion dependants: approximately £500 million
 
 18,869 people entered the UK on family reunion visas in 2025. That is up 360% from 4,113 in 2022. Each person immediately enters the welfare and public service system (housing, benefits, school places for children, NHS).
 
-We estimate an average annual public service cost of £26,500 per person (housing benefit + UC + education for children + NHS). This is lower than the per-refugee figure because family reunion includes working-age adults who may find employment within 12-18 months.
+We estimate an average annual public service cost of £26,500 per person (housing benefit + UC + education for children + NHS). This is higher than the £16,800 per refugee used for post-decision welfare above, because it also counts school places and NHS use, which that line does not.
 
 - Conservative estimate (18,869 × £20,000): **£377 million**
 - Central estimate (18,869 × £26,500): **£500 million**
@@ -210,15 +210,15 @@ Source: NHS Digital language services data. HMCTS Annual Report. Local Governmen
 
 ### NRM / Modern slavery support: approximately £340 million
 
-17,004 potential victims were referred to the National Referral Mechanism in 2024. The Salvation Army holds the prime contract for safe house accommodation and victim support. Each referral receives a minimum 45-day recovery period with accommodation, subsistence, legal advice, and caseworker support. The cost is approximately £20,000 per referral.
+The cost lines below use **17,004**, the number of potential victims referred to the National Referral Mechanism in **2023**, as first published ([Home Office, NRM end of year summary 2023](https://www.gov.uk/government/statistics/modern-slavery-nrm-and-dtn-statistics-end-of-year-summary-2023), 7 March 2024, section 1; later revised to 16,990). The count for 2024 is 19,125 ([end of year summary 2024](https://www.gov.uk/government/statistics/modern-slavery-nrm-and-dtn-statistics-end-of-year-summary-2024), 6 March 2025, section 1). The Salvation Army holds the prime contract for safe house accommodation and victim support. A confirmed potential victim has a recovery period of at least 30 days, which runs until the conclusive grounds decision if that is later ([Nationality and Borders Act 2022, section 61](https://www.legislation.gov.uk/ukpga/2022/36/section/61), in force 30 January 2023), with accommodation, subsistence, legal advice and caseworker support. The cost is approximately £20,000 per referral.
 
-There is significant overlap between NRM referrals and the asylum system. Approximately 60% of NRM referrals also have an asylum claim. We attribute the full NRM cost here because the modern slavery support system exists primarily to serve people who entered the UK irregularly.
+There is significant overlap between NRM referrals and the asylum system. Approximately 60% of NRM referrals also have an asylum claim. We attribute the full NRM cost here, and that overstates the asylum share: UK nationals were the largest single nationality referred in 2024, 23% (4,441), and 43% of 2024 referrals reported exploitation only in the UK (end of year summary 2024, sections 3.6 and 3.3). This is one of the judgement lines in the calculation.
 
 - Conservative estimate (17,004 × £15,000): **£255 million**
 - Central estimate (17,004 × £20,000): **£340 million**
 - Upper estimate (17,004 × £25,000): **£425 million**
 
-Source: Home Office, National Referral Mechanism Statistics (year ending December 2024). Salvation Army Modern Slavery Victim Care Contract.
+Source: Home Office, National Referral Mechanism end of year summaries 2023 and 2024. Salvation Army Modern Slavery Victim Care Contract.
 
 ### Local authority unfunded costs: approximately £125 million
 
@@ -270,10 +270,10 @@ The conservative column uses the lowest defensible assumption in each estimated 
 |--|-------------|---------|-------|
 | **Annual cost** | £7.1 billion | £7.8 billion | £8.6 billion |
 | **Per income taxpayer** | £178 | £197 | £215 |
-| **Per household** | £255 | £281 | £308 |
+| **Per household** | £245 | £270 | £296 |
 | **Per day nationally** | £19.4M | £21.4M | £23.5M |
 
-**The central estimate is £197 per income taxpayer per year**, on a range of £178 to £215. Taxpayers: 39.8 million, HMRC projection for 2025-26, matching the cost year. Source: [HMRC Income Tax liabilities statistics, published 15 July 2026](https://www.gov.uk/government/statistics/income-tax-liabilities-statistics-tax-year-2023-to-2024-to-tax-year-2026-to-2027), Table 2.1, sheet `2_1_IT_payers_by_demographic`, cell B39 (39,800 thousand). Note 10 uses OBR March 2026 assumptions. This is a projection, not outturn. Households: 27.8 million, ONS.
+**The central estimate is £197 per income taxpayer per year**, on a range of £178 to £215. Taxpayers: 39.8 million, HMRC projection for 2025-26, matching the cost year. Source: [HMRC Income Tax liabilities statistics, published 15 July 2026](https://www.gov.uk/government/statistics/income-tax-liabilities-statistics-tax-year-2023-to-2024-to-tax-year-2026-to-2027), Table 2.1, sheet `2_1_IT_payers_by_demographic`, cell B39 (39,800 thousand). Note 10 uses OBR March 2026 assumptions. This is a projection, not outturn. Households: 29.0 million, from [ONS, Families and households in the UK: 2025](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/families/bulletins/familiesandhouseholds/2025), released 17 April 2026, section 2, estimated from the Labour Force Survey for April to June 2025, inside the 2025-26 cost year.
 
 56% of that is an audited outturn, and 64% is either audited or attributed from an audited total. The remainder is estimated because the departments that incur it, principally DWP, NHS and DfE, do not record spending by immigration status. If any of them published asylum-specific figures, this article would be shorter and its range narrower.
 
@@ -301,7 +301,7 @@ These figures use the static fiscal model. The dynamic model (which accounts for
 
 Source: Migration Observatory, "The Fiscal Impact of Immigration in the UK" (2024). Oxford Economics, "The Fiscal Impact of Immigration on the UK" (2018). OBR, "Impact of Migration on the Fiscal Forecast."
 
-*Demographic projections for all 320 local authorities (including ethnic composition, religion, and nativity) are published on [UK Demographics](https://ukdemographics.co.uk).*
+*Demographic projections for all 318 local authorities (including ethnic composition, religion, and nativity) are published on [UK Demographics](https://ukdemographics.co.uk).*
 
 ## The aid budget
 
@@ -333,31 +333,31 @@ All source documents are listed below and linked where available online. We welc
 - Home Office UASC Funding Instructions 2025-26
 - Home Office Afghan Resettlement Programme FY 2025-26
 - Home Office, "Average cost of an Immigration Enforcement return FY 2024 to 2025"
-- Home Office National Referral Mechanism Statistics 2024
+- Home Office National Referral Mechanism end of year summaries 2023 and 2024
+- Immigration (Health Charge) (Amendment) Order 2024, SI 2024/55
 - Home Office Review of Weekly Allowances 2023
 
 **Legal and financial:**
 - Legal Aid Agency Annual Report 2023-24
-- Duncan Lewis Solicitors, 30% fee increase confirmation, July 2025
+- Civil Legal Aid (Procedure and Remuneration) (Amendment) Regulations 2025, SI 2025/1248
+- Ministry of Justice, "Civil Legal Aid: Towards a Sustainable Future", consultation response, 2 July 2025
 - HMCTS Tribunal Statistics Quarterly 2025
 - House of Commons Library briefings SN01909, CBP-9681, SN00724, CBP-7274
 - Statistics on International Development, provisional UK ODA spend 2024
 - IFS, Home Office budgeting analysis, August 2024
 
 **Local authority and welfare:**
-- GOV.UK Homes for Ukraine guidance (tariffs, education, host payments)
 - NRPF Network local authority cost data
 - DfE National Funding Formula 2024-25
 - DWP benefit expenditure tables
 - DLUHC integration programme data
-- Inside Housing, "350% Increase in Refugee Homelessness," 2025
+- MHCLG, Statutory homelessness in England, financial year 2024-25, 27 November 2025
+- ONS, Families and households in the UK: 2025, 17 April 2026
 
 **Academic and analysis:**
 - Migration Observatory, "The Fiscal Impact of Immigration in the UK," 2024
 - Oxford Economics, "The Fiscal Impact of Immigration on the UK," 2018
 - OBR, "Impact of Migration on the Fiscal Forecast"
-- University of York / University of Liverpool, border security contracts research, April 2025
-- Detention Action briefing paper, October 2024
 - Salvation Army Modern Slavery Victim Care Contract
 
 Around £7.8 billion. £197 per income taxpayer. Every year. The biggest single component is falling and is now audited; the parts nobody audits are the parts nobody publishes.
@@ -365,6 +365,8 @@ Around £7.8 billion. £197 per income taxpayer. Every year. The biggest single 
 ## Corrections and earlier editions
 
 Every correction to this page, and the note on its rebuild from the Home Office accounts, is kept here in full, newest first. The [corrections page](/corrections/) lists them alongside those for the rest of the site.
+
+> **Correction, 13 December 2026.** Text corrections; no cost line or total changes. The hotel night was stated as about £190, from 2024/25 spending divided by the December 2025 hotel population, and dispersal as £27 a day and six times cheaper; both are replaced by the Home Office's own rates, £199 and £25 per person per night in April 2026 (£144.98 and £23.25 at the end of June 2025). Per household figures were £255, £281 and £308 on 27.8 million households of no stated edition; they are now £245, £270 and £296 on ONS's 29.0 million for 2025. The reduced Immigration Health Surcharge was given as £470, the pre-February 2024 rate; it is £776. The modern slavery count of 17,004 was described as 2024; it is the 2023 figure as first published, and 2024's is 19,125. The recovery period is at least 30 days, not 45, and the claim that the system mainly serves irregular entrants is withdrawn. Legal aid rates rose from 22 December 2025 under SI 2025/1248, not on 4 July 2025, and the case was R (Duncan Lewis) v Lord Chancellor, withdrawn by consent; the unsourced old London rate of £52.65 is removed. 19,310 homeless refugees in 2024-25, up from 3,560, is replaced by MHCLG's count of households owed a duty after leaving asylum support. The family reunion cost per person was said to be lower than the per-refugee figure; it is higher. The NHS usage range, two section headings and the UK Demographics count (318, not 320) now match their tables and source.
 
 > **Correction, 24 October 2026.** This page stated £229 per income taxpayer,
 > in a range of £208 to £251, using 34.1 million taxpayers described as a 2024-25
