@@ -274,13 +274,13 @@
       "areaCode": "E09000001",
       "areaName": "City of London",
       "measure": "ukraine",
-      "reason": "Suppressed by the Home Office in Reg_02 (shown as *): fewer than 5 people, for disclosure control. Not a zero."
+      "reason": "Suppressed by the Home Office in Reg_02 (shown as *): fewer than 5 people, or secondary suppression, for disclosure control. Not a zero."
     },
     {
       "areaCode": "E06000053",
       "areaName": "Isles of Scilly",
       "measure": "ukraine",
-      "reason": "Suppressed by the Home Office in Reg_02 (shown as *): fewer than 5 people, for disclosure control. Not a zero."
+      "reason": "Suppressed by the Home Office in Reg_02 (shown as *): fewer than 5 people, or secondary suppression, for disclosure control. Not a zero."
     }
   ],
   "totals": {
@@ -36688,7 +36688,7 @@
           "source": "homeOffice",
           "column": "D",
           "suppressed": true,
-          "note": "Suppressed by the Home Office in Reg_02 (shown as *): fewer than 5 people, for disclosure control. Not a zero.",
+          "note": "Suppressed by the Home Office in Reg_02 (shown as *): fewer than 5 people, or secondary suppression, for disclosure control. Not a zero.",
           "ratePer10k": null,
           "rateBasis": "derived",
           "rateInputs": "ukraine.count / population.value * 10000",
@@ -38498,7 +38498,7 @@
           "source": "homeOffice",
           "column": "D",
           "suppressed": true,
-          "note": "Suppressed by the Home Office in Reg_02 (shown as *): fewer than 5 people, for disclosure control. Not a zero.",
+          "note": "Suppressed by the Home Office in Reg_02 (shown as *): fewer than 5 people, or secondary suppression, for disclosure control. Not a zero.",
           "ratePer10k": null,
           "rateBasis": "derived",
           "rateInputs": "ukraine.count / population.value * 10000",

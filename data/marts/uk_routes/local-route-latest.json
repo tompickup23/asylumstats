@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T17:20:42.009Z",
+  "generatedAt": "2026-12-13T03:33:27.631Z",
   "snapshotDate": "2026-09-30",
   "defaultCompareCodes": [
     "S12000049",
@@ -10741,7 +10741,7 @@
       "regionName": "London",
       "countryName": "England",
       "population": 15631,
-      "homesForUkraineArrivals": 0,
+      "homesForUkraineArrivals": null,
       "afghanProgrammePopulation": 6,
       "afghanProgrammeTransitional": 0,
       "afghanProgrammeLaHousing": 6,
@@ -10755,7 +10755,10 @@
       "allThreePathwaysTotal": 8,
       "shareOfPopulationPct": 0.05,
       "snapshotDate": "2026-09-30",
-      "homesForUkraineRate": 0,
+      "notPublished": {
+        "homesForUkraineArrivals": "Suppressed by the Home Office for disclosure control: fewer than 5 people, or secondary suppression to protect another cell (Reg_02, Homes for Ukraine note 9). Not a zero."
+      },
+      "homesForUkraineRate": null,
       "afghanProgrammeRate": 3.84,
       "supportedAsylumRate": 1.28,
       "contingencyAccommodationRate": 0,
@@ -11285,7 +11288,7 @@
       "regionName": "South West",
       "countryName": "England",
       "population": 2299,
-      "homesForUkraineArrivals": 0,
+      "homesForUkraineArrivals": null,
       "afghanProgrammePopulation": 0,
       "afghanProgrammeTransitional": 0,
       "afghanProgrammeLaHousing": 0,
@@ -11299,7 +11302,10 @@
       "allThreePathwaysTotal": 0,
       "shareOfPopulationPct": 0,
       "snapshotDate": "2026-09-30",
-      "homesForUkraineRate": 0,
+      "notPublished": {
+        "homesForUkraineArrivals": "Suppressed by the Home Office for disclosure control: fewer than 5 people, or secondary suppression to protect another cell (Reg_02, Homes for Ukraine note 9). Not a zero."
+      },
+      "homesForUkraineRate": null,
       "afghanProgrammeRate": 0,
       "supportedAsylumRate": 0,
       "contingencyAccommodationRate": 0,
