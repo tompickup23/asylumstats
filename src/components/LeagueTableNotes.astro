@@ -18,6 +18,10 @@ const { table, canonicalUrl } = Astro.props;
 const notes = rankNotes(table);
 const next = nextReleaseLine();
 const { source } = table;
+// A table with no rank column gets a heading that does not promise ranks.
+const ranked = table.columns.some((c) => c.kind === "rank");
+// The "Not published" line only where a cell is drawn that way.
+const unpublished = table.columns.some((c) => !c.nullLabel && table.rows.some((row) => row.cells[c.key] === null));
 ---
 
 <section class="lt-notes" aria-labelledby="lt-counts">
@@ -27,7 +31,11 @@ const { source } = table;
     {table.columns.map((column) => (
       <div>
         <dt>{column.label}</dt>
-        <dd>{column.counts}</dd>
+        <dd>
+          {column.counts}
+          {column.basis?.basis === "published" && <span class="lt-basis"> Published figure.</span>}
+          {column.basis?.basis === "derived" && <span class="lt-basis"> Derived by this site from {column.basis.from}.</span>}
+        </dd>
       </div>
     ))}
   </dl>
@@ -39,10 +47,10 @@ const { source } = table;
 
   {notes.length > 0 && (
     <>
-      <h2>Ranks, ties and gaps</h2>
+      <h2>{ranked ? "Ranks, ties and gaps" : "Order, rounding and gaps"}</h2>
       <ul>
         {notes.map((note) => <li>{note}</li>)}
-        <li>"Not published" means the Home Office printed no number for that council, which is not the same as zero.</li>
+        {(ranked || unpublished) && <li>"Not published" means the Home Office printed no number for that council, which is not the same as zero.</li>}
       </ul>
     </>
   )}
@@ -100,6 +108,9 @@ const { source } = table;
   }
   .lt-columns dt {
     font-weight: 600;
+  }
+  .lt-basis {
+    font-style: italic;
   }
   .lt-columns dd {
     margin: 0.1rem 0 0;

@@ -21,10 +21,11 @@ const table = (slug: string) => tables.find((t) => t.slug === slug)!;
 const DASH = /[–—]|\s-\s|&mdash;|&ndash;/;
 
 describe("league tables registry", () => {
-  it("has the four tables, with unique slugs", () => {
-    expect(tables.map((t) => t.slug).sort()).toEqual(
-      ["asylum-hotels-by-council", "asylum-seekers-by-council", "asylum-ukraine-afghan-by-council", "councils-with-no-asylum-seekers"]
-    );
+  it("has the five tables, with unique slugs", () => {
+    expect(tables.map((t) => t.slug).sort()).toEqual([
+      "asylum-hotels-by-council", "asylum-seekers-by-council", "asylum-support-share-by-council",
+      "asylum-ukraine-afghan-by-council", "councils-with-no-asylum-seekers"
+    ]);
   });
 
   it("fits the hub title and description in what Google renders", () => {

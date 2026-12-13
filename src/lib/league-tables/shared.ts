@@ -107,7 +107,11 @@ export function formatCell(column: LeagueColumn, value: CellValue): string {
   if (typeof value === "string") return value;
   if (column.kind === "rate") return formatRatePer10k(value);
   if (column.kind === "proportion") return `${(value * 100).toFixed(2)}%`;
-  if (column.kind === "share") return `${value.toLocaleString("en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
+  if (column.kind === "share") {
+    const places = column.decimals ?? 1;
+    return `${value.toLocaleString("en-GB", { minimumFractionDigits: places, maximumFractionDigits: places })}%`;
+  }
+  if (column.kind === "ratio") return value.toFixed(2);
   return n(value);
 }
 
