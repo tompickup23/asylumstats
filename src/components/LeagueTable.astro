@@ -6,7 +6,7 @@
  * sorts, clamps or drops a value. Null is drawn "Not published" (or the column's own
  * nullLabel), never zero. The source is required, and is the table's caption.
  */
-import type { LeagueColumn, LeagueRow, LeagueSource } from "../lib/league-tables";
+import type { ColumnSource, LeagueColumn, LeagueRow, LeagueSource } from "../lib/league-tables";
 import { formatCell, sourceLine } from "../lib/league-tables";
 import "../styles/league-table.css";
 
@@ -18,10 +18,14 @@ interface Props {
   source: LeagueSource;
   defaultSort: { key: string; direction: "ascending" | "descending" };
   csvName: string;
+  columnSources?: ColumnSource[];
 }
 
-const { id, title, columns, rows, source, defaultSort, csvName } = Astro.props;
-const caption = `${title}. Source: ${sourceLine(source)}.`;
+const { id, title, columns, rows, source, defaultSort, csvName, columnSources = [] } = Astro.props;
+// Columns from another publication name it in the caption by their own headings.
+const columnCaption = (s: ColumnSource) =>
+  ` ${columns.filter((c) => s.columns.includes(c.key)).map((c) => c.label).join(" and ")}: ${s.line}.`;
+const caption = `${title}. Source: ${sourceLine(source)}.${columnSources.map(columnCaption).join("")}`;
 const regions = [...new Set(rows.map((row) => row.regionName))].sort((a, b) => a.localeCompare(b));
 // Bar length is the value over the column's largest value: a drawing scale, not a filter.
 const barColumn = columns.find((column) => column.bar);

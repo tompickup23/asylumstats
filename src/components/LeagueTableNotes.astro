@@ -54,6 +54,13 @@ const { source } = table;
     Crown copyright, reused under the Open Government Licence v3.0.
     {" "}<a href={source.url}>The Home Office file</a>.
   </p>
+  {(table.columnSources ?? []).map((extra) => (
+    <p>
+      {table.columns.filter((c) => extra.columns.includes(c.key)).map((c) => c.label).join(" and ")}:{" "}
+      {extra.publisher}, <a href={extra.releasePage}>{extra.title}</a>, {extra.table}, published {formatFindingDate(extra.published)}{extra.reissued ? ` (reissued ${formatFindingDate(extra.reissued)})` : ""}.
+      {" "}Crown copyright, reused under the {extra.licence}. <a href={extra.url}>The workbook</a>.
+    </p>
+  ))}
   {next && <p>{next}</p>}
   <p>
     <a href={table.csvPath} download>Download the whole table (CSV)</a>: every council, raw numbers, blank where the

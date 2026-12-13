@@ -11,7 +11,8 @@
  * never zero), and the source (publisher, title, table, edition) is required.
  */
 
-export type ColumnKind = "count" | "rate" | "share" | "rank" | "text";
+/** "share" is a percentage computed here; "proportion" is a published 0 to 1 value, drawn as a percentage. */
+export type ColumnKind = "count" | "rate" | "share" | "proportion" | "rank" | "text";
 
 export interface LeagueColumn {
   key: string;
@@ -57,6 +58,24 @@ export interface LeagueSource {
   asAt: string;
 }
 
+/** The source of columns that do not come from the table's own source (deprivation, for one). */
+export interface ColumnSource {
+  id: string;
+  /** The column keys it covers. */
+  columns: string[];
+  publisher: string;
+  title: string;
+  table: string;
+  url: string;
+  releasePage: string;
+  published: string;
+  /** ISO date the same edition was reissued, where it was. */
+  reissued?: string;
+  licence: string;
+  /** The caption and CSV sentence. */
+  line: string;
+}
+
 /** A per-head rank shown beside the counts, with the floor below which it is not given. */
 export interface RateRank {
   /** The column holding the rate. */
@@ -89,6 +108,8 @@ export interface LeagueTable {
   defaultSort: { key: string; direction: "ascending" | "descending" };
   rateRank?: RateRank;
   source: LeagueSource;
+  /** Sources of columns from other publications, each named in the caption, notes and CSV. */
+  columnSources?: ColumnSource[];
   /** Paragraphs on what the table counts. */
   counts: string[];
   /** Paragraphs on what it does not count. */

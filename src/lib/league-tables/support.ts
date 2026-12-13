@@ -13,6 +13,7 @@ import { commonAreaName, firstThatFits, shortPeriod, DESCRIPTION_LIMIT_PX, DESCR
 import {
   POPULATION_FLOOR, areas, baseRow, byValueThenName, competitionRanks, leaders, leagueSource, n, tableCsvPath
 } from "./shared";
+import { DEPRIVATION_COLUMNS, deprivationCells, deprivationNote, deprivationSource } from "./deprivation";
 import type { LeagueColumn, LeagueTable } from "./types";
 
 const fitDescription = (candidates: string[]) => firstThatFits(candidates, DESCRIPTION_LIMIT_PX, DESCRIPTION_FONT_PX);
@@ -78,7 +79,8 @@ export function asylumSeekersByCouncil(): LeagueTable {
       { key: "initial", label: "Initial", counts: "In initial accommodation, while a request for support is assessed.", kind: "count", secondary: true },
       { key: "other", label: "Other sites", counts: "In other accommodation: sites procured as an alternative to hotels.", kind: "count", secondary: true },
       { key: "subsistence", label: "Subsistence only", counts: "Receiving cash support only, with no accommodation.", kind: "count", secondary: true },
-      { key: "population", label: "Population", counts: "The population the Home Office prints in the same table, from the ONS, NRS and NISRA mid-year estimates its notes name.", kind: "count", secondary: true }
+      { key: "population", label: "Population", counts: "The population the Home Office prints in the same table, from the ONS, NRS and NISRA mid-year estimates its notes name.", kind: "count", secondary: true },
+      ...DEPRIVATION_COLUMNS
     ],
     rows: sorted.map((a) =>
       baseRow(a, {
@@ -91,18 +93,20 @@ export function asylumSeekersByCouncil(): LeagueTable {
         initial: a.initialAccommodation,
         other: a.otherAccommodation,
         subsistence: a.subsistenceOnly,
-        population: a.population
+        population: a.population,
+        ...deprivationCells(a.areaCode)
       })
     ),
     defaultSort: { key: "supported", direction: "descending" },
     rateRank: { rateKey: "rate", rankKey: "rateRank", populationFloor: POPULATION_FLOOR, excluded },
     source,
+    columnSources: [deprivationSource()],
     counts: [
       ...SUPPORT_SCOPE,
       `The councils in the table hold ${n(total)} people on asylum support between them. The five accommodation columns add up to the total in every row.`
     ],
     excludes: SUPPORT_EXCLUDES,
-    notes: [],
+    notes: [deprivationNote()],
     topCount: 10,
     related: ["asylum-hotels-by-council", "councils-with-no-asylum-seekers", "asylum-ukraine-afghan-by-council"],
     csvPath: tableCsvPath("asylum-seekers-by-council")
@@ -149,7 +153,8 @@ export function asylumHotelsByCouncil(): LeagueTable {
       { key: "rate", label: "Per 10,000 residents", counts: "People in contingency accommodation per 10,000 residents.", kind: "rate" },
       ...PLACE_COLUMNS("people in contingency accommodation per 10,000 residents"),
       { key: "share", label: "Share of people on support", counts: "People in contingency accommodation as a share of everyone on asylum support in the same council, to one decimal place.", kind: "share", nullLabel: "No one on support" },
-      { key: "supported", label: "All on asylum support", counts: "Everyone on asylum support in the council at the date, in any accommodation or none.", kind: "count", secondary: true }
+      { key: "supported", label: "All on asylum support", counts: "Everyone on asylum support in the council at the date, in any accommodation or none.", kind: "count", secondary: true },
+      ...DEPRIVATION_COLUMNS
     ],
     rows: sorted.map((a) =>
       baseRow(a, {
@@ -158,12 +163,14 @@ export function asylumHotelsByCouncil(): LeagueTable {
         rate: a.contingencyAccommodationRate,
         rateRank: rateRanks.get(a) ?? null,
         share: share(a),
-        supported: a.supportedAsylum
+        supported: a.supportedAsylum,
+        ...deprivationCells(a.areaCode)
       })
     ),
     defaultSort: { key: "contingency", direction: "descending" },
     rateRank: { rateKey: "rate", rankKey: "rateRank", populationFloor: POPULATION_FLOOR, excluded },
     source,
+    columnSources: [deprivationSource()],
     counts: [
       "People on asylum support who were in contingency accommodation on the last day of the quarter. The Home Office describes it as temporary accommodation, including hotels, used when there is not enough initial or dispersal accommodation (Reg_02 note 26).",
       "The Home Office table does not split hotels from other contingency accommodation by council, so the column is the whole category. It counts people, not hotels."
@@ -173,7 +180,7 @@ export function asylumHotelsByCouncil(): LeagueTable {
       "Other accommodation, the sites procured as an alternative to hotels, which is a separate column in the source and in the table of everyone on support.",
       ...SUPPORT_EXCLUDES.slice(0, 1)
     ],
-    notes: [],
+    notes: [deprivationNote()],
     topCount: 10,
     related: ["asylum-seekers-by-council", "councils-with-no-asylum-seekers", "asylum-ukraine-afghan-by-council"],
     csvPath: tableCsvPath("asylum-hotels-by-council")

@@ -1,0 +1,31 @@
+{
+  "dataset": "mhclg_iod",
+  "publisher": "Ministry of Housing, Communities and Local Government",
+  "release": "English indices of deprivation 2025",
+  "cadence": "irregular; no next edition announced",
+  "landing": "https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025",
+  "contentApi": "https://www.gov.uk/api/content/government/statistics/english-indices-of-deprivation-2025",
+  "bank": "gov.uk",
+  "areaTier": "local authority district, lower tier (England only)",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "licenceName": "Open Government Licence v3.0",
+  "licenceEvidence": "GOV.UK page footer of the release: all content is available under the Open Government Licence v3.0, except where otherwise stated. The release page and File 10 state no other licence. Checked 2026-12-12.",
+  "statisticsStatus": "accredited official statistics",
+  "fileCount": 1,
+  "totalBytes": 226470,
+  "files": [
+    {
+      "file": "File_10_-_IoD2025_Local_Authority_District_Summaries__lower-tier__v2.xlsx",
+      "releaseId": "file10_v2",
+      "label": "File 10: Local Authority District summaries - lower tier",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6917412ebc34c86ce4e6e7fc/File_10_-_IoD2025_Local_Authority_District_Summaries__lower-tier__v2.xlsx",
+      "released": "2025-10-30",
+      "reissued": "2025-11-17",
+      "reissueNote": "Version 2. Reissued after the ONS corrected the allocation of LSOA E01027305 (West Northamptonshire 048E) from Cherwell to West Northamptonshire; File 10 was updated with minor changes (workbook Notes sheet and GOV.UK change history, 17 November 2025).",
+      "areas": 296,
+      "retrieved": "2026-12-10",
+      "sizeBytes": 226470,
+      "sha256": "6c38a2fd3998e0caf76a3ef8da331613d52d6d0320065ccef346103fd9770a7e"
+    }
+  ]
+}

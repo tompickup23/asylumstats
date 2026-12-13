@@ -8,6 +8,9 @@
  *   data/marts/uk_routes/national-route-dashboard.json the Home Office source record
  *   src/data/live/income-taxpayers-la.json             HMRC SPI table 3.14, synced from UKD
  *   src/data/area-code-aliases.json                    the one code resolver
+ *   data/canonical/mhclg_iod/iod2025-lad-imd.json       MHCLG English indices of deprivation
+ *                                                      2025, File 10 v2, IMD worksheet, via
+ *                                                      transform-iod (England only)
  *
  * Runs after transform-routes. The mart lives in data/marts/area_comparisons/, which no
  * other transform wipes: transform-routes empties data/marts/uk_routes/ on every run.
@@ -15,7 +18,10 @@
  * Counts and HMRC income are carried exactly as read (basis "published"). Rates, ranks,
  * fifths, shares and correlations are computed here (basis "derived") and name their
  * inputs. A council in the Home Office table with no HMRC median income stops the build
- * unless it is listed in INCOME_EXCEPTIONS with the reason.
+ * unless it is listed in INCOME_EXCEPTIONS with the reason. An English council that does not
+ * join the deprivation file (or a council in the file that joins no Home Office row) stops
+ * the build by name. Councils outside England carry a deprivation block of nulls and a
+ * note: the English indices do not cover them, and that is not a zero.
  *
  *   node scripts/transform/transform-area-comparisons.mjs
  */
@@ -31,6 +37,7 @@ const routes = read("data/marts/uk_routes/local-route-latest.json");
 const dashboard = read("data/marts/uk_routes/national-route-dashboard.json");
 const income = read("src/data/live/income-taxpayers-la.json");
 const aliasFile = read("src/data/area-code-aliases.json");
+const iod = read("data/canonical/mhclg_iod/iod2025-lad-imd.json");
 const OUT = resolve(ROOT, "data/marts/area_comparisons/area-comparisons.json");
 
 /** The one code resolver: a Home Office code to the code HMRC keys the same council under. */
@@ -69,6 +76,12 @@ const hoSource = dashboard.sources.find((s) => s.source_id === "local_immigratio
 if (!hoSource) throw new Error("national-route-dashboard.json has no local_immigration_groups source record.");
 const hmrc = income.sources.hmrc_spi;
 
+/** IoD 2025 File 10 rows by the code the workbook keys them under. */
+const iodByCode = new Map(iod.councils.map((c) => [c.code, c]));
+const IOD_KEYS = iod.measures.map((m) => m.key);
+const DEPRIVATION_NOT_ENGLAND =
+  "The English indices of deprivation cover England only. Scotland, Wales and Northern Ireland have their own separate indices, which are not carried here, so this council has no value. Not a zero.";
+
 const SOURCES = {
   homeOffice: {
     publisher: "Home Office",
@@ -105,6 +118,26 @@ const SOURCES = {
     sourceUrl: hmrc.url,
     landingPage: hmrc.landingPage,
     rowNote: "Each council's worksheet row and cell are carried on its income block."
+  },
+  iod: {
+    publisher: iod.source.publisher,
+    title: iod.source.title,
+    table: `${iod.source.fileTitle}, worksheet ${iod.source.sheet}`,
+    sheet: iod.source.sheet,
+    file: iod.source.file,
+    edition: "2025, File 10 version 2",
+    date: iod.source.published,
+    dateMeaning: "First publication date of the 2025 indices. The time points of the indicators behind them are set out in Annex A of the Technical Report (File 10, Notes sheet).",
+    publishedAt: iod.source.published,
+    reissuedAt: iod.source.reissued,
+    reissueNote: iod.source.reissueNote,
+    sourceUrl: iod.source.sourceUrl,
+    landingPage: iod.source.landingPage,
+    licence: iod.source.licence,
+    licenceUrl: iod.source.licenceUrl,
+    sha256: iod.source.sha256,
+    coverage: iod.source.coverage,
+    rowNote: "Each English council's worksheet row is carried on its deprivation block; the column of each value is in definitions.deprivation."
   }
 };
 
@@ -220,6 +253,8 @@ const suppressedKey = new Set(SUPPRESSED.map((s) => `${s.areaCode}:${s.measure}`
 const exceptionCodes = new Set(INCOME_EXCEPTIONS.map((e) => e.areaCode));
 const missingIncome = [];
 const seenIncomeCodes = new Set();
+const missingDeprivation = [];
+const joinedIod = new Map();
 
 const councils = routes.areas.map((area) => {
   const code = incomeCode(area.areaCode);
@@ -233,6 +268,20 @@ const councils = routes.areas.map((area) => {
   if (median !== null && exceptionCodes.has(area.areaCode)) {
     throw new Error(`${area.areaName} (${area.areaCode}) is listed in INCOME_EXCEPTIONS but HMRC now publishes its median income. Remove the exception.`);
   }
+
+  const iodRow = iodByCode.get(code) ?? null;
+  if (area.countryName === "England" && !iodRow) missingDeprivation.push(`${area.areaName} (${area.areaCode}, looked up as ${code})`);
+  if (area.countryName !== "England" && iodRow) throw new Error(`${area.areaName} (${area.areaCode}) is not in England but matches File 10 row ${iodRow.row}.`);
+  if (iodRow) joinedIod.set(iodRow.code, area);
+  const deprivation = {
+    ...Object.fromEntries(IOD_KEYS.map((key) => [key, iodRow ? iodRow.values[key] : null])),
+    basis: "published",
+    source: "iod",
+    code: iodRow?.code ?? null,
+    sheet: iodRow ? iod.source.sheet : null,
+    row: iodRow?.row ?? null,
+    ...(area.countryName === "England" ? {} : { note: DEPRIVATION_NOT_ENGLAND })
+  };
 
   const measures = {};
   for (const key of MEASURE_KEYS) {
@@ -280,7 +329,8 @@ const councils = routes.areas.map((area) => {
       rankBasis: "derived",
       fifthBasis: "derived",
       ...(median === null ? { note: INCOME_EXCEPTIONS.find((e) => e.areaCode === area.areaCode)?.reason ?? null } : {})
-    }
+    },
+    deprivation
   };
 });
 
@@ -290,6 +340,32 @@ if (missingIncome.length) {
       "Check the code resolver (src/data/area-code-aliases.json) before adding an exception."
   );
 }
+const iodUnjoined = iod.councils.filter((c) => !joinedIod.has(c.code)).map((c) => `${c.name} (${c.code}, File 10 row ${c.row})`);
+if (missingDeprivation.length || iodUnjoined.length) {
+  throw new Error(
+    "The deprivation join is incomplete.\n" +
+      (missingDeprivation.length ? `English councils in the Home Office table with no File 10 row:\n  ${missingDeprivation.join("\n  ")}\n` : "") +
+      (iodUnjoined.length ? `File 10 councils that match no Home Office row:\n  ${iodUnjoined.join("\n  ")}\n` : "") +
+      "Check the code resolver (src/data/area-code-aliases.json)."
+  );
+}
+const englandCouncils = councils.filter((c) => c.countryName === "England");
+const deprivationJoin = {
+  fileCouncils: iod.councils.length,
+  englishCouncilsInHomeOffice: englandCouncils.length,
+  joined: joinedIod.size,
+  joinedThroughAlias: englandCouncils
+    .filter((c) => c.deprivation.code !== c.areaCode)
+    .map((c) => ({ areaCode: c.areaCode, areaName: c.areaName, fileCode: c.deprivation.code })),
+  englishCouncilsNotJoined: missingDeprivation,
+  fileCouncilsNotJoined: iodUnjoined,
+  nameDifferences: englandCouncils
+    .map((c) => ({ areaCode: c.areaCode, homeOfficeName: c.areaName, fileName: iodByCode.get(c.deprivation.code).name }))
+    .filter((d) => d.homeOfficeName !== d.fileName),
+  outsideEngland: councils.length - englandCouncils.length,
+  rule: "Every English council in the Home Office table must match exactly one File 10 row through the code resolver, and every File 10 row one council; the build stops otherwise. Councils outside England carry nulls with a note. Name differences are listed for a reader to check, and are not used to join."
+};
+
 for (const e of INCOME_EXCEPTIONS) {
   if (!councils.some((c) => c.areaCode === e.areaCode)) throw new Error(`INCOME_EXCEPTIONS lists ${e.areaCode}, which is not in the Home Office table.`);
 }
@@ -452,7 +528,8 @@ const mart = {
       "Population is the mid-2025 estimate for every nation: ONS for England and Wales, NRS for Scotland and NISRA for Northern Ireland (Home Office workbook table notes 6 to 8, year ending September 2026 edition).",
       "The Home Office reports a known undercount of Homes for Ukraine arrivals into Northern Ireland via the Common Travel Area.",
       "Scottish and Welsh government super sponsor arrivals have no council and are not in any council figure.",
-      "HMRC says sub-UK income estimates should be treated with particular caution, and table 3.14 does not fully capture people whose sole income is the state pension (table notes 1 and 4)."
+      "HMRC says sub-UK income estimates should be treated with particular caution, and table 3.14 does not fully capture people whose sole income is the state pension (table notes 1 and 4).",
+      "Deprivation is England only: the English indices of deprivation 2025 rank the 296 English lower-tier councils against each other. Councils in Scotland, Wales and Northern Ireland carry nulls, never zero. The indices measure relative deprivation of neighbourhoods; a council summary is one of several published ways to sum them up, and the measures can rank the same council differently."
     ]
   },
   sources: SOURCES,
@@ -473,9 +550,16 @@ const mart = {
     rank: "1 = highest. Standard competition ranking: equal values share the best rank and the next rank skips (1, 2, 2, 4). Rates are ranked on the stored rounded value. Councils with a null value are not ranked. Income is ranked the same way, so rank 1 is the highest median income.",
     fifth: "Councils with a published median income, sorted by median income from lowest to highest (ties broken by area code), split into five groups of equal council count. When the count does not divide by five, the lowest fifths take one extra council each, in order. Fifth 1 is the lowest income fifth.",
     fifthRate: "Sum of the fifth's counts divided by the summed population of the councils in the fifth that have a count, times 10,000. Not a mean of council rates.",
-    sharePct: "The fifth's count as a percentage of the count across all councils in the fifths, rounded to 2 decimal places."
+    sharePct: "The fifth's count as a percentage of the count across all councils in the fifths, rounded to 2 decimal places.",
+    deprivation: {
+      reading: iod.reading,
+      coverage: iod.source.coverage,
+      index: "The Index of Multiple Deprivation (IMD worksheet of File 10): the overall index, combining seven domains with the weights the workbook notes give. The domain worksheets are not carried.",
+      measures: iod.measures
+    }
   },
   incomeExceptions: INCOME_EXCEPTIONS,
+  deprivationJoin,
   suppressedCells: SUPPRESSED.map((s) => ({ ...s, reason: SUPPRESSION_REASON })),
   totals: { ...totals, basis: "derived", note: "Councils with a published median income only (the fifths universe)." },
   fifths,
@@ -490,3 +574,7 @@ if (dash) throw new Error(`Area comparisons mart contains a dash character; rewo
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, text);
 console.log(`area comparisons: ${councils.length} councils, ${n} in fifths (${sizes.join(", ")}), ${INCOME_EXCEPTIONS.length} income exception(s).`);
+console.log(
+  `deprivation: ${deprivationJoin.joined} of ${deprivationJoin.fileCouncils} File 10 councils joined, ${deprivationJoin.joinedThroughAlias.length} through the code resolver ` +
+    `(${deprivationJoin.joinedThroughAlias.map((c) => c.areaName).join(", ")}), ${deprivationJoin.nameDifferences.length} name difference(s), ${deprivationJoin.outsideEngland} councils outside England left blank.`
+);

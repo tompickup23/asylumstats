@@ -42,6 +42,7 @@ const related = table.related.map((slug) => getLeagueTable(slug)).filter((t) => 
       source={table.source}
       defaultSort={table.defaultSort}
       csvName={table.slug}
+      columnSources={table.columnSources}
     />
     <p class="league-hint">
       Each council links to its own page. On a phone some columns are left out of each card; the{" "}

@@ -8,7 +8,7 @@ import { asylumHotelsByCouncil, asylumSeekersByCouncil } from "./support";
 import { councilsWithNoAsylumSeekers, schemesByCouncil } from "./schemes";
 import type { LeagueTable } from "./types";
 
-export type { LeagueColumn, LeagueRow, LeagueSource, LeagueTable, CellValue, RateRank } from "./types";
+export type { LeagueColumn, LeagueRow, LeagueSource, LeagueTable, CellValue, RateRank, ColumnSource } from "./types";
 export { POPULATION_FLOOR, buildLeagueCsv, formatCell, sourceLine, tableCsvPath, tablePath, competitionRanks } from "./shared";
 export { LOW_SUPPORT_THRESHOLD } from "./schemes";
 
