@@ -44,7 +44,8 @@ export interface CountyArea {
   areaName: string;
   supportedAsylum: number;
   afghanProgrammePopulation: number;
-  homesForUkraineArrivals: number;
+  /** Null where the Home Office suppressed the council's count (R758). */
+  homesForUkraineArrivals: number | null;
   population: number;
   /** Per 10,000 residents, as on the area record. */
   supportedAsylumRate: number | null;
@@ -61,8 +62,14 @@ export interface County {
   supportedAsylum: number;
   /** Stock at the snapshot date. Safe to sum, reconciles exactly to the source. */
   afghanProgrammePopulation: number;
-  /** Cumulative arrivals, excluding super sponsors and unallocated cases. Not a stock. */
+  /**
+   * Cumulative arrivals, excluding super sponsors and unallocated cases. Not a stock. Sums
+   * the published council figures only: a suppressed council adds nothing and is named in
+   * homesForUkraineSuppressed, so the sentence can say so.
+   */
   homesForUkraineArrivals: number;
+  /** Member councils whose Homes for Ukraine count the Home Office suppressed. */
+  homesForUkraineSuppressed: string[];
   /** Stock at the snapshot date: people in contingency accommodation, summed. */
   contingencyAccommodation: number;
   population: number;
@@ -121,7 +128,7 @@ export function getCounties(): County[] {
       areaName: area.areaName,
       supportedAsylum: area.supportedAsylum ?? 0,
       afghanProgrammePopulation: area.afghanProgrammePopulation ?? 0,
-      homesForUkraineArrivals: area.homesForUkraineArrivals ?? 0,
+      homesForUkraineArrivals: area.homesForUkraineArrivals,
       population: area.population ?? 0,
       supportedAsylumRate: area.supportedAsylumRate ?? null,
       contingencyAccommodation: area.contingencyAccommodation ?? 0
@@ -141,7 +148,8 @@ export function getCounties(): County[] {
       areaCount: list.length,
       supportedAsylum,
       afghanProgrammePopulation: sum((a) => a.afghanProgrammePopulation),
-      homesForUkraineArrivals: sum((a) => a.homesForUkraineArrivals),
+      homesForUkraineArrivals: sum((a) => a.homesForUkraineArrivals ?? 0),
+      homesForUkraineSuppressed: list.filter((a) => a.homesForUkraineArrivals === null).map((a) => a.areaName),
       contingencyAccommodation: sum((a) => a.contingencyAccommodation),
       population,
       supportedAsylumRate: population > 0

@@ -177,7 +177,7 @@ const PLACE_CSV_MEASURES: ReadonlyArray<{
   { measure: "population", pick: (a) => a.population, kind: "population estimate", note: "The population the Home Office prints in the same table" },
   { measure: "supported_asylum_per_10000", pick: (a) => a.supportedAsylumRate, kind: "rate derived by asylumstats.co.uk", note: "supported_asylum divided by population, times 10,000" },
   { measure: "afghan_resettlement_programme", pick: (a) => a.afghanProgrammePopulation, kind: "people at the date", note: "People in the area at the date, not a cumulative count of people resettled" },
-  { measure: "homes_for_ukraine_arrivals", pick: (a) => a.homesForUkraineArrivals, kind: "cumulative arrivals to the date", note: "Arrivals since the scheme opened, excluding super sponsors; counts under 5 are suppressed by the Home Office and show as 0" }
+  { measure: "homes_for_ukraine_arrivals", pick: (a) => a.homesForUkraineArrivals, kind: "cumulative arrivals to the date", note: "Arrivals since the scheme opened, excluding super sponsors; blank where the Home Office suppresses the count (fewer than 5 people, or secondary suppression)" }
 ];
 
 /** The CSV behind /data/places/<slug>.csv, from the same area record the page reads. */

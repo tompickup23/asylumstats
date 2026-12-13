@@ -160,7 +160,7 @@ describe("the schemes side by side", () => {
   it("shows a suppressed or zero Ukraine figure as not published, never as 0", () => {
     for (const row of t.rows) {
       const a = byCode.get(row.areaCode)!;
-      expect(row.cells.ukraine).toBe(a.homesForUkraineArrivals > 0 ? a.homesForUkraineArrivals : null);
+      expect(row.cells.ukraine).toBe(a.homesForUkraineArrivals !== null && a.homesForUkraineArrivals > 0 ? a.homesForUkraineArrivals : null);
       expect(row.cells.afghan).toBe(a.afghanProgrammePopulation);
     }
   });

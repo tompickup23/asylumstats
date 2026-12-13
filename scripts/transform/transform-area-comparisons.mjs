@@ -58,19 +58,14 @@ const INCOME_EXCEPTIONS = [
 ];
 
 /**
- * Cells the Home Office suppresses in Reg_02 (shown as *, fewer than 5 people, with
- * secondary suppression where needed). transform-routes reads * as 0, so the count held
- * in local-route-latest.json is 0 for these, which is not a published zero. They are
- * carried as null here. Read from the March 2026 and June 2026 editions of the workbook;
- * the September 2026 file is not held locally. The test fails if a listed council's
- * input count stops being 0, which is the sign this list has gone stale.
+ * Cells the Home Office suppresses in Reg_02 (shown as *: fewer than 5 people, or secondary
+ * suppression, Homes for Ukraine note 9). Since R758 transform-routes carries them as null
+ * with the reason in the area's notPublished record, so they are read from there rather
+ * than listed here. In the year ending September 2026 edition they are City of London and
+ * the Isles of Scilly, Homes for Ukraine column, as in March and June 2026.
  */
-const SUPPRESSED = [
-  { areaCode: "E09000001", areaName: "City of London", measure: "ukraine" },
-  { areaCode: "E06000053", areaName: "Isles of Scilly", measure: "ukraine" }
-];
 const SUPPRESSION_REASON =
-  "Suppressed by the Home Office in Reg_02 (shown as *): fewer than 5 people, for disclosure control. Not a zero.";
+  "Suppressed by the Home Office in Reg_02 (shown as *): fewer than 5 people, or secondary suppression, for disclosure control. Not a zero.";
 
 const hoSource = dashboard.sources.find((s) => s.source_id === "local_immigration_groups");
 if (!hoSource) throw new Error("national-route-dashboard.json has no local_immigration_groups source record.");
@@ -191,6 +186,13 @@ const MEASURES = {
 };
 const MEASURE_KEYS = Object.keys(MEASURES);
 
+// See SUPPRESSION_REASON above.
+const SUPPRESSED = routes.areas.flatMap((area) =>
+  Object.entries(MEASURES)
+    .filter(([, m]) => area.notPublished?.[m.field] !== undefined)
+    .map(([measure]) => ({ areaCode: area.areaCode, areaName: area.areaName, measure }))
+);
+
 const POPULATION = {
   column: "P",
   header: "Population",
@@ -286,11 +288,11 @@ const councils = routes.areas.map((area) => {
   const measures = {};
   for (const key of MEASURE_KEYS) {
     const raw = area[MEASURES[key].field];
-    if (!Number.isFinite(raw) || raw < 0) throw new Error(`Invalid ${key} count for ${area.areaCode}.`);
     const suppressed = suppressedKey.has(`${area.areaCode}:${key}`);
-    if (suppressed && raw !== 0) {
-      throw new Error(`${area.areaName} ${key} is listed as suppressed but the input count is ${raw}. Update SUPPRESSED.`);
+    if (suppressed !== (raw === null)) {
+      throw new Error(`${area.areaName} ${key} is ${raw}; a null count needs a notPublished reason and a reason needs a null count.`);
     }
+    if (!suppressed && (!Number.isFinite(raw) || raw < 0)) throw new Error(`Invalid ${key} count for ${area.areaCode}.`);
     const count = suppressed ? null : raw;
     measures[key] = {
       count,

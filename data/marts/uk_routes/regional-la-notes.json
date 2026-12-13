@@ -1,0 +1,210 @@
+{
+  "publisher": "Home Office",
+  "document": "Immigration system statistics: regional and local authority data",
+  "edition": "Year ending September 2026",
+  "releaseDate": "2026-11-26",
+  "sourceUrl": "https://assets.publishing.service.gov.uk/media/6b04824b992d28898996bcb4/regional-and-local-authority-dataset-sep-2026.ods",
+  "fileName": "regional-and-local-authority-dataset-sep-2026.ods",
+  "sha256": "2654fac76d5ad823eb89d798f88e9466d3946b5563a0fe145d824601083d7036",
+  "sheet": "Notes",
+  "licence": "Crown copyright, Open Government Licence v3.0",
+  "tableNotes": [
+    {
+      "number": 1,
+      "text": "This product brings together data from across the Home Office and Ministry of Housing, Communities and Local Government on specific immigration groups identified as of interest by LAs. These groups are: arrivals through the Homes for Ukraine visa route, those settled and in bridging accommodation arriving through the Afghan citizens resettlement scheme (ACRS), Afghan Relocations and Assistance Policy (ARAP) and Afghanistan Response Route (ARR), those being supported following claims for asylum.",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 2,
+      "text": "This product does not provide data on any other migration cohorts that may require support from local authorities or for which local authorities are required to provide support.",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 3,
+      "text": "The information in this report has been extracted from local management information and databases. As such it should be treated as provisional and therefore subject to change. In particular, it should be understood that definitions and data may not match with data drawn from other sources such as directly from accommodation providers.",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 4,
+      "text": "The data was correct as at the time of extraction (the last day of the quarter, or the closest date possible for data extraction). These numbers can change daily. Therefore, since the date of extraction, individuals may have moved location (or accommodation type).",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 5,
+      "text": "Please note that in Reg_02 the totals for all pathways and the per capita percentages for City of London and Isles of Scilly do not include Homes for Ukraine arrivals, due to suppression (in line with published Homes for Ukraine figures). These suppressed figures are included in the totals shown in Reg_01.",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 6,
+      "text": "Source for the mid-year 2025 population estimates for England and Wales (Mid-2025: 2023 local authority boundaries, table MYE4): Estimates of the population for England and Wales - Office for National Statistics (ons.gov.uk)",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 7,
+      "text": "Source for the mid-year 2025 population estimates for Scotland (table 4): Mid-2025 population estimates - National Records of Scotland (NRS)",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 8,
+      "text": "Source for the mid-year 2025 population estimates for Northern Ireland: 2025 Mid-Year Population Estimates for Northern Ireland | Northern Ireland Statistics and Research Agency (nisra.gov.uk)",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 9,
+      "text": "This data is published by local authority. The local authority list is subject to change following structural changes to local government. See the ONS Geoportal website for the latest list of local authorities.",
+      "tables": "Reg_01, Reg_02"
+    }
+  ],
+  "groupNotes": [
+    {
+      "number": 1,
+      "text": "The Homes for Ukraine data have been assigned to local authorities or country based on the postcode of the sponsor’s address, or of the accommodation address if the applicant is not planning to stay at the sponsor’s address. The data shows the number of arrivals into the UK, but is not necessarily reflective of the persons having arrived at the location noted in the table. It is not wholly comparable with the Afghan and Asylum data, which measure stock population (the number of people in the LA on the last day of the quarter).",
+      "group": "Homes for Ukraine",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 2,
+      "text": "These data are likely to include some duplicate records. As such they are a reflection of the information held in the system and may not be an exact record of the number of individuals who have been issued visas. Caution should therefore be exercised in using these figures.",
+      "group": "Homes for Ukraine",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 3,
+      "text": "Not all records of visas issued have a suitable postcode for mapping to upper or lower tier local authorities. Therefore these figures will not add up to the UK total for Homes for Ukraine published elsewhere in the Immigration System Statistics release.",
+      "group": "Homes for Ukraine",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 4,
+      "text": "These data do not contain numbers of arrivals for visas issued through the Ukraine Family Scheme.",
+      "group": "Homes for Ukraine",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 5,
+      "text": "There is a known undercount in the Northern Ireland ‘Arrivals into the UK’ data. This is due to people arriving into the Republic of Ireland and entering Northern Ireland via the Common Travel Area, where travel is not covered by the methods used to record entry to other parts of the UK. Ways to understand the scale of this undercount are being explored.",
+      "group": "Homes for Ukraine",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 6,
+      "text": "Some beneficiaries have indicated that either the Scottish Government or Welsh Government are their sponsor under the devolved government sponsor (also known as ‘super-sponsor’) element of the scheme. This is where Welsh and Scottish governments have undertaken to match beneficiaries without a named sponsor at the point of application, to a suitable sponsor in due course. Consequently, beneficiaries under the 'super-sponsor' schemes are not included in this data as they have no known location on their visa applications.",
+      "group": "Homes for Ukraine",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 7,
+      "text": "Super sponsor arrivals are included in tables Reg_01 and Reg_02. However, a local authority breakdown for these super sponsor arrivals is not provided in Reg_02, as robust and comprehensive data on the location of super sponsor Homes for Ukraine arrivals is not currently held.",
+      "group": "Homes for Ukraine",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 8,
+      "text": "Homes for Ukraine data in this report is from local management information (MI) databases. The data has not been quality assured to the level of Official Statistics. The data is therefore provisional and subject to change.",
+      "group": "Homes for Ukraine",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 9,
+      "text": "In table Reg_02, figures representing fewer than 5 people in a local authority have been suppressed for disclosure control purposes and are represented with *. Secondary suppression has also been implemented where needed. Any suppressed figures are not included in 'All pathways (total)' sums, but are included in the totals in table Reg_01.",
+      "group": "Homes for Ukraine",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 10,
+      "text": "Data on the Afghan Resettlement Programme includes those relocated after applying to the Afghan Relocations and Assistance Policy, or resettled under the Afghan Citizens Resettlement Scheme. It also includes those resettled on the Afghanistan Response Route.",
+      "group": "Afghan Resettlement Programme",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 11,
+      "text": "The data are a measure of stock population - that is, the number of people who were in the location at the time the data was extracted (last day of the quarter).",
+      "group": "Afghan Resettlement Programme",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 12,
+      "text": "The data in this report are from local management information (MI) databases. The data has not been quality assured to the level of Official Statistics. Work is underway to reconcile local MI and migrate it to official Home Office caseworking systems. The data is therefore provisional and subject to change.",
+      "group": "Afghan Resettlement Programme",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 13,
+      "text": "'Transitional' accommodation refers to a small cohort of families who have been pre-matched into settled accommodation but are awaiting their move to settled accommodation.",
+      "group": "Afghan Resettlement Programme",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 14,
+      "text": "Location of individuals is based on the accomodation address recorded on the date data were extracted.",
+      "group": "Afghan Resettlement Programme",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 15,
+      "text": "'Settled' accommodation refers to individuals who are no longer supported by Home Office. They are in settled (permanent) housing, supported by LAs (or in some cases self-funded). A small number of these may be supported by LAs in temporary accommodation, under local authority homelessness duties, of time before moving to permanent accommodation.",
+      "group": "Afghan Resettlement Programme",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 16,
+      "text": "Figures for those 'settled in LA housing' relate to individuals in settled accommodation provided by local authorities. Figures for those 'settled in PRS housing' relate to individuals in settled accommodation within the private rented sector (some of which receive LA funding, some of which do not).",
+      "group": "Afghan Resettlement Programme",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 17,
+      "text": "There are some individuals with unknown accommodation or location – this includes individuals who arranged their own accommodation immediately upon arrival (e.g. with family) or left hotels without providing a forwarding address.",
+      "group": "Afghan Resettlement Programme",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 18,
+      "text": "The sum of the cases with 'Unknown' LAs in transitional and settled accommodation is less than the total number of Afghan cases with 'Unknown' LA's because there are a number of cases where type of accommodation is not recorded accurately so they cannot be divided into transitional or settled categories.",
+      "group": "Afghan Resettlement Programme",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 19,
+      "text": "The number of individuals in accommodation is lower than the total number of individuals evacuated from Afghanistan as not all evacuated individuals required relocation / support in the UK (e.g. evacuated British citizens).",
+      "group": "Afghan Resettlement Programme",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 20,
+      "text": "In some cases the responsibility for integration support and resettlement sits with another body (e.g. the local county council, rather than the local authority itself, or a geographically different authority altogether).",
+      "group": "Afghan Resettlement Programme",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 21,
+      "text": "Data on accommodation type for Afghan Resettlement Programme cases is subject to revisions as individuals move from temporary to permanent accommodation. However, due to the transition between caseworking systems, revising previous quarters data on accommodation is not currently possible. This means that totals for temporary (transitional) accommodation are likely to be an overcount, and totals for permanent (settled) accommodation are likely to be an un-dercount, as the older data has not been revised to reflect movements into permanent accommodation.",
+      "group": "Afghan Resettlement Programme",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 22,
+      "text": "Figures refers to individuals (including dependants) in receipt of Home Office support, provided under the 1999 Immigration and Asylum Act (under statutory support provisions Section 98, Section 95 and Section 4). The number of people in receipt of support changes daily. Figures reflect the number of people in receipt of support as at the end of the period, rather than the total supported throughout the period.",
+      "group": "Supported Asylum seekers",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 23,
+      "text": "Location of an individual on Home Office support is based on the address for their subsistence payments or accommodation.",
+      "group": "Supported Asylum seekers",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 24,
+      "text": "Accommodation type:\n- Initial accommodation: This is provided to asylum seekers who have indicated that they are unable to support themselves or their families and are therefore at risk of destitution. It is made available in order to provide shelter while a request for Asylum Support is being assessed. Occupants of Initial Accommodation who receive a positive outcome to their support request generally move to Dispersal (longer term) accommodation when suitable property becomes available. \n- Dispersal accommodation is provided to Asylum Seekers whose claim for Asylum Support has been agreed. Occupants of Dispersal Accommodation are permitted to stay there whilst they remain eligible for Asylum Support.\n- Contingency accommodation: This is temporary accommodation (including hotels) used when there is insufficient Initial or Dispersal accommodation available. People housed in contingency accommodation generally move to Dispersal Accommodation when suitable property becomes available.\n- Other accommodation: Alternative sites including Bibby Stockholm, Wethersfield and Crowborough plus a small number of people for whom the accommodation type could not be determined.\n- Subsistence only: Individuals who receive subsistence (cash) support but not accommodation.",
+      "group": "Supported Asylum seekers",
+      "tables": "Reg_01, Reg_02"
+    },
+    {
+      "number": 25,
+      "text": "Figures do not include unaccompanied asylum seeking children (UASC) or those leaving care. Data on UASC in England, by local authority, is published by the Department for Education.",
+      "group": "Supported Asylum seekers",
+      "tables": "Reg_01, Reg_02"
+    }
+  ]
+}

@@ -132,6 +132,10 @@ describe("no impossible values anywhere", () => {
       expect(county.supportedAsylum).toBeGreaterThanOrEqual(0);
       expect(county.afghanProgrammePopulation).toBeGreaterThanOrEqual(0);
       expect(county.homesForUkraineArrivals).toBeGreaterThanOrEqual(0);
+      // R758: a member council whose count is suppressed is named, never summed as 0.
+      expect(county.homesForUkraineSuppressed).toEqual(
+        county.areas.filter((a) => a.homesForUkraineArrivals === null).map((a) => a.areaName)
+      );
       if (county.supportedAsylumRate !== null) {
         expect(county.supportedAsylumRate).toBeLessThan(500);
       }

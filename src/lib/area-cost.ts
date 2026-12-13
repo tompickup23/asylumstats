@@ -25,7 +25,7 @@ const countSource = dashboard.sources.find(s => s.source_id === "local_immigrati
 if (!countSource) throw new Error("Area costs require the local Home Office source record.");
 
 export const AREA_COST_SOURCES = {
-  counts: { ...countSource, table: "Reg_02", accommodationNotes: "Notes 24, 26 and 27" },
+  counts: { ...countSource, table: "Reg_02", accommodationNotes: "Note 24" },
   taxpayers: taxpayers.sources.hmrc_spi,
   population: population.source,
   dwellings: { url: dwellings.sourceUrl, title: dwellings.source, updated: dwellings.lastUpdated },
