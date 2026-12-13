@@ -178,3 +178,12 @@ describe("league tables: deprivation columns", () => {
     }
   });
 });
+
+describe("deprivation source line", () => {
+  it("carries the reissue date wherever the publication date is shown", async () => {
+    const { deprivationSource } = await import("../src/lib/league-tables/deprivation");
+    const source = deprivationSource();
+    expect(source.reissued, "version 2 of File 10 was reissued; the notes must say so").toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(source.reissued! >= source.published).toBe(true);
+  });
+});

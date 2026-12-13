@@ -55,6 +55,7 @@ export function deprivationSource(): ColumnSource {
     url: iod.sourceUrl,
     releasePage: iod.landingPage,
     published: iod.publishedAt,
+    reissued: iod.reissuedAt,
     licence: iod.licence,
     line: `${iod.publisher}, ${iod.title}, ${iod.table}, published ${formatFindingDate(iod.publishedAt)} (reissued ${formatFindingDate(iod.reissuedAt)})`
   };
