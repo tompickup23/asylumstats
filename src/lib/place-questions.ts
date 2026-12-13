@@ -92,7 +92,7 @@ export function buildPlaceQuestions(input: PlaceQuestionInput): AskedAndAnswered
   items.push({
     id: "ukraine",
     question: `How many Ukrainians came to ${place} under Homes for Ukraine?`,
-    answer: ukraineAnswer(input.homesForUkraineArrivals ?? 0, snapshotDate, place)
+    answer: ukraineAnswer(input.homesForUkraineArrivals ?? null, snapshotDate, place)
   });
 
   if (primeProviderName && supportedAsylum > 0) {

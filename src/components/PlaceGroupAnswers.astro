@@ -6,7 +6,7 @@
  * caveat second. Sentences come from src/lib/place-landing.ts, where the Home Office
  * definitions are quoted. No site is ever named, listed or located.
  */
-import { afghanAnswer, hotelsAnswer, ukraineAnswer } from "../lib/place-landing";
+import { afghanAnswer, hotelsAnswer, ukraineAnswer, ukraineSuppressedNote } from "../lib/place-landing";
 import { formatFindingDate } from "../lib/finding-dates";
 import { formatRatePer10k } from "../lib/rate-format";
 import { slugifyAreaName } from "../lib/site";
@@ -18,7 +18,8 @@ export interface GroupMember {
   supportedAsylumRate: number | null;
   contingencyAccommodation: number;
   afghanProgrammePopulation: number;
-  homesForUkraineArrivals: number;
+  /** Null where the Home Office suppressed the council's count (R758). */
+  homesForUkraineArrivals: number | null;
 }
 
 interface Props {
@@ -41,6 +42,9 @@ const councils = members.length === 1 ? "its 1 council" : `its ${members.length}
 const summed = `The ${groupKind} figure is the sum of the published figures for ${councils}.`;
 const when = formatFindingDate(snapshotDate);
 const fmt = (v: number) => v.toLocaleString("en-GB");
+const ukraineSuppressed = ukraineSuppressedNote(
+  members.filter((m) => m.homesForUkraineArrivals === null).map((m) => m.areaName)
+);
 ---
 
 <section class="section shell group-q" aria-label={`Asylum hotels and resettlement routes in ${groupName}`}>
@@ -89,8 +93,8 @@ const fmt = (v: number) => v.toLocaleString("en-GB");
   <article class="group-q-item" id="ukraine">
     <h2 class="group-q-head">How many Ukrainians came to {groupName} under Homes for Ukraine?</h2>
     <p class="group-q-answer">
-      {ukraineAnswer(total((m) => m.homesForUkraineArrivals), snapshotDate, groupName)} {summed} Arrivals
-      the Home Office could not place in any council are not in it.
+      {ukraineAnswer(total((m) => m.homesForUkraineArrivals ?? 0), snapshotDate, groupName)} {summed} Arrivals
+      the Home Office could not place in any council are not in it.{ukraineSuppressed}
     </p>
   </article>
 </section>

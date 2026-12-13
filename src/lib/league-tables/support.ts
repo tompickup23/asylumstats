@@ -2,7 +2,8 @@
  * The two tables built on the asylum support columns of Reg_02: everyone on support, and
  * the people in contingency accommodation, the Home Office category that includes hotels.
  *
- * Contingency accommodation in the Home Office's own words (Reg_02 notes sheet, note 26):
+ * Contingency accommodation in the Home Office's own words (Reg_02 notes sheet, note 24 in
+ * the year ending September 2026 edition):
  * temporary accommodation, including hotels, used when there is not enough initial or
  * dispersal accommodation. The column counts people at the quarter end, not hotels, and
  * nothing here names, lists or locates a site.
@@ -29,9 +30,9 @@ const SUPPORT_SCOPE = [
 ];
 
 const SUPPORT_EXCLUDES = [
-  "Unaccompanied asylum seeking children and care leavers, who are looked after by councils and counted by the Department for Education (note 29).",
+  "Unaccompanied asylum seeking children and care leavers, who are looked after by councils and counted by the Department for Education (note 25).",
   "People seeking asylum who are not on Home Office support, and people whose location the Home Office records as unknown.",
-  "Being on support is not the same as being housed: people on subsistence only receive cash support and no accommodation (note 28)."
+  "Being on support is not the same as being housed: people on subsistence only receive cash support and no accommodation (note 24)."
 ];
 
 export function asylumSeekersByCouncil(): LeagueTable {
@@ -172,7 +173,7 @@ export function asylumHotelsByCouncil(): LeagueTable {
     source,
     columnSources: [deprivationSource()],
     counts: [
-      "People on asylum support who were in contingency accommodation on the last day of the quarter. The Home Office describes it as temporary accommodation, including hotels, used when there is not enough initial or dispersal accommodation (Reg_02 note 26).",
+      "People on asylum support who were in contingency accommodation on the last day of the quarter. The Home Office describes it as temporary accommodation, including hotels, used when there is not enough initial or dispersal accommodation (Reg_02 note 24).",
       "The Home Office table does not split hotels from other contingency accommodation by council, so the column is the whole category. It counts people, not hotels."
     ],
     excludes: [

@@ -99,11 +99,17 @@ describe("question headings on council pages", () => {
       const afghan = items.find((q) => q.id === "afghan")!.answer;
       const ukraine = items.find((q) => q.id === "ukraine")!.answer;
       if (area.afghanProgrammePopulation > 0) expect(afghan).toContain(fmt(area.afghanProgrammePopulation));
-      if (area.homesForUkraineArrivals > 0) expect(ukraine).toContain(fmt(area.homesForUkraineArrivals));
+      const arrivals = area.homesForUkraineArrivals;
+      if (arrivals !== null && arrivals > 0) expect(ukraine).toContain(fmt(arrivals));
+      // R758: a suppressed count is said to be not published, never given as a number.
+      if (arrivals === null) {
+        expect(ukraine).toMatch(/does not publish a Homes for Ukraine figure/);
+        expect(ukraine).toMatch(/not a zero/);
+      }
       expect(afghan).toContain("not everyone resettled");
       expect(ukraine).toContain("not of who lives there");
-      const combined = fmt(area.afghanProgrammePopulation + area.homesForUkraineArrivals);
-      if (area.afghanProgrammePopulation > 0 && area.homesForUkraineArrivals > 0) {
+      const combined = fmt(area.afghanProgrammePopulation + (arrivals ?? 0));
+      if (area.afghanProgrammePopulation > 0 && arrivals !== null && arrivals > 0) {
         expect(afghan + ukraine).not.toContain(` ${combined} `);
       }
     }
@@ -120,7 +126,8 @@ describe("the per-council CSV", () => {
       expect(value("contingency_accommodation")).toBe(String(area.contingencyAccommodation));
       expect(value("subsistence_only")).toBe(String(area.subsistenceOnly));
       expect(value("afghan_resettlement_programme")).toBe(String(area.afghanProgrammePopulation));
-      expect(value("homes_for_ukraine_arrivals")).toBe(String(area.homesForUkraineArrivals));
+      // R758: a suppressed count is a blank cell, never 0 or "null".
+      expect(value("homes_for_ukraine_arrivals")).toBe(area.homesForUkraineArrivals === null ? "" : String(area.homesForUkraineArrivals));
       for (const row of rows) {
         expect(row[0]).toBe(area.areaCode);
         expect(row[5]).toBe(area.snapshotDate);

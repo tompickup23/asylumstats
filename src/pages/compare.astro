@@ -47,6 +47,8 @@ const supportedRateStats = getDistributionStats(
 const contingencyStats = getDistributionStats(
   localRouteLatest.areas.map((place) => place.contingencyAccommodation)
 );
+// R758: a suppressed Homes for Ukraine count is shown as not published, never as 0.
+const ukraineCell = (value: number | null) => (value === null ? "Not published (suppressed)" : value.toLocaleString());
 const compareRegions = [...new Set(comparePlaces.map((place) => place.regionName))];
 const regionalPressure = getRegionPressureSummaries(localRouteLatest.areas);
 const compareExplorerRegions = [...new Set(localRouteLatest.areas.map((place) => place.regionName))].sort();
@@ -55,7 +57,7 @@ const compareProfiles = comparePlaces.map((place) => {
   const contingencySharePct = place.supportedAsylum
     ? Number(((place.contingencyAccommodation / place.supportedAsylum) * 100).toFixed(1))
     : 0;
-  const humanitarianTotal = place.homesForUkraineArrivals + place.afghanProgrammePopulation;
+  const humanitarianTotal = (place.homesForUkraineArrivals ?? 0) + place.afghanProgrammePopulation;
 
   return {
     place,
@@ -78,7 +80,7 @@ const compareProfiles = comparePlaces.map((place) => {
 const compareExplorerItems = [...localRouteLatest.areas]
   .sort((a, b) => b.supportedAsylum - a.supportedAsylum || a.areaName.localeCompare(b.areaName))
   .map((place) => {
-    const humanitarianTotal = place.homesForUkraineArrivals + place.afghanProgrammePopulation;
+    const humanitarianTotal = (place.homesForUkraineArrivals ?? 0) + place.afghanProgrammePopulation;
     const contingencySharePct = place.supportedAsylum
       ? Number(((place.contingencyAccommodation / place.supportedAsylum) * 100).toFixed(1))
       : 0;
@@ -199,7 +201,7 @@ const compareMatrixRows = [
   {
     label: "Homes for Ukraine arrivals",
     note: "Recorded arrivals",
-    format: (place: ComparePlace) => place.homesForUkraineArrivals.toLocaleString()
+    format: (place: ComparePlace) => ukraineCell(place.homesForUkraineArrivals)
   },
   {
     label: "Afghan programme population",
@@ -489,7 +491,7 @@ const compareSections = [
             </div>
             <div class="data-row">
               <span>Homes for Ukraine arrivals</span>
-              <span class="data-row-value">{place.homesForUkraineArrivals.toLocaleString()}</span>
+              <span class="data-row-value">{ukraineCell(place.homesForUkraineArrivals)}</span>
             </div>
             <div class="data-row">
               <span>Afghan programme population</span>

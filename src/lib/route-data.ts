@@ -214,8 +214,14 @@ export interface LocalRouteAreaSummary {
   regionName: string;
   countryName: string;
   population: number;
-  homesForUkraineArrivals: number;
+  /**
+   * Null where Reg_02 prints "*" (suppressed: fewer than 5 people, or secondary
+   * suppression, Homes for Ukraine note 9). The reason is in notPublished. Never 0 for that.
+   */
+  homesForUkraineArrivals: number | null;
   homesForUkraineRate: number | null;
+  /** Why a count is null, keyed by field, in the Home Office's terms (R758). */
+  notPublished?: { homesForUkraineArrivals?: string };
   afghanProgrammePopulation: number;
   afghanProgrammeRate: number | null;
   afghanProgrammeLaHousing: number;

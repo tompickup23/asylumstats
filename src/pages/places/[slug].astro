@@ -104,11 +104,12 @@ const contingencyRank =
 
 const pathwayBreakdown = [
   { label: "Supported asylum", value: area.supportedAsylum },
+  // R758: null where the Home Office suppresses the count; the bar is left empty and says so.
   { label: "Homes for Ukraine", value: area.homesForUkraineArrivals },
   { label: "Afghan programme", value: area.afghanProgrammePopulation },
   { label: "Resettlement cumulative", value: area.resettlementCumulativeTotal ?? 0 }
 ];
-const maxPathwayValue = Math.max(...pathwayBreakdown.map((item) => item.value), 1);
+const maxPathwayValue = Math.max(...pathwayBreakdown.map((item) => item.value ?? 0), 1);
 
 const areaTrend = getAreaTrendSummary(area.areaCode);
 // Change since the previous Home Office release, both counts from Reg_02 (R505).
@@ -462,10 +463,10 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
           <div class="metric-bar">
             <div style="min-width: 10rem;">
               <strong>{item.label}</strong>
-              <div class="tiny">{item.value.toLocaleString()}</div>
+              <div class="tiny">{item.value === null ? "Not published (suppressed by the Home Office)" : item.value.toLocaleString()}</div>
             </div>
             <div class="metric-track">
-              <div class="metric-fill" style={`width: ${(item.value / maxPathwayValue) * 100}%`}></div>
+              <div class="metric-fill" style={`width: ${((item.value ?? 0) / maxPathwayValue) * 100}%`}></div>
             </div>
           </div>
         ))}
