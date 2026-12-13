@@ -43,7 +43,13 @@ const HAC_LETTER_OCT_2025 = {
   published: "2025-10-14"
 };
 
-/** Cost per person per night, including VAT. */
+/**
+ * Cost per person per night. The August 2026 letter (page 2) gives the April 2026 rates
+ * "inclusive of VAT and based on latest 3-month averages" and calls the £199 figure
+ * "contingency accommodation"; written answer UIN 41698 (HOTEL_COST_2026_RESTATED) gives
+ * the same £199 for hotels. The October 2025 letter (page 11) gives the end of June 2025
+ * rates for "Contingency hotels" and does not say whether they include VAT.
+ */
 export const COST_PER_NIGHT = {
   hotel2026: { value: 199, label: "Contingency hotel, per person per night", appliesTo: "April 2026", ...HAC_LETTER_AUG_2026 },
   hotelPerBed2026: { value: 95, label: "Contingency hotel, per bed per night", appliesTo: "April 2026", ...HAC_LETTER_AUG_2026 },
@@ -52,6 +58,17 @@ export const COST_PER_NIGHT = {
   dispersal2025: { value: 23.25, label: "Dispersal housing, per person per night", appliesTo: "end of June 2025", ...HAC_LETTER_OCT_2025 },
   wethersfield2025: { value: 132, label: "Wethersfield, per person per night", appliesTo: "end of June 2025", ...HAC_LETTER_OCT_2025 }
 } satisfies Record<string, OfficialFigure>;
+
+/**
+ * The £199 restated, for hotels, in a written answer read from the Parliament written
+ * questions API on 13 December 2026. Home Office again, so a restatement, not corroboration.
+ */
+export const HOTEL_COST_2026_RESTATED = {
+  source: "Anna Turley MP, written answer UIN 41698, answered 23 November 2026",
+  url: "https://questions-statements.parliament.uk/written-questions/detail/2026-11-10/41698",
+  published: "2026-11-23",
+  quote: "As we close hotels, average daily costs have risen to £199 per person per night as a result of low utilisation."
+};
 
 /** The reason the April 2026 letter gives for the per-person rise, verbatim. */
 export const HOTEL_COST_RISE_REASON =
@@ -84,6 +101,26 @@ export const SUPPORT_RATES = {
   oneToThree: { value: 5.25, label: "Extra weekly payment, child aged 1 to 3", appliesTo: "since 15 January 2024", ...SUPPORT_PAGE },
   maternity: { value: 300, label: "One-off maternity payment", appliesTo: "since 15 January 2024", ...SUPPORT_PAGE }
 } satisfies Record<string, OfficialFigure>;
+
+/**
+ * What was paid before the standard rate became £49.18 on 15 January 2024. The regulations
+ * said £40.85 (SI 2022/78), but the Home Office paid more by interim policy decision: £45.00
+ * from 21 December 2022 and £47.39 from 17 July 2023. Read on 13 December 2026 from the
+ * Explanatory Memorandum to SI 2023/1372, paragraph 7.5 (pages 2 to 3); the Home Office's
+ * 2023 rate review says "increased from £47.39 to £49.18". Independent corroboration:
+ * Migration Observatory, "Deprivation and the no recourse to public funds (NRPF) condition",
+ * 15 November 2023, page 4 ("£47.39 per week").
+ */
+export const SUPPORT_RATE_BEFORE_2024 = {
+  value: 47.39,
+  statutory: 40.85,
+  label: "Standard weekly allowance paid, per person",
+  appliesTo: "17 July 2023 to 14 January 2024",
+  paidFrom: "17 July 2023",
+  source: "Explanatory Memorandum to the Asylum Support (Amendment) Regulations 2023 (SI 2023/1372), paragraph 7.5",
+  url: "https://www.legislation.gov.uk/uksi/2023/1372/pdfs/uksiem_20231372_en_001.pdf",
+  published: "2023-12-11"
+} satisfies OfficialFigure & Record<string, string | number>;
 
 /**
  * Home Office funding instructions, read on GOV.UK on 25 October 2026.

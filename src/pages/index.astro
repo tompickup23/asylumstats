@@ -251,8 +251,13 @@ const heroStats = [
     value: fmtGbp(dailyCostGbp),
     label: `a day on asylum hotels in ${dailyCostPeriod}`,
     deck:
-      `That is ${fmtGbp(annualCostGbp)} across ${dailyCostPeriod}, inside the £4bn the Home Office ` +
-      `spent on asylum support altogether. The hotel population has fallen since: ` +
+      // CDP-2025-0184, Background, verbatim: "In 2024/25, the Home Office spent £4bn on
+      // asylum support. This includes £2.1bn on hotel accommodation for asylum seekers,
+      // which is equivalent to £5.77m per day." The pack links the £4bn to the Home Office
+      // Annual Report and Accounts 2024 to 2025. Read 13 December 2026.
+      `That is £${(annualCostGbp / 1_000_000_000).toFixed(1)}bn across ${dailyCostPeriod}, inside the £4bn ` +
+      `the Home Office spent on asylum support altogether that year, as its annual report records. ` +
+      `The hotel population has fallen since: ` +
       `${fmtInt(latestQuarter.hotelAccommodation)} people were in hotels at ${snapshotDate}.`,
     basis: "Hotel accommodation only, 2024/25. Published estimate.",
     sourceLabel: "House of Commons Library, CDP-2025-0184",

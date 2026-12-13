@@ -8,11 +8,13 @@ import { buildPlacePath } from "../site";
 import { fmtInt, formatLongDate } from "../headline-figures";
 import {
   COST_PER_NIGHT,
+  HOTEL_COST_2026_RESTATED,
   HOTEL_COST_RISE_REASON,
   HOTEL_EXITS_2026,
   HOTEL_SITE_COUNTS,
   LARGE_SITES,
   SUPPORT_CHARGE,
+  SUPPORT_RATE_BEFORE_2024,
   SUPPORT_RATES,
   gbp
 } from "../official-figures";
@@ -64,6 +66,7 @@ function hotelCostPerNight(): Explainer {
     ],
     sources: [
       { label: hotel2026.source, url: hotel2026.url },
+      { label: HOTEL_COST_2026_RESTATED.source, url: HOTEL_COST_2026_RESTATED.url },
       { label: hotel2025.source, url: hotel2025.url }
     ],
     keyFigures: [
@@ -83,7 +86,7 @@ function hotelCostPerNight(): Explainer {
       sourceUrl: seriesUrl
     },
     basis: [
-      `The per person figure divides what the Home Office pays for its hotels by the people staying in them. The same letter gives ${gbp(hotelPerBed2026.value)} per bed, which divides by capacity instead. The gap between the two is the cost of empty beds, and it widens as hotels empty ahead of closing.`,
+      `The letter of 26 August 2026 calls the ${gbp(hotel2026.value)} figure contingency accommodation; a written answer of ${formatLongDate(HOTEL_COST_2026_RESTATED.published)} gave the same ${gbp(hotel2026.value)} per person per night for hotels. The per person figure divides what the Home Office pays for its hotels by the people staying in them. The August letter also gives ${gbp(hotelPerBed2026.value)} per bed, which divides by capacity instead. The gap between the two is the cost of empty beds, and it widens as hotels empty ahead of closing.`,
       `The Home Office repeated ${gbp(Math.floor(hotel2025.value))} a night, without a date, in a press release on 30 June 2026. That was the cost at the ${hotel2025.appliesTo}, not the current one. The Migration Observatory's widely quoted ${gbp(170)} for 2024/25 is its own estimate, not a Home Office figure.`
     ],
     questions: [
@@ -163,7 +166,7 @@ function hotelsInUse(): Explainer {
     answer:
       `${latestClause}. ` +
       `That is down from ${january.value} in January 2026 and over ${peakCount.value} at the peak in ${peakCount.appliesTo}. ` +
-      `They held ${fmtInt(last.value)} people at ${asAt}, against ${fmtInt(peak.value)} at the peak on ${formatLongDate(peak.periodEnd)}.`,
+      `Asylum hotels held ${fmtInt(last.value)} people at ${asAt}, against ${fmtInt(peak.value)} at the peak on ${formatLongDate(peak.periodEnd)}.`,
     asAt: latestCount.published,
     asAtLabel: latestCount.asAtGiven
       ? `hotels on ${latestCount.appliesTo}, people at ${asAt}`
@@ -275,7 +278,8 @@ function weeklyAllowance(): Explainer {
     ],
     sources: [
       { label: standard.source, url: standard.url },
-      { label: catered.source, url: catered.url }
+      { label: catered.source, url: catered.url },
+      { label: SUPPORT_RATE_BEFORE_2024.source, url: SUPPORT_RATE_BEFORE_2024.url }
     ],
     keyFigures: [standard, catered, pregnant, underOne, oneToThree, maternity].map((rate) => ({
       label: rate.label,
@@ -284,12 +288,12 @@ function weeklyAllowance(): Explainer {
     })),
     basis: [
       "The allowance is for essential living needs such as food, clothing and toiletries. Accommodation, with utilities, is provided separately and is not paid in cash. Only people who would otherwise be destitute qualify.",
-      `The standard rate is set in regulations and has been ${gbp(standard.value)} since 15 January 2024. The full-board rate is Home Office policy and rose from £8.86 to ${gbp(catered.value)} on 2 June 2025. Figures quoted at £8.86 or £40.85 are out of date.`
+      `The standard rate is set in regulations and has been ${gbp(standard.value)} since 15 January 2024. The full-board rate is Home Office policy and rose from £8.86 to ${gbp(catered.value)} on 2 June 2025. Figures quoted at £8.86, ${gbp(SUPPORT_RATE_BEFORE_2024.statutory)} or ${gbp(SUPPORT_RATE_BEFORE_2024.value)} are out of date.`
     ],
     questions: [
       {
         question: "Has the asylum allowance gone up?",
-        answer: `Not since January 2024. The Home Office's 2024 review, published in November 2025, left the standard rate at ${gbp(standard.value)} and raised the full-board rate from £8.86 to ${gbp(catered.value)}. The rate before January 2024 was £40.85.`
+        answer: `Not since January 2024. The Home Office's 2024 review, published in November 2025, left the standard rate at ${gbp(standard.value)} and raised the full-board rate from £8.86 to ${gbp(catered.value)}. Before January 2024 the Home Office was paying ${gbp(SUPPORT_RATE_BEFORE_2024.value)} a week, an interim rise from ${SUPPORT_RATE_BEFORE_2024.paidFrom}, although the regulations still said ${gbp(SUPPORT_RATE_BEFORE_2024.statutory)}.`
       },
       {
         question: "Will asylum seekers have to pay back their support?",
