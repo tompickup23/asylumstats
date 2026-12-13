@@ -133,7 +133,7 @@ describe("the finding agrees with the derived constant", () => {
       .filter((line) => !supersessionMarker.test(line))
       .join("\n");
 
-    for (const stale of ["£207", "£230", "£236", "£266", "£8.1 billion", "£9,075M", "£8,050M", "£234", "£8.0 billion", "£7,973M", "£212", "£257", "£229", "£208", "£251", "34.1 million"]) {
+    for (const stale of ["£207", "£230", "£236", "£266", "£8.1 billion", "£9,075M", "£8,050M", "£234", "£8.0 billion", "£7,973M", "£212", "£257", "£229", "£208", "£251", "34.1 million", "£7,821M", "£7.8 billion", "£197", "£178", "£215", "£2,626M"]) {
       expect(
         currentClaims,
         `the finding states the superseded figure ${stale} outside an edition note`
@@ -299,10 +299,14 @@ describe("the basis shares in the prose reproduce from the categories", () => {
     expect(summed).toBe(TOTAL_GBP_M.central);
   });
 
-  it("puts the audited share at 56%, not 60%", () => {
-    // 55% and 63% until 12 October 2026, when the criminal justice line was removed.
-    expect(Math.round(BY_BASIS.audited.sharePct)).toBe(56);
-    expect(Math.round(TRACEABLE_TO_ACCOUNTS_PCT)).toBe(64);
+  it("derives the audited and traceable shares from the categories", () => {
+    // 55% and 63% until 12 October 2026, 56% and 64% until 13 December 2026. The
+    // shares move whenever a line is added or removed, so this checks the derivation
+    // rather than pinning a percentage that a correct edit would break.
+    const audited = COST_CATEGORIES.filter((c) => c.basis === "audited").reduce((t, c) => t + c.central, 0);
+    expect(BY_BASIS.audited.sharePct).toBeCloseTo((audited / TOTAL_GBP_M.central) * 100, 9);
+    expect(TRACEABLE_TO_ACCOUNTS_PCT).toBeGreaterThan(BY_BASIS.audited.sharePct);
+    expect(Math.round(BY_BASIS.audited.sharePct)).not.toBe(60);
   });
 
   it("states those shares in the article and nowhere states a 60% audited share", () => {
@@ -345,10 +349,11 @@ describe("the total distinguishes attribution from counterfactual", () => {
     expect(summed).toBe(TOTAL_GBP_M.central);
   });
 
-  it("puts the average-attributed share at about a ninth of the total", () => {
+  it("sums the average-attributed share from the per-head categories", () => {
     // £1,014M and 13% until 12 October 2026, when the criminal justice line was removed.
-    expect(BY_KIND.average_attribution.gbpM).toBe(862);
-    expect(Math.round(BY_KIND.average_attribution.sharePct)).toBe(11);
+    const perHead = COST_CATEGORIES.filter((c) => c.kind === "average_attribution").reduce((t, c) => t + c.central, 0);
+    expect(BY_KIND.average_attribution.gbpM).toBe(perHead);
+    expect(BY_KIND.average_attribution.sharePct).toBeCloseTo((perHead / TOTAL_GBP_M.central) * 100, 9);
   });
 
   it("classes the three per-head multiplications as average attributions", () => {
@@ -367,6 +372,30 @@ describe("the total distinguishes attribution from counterfactual", () => {
     for (const { gbpM, sharePct } of Object.values(BY_KIND)) {
       expect(finding).toContain(`£${gbpM.toLocaleString("en-GB")}M | ${Math.round(sharePct)}%`);
     }
+  });
+});
+
+describe("no whole national programme is counted as asylum", () => {
+  // Modern slavery support, ESOL and interpreting were removed on 13 December 2026:
+  // each counted a programme whose users are mostly not asylum seekers, with no
+  // primary source for the asylum share. See the comment above COST_CATEGORIES.
+  it("carries none of the three removed lines", () => {
+    for (const c of COST_CATEGORIES) {
+      expect(c.id, c.id).not.toMatch(/slavery|integration|esol|translation|interpret/i);
+      expect(c.label, c.id).not.toMatch(/slavery|ESOL|integration|translation|interpret/i);
+    }
+  });
+
+  it("states the category count the module has", () => {
+    expect(finding).toContain(`covers ${COST_CATEGORIES.length} cost categories`);
+  });
+
+  it("records the removal for the corrections page", () => {
+    const removal = parseCorrections(finding).find(
+      (row) => row.date === "2026-12-13" && row.text.includes("Three estimated lines are removed")
+    );
+    expect(removal?.text).toContain(`£${TOTAL_GBP_M.central.toLocaleString("en-GB")}M`);
+    expect(removal?.text).toContain(`£${PER_TAXPAYER_GBP.central}`);
   });
 });
 
@@ -401,7 +430,7 @@ describe("the answer block and the correction notes", () => {
     expect(heading).toBeGreaterThan(body.indexOf("## Sources"));
     expect(body.indexOf("**£4,181 million.**")).toBeLessThan(heading);
     const corrections = parseCorrections(body);
-    expect(corrections.map((row) => row.date)).toEqual(["2026-12-13", "2026-10-24", "2026-10-12", "2026-10-12", "2026-09-27"]);
+    expect(corrections.map((row) => row.date)).toEqual(["2026-12-13", "2026-12-13", "2026-10-24", "2026-10-12", "2026-10-12", "2026-09-27"]);
     for (const lead of ["**Correction, ", "**Third edition, 13 August 2026.**"]) {
       expect(body.indexOf(lead)).toBeGreaterThan(heading);
     }

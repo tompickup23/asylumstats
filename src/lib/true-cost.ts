@@ -151,8 +151,8 @@ export type CostBasis = "audited" | "attributed" | "published" | "estimated";
  * genuinely marginal cost.
  *
  *   direct              - incurred because of this caseload and scaling with it.
- *                         Accommodation contracts, tribunal sitting days, ESOL
- *                         places. Remove the caseload and the cost goes with it.
+ *                         Accommodation contracts, tribunal sitting days. Remove
+ *                         the caseload and the cost goes with it.
  *   transfer            - a payment to a person. Marginal equals average by
  *                         construction, because a pound paid is a pound.
  *   average_attribution - an average cost per head of some wider population,
@@ -293,26 +293,6 @@ const OTHER_CATEGORIES: CostCategory[] = [
     note: "18,869 family reunion arrivals at an estimated £20,000 to £33,000 of public services each."
   },
   {
-    id: "modern_slavery",
-    label: "Modern slavery support",
-    basis: "estimated",
-    kind: "direct",
-    conservative: 255,
-    central: 340,
-    upper: 425,
-    note: "17,004 National Referral Mechanism referrals. Roughly 60% also have an asylum claim; the full cost is attributed here."
-  },
-  {
-    id: "integration",
-    label: "ESOL and integration",
-    basis: "estimated",
-    kind: "direct",
-    conservative: 200,
-    central: 250,
-    upper: 300,
-    note: "English language provision through the Adult Education Budget, plus refugee-specific integration programmes."
-  },
-  {
     id: "healthcare",
     label: "Healthcare",
     basis: "estimated",
@@ -331,16 +311,6 @@ const OTHER_CATEGORIES: CostCategory[] = [
     central: 140,
     upper: 185,
     note: "Neither the Home Office nor the DfE publishes the number of asylum-seeking children in schools."
-  },
-  {
-    id: "translation",
-    label: "Translation and interpreting",
-    basis: "estimated",
-    kind: "direct",
-    conservative: 80,
-    central: 125,
-    upper: 170,
-    note: "Built from NHS, HMCTS and local authority sectoral estimates. No single source publishes a total."
   },
   {
     id: "local_authority_unfunded",
@@ -381,6 +351,25 @@ const OTHER_CATEGORIES: CostCategory[] = [
  * attributing offending by nationality is a link the data cannot support. Do not
  * reinstate a category of that kind; tests/no-nationality-crime.test.ts checks the
  * finding's prose and tests/true-cost.test.ts the category list.
+ *
+ * Three more lines were removed on 13 December 2026, because each counted a whole
+ * national programme whose users are mostly not asylum seekers, on figures that
+ * could not be traced to a primary source:
+ *
+ *   modern_slavery (£255M, £340M, £425M): 17,004 NRM referrals, the 2023 count,
+ *     times an unsourced £20,000 each, attributed in full although UK nationals were
+ *     the largest nationality referred in 2024.
+ *   integration (£200M, £250M, £300M): "approximately £200 million" of ESOL through
+ *     the Adult Education Budget, which funds all learners, plus £50M of programmes.
+ *   translation (£80M, £125M, £170M): NHS, HMCTS, council and police interpreting
+ *     for every user who needs it, from sectoral estimates no source publishes.
+ *
+ * None has a primary source for what the programme cost in 2025-26 AND a primary
+ * source for the asylum share of it. Do not reinstate any of them, in any column,
+ * without both, read in the raw document, plus one independent corroboration, with
+ * the working in the category note and the finding. Counting the full cost of a
+ * programme whose users are mostly not asylum seekers is not acceptable.
+ * tests/true-cost.test.ts checks the category list.
  */
 export const COST_CATEGORIES: CostCategory[] = [...HOME_OFFICE_CATEGORIES, ...OTHER_CATEGORIES];
 

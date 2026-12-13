@@ -1,26 +1,24 @@
 ---
-headline: "What asylum costs: £197 per income taxpayer a year, in a range of £178 to £215"
+headline: "What asylum costs: £179 per income taxpayer a year, in a range of £165 to £193"
 date: "2026-08-13"
 updated: "2026-12-13"
 category: spending
 content_type: "article"
-stat_value: "£7.8B"
+stat_value: "£7.1B"
 stat_label: "Annual cost (central estimate)"
 verdict: critical
 source_url: "https://www.gov.uk/government/publications/home-office-annual-report-and-accounts-2025-to-2026"
 source_label: "Home Office Annual Report and Accounts 2025-26, NAO, MoJ, HMCTS, DfE"
-summary: "The total annual cost of the UK asylum system is around £7.8 billion, or £197 per income taxpayer per year. The largest component is now an audited figure rather than an estimate: the Home Office spent £4,181 million on asylum support, resettlement and accommodation in 2025-26, down from £4,513 million. Detention is the one line moving the other way, up 21.3%."
-seo_title: "UK asylum £7.8bn a year; £197 per income taxpayer, £178 to £215"
-seo_description: "About £7.8 billion a year, or £197 per income taxpayer in a range of £178 to £215. An audited £4,181 million of that is Home Office spend."
-video_url: "/videos/true_cost_reel.mp4"
-video_poster: "/og/findings/true-cost-of-asylum.png"
+summary: "The total annual cost of the UK asylum system is around £7.1 billion, or £179 per income taxpayer per year. The largest component is now an audited figure rather than an estimate: the Home Office spent £4,181 million on asylum support, resettlement and accommodation in 2025-26, down from £4,513 million. Detention is the one line moving the other way, up 21.3%."
+seo_title: "UK asylum £7.1bn a year; £179 per income taxpayer, £165 to £193"
+seo_description: "About £7.1 billion a year, or £179 per income taxpayer in a range of £165 to £193. An audited £4,181 million of that is Home Office spend."
 ---
 
-**£4,181 million.** That is what the Home Office spent on asylum support, resettlement and accommodation in the year to March 2026, signed off by the Comptroller and Auditor General. It is the single biggest number in the asylum system, it is down from £4,513 million the year before, and it is roughly half the true bill.
+**£4,181 million.** That is what the Home Office spent on asylum support, resettlement and accommodation in the year to March 2026, signed off by the Comptroller and Auditor General. It is the single biggest number in the asylum system, it is down from £4,513 million the year before, and it is more than half the total.
 
-The total annual cost of the UK asylum system is around **£7.8 billion**, or **£197 per income taxpayer**. The defensible range is £7.1 billion to £8.6 billion, and the width of that range is itself the finding: 56% of the total is an audited outturn, a further 8% is attributed from an audited total, and the 34% that is estimated is estimated because no government body publishes it.
+The total annual cost of the UK asylum system is around **£7.1 billion**, or **£179 per income taxpayer**. The defensible range is £6.6 billion to £7.7 billion, and the width of that range is itself the finding: 61% of the total is an audited outturn, a further 9% is attributed from an audited total, and the 27% that is estimated is estimated because no government body publishes it.
 
-The audited Home Office figure is £4,181 million, its 2025-26 outturn for asylum support, resettlement and accommodation ([Home Office Annual Report and Accounts 2025-26, HC 440, page 207](https://assets.publishing.service.gov.uk/media/6a58e9953ae256c99b702f50/36.54_HO_ARA_25-26_WEB.pdf)). The £7.8 billion adds £182 million of other audited Home Office spending, £657 million attributed from Border Force and Immigration Enforcement, £175 million of published tribunal and legal aid costs and £2,626 million of our own estimates, chiefly post-decision welfare and family reunion. [Full Fact's "about £105 per taxpayer"](https://fullfact.org/economy/asylum-seeker-benefits-tax-avoidance-comparison/) (16 February 2026) is a different year and a narrower measure: £4 billion of Home Office asylum support spend in 2024/25 over that year's projected income taxpayers.
+The audited Home Office figure is £4,181 million, its 2025-26 outturn for asylum support, resettlement and accommodation ([Home Office Annual Report and Accounts 2025-26, HC 440, page 207](https://assets.publishing.service.gov.uk/media/6a58e9953ae256c99b702f50/36.54_HO_ARA_25-26_WEB.pdf)). The £7.1 billion adds £182 million of other audited Home Office spending, £657 million attributed from Border Force and Immigration Enforcement, £175 million of published tribunal and legal aid costs and £1,911 million of our own estimates, chiefly post-decision welfare and family reunion. [Full Fact's "about £105 per taxpayer"](https://fullfact.org/economy/asylum-seeker-benefits-tax-avoidance-comparison/) (16 February 2026) is a different year and a narrower measure: £4 billion of Home Office asylum support spend in 2024/25 over that year's projected income taxpayers.
 
 No official body publishes the complete total. The Home Office publishes its own accounts. The NAO publishes accommodation contracts. The MoJ publishes legal aid. The DWP publishes benefit payments. Nobody adds them all up. So we did, and we show which parts are audited and which are not.
 
@@ -30,10 +28,10 @@ This matters more than the headline figure, so it comes first.
 
 | Basis | What it means | Of the central total | Share |
 |---|---|---|---|
-| **Audited** | An outturn line in the Home Office accounts, examined by the National Audit Office | £4,363M | 56% |
-| **Attributed** | An audited total multiplied by a stated asylum share, because the directorate does more than asylum | £657M | 8% |
+| **Audited** | An outturn line in the Home Office accounts, examined by the National Audit Office | £4,363M | 61% |
+| **Attributed** | An audited total multiplied by a stated asylum share, because the directorate does more than asylum | £657M | 9% |
 | **Published** | Another body publishes it, but not as an asylum-specific total | £175M | 2% |
-| **Estimated** | Our estimate, with the method shown below | £2,626M | 34% |
+| **Estimated** | Our estimate, with the method shown below | £1,911M | 27% |
 
 Every figure in the first two rows can be traced to a page of HC 440. The fourth row cannot, and the reason is the same in each case: the department that incurs the cost does not record it by immigration status.
 
@@ -43,21 +41,21 @@ The figure answers "what share of public spending is associated with the asylum 
 
 | Kind | What it means | Of the central total | Share |
 |---|---|---|---|
-| **Direct** | Incurred because of this caseload and scaling with it: accommodation contracts, tribunal sitting days, ESOL places | £6,035M | 77% |
-| **Transfer** | A payment to a person. Marginal equals average by construction, because a pound paid is a pound | £924M | 12% |
-| **Average attribution** | An average cost per head of a wider population, applied to this one | £862M | 11% |
+| **Direct** | Incurred because of this caseload and scaling with it: accommodation contracts, tribunal sitting days | £5,320M | 75% |
+| **Transfer** | A payment to a person. Marginal equals average by construction, because a pound paid is a pound | £924M | 13% |
+| **Average attribution** | An average cost per head of a wider population, applied to this one | £862M | 12% |
 
 The last row is the one that needs saying. Healthcare takes NHS spend per capita. Education takes funding per pupil. Family reunion takes an estimated £26,500 of public services per person. Each of those averages carries a share of fixed capacity with it: the hospital estate, school buildings.
 
 Fixed capacity does not fall away in proportion to the population using it. So for that £0.9 billion the average overstates what would actually stop being spent, least for education, where per-pupil funding is close to the mechanism by which money actually follows a child.
 
-This is not a hidden thumb on the scale in one direction. The £7.8 billion also excludes whole categories set out below, which pushes the other way. But the two questions have different answers and this article answers the first one. A reader who wants the second should treat roughly £0.9 billion of the total as an upper bound on its own contribution.
+This is not a hidden thumb on the scale in one direction. The £7.1 billion also excludes whole categories set out below, which pushes the other way. But the two questions have different answers and this article answers the first one. A reader who wants the second should treat roughly £0.9 billion of the total as an upper bound on its own contribution.
 
 ### Two things this calculation deliberately does not do
 
 **It does not add expense types to budget segments.** The accounts report "asylum costs excluding grants" of £2,962 million and "detention costs" of £159 million. Those are expense *types* spread across the department. They sit *inside* the budget segments counted below. Adding both would count the same money twice, which is the most common way a total like this goes wrong.
 
-**It does not apply the system total to a local population.** The £7.8 billion includes post-decision welfare and family reunion costs, which are incurred for people who are not on asylum support. Dividing it by the 97,519 people on support and calling the result a per-person cost overstates what an area actually costs by roughly twice. Where this site shows a per-area figure, it uses the accommodation and support cost of £107 per supported person per day, which has the same people in the numerator and the denominator, measured over the same financial year: the audited 2025-26 ASRA outturn over the 106,719 mean supported population of 2025-26. Dividing by the closing quarter alone would read £117, because supported numbers fell through the year and 31 March 2026 is its lowest point.
+**It does not apply the system total to a local population.** The £7.1 billion includes post-decision welfare and family reunion costs, which are incurred for people who are not on asylum support. Dividing it by the 97,519 people on support and calling the result a per-person cost overstates what an area actually costs by about 70%. Where this site shows a per-area figure, it uses the accommodation and support cost of £107 per supported person per day, which has the same people in the numerator and the denominator, measured over the same financial year: the audited 2025-26 ASRA outturn over the 106,719 mean supported population of 2025-26. Dividing by the closing quarter alone would read £117, because supported numbers fell through the year and 31 March 2026 is its lowest point.
 
 ## The full breakdown
 
@@ -168,7 +166,7 @@ Source: Legal Aid Agency Annual Report 2023-24. SI 2025/1248. Ministry of Justic
 
 ### Post-decision welfare costs: approximately £924 million
 
-Approximately 55,000 people are granted refugee status or humanitarian protection each year. Each enters the mainstream welfare system immediately. The average Universal Credit payment is £9,000 per year. Housing benefit (Local Housing Allowance) averages £7,800 per year. Child benefit, council tax support, and other entitlements add further costs.
+Approximately 55,000 people are granted refugee status or humanitarian protection each year. The estimate assumes that each enters the mainstream welfare system immediately; that is the modelling assumption, not a measured take-up rate. The average Universal Credit payment is £9,000 per year. Housing benefit (Local Housing Allowance) averages £7,800 per year. Child benefit, council tax support, and other entitlements add further costs.
 
 - Conservative estimate (50,000 grants × £14,800 avg): **£740 million**
 - Central estimate (55,000 grants × £16,800 avg): **£924 million**
@@ -191,34 +189,6 @@ We estimate an average annual public service cost of £26,500 per person (housin
 - Upper estimate (18,869 × £33,000): **£623 million**
 
 Source: Home Office immigration statistics, year ending December 2025. DWP benefit expenditure analysis.
-
-### ESOL and integration: approximately £250 million
-
-Refugees and people granted protection need English language support, employment programmes, and integration services. ESOL (English for Speakers of Other Languages) funding has been cut by 60% since 2009, but the remaining provision costs approximately £200 million nationally through the Adult Education Budget.
-
-Additional refugee-specific integration programmes (DLUHC integration funding, local authority resettlement support, employment coaching) cost approximately £50 million.
-
-Source: House of Commons Library, English Language Teaching for Refugees (CDP-2017-0195). DLUHC integration programme data.
-
-### Translation and interpreting: approximately £125 million
-
-Every asylum interview, tribunal hearing, GP appointment, hospital visit, and council interaction requires professional interpreting for non-English speakers. The NHS spends approximately £60 million per year on language services. HMCTS interpreter costs add approximately £25 million. Local authority translation services and police interpreting add a further £40 million.
-
-No single source publishes the total. This figure is constructed from published sectoral estimates.
-
-Source: NHS Digital language services data. HMCTS Annual Report. Local Government Association survey data.
-
-### NRM / Modern slavery support: approximately £340 million
-
-The cost lines below use **17,004**, the number of potential victims referred to the National Referral Mechanism in **2023**, as first published ([Home Office, NRM end of year summary 2023](https://www.gov.uk/government/statistics/modern-slavery-nrm-and-dtn-statistics-end-of-year-summary-2023), 7 March 2024, section 1; later revised to 16,990). The count for 2024 is 19,125 ([end of year summary 2024](https://www.gov.uk/government/statistics/modern-slavery-nrm-and-dtn-statistics-end-of-year-summary-2024), 6 March 2025, section 1). The Salvation Army holds the prime contract for safe house accommodation and victim support. A confirmed potential victim has a recovery period of at least 30 days, which runs until the conclusive grounds decision if that is later ([Nationality and Borders Act 2022, section 61](https://www.legislation.gov.uk/ukpga/2022/36/section/61), in force 30 January 2023), with accommodation, subsistence, legal advice and caseworker support. The cost is approximately £20,000 per referral.
-
-There is significant overlap between NRM referrals and the asylum system. Approximately 60% of NRM referrals also have an asylum claim. We attribute the full NRM cost here, and that overstates the asylum share: UK nationals were the largest single nationality referred in 2024, 23% (4,441), and 43% of 2024 referrals reported exploitation only in the UK (end of year summary 2024, sections 3.6 and 3.3). This is one of the judgement lines in the calculation.
-
-- Conservative estimate (17,004 × £15,000): **£255 million**
-- Central estimate (17,004 × £20,000): **£340 million**
-- Upper estimate (17,004 × £25,000): **£425 million**
-
-Source: Home Office, National Referral Mechanism end of year summaries 2023 and 2024. Salvation Army Modern Slavery Victim Care Contract.
 
 ### Local authority unfunded costs: approximately £125 million
 
@@ -246,21 +216,18 @@ Categories are ordered by central value. The basis column is the point of the ta
 | Post-decision welfare | Estimated | £740M | £924M | £1,098M |
 | Family reunion dependants | Estimated | £377M | £500M | £623M |
 | Immigration enforcement, asylum share | Attributed | £308M | £385M | £462M |
-| Modern slavery support | Estimated | £255M | £340M | £425M |
 | Border Force, asylum share | Attributed | £204M | £272M | £340M |
-| ESOL and integration | Estimated | £200M | £250M | £300M |
 | Healthcare | Estimated | £204M | £222M | £259M |
 | Border Security Command | Audited | £182M | £182M | £182M |
 | Education | Estimated | £105M | £140M | £185M |
-| Translation and interpreting | Estimated | £80M | £125M | £170M |
 | Local authority unfunded costs | Estimated | £105M | £125M | £145M |
 | Tribunals and courts | Published | £102M | £115M | £130M |
 | Legal aid | Published | £55M | £60M | £70M |
-| **Total** | | **£7,098M** | **£7,821M** | **£8,570M** |
+| **Total** | | **£6,563M** | **£7,106M** | **£7,675M** |
 
 The conservative column uses the lowest defensible assumption in each estimated category and the lowest attribution share. The upper column uses the highest. The audited rows do not vary, which is why the range narrowed against the previous edition: more of the total is now a fact rather than a judgement.
 
-**The audited rebuild landed within 1% of the estimate-built one.** The second edition put the central total at £8,050M by estimating the departmental costs; the accounts put the same block at a figure that produced £7,973M. That agreement is worth stating because it is the closest thing to a check available on a number nobody else calculates. Both figures included the criminal justice line removed on 12 October 2026; without it the central total is £7,821M.
+**The audited rebuild landed within 1% of the estimate-built one.** The second edition put the central total at £8,050M by estimating the departmental costs; the accounts put the same block at a figure that produced £7,973M. That agreement is worth stating because it is the closest thing to a check available on a number nobody else calculates. Both figures included the criminal justice line removed on 12 October 2026 and the modern slavery, ESOL and interpreting lines removed on 13 December 2026; without those four lines the central total is £7,106M.
 
 <span id="your-bill"></span>
 
@@ -268,14 +235,14 @@ The conservative column uses the lowest defensible assumption in each estimated 
 
 | | Conservative | Central | Upper |
 |--|-------------|---------|-------|
-| **Annual cost** | £7.1 billion | £7.8 billion | £8.6 billion |
-| **Per income taxpayer** | £178 | £197 | £215 |
-| **Per household** | £245 | £270 | £296 |
-| **Per day nationally** | £19.4M | £21.4M | £23.5M |
+| **Annual cost** | £6.6 billion | £7.1 billion | £7.7 billion |
+| **Per income taxpayer** | £165 | £179 | £193 |
+| **Per household** | £226 | £245 | £265 |
+| **Per day nationally** | £18.0M | £19.5M | £21.0M |
 
-**The central estimate is £197 per income taxpayer per year**, on a range of £178 to £215. Taxpayers: 39.8 million, HMRC projection for 2025-26, matching the cost year. Source: [HMRC Income Tax liabilities statistics, published 15 July 2026](https://www.gov.uk/government/statistics/income-tax-liabilities-statistics-tax-year-2023-to-2024-to-tax-year-2026-to-2027), Table 2.1, sheet `2_1_IT_payers_by_demographic`, cell B39 (39,800 thousand). Note 10 uses OBR March 2026 assumptions. This is a projection, not outturn. Households: 29.0 million, from [ONS, Families and households in the UK: 2025](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/families/bulletins/familiesandhouseholds/2025), released 17 April 2026, section 2, estimated from the Labour Force Survey for April to June 2025, inside the 2025-26 cost year.
+**The central estimate is £179 per income taxpayer per year**, on a range of £165 to £193. Taxpayers: 39.8 million, HMRC projection for 2025-26, matching the cost year. Source: [HMRC Income Tax liabilities statistics, published 15 July 2026](https://www.gov.uk/government/statistics/income-tax-liabilities-statistics-tax-year-2023-to-2024-to-tax-year-2026-to-2027), Table 2.1, sheet `2_1_IT_payers_by_demographic`, cell B39 (39,800 thousand). Note 10 uses OBR March 2026 assumptions. This is a projection, not outturn. Households: 29.0 million, from [ONS, Families and households in the UK: 2025](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/families/bulletins/familiesandhouseholds/2025), released 17 April 2026, section 2, estimated from the Labour Force Survey for April to June 2025, inside the 2025-26 cost year.
 
-56% of that is an audited outturn, and 64% is either audited or attributed from an audited total. The remainder is estimated because the departments that incur it, principally DWP, NHS and DfE, do not record spending by immigration status. If any of them published asylum-specific figures, this article would be shorter and its range narrower.
+61% of that is an audited outturn, and 71% is either audited or attributed from an audited total. The remainder is estimated because the departments that incur it, principally DWP, NHS and DfE, do not record spending by immigration status. If any of them published asylum-specific figures, this article would be shorter and its range narrower.
 
 ### How much is that per day?
 
@@ -283,7 +250,10 @@ The per day row in the table above is the annual total divided by the days in th
 
 ## What this does NOT include
 
-This calculation covers 14 cost categories and still deliberately excludes costs we cannot reasonably estimate:
+This calculation covers 11 cost categories and still deliberately excludes costs we cannot reasonably estimate:
+- **Modern slavery support**: no figure is given. The Home Office funds support for potential victims referred to the National Referral Mechanism through the Modern Slavery Victim Care Contract, held by The Salvation Army, but we have not found a published outturn for what it cost in 2025-26, and the referrals it serves are not mainly asylum claimants. In January to September 2022, 5,562 asylum claimants were referred to the NRM, out of 12,520 referrals in all ([Home Office, NRM statistics January to March 2023, annex: analysis of NRM referrals from asylum, small boats and detention cohorts](https://www.gov.uk/government/statistics/modern-slavery-national-referral-mechanism-and-duty-to-notify-statistics-uk-january-to-march-2023/annex-analysis-of-modern-slavery-nrm-referrals-from-asylum-small-boats-and-detention-cohorts), updated 11 July 2024, sections 3 and 4). UK nationals were the largest single nationality referred in 2024, 23% (4,441) ([end of year summary 2024](https://www.gov.uk/government/statistics/modern-slavery-nrm-and-dtn-statistics-end-of-year-summary-2024), 6 March 2025, section 3.6). No published source gives the asylum share of the contract's cost.
+- **English language (ESOL) and integration**: no figure is given. ESOL is funded through the adult education budget for every eligible learner, not only refugees, and we have found no published figure for the asylum or refugee share of its cost.
+- **Translation and interpreting**: no figure is given. The NHS, the courts, councils and the police buy interpreting for every user who needs it, and none of them publishes what it spends on asylum seekers or refugees.
 - **Cumulative welfare liability**: We count one year's intake (55,000 grants). The cumulative cost of all cohorts still receiving welfare is far higher. Counting it would require assumptions about employment rates and benefit duration that vary enormously by nationality and year of arrival.
 - **Economic opportunity cost**: Asylum seekers are prohibited from working for at least 12 months. The lost economic output and tax revenue are real but difficult to quantify.
 - **Housing market displacement**: Dispersal of asylum seekers into areas with tight housing stock increases rents and reduces availability for local residents. No published estimate exists.
@@ -333,7 +303,7 @@ All source documents are listed below and linked where available online. We welc
 - Home Office UASC Funding Instructions 2025-26
 - Home Office Afghan Resettlement Programme FY 2025-26
 - Home Office, "Average cost of an Immigration Enforcement return FY 2024 to 2025"
-- Home Office National Referral Mechanism end of year summaries 2023 and 2024
+- Home Office National Referral Mechanism end of year summary 2024, and the annex to the January to March 2023 NRM statistics on referrals from asylum, small boats and detention cohorts
 - Immigration (Health Charge) (Amendment) Order 2024, SI 2024/55
 - Home Office Review of Weekly Allowances 2023
 
@@ -350,7 +320,6 @@ All source documents are listed below and linked where available online. We welc
 - NRPF Network local authority cost data
 - DfE National Funding Formula 2024-25
 - DWP benefit expenditure tables
-- DLUHC integration programme data
 - MHCLG, Statutory homelessness in England, financial year 2024-25, 27 November 2025
 - ONS, Families and households in the UK: 2025, 17 April 2026
 
@@ -358,13 +327,14 @@ All source documents are listed below and linked where available online. We welc
 - Migration Observatory, "The Fiscal Impact of Immigration in the UK," 2024
 - Oxford Economics, "The Fiscal Impact of Immigration on the UK," 2018
 - OBR, "Impact of Migration on the Fiscal Forecast"
-- Salvation Army Modern Slavery Victim Care Contract
 
-Around £7.8 billion. £197 per income taxpayer. Every year. The biggest single component is falling and is now audited; the parts nobody audits are the parts nobody publishes.
+Around £7.1 billion. £179 per income taxpayer. Every year. The biggest single component is falling and is now audited; the parts nobody audits are the parts nobody publishes.
 
 ## Corrections and earlier editions
 
 Every correction to this page, and the note on its rebuild from the Home Office accounts, is kept here in full, newest first. The [corrections page](/corrections/) lists them alongside those for the rest of the site.
+
+> **Correction, 13 December 2026.** Three estimated lines are removed, because each counted the whole cost of a national programme whose users are mostly not asylum seekers, and none could be traced to a primary source for both what the programme cost and the share of it that is asylum. Modern slavery support (£340M central, range £255M to £425M) was 17,004 National Referral Mechanism referrals, the 2023 count, times an unsourced £20,000 each, attributed in full although the article said only about 60% had an asylum claim. ESOL and integration (£250M, range £200M to £300M) was "approximately £200 million" of English language provision through the Adult Education Budget, which funds all learners, plus £50M of programmes. Translation and interpreting (£125M, range £80M to £170M) was NHS, HMCTS, council and police interpreting for every user. Each is now listed under what this calculation does not include. The central total falls from **£7,821M to £7,106M** (range £7,098M to £8,570M becomes £6,563M to £7,675M), and the cost per income taxpayer from **£197 to £179** (range £178 to £215 becomes £165 to £193). Per household it falls from £270 to £245. The audited share rises from 56% to 61%, and the audited or attributed share from 64% to 71%. The calculation now has 11 categories, not 14. The sentence saying each refugee enters the welfare system immediately now says that is the modelling assumption; its amounts are unchanged. The video summary, which stated the old total, is withdrawn from this page.
 
 > **Correction, 13 December 2026.** Text corrections; no cost line or total changes. The hotel night was stated as about £190, from 2024/25 spending divided by the December 2025 hotel population, and dispersal as £27 a day and six times cheaper; both are replaced by the Home Office's own rates, £199 and £25 per person per night in April 2026 (£144.98 and £23.25 at the end of June 2025). Per household figures were £255, £281 and £308 on 27.8 million households of no stated edition; they are now £245, £270 and £296 on ONS's 29.0 million for 2025. The reduced Immigration Health Surcharge was given as £470, the pre-February 2024 rate; it is £776. The modern slavery count of 17,004 was described as 2024; it is the 2023 figure as first published, and 2024's is 19,125. The recovery period is at least 30 days, not 45, and the claim that the system mainly serves irregular entrants is withdrawn. Legal aid rates rose from 22 December 2025 under SI 2025/1248, not on 4 July 2025, and the case was R (Duncan Lewis) v Lord Chancellor, withdrawn by consent; the unsourced old London rate of £52.65 is removed. 19,310 homeless refugees in 2024-25, up from 3,560, is replaced by MHCLG's count of households owed a duty after leaving asylum support. The family reunion cost per person was said to be lower than the per-refugee figure; it is higher. The NHS usage range, two section headings and the UK Demographics count (318, not 320) now match their tables and source.
 
