@@ -9,9 +9,10 @@
  * regional and local authority data, table Reg_02). Nothing here is typed by hand.
  *
  * WHAT CONTINGENCY ACCOMMODATION IS. The Home Office's own definition, from the Notes
- * sheet of the regional and local authority dataset (note 26, "Supported Asylum seekers"):
- * "Contingency accommodation (CA) is temporary accommodation (including hotels) used when
- * there is insufficient Initial or Dispersal accommodation available." The Reg_02 column
+ * sheet of the regional and local authority dataset (note 24, "Supported Asylum seekers",
+ * year ending September 2026 edition): "Contingency accommodation: This is temporary
+ * accommodation (including hotels) used when there is insufficient Initial or Dispersal
+ * accommodation available." The Reg_02 column
  * is "of which, Supported Asylum - Contingency Accommodation (population)": a count of
  * people at the quarter end, not of hotels. The hotels sentences below say exactly that,
  * and never name, list or locate a site.
@@ -20,7 +21,8 @@
  * in the area on the last day of the quarter (note 11). The Homes for Ukraine column is
  * arrivals, assigned by the sponsor's or accommodation postcode, excluding super sponsors
  * and the Ukraine Family Scheme (notes 1, 4 and 7), and counts under 5 are suppressed
- * (note 9), which the mart reads as 0. The two are never presented as one figure.
+ * (note 9), which the mart carries as null with the reason (R758), never as 0. The two are
+ * never presented as one figure.
  */
 import { commonAreaName } from "./serp";
 import { formatRatePer10k } from "./rate-format";
@@ -41,7 +43,7 @@ export interface PlaceFigures {
   otherAccommodation?: number;
   subsistenceOnly?: number;
   afghanProgrammePopulation?: number;
-  homesForUkraineArrivals?: number;
+  homesForUkraineArrivals?: number | null;
 }
 
 const rateClause = (rate: number | null | undefined) =>
@@ -153,9 +155,13 @@ export function afghanAnswer(population: number, snapshotDate: string, place: st
 }
 
 /** The answer to "How many Ukrainians came to <place> under Homes for Ukraine?". Cumulative arrivals. */
-export function ukraineAnswer(arrivals: number, snapshotDate: string, place: string): string {
+export function ukraineAnswer(arrivals: number | null, snapshotDate: string, place: string): string {
   const when = formatFindingDate(snapshotDate);
-  const lead = arrivals === 0
+  const lead = arrivals === null
+    ? `The Home Office does not publish a Homes for Ukraine figure for ${place} at ${when}. It ` +
+      `suppresses the count for disclosure control, which means fewer than 5 people or a cell ` +
+      `hidden to protect another, so it is not a zero.`
+    : arrivals === 0
     ? `The Home Office table gives no Homes for Ukraine arrivals for ${place} by ${when}. It ` +
       `suppresses counts of fewer than 5, so this can mean a small number rather than none.`
     : `By ${when}, ${arrivals === 1 ? "1 person" : `${n(arrivals)} people`} had arrived in the UK ` +
@@ -163,6 +169,16 @@ export function ukraineAnswer(arrivals: number, snapshotDate: string, place: str
   return `${lead} This is a count of arrivals since the scheme opened, not of who lives there ` +
     `now, and it leaves out super sponsor arrivals and the Ukraine Family Scheme. It is a ` +
     `different kind of figure from the Afghan count and the two should not be added together.`;
+}
+
+/**
+ * A sentence for a county or region sum of Homes for Ukraine arrivals when some member
+ * councils have a suppressed count: the sum leaves them out, and says so. Empty when none.
+ */
+export function ukraineSuppressedNote(names: string[]): string {
+  if (names.length === 0) return "";
+  return ` The Home Office suppresses the figure for ${names.join(" and ")}, so ` +
+    `${names.length === 1 ? "it is" : "they are"} not in the sum.`;
 }
 
 /**

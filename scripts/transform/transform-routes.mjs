@@ -5,6 +5,7 @@ import xlsx from "../lib/xlsx.mjs";
 import { buildAppealsBlock, readTribunalAppeals } from "../lib/tribunal-appeals.mjs";
 import { readRoutesManifest, releasePageUrl, releaseSectionUrl, resolveSource } from "../lib/route-release.mjs";
 import { advanceHeldReleases, heldReleaseFromReg02 } from "../lib/held-releases.mjs";
+import { readRegCell, readRegNotes } from "../lib/reg-notes.mjs";
 
 const rawDir = path.resolve("data/raw/uk_routes");
 const canonicalDir = path.resolve("data/canonical/uk_routes");
@@ -560,13 +561,28 @@ const localAreas = localImmigrationRows
   .slice(2)
   .filter((row) => row[0] && row[2] && row[15] && row[15] !== "-")
   .map((row) => {
+    // R758. Read every count column through readRegCell, so a Home Office symbol is never
+    // a zero. Only Homes for Ukraine (column D) is suppressed in Reg_02, and only it may be
+    // null downstream; a symbol in any other count column stops the transform here, by name,
+    // rather than reaching a page as 0.
+    for (let column = 4; column <= 14; column += 1) {
+      const cell = readRegCell(row[column]);
+      if (cell.value === null) {
+        throw new Error(
+          `Reg_02 prints "${cell.symbol}" for ${String(row[0]).trim()} in column ${column + 1} ` +
+            `("${localImmigrationRows[1]?.[column] ?? "unknown"}"). Only the Homes for Ukraine column is ` +
+            "carried as null; teach the pages to show this one as not published before publishing it."
+        );
+      }
+    }
+    const homesForUkraine = readRegCell(row[3]);
     const area = {
       areaCode: String(row[2]).trim(),
       areaName: String(row[0]).trim(),
       regionName: String(row[1]).trim(),
       countryName: inferCountryFromRow(row[1], row[2]),
       population: safeNumber(row[15]),
-      homesForUkraineArrivals: safeNumber(row[3]),
+      homesForUkraineArrivals: homesForUkraine.value,
       afghanProgrammePopulation: safeNumber(row[4]),
       afghanProgrammeTransitional: safeNumber(row[5]),
       afghanProgrammeLaHousing: safeNumber(row[6]),
@@ -581,8 +597,13 @@ const localAreas = localImmigrationRows
       shareOfPopulationPct: parseNumber(row[16]),
       snapshotDate: localSnapshotDate
     };
+    if (homesForUkraine.reason) {
+      // The Home Office's own totals for the council (columns O and Q) leave the suppressed
+      // cell out (table note 5), so they are carried as printed and never presented alone.
+      area.notPublished = { homesForUkraineArrivals: homesForUkraine.reason };
+    }
 
-    area.homesForUkraineRate = area.population
+    area.homesForUkraineRate = area.population && area.homesForUkraineArrivals !== null
       ? roundNumber((area.homesForUkraineArrivals / area.population) * 10000, 2)
       : null;
     area.afghanProgrammeRate = area.population
@@ -595,35 +616,41 @@ const localAreas = localImmigrationRows
       ? roundNumber((area.contingencyAccommodation / area.population) * 10000, 2)
       : null;
 
+    // A suppressed cell has no observation: an observation is a published number.
+    if (area.homesForUkraineArrivals !== null) {
+      observationRows.push(
+        makeObservation({
+          metricId: "hfu_arrivals",
+          sourceMetaEntry: sourceMeta.localImmigration,
+          areaCode: area.areaCode,
+          areaName: area.areaName,
+          areaType: "local_authority",
+          countryName: area.countryName,
+          periodStart: "2025-01-01",
+          periodEnd: area.snapshotDate,
+          periodType: "year",
+          value: area.homesForUkraineArrivals,
+          notes: `Snapshot of arrivals as at ${localSnapshotDateLong}.`,
+          fileHash: localImmigrationHash
+        }),
+        makeObservation({
+          metricId: "hfu_arrivals_rate",
+          sourceMetaEntry: sourceMeta.localImmigration,
+          areaCode: area.areaCode,
+          areaName: area.areaName,
+          areaType: "local_authority",
+          countryName: area.countryName,
+          periodStart: "2025-01-01",
+          periodEnd: area.snapshotDate,
+          periodType: "year",
+          value: area.homesForUkraineRate ?? 0,
+          notes: "Derived from arrivals and local population.",
+          fileHash: localImmigrationHash
+        })
+      );
+    }
+
     observationRows.push(
-      makeObservation({
-        metricId: "hfu_arrivals",
-        sourceMetaEntry: sourceMeta.localImmigration,
-        areaCode: area.areaCode,
-        areaName: area.areaName,
-        areaType: "local_authority",
-        countryName: area.countryName,
-        periodStart: "2025-01-01",
-        periodEnd: area.snapshotDate,
-        periodType: "year",
-        value: area.homesForUkraineArrivals,
-        notes: `Snapshot of arrivals as at ${localSnapshotDateLong}.`,
-        fileHash: localImmigrationHash
-      }),
-      makeObservation({
-        metricId: "hfu_arrivals_rate",
-        sourceMetaEntry: sourceMeta.localImmigration,
-        areaCode: area.areaCode,
-        areaName: area.areaName,
-        areaType: "local_authority",
-        countryName: area.countryName,
-        periodStart: "2025-01-01",
-        periodEnd: area.snapshotDate,
-        periodType: "year",
-        value: area.homesForUkraineRate ?? 0,
-        notes: "Derived from arrivals and local population.",
-        fileHash: localImmigrationHash
-      }),
       makeObservation({
         metricId: "afghan_resettlement_programme_population",
         sourceMetaEntry: sourceMeta.localImmigration,
@@ -2409,6 +2436,22 @@ writeJson(path.join(canonicalDir, "manifest.json"), canonicalManifest);
 writeJson(path.join(martsDir, "national-route-dashboard.json"), routeDashboard);
 writeJson(path.join(martsDir, "local-route-latest.json"), localRouteLatest);
 writeJson(path.join(martsDir, "area-route-summaries.json"), localAreaSummaries);
+
+// The workbook's Notes sheet, word for word, with the file it came from. Pages cite these
+// notes by number and the numbers move between editions; tests/reg-notes.test.ts checks
+// every citation against this file.
+writeJson(path.join(martsDir, "regional-la-notes.json"), {
+  publisher: "Home Office",
+  document: "Immigration system statistics: regional and local authority data",
+  edition: sourceMeta.localImmigration.period_label,
+  releaseDate: sourceMeta.localImmigration.release_date,
+  sourceUrl: sourceMeta.localImmigration.attachment_url,
+  fileName: path.basename(sourceFiles.localImmigration),
+  sha256: localImmigrationHash,
+  sheet: "Notes",
+  licence: "Crown copyright, Open Government Licence v3.0",
+  ...readRegNotes(readSheetRows(sourceFiles.localImmigration, "Notes"))
+});
 
 // The release now on the site and the one before it, for "change since the last release"
 // on place pages. Read raw, not formatted, so a withheld "*" stays a marker and is never

@@ -139,11 +139,13 @@ describe("area comparisons: agreement with the inputs", () => {
     }
   });
 
-  it("lists suppressed cells only where the input reads 0 (the transform's reading of *)", () => {
+  it("lists suppressed cells exactly where the routes mart carries a null with a reason (R758)", () => {
     for (const s of mart.suppressedCells) {
       const area = routes.areas.find((a: { areaCode: string }) => a.areaCode === s.areaCode);
       expect(area, s.areaCode).toBeDefined();
-      expect(area[FIELD[s.measure]], `${s.areaName} is no longer 0: the suppression list is stale`).toBe(0);
+      // Before R758 the routes transform read "*" as 0; a mart written then still holds 0.
+      expect([0, null], `${s.areaName} now has a published count: the suppression list is stale`).toContain(area[FIELD[s.measure]]);
+      if (area[FIELD[s.measure]] === null) expect(area.notPublished?.[FIELD[s.measure]], s.areaCode).toMatch(/Not a zero/);
       expect(getAreaComparison(s.areaCode)!.measures[s.measure].suppressed).toBe(true);
     }
   });
