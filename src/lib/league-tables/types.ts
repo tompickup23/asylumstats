@@ -69,6 +69,8 @@ export interface ColumnSource {
   url: string;
   releasePage: string;
   published: string;
+  /** ISO date the same edition was reissued, where it was. */
+  reissued?: string;
   licence: string;
   /** The caption and CSV sentence. */
   line: string;
