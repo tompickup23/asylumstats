@@ -1,0 +1,1184 @@
+{
+  "dataset": "home_office_rio",
+  "release": "Refugee Integration Outcomes (RIO): Employment from 2015 to 2023",
+  "publisher": "Home Office",
+  "published": "2025-11-27",
+  "landing": "https://www.gov.uk/government/publications/refugee-integration-outcomes-rio-employment-from-2015-to-2023",
+  "statisticsStatus": "Official Statistics in Development (formerly Experimental Statistics), per the release's About this release page, read 10 December 2026. Published on GOV.UK as research and analysis.",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "geography": "England and Wales",
+  "population": "Refugees aged 16 to 64 granted refugee status (asylum route) or resettled to the UK (resettlement schemes) in 2015 to 2023",
+  "measure": "Employed means an HMRC PAYE Real Time Information record in that year. Self-employment is not in PAYE, so not employed means no PAYE record, not necessarily not working.",
+  "disclosure": "Counts under 10 suppressed and the rest rounded to the nearest 5; percentages and medians computed by the Home Office from the rounded counts; earnings rounded to the nearest £1,000.",
+  "sources": {
+    "employment": {
+      "title": "How many refugees are in employment: data tables",
+      "file": "how-many-refugees-are-in-employment-2015-to-2023-data-tables.ods",
+      "url": "https://assets.publishing.service.gov.uk/media/6917394c9d50fc2fe8161819/how-many-refugees-are-in-employment-2015-to-2023-data-tables.ods",
+      "sha256": "7723132ba83b25c149977d69a21b0d6d988d64946564cbd0494f587125fe1e86"
+    },
+    "hours": {
+      "title": "How many hours do refugees work: data tables",
+      "file": "how-many-hours-do-refugees-work-2015-to-2023-data-tables.ods",
+      "url": "https://assets.publishing.service.gov.uk/media/6917395cdb01ecfcf96fc9c4/how-many-hours-do-refugees-work-2015-to-2023-data-tables.ods",
+      "sha256": "508b5a84d36f710ed35be6d0e668f94723d87b130fe676c09699c26b8455cf6b"
+    },
+    "earnings": {
+      "title": "How much do refugees earn from employment: data tables",
+      "file": "how-much-do-refugees-earn-from-employment-2015-to-2023-data-tables.ods",
+      "url": "https://assets.publishing.service.gov.uk/media/69173968493305b49ce6e80d/how-much-do-refugees-earn-from-employment-2015-to-2023-data-tables.ods",
+      "sha256": "8a003ac9b9e71b682b228f7fb9e9f26065eb129f0d5c22822dcc335b4d71d0ad"
+    }
+  },
+  "people": {
+    "all": {
+      "value": 170150,
+      "cell": "Table_A!B9"
+    },
+    "asylum": {
+      "value": 150845,
+      "cell": "Table_A!B13"
+    },
+    "vprsVcrs": {
+      "value": 16595,
+      "cell": "Table_A!B15"
+    },
+    "ukrs": {
+      "value": 2630,
+      "cell": "Table_A!B14"
+    },
+    "acrs": {
+      "value": 80,
+      "cell": "Table_A!B12"
+    }
+  },
+  "employmentRate": {
+    "all": [
+      {
+        "yearsSinceStatus": 0,
+        "employed": {
+          "value": 34425,
+          "cell": "Table_D!B9"
+        },
+        "notEmployed": {
+          "value": 107915,
+          "cell": "Table_D!C9"
+        },
+        "employedPct": {
+          "value": 24.2,
+          "cell": "Table_D!D9"
+        }
+      },
+      {
+        "yearsSinceStatus": 1,
+        "employed": {
+          "value": 46090,
+          "cell": "Table_D!B10"
+        },
+        "notEmployed": {
+          "value": 70560,
+          "cell": "Table_D!C10"
+        },
+        "employedPct": {
+          "value": 39.5,
+          "cell": "Table_D!D10"
+        }
+      },
+      {
+        "yearsSinceStatus": 2,
+        "employed": {
+          "value": 45290,
+          "cell": "Table_D!B11"
+        },
+        "notEmployed": {
+          "value": 56740,
+          "cell": "Table_D!C11"
+        },
+        "employedPct": {
+          "value": 44.4,
+          "cell": "Table_D!D11"
+        }
+      },
+      {
+        "yearsSinceStatus": 3,
+        "employed": {
+          "value": 41570,
+          "cell": "Table_D!B12"
+        },
+        "notEmployed": {
+          "value": 49545,
+          "cell": "Table_D!C12"
+        },
+        "employedPct": {
+          "value": 45.6,
+          "cell": "Table_D!D12"
+        }
+      },
+      {
+        "yearsSinceStatus": 4,
+        "employed": {
+          "value": 37235,
+          "cell": "Table_D!B13"
+        },
+        "notEmployed": {
+          "value": 43940,
+          "cell": "Table_D!C13"
+        },
+        "employedPct": {
+          "value": 45.9,
+          "cell": "Table_D!D13"
+        }
+      },
+      {
+        "yearsSinceStatus": 5,
+        "employed": {
+          "value": 27420,
+          "cell": "Table_D!B14"
+        },
+        "notEmployed": {
+          "value": 33100,
+          "cell": "Table_D!C14"
+        },
+        "employedPct": {
+          "value": 45.3,
+          "cell": "Table_D!D14"
+        }
+      },
+      {
+        "yearsSinceStatus": 6,
+        "employed": {
+          "value": 21730,
+          "cell": "Table_D!B15"
+        },
+        "notEmployed": {
+          "value": 24120,
+          "cell": "Table_D!C15"
+        },
+        "employedPct": {
+          "value": 47.4,
+          "cell": "Table_D!D15"
+        }
+      },
+      {
+        "yearsSinceStatus": 7,
+        "employed": {
+          "value": 14430,
+          "cell": "Table_D!B16"
+        },
+        "notEmployed": {
+          "value": 15240,
+          "cell": "Table_D!C16"
+        },
+        "employedPct": {
+          "value": 48.6,
+          "cell": "Table_D!D16"
+        }
+      },
+      {
+        "yearsSinceStatus": 8,
+        "employed": {
+          "value": 7115,
+          "cell": "Table_D!B17"
+        },
+        "notEmployed": {
+          "value": 7595,
+          "cell": "Table_D!C17"
+        },
+        "employedPct": {
+          "value": 48.4,
+          "cell": "Table_D!D17"
+        }
+      }
+    ],
+    "asylum": [
+      {
+        "yearsSinceStatus": 0,
+        "employed": {
+          "value": 34155,
+          "cell": "Table_E!C9"
+        },
+        "notEmployed": {
+          "value": 98080,
+          "cell": "Table_E!D9"
+        },
+        "employedPct": {
+          "value": 25.8,
+          "cell": "Table_E!E9"
+        }
+      },
+      {
+        "yearsSinceStatus": 1,
+        "employed": {
+          "value": 45225,
+          "cell": "Table_E!C10"
+        },
+        "notEmployed": {
+          "value": 61440,
+          "cell": "Table_E!D10"
+        },
+        "employedPct": {
+          "value": 42.4,
+          "cell": "Table_E!E10"
+        }
+      },
+      {
+        "yearsSinceStatus": 2,
+        "employed": {
+          "value": 43970,
+          "cell": "Table_E!C11"
+        },
+        "notEmployed": {
+          "value": 48325,
+          "cell": "Table_E!D11"
+        },
+        "employedPct": {
+          "value": 47.6,
+          "cell": "Table_E!E11"
+        }
+      },
+      {
+        "yearsSinceStatus": 3,
+        "employed": {
+          "value": 40025,
+          "cell": "Table_E!C12"
+        },
+        "notEmployed": {
+          "value": 41920,
+          "cell": "Table_E!D12"
+        },
+        "employedPct": {
+          "value": 48.8,
+          "cell": "Table_E!E12"
+        }
+      },
+      {
+        "yearsSinceStatus": 4,
+        "employed": {
+          "value": 35480,
+          "cell": "Table_E!C13"
+        },
+        "notEmployed": {
+          "value": 36530,
+          "cell": "Table_E!D13"
+        },
+        "employedPct": {
+          "value": 49.3,
+          "cell": "Table_E!E13"
+        }
+      },
+      {
+        "yearsSinceStatus": 5,
+        "employed": {
+          "value": 25930,
+          "cell": "Table_E!C14"
+        },
+        "notEmployed": {
+          "value": 27460,
+          "cell": "Table_E!D14"
+        },
+        "employedPct": {
+          "value": 48.6,
+          "cell": "Table_E!E14"
+        }
+      },
+      {
+        "yearsSinceStatus": 6,
+        "employed": {
+          "value": 20585,
+          "cell": "Table_E!C15"
+        },
+        "notEmployed": {
+          "value": 20365,
+          "cell": "Table_E!D15"
+        },
+        "employedPct": {
+          "value": 50.3,
+          "cell": "Table_E!E15"
+        }
+      },
+      {
+        "yearsSinceStatus": 7,
+        "employed": {
+          "value": 13835,
+          "cell": "Table_E!C16"
+        },
+        "notEmployed": {
+          "value": 13400,
+          "cell": "Table_E!D16"
+        },
+        "employedPct": {
+          "value": 50.8,
+          "cell": "Table_E!E16"
+        }
+      },
+      {
+        "yearsSinceStatus": 8,
+        "employed": {
+          "value": 7020,
+          "cell": "Table_E!C17"
+        },
+        "notEmployed": {
+          "value": 7255,
+          "cell": "Table_E!D17"
+        },
+        "employedPct": {
+          "value": 49.2,
+          "cell": "Table_E!E17"
+        }
+      }
+    ],
+    "resettled": [
+      {
+        "yearsSinceStatus": 0,
+        "employed": {
+          "value": 275,
+          "cell": "Table_E!C18"
+        },
+        "notEmployed": {
+          "value": 9835,
+          "cell": "Table_E!D18"
+        },
+        "employedPct": {
+          "value": 2.7,
+          "cell": "Table_E!E18"
+        }
+      },
+      {
+        "yearsSinceStatus": 1,
+        "employed": {
+          "value": 865,
+          "cell": "Table_E!C19"
+        },
+        "notEmployed": {
+          "value": 9120,
+          "cell": "Table_E!D19"
+        },
+        "employedPct": {
+          "value": 8.7,
+          "cell": "Table_E!E19"
+        }
+      },
+      {
+        "yearsSinceStatus": 2,
+        "employed": {
+          "value": 1315,
+          "cell": "Table_E!C20"
+        },
+        "notEmployed": {
+          "value": 8410,
+          "cell": "Table_E!D20"
+        },
+        "employedPct": {
+          "value": 13.5,
+          "cell": "Table_E!E20"
+        }
+      },
+      {
+        "yearsSinceStatus": 3,
+        "employed": {
+          "value": 1545,
+          "cell": "Table_E!C21"
+        },
+        "notEmployed": {
+          "value": 7625,
+          "cell": "Table_E!D21"
+        },
+        "employedPct": {
+          "value": 16.8,
+          "cell": "Table_E!E21"
+        }
+      },
+      {
+        "yearsSinceStatus": 4,
+        "employed": {
+          "value": 1755,
+          "cell": "Table_E!C22"
+        },
+        "notEmployed": {
+          "value": 7405,
+          "cell": "Table_E!D22"
+        },
+        "employedPct": {
+          "value": 19.2,
+          "cell": "Table_E!E22"
+        }
+      },
+      {
+        "yearsSinceStatus": 5,
+        "employed": {
+          "value": 1490,
+          "cell": "Table_E!C23"
+        },
+        "notEmployed": {
+          "value": 5635,
+          "cell": "Table_E!D23"
+        },
+        "employedPct": {
+          "value": 20.9,
+          "cell": "Table_E!E23"
+        }
+      },
+      {
+        "yearsSinceStatus": 6,
+        "employed": {
+          "value": 1145,
+          "cell": "Table_E!C24"
+        },
+        "notEmployed": {
+          "value": 3760,
+          "cell": "Table_E!D24"
+        },
+        "employedPct": {
+          "value": 23.3,
+          "cell": "Table_E!E24"
+        }
+      },
+      {
+        "yearsSinceStatus": 7,
+        "employed": {
+          "value": 595,
+          "cell": "Table_E!C25"
+        },
+        "notEmployed": {
+          "value": 1840,
+          "cell": "Table_E!D25"
+        },
+        "employedPct": {
+          "value": 24.4,
+          "cell": "Table_E!E25"
+        }
+      },
+      {
+        "yearsSinceStatus": 8,
+        "employed": {
+          "value": 95,
+          "cell": "Table_E!C26"
+        },
+        "notEmployed": {
+          "value": 340,
+          "cell": "Table_E!D26"
+        },
+        "employedPct": {
+          "value": 21.8,
+          "cell": "Table_E!E26"
+        }
+      }
+    ],
+    "women": [
+      {
+        "yearsSinceStatus": 0,
+        "employed": {
+          "value": 6505,
+          "cell": "Table_G!C9"
+        },
+        "notEmployed": {
+          "value": 31830,
+          "cell": "Table_G!D9"
+        },
+        "employedPct": {
+          "value": 17,
+          "cell": "Table_G!E9"
+        }
+      },
+      {
+        "yearsSinceStatus": 1,
+        "employed": {
+          "value": 8690,
+          "cell": "Table_G!C10"
+        },
+        "notEmployed": {
+          "value": 25370,
+          "cell": "Table_G!D10"
+        },
+        "employedPct": {
+          "value": 25.5,
+          "cell": "Table_G!E10"
+        }
+      },
+      {
+        "yearsSinceStatus": 2,
+        "employed": {
+          "value": 8865,
+          "cell": "Table_G!C11"
+        },
+        "notEmployed": {
+          "value": 22105,
+          "cell": "Table_G!D11"
+        },
+        "employedPct": {
+          "value": 28.6,
+          "cell": "Table_G!E11"
+        }
+      },
+      {
+        "yearsSinceStatus": 3,
+        "employed": {
+          "value": 8495,
+          "cell": "Table_G!C12"
+        },
+        "notEmployed": {
+          "value": 19825,
+          "cell": "Table_G!D12"
+        },
+        "employedPct": {
+          "value": 30,
+          "cell": "Table_G!E12"
+        }
+      },
+      {
+        "yearsSinceStatus": 4,
+        "employed": {
+          "value": 8135,
+          "cell": "Table_G!C13"
+        },
+        "notEmployed": {
+          "value": 17460,
+          "cell": "Table_G!D13"
+        },
+        "employedPct": {
+          "value": 31.8,
+          "cell": "Table_G!E13"
+        }
+      },
+      {
+        "yearsSinceStatus": 5,
+        "employed": {
+          "value": 6360,
+          "cell": "Table_G!C14"
+        },
+        "notEmployed": {
+          "value": 13090,
+          "cell": "Table_G!D14"
+        },
+        "employedPct": {
+          "value": 32.7,
+          "cell": "Table_G!E14"
+        }
+      },
+      {
+        "yearsSinceStatus": 6,
+        "employed": {
+          "value": 5030,
+          "cell": "Table_G!C15"
+        },
+        "notEmployed": {
+          "value": 9165,
+          "cell": "Table_G!D15"
+        },
+        "employedPct": {
+          "value": 35.4,
+          "cell": "Table_G!E15"
+        }
+      },
+      {
+        "yearsSinceStatus": 7,
+        "employed": {
+          "value": 3440,
+          "cell": "Table_G!C16"
+        },
+        "notEmployed": {
+          "value": 5415,
+          "cell": "Table_G!D16"
+        },
+        "employedPct": {
+          "value": 38.8,
+          "cell": "Table_G!E16"
+        }
+      },
+      {
+        "yearsSinceStatus": 8,
+        "employed": {
+          "value": 1850,
+          "cell": "Table_G!C17"
+        },
+        "notEmployed": {
+          "value": 2555,
+          "cell": "Table_G!D17"
+        },
+        "employedPct": {
+          "value": 42,
+          "cell": "Table_G!E17"
+        }
+      }
+    ],
+    "men": [
+      {
+        "yearsSinceStatus": 0,
+        "employed": {
+          "value": 27920,
+          "cell": "Table_G!C18"
+        },
+        "notEmployed": {
+          "value": 76065,
+          "cell": "Table_G!D18"
+        },
+        "employedPct": {
+          "value": 26.9,
+          "cell": "Table_G!E18"
+        }
+      },
+      {
+        "yearsSinceStatus": 1,
+        "employed": {
+          "value": 37400,
+          "cell": "Table_G!C19"
+        },
+        "notEmployed": {
+          "value": 45175,
+          "cell": "Table_G!D19"
+        },
+        "employedPct": {
+          "value": 45.3,
+          "cell": "Table_G!E19"
+        }
+      },
+      {
+        "yearsSinceStatus": 2,
+        "employed": {
+          "value": 36425,
+          "cell": "Table_G!C20"
+        },
+        "notEmployed": {
+          "value": 34620,
+          "cell": "Table_G!D20"
+        },
+        "employedPct": {
+          "value": 51.3,
+          "cell": "Table_G!E20"
+        }
+      },
+      {
+        "yearsSinceStatus": 3,
+        "employed": {
+          "value": 33070,
+          "cell": "Table_G!C21"
+        },
+        "notEmployed": {
+          "value": 29720,
+          "cell": "Table_G!D21"
+        },
+        "employedPct": {
+          "value": 52.7,
+          "cell": "Table_G!E21"
+        }
+      },
+      {
+        "yearsSinceStatus": 4,
+        "employed": {
+          "value": 29100,
+          "cell": "Table_G!C22"
+        },
+        "notEmployed": {
+          "value": 26475,
+          "cell": "Table_G!D22"
+        },
+        "employedPct": {
+          "value": 52.4,
+          "cell": "Table_G!E22"
+        }
+      },
+      {
+        "yearsSinceStatus": 5,
+        "employed": {
+          "value": 21060,
+          "cell": "Table_G!C23"
+        },
+        "notEmployed": {
+          "value": 20005,
+          "cell": "Table_G!D23"
+        },
+        "employedPct": {
+          "value": 51.3,
+          "cell": "Table_G!E23"
+        }
+      },
+      {
+        "yearsSinceStatus": 6,
+        "employed": {
+          "value": 16700,
+          "cell": "Table_G!C24"
+        },
+        "notEmployed": {
+          "value": 14955,
+          "cell": "Table_G!D24"
+        },
+        "employedPct": {
+          "value": 52.8,
+          "cell": "Table_G!E24"
+        }
+      },
+      {
+        "yearsSinceStatus": 7,
+        "employed": {
+          "value": 10995,
+          "cell": "Table_G!C25"
+        },
+        "notEmployed": {
+          "value": 9825,
+          "cell": "Table_G!D25"
+        },
+        "employedPct": {
+          "value": 52.8,
+          "cell": "Table_G!E25"
+        }
+      },
+      {
+        "yearsSinceStatus": 8,
+        "employed": {
+          "value": 5270,
+          "cell": "Table_G!C26"
+        },
+        "notEmployed": {
+          "value": 5035,
+          "cell": "Table_G!D26"
+        },
+        "employedPct": {
+          "value": 51.1,
+          "cell": "Table_G!E26"
+        }
+      }
+    ]
+  },
+  "hoursOfEmployed": [
+    {
+      "yearsSinceStatus": 0,
+      "fullTimePct": {
+        "value": 22.9,
+        "cell": "Table_A!E9"
+      },
+      "partTimePct": {
+        "value": 14.2,
+        "cell": "Table_A!F9"
+      },
+      "noRegularPatternPct": {
+        "value": 63,
+        "cell": "Table_A!G9"
+      }
+    },
+    {
+      "yearsSinceStatus": 1,
+      "fullTimePct": {
+        "value": 24.1,
+        "cell": "Table_A!E10"
+      },
+      "partTimePct": {
+        "value": 14,
+        "cell": "Table_A!F10"
+      },
+      "noRegularPatternPct": {
+        "value": 61.9,
+        "cell": "Table_A!G10"
+      }
+    },
+    {
+      "yearsSinceStatus": 2,
+      "fullTimePct": {
+        "value": 26.9,
+        "cell": "Table_A!E11"
+      },
+      "partTimePct": {
+        "value": 14.2,
+        "cell": "Table_A!F11"
+      },
+      "noRegularPatternPct": {
+        "value": 58.9,
+        "cell": "Table_A!G11"
+      }
+    },
+    {
+      "yearsSinceStatus": 3,
+      "fullTimePct": {
+        "value": 28.9,
+        "cell": "Table_A!E12"
+      },
+      "partTimePct": {
+        "value": 14.1,
+        "cell": "Table_A!F12"
+      },
+      "noRegularPatternPct": {
+        "value": 56.9,
+        "cell": "Table_A!G12"
+      }
+    },
+    {
+      "yearsSinceStatus": 4,
+      "fullTimePct": {
+        "value": 31.2,
+        "cell": "Table_A!E13"
+      },
+      "partTimePct": {
+        "value": 14.1,
+        "cell": "Table_A!F13"
+      },
+      "noRegularPatternPct": {
+        "value": 54.7,
+        "cell": "Table_A!G13"
+      }
+    },
+    {
+      "yearsSinceStatus": 5,
+      "fullTimePct": {
+        "value": 33,
+        "cell": "Table_A!E14"
+      },
+      "partTimePct": {
+        "value": 14.6,
+        "cell": "Table_A!F14"
+      },
+      "noRegularPatternPct": {
+        "value": 52.4,
+        "cell": "Table_A!G14"
+      }
+    },
+    {
+      "yearsSinceStatus": 6,
+      "fullTimePct": {
+        "value": 34.2,
+        "cell": "Table_A!E15"
+      },
+      "partTimePct": {
+        "value": 14.4,
+        "cell": "Table_A!F15"
+      },
+      "noRegularPatternPct": {
+        "value": 51.5,
+        "cell": "Table_A!G15"
+      }
+    },
+    {
+      "yearsSinceStatus": 7,
+      "fullTimePct": {
+        "value": 36.1,
+        "cell": "Table_A!E16"
+      },
+      "partTimePct": {
+        "value": 14.1,
+        "cell": "Table_A!F16"
+      },
+      "noRegularPatternPct": {
+        "value": 49.8,
+        "cell": "Table_A!G16"
+      }
+    },
+    {
+      "yearsSinceStatus": 8,
+      "fullTimePct": {
+        "value": 36.9,
+        "cell": "Table_A!E17"
+      },
+      "partTimePct": {
+        "value": 14.8,
+        "cell": "Table_A!F17"
+      },
+      "noRegularPatternPct": {
+        "value": 48.3,
+        "cell": "Table_A!G17"
+      }
+    }
+  ],
+  "medianAnnualEarnings": {
+    "fullTime": [
+      {
+        "yearsSinceStatus": 0,
+        "count": {
+          "value": 7875,
+          "cell": "Table_B!C9"
+        },
+        "medianEarnings": {
+          "value": 6000,
+          "cell": "Table_B!D9"
+        }
+      },
+      {
+        "yearsSinceStatus": 1,
+        "count": {
+          "value": 11110,
+          "cell": "Table_B!C10"
+        },
+        "medianEarnings": {
+          "value": 12000,
+          "cell": "Table_B!D10"
+        }
+      },
+      {
+        "yearsSinceStatus": 2,
+        "count": {
+          "value": 12185,
+          "cell": "Table_B!C11"
+        },
+        "medianEarnings": {
+          "value": 15000,
+          "cell": "Table_B!D11"
+        }
+      },
+      {
+        "yearsSinceStatus": 3,
+        "count": {
+          "value": 12015,
+          "cell": "Table_B!C12"
+        },
+        "medianEarnings": {
+          "value": 17000,
+          "cell": "Table_B!D12"
+        }
+      },
+      {
+        "yearsSinceStatus": 4,
+        "count": {
+          "value": 11620,
+          "cell": "Table_B!C13"
+        },
+        "medianEarnings": {
+          "value": 18000,
+          "cell": "Table_B!D13"
+        }
+      },
+      {
+        "yearsSinceStatus": 5,
+        "count": {
+          "value": 9050,
+          "cell": "Table_B!C14"
+        },
+        "medianEarnings": {
+          "value": 20000,
+          "cell": "Table_B!D14"
+        }
+      },
+      {
+        "yearsSinceStatus": 6,
+        "count": {
+          "value": 7420,
+          "cell": "Table_B!C15"
+        },
+        "medianEarnings": {
+          "value": 20000,
+          "cell": "Table_B!D15"
+        }
+      },
+      {
+        "yearsSinceStatus": 7,
+        "count": {
+          "value": 5205,
+          "cell": "Table_B!C16"
+        },
+        "medianEarnings": {
+          "value": 22000,
+          "cell": "Table_B!D16"
+        }
+      },
+      {
+        "yearsSinceStatus": 8,
+        "count": {
+          "value": 2625,
+          "cell": "Table_B!C17"
+        },
+        "medianEarnings": {
+          "value": 23000,
+          "cell": "Table_B!D17"
+        }
+      }
+    ],
+    "partTime": [
+      {
+        "yearsSinceStatus": 0,
+        "count": {
+          "value": 4880,
+          "cell": "Table_B!C18"
+        },
+        "medianEarnings": {
+          "value": 3000,
+          "cell": "Table_B!D18"
+        }
+      },
+      {
+        "yearsSinceStatus": 1,
+        "count": {
+          "value": 6465,
+          "cell": "Table_B!C19"
+        },
+        "medianEarnings": {
+          "value": 6000,
+          "cell": "Table_B!D19"
+        }
+      },
+      {
+        "yearsSinceStatus": 2,
+        "count": {
+          "value": 6425,
+          "cell": "Table_B!C20"
+        },
+        "medianEarnings": {
+          "value": 7000,
+          "cell": "Table_B!D20"
+        }
+      },
+      {
+        "yearsSinceStatus": 3,
+        "count": {
+          "value": 5880,
+          "cell": "Table_B!C21"
+        },
+        "medianEarnings": {
+          "value": 8000,
+          "cell": "Table_B!D21"
+        }
+      },
+      {
+        "yearsSinceStatus": 4,
+        "count": {
+          "value": 5260,
+          "cell": "Table_B!C22"
+        },
+        "medianEarnings": {
+          "value": 8000,
+          "cell": "Table_B!D22"
+        }
+      },
+      {
+        "yearsSinceStatus": 5,
+        "count": {
+          "value": 4005,
+          "cell": "Table_B!C23"
+        },
+        "medianEarnings": {
+          "value": 9000,
+          "cell": "Table_B!D23"
+        }
+      },
+      {
+        "yearsSinceStatus": 6,
+        "count": {
+          "value": 3125,
+          "cell": "Table_B!C24"
+        },
+        "medianEarnings": {
+          "value": 9000,
+          "cell": "Table_B!D24"
+        }
+      },
+      {
+        "yearsSinceStatus": 7,
+        "count": {
+          "value": 2040,
+          "cell": "Table_B!C25"
+        },
+        "medianEarnings": {
+          "value": 9000,
+          "cell": "Table_B!D25"
+        }
+      },
+      {
+        "yearsSinceStatus": 8,
+        "count": {
+          "value": 1050,
+          "cell": "Table_B!C26"
+        },
+        "medianEarnings": {
+          "value": 10000,
+          "cell": "Table_B!D26"
+        }
+      }
+    ],
+    "noRegularPattern": [
+      {
+        "yearsSinceStatus": 0,
+        "count": {
+          "value": 21675,
+          "cell": "Table_B!C27"
+        },
+        "medianEarnings": {
+          "value": 4000,
+          "cell": "Table_B!D27"
+        }
+      },
+      {
+        "yearsSinceStatus": 1,
+        "count": {
+          "value": 28520,
+          "cell": "Table_B!C28"
+        },
+        "medianEarnings": {
+          "value": 7000,
+          "cell": "Table_B!D28"
+        }
+      },
+      {
+        "yearsSinceStatus": 2,
+        "count": {
+          "value": 26680,
+          "cell": "Table_B!C29"
+        },
+        "medianEarnings": {
+          "value": 7000,
+          "cell": "Table_B!D29"
+        }
+      },
+      {
+        "yearsSinceStatus": 3,
+        "count": {
+          "value": 23670,
+          "cell": "Table_B!C30"
+        },
+        "medianEarnings": {
+          "value": 8000,
+          "cell": "Table_B!D30"
+        }
+      },
+      {
+        "yearsSinceStatus": 4,
+        "count": {
+          "value": 20350,
+          "cell": "Table_B!C31"
+        },
+        "medianEarnings": {
+          "value": 8000,
+          "cell": "Table_B!D31"
+        }
+      },
+      {
+        "yearsSinceStatus": 5,
+        "count": {
+          "value": 14360,
+          "cell": "Table_B!C32"
+        },
+        "medianEarnings": {
+          "value": 9000,
+          "cell": "Table_B!D32"
+        }
+      },
+      {
+        "yearsSinceStatus": 6,
+        "count": {
+          "value": 11180,
+          "cell": "Table_B!C33"
+        },
+        "medianEarnings": {
+          "value": 9000,
+          "cell": "Table_B!D33"
+        }
+      },
+      {
+        "yearsSinceStatus": 7,
+        "count": {
+          "value": 7185,
+          "cell": "Table_B!C34"
+        },
+        "medianEarnings": {
+          "value": 10000,
+          "cell": "Table_B!D34"
+        }
+      },
+      {
+        "yearsSinceStatus": 8,
+        "count": {
+          "value": 3440,
+          "cell": "Table_B!C35"
+        },
+        "medianEarnings": {
+          "value": 11000,
+          "cell": "Table_B!D35"
+        }
+      }
+    ]
+  }
+}

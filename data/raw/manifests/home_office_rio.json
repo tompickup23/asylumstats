@@ -1,0 +1,42 @@
+{
+  "dataset": "home_office_rio",
+  "publisher": "Home Office",
+  "release": "Refugee Integration Outcomes (RIO): Employment from 2015 to 2023",
+  "releaseDate": "2025-11-27",
+  "documentType": "research",
+  "statisticsStatus": "Official Statistics in Development (formerly Experimental Statistics), per the release's About this release page, read 10 December 2026. Published on GOV.UK as research and analysis.",
+  "nextEdition": null,
+  "landing": "https://www.gov.uk/government/publications/refugee-integration-outcomes-rio-employment-from-2015-to-2023",
+  "bank": "gov.uk",
+  "areaTier": "England and Wales (national only)",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "retrieved": "2026-12-10",
+  "fileCount": 3,
+  "totalBytes": 104076,
+  "files": [
+    {
+      "id": "employment",
+      "title": "How many refugees are in employment: data tables",
+      "file": "how-many-refugees-are-in-employment-2015-to-2023-data-tables.ods",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6917394c9d50fc2fe8161819/how-many-refugees-are-in-employment-2015-to-2023-data-tables.ods",
+      "sizeBytes": 43862,
+      "sha256": "7723132ba83b25c149977d69a21b0d6d988d64946564cbd0494f587125fe1e86"
+    },
+    {
+      "id": "hours",
+      "title": "How many hours do refugees work: data tables",
+      "file": "how-many-hours-do-refugees-work-2015-to-2023-data-tables.ods",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6917395cdb01ecfcf96fc9c4/how-many-hours-do-refugees-work-2015-to-2023-data-tables.ods",
+      "sizeBytes": 29128,
+      "sha256": "508b5a84d36f710ed35be6d0e668f94723d87b130fe676c09699c26b8455cf6b"
+    },
+    {
+      "id": "earnings",
+      "title": "How much do refugees earn from employment: data tables",
+      "file": "how-much-do-refugees-earn-from-employment-2015-to-2023-data-tables.ods",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/69173968493305b49ce6e80d/how-much-do-refugees-earn-from-employment-2015-to-2023-data-tables.ods",
+      "sizeBytes": 31086,
+      "sha256": "8a003ac9b9e71b682b228f7fb9e9f26065eb129f0d5c22822dcc335b4d71d0ad"
+    }
+  ]
+}
