@@ -255,8 +255,8 @@ export function asylumSupportShareByCouncil(): LeagueTable {
       `The working, for every row: the council's count divided by the UK count gives its share of people on support; its population divided by the UK population gives its share of the population; the first share divided by the second gives the ratio. ${example}`
     ],
     excludes: [
-      "Unaccompanied asylum seeking children and care leavers, who are looked after by councils and counted by the Department for Education (note 29).",
-      "People seeking asylum who are not on Home Office support. Being on support is not the same as being housed: people on subsistence only receive cash support and no accommodation (note 28).",
+      "Unaccompanied asylum seeking children and care leavers, who are looked after by councils and counted by the Department for Education (note 25).",
+      "People seeking asylum who are not on Home Office support. Being on support is not the same as being housed: people on subsistence only receive cash support and no accommodation (note 24).",
       "Other groups the Home Office publishes by council, such as Homes for Ukraine arrivals and the Afghan Resettlement Programme, which are in their own table."
     ],
     notes: [

@@ -65,6 +65,14 @@ const CITATIONS: Citation[] = [
     list: "group", group: SUPPORT, notes: [CONTINGENCY],
     quote: "Contingency accommodation: This is temporary accommodation (including hotels) used when there is insufficient Initial or Dispersal accommodation available."
   },
+  { file: "src/lib/league-tables/fair-share.ts", needle: "(Reg_02, notes 22 and 23)", list: "group", group: SUPPORT, notes: [SECTIONS, LOCATION] },
+  {
+    file: "src/lib/league-tables/fair-share.ts",
+    needle: "ONS for England and Wales (note 6), National Records of Scotland for Scotland (note 7) and NISRA for Northern Ireland (note 8)",
+    list: "table", notes: POPULATION
+  },
+  { file: "src/lib/league-tables/fair-share.ts", needle: "Department for Education (note 25)", list: "group", group: SUPPORT, notes: [UASC] },
+  { file: "src/lib/league-tables/fair-share.ts", needle: "no accommodation (note 24)", list: "group", group: SUPPORT, notes: [SUBSISTENCE] },
   { file: "src/lib/place-landing.ts", needle: "last day of the quarter (note 11)", list: "group", group: AFGHAN, notes: [STOCK] },
   { file: "src/lib/place-landing.ts", needle: "Ukraine Family Scheme (notes 1, 4 and 7)", list: "group", group: UKRAINE, notes: [UKR_POSTCODE, UKR_FAMILY, UKR_SUPER_REG02] },
   { file: "src/lib/place-landing.ts", needle: "counts under 5 are suppressed (note 9)", list: "group", group: UKRAINE, notes: [UKR_SUPPRESSED] },
