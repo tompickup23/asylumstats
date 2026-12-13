@@ -249,7 +249,7 @@ export function asylumSupportShareByCouncil(): LeagueTable {
     columnSources: [ukRowSource(source, when)],
     counts: [
       `People in receipt of Home Office asylum support under sections 4, 95 and 98 of the Immigration and Asylum Act 1999, including dependants, counted where they were on the last day of the quarter (Reg_02, notes 22 and 23), against the population the Home Office prints beside each council in the same table.`,
-      `The populations are the mid-year estimates named in the table's notes: ONS for England and Wales and National Records of Scotland for Scotland (mid-2025), and NISRA for Northern Ireland.`,
+      `The populations are the mid-year estimates named in the table's notes: ONS for England and Wales (note 6), National Records of Scotland for Scotland (note 7) and NISRA for Northern Ireland (note 8), all mid-2025.`,
       `The UK figures are the United Kingdom total row of table Reg_01 in the same edition: ${n(d.ukSupported)} people on asylum support and a population of ${n(d.ukPopulation)}. ` +
         `${reconcile("number of people on support", d.ukSupported, d.sumSupported, "people")} ${reconcile("population", d.ukPopulation, d.sumPopulation, "residents")}`,
       `The working, for every row: the council's count divided by the UK count gives its share of people on support; its population divided by the UK population gives its share of the population; the first share divided by the second gives the ratio. ${example}`
