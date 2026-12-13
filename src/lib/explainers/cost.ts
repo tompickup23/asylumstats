@@ -185,7 +185,8 @@ function hotelsInUse(): Explainer {
     sources: [
       { label: latestCount.source, url: latestCount.url },
       ...restated.map((item) => ({ label: item.source, url: item.url })),
-      { label: "Home Office, immigration system statistics: asylum support (Asy_D09)", url: seriesUrl }
+      { label: "Home Office, immigration system statistics: asylum support (Asy_D09)", url: seriesUrl },
+      { label: `${LARGE_SITES.occupancySource}: large sites`, url: LARGE_SITES.occupancyUrl }
     ],
     keyFigures: [
       ...HOTEL_SITE_COUNTS.map((row) => ({

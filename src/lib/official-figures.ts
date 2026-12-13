@@ -312,22 +312,33 @@ export const HOTEL_EXITS_2026_STATED = {
 };
 
 /**
- * Large sites. Occupancy is from the year ending June 2026 statistics release, and
- * occupancyUrl is the source for these site figures only. The hotel population series
- * links to its own release through asylumSupportReleaseUrl() in explainers/cost.ts.
+ * Large sites. Occupancy is from the year ending September 2026 statistics release,
+ * "How many people are in the UK asylum system?", section 3, published 26 November 2026.
+ * Read on 13 Dec 2026 from the GOV.UK content API copy of that page:
+ *
+ *   "At the end of September 2026, 728 people were in Wethersfield, Braintree, and 467
+ *   people were in Crowborough Training Camp, Wealden."
+ *
+ * The year ending June 2026 edition gave 744 and 418 at the end of June 2026. Both are
+ * counts of people accommodated on the site at the quarter end, not bedspaces.
+ *
+ * This does NOT refresh itself: update it from the same section of each quarterly
+ * release. occupancyUrl is the source for these site figures only. The hotel population
+ * series links to its own release through asylumSupportReleaseUrl() in explainers/cost.ts.
  */
 export const LARGE_SITES = {
-  occupancyDate: "30 June 2026",
-  occupancySource: "Home Office, immigration system statistics, year ending June 2026",
+  occupancyDate: "30 September 2026",
+  occupancySource: "Home Office, immigration system statistics, year ending September 2026, section 3",
+  occupancyPublished: "2026-11-26",
   occupancyUrl:
-    "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-june-2026/how-many-people-are-in-the-uk-asylum-system",
+    "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026/how-many-people-are-in-the-uk-asylum-system",
   wethersfield: {
-    people: 744,
+    people: 728,
     bedspaces: 1245,
     factsheet: "https://www.gov.uk/government/publications/asylum-accommodation-at-military-sites-factsheets/wethersfield-essex-factsheet"
   },
   crowborough: {
-    people: 418,
+    people: 467,
     capacity: 540,
     opened: "22 January 2026",
     factsheet:
