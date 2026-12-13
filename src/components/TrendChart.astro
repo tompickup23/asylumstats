@@ -14,7 +14,8 @@ interface Props {
   points: Point[];
   title: string;
   description?: string;
-  tone?: "accent" | "teal" | "warm";
+  /** "series" draws the line on --series-1, the first chart series colour. */
+  tone?: "accent" | "teal" | "warm" | "series";
   valueSuffix?: string;
   annotations?: Annotation[];
   /** Rendered under the chart. Every public chart carries a source line (JCOM 2018). */
@@ -31,21 +32,22 @@ interface Props {
   markers?: "all" | "last";
   /** Off for a running total, whose highest point is always its last. */
   showPeak?: boolean;
+  /**
+   * Also draw a 960 unit wide picture, shown when the card is 900px or wider. The 560 unit
+   * picture drawn across a full width card put its labels on screen at twice body size.
+   */
+  wide?: boolean;
 }
 
 const {
   points, title, description, tone = "accent", valueSuffix = "", annotations = [], source, sourceUrl,
-  comparison, seriesLabel = "This series", markers = "all", showPeak = true
+  comparison, seriesLabel = "This series", markers = "all", showPeak = true, wide = false
 } = Astro.props;
 if (comparison && comparison.points.length !== points.length) {
   throw new Error(`TrendChart "${title}": the comparison needs one point for each point of the main series.`);
 }
 
-const width = 560;
-const height = 230;
 const padding = { top: 18, right: 20, bottom: 38, left: 18 };
-const usableWidth = width - padding.left - padding.right;
-const usableHeight = height - padding.top - padding.bottom;
 const values = [...points, ...(comparison?.points ?? [])].map((point) => point.value);
 // With a comparison both lines end at the right edge, under the top tick label, which on
 // a phone renders at double size on top of the higher line's last marker. So the scale
@@ -58,19 +60,6 @@ const maxValue = comparison ? roundStep((Math.max(...values, 1) * 1.08) / 3) * 3
 const minValue = Math.min(...values, 0);
 const range = Math.max(maxValue - minValue, 1);
 const tickValues = Array.from({ length: 4 }, (_, index) => minValue + (range / 3) * index).reverse();
-
-function getX(index: number): number {
-  if (points.length <= 1) {
-    return padding.left + usableWidth / 2;
-  }
-
-  return padding.left + (usableWidth / (points.length - 1)) * index;
-}
-
-function getY(value: number): number {
-  const scaled = (value - minValue) / range;
-  return padding.top + usableHeight - scaled * usableHeight;
-}
 
 function formatValue(value: number): string {
   return `${value.toLocaleString()}${valueSuffix}`;
@@ -97,10 +86,6 @@ const altText = !points.length
     ? `Line chart. ${title}.${comparisonText}`
     : `Line chart. ${title}. ${firstPoint.label} ${formatValue(firstPoint.value)} to ${lastPoint.label} ${formatValue(lastPoint.value)}, ${direction}.`;
 
-const pathOf = (series: Point[]) => series.map((point, index) => `${index === 0 ? "M" : "L"} ${getX(index)} ${getY(point.value)}`).join(" ");
-const linePath = pathOf(points);
-const comparisonPath = comparison ? pathOf(comparison.points) : null;
-const areaPath = `${linePath} L ${getX(points.length - 1)} ${padding.top + usableHeight} L ${getX(0)} ${padding.top + usableHeight} Z`;
 const peak = showPeak ? points.reduce((current, point) => (point.value > current.value ? point : current), points[0]) : undefined;
 const peakIndex = peak ? points.findIndex((point) => point === peak) : -1;
 
@@ -114,12 +99,38 @@ const peakIndex = peak ? points.findIndex((point) => point === peak) : -1;
 // slightly more than strictly needed, which is invisible; the reverse is a clipped
 // word.
 const peakLabelHalfWidth = peak ? Math.round((`Peak ${peak.label}`.length * 12) / 2) : 0;
+
+/** One picture of the chart at a given viewBox size; the template draws one per layout. */
+function geometry(name: "base" | "wide", width: number, height: number, peakHalf: number) {
+  const usableWidth = width - padding.left - padding.right;
+  const usableHeight = height - padding.top - padding.bottom;
+  const getX = (index: number) =>
+    points.length <= 1 ? padding.left + usableWidth / 2 : padding.left + (usableWidth / (points.length - 1)) * index;
+  const getY = (value: number) => padding.top + usableHeight - ((value - minValue) / range) * usableHeight;
+  const pathOf = (series: Point[]) => series.map((point, index) => `${index === 0 ? "M" : "L"} ${getX(index)} ${getY(point.value)}`).join(" ");
+  const linePath = pathOf(points);
+  const comparisonPath = comparison ? pathOf(comparison.points) : null;
+  const areaPath = `${linePath} L ${getX(points.length - 1)} ${padding.top + usableHeight} L ${getX(0)} ${padding.top + usableHeight} Z`;
+  return { name, width, height, usableHeight, getX, getY, linePath, comparisonPath, areaPath, peakHalf };
+}
+// The wide picture's labels are sized for desktop (see the style block), about 7 units a
+// character, so its peak label needs less inset than the mobile-sized base one.
+const pictures = [
+  geometry("base", 560, 230, peakLabelHalfWidth),
+  ...(wide ? [geometry("wide", 960, 280, peak ? Math.round((`Peak ${peak.label}`.length * 7) / 2) : 0)] : [])
+];
 const colors =
   tone === "teal"
     ? {
         stroke: "var(--positive)",
         fill: "color-mix(in srgb, var(--positive) 18%, transparent)",
         marker: "#C6FFF4"
+      }
+    : tone === "series"
+    ? {
+        stroke: "var(--series-1)",
+        fill: "color-mix(in srgb, var(--series-1) 14%, transparent)",
+        marker: "var(--series-1)"
       }
     : tone === "warm"
       ? {
@@ -148,21 +159,23 @@ const colors =
     </div>
     <span class="chip">{formatValue(points[points.length - 1]?.value ?? 0)}</span>
   </div>
-  <svg class="trend-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={altText}>
+  {Astro.slots.has("metrics") && <div class="trend-metrics"><slot name="metrics" /></div>}
+  {pictures.map((g) => (
+  <svg class:list={["trend-chart", wide && `trend-svg-${g.name}`]} viewBox={`0 0 ${g.width} ${g.height}`} role="img" aria-label={altText}>
     {tickValues.map((tick, tickIndex) => (
       <>
         <line
           x1={padding.left}
-          y1={getY(tick)}
-          x2={width - padding.right}
-          y2={getY(tick)}
-          stroke="rgba(255,255,255,0.08)"
+          y1={g.getY(tick)}
+          x2={g.width - padding.right}
+          y2={g.getY(tick)}
+          stroke={g.name === "wide" ? "var(--border)" : "rgba(255,255,255,0.08)"}
           stroke-width="1"
           stroke-dasharray="4 6"
         />
         <text
-          x={width - padding.right}
-          y={getY(tick) - 6}
+          x={g.width - padding.right}
+          y={g.getY(tick) - 6}
           text-anchor="end"
           class:list={[
             "trend-tick",
@@ -179,35 +192,35 @@ const colors =
         </text>
       </>
     ))}
-    <path d={areaPath} fill={colors.fill}></path>
-    {comparisonPath && comparisonLast && (
+    <path d={g.areaPath} fill={colors.fill}></path>
+    {g.comparisonPath && comparisonLast && (
       <>
-        <path d={comparisonPath} fill="none" stroke="var(--text-muted)" stroke-width="3" stroke-dasharray="8 6" stroke-linejoin="round" stroke-linecap="round"></path>
-        <circle cx={getX(points.length - 1)} cy={getY(comparisonLast.value)} r="4" fill="var(--text-muted)" />
+        <path d={g.comparisonPath} fill="none" stroke="var(--text-muted)" stroke-width="3" stroke-dasharray="8 6" stroke-linejoin="round" stroke-linecap="round"></path>
+        <circle cx={g.getX(points.length - 1)} cy={g.getY(comparisonLast.value)} r="4" fill="var(--text-muted)" />
       </>
     )}
-    <path d={linePath} fill="none" stroke={colors.stroke} stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></path>
+    <path d={g.linePath} fill="none" stroke={colors.stroke} stroke-width={g.name === "wide" ? 2.5 : 4} stroke-linejoin="round" stroke-linecap="round"></path>
     {points.map((point, index) => (markers === "last" && index !== points.length - 1) ? null : (
       <circle
-        cx={getX(index)}
-        cy={getY(point.value)}
-        r={index === points.length - 1 || index === peakIndex ? 5 : 3}
+        cx={g.getX(index)}
+        cy={g.getY(point.value)}
+        r={(index === points.length - 1 || index === peakIndex ? 5 : 3) * (g.name === "wide" ? 0.8 : 1)}
         fill={index === points.length - 1 || index === peakIndex ? colors.marker : colors.stroke}
       />
     ))}
-    <text x={getX(0)} y={height - 10} class="trend-label">
+    <text x={g.getX(0)} y={g.height - 10} class="trend-label">
       {points[0]?.label}
     </text>
-    <text x={getX(points.length - 1)} y={height - 10} text-anchor="end" class="trend-label">
+    <text x={g.getX(points.length - 1)} y={g.height - 10} text-anchor="end" class="trend-label">
       {points[points.length - 1]?.label}
     </text>
     {peak && (
       <text
         x={Math.min(
-          Math.max(getX(peakIndex), padding.left + peakLabelHalfWidth),
-          width - padding.right - peakLabelHalfWidth
+          Math.max(g.getX(peakIndex), padding.left + g.peakHalf),
+          g.width - padding.right - g.peakHalf
         )}
-        y={Math.max(16, getY(peak.value) - 12)}
+        y={Math.max(16, g.getY(peak.value) - 12)}
         text-anchor="middle"
         class="trend-annotation"
       >
@@ -218,11 +231,11 @@ const colors =
     {annotations.map((ann, annIdx) => {
       const matchIndex = points.findIndex((p) => p.label === ann.pointLabel);
       if (matchIndex < 0) return null;
-      const ax = getX(matchIndex);
+      const ax = g.getX(matchIndex);
       const staggerY = padding.top + 10 + (annIdx % 4) * 14;
       return (
         <>
-          <line x1={ax} y1={staggerY - 2} x2={ax} y2={padding.top + usableHeight}
+          <line x1={ax} y1={staggerY - 2} x2={ax} y2={padding.top + g.usableHeight}
                 stroke={ann.color ?? "color-mix(in srgb, var(--warning) 25%, transparent)"} stroke-width="1" stroke-dasharray="2 4" />
           <text x={ax + 3} y={staggerY} class="trend-event-label"
                 fill={ann.color ?? "color-mix(in srgb, var(--warning) 60%, transparent)"}>
@@ -232,6 +245,7 @@ const colors =
       );
     })}
   </svg>
+  ))}
 
   <details class="trend-table-toggle">
     <summary>Exact values</summary>
@@ -286,4 +300,26 @@ const colors =
   .trend-key--comparison { margin-left: 0.6rem; border-top: 3px dashed var(--text-muted); }
   .tone-teal .trend-key:not(.trend-key--comparison) { border-top-color: var(--positive); }
   .tone-warm .trend-key:not(.trend-key--comparison) { border-top-color: var(--critical); }
+  .tone-series .trend-key:not(.trend-key--comparison) { border-top-color: var(--series-1); }
+  .trend-metrics { margin: 0.25rem 0 0.75rem; }
+
+  /* Two pictures when wide: the 560 unit one below 900px of card, the 960 unit one above.
+     At 1440 the wide one is drawn about 1180px across, so its text sizes are set to land
+     near 12 to 13px there. */
+  .trend-svg-wide { display: none; }
+  @container viz (min-width: 900px) {
+    .trend-svg-base { display: none; }
+    .trend-svg-wide { display: block; }
+    .trend-svg-wide .trend-tick { font-size: 10px; }
+    .trend-svg-wide .trend-label { font-size: 9.5px; }
+    .trend-svg-wide .trend-annotation { font-size: 10.5px; }
+    .trend-svg-wide .trend-event-label { font-size: 9px; }
+    .trend-svg-wide path, .trend-svg-wide line { vector-effect: non-scaling-stroke; }
+  }
+  @container viz (min-width: 900px) and (max-width: 1059.98px) {
+    .trend-svg-wide .trend-tick { font-size: 11.5px; }
+    .trend-svg-wide .trend-label { font-size: 11px; }
+    .trend-svg-wide .trend-annotation { font-size: 12px; }
+    .trend-svg-wide .trend-event-label { font-size: 10.5px; }
+  }
 </style>

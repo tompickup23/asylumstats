@@ -55,8 +55,8 @@ const years = ["2031", "2041", "2051", "2061"].filter(y => centralData?.[y]);
 <div class="scenario-section" data-area={areaCode} data-central={centralScenario}>
   <h3>Scenario explorer</h3>
   <p class="scenario-range-text">
-    Under different assumptions, White British share in {areaName} ranges from
-    <strong>{min2051.toFixed(1)}%</strong> to <strong>{max2051.toFixed(1)}%</strong>
+    Under different assumptions, White British share in {areaName} ranges from{" "}
+    <strong>{min2051.toFixed(1)}%</strong> to <strong>{max2051.toFixed(1)}%</strong>{" "}
     by 2051. That is a <strong>{spreadPp}pp spread</strong>.
   </p>
 
@@ -106,7 +106,7 @@ const years = ["2031", "2041", "2051", "2061"].filter(y => centralData?.[y]);
       Central scenario: WBI {central2051.toFixed(1)}% by 2051
     </div>
     <svg class="scenario-chart" id={`scenario-chart-${areaCode}`}
-         viewBox="0 0 480 180" role="img" aria-label="Scenario projection chart">
+         viewBox="0 0 480 200" preserveAspectRatio="none" role="img" aria-label="Scenario projection chart">
       <!-- Rendered by client-side JS -->
     </svg>
   </div>
@@ -121,12 +121,18 @@ const years = ["2031", "2041", "2051", "2061"].filter(y => centralData?.[y]);
       const label = document.getElementById(`scenario-label-${areaCode}`);
       const cells = container.querySelectorAll('.sg-cell');
       const allData = scenarioData;
-      const W = 480, H = 180;
-      const pad = { top: 12, right: 14, bottom: 28, left: 40 };
+      // Drawn at the SVG's own pixel width, so 12 units is 12 px on screen whatever the
+      // column. The height is fixed in CSS, so redrawing never moves the page.
+      let W = 480, H = 200;
+      const pad = { top: 14, right: 52, bottom: 28, left: 34 };
+      const text = 'font-family:var(--font-sans);font-size:12px;fill:var(--text-faint)';
 
       function renderChart(scenario) {
         const data = allData[scenario];
         if (!data || !svg) return;
+        W = Math.max(Math.round(svg.getBoundingClientRect().width), 200);
+        H = Math.max(Math.round(svg.getBoundingClientRect().height), 120);
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
 
         const years = [2031, 2041, 2051, 2061].filter(y => data[String(y)]);
         const values = years.map(y => data[String(y)].wbiPct);
@@ -152,21 +158,21 @@ const years = ["2031", "2041", "2051", "2061"].filter(y => centralData?.[y]);
         const endVal = values[values.length - 1];
         const endYr = years[years.length - 1];
 
+        // Every year here is modelled, so the line is dashed, as projected segments are on
+        // the charts above.
         svg.innerHTML = `
           ${[0, 25, 50, 75, 100].filter(t => t >= minY && t <= maxY).map(t => `
             <line x1="${pad.left}" y1="${sy(t).toFixed(1)}" x2="${W - pad.right}" y2="${sy(t).toFixed(1)}"
-                  stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 6" />
-            <text x="${pad.left - 6}" y="${(sy(t) + 4).toFixed(1)}" text-anchor="end"
-                  style="font-size:10px;fill:var(--text-muted);font-family:var(--font-sans)">${t}</text>
+                  stroke="var(--border)" stroke-dasharray="3 5" />
+            <text x="${pad.left - 6}" y="${(sy(t) + 4).toFixed(1)}" text-anchor="end" style="${text}">${t}</text>
           `).join('')}
-          ${centralPath ? `<path d="${centralPath}" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-dasharray="4 4" />` : ''}
-          <path d="${linePath}" fill="none" stroke="#1a6ba8" stroke-width="2.5" stroke-linejoin="round" />
-          <circle cx="${sx(endYr).toFixed(1)}" cy="${sy(endVal).toFixed(1)}" r="4" fill="#1a6ba8" />
+          ${centralPath ? `<path d="${centralPath}" fill="none" stroke="var(--series-neutral)" stroke-width="1.5" stroke-dasharray="3 4" />` : ''}
+          <path d="${linePath}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" />
+          <circle cx="${sx(endYr).toFixed(1)}" cy="${sy(endVal).toFixed(1)}" r="3.5" fill="var(--series-1)" />
           <text x="${(sx(endYr) + 8).toFixed(1)}" y="${(sy(endVal) + 4).toFixed(1)}"
-                style="font-size:12px;fill:var(--accent);font-weight:600;font-family:var(--font-sans)">${endVal.toFixed(1)}%</text>
+                style="font-family:var(--font-sans);font-size:13px;font-weight:600;fill:var(--text)">${endVal.toFixed(1)}%</text>
           ${years.map(yr => `
-            <text x="${sx(yr).toFixed(1)}" y="${H - 6}" text-anchor="middle"
-                  style="font-size:10px;fill:var(--text-muted);font-family:var(--font-sans)">${yr}</text>
+            <text x="${sx(yr).toFixed(1)}" y="${H - 8}" text-anchor="middle" style="${text}">${yr}</text>
           `).join('')}
         `;
 
@@ -180,15 +186,24 @@ const years = ["2031", "2041", "2051", "2061"].filter(y => centralData?.[y]);
           : `${fert} fertility, ${mig}: WBI ${endVal.toFixed(1)}% by ${endYr}`;
       }
 
-      // Initial render
-      renderChart(centralScenario);
+      // Initial render, and again when the column changes width.
+      let current = centralScenario;
+      renderChart(current);
+      let lastWidth = 0;
+      new ResizeObserver(([entry]) => {
+        const w = Math.round(entry.contentRect.width);
+        if (w === lastWidth) return;
+        lastWidth = w;
+        renderChart(current);
+      }).observe(svg);
 
       // Click handlers
       cells.forEach(cell => {
         cell.addEventListener('click', () => {
           cells.forEach(c => c.classList.remove('sg-cell-active'));
           cell.classList.add('sg-cell-active');
-          renderChart(cell.dataset.scenario);
+          current = cell.dataset.scenario;
+          renderChart(current);
         });
       });
 
@@ -311,12 +326,13 @@ const years = ["2031", "2041", "2051", "2061"].filter(y => centralData?.[y]);
     margin-bottom: 0.3rem;
     min-height: 1.2em;
   }
-  .scenario-chart { width: 100%; height: auto; display: block; }
+  .scenario-chart { width: 100%; height: 200px; display: block; overflow: visible; }
 
   @media (max-width: 600px) {
     .sg-cell { padding: 0.3rem 0.15rem; }
     .sg-cell-value { font-size: 0.85rem; }
     .sg-header-desc { display: none; }
     .scenario-grid-label-y { display: none; }
+    .scenario-chart { height: 170px; }
   }
 </style>

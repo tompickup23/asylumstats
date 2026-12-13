@@ -18,6 +18,7 @@ import HousingPressure from "../../components/HousingPressure.astro";
 import CostCalculator from "../../components/CostCalculator.astro";
 import ShiftShareChart from "../../components/ShiftShareChart.astro";
 import TrendChart from "../../components/TrendChart.astro";
+import TrendFigures from "../../components/TrendFigures.astro";
 import { buildSupportedAsylumStockDescription } from "../../lib/asylum-support-logic";
 import { getAreaTrendSummary } from "../../lib/area-series";
 import { getAreaRegionalPrimeProviderCoverage } from "../../lib/entity-analytics";
@@ -162,7 +163,7 @@ const publishableTimeline = (ethnicTimeline ?? []).filter(
 // Build ProjectionChart line data
 const ethChartLines = publishableTimeline.length > 0 ? (() => {
   const groups = ["white_british", "white_other", "asian", "black", "mixed", "other"] as const;
-  const colors: Record<string, string> = { white_british: "#1a6ba8", white_other: "#8b939c", asian: "#b45309", black: "#6d28d9", mixed: "#a51d5c", other: "#6b7280" };
+  const colors: Record<string, string> = { white_british: "var(--series-1)", white_other: "var(--series-neutral-soft)", asian: "var(--series-2)", black: "var(--series-3)", mixed: "var(--series-4)", other: "var(--series-neutral)" };
   const labels: Record<string, string> = { white_british: "White British", white_other: "White Other", asian: "Asian", black: "Black", mixed: "Mixed", other: "Other" };
   return groups.filter(g => Math.max(...publishableTimeline.map((t: any) => t.groups[g])) > 3).map(g => ({
     label: labels[g], color: colors[g],
@@ -201,11 +202,11 @@ const wbi2051Sensitivity = wbi2051Band ? null : whiteBritishShareRange(area.area
 
 const relChartLines = religionData ? (() => {
   const relGroups = [
-    { key: "Christian", color: "#1a6ba8", label: "Christian" },
-    { key: "No religion", color: "#6b7280", label: "No religion" },
-    { key: "Muslim", color: "#b45309", label: "Muslim" },
-    { key: "Hindu", color: "#6d28d9", label: "Hindu" },
-    { key: "Sikh", color: "#a51d5c", label: "Sikh" }
+    { key: "Christian", color: "var(--series-1)", label: "Christian" },
+    { key: "No religion", color: "var(--series-neutral)", label: "No religion" },
+    { key: "Muslim", color: "var(--series-2)", label: "Muslim" },
+    { key: "Hindu", color: "var(--series-3)", label: "Hindu" },
+    { key: "Sikh", color: "var(--series-4)", label: "Sikh" }
   ];
   const years = [2021, 2031, 2041, 2051].filter(y => religionData[y]);
   return relGroups
@@ -216,8 +217,8 @@ const relChartLines = religionData ? (() => {
 const natChartLines = nativityData ? (() => {
   const years = [2021, 2031, 2041, 2051].filter(y => nativityData[y]);
   return [
-    { label: "UK-born", color: "#1a6ba8", points: years.map(y => ({ year: y, value: nativityData[y].ukBornPct })) },
-    { label: "Foreign-born", color: "#b45309", points: years.map(y => ({ year: y, value: nativityData[y].foreignBornPct })) }
+    { label: "UK-born", color: "var(--series-1)", points: years.map(y => ({ year: y, value: nativityData[y].ukBornPct })) },
+    { label: "Foreign-born", color: "var(--series-2)", points: years.map(y => ({ year: y, value: nativityData[y].foreignBornPct })) }
   ];
 })() : [];
 // SEND and adult social care are run by upper-tier councils: a two-tier district
@@ -408,42 +409,27 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
 
   <!-- TREND -->
   {areaTrend && (
-    <section id="recent-trend" class="split section section-anchor">
+    <section id="recent-trend" class="section section-anchor">
       <TrendChart
         points={areaTrend.points.map((point) => ({ label: point.label, value: point.value }))}
         title={areaTrend.deltaFromPrevious !== null && areaTrend.deltaFromPrevious > 0 ? `${area.areaName}: asylum numbers still rising` : areaTrend.deltaFromPrevious !== null && areaTrend.deltaFromPrevious < 0 ? `${area.areaName}: asylum numbers falling` : `${area.areaName}: asylum numbers holding steady`}
         description={buildSupportedAsylumStockDescription(areaTrend.latestPeriodLabel, areaTrend.hasIllustrativeData)}
-        tone={(areaTrend.deltaFromPrevious ?? areaTrend.deltaFromFirst) > 0 ? "warm" : "teal"}
+        tone="series"
+        wide
         annotations={[
           { label: "Rwanda scheme", pointLabel: "Jun 2022" },
           { label: "Albania deal", pointLabel: "Dec 2022" },
           { label: "Bibby Stockholm", pointLabel: "Sept 2023", color: "color-mix(in srgb, var(--critical) 40%, transparent)" },
           { label: "Rwanda scrapped", pointLabel: "Sept 2024", color: "color-mix(in srgb, var(--critical) 50%, transparent)" },
         ]}
-      />
-      <article class="panel panel-pad">
-        <h2>Trend</h2>
-        <div class="metric-list">
-          <div class="metric-item">
-            <span class="metric-value">
-              {areaTrend.deltaFromPrevious !== null
-                ? `${areaTrend.deltaFromPrevious >= 0 ? "+" : ""}${areaTrend.deltaFromPrevious.toLocaleString()}`
-                : "n/a"}
-            </span>
-            <span class="metric-label">Latest quarter change</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-value">
-              {areaTrend.deltaFromFirst >= 0 ? "+" : ""}{areaTrend.deltaFromFirst.toLocaleString()}
-            </span>
-            <span class="metric-label">Change across series</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-value">{areaTrend.officialAnchorCount}</span>
-            <span class="metric-label">Official data points</span>
-          </div>
-        </div>
-      </article>
+      >
+        <TrendFigures
+          slot="metrics"
+          deltaFromPrevious={areaTrend.deltaFromPrevious}
+          deltaFromFirst={areaTrend.deltaFromFirst}
+          officialAnchorCount={areaTrend.officialAnchorCount}
+        />
+      </TrendChart>
     </section>
   )}
 

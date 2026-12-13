@@ -35,7 +35,7 @@ const fmt = (v: number) => v.toLocaleString("en-GB");
 
 <section id={id} class="section shell place-q section-anchor" aria-label={label}>
   {items.map((item) => (
-    <article class="place-q-item" id={`q-${item.id}`}>
+    <article class:list={["place-q-item", item.id === "housed" && area.supportedAsylum > 0 && "place-q-item--table"]} id={`q-${item.id}`}>
       <h2 class="place-q-head">{item.question}</h2>
       <p class="place-q-answer">{item.answer}</p>
       {item.id === "housed" && area.supportedAsylum > 0 && (
@@ -109,5 +109,29 @@ const fmt = (v: number) => v.toLocaleString("en-GB");
   .place-q-table td {
     text-align: right;
     font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Wide screens: two columns of questions, read left to right, so the answers keep a
+     62ch measure without leaving half the container empty. The question with the
+     support table takes a full row, answer on the left and table on the right. Source
+     order, heading order and anchors are unchanged; one column below 1000px. */
+  @media (min-width: 1000px) {
+    .place-q {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 3rem;
+    }
+    .place-q-item--table {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto 1fr;
+      column-gap: 3rem;
+      align-items: start;
+    }
+    .place-q-item--table .place-q-table {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      margin-top: 0.2rem;
+    }
   }
 </style>
