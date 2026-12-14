@@ -25,6 +25,11 @@ Tom's private design kit, copied in at one tag because CI cannot reach a private
   `estate-kit/dist/src/index.js`). Do not write a new chart component of the site's own. The
   existing ones (`TrendChart`, `KpiCard`, `BenchmarkStrip`, `ProportionGrid` and the rest) stay
   until each is replaced on purpose.
+- **Styles:** no kit component imports `estate-kit/src/components/kit.css`, so a page that uses
+  one must import it itself. Without it each chart keeps its drawn width (600px) and overflows a
+  narrow column; with it the charts scale to their container. It reads `--space-*` and `--text-*`,
+  which this site does not yet define (next bullet), so tile padding and table type fall back
+  until they are added.
 - **Not yet applied:** the token block in `src/styles/global.css` is the August 2026 block, not
   v0.6.5's (the kit's four series colours differ, and its `--space-*` and `--text-*` names, which
   `kit.css` uses, are missing). The kit's figure check (`scripts/check-figures.mjs`) is not in the
