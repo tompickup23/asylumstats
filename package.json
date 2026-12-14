@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/build/sync-live.mjs",
+    "prebuild": "node src/vendor/estate-kit/verify-vendor.mjs && node scripts/build/sync-live.mjs",
     "build": "astro build",
     "postbuild": "node scripts/build/figures.mjs",
     "preview": "astro preview",
@@ -62,10 +62,11 @@
     "audit:links": "node scripts/audit/source-links.mjs",
     "audit:links:strict": "node scripts/audit/source-links.mjs --strict",
     "audit:model-io": "node scripts/audit/model-io-graph.mjs",
+    "verify:vendor": "node src/vendor/estate-kit/verify-vendor.mjs",
     "sync:live": "node scripts/build/sync-live.mjs",
     "sync:live:check": "node scripts/build/sync-live.mjs --check",
     "ingest:money": "npm run transform:money",
-    "pretest": "node scripts/build/sync-live.mjs",
+    "pretest": "node src/vendor/estate-kit/verify-vendor.mjs && node scripts/build/sync-live.mjs",
     "test": "vitest run",
     "test:mobile": "playwright test tests/mobile-layout.spec.ts --project=mobile-chromium",
     "test:desktop": "playwright test tests/desktop-layout.spec.ts --project=desktop-chromium",
@@ -80,9 +81,12 @@
   "dependencies": {
     "@fontsource/source-sans-3": "^5.3.1",
     "@fontsource/source-serif-4": "^5.3.1",
+    "@observablehq/plot": "0.6.17",
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.4.7",
+    "d3-geo": "3.1.1",
+    "jsdom": "29.1.1",
     "satori": "^0.63.2",
     "sharp": "^0.35.4",
     "svgo": "^4.1.0",
@@ -91,6 +95,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.64.1",
+    "@types/d3-geo": "3.1.0",
     "@types/node": "^26.6.6",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12"

@@ -1,0 +1,33 @@
+# Vendored code
+
+## Estate Kit (`estate-kit/`)
+
+Tom's private design kit, copied in at one tag because CI cannot reach a private repository.
+`estate-kit/VERSION` names the tag, the commit and a sha256 for every file.
+
+- **Tag:** v0.6.5 (commit 26847ee), parts `charts,tokens`, site key `asylumstats`. The `base`
+  layer is left out on purpose: its type and motion rules risk the layout shift fixed in
+  November 2026.
+- **Guard:** `npm run verify:vendor` runs `estate-kit/verify-vendor.mjs`. It also runs in the
+  `pretest` and `prebuild` hooks and as its own step in `deploy.yml`, so a hand edit to the copy
+  fails tests, the build and the deploy. Never edit the copy: change the kit and vendor again.
+- **Refresh:** the local kit checkout may sit on a branch, and the command refuses an untagged
+  commit, so vendor from a clean clone at the tag:
+
+  ```bash
+  git clone ~/estate-kit /tmp/ek && cd /tmp/ek && git checkout v0.6.5 && npm ci
+  npm run vendor -- <this repo>/src/vendor/estate-kit --parts charts,tokens --site asylumstats
+  ```
+
+  Then match the runtime packages in `package.json` (`@observablehq/plot`, `d3-geo`, `jsdom`,
+  `@resvg/resvg-js`) to the kit's own `package.json` at that tag, and run `npm test`.
+- **Rule:** new charts use kit forms (`estate-kit/src/components/*.astro`, or the functions in
+  `estate-kit/dist/src/index.js`). Do not write a new chart component of the site's own. The
+  existing ones (`TrendChart`, `KpiCard`, `BenchmarkStrip`, `ProportionGrid` and the rest) stay
+  until each is replaced on purpose.
+- **Not yet applied:** the token block in `src/styles/global.css` is the August 2026 block, not
+  v0.6.5's (the kit's four series colours differ, and its `--space-*` and `--text-*` names, which
+  `kit.css` uses, are missing). The kit's figure check (`scripts/check-figures.mjs`) is not in the
+  build. See the PR that added this folder for both.
+- **Proof:** `tests/estate-kit-forms.test.ts` (string functions) and
+  `tests/astro/estate-kit-components.test.ts` (the Astro wrappers, in the `astro` vitest project).
