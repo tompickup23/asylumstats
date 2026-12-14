@@ -1,0 +1,137 @@
+---
+/**
+ * A YouTube film loaded only when the reader asks for it. Until then the page holds a poster
+ * served from this site in a portrait frame of fixed shape (9 by 16), so nothing moves when
+ * the player arrives, and no request goes to YouTube. The player is youtube-nocookie.com,
+ * which the CSP in public/_headers allows as a frame source. Without script the button is a
+ * plain link to the film. The transcript of every figure on screen sits under the frame.
+ */
+import { FINDING_VIDEOS, youtubeEmbedUrl, youtubeWatchUrl } from "../lib/finding-videos";
+
+interface Props {
+  video: string;
+}
+
+const video = FINDING_VIDEOS[Astro.props.video];
+if (!video) throw new Error(`FindingVideo: no film "${Astro.props.video}" in src/lib/finding-videos.ts`);
+const embed = `${youtubeEmbedUrl(video.youtubeId)}?autoplay=1&rel=0&playsinline=1`;
+---
+<figure class="fv" data-fv>
+  <div class="fv-frame">
+    <a class="fv-load" href={youtubeWatchUrl(video.youtubeId)} data-fv-load data-embed={embed} data-title={video.title}>
+      <img src={video.poster.src} width={video.poster.width} height={video.poster.height} alt={video.poster.alt} loading="lazy" decoding="async" />
+      <span class="fv-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
+      <span class="fv-label">Play the {video.seconds} second film</span>
+    </a>
+  </div>
+  <figcaption class="fv-caption">
+    {video.title}. Asylum Stats, on YouTube. The film loads from YouTube only when you press play.
+  </figcaption>
+  <details class="fv-transcript">
+    <summary>Transcript: every figure on screen</summary>
+    <dl>
+      {video.transcript.map((part) => (
+        <>
+          <dt>{part.at}</dt>
+          {part.lines.map((line) => <dd>{line}</dd>)}
+        </>
+      ))}
+    </dl>
+  </details>
+</figure>
+
+<script is:inline>
+  document.querySelectorAll("[data-fv-load]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      var frame = document.createElement("iframe");
+      frame.src = link.getAttribute("data-embed");
+      frame.title = link.getAttribute("data-title");
+      frame.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      link.replaceWith(frame);
+      frame.focus();
+    });
+  });
+</script>
+
+<style>
+  .fv {
+    margin: 0 0 2rem;
+  }
+  .fv-frame {
+    position: relative;
+    width: min(100%, 22rem);
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: #0f1b26;
+  }
+  .fv-frame :global(iframe),
+  .fv-load,
+  .fv-load img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .fv-load img {
+    object-fit: cover;
+  }
+  .fv-load:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+  }
+  .fv-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    margin: -2rem 0 0 -2rem;
+    border-radius: 50%;
+    background: rgba(15, 27, 38, 0.82);
+    color: #f3f6f9;
+  }
+  .fv-label {
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: var(--radius-sm);
+    background: rgba(15, 27, 38, 0.86);
+    color: #f3f6f9;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .fv-caption {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .fv-transcript {
+    margin-top: 0.75rem;
+    font-size: 0.92rem;
+  }
+  .fv-transcript summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .fv-transcript dl {
+    margin: 0.6rem 0 0;
+  }
+  .fv-transcript dt {
+    margin-top: 0.6rem;
+    font-weight: 600;
+  }
+  .fv-transcript dd {
+    margin: 0.2rem 0 0;
+  }
+</style>

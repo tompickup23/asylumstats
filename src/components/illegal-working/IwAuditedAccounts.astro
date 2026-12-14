@@ -1,0 +1,45 @@
+---
+/**
+ * The audited figures from the Home Office Trust Statement (HC 440), read in the PDF; see
+ * TRUST_STATEMENT_CIVIL_PENALTIES_2025_26 in official-figures.ts. A third basis, shown as
+ * its own list with page numbers. Only note 2.2 is illegal working alone; the receivables,
+ * impairment and write-offs cover every immigration civil penalty and say so.
+ */
+import "../../styles/illegal-working.css";
+import { illegalWorkingFigures } from "../../lib/illegal-working-figures";
+import { TRUST_STATEMENT_CIVIL_PENALTIES_2025_26 as TRUST } from "../../lib/official-figures";
+import { formatFindingDate } from "../../lib/finding-dates";
+
+const set = illegalWorkingFigures();
+const rows = [
+  { key: "trustIllegalWorkersRevenue", scope: "Illegal working only" },
+  { key: "trustReceivables", scope: "All immigration civil penalties" },
+  { key: "trustImpairment", scope: "All immigration civil penalties" },
+  { key: "trustWrittenOff", scope: "All immigration civil penalties" }
+];
+---
+<div class="iw-kit">
+  <p class="iw-basis">Basis: Audited account</p>
+  <div class="article-table-scroll iw-table" role="region" tabindex="0" aria-label="Trust Statement civil penalty figures, scrolls sideways on narrow screens">
+    <table>
+      <thead><tr><th scope="col">What it counts</th><th scope="col">Covers</th><th scope="col" class="num">Amount</th><th scope="col">Where</th></tr></thead>
+      <tbody>
+        {rows.map((row) => {
+          const f = set.value(row.key);
+          return (
+            <tr>
+              <th scope="row">{f.label}</th>
+              <td>{row.scope}</td>
+              <td class="num">{set.show(row.key)}</td>
+              <td>{f.source.table}, {f.source.page}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <p class="tiny">
+    Source: {TRUST.publisher}, <a href={TRUST.url}>{TRUST.title}</a>, Trust Statement, financial year {TRUST.year}, published {formatFindingDate(TRUST.published)};
+    pages as printed. {TRUST.scopeNote} Revenue is recognised when a penalty is issued (note 1.4, page 352).
+  </p>
+</div>

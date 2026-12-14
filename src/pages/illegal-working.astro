@@ -1,0 +1,133 @@
+---
+/**
+ * The illegal working section's hub (scope label enforcement_context). What the Home Office
+ * publishes and what it does not, four headline figures on four bases (Estate Kit StatTiles),
+ * the council map (AreaMap) and links to every page in the section. Every figure comes from
+ * src/lib/illegal-working-figures.ts. Nothing here mentions asylum seekers as the workers:
+ * the lists do not publish their status.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import IwHubTiles from "../components/illegal-working/IwHubTiles.astro";
+import IwRateMap from "../components/illegal-working/IwRateMap.astro";
+import IwPublished from "../components/illegal-working/IwPublished.astro";
+import IwNotPublished from "../components/illegal-working/IwNotPublished.astro";
+import { buildAbsoluteUrl, breadcrumbListNode } from "../lib/site";
+import { buildIllegalWorkingDataset } from "../lib/datasets";
+import { PENALTY_TABLE_SLUG, penaltyMart, penaltyPeriod } from "../lib/illegal-working-data";
+import { tableCsvPath, tablePath } from "../lib/league-tables";
+import { businessSitesSource, hubChangedOn } from "../lib/illegal-working-figures";
+import { getExplainers } from "../lib/explainers";
+
+const mart = penaltyMart();
+const period = penaltyPeriod();
+const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
+const crumbs = [{ label: "Illegal working" }];
+const title = "Illegal working penalties: what the Home Office publishes";
+const description = `Employers named for illegal working by council since ${period.fromYear}, penalties issued and collected, and arrests, each with its source, and what the Home Office does not publish.`;
+const explainers = getExplainers().filter((e) => e.topic === "work");
+const dataset = buildIllegalWorkingDataset({
+  description: `Employers the Home Office named for illegal working, by UK council, from every named list ${period.from} to ${period.to}, with the last four lists and a rate per 10,000 business sites. Named employers only, not all penalties; the workers' immigration status is not published.`,
+  csvPath: tableCsvPath(PENALTY_TABLE_SLUG),
+  coverage: { from: "2009-09-01", to: mart.source.latestList.periodEnd },
+  listsUrl: mart.source.collectionUrl,
+  listsTitle: mart.source.title,
+  businessSites: { title: businessSitesSource.title, url: businessSitesSource.landing, published: businessSitesSource.published },
+  modified: hubChangedOn()
+});
+---
+
+<BaseLayout title={title} description={description} structuredData={[breadcrumbListNode(crumbs, pageUrl), dataset]}>
+  <Breadcrumbs items={crumbs} />
+  <article class="iw-hub shell">
+    <p class="iw-kicker">Illegal working</p>
+    <h1>Illegal working penalties: what the Home Office publishes, and what it does not</h1>
+    <p class="lede">
+      The Home Office fines employers who hire people without the right to work, names some of them each quarter, and publishes national totals.
+      It does not publish penalties by council. This section keeps every named list, places each penalty by its published postcode, and sets
+      each official figure beside its source.
+    </p>
+
+    <section aria-labelledby="iw-figures">
+      <h2 id="iw-figures">Four figures, four bases</h2>
+      <p>Each figure is a different measure from a different source. They sit side by side; none is added to, taken from or divided by another.</p>
+      <IwHubTiles />
+    </section>
+
+    <section aria-labelledby="iw-map-title">
+      <h2 id="iw-map-title">By council</h2>
+      <p>
+        Named employers in the last four lists, per 10,000 business sites. The full count for every council since {period.fromYear} is in the
+        {" "}<a href={tablePath(PENALTY_TABLE_SLUG)}>council table</a>, with a <a href={tableCsvPath(PENALTY_TABLE_SLUG)} download>CSV</a>.
+      </p>
+      <IwRateMap />
+    </section>
+
+    <section aria-labelledby="iw-published-title">
+      <h2 id="iw-published-title">What is published</h2>
+      <IwPublished />
+    </section>
+
+    <section aria-labelledby="iw-not-title">
+      <h2 id="iw-not-title">What the Home Office does not publish</h2>
+      <IwNotPublished />
+    </section>
+
+    <section aria-labelledby="iw-read-title">
+      <h2 id="iw-read-title">Read more</h2>
+      <ul class="iw-links">
+        <li><a href={tablePath(PENALTY_TABLE_SLUG)}>Illegal working penalties by council</a>: every council, named employers since {period.fromYear}</li>
+        <li><a href="/findings/illegal-working-penalties-2008-2026/">The whole record, 2008 to 2026</a>: by list year, with the film and the gaps</li>
+        <li><a href="/findings/illegal-working-penalties-issued-and-collected/">Issued and collected</a>: two measures, by quarter</li>
+        {explainers.map((e) => <li><a href={`/explained/${e.slug}/`}>{e.question}</a></li>)}
+        <li><a href="/findings/illegal-working-penalties-not-held-by-council/">The Home Office says it cannot count penalties by council</a></li>
+        <li><a href="/glossary/#civil-penalty">Glossary</a>: civil penalty, right to work check and related terms</li>
+      </ul>
+    </section>
+
+    <p class="tiny iw-scope">
+      Employers named, not all penalties: the Home Office names an employer only if it has not paid 28 days after appeal rights end, or for a
+      second or later penalty. The lists do not publish the workers' immigration status. No employer, person or address is named on this site.
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .iw-hub {
+    max-width: 960px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+  }
+  .iw-kicker {
+    margin: 0 0 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .iw-hub h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    line-height: 1.15;
+    margin: 0 0 1rem;
+  }
+  .iw-hub h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem);
+    margin: 2.5rem 0 0.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .iw-links {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .iw-links li + li {
+    margin-top: 0.4rem;
+  }
+  .iw-scope {
+    margin-top: 2rem;
+    color: var(--text-muted);
+  }
+</style>

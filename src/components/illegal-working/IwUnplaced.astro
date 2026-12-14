@@ -1,0 +1,17 @@
+---
+import "../../styles/illegal-working.css";
+/** What could not be placed in a council, and why, from the council mart. */
+import { penaltyMart } from "../../lib/illegal-working-data";
+
+const mart = penaltyMart();
+const n = (v: number) => v.toLocaleString("en-GB");
+const reasons = mart.unplaced.filter((u) => u.count > 0);
+const total = reasons.reduce((sum, u) => sum + u.count, 0);
+---
+<div class="iw-notes">
+  <h4>Not placed in any council: {n(total)} of {n(mart.totals.named)} named</h4>
+  <ul>
+    {reasons.map((u) => <li><strong>{n(u.count)}.</strong> {u.label}.</li>)}
+  </ul>
+  <p class="tiny">None is placed by guesswork. They stay in the year totals and out of every council's count.</p>
+</div>

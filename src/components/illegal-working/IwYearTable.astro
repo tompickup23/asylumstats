@@ -1,0 +1,56 @@
+---
+import "../../styles/illegal-working.css";
+/**
+ * The year table under the chart, read from the council mart's national rows. A year in
+ * which no list period starts gets a row saying so, never a zero. No change between years
+ * is computed: the list years are not a trend.
+ */
+import { penaltyMart, penaltySourceLine } from "../../lib/illegal-working-data";
+
+const mart = penaltyMart();
+const n = (v: number) => v.toLocaleString("en-GB");
+const pounds = (v: number) => `£${Math.round(v).toLocaleString("en-GB")}`;
+type Row = { year: number; lists: number; named: number; value: number; valueBlank: number; placed: number } | { year: number; none: true };
+const rows: Row[] = [];
+for (let y = mart.national[0].year; y <= mart.national[mart.national.length - 1].year; y += 1) {
+  const row = mart.national.find((r) => r.year === y);
+  rows.push(row ?? { year: y, none: true });
+}
+---
+<div class="article-table-scroll iw-table iw-year-table" role="region" tabindex="0" aria-label="Employers named by list year, scrolls sideways on narrow screens">
+  <table>
+    <caption>Employers named by the Home Office for illegal working, by list year. Source: {penaltySourceLine()}.</caption>
+    <thead>
+      <tr><th scope="col">List year</th><th scope="col" class="num">Regional or national lists</th><th scope="col" class="num">Employers named</th><th scope="col" class="num">Placed in a council</th><th scope="col" class="num">Value as published</th></tr>
+    </thead>
+    <tbody>
+      {rows.map((row) =>
+        "none" in row ? (
+          <tr><th scope="row">{row.year}</th><td colspan="4">No list period starts in {row.year}</td></tr>
+        ) : (
+          <tr>
+            <th scope="row">{row.year}</th>
+            <td class="num">{n(row.lists)}</td>
+            <td class="num">{n(row.named)}</td>
+            <td class="num">{n(row.placed)}</td>
+            <td class="num">{pounds(row.value)}{row.valueBlank > 0 ? ` (${row.valueBlank} unreadable)` : ""}</td>
+          </tr>
+        )
+      )}
+    </tbody>
+  </table>
+</div>
+<p class="tiny">
+  Lists are counted per region and period, so a list year can hold more than four. Placed means the printed postcode is in the ONS Postcode
+  Directory; lists before September 2009 printed no postcode. Value as published is the penalty value each list prints, not money paid.
+</p>
+
+<style>
+  .iw-year-table caption {
+    caption-side: bottom;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.8rem;
+    text-align: left;
+    color: var(--text-muted);
+  }
+</style>

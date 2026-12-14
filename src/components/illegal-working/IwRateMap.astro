@@ -1,0 +1,47 @@
+---
+/**
+ * Named employers in the last four lists per 10,000 business sites, by council, as an
+ * Estate Kit AreaMap (fixed classes, a link per council, the table open beneath). The rate
+ * is derived (src/lib/illegal-working-figures.ts) and given only where a council had at
+ * least RATE_FLOOR named employers; below that the council is drawn as having no figure.
+ * Breaks are fixed here once and never recomputed from the data.
+ */
+import "../../styles/illegal-working.css";
+import AreaMap from "../../vendor/estate-kit/src/components/AreaMap.astro";
+import { defineMapIndicators } from "../../vendor/estate-kit/dist/src/index.js";
+import boundaries from "../../../data/canonical/ons_geography/lad26-uk-bsc.json";
+import { RATE_FLOOR, illegalWorkingFigures, rateKey } from "../../lib/illegal-working-figures";
+import { getLeagueTable } from "../../lib/league-tables";
+import { PENALTY_TABLE_SLUG, penaltyPeriod } from "../../lib/illegal-working-data";
+
+const period = penaltyPeriod();
+const table = getLeagueTable(PENALTY_TABLE_SLUG);
+if (!table) throw new Error("IwRateMap: the illegal working table is missing");
+const links = Object.fromEntries(table.rows.map((row) => [row.areaCode, row.href]));
+const areas = boundaries.features as unknown as Parameters<typeof AreaMap>[0]["areas"];
+const values = Object.fromEntries(boundaries.features.map((f) => [f.properties.code, rateKey(f.properties.code)]));
+const registry = defineMapIndicators({
+  iwRate: { kind: "fixed", label: "Named employers per 10,000 business sites", unit: "rate", breaks: [2.5, 5, 7.5, 10] }
+});
+---
+<div class="iw-kit iw-map">
+  <AreaMap
+    set={illegalWorkingFigures()}
+    id="iw-rate-map"
+    title="Employers named for illegal working per 10,000 business sites, last four lists"
+    description={`Employers the Home Office named in its four lists from ${period.windowFrom} to ${period.windowTo}, per 10,000 business sites in the council. Councils with fewer than ${RATE_FLOOR} named employers in those lists have no figure.`}
+    areas={areas}
+    links={links}
+    registry={registry}
+    indicator="iwRate"
+    modeData="fixed"
+    values={values}
+    boundaryCredit={`Boundaries: ${boundaries.source.publisher}, ${boundaries.source.title}. ${boundaries.source.credit}`}
+    notDrawn={`a rate for councils with fewer than ${RATE_FLOOR} named employers in the four lists, where one penalty moves the figure too far; named employers whose postcode could not be placed. Derived: named employers divided by ONS local units, times 10,000. It compares councils; it does not measure how much illegal working there is.`}
+    plates={false}
+    site="asylumstats"
+    titlePlacement="html"
+    sourcePlacement="html"
+    tableOpen={false}
+  />
+</div>

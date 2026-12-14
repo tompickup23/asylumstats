@@ -38,6 +38,7 @@ function buildLlmsTxt(): string {
     link("What asylum costs", "/findings/true-cost-of-asylum/", "the annual cost of the asylum system, built from audited accounts and published estimates."),
     link("Cost by area", "/cost/", "each area's asylum support priced at published Home Office rates."),
     link("What the Home Office publishes", "/what-the-home-office-publishes/", "Home Office spending over £25,000 on asylum, set against the audited total."),
+    link("Illegal working penalties", "/illegal-working/", "employers named by the Home Office for illegal working, by council, beside penalties issued and collected, each with its source."),
     "",
     "## Questions answered",
     "",

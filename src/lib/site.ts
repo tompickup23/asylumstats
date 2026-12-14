@@ -75,6 +75,7 @@ const INDEXABLE_STATIC_PATHS = [
   "/spending/",
   "/cost/",
   "/what-the-home-office-publishes/",
+  "/illegal-working/",
   "/entities/",
   "/compare/",
   "/routes/",

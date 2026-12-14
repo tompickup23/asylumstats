@@ -121,7 +121,7 @@ function canAsylumSeekersWork(): Explainer {
     ],
     relatedFindings: [],
     relatedExplainers: ["how-much-do-asylum-seekers-get-a-week", "do-refugees-work-in-the-uk", "how-many-asylum-seekers-are-waiting-for-a-decision", "illegal-working-fine"],
-    relatedPages: [{ href: "/explained/", label: "Every question we answer" }]
+    relatedPages: [{ href: "/illegal-working/", label: "Illegal working: what the Home Office publishes, and what it does not" }, { href: "/explained/", label: "Every question we answer" }]
   };
 }
 
@@ -254,9 +254,9 @@ function illegalWorkingArrests(): Explainer {
         answer: `From notes the Home Office publishes on GOV.UK under "Returns from the UK and enforcement activity". The half-year series and the regional and sector tables are from the note of ${published}; the calendar-year regional figures are from the note of ${formatLongDate(regionYears.source.published)}.`
       }
     ],
-    relatedFindings: [],
+    relatedFindings: ["illegal-working-penalties-issued-and-collected", "illegal-working-penalties-2008-2026"],
     relatedExplainers: ["illegal-working-fine", "can-asylum-seekers-work", "how-many-asylum-seekers-are-deported-from-the-uk"],
-    relatedPages: [{ href: "/explained/", label: "Every question we answer" }]
+    relatedPages: [{ href: "/illegal-working/", label: "Illegal working: what the Home Office publishes, and what it does not" }, { href: "/explained/", label: "Every question we answer" }]
   };
 }
 
@@ -367,9 +367,9 @@ function illegalWorkingFine(): Explainer {
         answer: `Some are. The Home Office lists employers who have not paid ${NAMING_RULE.unpaidDays} days after their appeal rights end, or who have had a second or further penalty, on GOV.UK each quarter. Its latest list covered ${NAMING_RULE.latestListPeriod}. This site does not reproduce the names.`
       }
     ],
-    relatedFindings: [],
+    relatedFindings: ["illegal-working-penalties-issued-and-collected", "illegal-working-penalties-2008-2026"],
     relatedExplainers: ["illegal-working-arrests", "can-asylum-seekers-work"],
-    relatedPages: [{ href: "/explained/", label: "Every question we answer" }]
+    relatedPages: [{ href: "/illegal-working/", label: "Illegal working: what the Home Office publishes, and what it does not" }, { href: "/explained/", label: "Every question we answer" }]
   };
 }
 

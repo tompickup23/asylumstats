@@ -104,3 +104,6 @@ src/data/live/regional-support-history.json
 # site's own build output (the top-level dist/) stays ignored.
 !src/vendor/estate-kit/**
 src/vendor/estate-kit/**/.DS_Store
+
+# ONS UK business workbook; the site reads the committed extract in data/canonical/ons_business/.
+data/raw/ons_business/*.xlsx

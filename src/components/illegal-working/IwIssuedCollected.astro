@@ -1,0 +1,64 @@
+---
+/**
+ * Penalties issued beside debt collected, as two Estate Kit ZeroBars with their own source
+ * lines and bases, over the quarters both sources cover. Never one chart, one axis or one
+ * stacked bar: CP_02's gross value is set at the point of issue, before objections, appeals
+ * and the faster payment discount, and the written answer's cash is money received in the
+ * quarter for penalties issued in any year. Nothing here adds, subtracts or divides one by
+ * the other. Each panel scales to its own largest bar, so every bar carries its value.
+ */
+import "../../styles/illegal-working.css";
+import ZeroBar from "../../vendor/estate-kit/src/components/ZeroBar.astro";
+import { BASIS_LABEL, FIGURE_BASIS, OVERLAP_QUARTERS, illegalWorkingFigures } from "../../lib/illegal-working-figures";
+import { quarterLabel } from "../../lib/illegal-working";
+import { PENALTY_DEBT_COLLECTED } from "../../lib/official-figures";
+
+const set = illegalWorkingFigures();
+const span = `${quarterLabel(OVERLAP_QUARTERS[0])} to ${quarterLabel(OVERLAP_QUARTERS[OVERLAP_QUARTERS.length - 1])}`;
+---
+<div class="iw-kit iw-panels">
+  <section class="iw-panel" aria-labelledby="iw-panel-issued">
+    <h3 id="iw-panel-issued">Issued: gross value of penalties, by quarter</h3>
+    <p class="iw-basis">Basis: {BASIS_LABEL[FIGURE_BASIS.cp02GrossOverlap]}</p>
+    <p class="iw-panel-what">The value of the penalty notices served in each quarter, before objections, appeals and the faster payment discount.</p>
+    <ZeroBar set={set} figure="cp02GrossOverlap" orientation="horizontal" title="Gross value of illegal working penalties issued" site="asylumstats" titlePlacement="html" sourcePlacement="html" id="iw-issued-twin" />
+  </section>
+  <section class="iw-panel" aria-labelledby="iw-panel-collected">
+    <h3 id="iw-panel-collected">Collected: penalty debt received, by quarter</h3>
+    <p class="iw-basis">Basis: {BASIS_LABEL[FIGURE_BASIS.collectedByQuarter]}</p>
+    <p class="iw-panel-what">Cash received in each quarter, for penalties issued in that quarter or any earlier year.</p>
+    <ZeroBar set={set} figure="collectedByQuarter" orientation="horizontal" title="Illegal working penalty debt collected" site="asylumstats" titlePlacement="html" sourcePlacement="html" id="iw-collected-twin" />
+  </section>
+</div>
+<p class="tiny iw-panels-note">
+  {span}, the quarters both sources cover. Each panel is drawn to its own scale: read the values, not the bar lengths across the two. The
+  written answer says "{PENALTY_DEBT_COLLECTED.quote}", so one quarter's cash is not set against the same quarter's penalties.
+</p>
+
+<style>
+  .iw-panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1.25rem;
+    margin: 1rem 0 0.5rem;
+  }
+  .iw-panel {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    min-width: 0;
+  }
+  .iw-panel h3 {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 600;
+  }
+  .iw-panel-what {
+    margin: 0.4rem 0 0.75rem;
+    font-size: 0.9rem;
+  }
+  .iw-panels-note {
+    color: var(--text-muted);
+  }
+</style>

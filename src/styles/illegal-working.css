@@ -1,0 +1,111 @@
+/*
+ * The illegal working section draws on Estate Kit forms (src/vendor/README.md). kit.css reads
+ * --space-* and --text-* tokens this site does not define yet; until the token block is
+ * refreshed, they are set here on the section's own containers only, so no other page moves.
+ */
+@import "../vendor/estate-kit/src/components/kit.css";
+
+.iw-kit {
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+}
+.iw-kit .ek-caption {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.iw-kit .ek-source {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.iw-kit .ek-figure svg {
+  width: 100%;
+  height: auto;
+}
+.iw-basis {
+  margin: 0.35rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.iw-notes {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.iw-notes h3,
+.iw-notes h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.iw-notes ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+.iw-notes li + li {
+  margin-top: 0.3rem;
+}
+.iw-table {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.iw-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.iw-table th,
+.iw-table td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.iw-table thead th {
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.iw-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.iw-table .num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+@media (max-width: 480px) {
+  .iw-table th,
+  .iw-table td {
+    padding: 0.5rem 0.5rem;
+  }
+  .iw-table table {
+    font-size: 0.86rem;
+  }
+}

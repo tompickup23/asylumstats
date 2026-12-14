@@ -204,6 +204,44 @@ description inside Google's pixel budget and every link to a page that exists.
 - `content_type: news` is for dated pieces on this week's events; they should link on to
   the evergreen explainer.
 
+## Illegal working section (added 14 Dec 2026)
+
+Hub `/illegal-working/`, the council table `/tables/illegal-working-penalties-by-council/`, two
+findings (`illegal-working-penalties-2008-2026`, `illegal-working-penalties-issued-and-collected`),
+the news piece, three explainers (topic "work") and the place page row. Scope label
+`enforcement_context` (Critical Rule 1).
+
+**Two marts.**
+- `src/data/live/illegal-working-penalties.json` (committed): employers named in every Home Office
+  list, by council and list year. Built by `npm run ingest:penalties` from a private store
+  (`~/observatory-data/raw/illegal_working_penalties/`) that CI cannot see, so it is **not** in the
+  refresh job. Loader `src/lib/illegal-working-data.ts`.
+- `illegal-working-enforcement.json` (CP_02 penalties issued, SC_01, visits and arrests), from public
+  GOV.UK files by `npm run ingest:enforcement`, which the refresh job runs. Loader `src/lib/illegal-working.ts`.
+- Rate denominator: `npm run fetch:businesssites` (ONS UK business workbook, Table 16 local units,
+  committed extract in `data/canonical/ons_business/`). Map outlines: `npm run fetch:ladboundaries`.
+  Both yearly, by hand.
+
+**Adding a new named list.** Add it to the store, run `npm run ingest:penalties`, check the
+reconciliation it prints, `npm test`, `BUILD_OG=1 npm run build`. Titles, the year chart, the
+table and the place rows move on their own. The film's figures in `src/lib/finding-videos.ts` do
+not: they describe the film, which covers lists to June 2026.
+
+**Copy rules.** Every count from the lists is "employers named by the Home Office", never "penalties
+issued": an employer is named only if unpaid 28 days after appeal rights end, or on a second or later
+penalty. The lists do not publish the workers' immigration status, so no sentence links a count to
+asylum seekers. List years are not a trend (rules changed January 2012 and October 2024; the maximum
+rose 13 February 2024): no per cent change, bars from zero, never a line. Bases (named list rows,
+CP_02 published statistic, written answer cash collected, HC 440 audited account) sit side by side,
+each named, and are never summed, subtracted or turned into a rate; the one cross-source figure,
+named employers per 10,000 business sites, is labelled derived. No names of people or businesses.
+
+**Kit forms.** Every chart and tile in the section is an Estate Kit form reading
+`src/lib/illegal-working-figures.ts` (the figure record); add a figure there, never a typed number in
+a page. Components are in `src/components/illegal-working/`; findings place them through
+`src/components/finding-inserts.ts` at `<span id>` anchors. ZeroBar cannot draw a gap: a year with
+no list has no point, and the notes beside the chart name it.
+
 ## Cross-repo integration
 
 **Consumed by another repo (10 Aug 2026):**

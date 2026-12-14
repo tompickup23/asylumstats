@@ -657,5 +657,39 @@ export const ANNUAL_REPORT_ILLEGAL_WORKING_2025 = {
   published: "2026-07-14"
 };
 
+/**
+ * Civil penalties in the Home Office Trust Statement, Annual Report and Accounts 2025 to 2026
+ * (HC 440), read in the PDF (36.54_HO_ARA_25-26_WEB.pdf, sha256 c8cda7ee...1350, the file in
+ * data/raw/manifests/home_office_ara.json) on 14 December 2026. Pages are as printed; the PDF
+ * page is five higher. £ thousands as printed.
+ *
+ * Note 2.2 (page 357) is illegal working alone: revenue from illegal workers' civil penalties.
+ * Revenue is recognised "when a penalty is issued" (note 1.4, page 352), and illegal worker
+ * figures are "net of discounts for prompt payment" (note 1, page 350).
+ *
+ * Notes 3.1 (page 358) and 3.3 (page 359) cover every immigration civil penalty: illegal
+ * workers, right to rent, clandestine entrants and carriers (note 1.5, page 353). They are
+ * never shown as illegal working figures.
+ */
+export const TRUST_STATEMENT_CIVIL_PENALTIES_2025_26 = {
+  basis: "audited_account" as const,
+  year: "2025 to 2026",
+  yearEnd: "2026-03-31",
+  illegalWorkersRevenueGbpThousand: 96594,
+  illegalWorkersRevenuePage: 357,
+  allPenaltiesReceivablesBeforeImpairmentGbpThousand: 201064,
+  allPenaltiesImpairmentGbpThousand: 144723,
+  receivablesPage: 358,
+  allPenaltiesWrittenOffGbpThousand: 34280,
+  writtenOffPage: 359,
+  scopeNote: "Receivables, impairment and write-offs cover all immigration civil penalties, not only illegal working.",
+  publisher: "Home Office",
+  title: "Annual Report and Accounts 2025 to 2026 (HC 440)",
+  url: "https://assets.publishing.service.gov.uk/media/6a58e9953ae256c99b702f50/36.54_HO_ARA_25-26_WEB.pdf",
+  landing: "https://www.gov.uk/government/publications/home-office-annual-report-and-accounts-2025-to-2026",
+  published: "2026-07-14",
+  read: "2026-12-14"
+};
+
 export const gbp = (value: number) =>
   `£${value.toLocaleString("en-GB", { minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 })}`;
