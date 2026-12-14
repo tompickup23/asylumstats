@@ -114,7 +114,7 @@ Data refresh: `.github/workflows/refresh-data.yml` (Monday 08:00 and Thursday 12
 ## Critical Rules
 
 1. **Scope discipline is law**: Only `route_specific` and `local_route_relevant` content on public pages. Generic council spending stays as `context_only` background infrastructure.
-   `enforcement_context` (labels in `src/lib/scope-labels.ts`) is allowed for the illegal working section only: Home Office named employer lists, by council. **Worker status rule:** the lists do not publish the workers' immigration status, so no sentence may link those counts to asylum seekers, and every count is "employers named by the Home Office", never "penalties issued".
+   `enforcement_context` (labels in `src/lib/scope-labels.ts`) is allowed for the illegal working section only: Home Office named penalty lists, by council. **Worker status rule:** the lists do not publish the workers' immigration status, so no sentence may link those counts to asylum seekers, and every count is "penalties on the Home Office's named lists" (an employer penalised more than once is counted each time), never "penalties issued" and never a number of employers.
 2. **Source provenance on every claim**: Every KPI, chart, and data point must have a `sourceUrl` linking to the original official publication.
 3. **Do NOT reference AI DOGE or ECA CRM**: These are internal research tools. All published content must be self-standing. Tests enforce this.
 4. **Do NOT publish Lancashire council spending as asylum data**: The LCC layer is context infrastructure only.
@@ -212,7 +212,7 @@ the news piece, three explainers (topic "work") and the place page row. Scope la
 `enforcement_context` (Critical Rule 1).
 
 **Two marts.**
-- `src/data/live/illegal-working-penalties.json` (committed): employers named in every Home Office
+- `src/data/live/illegal-working-penalties.json` (committed): penalties named in every Home Office
   list, by council and list year. Built by `npm run ingest:penalties` from a private store
   (`~/observatory-data/raw/illegal_working_penalties/`) that CI cannot see, so it is **not** in the
   refresh job. Loader `src/lib/illegal-working-data.ts`.
@@ -227,14 +227,16 @@ reconciliation it prints, `npm test`, `BUILD_OG=1 npm run build`. Titles, the ye
 table and the place rows move on their own. The film's figures in `src/lib/finding-videos.ts` do
 not: they describe the film, which covers lists to June 2026.
 
-**Copy rules.** Every count from the lists is "employers named by the Home Office", never "penalties
-issued": an employer is named only if unpaid 28 days after appeal rights end, or on a second or later
-penalty. The lists do not publish the workers' immigration status, so no sentence links a count to
+**Copy rules.** Every count from the lists is "penalties on the Home Office's named lists", never "penalties
+issued" and never employers: an employer is named only if unpaid 28 days after appeal rights end, or on a
+second or later penalty, and one penalised more than once is counted each time. No count of distinct
+employers is published (it needs name matching the repo does not hold); `tests/illegal-working-unit.test.ts`
+guards this. The lists do not publish the workers' immigration status, so no sentence links a count to
 asylum seekers. List years are not a trend (rules changed January 2012 and October 2024; the maximum
 rose 13 February 2024): no per cent change, bars from zero, never a line. Bases (named list rows,
 CP_02 published statistic, written answer cash collected, HC 440 audited account) sit side by side,
 each named, and are never summed, subtracted or turned into a rate; the one cross-source figure,
-named employers per 10,000 business sites, is labelled derived. No names of people or businesses.
+named penalties per 10,000 business sites, is labelled derived. No names of people or businesses.
 
 **Kit forms.** Every chart and tile in the section is an Estate Kit form reading
 `src/lib/illegal-working-figures.ts` (the figure record); add a figure there, never a typed number in
