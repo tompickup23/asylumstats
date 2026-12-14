@@ -9,6 +9,9 @@ import { ABOUT_URL, CONTACT_EMAIL, SITE_NAME, SITE_URL, SOCIAL_PROFILES } from "
 // through src/lib/publisher.ts, with the declaration attached (tests/anonymity.test.ts).
 const OGL = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/";
 const REPO_URL = "https://github.com/tompickup23/asylumstats";
+// The illegal working section may land before or after this page: the sentence about it
+// appears only when its hub is in the build, so it never links to a page that is not there.
+const hasIllegalWorking = Object.keys(import.meta.glob("./illegal-working.astro")).length > 0;
 
 const structuredData = [
   {
@@ -35,16 +38,24 @@ const structuredData = [
     <h1>About asylumstats</h1>
     <p class="about-lede">
       asylumstats publishes official statistics on asylum support, accommodation, cost and decisions, for the
-      UK and council by council. It is an accountability project: its questions are aimed at the system,
-      at Home Office secrecy, dependence on hotels, slow decisions and opaque contracts, and never at the
-      people who are seeking asylum.
+      UK and for each council.
     </p>
+    <p class="about-intro">
+      It is an accountability project. Its questions are about how the system is run: Home Office secrecy,
+      dependence on hotels, slow decisions and opaque contracts.
+    </p>
+    {hasIllegalWorking && (
+      <p class="about-intro">
+        It also keeps the Home Office's <a href="/illegal-working/">named lists of illegal working penalties</a>. They do not
+        publish the workers' immigration status, so no count from them says anything about asylum seekers.
+      </p>
+    )}
 
     <section class="about-section" id="who-runs-it" aria-labelledby="who-runs-it-title">
       <h2 id="who-runs-it-title">Who runs it</h2>
       <p>{PUBLISHER_DISCLOSURE}</p>
       <p>
-        The author runs the site: the code that reads each official release, and the pages that publish it.
+        He writes the code that reads each official release and the pages that publish it.
         The same rules apply to every figure, whatever it shows, and the code is public on <a href={REPO_URL} rel="noopener">GitHub</a>.
       </p>
     </section>
@@ -67,9 +78,10 @@ const structuredData = [
     <section class="about-section" id="corrections" aria-labelledby="corrections-title">
       <h2 id="corrections-title">Corrections</h2>
       <p>
-        When a published figure or claim is wrong, it is corrected on the page with a dated note, and every
-        correction is listed on the <a href="/corrections/">corrections page</a>. To report an error, email
-        the page address and the correct figure with its source.
+        A correction to a finding is a dated note on the finding itself. The <a href="/corrections/">corrections page</a>
+        collects every one of those notes, with the release diary entries that record a correction or withdrawal.
+        To report an error, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with the page address and the correct
+        figure and its source.
       </p>
     </section>
 
@@ -119,7 +131,11 @@ const structuredData = [
   .about-lede {
     font-size: 1.05rem;
     line-height: 1.6;
-    margin: 0 0 2rem;
+    margin: 0 0 0.85rem;
+  }
+  .about-intro {
+    line-height: 1.6;
+    margin: 0 0 0.85rem;
   }
   .about-section {
     margin-top: 2rem;
