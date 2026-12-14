@@ -33,6 +33,12 @@ const related = table.related.map((slug) => getLeagueTable(slug)).filter((t) => 
     <p class="league-kicker">League table</p>
     <h1 class="league-title">{table.title}</h1>
     <p class="league-answer">{table.answer}</p>
+    {table.limits && (
+      <section class="league-limits" aria-labelledby="league-limits-title">
+        <h2 id="league-limits-title">What this table is not</h2>
+        <ul>{table.limits.map((limit) => <li>{limit}</li>)}</ul>
+      </section>
+    )}
 
     <LeagueTable
       id={`table-${table.slug}`}
@@ -89,6 +95,26 @@ const related = table.related.map((slug) => getLeagueTable(slug)).filter((t) => 
     line-height: 1.6;
     max-width: 68ch;
     margin: 1rem 0 0;
+  }
+  .league-limits {
+    max-width: 68ch;
+    margin: 1.25rem 0 0;
+    padding: 0.9rem 1.1rem;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-wash);
+  }
+  .league-limits h2 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    margin: 0 0 0.4rem;
+  }
+  .league-limits ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  .league-limits li {
+    line-height: 1.55;
+    margin: 0 0 0.3rem;
   }
   .league-hint {
     font-size: 0.85rem;

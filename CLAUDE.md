@@ -113,6 +113,7 @@ Data refresh: `.github/workflows/refresh-data.yml` (Monday 08:00 and Thursday 12
 ## Critical Rules
 
 1. **Scope discipline is law**: Only `route_specific` and `local_route_relevant` content on public pages. Generic council spending stays as `context_only` background infrastructure.
+   `enforcement_context` (labels in `src/lib/scope-labels.ts`) is allowed for the illegal working section only: Home Office named employer lists, by council. **Worker status rule:** the lists do not publish the workers' immigration status, so no sentence may link those counts to asylum seekers, and every count is "employers named by the Home Office", never "penalties issued".
 2. **Source provenance on every claim**: Every KPI, chart, and data point must have a `sourceUrl` linking to the original official publication.
 3. **Do NOT reference AI DOGE or ECA CRM**: These are internal research tools. All published content must be self-standing. Tests enforce this.
 4. **Do NOT publish Lancashire council spending as asylum data**: The LCC layer is context infrastructure only.

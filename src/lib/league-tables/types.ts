@@ -69,6 +69,17 @@ export interface LeagueSource {
   published: string | null;
   /** ISO date the figures describe. */
   asAt: string;
+  /**
+   * The whole source sentence, for a table not read from one Home Office workbook (the
+   * illegal working lists). When given it replaces the "table <table>, as at" line.
+   */
+  line?: string;
+  /** The link text for `url` in the notes, when it is not a Home Office file. */
+  urlLabel?: string;
+  /** The structured data node the Dataset is based on, when it is not Reg_02. */
+  datasetNode?: Record<string, unknown>;
+  /** ISO date or range for the Dataset's temporalCoverage, when not asAt. */
+  temporalCoverage?: string;
 }
 
 /** The source of columns that do not come from the table's own source (deprivation, for one). */
@@ -129,6 +140,16 @@ export interface LeagueTable {
   excludes: string[];
   /** Notes on ranks, ties and nulls. */
   notes: string[];
+  /**
+   * What the table is not, shown above the table itself, for figures whose limits a reader
+   * must see before the numbers (the illegal working lists).
+   */
+  limits?: string[];
+  /**
+   * The next-release line. Left out, the routes release date is used; null means no
+   * scheduled release is known for this table's source.
+   */
+  nextRelease?: string | null;
   /** The number of rows the ItemList in structured data names. */
   topCount: number;
   related: string[];

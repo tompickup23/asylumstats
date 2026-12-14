@@ -21,10 +21,10 @@ const table = (slug: string) => tables.find((t) => t.slug === slug)!;
 const DASH = /[–—]|\s-\s|&mdash;|&ndash;/;
 
 describe("league tables registry", () => {
-  it("has the five tables, with unique slugs", () => {
+  it("has the six tables, with unique slugs", () => {
     expect(tables.map((t) => t.slug).sort()).toEqual([
       "asylum-hotels-by-council", "asylum-seekers-by-council", "asylum-support-share-by-council",
-      "asylum-ukraine-afghan-by-council", "councils-with-no-asylum-seekers"
+      "asylum-ukraine-afghan-by-council", "councils-with-no-asylum-seekers", "illegal-working-penalties-by-council"
     ]);
   });
 
@@ -60,9 +60,15 @@ describe("league tables registry", () => {
 
       it("dates and sources the table", () => {
         expect(t.source.publisher).toBe("Home Office");
-        expect(t.source.table).toMatch(/^Reg_02/);
         expect(t.source.url).toMatch(/^https:\/\//);
-        expect(t.source.asAt).toBe(loadLocalRouteLatest().snapshotDate);
+        if (t.slug === "illegal-working-penalties-by-council") {
+          // The named employer lists, not Reg_02: dated by the latest list's period.
+          expect(t.source.line).toMatch(/Illegal working civil penalties for UK employers/);
+          expect(t.source.asAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        } else {
+          expect(t.source.table).toMatch(/^Reg_02/);
+          expect(t.source.asAt).toBe(loadLocalRouteLatest().snapshotDate);
+        }
         expect(t.answer).toMatch(/\d/);
         expect(t.csvPath).toBe(tableCsvPath(t.slug));
       });
