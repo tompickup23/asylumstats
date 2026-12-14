@@ -25,7 +25,7 @@ The first panel is the gross value of penalties issued, from table CP_02. The se
 
 - **Issued is a gross value.** Table CP_02's notes say it is the gross value of penalties issued, subject to adjustments after objections and appeals, and may be reduced under the faster payment option.
 - **Collected is cash, for penalties of any year.** The written answer says payments received in a year may relate to penalties issued in earlier years.
-- **Neither is the named list.** The employers the Home Office names each quarter are a third measure, a subset of penalties issued, counted on the [whole record](/findings/illegal-working-penalties-2008-2026/) page and the [council table](/tables/illegal-working-penalties-by-council/).
+- **Neither is the named list.** The penalties the Home Office names each quarter are a third measure, a subset of penalties issued, counted on the [whole record](/findings/illegal-working-penalties-2008-2026/) page and the [council table](/tables/illegal-working-penalties-by-council/).
 
 <span id="iw-audited"></span>
 

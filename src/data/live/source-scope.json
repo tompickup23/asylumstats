@@ -194,7 +194,7 @@
     "coverage": "Employer postcode, placed in a council through the ONS Postcode Directory",
     "scope": "enforcement_context",
     "publiclyIncluded": "yes",
-    "use": "Counts of employers named by the Home Office for illegal working, by council and list year. Named employers only, not all penalties; the workers' immigration status is not published, so no count is tied to asylum seekers.",
+    "use": "Counts of illegal working penalties the Home Office named, by council and list year. Named penalties only, not all penalties, and an employer named more than once is counted each time; the workers' immigration status is not published, so no count is tied to asylum seekers.",
     "sourceUrl": "https://www.gov.uk/government/publications/illegal-working-penalties-uk-report"
   }
 ]

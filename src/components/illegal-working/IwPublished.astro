@@ -17,7 +17,7 @@ const firstQuarter = penalties.quarters[0].quarter.slice(0, 4);
   <div>
     <dt><a href={mart.source.collectionUrl}>{mart.source.title}</a></dt>
     <dd>
-      Each quarter, the employers named, with postcode and penalty value. Named employers only, replaced by the next list; the latest covers
+      Each quarter, the penalties named, with the employer's postcode and the penalty value. Named penalties only, replaced by the next list; the latest covers
       {" "}{mart.source.latestList.periodAsPublished}, published {formatFindingDate(mart.source.latestList.published)}. Counted here from every
       list kept since {formatFindingDate(mart.source.firstList).replace(/^\d{1,2} /, "")}.
     </dd>

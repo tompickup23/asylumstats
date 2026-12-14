@@ -17,11 +17,11 @@ for (let y = mart.national[0].year; y <= mart.national[mart.national.length - 1]
   rows.push(row ?? { year: y, none: true });
 }
 ---
-<div class="article-table-scroll iw-table iw-year-table" role="region" tabindex="0" aria-label="Employers named by list year, scrolls sideways on narrow screens">
+<div class="article-table-scroll iw-table iw-year-table" role="region" tabindex="0" aria-label="Named penalties by list year, scrolls sideways on narrow screens">
   <table>
-    <caption>Employers named by the Home Office for illegal working, by list year. Source: {penaltySourceLine()}.</caption>
+    <caption>Illegal working penalties the Home Office named, by list year. An employer named more than once is counted each time. Source: {penaltySourceLine()}.</caption>
     <thead>
-      <tr><th scope="col">List year</th><th scope="col" class="num">Regional or national lists</th><th scope="col" class="num">Employers named</th><th scope="col" class="num">Placed in a council</th><th scope="col" class="num">Value as published</th></tr>
+      <tr><th scope="col">List year</th><th scope="col" class="num">Regional or national lists</th><th scope="col" class="num">Named penalties</th><th scope="col" class="num">Placed in a council</th><th scope="col" class="num">Value as published</th></tr>
     </thead>
     <tbody>
       {rows.map((row) =>

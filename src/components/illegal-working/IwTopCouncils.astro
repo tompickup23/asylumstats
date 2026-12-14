@@ -17,7 +17,7 @@ if (!table) throw new Error("IwTopCouncils: the illegal working table is missing
 const shown = table.columns.filter((c) => ["named", "latest", "rate"].includes(c.key));
 const rows = table.rows.slice(0, count);
 ---
-<div class="article-table-scroll iw-table" role="region" tabindex="0" aria-label="Top councils by employers named, scrolls sideways on narrow screens">
+<div class="article-table-scroll iw-table" role="region" tabindex="0" aria-label="Top councils by named penalties, scrolls sideways on narrow screens">
   <table>
     <thead>
       <tr><th scope="col">Council</th>{shown.map((c) => <th scope="col" class="num">{c.label}</th>)}</tr>

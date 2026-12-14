@@ -238,7 +238,7 @@ export function buildLocalAuthorityDataset(description: string) {
 }
 
 /**
- * The council file of employers named for illegal working, declared on /illegal-working/.
+ * The council file of named illegal working penalties, declared on /illegal-working/.
  * Built from the named lists (Open Government Licence) and, for the rate column, ONS local
  * units; the temporal coverage moves with the latest list in the mart.
  */
@@ -258,7 +258,7 @@ export function buildIllegalWorkingDataset(input: {
     "@context": "https://schema.org",
     "@type": "Dataset",
     "@id": ILLEGAL_WORKING_DATASET_ID,
-    name: `Employers named for illegal working by UK council, ${input.coverage.from.slice(0, 4)} to ${input.coverage.to.slice(0, 4)}`,
+    name: `Named illegal working penalties by UK council, ${input.coverage.from.slice(0, 4)} to ${input.coverage.to.slice(0, 4)}`,
     description: input.description,
     url: `${SITE_URL}/illegal-working/`,
     isAccessibleForFree: true,
@@ -272,11 +272,11 @@ export function buildIllegalWorkingDataset(input: {
     dateModified: input.modified,
     temporalCoverage: `${input.coverage.from}/${input.coverage.to}`,
     spatialCoverage: { "@type": "Country", name: "United Kingdom" },
-    keywords: ["illegal working", "civil penalty", "employers named", "local authority", "Home Office"],
+    keywords: ["illegal working", "civil penalty", "named penalties", "local authority", "Home Office"],
     variableMeasured: [
-      "Employers named by the Home Office for illegal working, by council",
-      "Employers named in the last four lists",
-      "Employers named in the last four lists per 10,000 business sites (derived)",
+      "Illegal working penalties the Home Office named, by council",
+      "Named penalties in the last four lists",
+      "Named penalties in the last four lists per 10,000 business sites (derived)",
       "Value of the named penalties as published"
     ],
     measurementTechnique:

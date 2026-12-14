@@ -24,10 +24,10 @@ const period = penaltyPeriod();
 const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
 const crumbs = [{ label: "Illegal working" }];
 const title = "Illegal working penalties: what the Home Office publishes";
-const description = `Employers named for illegal working by council since ${period.fromYear}, penalties issued and collected, and arrests, each with its source, and what the Home Office does not publish.`;
+const description = `Named illegal working penalties by council since ${period.fromYear}, penalties issued and collected, and arrests, each with its source, and what the Home Office does not publish.`;
 const explainers = getExplainers().filter((e) => e.topic === "work");
 const dataset = buildIllegalWorkingDataset({
-  description: `Employers the Home Office named for illegal working, by UK council, from every named list ${period.from} to ${period.to}, with the last four lists and a rate per 10,000 business sites. Named employers only, not all penalties; the workers' immigration status is not published.`,
+  description: `Illegal working penalties the Home Office named, by UK council, from every named list ${period.from} to ${period.to}, with the last four lists and a rate per 10,000 business sites. Named penalties only, not all penalties, and an employer named more than once is counted each time; the workers' immigration status is not published.`,
   csvPath: tableCsvPath(PENALTY_TABLE_SLUG),
   coverage: { from: "2009-09-01", to: mart.source.latestList.periodEnd },
   listsUrl: mart.source.collectionUrl,
@@ -57,7 +57,7 @@ const dataset = buildIllegalWorkingDataset({
     <section aria-labelledby="iw-map-title">
       <h2 id="iw-map-title">By council</h2>
       <p>
-        Named employers in the last four lists, per 10,000 business sites. The full count for every council since {period.fromYear} is in the
+        Named penalties in the last four lists, per 10,000 business sites. The full count for every council since {period.fromYear} is in the
         {" "}<a href={tablePath(PENALTY_TABLE_SLUG)}>council table</a>, with a <a href={tableCsvPath(PENALTY_TABLE_SLUG)} download>CSV</a>.
       </p>
       <IwRateMap />
@@ -76,7 +76,7 @@ const dataset = buildIllegalWorkingDataset({
     <section aria-labelledby="iw-read-title">
       <h2 id="iw-read-title">Read more</h2>
       <ul class="iw-links">
-        <li><a href={tablePath(PENALTY_TABLE_SLUG)}>Illegal working penalties by council</a>: every council, named employers since {period.fromYear}</li>
+        <li><a href={tablePath(PENALTY_TABLE_SLUG)}>Illegal working penalties by council</a>: every council, named penalties since {period.fromYear}</li>
         <li><a href="/findings/illegal-working-penalties-2008-2026/">The whole record, 2008 to 2026</a>: by list year, with the film and the gaps</li>
         <li><a href="/findings/illegal-working-penalties-issued-and-collected/">Issued and collected</a>: two measures, by quarter</li>
         {explainers.map((e) => <li><a href={`/explained/${e.slug}/`}>{e.question}</a></li>)}
@@ -86,7 +86,7 @@ const dataset = buildIllegalWorkingDataset({
     </section>
 
     <p class="tiny iw-scope">
-      Employers named, not all penalties: the Home Office names an employer only if it has not paid 28 days after appeal rights end, or for a
+      Named penalties, not all penalties: the Home Office names an employer only if it has not paid 28 days after appeal rights end, or for a
       second or later penalty. The lists do not publish the workers' immigration status. No employer, person or address is named on this site.
     </p>
   </article>

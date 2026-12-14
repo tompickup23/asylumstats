@@ -109,3 +109,10 @@
     font-size: 0.86rem;
   }
 }
+
+/* The rate map's floor sentence: under the map and at the top of its table twin. */
+.iw-map-floor {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text);
+}

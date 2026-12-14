@@ -12,7 +12,7 @@
  * Bases (CLAUDE.md): the list counts are counts of published rows (derived from the lists);
  * CP_02 and the activity note are published statistics; UIN 48370 is a written answer; HC 440
  * is an audited account. They may sit side by side, each named, and are never summed,
- * subtracted or divided into one another. The one cross-source figure, named employers per
+ * subtracted or divided into one another. The one cross-source figure, named penalties per
  * 10,000 business sites, is labelled derived and names both inputs.
  */
 import { defineFigures, type FigureSet } from "../vendor/estate-kit/dist/src/index.js";
@@ -32,7 +32,7 @@ export const BASIS_LABEL: Record<Basis, string> = {
   derived: "Derived"
 };
 
-/** A council needs this many named employers in the four lists before a rate is given. */
+/** A council needs this many named penalties in the four lists before a rate is given. */
 export const RATE_FLOOR = 5;
 
 const mart = penaltyMart;
@@ -139,7 +139,7 @@ const unitsFor = (code: string): number => {
 const fourListsNamedIn = (code: string): number =>
   (mart.areas as Array<{ areaCode: string; latestFourQuarters: { named: number } }>).find((a) => a.areaCode === code)?.latestFourQuarters.named ?? 0;
 
-/** Named employers in the four lists per 10,000 business sites, or null under the floor. */
+/** Named penalties in the four lists per 10,000 business sites, or null under the floor. */
 export function ratePer10kSites(code: string): number | null {
   const named = fourListsNamedIn(code);
   if (named < RATE_FLOOR) return null;
@@ -150,18 +150,18 @@ export const rateKey = (code: string) => `rate.${code}`;
 
 function buildRecords(): Record<string, unknown> {
   const records: Record<string, unknown> = {
-    namedAll: { kind: "value", label: `Employers named by the Home Office for illegal working, every list ${monthYear(mart.source.firstList)} to ${monthYear(latestList.periodEnd)}`, name: "Employers named, all lists", unit: "count", value: mart.totals.named, source: LISTS },
-    namedFromSep2009: { kind: "value", label: `Employers named in the lists from ${monthYear("2009-09-01")}`, unit: "count", value: mart.totals.namedFromSep2009, source: LISTS },
-    placed: { kind: "value", label: "Named employers placed in a council by their published postcode", unit: "count", value: mart.totals.placed, source: PLACED },
+    namedAll: { kind: "value", label: `Penalties on the Home Office's named lists for illegal working, every list ${monthYear(mart.source.firstList)} to ${monthYear(latestList.periodEnd)}`, name: "Named penalties, all lists", unit: "count", value: mart.totals.named, source: LISTS },
+    namedFromSep2009: { kind: "value", label: `Named penalties in the lists from ${monthYear("2009-09-01")}`, unit: "count", value: mart.totals.namedFromSep2009, source: LISTS },
+    placed: { kind: "value", label: "Named penalties placed in a council by their published postcode", unit: "count", value: mart.totals.placed, source: PLACED },
     valueAll: { kind: "value", label: "Value of the named penalties as the lists print them, every list", unit: "gbp", value: mart.totals.value, display: money(mart.totals.value), source: LISTS },
     valuePlaced: { kind: "value", label: "Value as published of the penalties placed in a council", unit: "gbp", value: mart.totals.placedValue, display: money(mart.totals.placedValue), source: PLACED },
-    fourListsNamed: { kind: "value", label: `Employers named in the four lists, ${monthYear(fourLists.from)} to ${monthYear(fourLists.to)}`, unit: "count", value: fourLists.named, source: FOUR },
+    fourListsNamed: { kind: "value", label: `Named penalties in the four lists, ${monthYear(fourLists.from)} to ${monthYear(fourLists.to)}`, unit: "count", value: fourLists.named, source: FOUR },
     fourListsValue: { kind: "value", label: `Value as published, four lists ${monthYear(fourLists.from)} to ${monthYear(fourLists.to)}`, unit: "gbp", value: fourLists.value, display: money(fourLists.value), source: FOUR },
     namedByListYear: {
       kind: "series",
       axis: "category",
-      label: "Employers named by the Home Office for illegal working, by list year",
-      name: "Employers named",
+      label: "Illegal working penalties the Home Office named, by list year",
+      name: "Named penalties",
       unit: "count",
       points: mart.national.map((row) => ({ label: String(row.year), value: row.named })),
       source: LISTS
@@ -219,12 +219,12 @@ function buildRecords(): Record<string, unknown> {
   for (const code of Object.keys(businessSites.units)) {
     records[rateKey(code)] = {
       kind: "value",
-      label: "Named employers per 10,000 business sites",
+      label: "Named penalties per 10,000 business sites",
       unit: "rate",
       dp: 1,
       value: ratePer10kSites(code),
       source: RATE,
-      note: "Derived: employers named in the four lists and placed in the council, divided by the council's VAT and/or PAYE based local units, times 10,000."
+      note: "Derived: penalties named in the four lists and placed in the council, divided by the council's VAT and/or PAYE based local units, times 10,000."
     };
   }
   return records;

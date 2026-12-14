@@ -169,7 +169,7 @@ describe("illegal working mart: shape and agreement", () => {
     expect(words).not.toMatch(DASH);
     expect(words).not.toMatch(/asylum/i);
     expect(words).not.toMatch(/penalties issued/i);
-    expect(table.title).toMatch(/employers named/);
+    expect(table.title).toMatch(/^Named illegal working penalties by council/);
   });
 });
 
@@ -182,7 +182,7 @@ describe("the news piece on written answers 49892 and 49894", () => {
       .reduce((s: number, y: any) => s + y.named, 0);
 
   it("quotes the three council counts the mart gives for list years 2024 onwards", () => {
-    const m = text.match(/named (\d+) employers at an address in Bedford, (\d+) in Central Bedfordshire and (\d+) in Luton/);
+    const m = text.match(/named (\d+) penalties at an address in Bedford, (\d+) in Central Bedfordshire and (\d+) in Luton/);
     expect(m, "sentence not found").not.toBeNull();
     expect(m!.slice(1).map(Number)).toEqual([since2024("Bedford"), since2024("Central Bedfordshire"), since2024("Luton")]);
   });

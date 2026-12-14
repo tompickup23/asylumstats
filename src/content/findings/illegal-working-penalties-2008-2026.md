@@ -1,17 +1,17 @@
 ---
-headline: "Every employer the Home Office named for illegal working, 2008 to 2026, in one record"
+headline: "Every illegal working penalty the Home Office named, 2008 to 2026, in one record"
 date: "2026-12-14"
 category: accountability
 content_type: finding
 stat_value: "14,513"
-stat_label: "Employers named by the Home Office for illegal working in every list from July 2008 to June 2026"
+stat_label: "Penalties on the Home Office's named lists for illegal working, every list from July 2008 to June 2026"
 verdict: info
 source_url: "https://www.gov.uk/government/publications/illegal-working-penalties-uk-report"
 source_label: "Home Office, Illegal working civil penalties for UK employers, every named list from July 2008"
-summary: "The Home Office replaces its list of employers named for illegal working each quarter. Kept together, the lists from July 2008 to June 2026 give a record by year and by council, with the missing lists and the rule changes stated."
+summary: "The Home Office replaces its list of named illegal working penalties each quarter. Kept together, the lists from July 2008 to June 2026 give a record by year and by council, with the missing lists and the rule changes stated."
 seo_title: "Illegal working penalties 2008 to 2026: every named list"
 video_embed: "illegal-working-penalty-map"
-seo_description: "Every employer the Home Office named for illegal working from July 2008 to June 2026, by list year and by council, with the missing lists and rule changes stated."
+seo_description: "Every illegal working penalty the Home Office named from July 2008 to June 2026, by list year and by council, with the missing lists and rule changes stated."
 ---
 
 <span id="iw-film"></span>
@@ -20,9 +20,9 @@ Each quarter the Home Office publishes a list of employers given a civil penalty
 
 <span id="iw-years"></span>
 
-## Named employers by list year
+## Named penalties by list year
 
-The chart counts every penalty the lists name, once each, by the year in which the list's period starts. It is a count of what was published, not of all penalties: the Home Office names an employer only if it has not paid 28 days after its appeal rights end, or when it receives a second or later penalty. The Home Office publishes all penalties issued separately, by quarter from 2016, and those are on the [issued and collected](/findings/illegal-working-penalties-issued-and-collected/) page.
+The chart counts every penalty the lists name, once each, by the year in which the list's period starts. An employer penalised more than once is counted each time. It is a count of what was published, not of all penalties: the Home Office names an employer only if it has not paid 28 days after its appeal rights end, or when it receives a second or later penalty. The Home Office publishes all penalties issued separately, by quarter from 2016, and those are on the [issued and collected](/findings/illegal-working-penalties-issued-and-collected/) page.
 
 <span id="iw-year-table"></span>
 
@@ -40,7 +40,7 @@ A penalty is placed in a council by the postcode its list prints, looked up in t
 
 ## By council
 
-The Home Office told Parliament on 14 December 2026 that it records penalties by postcode rather than by local authority, and could not give council figures. Placed by their postcodes, its own lists give a count for every council. The councils with the most named employers since September 2009 are below, with the rate per 10,000 business sites for the last four lists where enough employers were named to give one.
+The Home Office told Parliament on 14 December 2026 that it records penalties by postcode rather than by local authority, and could not give council figures. Placed by their postcodes, its own lists give a count for every council. The councils with the most named penalties since September 2009 are below, with the rate per 10,000 business sites for the last four lists where enough penalties were named to give one.
 
 ## What this record does not say
 

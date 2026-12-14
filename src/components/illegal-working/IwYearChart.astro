@@ -1,6 +1,6 @@
 ---
 /**
- * Employers named by list year, as an Estate Kit ZeroBar (bars from zero, never a line: the
+ * Named penalties by list year, as an Estate Kit ZeroBar (bars from zero, never a line: the
  * list years are not a trend), with the rule changes and the missing lists stated beside it.
  *
  * How the kit treats a missing period: ZeroBar has no gap option and its figure record
@@ -26,22 +26,24 @@ const nationalList = mart.coverageGaps.find((gap) => gap.status === "rule_change
 const gbp = (v: number) => `£${v.toLocaleString("en-GB")}`;
 ---
 <div class="iw-kit iw-year">
+  <div data-fact>
   <ZeroBar
     set={set}
     figure="namedByListYear"
     orientation="horizontal"
-    title="Employers named by the Home Office for illegal working, by list year"
+    title="Illegal working penalties the Home Office named, by list year"
     site="asylumstats"
     titlePlacement="html"
     sourcePlacement="html"
     id="iw-year-twin"
   />
+  </div>
   <div class="iw-notes" role="note" aria-labelledby="iw-year-rules">
     <h3 id="iw-year-rules">Why the years are not a trend</h3>
     <ul>
       <li>
         Named, not all penalties: an employer is named only if it has not paid {NAMING_RULE.unpaidDays} days after its appeal rights
-        end, or for a second or later penalty.
+        end, or for a second or later penalty. An employer named more than once is counted each time.
       </li>
       <li>The rules on who is named changed in January 2012 and again from October 2024.</li>
       {nationalList && <li>{nationalList.period}: {nationalList.note}</li>}

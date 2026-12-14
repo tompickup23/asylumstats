@@ -41,7 +41,7 @@ const PENALTY_MAP: FindingVideo = {
     src: "/media/illegal-working-penalty-map-poster.jpg",
     width: 720,
     height: 1280,
-    alt: "Map of the UK at the end of the film: amber dots at the postcodes of named employers, with the counter at 13,197 penalties on the map and £305.8m value as published."
+    alt: "Map of the UK at the end of the film: amber dots at the published postcodes of named penalties, with the counter at 13,197 penalties on the map and £305.8m value as published."
   },
   periodEnd: "2026-06-30",
   figures: { placed: 13197, namedFromSep2009: 13302, valuePlacedGbp: 305818775.6, valueShown: "£305.8m" },

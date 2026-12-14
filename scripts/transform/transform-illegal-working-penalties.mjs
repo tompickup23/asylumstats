@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Illegal working civil penalties, by council and list year, from every list of employers
+ * Illegal working civil penalties, by council and list year, from every list of penalties
  * the Home Office has named (July 2008 to the latest list), placed through the ONS Postcode
  * Directory. Writes one committed mart the build reads; the inputs stay outside the repo.
  *
@@ -15,7 +15,7 @@
  * What is counted. A distinct named penalty: a row with no `dup_of` (repeat printings of the
  * same penalty are collapsed onto the first), less every penalty the Home Office later
  * removed from or changed on its page (`removed_later` set, and the row it repeats). These
- * are employers named by the Home Office, never all penalties issued: GOV.UK names an
+ * are penalties on the Home Office's named lists (an employer named twice counts twice), never all penalties issued: GOV.UK names an
  * employer only if it has not paid 28 days after appeal rights end, or on a second or later
  * penalty.
  *
@@ -259,7 +259,7 @@ const mart = {
   generatedAt: new Date().toISOString().slice(0, 10),
   scope: "enforcement_context",
   measure:
-    "Employers named by the Home Office in its illegal working civil penalty lists: distinct named penalties, not all penalties issued. " +
+    "Penalties on the Home Office's illegal working civil penalty lists: distinct named penalties, not all penalties issued and not distinct employers (an employer named for two penalties counts twice). " +
     "An employer is named only if it has not paid 28 days after appeal rights end, or on a second or later penalty.",
   workerStatus: "The lists do not publish the immigration status of the workers. No count here says anything about asylum seekers.",
   yearRule: "List year is the year the list's period starts: the list period, not the date of the work or of the penalty.",

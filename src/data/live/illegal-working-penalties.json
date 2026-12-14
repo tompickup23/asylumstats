@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-14",
   "scope": "enforcement_context",
-  "measure": "Employers named by the Home Office in its illegal working civil penalty lists: distinct named penalties, not all penalties issued. An employer is named only if it has not paid 28 days after appeal rights end, or on a second or later penalty.",
+  "measure": "Penalties on the Home Office's illegal working civil penalty lists: distinct named penalties, not all penalties issued and not distinct employers (an employer named for two penalties counts twice). An employer is named only if it has not paid 28 days after appeal rights end, or on a second or later penalty.",
   "workerStatus": "The lists do not publish the immigration status of the workers. No count here says anything about asylum seekers.",
   "yearRule": "List year is the year the list's period starts: the list period, not the date of the work or of the penalty.",
   "placeRule": "Council is the local authority of the employer's postcode as the list prints it, from the ONS Postcode Directory. The Home Office notes penalties are issued by the region they were reported in, which may differ from the address.",

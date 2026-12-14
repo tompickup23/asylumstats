@@ -17,13 +17,13 @@ const set = illegalWorkingFigures();
 const span = `${quarterLabel(OVERLAP_QUARTERS[0])} to ${quarterLabel(OVERLAP_QUARTERS[OVERLAP_QUARTERS.length - 1])}`;
 ---
 <div class="iw-kit iw-panels">
-  <section class="iw-panel" aria-labelledby="iw-panel-issued">
+  <section class="iw-panel" aria-labelledby="iw-panel-issued" data-fact>
     <h3 id="iw-panel-issued">Issued: gross value of penalties, by quarter</h3>
     <p class="iw-basis">Basis: {BASIS_LABEL[FIGURE_BASIS.cp02GrossOverlap]}</p>
     <p class="iw-panel-what">The value of the penalty notices served in each quarter, before objections, appeals and the faster payment discount.</p>
     <ZeroBar set={set} figure="cp02GrossOverlap" orientation="horizontal" title="Gross value of illegal working penalties issued" site="asylumstats" titlePlacement="html" sourcePlacement="html" id="iw-issued-twin" />
   </section>
-  <section class="iw-panel" aria-labelledby="iw-panel-collected">
+  <section class="iw-panel" aria-labelledby="iw-panel-collected" data-fact>
     <h3 id="iw-panel-collected">Collected: penalty debt received, by quarter</h3>
     <p class="iw-basis">Basis: {BASIS_LABEL[FIGURE_BASIS.collectedByQuarter]}</p>
     <p class="iw-panel-what">Cash received in each quarter, for penalties issued in that quarter or any earlier year.</p>
