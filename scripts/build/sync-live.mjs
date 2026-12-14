@@ -45,7 +45,8 @@ const SYNCED = {
   // Built by transform-area-comparisons.mjs after routes. Its own directory, because
   // transform-routes empties data/marts/uk_routes/ on every run.
   "area_comparisons/area-comparisons.json": "area-comparisons.json",
-  "home_office_rio/rio-employment.json": "rio-employment.json"
+  "home_office_rio/rio-employment.json": "rio-employment.json",
+  "home_office_enforcement/illegal-working-enforcement.json": "illegal-working-enforcement.json"
 };
 
 /**

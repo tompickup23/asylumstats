@@ -7,6 +7,7 @@ import { systemExplainers } from "./system";
 import { costExplainers } from "./cost";
 import { returnsAndCouncilExplainers } from "./returns-and-councils";
 import { refugeeExplainers } from "./refugees";
+import { workExplainers } from "./work";
 import { TOPIC_ORDER, type Explainer, type ExplainerTopic } from "./types";
 
 export type { Explainer, ExplainerTopic } from "./types";
@@ -15,7 +16,7 @@ export { TOPIC_LABELS, TOPIC_ORDER } from "./types";
 let cache: Explainer[] | null = null;
 
 export function getExplainers(): Explainer[] {
-  cache ??= [...systemExplainers(), ...returnsAndCouncilExplainers(), ...costExplainers(), ...refugeeExplainers()];
+  cache ??= [...systemExplainers(), ...returnsAndCouncilExplainers(), ...costExplainers(), ...refugeeExplainers(), ...workExplainers()];
   return cache;
 }
 
