@@ -173,6 +173,14 @@
 .lt-table tbody tr:hover > * {
   background: var(--accent-wash);
 }
+/* The row a place page linked to. */
+.lt-table tbody tr:target > * {
+  background: var(--accent-wash);
+  box-shadow: inset 0 2px 0 var(--accent), inset 0 -2px 0 var(--accent);
+}
+.lt-table tbody tr {
+  scroll-margin-top: 6rem;
+}
 
 /* Phone: each council becomes a card of label and value pairs. Secondary columns are
    left to the CSV and the council's own page, so a card stays a few lines long. */

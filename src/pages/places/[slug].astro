@@ -12,6 +12,7 @@ import EthnicityTimeline from "../../components/EthnicityTimeline.astro";
 import PageContents from "../../components/PageContents.astro";
 import TopQuestions from "../../components/TopQuestions.astro";
 import BenchmarkStrip from "../../components/BenchmarkStrip.astro";
+import PlaceComparison from "../../components/PlaceComparison.astro";
 import ProjectionChart from "../../components/ProjectionChart.astro";
 import ScenarioSelector from "../../components/ScenarioSelector.astro";
 import HousingPressure from "../../components/HousingPressure.astro";
@@ -385,6 +386,8 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
     year={sinceLastRelease.currentRelease.releaseDate.slice(0, 4)}
     csvPath={placeCsvPath(placeSlug)}
   />
+
+  <PlaceComparison area={area} place={placeName} />
 
   <!-- SUMMARY -->
   <section id="place-summary" class="section section-anchor">
