@@ -96,3 +96,10 @@ data/raw/border_security/
 # Local Playwright captures for PR descriptions; attach them to the PR, not the repo.
 output/
 src/data/live/regional-support-history.json
+
+# The vendored Estate Kit is tracked whole: verify-vendor.mjs hashes every file listed in
+# src/vendor/estate-kit/VERSION, and CI has no other copy. The bare "dist" and "output/" rules
+# above would otherwise drop its built library (dist/, and dist/src/output/ inside it). The
+# site's own build output (the top-level dist/) stays ignored.
+!src/vendor/estate-kit/**
+src/vendor/estate-kit/**/.DS_Store
