@@ -13,5 +13,9 @@ const total = reasons.reduce((sum, u) => sum + u.count, 0);
   <ul>
     {reasons.map((u) => <li><strong>{n(u.count)}.</strong> {u.label}.</li>)}
   </ul>
-  <p class="tiny">None is placed by guesswork. They stay in the year totals and out of every council's count.</p>
+  <p class="tiny">
+    A postcode is used as printed, ignoring stray punctuation, which {n(mart.totals.punctuationIgnored)} placed
+    {" "}{mart.totals.punctuationIgnored === 1 ? "penalty needed" : "penalties needed"}; none is guessed or corrected. Those not placed stay in the
+    year totals and out of every council's count.
+  </p>
 </div>

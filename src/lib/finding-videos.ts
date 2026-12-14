@@ -3,8 +3,14 @@
  * player need: the VideoObject fields and a text transcript of every figure on screen.
  *
  * The penalty map film is Asylum Stats' own, published on its YouTube channel. Its upload
- * date and length were read from YouTube's public watch page on 14 December 2026
- * (itemprop uploadDate 2026-12-14T08:49:39-08:00, lengthSeconds 26). Its on-screen text was
+ * date was read from YouTube's public watch page on 14 December 2026 (itemprop uploadDate
+ * 2026-12-14T08:49:39-08:00). No length is given: the watch page reported lengthSeconds 26
+ * in one place and 27 in another and, when read again on 14 December 2026, no duration, so
+ * neither the button nor the VideoObject states one.
+ *
+ * The caption on the page is the site's own wording. The YouTube title is kept only for the
+ * VideoObject, which must carry the video's real name, with the date it was read, because
+ * the channel owner may retitle it. Its on-screen text was
  * read frame by frame from the published third-pass render (26.0 seconds, 780 frames) and
  * its figures from the film's figures.json (tompickup.co.uk docs/social/penalty-map-reel).
  * The film's figures are fixed: they describe the lists to the one for 1 April to 30 June
@@ -17,11 +23,17 @@ export interface TranscriptPart {
 
 export interface FindingVideo {
   youtubeId: string;
-  title: string;
+  /** The site's own caption, shown on the page and used as the player's accessible name. */
+  caption: string;
+  /** The title YouTube shows, for the VideoObject only, and the date it was read. */
+  youtubeTitle: string;
+  youtubeTitleRead: string;
+  /** The title card's own words, quoted in the note under the film. */
+  titleCard?: string;
+  /** One sentence under the film on how to read it. */
+  note?: string;
   description: string;
   uploadDate: string;
-  durationIso: string;
-  seconds: number;
   poster: { src: string; width: number; height: number; alt: string };
   /** The last list period the film's figures cover, to check them against the mart. */
   periodEnd: string;
@@ -31,12 +43,14 @@ export interface FindingVideo {
 
 const PENALTY_MAP: FindingVideo = {
   youtubeId: "O5T3df2C7QU",
-  title: "Map of companies fined for illegal working penalties in the UK over time",
+  caption: "Film: illegal working penalties on the Home Office's named lists, placed by postcode, September 2009 to June 2026",
+  youtubeTitle: "Map of companies fined for illegal working penalties in the UK over time",
+  youtubeTitleRead: "2026-12-14",
+  titleCard: "Employers named by the Home Office, 2009 to 2026",
+  note: "each dot is one penalty, and an employer penalised more than once appears each time.",
   description:
     "Every illegal working civil penalty the Home Office named from September 2009 to June 2026, placed at the employer's published postcode, list period by list period.",
   uploadDate: "2026-12-14T08:49:39-08:00",
-  durationIso: "PT26S",
-  seconds: 26,
   poster: {
     src: "/media/illegal-working-penalty-map-poster.jpg",
     width: 720,
@@ -93,11 +107,10 @@ export function videoObjectNode(video: FindingVideo, pageUrl: string, siteUrl: s
   return {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    name: video.title,
+    name: video.youtubeTitle,
     description: video.description,
     thumbnailUrl: [`${siteUrl}${video.poster.src}`],
     uploadDate: video.uploadDate,
-    duration: video.durationIso,
     embedUrl: youtubeEmbedUrl(video.youtubeId),
     contentUrl: youtubeWatchUrl(video.youtubeId),
     url: pageUrl,

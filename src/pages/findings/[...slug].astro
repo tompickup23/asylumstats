@@ -29,12 +29,16 @@ const ogImage = `/og/findings/${findingSlug}.png`;
 const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
 const crumbs = [{ label: "Findings", href: "/findings/" }, { label: finding.data.headline }];
 
-// Get related findings (same category)
+// Get related findings (same category). The illegal working pages relate only to one
+// another: their counts say nothing about asylum seekers, so asylum findings are not set
+// under them, nor they under asylum findings.
 const allFindings = await getCollection("findings");
+const isIllegalWorking = (id: string) => id.startsWith("illegal-working-");
 const relatedFindings = allFindings
   .filter(
     (f) =>
       f.data.category === finding.data.category &&
+      isIllegalWorking(f.id) === isIllegalWorking(finding.id) &&
       f.id !== finding.id &&
       !f.data.superseded_by
   )

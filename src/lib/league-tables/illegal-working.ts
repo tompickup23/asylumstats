@@ -146,7 +146,7 @@ export function illegalWorkingPenaltiesByCouncil(): LeagueTable {
     limits: [
       "Named penalties, not all penalties. The Home Office names an employer only if it has not paid 28 days after its appeal rights end, or when it receives a second or later penalty.",
       "Nothing about the workers. The lists do not publish the immigration status of the people found working illegally.",
-      "Not a trend. The rules on who is named changed in January 2012 and October 2024, and the maximum penalty rose on 13 February 2024; some lists are missing.",
+      "Not a trend. The rule on who is named dates from a publishing policy of January 2012, and earlier lists followed different rules; one national list replaced the six regional lists from October 2024; the maximum penalty rose on 13 February 2024; and some lists are missing.",
       "The employer's address as published, which can differ from where the work was done."
     ],
     columns,
@@ -158,7 +158,7 @@ export function illegalWorkingPenaltiesByCouncil(): LeagueTable {
     counts: [
       `Every list of illegal working civil penalties the Home Office (and before it the UK Border Agency) published by name, from ${period.from} to the list for ${latestName}${published ? `, published ${published}` : ""}. The Home Office overwrites its list each quarter; earlier lists were read from the UK Government Web Archive and the Internet Archive.`,
       "A penalty printed in more than one list counts once. Penalties the Home Office later removed from its page, some because they were cancelled, are left out.",
-      `Each penalty is placed in a council by the postcode the list prints, looked up in the ${mart.source.postcodeDirectory.title} (${mart.source.postcodeDirectory.publisher}, ${mart.source.postcodeDirectory.edition}). A postcode not in the directory is not corrected or guessed: ${n(unplacedSince)} of the ${n(mart.totals.namedFromSep2009)} named since ${period.from} could not be placed and are in no council's row.`,
+      `Each penalty is placed in a council by the postcode the list prints, looked up in the ${mart.source.postcodeDirectory.title} (${mart.source.postcodeDirectory.publisher}, ${mart.source.postcodeDirectory.edition}). A postcode is used as printed, ignoring stray punctuation (${n(mart.totals.punctuationIgnored)} ${mart.totals.punctuationIgnored === 1 ? "penalty" : "penalties"}); none is guessed or corrected. ${n(unplacedSince)} of the ${n(mart.totals.namedFromSep2009)} named since ${period.from} could not be placed and are in no council's row.`,
       `The year of a list is the period it covers, not when the work was found or the penalty imposed. One list covers 1 October 2019 to 31 December 2020, after a pause in publication; the four lists covering ${window} are the four quarterly national lists.`
     ],
     excludes: [

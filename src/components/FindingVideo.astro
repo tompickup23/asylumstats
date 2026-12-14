@@ -18,14 +18,15 @@ const embed = `${youtubeEmbedUrl(video.youtubeId)}?autoplay=1&rel=0&playsinline=
 ---
 <figure class="fv" data-fv>
   <div class="fv-frame">
-    <a class="fv-load" href={youtubeWatchUrl(video.youtubeId)} data-fv-load data-embed={embed} data-title={video.title}>
+    <a class="fv-load" href={youtubeWatchUrl(video.youtubeId)} data-fv-load data-embed={embed} data-title={video.caption}>
       <img src={video.poster.src} width={video.poster.width} height={video.poster.height} alt={video.poster.alt} loading="lazy" decoding="async" />
       <span class="fv-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
-      <span class="fv-label">Play the {video.seconds} second film</span>
+      <span class="fv-label">Play the film</span>
     </a>
   </div>
   <figcaption class="fv-caption">
-    {video.title}. Asylum Stats, on YouTube. The film loads from YouTube only when you press play.
+    {video.caption}. Asylum Stats, on YouTube. The film loads from YouTube only when you press play.
+    {video.titleCard && video.note && <span class="fv-note">The title card says "{video.titleCard}"; {video.note}</span>}
   </figcaption>
   <details class="fv-transcript">
     <summary>Transcript: every figure on screen</summary>
@@ -114,6 +115,11 @@ const embed = `${youtubeEmbedUrl(video.youtubeId)}?autoplay=1&rel=0&playsinline=
     margin-top: 0.6rem;
     font-size: 0.85rem;
     color: var(--text-muted);
+  }
+  .fv-note {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--text);
   }
   .fv-transcript {
     margin-top: 0.75rem;

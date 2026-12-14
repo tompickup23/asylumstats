@@ -25,7 +25,12 @@ const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
 const crumbs = [{ label: "Illegal working" }];
 const title = "Illegal working penalties: what the Home Office publishes";
 const description = `Named illegal working penalties by council since ${period.fromYear}, penalties issued and collected, and arrests, each with its source, and what the Home Office does not publish.`;
-const explainers = getExplainers().filter((e) => e.topic === "work");
+// The permission to work explainer is about the rules for people seeking asylum, not about these
+// counts, so it sits under its own heading rather than among the section's pages.
+const RULES_ON_WORK = "can-asylum-seekers-work";
+const work = getExplainers().filter((e) => e.topic === "work");
+const explainers = work.filter((e) => e.slug !== RULES_ON_WORK);
+const rulesOnWork = work.find((e) => e.slug === RULES_ON_WORK);
 const dataset = buildIllegalWorkingDataset({
   description: `Illegal working penalties the Home Office named, by UK council, from every named list ${period.from} to ${period.to}, with the last four lists and a rate per 10,000 business sites. Named penalties only, not all penalties, and an employer named more than once is counted each time; the workers' immigration status is not published.`,
   csvPath: tableCsvPath(PENALTY_TABLE_SLUG),
@@ -80,14 +85,25 @@ const dataset = buildIllegalWorkingDataset({
         <li><a href="/findings/illegal-working-penalties-2008-2026/">The whole record, 2008 to 2026</a>: by list year, with the film and the gaps</li>
         <li><a href="/findings/illegal-working-penalties-issued-and-collected/">Issued and collected</a>: two measures, by quarter</li>
         {explainers.map((e) => <li><a href={`/explained/${e.slug}/`}>{e.question}</a></li>)}
-        <li><a href="/findings/illegal-working-penalties-not-held-by-council/">The Home Office says it cannot count penalties by council</a></li>
+        <li><a href="/findings/illegal-working-penalties-not-held-by-council/">The Home Office says it cannot give penalties by council</a></li>
         <li><a href="/glossary/#civil-penalty">Glossary</a>: civil penalty, right to work check and related terms</li>
       </ul>
     </section>
 
+    {rulesOnWork && (
+      <section aria-labelledby="iw-rules-title">
+        <h2 id="iw-rules-title">The rules on work for people seeking asylum</h2>
+        <p>
+          A separate question from the counts above, which say nothing about who the workers were:
+          {" "}<a href={`/explained/${rulesOnWork.slug}/`}>{rulesOnWork.question}</a>
+        </p>
+      </section>
+    )}
+
     <p class="tiny iw-scope">
-      Named penalties, not all penalties: the Home Office names an employer only if it has not paid 28 days after appeal rights end, or for a
-      second or later penalty. The lists do not publish the workers' immigration status. No employer, person or address is named on this site.
+      Named penalties, not all penalties. GOV.UK names an employer that has not paid, or is not making regular payments, 28 days after it has
+      exhausted its objection and appeal rights, and any employer served with a second or later penalty once those rights are exhausted, whether
+      or not it has paid. No employer, person or address is named on this site.
     </p>
   </article>
 </BaseLayout>

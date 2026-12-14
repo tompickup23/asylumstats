@@ -16,7 +16,7 @@ seo_description: "Every illegal working penalty the Home Office named from July 
 
 <span id="iw-film"></span>
 
-Each quarter the Home Office publishes a list of employers given a civil penalty for employing someone without the right to work, with each employer's postcode and penalty, and then replaces it with the next quarter's list. The film above places every named penalty from September 2009 to June 2026 at its published postcode, list period by list period. This page keeps the lists together as one record, so that a year or a council can be looked up at all.
+Each quarter the Home Office publishes a list of some of the civil penalties it has given employers for employing someone without the right to work: those still unpaid once appeal rights are exhausted, and second or later penalties. Each entry has the employer's postcode and the penalty, and the next quarter's list replaces it. The film above places every named penalty from September 2009 to June 2026 at its published postcode, list period by list period. This page keeps the lists together as one record, so that a year or a council can be looked up at all.
 
 <span id="iw-years"></span>
 
@@ -34,7 +34,7 @@ The same counts as a table, with the number of lists in each year, how many pena
 
 ## What could not be placed, and why
 
-A penalty is placed in a council by the postcode its list prints, looked up in the ONS Postcode Directory. Lists before September 2009 printed a location but no postcode, so those years count in the totals and in no council.
+A penalty is placed in a council by the postcode its list prints, looked up in the ONS Postcode Directory. A postcode is used as printed, ignoring stray punctuation; none is guessed or corrected. Lists before September 2009 printed a location but no postcode, so those years count in the totals and in no council.
 
 <span id="iw-councils"></span>
 

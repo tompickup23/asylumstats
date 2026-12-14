@@ -21,7 +21,9 @@
  *
  * Where. The postcode is the employer's address as the list prints it. It is normalised
  * (upper case, no spaces) and looked up in the ONSPD, live or terminated, for its local
- * authority (lad26cd). A postcode not in the directory is not corrected or guessed; the
+ * authority (lad26cd). Stray punctuation printed with a postcode (for example a trailing
+ * bracket) is ignored and counted in `punctuationIgnored`. A postcode not in the directory is
+ * not corrected or guessed; the
  * penalty is counted as not placed, with the reason. Lists before September 2009 printed a
  * location only, so no penalty in them is placed (75 could be through later reprints; one
  * rule is kept instead, as in the store's own map work).
@@ -117,6 +119,8 @@ for (const row of distinct) {
     throw new Error(`${row.pid}: value ${row._value} is outside the £500 to £360,000 range every checked list keeps to.`);
   }
   row._postcode = normalisePostcode(row.postcode);
+  // Printed with something other than letters, digits and spaces, yet a whole postcode once that is dropped.
+  row._punctuation = row._postcode !== "" && /[^A-Za-z0-9\s]/.test(String(row.postcode ?? ""));
   row._year = Number(row.period_start.slice(0, 4));
 }
 
@@ -260,14 +264,14 @@ const mart = {
   scope: "enforcement_context",
   measure:
     "Penalties on the Home Office's illegal working civil penalty lists: distinct named penalties, not all penalties issued and not distinct employers (an employer named for two penalties counts twice). " +
-    "An employer is named only if it has not paid 28 days after appeal rights end, or on a second or later penalty.",
+    "GOV.UK names an employer that has not paid, or is not making regular payments, 28 days after it has exhausted its objection and appeal rights, and any employer served with a second or later penalty once those rights are exhausted, whether or not it has paid.",
   workerStatus: "The lists do not publish the immigration status of the workers. No count here says anything about asylum seekers.",
   yearRule: "List year is the year the list's period starts: the list period, not the date of the work or of the penalty.",
   placeRule:
     "Council is the local authority of the employer's postcode as the list prints it, from the ONS Postcode Directory. " +
     "The Home Office notes penalties are issued by the region they were reported in, which may differ from the address.",
   notATrend:
-    "List years are not a trend: the listing rules changed in January 2012 and October 2024, and the maximum penalty rose on 13 February 2024.",
+    "List years are not a trend: the rule on who is named dates from a publishing policy of January 2012 and earlier lists followed different rules, one national list replaced the six regional lists from October 2024, and the maximum penalty rose on 13 February 2024.",
   source: {
     publisher: "Home Office",
     title: "Illegal working civil penalties for UK employers",
@@ -306,6 +310,7 @@ const mart = {
     valueFromSep2009: sumValues(fromSep2009),
     placed: placed.length,
     placedValue: sumValues(placed),
+    punctuationIgnored: placed.filter((row) => row._punctuation).length,
     councilsWithAny: areas.length
   },
   latestFourQuarters: {
@@ -328,7 +333,7 @@ const mart = {
     { period: "1 October 2019 to 31 December 2020", status: "combined_list", note: "One list for 15 months per region, published in November 2021 after a pause of about 20 months. Counted in list year 2019; no list starts in 2020." },
     { period: "July to September 2021, Wales and South West; October to December 2021, North East, Yorkshire and Humber", status: "not_published", note: "No entry in the page's change history names these quarters." },
     { period: "October to December 2022, Scotland and Northern Ireland", status: "not_published", note: "No entry in the page's change history names this quarter." },
-    { period: "1 October 2024 onwards", status: "rule_change", note: "Regional lists replaced by one national list; \"Data for October 2024\" was published on 29 May 2026 as rows previously omitted." }
+    { period: "Lists from April to June 2024 onwards", status: "national_list", note: "One national list replaced the six regional lists, first published on 31 October 2024; \"Data for October 2024\" was published on 29 May 2026 as rows previously omitted." }
   ],
   national,
   areas

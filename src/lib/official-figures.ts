@@ -493,9 +493,23 @@ export const PENALTY_DEBT_COLLECTED = {
   statedTotal: 47.2,
   appliesTo: "January 2025 to September 2026",
   quote: "payments received in any given year may relate to penalties issued in previous years",
-  source: "Anna Turley MP, written answer UIN 48370, answered 4 December 2026",
+  source: "Home Office answer to written question UIN 48370, 4 December 2026",
   url: "https://questions-statements.parliament.uk/written-questions/detail/2026-12-01/48370",
   published: "2026-12-04",
+  read: "2026-12-14"
+};
+
+/**
+ * The question before UIN 48370 asked how much of each quarter's penalties had been
+ * collected. The Home Office answer of 1 December 2026, read in full through the Parliament
+ * written questions API on 14 December 2026, ends: "We are unable to provide cohort data on
+ * how many and what proportion of the penalties issued in each quarter have been paid."
+ */
+export const COHORT_ANSWER = {
+  quote: "unable to provide cohort data",
+  source: "Home Office answer to written question UIN 47091, 1 December 2026",
+  url: "https://questions-statements.parliament.uk/written-questions/detail/2026-11-26/47091",
+  published: "2026-12-01",
   read: "2026-12-14"
 };
 

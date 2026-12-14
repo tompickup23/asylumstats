@@ -232,8 +232,9 @@ issued" and never employers: an employer is named only if unpaid 28 days after a
 second or later penalty, and one penalised more than once is counted each time. No count of distinct
 employers is published (it needs name matching the repo does not hold); `tests/illegal-working-unit.test.ts`
 guards this. The lists do not publish the workers' immigration status, so no sentence links a count to
-asylum seekers. List years are not a trend (rules changed January 2012 and October 2024; the maximum
-rose 13 February 2024): no per cent change, bars from zero, never a line. Bases (named list rows,
+asylum seekers. List years are not a trend (the rule on who is named dates from a publishing policy of
+January 2012 and earlier lists followed other rules; one national list replaced six regional lists from
+October 2024, a format change; the maximum rose 13 February 2024): no per cent change, bars from zero, never a line. Bases (named list rows,
 CP_02 published statistic, written answer cash collected, HC 440 audited account) sit side by side,
 each named, and are never summed, subtracted or turned into a rate; the one cross-source figure,
 named penalties per 10,000 business sites, is labelled derived. No names of people or businesses.

@@ -21,8 +21,8 @@ const mart = penaltyMart();
 const years = set.series("namedByListYear").points.map((p) => Number(p.label));
 const missingYears: number[] = [];
 for (let y = years[0]; y <= years[years.length - 1]; y += 1) if (!years.includes(y)) missingYears.push(y);
-const gaps = mart.coverageGaps.filter((gap) => gap.status !== "rule_change");
-const nationalList = mart.coverageGaps.find((gap) => gap.status === "rule_change");
+const gaps = mart.coverageGaps.filter((gap) => gap.status !== "national_list");
+const nationalList = mart.coverageGaps.find((gap) => gap.status === "national_list");
 const gbp = (v: number) => `£${v.toLocaleString("en-GB")}`;
 ---
 <div class="iw-kit iw-year">
@@ -45,7 +45,7 @@ const gbp = (v: number) => `£${v.toLocaleString("en-GB")}`;
         Named, not all penalties: an employer is named only if it has not paid {NAMING_RULE.unpaidDays} days after its appeal rights
         end, or for a second or later penalty. An employer named more than once is counted each time.
       </li>
-      <li>The rules on who is named changed in January 2012 and again from October 2024.</li>
+      <li>The rule on who is named dates from a publishing policy of January 2012; the lists before it followed different rules.</li>
       {nationalList && <li>{nationalList.period}: {nationalList.note}</li>}
       <li>
         {formatFindingDate(ILLEGAL_WORKING_MAXIMUM_PENALTY.inForce)}: the maximum penalty per worker rose from

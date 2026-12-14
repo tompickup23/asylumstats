@@ -29,7 +29,7 @@ const EMPLOYER_UNIT =
 
 /** Lines that reproduce the film's on-screen text verbatim; the film itself says what it says. */
 const FILM_VERBATIM = Object.values(FINDING_VIDEOS)
-  .flatMap((video) => video.transcript.flatMap((part) => part.lines))
+  .flatMap((video) => [...video.transcript.flatMap((part) => part.lines), ...(video.titleCard ? [video.titleCard] : [])])
   .filter((line) => EMPLOYER_UNIT.test(line));
 
 function withoutVerbatim(text: string): string {
@@ -67,8 +67,22 @@ const SECTION_FILES = [
 ];
 
 describe("named-list counts are penalties, not employers", () => {
-  it("only exempts lines that are the film's on-screen title", () => {
-    for (const line of FILM_VERBATIM) expect(line, line).toMatch(/^Title: /);
+  it("only exempts the film's on-screen title, and the note that quotes it", () => {
+    const titleLines = Object.values(FINDING_VIDEOS).flatMap((video) => video.transcript.flatMap((part) => part.lines)).filter((line) => line.startsWith("Title: "));
+    for (const line of FILM_VERBATIM) {
+      if (line.startsWith("Title: ")) continue;
+      // A quoted title card must be words the transcript records on the title card itself.
+      expect(titleLines.some((title) => title.includes(line)), line).toBe(true);
+    }
+  });
+
+  it("captions the film in the site's own words, never YouTube's title", () => {
+    for (const video of Object.values(FINDING_VIDEOS)) {
+      expect(video.caption).not.toBe(video.youtubeTitle);
+      expect(hits(video.caption)).toEqual([]);
+      expect(video.caption).not.toMatch(/compan(y|ies) fined/i);
+      expect(video.youtubeTitleRead).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
   });
 
   it("says penalties in every source file of the section", () => {
