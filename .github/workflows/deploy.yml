@@ -35,6 +35,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The Estate Kit is private, so the site carries a copy at one tag
+      # (src/vendor/README.md). A hand edit to the copy fails here, and again in the
+      # pretest and prebuild hooks, which the refresh workflow's npm test also runs.
+      - name: Verify the vendored Estate Kit
+        run: npm run verify:vendor
       - run: npm test
       - run: npm run check
       - env:

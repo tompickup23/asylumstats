@@ -1,0 +1,120 @@
+/* estate-tokens:start
+   Generated from tokens/tokens.json by scripts/build-tokens.mjs. Do not hand edit: run npm run tokens.
+   Default site: asylumstats. Version 0.6.5. */
+
+:root, [data-theme="light"] {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --bg-subtle: #f5f6f7;
+  --bg-card: #ffffff;
+  --border: #dbdfe3;
+  --border-strong: #c2c8ce;
+  --text: #171b1f;
+  --text-muted: #545c63;
+  --text-faint: #616970;
+  --ground: #0f1317;
+  --ground-ink: #f4f6f7;
+  --ground-muted: #98a3ac;
+  --accent-ink: #ffffff;
+  --positive: #1f6f4f;
+  --warning: #8a5a10;
+  --critical: #b42318;
+  --series-1: #166ea5;
+  --series-2: #b6550f;
+  --series-3: #6e24da;
+  --series-4: #9d1c5c;
+  --series-neutral: #6b7280;
+  --series-neutral-soft: #8b939c;
+  --tooltip-bg: #111827;
+  --tooltip-fg: #ffffff;
+  --accent: #2f5773;
+  --accent-bright: #82abcb;
+  --accent-wash: #eef3f7;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow-soft: 0 1px 2px rgba(23, 27, 31, 0.05);
+  --shadow: 0 1px 2px rgba(23, 27, 31, 0.06), 0 8px 24px rgba(23, 27, 31, 0.06);
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-md: 1.1875rem;
+  --text-lg: clamp(1.3rem, 1.16rem + 0.62vw, 1.6rem);
+  --text-xl: clamp(1.65rem, 1.36rem + 1.28vw, 2.3rem);
+  --text-2xl: clamp(2rem, 1.55rem + 2vw, 3rem);
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4.5rem;
+}
+
+:root[data-theme="dark"], [data-theme="dark"] {
+  --bg: #0f1317;
+  --bg-subtle: #171c21;
+  --bg-card: #141a1f;
+  --border: #2a3138;
+  --border-strong: #3d464e;
+  --text: #f4f6f7;
+  --text-muted: #b6c0c8;
+  --text-faint: #98a3ac;
+  --ground: #05080a;
+  --ground-ink: #f4f6f7;
+  --ground-muted: #98a3ac;
+  --accent-ink: #0f1317;
+  --positive: #6fcf9a;
+  --warning: #f0b03e;
+  --critical: #f2857a;
+  --series-1: #5599cc;
+  --series-2: #cf7a48;
+  --series-3: #966bfe;
+  --series-4: #f83b9b;
+  --series-neutral: #9aa2ab;
+  --series-neutral-soft: #7b838c;
+  --tooltip-bg: #e6edf3;
+  --tooltip-fg: #0d1117;
+  --accent: #82abcb;
+  --accent-bright: #82abcb;
+  --accent-wash: #122430;
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1317;
+    --bg-subtle: #171c21;
+    --bg-card: #141a1f;
+    --border: #2a3138;
+    --border-strong: #3d464e;
+    --text: #f4f6f7;
+    --text-muted: #b6c0c8;
+    --text-faint: #98a3ac;
+    --ground: #05080a;
+    --ground-ink: #f4f6f7;
+    --ground-muted: #98a3ac;
+    --accent-ink: #0f1317;
+    --positive: #6fcf9a;
+    --warning: #f0b03e;
+    --critical: #f2857a;
+    --series-1: #5599cc;
+    --series-2: #cf7a48;
+    --series-3: #966bfe;
+    --series-4: #f83b9b;
+    --series-neutral: #9aa2ab;
+    --series-neutral-soft: #7b838c;
+    --tooltip-bg: #e6edf3;
+    --tooltip-fg: #0d1117;
+    --accent: #82abcb;
+    --accent-bright: #82abcb;
+    --accent-wash: #122430;
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.32);
+  }
+}
+
+/* estate-tokens:end */
