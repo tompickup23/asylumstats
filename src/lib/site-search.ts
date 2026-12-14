@@ -116,6 +116,24 @@ const STATIC_PAGE_ENTRIES: SiteSearchEntry[] = [
     searchText: "findings investigations research analysis published findings data-backed evidence citations spending routes demographics backlog accountability crime send social care pressure"
   },
   {
+    href: "/news/",
+    title: "News",
+    kind: "page",
+    kicker: "Dated pieces",
+    description: "News on asylum figures and announcements, newest first, each linking on to the explainer or table that stays current.",
+    priority: 112,
+    searchText: "news latest this week announcement new figures release day asylum news"
+  },
+  {
+    href: "/about/",
+    title: "About",
+    kind: "page",
+    kicker: "Who runs the site",
+    description: "Who runs asylumstats, where its figures come from, how they are checked, corrections, reuse and contact.",
+    priority: 103,
+    searchText: "about who runs it author publisher contact corrections licence reuse cite open government licence"
+  },
+  {
     href: "/releases/",
     title: "Releases",
     kind: "page",

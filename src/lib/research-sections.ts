@@ -69,3 +69,13 @@ export function arrangeResearch<T extends ResearchItem>(items: T[]) {
   }
   return { latest, featured, groups };
 }
+
+/**
+ * Every news piece, newest shown date first: the /news/ index, the news sitemap and the
+ * Latest strip all order by the same rule, so the three never disagree about what is newest.
+ */
+export function arrangeNews<T extends ResearchItem>(items: T[]): T[] {
+  return items
+    .filter((item) => item.data.content_type === "news" && !item.data.superseded_by)
+    .sort(byDisplayDate);
+}

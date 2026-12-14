@@ -8,7 +8,8 @@ import TrueCostAnswer from "../../components/TrueCostAnswer.astro";
 import FindingBody from "../../components/FindingBody.astro";
 import RelatedFindings from "../../components/RelatedFindings.astro";
 import { getCollection } from "astro:content";
-import { buildAbsoluteUrl, breadcrumbListNode } from "../../lib/site";
+import { articleAttribution, buildAbsoluteUrl, breadcrumbListNode } from "../../lib/site";
+import { newsHeadline } from "../../lib/news";
 
 export async function getStaticPaths() {
   const findings = await getCollection("findings");
@@ -26,6 +27,8 @@ const findingSlug = finding.id.replace(/\.md$/, "");
 const ogImage = `/og/findings/${findingSlug}.png`;
 const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
 const crumbs = [{ label: "Findings", href: "/findings/" }, { label: finding.data.headline }];
+// News pieces are NewsArticle, whose headline Google caps at 110 characters; see src/lib/news.ts.
+const isNews = finding.data.content_type === "news";
 
 // Get related findings (same category)
 const allFindings = await getCollection("findings");
@@ -77,15 +80,14 @@ const verdictLabel: Record<string, string> = {
   noIndex={finding.data.withdrawn}
   structuredData={[breadcrumbListNode(crumbs, pageUrl), {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": finding.data.headline,
+    "@type": isNews ? "NewsArticle" : "Article",
+    "headline": isNews ? newsHeadline(finding.data, findingSlug) : finding.data.headline,
     "description": finding.data.summary,
     "url": pageUrl,
     "image": `https://asylumstats.co.uk${ogImage}`,
     "datePublished": editorialDateTime(finding.data.date),
     "dateModified": editorialDateTime(finding.data.updated ?? finding.data.date),
-    "author": { "@type": "Organization", "name": "asylumstats", "url": "https://asylumstats.co.uk" },
-    "publisher": { "@type": "Organization", "name": "asylumstats", "url": "https://asylumstats.co.uk" }
+    ...articleAttribution()
   }]}
 >
   <Breadcrumbs items={crumbs} />

@@ -97,6 +97,11 @@ export const GET: APIRoute = async () => {
   if (newestExplainer) lastmod.set("/explained/", newestExplainer);
 
   const newestFinding = newestDate(...findings.map((f) => f.data.updated ?? f.data.date));
+  // /news/ lists the news pieces, so it changed when the newest of them did.
+  const newestNews = newestDate(
+    ...findings.filter((f) => f.data.content_type === "news").map((f) => f.data.updated ?? f.data.date)
+  );
+  if (newestNews && paths.includes("/news/")) lastmod.set("/news/", editorialDateTime(newestNews));
   // /findings/ lists the explainers under "Questions answered" as well as the findings.
   const findingsHubChanged = newestDateTime(newestFinding && editorialDateTime(newestFinding), newestExplainer);
   if (findingsHubChanged) lastmod.set("/findings/", findingsHubChanged);
@@ -126,8 +131,8 @@ export const GET: APIRoute = async () => {
   // Left without lastmod, because no honest date exists: /spending/, /entities/ and
   // /what-the-home-office-publishes/ read the Home Office transparency files, whose
   // manifest records no publication date and whose mart generatedAt moves on every run
-  // whether or not a figure changed; /methodology/, /sources/ and /glossary/ are prose
-  // with no recorded revision date.
+  // whether or not a figure changed; /methodology/, /sources/, /glossary/ and /about/ are
+  // prose with no recorded revision date.
 
   const urlEntries = paths
     .map((path) => {
