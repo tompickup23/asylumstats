@@ -59,14 +59,25 @@ describe("small boats series", () => {
 
   it("states a change consistent with the two totals it compares", () => {
     const { arrivals, priorYearArrivals, changePct } = data.yearToDate;
+    // On 1 to 3 January the prior year's total to the same date is often zero; there is
+    // then no percentage to state, and the transform says so with null.
+    if (priorYearArrivals === 0) {
+      expect(changePct).toBeNull();
+      return;
+    }
     const expected = Number((((arrivals - priorYearArrivals) / priorYearArrivals) * 100).toFixed(1));
     expect(changePct).toBe(expected);
   });
 
   it("excludes the running year from the complete-calendar-year totals", () => {
     // Publishing an incomplete year beside finished ones is exactly how a part-year
-    // figure gets read as a collapse.
-    expect(Object.keys(data.completeCalendarYears)).not.toContain(String(data.yearToDate.year));
+    // figure gets read as a collapse. A series that ends on 31 December holds the whole
+    // year, and only then does it join them.
+    if (data.coverageEnd.endsWith("-12-31")) {
+      expect(Object.keys(data.completeCalendarYears)).toContain(String(data.yearToDate.year));
+    } else {
+      expect(Object.keys(data.completeCalendarYears)).not.toContain(String(data.yearToDate.year));
+    }
     expect(data.completeCalendarYears["2025"]).toBe(41_472);
   });
 
@@ -96,29 +107,37 @@ describe("small boats running totals", () => {
     expect(last.prior).toBe(data.yearToDate.priorYearArrivals);
   });
 
-  it("is read every seven days within the current year, and never falls", () => {
+  it("is read every seven days within the current year (every day in its first three weeks), and never falls", () => {
     expect(points[0].date.startsWith(`${data.yearToDate.year}-01-`)).toBe(true);
+    const step = headline.days < 21 ? 1 : 7;
     for (let i = 1; i < points.length; i += 1) {
       const gap = (Date.parse(points[i].date) - Date.parse(points[i - 1].date)) / 86_400_000;
-      expect(gap).toBe(7);
+      expect(gap).toBe(step);
       expect(points[i].current).toBeGreaterThanOrEqual(points[i - 1].current);
       expect(points[i].prior).toBeGreaterThanOrEqual(points[i - 1].prior);
     }
   });
 
-  it("counts boats over the same days as people, and fewer boats than people", () => {
+  it("counts boats over the same days as people, and no more boats than people", () => {
     const cut = data.coverageEnd.slice(5);
     const daily = data.daily as Array<{ date: string; arrivals: number; boats: number }>;
     const boatsTo = (year: number) =>
       daily.filter((day) => day.date.startsWith(`${year}-`) && day.date.slice(5) <= cut).reduce((sum, day) => sum + day.boats, 0);
     expect(headline.boats).toBe(boatsTo(data.yearToDate.year));
     expect(headline.priorYearBoats).toBe(boatsTo(data.yearToDate.priorYear));
-    expect(headline.boats).toBeLessThan(headline.arrivals);
-    expect(headline.priorYearBoats).toBeLessThan(headline.priorYearArrivals);
+    // Not strictly fewer: in the first days of January both are often zero.
+    expect(headline.boats).toBeLessThanOrEqual(headline.arrivals);
+    expect(headline.priorYearBoats).toBeLessThanOrEqual(headline.priorYearArrivals);
+    if (headline.arrivals > 0) expect(headline.boats).toBeLessThan(headline.arrivals);
   });
 
   it("draws the explainer's answer chart from these points, dated in its title", () => {
     const explainer = getExplainers().find((entry) => entry.slug === "how-many-small-boats-have-crossed-this-year")!;
+    // On 1 January there is one reading and no chart; the year-turn tests cover that.
+    if (points.length < 2) {
+      expect(explainer.answerChart).toBeUndefined();
+      return;
+    }
     const chart = explainer.answerChart!;
     expect(chart.points.map((point) => point.value)).toEqual(points.map((point) => point.current));
     expect(chart.comparison!.points.map((point) => point.value)).toEqual(points.map((point) => point.prior));

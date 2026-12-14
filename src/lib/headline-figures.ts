@@ -116,6 +116,15 @@ export interface SmallBoats {
   priorYear: number;
   priorYearArrivals: number;
   changePct: number | null;
+  /** Days of the year the figures cover: 1 when the series ends on 1 January. */
+  days: number;
+  /** True when the series ends on 31 December, so `arrivals` is the whole year. */
+  complete: boolean;
+  /**
+   * `changePct` when it is safe to print, otherwise null. See SMALL_BOATS_PERCENT_RULE:
+   * in January a percentage is a few days against a few days, and swings by hundreds.
+   */
+  quotableChangePct: number | null;
   latestWeek: { weekEnding: string; arrivals: number; boats: number; migrantsPrevented: number | null; eventsPrevented: number | null };
   completeCalendarYears: Record<string, number>;
   sourceUrl: string;
@@ -136,6 +145,21 @@ function smallBoatsTotalTo(field: "arrivals" | "boats", year: number, monthDay: 
   );
 }
 
+/**
+ * When a year-to-date percentage change is printed. Crossings come in bursts on calm
+ * days: by 21 January 2026 the running total was 933 and it was still 933 on 31 January,
+ * while by 14 January it had been 203. A percentage on those bases swings by hundreds in
+ * a week and says nothing about the year, so until the year is four weeks old, and the
+ * previous year's total to the same date is at least 1,000 people, pages give the two
+ * counts and no percentage. The thresholds are editorial, not statistical.
+ */
+export const SMALL_BOATS_PERCENT_RULE = { minDays: 28, minPriorArrivals: 1_000 } as const;
+
+/** 1 on 1 January, 365 or 366 on 31 December. */
+export function dayOfYear(iso: string): number {
+  return Math.round((Date.parse(`${iso}T00:00:00Z`) - Date.parse(`${iso.slice(0, 4)}-01-01T00:00:00Z`)) / 86_400_000) + 1;
+}
+
 /** Year-to-date small boat arrivals against the same point last year. */
 export function smallBoats(): SmallBoats {
   const data = smallBoatsData as typeof smallBoatsData & { yearToDate: { changePct: number | null } };
@@ -143,8 +167,17 @@ export function smallBoats(): SmallBoats {
   const parsed = named ? new Date(`${named[1]} ${named[2]} ${named[3]} UTC`) : null;
   const published = parsed && !Number.isNaN(parsed.getTime()) ? parsed.toISOString().slice(0, 10) : data.coverageEnd;
   const cut = data.coverageEnd.slice(5);
+  const days = dayOfYear(data.coverageEnd);
+  const { changePct, priorYearArrivals } = data.yearToDate;
+  const quotable =
+    changePct !== null &&
+    days >= SMALL_BOATS_PERCENT_RULE.minDays &&
+    priorYearArrivals >= SMALL_BOATS_PERCENT_RULE.minPriorArrivals;
   return {
     asAt: data.coverageEnd,
+    days,
+    complete: cut === "12-31",
+    quotableChangePct: quotable ? changePct : null,
     published,
     year: data.yearToDate.year,
     arrivals: data.yearToDate.arrivals,
@@ -169,9 +202,14 @@ export interface RunningTotalPoint {
   prior: number;
 }
 
+/** Below this many days of the year the running total is read every day, not every seven. */
+export const SMALL_BOATS_DAILY_POINTS_BELOW_DAYS = 21;
+
 /**
  * Small boat arrivals added up from 1 January, in this year and the last, read every seven
- * days back from the latest day in the series, so the last point is that day. The prior
+ * days back from the latest day in the series, so the last point is that day. In the
+ * first three weeks of January that would be one or two points, so it is read every day
+ * instead. The prior
  * year is cut at the same month and day, by the rule the transform uses for the year to
  * date figure (scripts/transform/transform-small-boats.mjs), so the two final points are
  * exactly `arrivals` and `priorYearArrivals`; tests/small-boats.test.ts holds them equal.
@@ -180,7 +218,8 @@ export function smallBoatsRunningTotals(): RunningTotalPoint[] {
   const { yearToDate, coverageEnd } = smallBoatsData;
   const points: RunningTotalPoint[] = [];
   const end = new Date(`${coverageEnd}T00:00:00Z`);
-  for (let at = end; at.getUTCFullYear() === yearToDate.year; at = new Date(at.getTime() - 7 * 86_400_000)) {
+  const step = dayOfYear(coverageEnd) < SMALL_BOATS_DAILY_POINTS_BELOW_DAYS ? 1 : 7;
+  for (let at = end; at.getUTCFullYear() === yearToDate.year; at = new Date(at.getTime() - step * 86_400_000)) {
     const date = at.toISOString().slice(0, 10);
     points.unshift({
       date,
