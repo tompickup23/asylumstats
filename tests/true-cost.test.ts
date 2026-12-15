@@ -430,7 +430,7 @@ describe("the answer block and the correction notes", () => {
     expect(heading).toBeGreaterThan(body.indexOf("## Sources"));
     expect(body.indexOf("**£4,181 million.**")).toBeLessThan(heading);
     const corrections = parseCorrections(body);
-    expect(corrections.map((row) => row.date)).toEqual(["2026-12-13", "2026-12-13", "2026-10-24", "2026-10-12", "2026-10-12", "2026-09-27"]);
+    expect(corrections.map((row) => row.date)).toEqual(["2026-12-15", "2026-12-13", "2026-12-13", "2026-10-24", "2026-10-12", "2026-10-12", "2026-09-27"]);
     for (const lead of ["**Correction, ", "**Third edition, 13 August 2026.**"]) {
       expect(body.indexOf(lead)).toBeGreaterThan(heading);
     }
