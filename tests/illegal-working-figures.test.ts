@@ -8,12 +8,49 @@ import { join } from "node:path";
 import { FINDING_VIDEOS } from "../src/lib/finding-videos";
 import mart from "../src/data/live/illegal-working-penalties.json";
 import sites from "../data/canonical/ons_business/local-units-by-council.json";
-import { FIGURE_BASIS, OVERLAP_QUARTERS, RATE_FLOOR, illegalWorkingFigures, rateKey, ratePer10kSites } from "../src/lib/illegal-working-figures";
+import { BREAKDOWN_REGIONS, BREAKDOWN_YEAR, FIGURE_BASIS, OVERLAP_QUARTERS, RATE_FLOOR, breakdownPopulation, illegalWorkingFigures, rateKey, ratePer10kSites, visitsPer100k } from "../src/lib/illegal-working-figures";
+import { loadEnforcement } from "../src/lib/illegal-working";
+import localLatest from "../src/data/live/local-route-latest.json";
 import { PENALTY_DEBT_COLLECTED } from "../src/lib/official-figures";
 
 const set = illegalWorkingFigures();
 
 describe("illegal working figure record", () => {
+  it("draws visits and arrests by region, sector and year from the two notes, each with its own source", () => {
+    const enforcement = loadEnforcement();
+    const index = enforcement.regionYears.years.indexOf(BREAKDOWN_YEAR);
+    const ukRegional = enforcement.regionYears.visits.find((r) => r.level === "uk")!;
+    const ukSector = enforcement.sectorYears.visits.find((r) => r.level === "uk")!;
+    const sectorIndex = enforcement.sectorYears.years.indexOf(BREAKDOWN_YEAR);
+    expect(set.value("visitsRegionTotalLatest").value).toBe(ukRegional.values[index]);
+    expect(set.value("visitsSectorTotalLatest").value).toBe(ukSector.values[sectorIndex]);
+    expect(set.get("visitsRegionTotalLatest").source.title).not.toBe(set.get("visitsSectorTotalLatest").source.title);
+    // England's regions, Scotland, Wales and Northern Ireland: never England or the UK row.
+    const regions = set.series("visitsByRegionLatest").points;
+    expect(regions.map((p) => p.label)).not.toContain("England");
+    expect(regions.map((p) => p.label)).not.toContain("United Kingdom");
+    expect(regions.length).toBe(12);
+    const sectors = set.series("visitsBySectorLatest").points;
+    expect(sectors.map((p) => p.label)).not.toContain("All sectors");
+    // Years run from zero as published values, oldest first.
+    const years = set.series("visitsByYear").points.map((p) => Number(p.label));
+    expect(years).toEqual([...years].sort((a, b) => a - b));
+    expect(years.at(-1)).toBe(BREAKDOWN_YEAR);
+  });
+
+  it("derives visits per 100,000 residents from Reg_01 populations that equal the sum of their councils'", () => {
+    const areas = localLatest.areas as Array<{ regionName: string; countryName: string; population: number }>;
+    for (const region of BREAKDOWN_REGIONS) {
+      const councils = areas.filter((a) => a.regionName === region.name || a.countryName === region.name);
+      expect(councils.length, region.name).toBeGreaterThan(0);
+      expect(breakdownPopulation(region.name), region.name).toBe(councils.reduce((sum, a) => sum + a.population, 0));
+    }
+    const series = set.series("visitsPer100kByRegionLatest");
+    expect(FIGURE_BASIS.visitsPer100kByRegionLatest).toBe("derived");
+    expect(series.note).toMatch(/^Derived: /);
+    for (const point of series.points) expect(point.value).toBe(visitsPer100k(point.label));
+  });
+
   it("validates every record and names a basis for each non-rate key", () => {
     const keys = set.keys().filter((key) => !key.startsWith("rate."));
     expect(keys.sort()).toEqual(Object.keys(FIGURE_BASIS).sort());
