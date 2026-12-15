@@ -8,6 +8,7 @@ import { explainerPath, getExplainers } from "../lib/explainers";
 import { getLeagueTables, tablePath } from "../lib/league-tables";
 import { areaCostDateModified } from "../lib/area-cost-dataset";
 import { CITATIONS } from "../lib/citations";
+import { arrangeNews } from "../lib/research-sections";
 import {
   editorialDateTime, explainerDateTime, newestDateTime, routesReleaseDateTime, ukDateTime,
   OFFICIAL_RELEASE_TIME
@@ -98,9 +99,7 @@ export const GET: APIRoute = async () => {
 
   const newestFinding = newestDate(...findings.map((f) => f.data.updated ?? f.data.date));
   // /news/ lists the news pieces, so it changed when the newest of them did.
-  const newestNews = newestDate(
-    ...findings.filter((f) => f.data.content_type === "news").map((f) => f.data.updated ?? f.data.date)
-  );
+  const newestNews = newestDate(...arrangeNews(findings).map((f) => f.data.updated ?? f.data.date));
   if (newestNews && paths.includes("/news/")) lastmod.set("/news/", editorialDateTime(newestNews));
   // /findings/ lists the explainers under "Questions answered" as well as the findings.
   const findingsHubChanged = newestDateTime(newestFinding && editorialDateTime(newestFinding), newestExplainer);
