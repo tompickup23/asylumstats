@@ -150,6 +150,8 @@ export interface LeagueTable {
    * scheduled release is known for this table's source.
    */
   nextRelease?: string | null;
+  /** A section this table belongs to, linked from the table's related list. */
+  hub?: { href: string; label: string; text: string };
   /** The number of rows the ItemList in structured data names. */
   topCount: number;
   related: string[];

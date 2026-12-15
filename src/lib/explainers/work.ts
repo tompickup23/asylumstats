@@ -121,7 +121,7 @@ function canAsylumSeekersWork(): Explainer {
     ],
     relatedFindings: [],
     relatedExplainers: ["how-much-do-asylum-seekers-get-a-week", "do-refugees-work-in-the-uk", "how-many-asylum-seekers-are-waiting-for-a-decision", "illegal-working-fine"],
-    relatedPages: [{ href: "/explained/", label: "Every question we answer" }]
+    relatedPages: [{ href: "/illegal-working/", label: "Illegal working: what the Home Office publishes, and what it does not" }, { href: "/explained/", label: "Every question we answer" }]
   };
 }
 
@@ -254,9 +254,9 @@ function illegalWorkingArrests(): Explainer {
         answer: `From notes the Home Office publishes on GOV.UK under "Returns from the UK and enforcement activity". The half-year series and the regional and sector tables are from the note of ${published}; the calendar-year regional figures are from the note of ${formatLongDate(regionYears.source.published)}.`
       }
     ],
-    relatedFindings: [],
-    relatedExplainers: ["illegal-working-fine", "can-asylum-seekers-work", "how-many-asylum-seekers-are-deported-from-the-uk"],
-    relatedPages: [{ href: "/explained/", label: "Every question we answer" }]
+    relatedFindings: ["illegal-working-penalties-issued-and-collected", "illegal-working-penalties-2008-2026"],
+    relatedExplainers: ["illegal-working-fine", "how-many-asylum-seekers-are-deported-from-the-uk"],
+    relatedPages: [{ href: "/illegal-working/", label: "Illegal working: what the Home Office publishes, and what it does not" }, { href: "/explained/", label: "Every question we answer" }]
   };
 }
 
@@ -270,8 +270,8 @@ function illegalWorkingFine(): Explainer {
   const sumIssued = paired.rows.reduce((total, row) => total + row.issuedGrossGbpMillion, 0);
   const firstPaired = must(paired.rows[0], "first paired quarter");
   // "January to March 2025" and "July to September 2026" -> "January 2025 to September 2026".
-  const [firstMonth, , firstYear] = quarterLabel(firstPaired.quarter).split(" ");
-  const window = `${firstMonth} ${firstYear} to ${quarterLabel(lastPaired.quarter).split(" to ")[1]}`;
+  const firstWords = quarterLabel(firstPaired.quarter).split(" ");
+  const window = `${firstWords[0]} ${firstWords.at(-1)} to ${quarterLabel(lastPaired.quarter).split(" to ")[1]}`;
   const cp02 = penalties.source;
   const cp02Label = `Home Office, ${cp02.title}, table ${cp02.table}`;
   const inForce = formatLongDate(max.inForce);
@@ -291,7 +291,7 @@ function illegalWorkingFine(): Explainer {
     asAt: latest.periodEnd,
     asAtLabel: quarterLabel(latest.quarter),
     published: cp02.published,
-    nextUpdate: loadEnforcement().nextEdition ? { date: loadEnforcement().nextEdition!, label: "Home Office migration transparency data, next edition" } : undefined,
+    nextUpdate: loadEnforcement().nextEdition ? { date: loadEnforcement().nextEdition!, label: "Next edition, provisional date in the GOV.UK statistics announcement Migration transparency data, Q4 2026:" } : undefined,
     leadQuestions: [
       {
         question: "Is a civil penalty a criminal offence?",
@@ -352,7 +352,7 @@ function illegalWorkingFine(): Explainer {
     },
     basis: [
       `Penalties issued counts civil penalty notices served on employers in each quarter. The value is gross: the Home Office says it is subject to adjustment after objections and appeals, and may be cut by the faster payment option, which takes ${levels.fasterPaymentPct} per cent off a first penalty paid within ${levels.fasterPaymentDays} days.`,
-      `Debt collected is cash the Home Office received in each quarter, from a written answer of ${formatLongDate(PENALTY_DEBT_COLLECTED.published)}. It says payments "${PENALTY_DEBT_COLLECTED.quote}", and some employers pay by instalments over several years. The two figures are shown together and never divided into a rate.`,
+      `Debt collected is cash the Home Office received in each quarter, from a written answer of ${formatLongDate(PENALTY_DEBT_COLLECTED.published)}. It says "${PENALTY_DEBT_COLLECTED.quote}", and some employers pay by instalments over several years. The two figures are shown together and never divided into a rate.`,
       `Rules changed during the series. For breaches from ${inForce} the maximum rose from ${gbp(max.previous)} to ${gbp(max.value)} per worker and the first-breach starting point from ${gbp(levels.previousFirstBreach)} to ${gbp(levels.firstBreach)}. ${S48}`,
       `Not every penalised employer is named. The Home Office's quarterly list on GOV.UK names employers who have not paid, or are not paying regularly, ${NAMING_RULE.unpaidDays} days after their objection and appeal rights are used up, and employers served with a second or further penalty once those rights are used up. The list is part of the penalties counted here, not all of them.`,
       "The Home Office does not publish the immigration status of the workers behind these penalties."
@@ -367,9 +367,9 @@ function illegalWorkingFine(): Explainer {
         answer: `Some are. The Home Office lists employers who have not paid ${NAMING_RULE.unpaidDays} days after their appeal rights end, or who have had a second or further penalty, on GOV.UK each quarter. Its latest list covered ${NAMING_RULE.latestListPeriod}. This site does not reproduce the names.`
       }
     ],
-    relatedFindings: [],
-    relatedExplainers: ["illegal-working-arrests", "can-asylum-seekers-work"],
-    relatedPages: [{ href: "/explained/", label: "Every question we answer" }]
+    relatedFindings: ["illegal-working-penalties-issued-and-collected", "illegal-working-penalties-2008-2026"],
+    relatedExplainers: ["illegal-working-arrests"],
+    relatedPages: [{ href: "/illegal-working/", label: "Illegal working: what the Home Office publishes, and what it does not" }, { href: "/explained/", label: "Every question we answer" }]
   };
 }
 

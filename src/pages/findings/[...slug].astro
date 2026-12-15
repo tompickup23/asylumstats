@@ -9,6 +9,8 @@ import FindingBody from "../../components/FindingBody.astro";
 import RelatedFindings from "../../components/RelatedFindings.astro";
 import { getCollection } from "astro:content";
 import { buildAbsoluteUrl, breadcrumbListNode } from "../../lib/site";
+import { FINDING_VIDEOS, videoObjectNode } from "../../lib/finding-videos";
+import { SITE_URL } from "../../lib/site-identity";
 
 export async function getStaticPaths() {
   const findings = await getCollection("findings");
@@ -27,12 +29,16 @@ const ogImage = `/og/findings/${findingSlug}.png`;
 const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
 const crumbs = [{ label: "Findings", href: "/findings/" }, { label: finding.data.headline }];
 
-// Get related findings (same category)
+// Get related findings (same category). The illegal working pages relate only to one
+// another: their counts say nothing about asylum seekers, so asylum findings are not set
+// under them, nor they under asylum findings.
 const allFindings = await getCollection("findings");
+const isIllegalWorking = (id: string) => id.startsWith("illegal-working-");
 const relatedFindings = allFindings
   .filter(
     (f) =>
       f.data.category === finding.data.category &&
+      isIllegalWorking(f.id) === isIllegalWorking(finding.id) &&
       f.id !== finding.id &&
       !f.data.superseded_by
   )
@@ -53,6 +59,11 @@ if (supersededBy && !replacement) {
 const replacementHref = replacement
   ? `/findings/${replacement.id.replace(/\.md$/, "")}/`
   : undefined;
+
+const embedded = finding.data.video_embed ? FINDING_VIDEOS[finding.data.video_embed] : undefined;
+if (finding.data.video_embed && !embedded) {
+  throw new Error(`Finding "${findingSlug}" names video_embed "${finding.data.video_embed}", which src/lib/finding-videos.ts does not hold.`);
+}
 
 const verdictColor: Record<string, string> = {
   alert: "var(--warning)",
@@ -86,7 +97,7 @@ const verdictLabel: Record<string, string> = {
     "dateModified": editorialDateTime(finding.data.updated ?? finding.data.date),
     "author": { "@type": "Organization", "name": "asylumstats", "url": "https://asylumstats.co.uk" },
     "publisher": { "@type": "Organization", "name": "asylumstats", "url": "https://asylumstats.co.uk" }
-  }]}
+  }, ...(embedded ? [videoObjectNode(embedded, pageUrl, SITE_URL)] : [])]}
 >
   <Breadcrumbs items={crumbs} />
 

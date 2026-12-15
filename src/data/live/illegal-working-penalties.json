@@ -1,11 +1,11 @@
 {
   "generatedAt": "2026-12-14",
   "scope": "enforcement_context",
-  "measure": "Employers named by the Home Office in its illegal working civil penalty lists: distinct named penalties, not all penalties issued. An employer is named only if it has not paid 28 days after appeal rights end, or on a second or later penalty.",
+  "measure": "Penalties on the Home Office's illegal working civil penalty lists: distinct named penalties, not all penalties issued and not distinct employers (an employer named for two penalties counts twice). GOV.UK names an employer that has not paid, or is not making regular payments, 28 days after it has exhausted its objection and appeal rights, and any employer served with a second or later penalty once those rights are exhausted, whether or not it has paid.",
   "workerStatus": "The lists do not publish the immigration status of the workers. No count here says anything about asylum seekers.",
   "yearRule": "List year is the year the list's period starts: the list period, not the date of the work or of the penalty.",
   "placeRule": "Council is the local authority of the employer's postcode as the list prints it, from the ONS Postcode Directory. The Home Office notes penalties are issued by the region they were reported in, which may differ from the address.",
-  "notATrend": "List years are not a trend: the listing rules changed in January 2012 and October 2024, and the maximum penalty rose on 13 February 2024.",
+  "notATrend": "List years are not a trend: the rule on who is named dates from a publishing policy of January 2012 and earlier lists followed different rules, one national list replaced the six regional lists from October 2024, and the maximum penalty rose on 13 February 2024.",
   "source": {
     "publisher": "Home Office",
     "title": "Illegal working civil penalties for UK employers",
@@ -47,6 +47,7 @@
     "valueFromSep2009": 307194525.6,
     "placed": 13197,
     "placedValue": 305818775.6,
+    "punctuationIgnored": 1,
     "councilsWithAny": 359
   },
   "latestFourQuarters": {
@@ -156,9 +157,9 @@
       "note": "No entry in the page's change history names this quarter."
     },
     {
-      "period": "1 October 2024 onwards",
-      "status": "rule_change",
-      "note": "Regional lists replaced by one national list; \"Data for October 2024\" was published on 29 May 2026 as rows previously omitted."
+      "period": "Lists from April to June 2024 onwards",
+      "status": "national_list",
+      "note": "One national list replaced the six regional lists, first published on 31 October 2024; \"Data for October 2024\" was published on 29 May 2026 as rows previously omitted."
     }
   ],
   "national": [

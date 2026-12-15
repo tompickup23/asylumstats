@@ -69,7 +69,13 @@ const findings = defineCollection({
     sr_published: z.boolean().default(false),
     // Social
     video_url: z.string().optional(),
-    video_poster: z.string().optional()
+    video_poster: z.string().optional(),
+    /**
+     * A film embedded in the article, by its key in src/lib/finding-videos.ts. The page adds
+     * VideoObject structured data from that record; the player itself is placed by
+     * src/components/finding-inserts.ts.
+     */
+    video_embed: z.string().optional()
   })
 });
 

@@ -1,0 +1,66 @@
+---
+/**
+ * Named penalties by list year, as an Estate Kit ZeroBar (bars from zero, never a line: the
+ * list years are not a trend), with the rule changes and the missing lists stated beside it.
+ *
+ * How the kit treats a missing period: ZeroBar has no gap option and its figure record
+ * refuses a point without a finite value, so a year with no list cannot be drawn as an
+ * empty slot. The series therefore holds only list years that have lists; a year with none
+ * has no point and no bar, the category axis passes straight from the year before to the
+ * year after, and the note below names it. No year is filled with a zero or an estimate.
+ */
+import "../../styles/illegal-working.css";
+import ZeroBar from "../../vendor/estate-kit/src/components/ZeroBar.astro";
+import { illegalWorkingFigures } from "../../lib/illegal-working-figures";
+import { penaltyMart } from "../../lib/illegal-working-data";
+import { ILLEGAL_WORKING_MAXIMUM_PENALTY, NAMING_RULE } from "../../lib/official-figures";
+import { formatFindingDate } from "../../lib/finding-dates";
+
+const set = illegalWorkingFigures();
+const mart = penaltyMart();
+const years = set.series("namedByListYear").points.map((p) => Number(p.label));
+const missingYears: number[] = [];
+for (let y = years[0]; y <= years[years.length - 1]; y += 1) if (!years.includes(y)) missingYears.push(y);
+const gaps = mart.coverageGaps.filter((gap) => gap.status !== "national_list");
+const nationalList = mart.coverageGaps.find((gap) => gap.status === "national_list");
+const gbp = (v: number) => `£${v.toLocaleString("en-GB")}`;
+---
+<div class="iw-kit iw-year">
+  <div data-fact>
+  <ZeroBar
+    set={set}
+    figure="namedByListYear"
+    orientation="horizontal"
+    title="Illegal working penalties the Home Office named, by list year"
+    site="asylumstats"
+    titlePlacement="html"
+    sourcePlacement="html"
+    id="iw-year-twin"
+  />
+  </div>
+  <div class="iw-notes" role="note" aria-labelledby="iw-year-rules">
+    <h3 id="iw-year-rules">Why the years are not a trend</h3>
+    <ul>
+      <li>
+        Named, not all penalties: an employer is named only if it has not paid {NAMING_RULE.unpaidDays} days after its appeal rights
+        end, or for a second or later penalty. An employer named more than once is counted each time.
+      </li>
+      <li>The rule on who is named dates from a publishing policy of January 2012; the lists before it followed different rules.</li>
+      {nationalList && <li>{nationalList.period}: {nationalList.note}</li>}
+      <li>
+        {formatFindingDate(ILLEGAL_WORKING_MAXIMUM_PENALTY.inForce)}: the maximum penalty per worker rose from
+        {" "}{gbp(ILLEGAL_WORKING_MAXIMUM_PENALTY.previous)} to {gbp(ILLEGAL_WORKING_MAXIMUM_PENALTY.value)}, for breaches from that date.
+      </li>
+      <li>A list year is the year the list's period starts: not the date of the work, nor of the penalty.</li>
+    </ul>
+  </div>
+  <div class="iw-notes" role="note" aria-labelledby="iw-year-gaps">
+    <h3 id="iw-year-gaps">Missing lists, shown as gaps</h3>
+    <ul>
+      {missingYears.map((y) => (
+        <li><strong>{y}: no bar.</strong> No list period starts in {y}; the chart passes from {y - 1} to {y + 1}. Nothing is filled in.</li>
+      ))}
+      {gaps.map((gap) => <li><strong>{gap.period}.</strong> {gap.note}</li>)}
+    </ul>
+  </div>
+</div>

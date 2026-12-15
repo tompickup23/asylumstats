@@ -22,6 +22,9 @@ export interface SiteSearchEntry {
 }
 
 const STATIC_PAGE_ENTRIES: SiteSearchEntry[] = [
+  { href: "/illegal-working/", title: "Illegal working penalties", kind: "page", kicker: "Named penalties, by council",
+    description: "What the Home Office publishes on illegal working penalties, issued and collected, and what it does not, with the council map.",
+    priority: 100, searchText: "illegal working penalties fines employers civil penalty named penalties named lists right to work council map issued collected arrests" },
   { href: "/cost/", title: "Asylum costs by town", kind: "page", kicker: "Cost and burden share",
     description: "Priced subtotals, missing costs and relative burden across every local authority.",
     priority: 118, searchText: "asylum costs town burden share taxpayers priced subtotal hotel rates csv" },

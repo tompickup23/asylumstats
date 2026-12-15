@@ -1,19 +1,40 @@
 /**
- * Employers named by the Home Office for illegal working, by council (scope label
+ * Penalties on the Home Office's named illegal working lists, by council (scope label
  * enforcement_context). Built from the committed mart, so the period in the title and
  * every sentence move with each named list.
  *
- * What the table is not, and says so on the page: it counts employers named, not all
- * penalties issued; it says nothing about the workers, whose immigration status the lists
+ * What the table is not, and says so on the page: it counts named penalties (an employer
+ * penalised twice counts twice), not all penalties issued; it says nothing about the workers, whose immigration status the lists
  * do not publish; list years are not a trend; and the council is the employer's published
- * address. No rate column: the business-count denominator is not fetched.
+ * address. The rate column (named penalties in the last four lists per 10,000 business sites)
+ * is derived from two sources, both named, and given only for councils with at least
+ * RATE_FLOOR named penalties in those lists.
  */
 import { formatFindingDate } from "../finding-dates";
 import { commonAreaName, firstThatFits, DESCRIPTION_LIMIT_PX, DESCRIPTION_FONT_PX } from "../serp";
 import { OGL_V3 } from "../datasets";
 import { PENALTY_TABLE_SLUG, penaltiesForArea, penaltyMart, penaltyPeriod, penaltySourceLine } from "../illegal-working-data";
 import { areas, baseRow, byValueThenName, n, tableCsvPath } from "./shared";
-import type { LeagueColumn, LeagueSource, LeagueTable } from "./types";
+import type { ColumnSource, LeagueColumn, LeagueSource, LeagueTable } from "./types";
+import { RATE_FLOOR, businessSitesSource, ratePer10kSites } from "../illegal-working-figures";
+
+export const ILLEGAL_WORKING_HUB = "/illegal-working/";
+
+function businessSitesColumnSource(): ColumnSource {
+  const s = businessSitesSource;
+  return {
+    id: "ons-business-sites",
+    columns: ["rate"],
+    publisher: s.publisher,
+    title: s.title,
+    table: s.table,
+    url: s.url,
+    releasePage: s.landing,
+    published: s.published,
+    licence: s.licence,
+    line: `Business sites: ${s.publisher}, ${s.title}, ${s.table} (${s.tableTitle.charAt(0).toLowerCase()}${s.tableTitle.slice(1)}), local units at ${formatFindingDate(s.asAt)}, published ${formatFindingDate(s.published)}`
+  };
+}
 
 const pounds = (value: number) =>
   value >= 1_000_000 ? `£${(value / 1_000_000).toLocaleString("en-GB", { maximumFractionDigits: 1 })} million` : `£${n(Math.round(value))}`;
@@ -54,7 +75,7 @@ export function illegalWorkingPenaltiesByCouncil(): LeagueTable {
   const window = `${period.windowFrom} to ${period.windowTo}`;
   const cells = (code: string) => {
     const p = penaltiesForArea(code);
-    return { named: p.named, latest: p.latestFourQuarters.named, value: Math.round(p.value) };
+    return { named: p.named, latest: p.latestFourQuarters.named, rate: ratePer10kSites(code), value: Math.round(p.value) };
   };
   const sorted = [...list].sort(byValueThenName((a) => cells(a.areaCode).named));
   const [first, second, third] = sorted;
@@ -68,8 +89,8 @@ export function illegalWorkingPenaltiesByCouncil(): LeagueTable {
   const columns: LeagueColumn[] = [
     {
       key: "named",
-      label: `Employers named, ${period.from} to ${period.to}`,
-      counts: `Employers the Home Office named for illegal working in its lists from ${period.from} to ${period.to}, placed in the council by the postcode each list prints. Each named penalty counts once, so an employer named for two penalties counts twice.`,
+      label: `Named penalties, ${period.from} to ${period.to}`,
+      counts: `Penalties the Home Office named for illegal working in its lists from ${period.from} to ${period.to}, placed in the council by the postcode each list prints. Each named penalty counts once, so an employer named for two penalties counts twice.`,
       kind: "count",
       bar: true,
       basis: { basis: "derived", from: "the rows of every named list, repeat printings removed, placed through the ONS Postcode Directory" }
@@ -82,9 +103,18 @@ export function illegalWorkingPenaltiesByCouncil(): LeagueTable {
       basis: { basis: "derived", from: "the rows of those four lists" }
     },
     {
+      key: "rate",
+      label: "Per 10,000 business sites, last four lists",
+      counts: `Penalties named in the four lists covering ${window}, per 10,000 VAT and/or PAYE based business sites (ONS local units) in the council at ${formatFindingDate(businessSitesSource.asAt)}. Given only where at least ${RATE_FLOOR} penalties were named in those lists.`,
+      kind: "rate",
+      nullLabel: `Under ${RATE_FLOOR} named`,
+      secondary: true,
+      basis: { basis: "derived", from: `the last-four-lists column divided by ONS ${businessSitesSource.table} local units, times 10,000` }
+    },
+    {
       key: "value",
       label: "Value as published (£)",
-      counts: `The sum of the final penalty values the lists print for those employers, ${period.from} to ${period.to}. To the nearest pound. This is the value once appeal rights were exhausted, not money paid.`,
+      counts: `The sum of the final penalty values the lists print for those penalties, ${period.from} to ${period.to}. To the nearest pound. This is the value once appeal rights were exhausted, not money paid.`,
       kind: "count",
       secondary: true,
       basis: { basis: "derived", from: "the values the lists print, summed" }
@@ -93,40 +123,42 @@ export function illegalWorkingPenaltiesByCouncil(): LeagueTable {
 
   return {
     slug: PENALTY_TABLE_SLUG,
-    title: `Illegal working penalties by council: employers named, ${span}`,
+    title: `Named illegal working penalties by council, ${span}`,
     seoTitle: firstThatFits([
-      `Illegal working penalties by council: employers named, ${span}`,
+      `Named illegal working penalties by council, ${span}`,
       `Illegal working penalties by council (${span})`
     ]),
     seoDescription: firstThatFits(
       [
-        `Every UK council by employers the Home Office named for illegal working, ${period.from} to ${period.to}, and in the last four lists. Built from every named list, with the gaps stated.`,
-        `Every UK council by employers the Home Office named for illegal working, ${period.from} to ${period.to}. Built from every named list.`
+        `Every UK council by illegal working penalties the Home Office named, ${period.from} to ${period.to}, and in the last four lists. Built from every named list, with the gaps stated.`,
+        `Every UK council by illegal working penalties the Home Office named, ${period.from} to ${period.to}. Built from every named list.`
       ],
       DESCRIPTION_LIMIT_PX,
       DESCRIPTION_FONT_PX
     ),
     answer:
-      `The Home Office named ${n(placedTotal)} employers for illegal working in its lists from ${period.from} to ${period.to} whose published postcode places them in a UK council. ` +
+      `The Home Office named ${n(placedTotal)} illegal working penalties in its lists from ${period.from} to ${period.to} whose published postcode places them in a UK council; an employer penalised more than once is counted each time. ` +
       `${commonAreaName(first.areaName)} had the most, ${n(cells(first.areaCode).named)}, followed by ${commonAreaName(second.areaName)} (${n(cells(second.areaCode).named)}) and ${commonAreaName(third.areaName)} (${n(cells(third.areaCode).named)}). ` +
-      `In the four lists covering ${window}, ${n(mart.latestFourQuarters.placed)} named employers were placed in a council.`,
+      `In the four lists covering ${window}, ${n(mart.latestFourQuarters.placed)} named penalties were placed in a council.`,
     figure: n(placedTotal),
-    figureLabel: `Employers named for illegal working and placed in a council, ${period.from} to ${period.to}`,
-    summary: `All ${list.length} councils by employers the Home Office named for illegal working since ${period.fromYear}, and in the last four lists.`,
+    figureLabel: `Named illegal working penalties placed in a council, ${period.from} to ${period.to}`,
+    summary: `All ${list.length} councils by illegal working penalties the Home Office named since ${period.fromYear}, and in the last four lists.`,
     limits: [
-      "Employers named, not all penalties. The Home Office names an employer only if it has not paid 28 days after its appeal rights end, or when it receives a second or later penalty.",
+      "Named penalties, not all penalties. The Home Office names an employer only if it has not paid 28 days after its appeal rights end, or when it receives a second or later penalty.",
       "Nothing about the workers. The lists do not publish the immigration status of the people found working illegally.",
-      "Not a trend. The rules on who is named changed in January 2012 and October 2024, and the maximum penalty rose on 13 February 2024; some lists are missing.",
+      "Not a trend. The rule on who is named dates from a publishing policy of January 2012, and earlier lists followed different rules; one national list replaced the six regional lists from October 2024; the maximum penalty rose on 13 February 2024; and some lists are missing.",
       "The employer's address as published, which can differ from where the work was done."
     ],
     columns,
     rows: sorted.map((a) => baseRow(a, cells(a.areaCode))),
     defaultSort: { key: "named", direction: "descending" },
     source: penaltySource(),
+    columnSources: [businessSitesColumnSource()],
+    hub: { href: ILLEGAL_WORKING_HUB, label: "Illegal working: what is published and what is not", text: "the section's hub, with the national figures, the findings and the explainers" },
     counts: [
-      `Every list of employers the Home Office (and before it the UK Border Agency) published by name for an illegal working civil penalty, from ${period.from} to the list for ${latestName}${published ? `, published ${published}` : ""}. The Home Office overwrites its list each quarter; earlier lists were read from the UK Government Web Archive and the Internet Archive.`,
+      `Every list of illegal working civil penalties the Home Office (and before it the UK Border Agency) published by name, from ${period.from} to the list for ${latestName}${published ? `, published ${published}` : ""}. The Home Office overwrites its list each quarter; earlier lists were read from the UK Government Web Archive and the Internet Archive.`,
       "A penalty printed in more than one list counts once. Penalties the Home Office later removed from its page, some because they were cancelled, are left out.",
-      `Each penalty is placed in a council by the postcode the list prints, looked up in the ${mart.source.postcodeDirectory.title} (${mart.source.postcodeDirectory.publisher}, ${mart.source.postcodeDirectory.edition}). A postcode not in the directory is not corrected or guessed: ${n(unplacedSince)} of the ${n(mart.totals.namedFromSep2009)} named since ${period.from} could not be placed and are in no council's row.`,
+      `Each penalty is placed in a council by the postcode the list prints, looked up in the ${mart.source.postcodeDirectory.title} (${mart.source.postcodeDirectory.publisher}, ${mart.source.postcodeDirectory.edition}). A postcode is used as printed, ignoring stray punctuation (${n(mart.totals.punctuationIgnored)} ${mart.totals.punctuationIgnored === 1 ? "penalty" : "penalties"}); none is guessed or corrected. ${n(unplacedSince)} of the ${n(mart.totals.namedFromSep2009)} named since ${period.from} could not be placed and are in no council's row.`,
       `The year of a list is the period it covers, not when the work was found or the penalty imposed. One list covers 1 October 2019 to 31 December 2020, after a pause in publication; the four lists covering ${window} are the four quarterly national lists.`
     ],
     excludes: [
@@ -136,11 +168,12 @@ export function illegalWorkingPenaltiesByCouncil(): LeagueTable {
       "Names of employers, people or addresses. The current list, with names, is on GOV.UK."
     ],
     notes: [
-      "The table opens in order of employers named since 2009, most first. The order is not a rank and is not a rate: no count of businesses per council is used yet, so the counts are not adjusted for the size of each council's economy.",
+      "The table opens in order of named penalties since 2009, most first. The order is not a rank. The counts are not adjusted for the size of each council's economy; the rate column is, for the last four lists only.",
+      `The rate is given only where a council had at least ${RATE_FLOOR} penalties named in the last four lists: below that, one penalty moves it too far to read. It sets four lists of named penalties against a count of business sites in March, so it is a rough scale for comparing councils, not a measure of how much illegal working there is; ONS rounds each site count to the nearest 5.`,
       `The value column leaves out ${blankPlaced} named ${blankPlaced === 1 ? "penalty" : "penalties"} whose printed value cannot be read as one sum; they are counted in the first column.`,
       none.length === 0
-        ? "Every council has at least one named employer placed in it."
-        : `${none.join(" and ")} ${none.length === 1 ? "has" : "have"} no named employer placed in ${none.length === 1 ? "it" : "them"}, shown as 0.`,
+        ? "Every council has at least one named penalty placed in it."
+        : `${none.join(" and ")} ${none.length === 1 ? "has" : "have"} no named penalty placed in ${none.length === 1 ? "it" : "them"}, shown as 0.`,
       `Value as published sums to ${pounds(mart.totals.placedValue)} across the councils. It is the final value of each penalty, not what the Home Office collected.`
     ],
     nextRelease: null,

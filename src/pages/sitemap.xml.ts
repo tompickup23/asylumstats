@@ -8,6 +8,7 @@ import { explainerPath, getExplainers } from "../lib/explainers";
 import { getLeagueTables, tablePath } from "../lib/league-tables";
 import { areaCostDateModified } from "../lib/area-cost-dataset";
 import { CITATIONS } from "../lib/citations";
+import { hubChangedOn } from "../lib/illegal-working-figures";
 import {
   editorialDateTime, explainerDateTime, newestDateTime, routesReleaseDateTime, ukDateTime,
   OFFICIAL_RELEASE_TIME
@@ -71,6 +72,10 @@ export const GET: APIRoute = async () => {
       lastmod.set(tablePath(table.slug), ukDateTime(table.source.published, "00:00"));
     }
   }
+
+  // The illegal working hub shows figures from six sources; it changes when the newest of
+  // them was published.
+  lastmod.set("/illegal-working/", ukDateTime(hubChangedOn(), "00:00"));
 
   // /cost/ prices the Home Office count at published rates, so it changes when any of its
   // inputs is republished: the date its Dataset carries as dateModified.

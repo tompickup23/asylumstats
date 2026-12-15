@@ -1,9 +1,9 @@
 ---
 /**
- * Employers the Home Office named for illegal working in this council, from the committed
+ * Illegal working penalties the Home Office named in this council, from the committed
  * mart (scope label enforcement_context). Kept apart from the asylum figures on the page:
  * the lists do not publish the workers' immigration status, so the section says nothing
- * about asylum seekers, and every count is of employers named, not penalties issued.
+ * about asylum seekers, and every count is of named penalties, not penalties issued.
  */
 import { PENALTY_TABLE_SLUG, penaltiesForArea, penaltyPeriod, penaltySourceLine } from "../lib/illegal-working-data";
 import { tablePath } from "../lib/league-tables";
@@ -19,35 +19,35 @@ const { areaCode, place, headingLevel = 2 } = Astro.props;
 const p = penaltiesForArea(areaCode);
 const period = penaltyPeriod();
 const n = (value: number) => value.toLocaleString("en-GB");
-const employers = (count: number) => `${n(count)} ${count === 1 ? "employer" : "employers"}`;
+const penalties = (count: number) => `${n(count)} ${count === 1 ? "penalty" : "penalties"}`;
 const Heading = headingLevel === 2 ? "h2" : "h3";
 ---
 
 <section id="illegal-working" class="section section-anchor iw" aria-labelledby="iw-title">
-  <Heading id="iw-title">Employers named for illegal working in {place}</Heading>
+  <Heading id="iw-title">Named illegal working penalties in {place}</Heading>
   {p.named === 0 ? (
     <p class="lede">
-      The Home Office has named no employer for illegal working at an address in {place} in its lists from {period.from} to {period.to}.
+      The Home Office has named no illegal working penalty at an address in {place} in its lists from {period.from} to {period.to}.
     </p>
   ) : (
     <dl class="iw-figures">
       <div>
         <dt>{period.from} to {period.to}</dt>
-        <dd><strong>{employers(p.named)}</strong> named by the Home Office</dd>
+        <dd><strong>{penalties(p.named)}</strong> named by the Home Office</dd>
       </div>
       <div>
         <dt>Last four lists, {period.windowFrom} to {period.windowTo}</dt>
-        <dd><strong>{p.latestFourQuarters.named === 0 ? "None" : employers(p.latestFourQuarters.named)}</strong> named</dd>
+        <dd><strong>{p.latestFourQuarters.named === 0 ? "None" : penalties(p.latestFourQuarters.named)}</strong> named</dd>
       </div>
     </dl>
   )}
   <p class="tiny">
-    Employers named, not all penalties: the Home Office names an employer only if it has not paid 28 days after its appeal
-    rights end, or for a second or later penalty. The lists give the employer's address, which can differ from where the work was done, and do
+    Named penalties, not all penalties: the Home Office names an employer only if it has not paid 28 days after its appeal
+    rights end, or for a second or later penalty, and an employer named more than once is counted each time. The lists give the employer's address, which can differ from where the work was done, and do
     not publish the workers' immigration status. Some lists are missing, and the rules changed over time, so the years are not a trend.
   </p>
   <p class="tiny">Source: {penaltySourceLine()}.</p>
-  <p><a href={tablePath(PENALTY_TABLE_SLUG)}>Every council, with the gaps in the lists</a></p>
+  <p><a href={tablePath(PENALTY_TABLE_SLUG)}>Every council, with the gaps in the lists</a> · <a href="/illegal-working/">What the Home Office publishes on illegal working</a></p>
 </section>
 
 <style>

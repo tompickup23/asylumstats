@@ -43,6 +43,8 @@
     "fetch:enforcement": "node scripts/fetch/fetch-enforcement.mjs --write",
     "transform:enforcement": "node scripts/transform/transform-enforcement.mjs",
     "ingest:enforcement": "npm run fetch:enforcement && npm run transform:enforcement",
+    "fetch:businesssites": "node scripts/fetch/fetch-ons-business-sites.mjs",
+    "fetch:ladboundaries": "node scripts/fetch/fetch-lad-boundaries.mjs",
     "audit:housing": "uv run --no-project python -I scripts/audit/verify-housing-pressure.py",
     "audit:headlines": "uv run --no-project python -I scripts/audit/verify-headline-counts.py",
     "ingest:bordersecurity": "npm run fetch:bordersecurity && npm run transform:bordersecurity",

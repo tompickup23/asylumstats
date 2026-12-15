@@ -1,0 +1,42 @@
+---
+/**
+ * One Estate Kit StatTile from the illegal working figure record, with the figure's basis
+ * named under it (src/lib/illegal-working-figures.ts). The number and the source line come
+ * from the record; nothing here is typed.
+ */
+import "../../styles/illegal-working.css";
+import StatTile from "../../vendor/estate-kit/src/components/StatTile.astro";
+import { BASIS_LABEL, FIGURE_BASIS, illegalWorkingFigures } from "../../lib/illegal-working-figures";
+
+interface Props {
+  figure: string;
+  perspective?: string;
+  perspectiveWaived?: string;
+}
+
+const { figure, perspective, perspectiveWaived } = Astro.props;
+const basis = FIGURE_BASIS[figure];
+if (!basis) throw new Error(`IwStatTile: ${figure} has no basis in FIGURE_BASIS`);
+---
+<div class="iw-tile">
+  <StatTile set={illegalWorkingFigures()} figure={figure} perspective={perspective} perspectiveWaived={perspectiveWaived} site="asylumstats" />
+  <p class="iw-basis">Basis: {BASIS_LABEL[basis]}</p>
+</div>
+
+<style>
+  .iw-tile {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+  }
+  .iw-tile :global(.ek-stat) {
+    flex: 1;
+  }
+  .iw-tile :global(.ek-source) {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+</style>

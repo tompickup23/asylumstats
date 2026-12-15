@@ -157,6 +157,19 @@ jobs:
         continue-on-error: true
         run: npm run ingest:hospend
 
+      # Illegal working enforcement: table CP_02 (penalties issued), SC_01 (sponsor action) and
+      # the visits and arrests notes, all public GOV.UK files read through the Content API. The
+      # raw files are committed and hash-checked against their manifest by the transform, so
+      # they are added at the commit below. The council mart of named employers
+      # (ingest:penalties) is NOT run here: it reads a private store CI cannot see and is
+      # rebuilt by hand when a new named list is published (CLAUDE.md, Illegal working).
+      # Secondary like hospend: a failure must not cost the datasets already fetched.
+      # No GitHub event data is interpolated here.
+      - name: Fetch and transform illegal working enforcement
+        id: enforcement
+        continue-on-error: true
+        run: npm run ingest:enforcement
+
       # Regional partner pages, and the one ingest allowed to fail without taking the Home
       # Office data with it. On 17 August a single unreachable host, www.wsmp.wales, hung
       # for 133 seconds and then aborted the whole job, so tribunals, routes and money never
@@ -268,7 +281,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add src/data/live/ data/marts/ data/canonical/ data/raw/manifests/
+          git add src/data/live/ data/marts/ data/canonical/ data/raw/manifests/ data/raw/home_office_enforcement/
           git commit -m "data: refresh that failed the tests $(date -u +%Y-%m-%d)"
           git push origin "$branch"
           gh label create refresh-failed --color B60205 --description "Refreshed data failed the tests" --force
@@ -286,7 +299,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/data/live/ data/marts/ data/canonical/ data/raw/manifests/
+          git add src/data/live/ data/marts/ data/canonical/ data/raw/manifests/ data/raw/home_office_enforcement/
 
           # A refresh adds and updates. It does not delete.
           #
@@ -370,6 +383,7 @@ jobs:
           REGIONAL_REFUSED: ${{ steps.regional.outputs.refused }}
           HOTELS_OUTCOME: ${{ steps.hotels.outcome }}
           HOSPEND_OUTCOME: ${{ steps.hospend.outcome }}
+          ENFORCEMENT_OUTCOME: ${{ steps.enforcement.outcome }}
           ASYLUMFINANCE_OUTCOME: ${{ steps.asylumfinance.outcome }}
           TRIBUNALS_OUTCOME: ${{ steps.tribunals.outcome }}
           DATATESTS_OUTCOME: ${{ steps.datatests.outcome }}
@@ -390,6 +404,9 @@ jobs:
           fi
           if [ "$HOSPEND_OUTCOME" = "failure" ]; then
             skipped="$skipped home-office-spend"
+          fi
+          if [ "$ENFORCEMENT_OUTCOME" = "failure" ]; then
+            skipped="$skipped illegal-working-enforcement"
           fi
           if [ "$ASYLUMFINANCE_OUTCOME" = "failure" ]; then
             skipped="$skipped asylum-finance"
