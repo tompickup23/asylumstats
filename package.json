@@ -24,6 +24,8 @@
     "transform:comparisons": "node scripts/transform/transform-area-comparisons.mjs",
     "fetch:iod": "node scripts/fetch/fetch-iod.mjs",
     "transform:iod": "node scripts/transform/transform-iod.mjs",
+    "findings:comparisons": "node scripts/findings/comparison-findings.mjs",
+    "findings:comparisons:check": "node scripts/findings/comparison-findings.mjs --check",
     "ingest:iod": "npm run fetch:iod && npm run transform:iod && npm run transform:comparisons",
     "transform:penalties": "node scripts/transform/transform-illegal-working-penalties.mjs",
     "ingest:penalties": "npm run transform:penalties",

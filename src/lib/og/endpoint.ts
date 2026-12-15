@@ -210,7 +210,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
     {
       slug: "findings",
       title: "Findings, each one checked against source",
-      stat: findings.filter((f) => !f.data.superseded_by).length.toLocaleString(),
+      stat: findings.filter((f) => !f.data.superseded_by && !f.data.draft).length.toLocaleString(),
       statLabel: "Published findings and articles",
       verdict: "info"
     }
