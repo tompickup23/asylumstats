@@ -78,7 +78,13 @@ describe("small boats series", () => {
     } else {
       expect(Object.keys(data.completeCalendarYears)).not.toContain(String(data.yearToDate.year));
     }
-    expect(data.completeCalendarYears["2025"]).toBe(41_472);
+    // Not a pinned figure: the Home Office revises past years, so the 2025 total is
+    // checked against the mart's own daily rows for that year.
+    const dailyTotal2025 = data.daily
+      .filter((day) => day.date.startsWith("2025-"))
+      .reduce((total, day) => total + day.arrivals, 0);
+    expect(dailyTotal2025).toBeGreaterThan(0);
+    expect(data.completeCalendarYears["2025"]).toBe(dailyTotal2025);
   });
 
   it("takes the latest week from the weekly sheet, not the daily one", () => {
