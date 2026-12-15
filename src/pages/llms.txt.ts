@@ -54,6 +54,8 @@ function buildLlmsTxt(): string {
     link("Methodology", "/methodology/", "how each figure is read, and the rules that keep different measures apart."),
     link("Sources", "/sources/", "every publication the site reads, with its scope."),
     link("Corrections", "/corrections/", "every correction, dated."),
+    link("About", "/about/", "who runs the site, how figures are checked, licences and contact."),
+    link("News", "/news/", "dated pieces on new releases and announcements, newest first."),
     "",
     "## Data downloads",
     "",

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
-import { resolve, dirname } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -35,6 +35,12 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
  * became a tracked file. Excluding the test from its own scan would have been the wrong
  * fix: it would leave a file where an attribution could hide.
  *
+ * Since 14 Dec 2026 the allowlist is one file, src/lib/publisher.ts. It holds the name,
+ * the declaration and the sentence that joins them, and the footer, the About page and the
+ * Organization node read them from there, so no page can take the name without importing
+ * the declaration with it. The third test reads the built pages, because the source of
+ * the footer no longer spells the sentence out.
+ *
  * The GitHub account name is deliberately not covered here. It appears throughout the
  * data as the source of the Lancashire transparency files
  * (raw.githubusercontent.com/tompickup23/lancashire/...), removing it would break the
@@ -51,7 +57,7 @@ describe("publication attribution", () => {
    * Where naming the author is a considered, published disclosure rather than a leak.
    * Adding a path here is an editorial decision, not a way to silence a failure.
    */
-  const DISCLOSURE_FILES = new Set(["src/layouts/BaseLayout.astro"]);
+  const DISCLOSURE_FILES = new Set(["src/lib/publisher.ts"]);
 
   // Personal-name attribution, not the account handle. Built from parts so this file
   // does not itself contain the string it searches for. Both orders, because
@@ -121,8 +127,22 @@ describe("publication attribution", () => {
 
   it("states the interest on the page, not only in the source", () => {
     // BaseLayout wraps every page, so the declaration reaches the reader on all of them.
-    // Asserting it in the source alone would pass if the footer were made conditional.
+    // The footer renders the sentence from the publisher module; check that it does, and
+    // that the module still says what the footer has said since September.
+    const SENTENCE = /no party, council or candidate has any say over what appears here/i;
     const layout = readTracked("src/layouts/BaseLayout.astro")!;
-    expect(layout).toMatch(/no party, council or candidate has any say over what appears here/i);
+    expect(layout).toMatch(/import \{[^}]*PUBLISHER_DISCLOSURE[^}]*\} from "\.\.\/lib\/publisher"/);
+    expect(layout).toMatch(/\{PUBLISHER_DISCLOSURE\}/);
+    expect(readTracked("src/lib/publisher.ts")!).toMatch(SENTENCE);
+
+    // Asserting it in the source alone would pass if the footer were made conditional, so
+    // where a build exists, read the pages a reader gets.
+    const dist = join(ROOT, "dist");
+    if (!existsSync(join(dist, "index.html"))) return;
+    for (const page of ["index.html", "about/index.html", "findings/index.html"]) {
+      const html = readFileSync(join(dist, page), "utf8");
+      expect(html, `${page} lost the declaration`).toMatch(SENTENCE);
+      expect(INTEREST_PATTERN.test(html), `${page} names no party interest`).toBe(true);
+    }
   });
 });

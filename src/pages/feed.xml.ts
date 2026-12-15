@@ -41,7 +41,8 @@ export const GET: APIRoute = async () => {
       title: finding.data.headline,
       description: finding.data.summary,
       link: buildAbsoluteUrl(`/findings/${finding.id.replace(/\.md$/, "")}/`),
-      category: "Finding"
+      // News pieces are marked so a reader can filter them; everything else is a finding.
+      category: finding.data.content_type === "news" ? "News" : "Finding"
     })),
     ...releases.map((release) => ({
       date: release.date,

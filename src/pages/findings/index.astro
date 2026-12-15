@@ -26,7 +26,10 @@ const questions = getExplainers();
   </section>
 
   <section class="research-section shell" id="latest" aria-labelledby="latest-title">
-    <h2 id="latest-title" class="research-label">Latest</h2>
+    <div class="research-label-row">
+      <h2 id="latest-title" class="research-label"><a href="/news/" class="research-label-link">Latest</a></h2>
+      <a href="/news/" class="research-more">All news &rarr;</a>
+    </div>
     <div class="research-grid">
       {latest.map((item) => <FindingCard finding={item} />)}
     </div>
@@ -100,6 +103,13 @@ const questions = getExplainers();
     letter-spacing: 0.1em;
     color: var(--text-muted);
     margin: 0 0 1rem;
+  }
+  .research-label-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .research-label-link:hover {
+    color: var(--accent);
   }
   .research-more-links {
     display: flex;

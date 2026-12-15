@@ -245,6 +245,28 @@ a page. Components are in `src/components/illegal-working/`; findings place them
 `src/components/finding-inserts.ts` at `<span id>` anchors. ZeroBar cannot draw a gap: a year with
 no list has no point, and the notes beside the chart name it.
 
+### News and the About page (added 14 Dec 2026)
+
+- **What counts as news:** a dated piece on something that happened this week: a new
+  official release, an announcement, a scheme's first figures. Analysis that stays true
+  after the week is a finding or an explainer. News stays at `/findings/<slug>/`;
+  `/news/` lists it (`arrangeNews()` in `research-sections.ts`), `/news-sitemap.xml`
+  offers pieces first published in the last two days, the feed marks them `News`, and
+  each emits `NewsArticle` with a headline of at most 110 characters (`newsHeadline()` in
+  `src/lib/news.ts` falls back to `seo_title`). `tests/news.test.ts` requires a date, a
+  headline inside the limit and at least one link to `/explained/`, `/tables/`, a place
+  page or a finding.
+- **Release-day rule:** `npm run news:draft` writes a draft from the two held editions of
+  the council support table (`src/data/live/local-route-releases.json`) to
+  `data/drafts/news/`, which is gitignored and outside the collection, so nothing is
+  built from it. It refuses when the two editions are the same. A person checks every
+  figure against both source files, adds the context, and moves the file into
+  `src/content/findings/` by hand. It is not wired into `refresh-data.yml`.
+- **No name on news.** A news piece, like every finding, explainer, place page and OG
+  card, never carries the publisher's name: its author and publisher are the site.
+  The name lives in `src/lib/publisher.ts` with the declared interest, and only the
+  footer and `/about/` read it (`tests/anonymity.test.ts` allowlists that one file).
+
 ## Cross-repo integration
 
 **Consumed by another repo (10 Aug 2026):**

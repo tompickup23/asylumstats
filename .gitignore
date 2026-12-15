@@ -107,3 +107,6 @@ src/vendor/estate-kit/**/.DS_Store
 
 # ONS UK business workbook; the site reads the committed extract in data/canonical/ons_business/.
 data/raw/ons_business/*.xlsx
+
+# Release-day news drafts (scripts/news/draft-release-news.mjs). Never committed or built.
+data/drafts/
