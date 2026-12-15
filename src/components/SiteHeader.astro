@@ -11,6 +11,7 @@ const NAV_GROUPS: NavGroup[] = [
     label: "Explore",
     items: [
       { href: "/places/", label: "Places", desc: "Every UK local authority" },
+      { href: "/tables/", label: "League tables", desc: "Every council ranked, by measure" },
       { href: "/national/", label: "National", desc: "UK-wide totals" },
       { href: "/regional/", label: "Regional", desc: "9 English regions + nations" },
       // /councils is not linked here on purpose. It is noIndex research infrastructure
@@ -331,7 +332,9 @@ function isActiveGroup(group: NavGroup): boolean {
     z-index: 60;
     animation: megaFadeIn 180ms ease-out;
   }
-  .mega-group:last-of-type .mega-panel { left: auto; right: 0; }
+  /* The last two groups open leftwards. Left-aligned, the third group's panel ran past
+     the right edge of the window at 901, 1024 and 1280 wide. */
+  .mega-group:nth-last-of-type(-n + 2) .mega-panel { left: auto; right: 0; }
 
   @keyframes megaFadeIn {
     from { opacity: 0; transform: translateY(-4px); }

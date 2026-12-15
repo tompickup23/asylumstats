@@ -69,7 +69,7 @@ src/data/mock/      → editorial content  → overview.json (official KPIs), re
 | File | Purpose |
 |------|---------|
 | `KpiCard.astro` | Reusable KPI card with label, value, context, source link |
-| `SiteHeader.astro` | Navigation header (8 nav items) |
+| `SiteHeader.astro` | Navigation header: four groups built from `NAV_GROUPS`, which feeds both the desktop menu and the phone drawer |
 | `BaseLayout.astro` | Base HTML layout with fonts, prototype banner |
 
 ### Styles
