@@ -76,6 +76,19 @@ function setUp(root: HTMLElement) {
   });
   fold();
 
+  // A place page links to its council's row (#council-<code>). If that row is past the
+  // fold, open the list so the browser can land on it.
+  function showTarget() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id ? rows.find((row) => row.id === id) : undefined;
+    if (!target) return;
+    expanded = true;
+    fold();
+    target.scrollIntoView({ block: "center", behavior: "instant" });
+  }
+  window.addEventListener("hashchange", showTarget);
+  showTarget();
+
   function filter() {
     const query = (search?.value ?? "").trim().toLowerCase();
     const wanted = region?.value ?? "";

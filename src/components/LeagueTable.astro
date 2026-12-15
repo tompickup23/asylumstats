@@ -8,6 +8,7 @@
  */
 import type { ColumnSource, LeagueColumn, LeagueRow, LeagueSource } from "../lib/league-tables";
 import { formatCell, sourceLine } from "../lib/league-tables";
+import { councilRowId } from "../lib/league-tables/place-comparison";
 import "../styles/league-table.css";
 
 interface Props {
@@ -85,7 +86,7 @@ const textColumns = [
       </thead>
       <tbody>
         {rows.map((row) => (
-            <tr data-region={row.regionName} data-code={row.areaCode} data-search={`${row.displayName} ${row.areaName}`.toLowerCase()}>
+            <tr data-region={row.regionName} data-code={row.areaCode} data-search={`${row.displayName} ${row.areaName}`.toLowerCase()} id={councilRowId(row.areaCode)}>
               <th scope="row" class="lt-council"><a href={row.href}>{row.displayName}</a></th>
               {firstRank && (
                 <td class="lt-num lt-rank" data-label={firstRank.label} data-value={row.cells[firstRank.key] ?? ""}>

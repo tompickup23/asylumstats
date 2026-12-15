@@ -12,6 +12,7 @@ import EthnicityTimeline from "../../components/EthnicityTimeline.astro";
 import PageContents from "../../components/PageContents.astro";
 import TopQuestions from "../../components/TopQuestions.astro";
 import BenchmarkStrip from "../../components/BenchmarkStrip.astro";
+import PlaceComparison from "../../components/PlaceComparison.astro";
 import ProjectionChart from "../../components/ProjectionChart.astro";
 import ScenarioSelector from "../../components/ScenarioSelector.astro";
 import HousingPressure from "../../components/HousingPressure.astro";
@@ -292,6 +293,7 @@ if (placeDataset) placeDataset.distribution = placeCsvDistribution(placeSlug);
 const placeSections = [
   { id: "place-questions", label: "Questions" },
   { id: "cite", label: "Cite" },
+  { id: "place-comparison", label: "Comparison" },
   { id: "place-summary", label: "Cost" },
   { id: "housing-pressure", label: "Housing" },
   ...(areaTrend ? [{ id: "recent-trend", label: "Trend" }] : []),
@@ -387,6 +389,8 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
     year={sinceLastRelease.currentRelease.releaseDate.slice(0, 4)}
     csvPath={placeCsvPath(placeSlug)}
   />
+
+  <PlaceComparison area={area} place={placeName} />
 
   <!-- SUMMARY -->
   <section id="place-summary" class="section section-anchor">

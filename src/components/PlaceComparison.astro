@@ -1,0 +1,171 @@
+---
+/**
+ * The council's own row from two league tables: its share of the UK's people on asylum
+ * support beside its share of the population (and the ratio), and its IMD 2025 rank.
+ * Every value is read from the built table rows (src/lib/league-tables/place-comparison.ts),
+ * so this block and /tables/ print the same figures. The two halves sit side by side and
+ * nothing here compares them: the deprivation rank describes the council, not the people
+ * on support in it.
+ */
+import type { LocalRouteAreaSummary } from "../lib/route-data";
+import { POPULATION_FLOOR } from "../lib/league-tables";
+import { placeDeprivation, placeShareComparison, ratioWords } from "../lib/league-tables/place-comparison";
+import { ordinal } from "../lib/ordinal";
+
+interface Props {
+  area: LocalRouteAreaSummary;
+  place: string;
+}
+
+const { area, place } = Astro.props;
+const share = placeShareComparison(area.areaCode, area.population);
+const imd = placeDeprivation(area.areaCode, area.countryName);
+const words = share.ratioValue !== null ? ratioWords(share.ratioValue) : null;
+const floor = POPULATION_FLOOR.toLocaleString("en-GB");
+---
+
+<section id="place-comparison" class="section section-anchor place-comparison">
+  <div class="section-head">
+    <div>
+      <h2>How {place} compares</h2>
+      <p class="lede">The council's own row from two of the league tables, as at {share.asAt}.</p>
+    </div>
+  </div>
+  <div class="pc-grid">
+    <article class="panel panel-pad pc-card" data-pc="share" data-ratio={share.ratio ?? ""} data-position={share.position ?? ""}>
+      <h3 class="pc-title">Share of people on asylum support against share of population</h3>
+      <dl class="pc-figures">
+        <div><dt>Share of UK people on asylum support</dt><dd class:list={{ "pc-null": !share.supportShare }}>{share.supportShare ?? share.withheldLabel}</dd></div>
+        <div><dt>Share of UK population</dt><dd class:list={{ "pc-null": !share.populationShare }}>{share.populationShare ?? "Not in this edition"}</dd></div>
+        <div class="pc-main"><dt>Ratio, support share ÷ population share</dt><dd class:list={{ "pc-null": !share.ratio }}>{share.ratio ?? share.withheldLabel}</dd></div>
+      </dl>
+      {share.state === "published" && (
+        <p>
+          {words === "same"
+            ? `${place} had about the same share of the UK's people on asylum support as of its population. `
+            : `${place} had a ${words} share of the UK's people on asylum support than of its population. `}
+          {"A ratio of 1.00 means the same share of both; 2.00, twice the share of supported people as of residents; 0.50, half."}
+        </p>
+      )}
+      {share.state === "zero" && (
+        <p>Nobody in {place} was on Home Office asylum support on this date, so its share and its ratio are 0.00. It is one of {share.zeroCount} councils with nobody on support. A ratio of 1.00 would mean the same share of both.</p>
+      )}
+      {share.state === "withheld" && (
+        <p>The Home Office withheld {place}'s count in this edition, so the table gives it no share and no ratio. Its people are in the UK total but in no council's row.</p>
+      )}
+      {share.state === "missing" && <p>{place} is not in the Home Office table for this edition, so the table has no row for it.</p>}
+      {share.position !== null && (
+        <p class="pc-position">
+          In the table's order, largest ratio first: <strong>{share.tied ? "joint " : ""}{ordinal(share.position)}</strong> of the {share.positionOf} councils with anyone on support. The order is not a judgement of the council or of the people on support.
+        </p>
+      )}
+      {share.state === "published" && share.position === null && (
+        <p class="pc-position">The ratio rounds to 0.00, so the table's order cannot place it among the councils with a larger one.</p>
+      )}
+      {share.smallPopulation && share.state !== "missing" && (
+        <p class="tiny">{place} has fewer than {floor} residents. With so few, one family moves the ratio a long way.</p>
+      )}
+      <p class="pc-link"><a href={share.href}>{share.state === "missing" ? "See every council in the table" : `Find ${place} in the table of all ${share.councilCount} councils`}</a></p>
+    </article>
+
+    <article class="panel panel-pad pc-card" data-pc="deprivation" data-rank={imd.rank ?? ""}>
+      <h3 class="pc-title">Deprivation rank in England (IMD 2025)</h3>
+      {imd.state === "ranked" && (
+        <>
+          <dl class="pc-figures">
+            <div class="pc-main"><dt>Rank on average score, 1 = most deprived</dt><dd>{imd.rank} <span class="pc-of">of {imd.of}</span></dd></div>
+          </dl>
+          <p>
+            On the Index of Multiple Deprivation 2025, {place} is {ordinal(imd.rank!)} of the {imd.of} councils in England, where 1st is the most deprived.
+            It describes the council as a whole, not the people on asylum support in it.
+          </p>
+        </>
+      )}
+      {imd.state === "outside-england" && (
+        <p class="pc-note">The Index of Multiple Deprivation 2025 covers England only. No rank comparable with England's is published for councils in {imd.countryName}, so none is shown here.</p>
+      )}
+      {imd.state === "missing" && <p class="pc-note">No IMD 2025 rank is held for {place}.</p>}
+      <p class="pc-link"><a href={imd.href}>{imd.state === "ranked" ? `See ${place}'s rank beside its support count` : "See the table that carries the rank"}</a></p>
+    </article>
+  </div>
+  <div class="pc-sources tiny">
+    <p><strong>Shares and ratio:</strong> {share.sources.join(" ")} The shares and ratio are worked out from the published counts and populations; the table shows the working.</p>
+    <p><strong>Deprivation rank:</strong> {imd.source}</p>
+  </div>
+</section>
+
+<style>
+  .pc-grid {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 820px) {
+    .pc-grid {
+      grid-template-columns: 3fr 2fr;
+    }
+  }
+  .pc-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .pc-card p {
+    margin: 0;
+    line-height: 1.55;
+  }
+  .pc-title {
+    margin: 0;
+    font-size: 1.02rem;
+  }
+  .pc-figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+  }
+  .pc-figures div {
+    padding: 0.55rem 0.7rem;
+    border-radius: var(--radius-sm, 6px);
+    background: var(--accent-wash);
+  }
+  .pc-figures dt {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .pc-figures dd {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .pc-main dd {
+    color: var(--accent);
+  }
+  .pc-figures dd.pc-null {
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--text-faint);
+  }
+  .pc-of {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .pc-note {
+    color: var(--text-muted);
+  }
+  .pc-link {
+    margin-top: auto !important;
+    font-weight: 600;
+  }
+  .pc-sources {
+    margin-top: 0.8rem;
+    color: var(--text-muted);
+  }
+  .pc-sources p {
+    margin: 0.3rem 0 0;
+    max-width: 90ch;
+  }
+</style>
