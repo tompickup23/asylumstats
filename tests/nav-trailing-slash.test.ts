@@ -14,4 +14,11 @@ describe("main menu links", () => {
     expect(hrefs.length).toBeGreaterThan(0);
     expect(hrefs.filter((href) => href.startsWith("/") && !href.endsWith("/"))).toEqual([]);
   });
+
+  // The league tables hub was once reachable only from the footer.
+  it("include the league tables hub", () => {
+    const header = readFileSync(join(process.cwd(), "src/components/SiteHeader.astro"), "utf8");
+    const hrefs = [...header.matchAll(/href: "([^"]+)"/g)].map((m) => m[1]);
+    expect(hrefs).toContain("/tables/");
+  });
 });
