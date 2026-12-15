@@ -5,10 +5,12 @@ interface Term {
   term: string;
   slug: string;
   definition: string;
+  /** The GOV.UK page the definition was read from, for terms added from December 2026. */
+  source?: { label: string; url: string };
 }
 
 const terms: Term[] = [
-  { term: "Asylum seeker", slug: "asylum-seeker", definition: "A person who has applied for refugee status and is waiting for a decision. They have not been granted permission to stay. They cannot usually work: those still waiting after 12 months, through no fault of their own, may apply for permission, and are then restricted to jobs on the Immigration Salary List. The Home Office houses and supports them while their claim is processed." },
+  { term: "Asylum seeker", slug: "asylum-seeker", definition: "A person who has applied for refugee status and is waiting for a decision. They have not been granted permission to stay. They cannot usually work: those still waiting after 12 months, through no fault of their own, may apply for permission, and are then restricted to jobs on the Immigration Salary List, or, for applications made from 26 March 2026, to graduate-level jobs (see permission to work). The Home Office houses and supports them while their claim is processed." },
   { term: "Refugee", slug: "refugee", definition: "A person granted refugee status under the 1951 Refugee Convention. They have legal permission to stay in the UK, can work, and can access public services. Not every successful claim ends in refugee status: some are granted humanitarian protection instead, which is a different status. The terms 'asylum seeker' and 'refugee' are not interchangeable." },
   { term: "Migrant", slug: "migrant", definition: "Anyone who moves from one country to another. This includes students, workers, family members, and asylum seekers. It is not a legal status. Using 'migrant' and 'asylum seeker' interchangeably is inaccurate." },
   { term: "Dispersal accommodation", slug: "dispersal-accommodation", definition: "Housing provided by the Home Office to asylum seekers outside London and the South East. Typically flats or houses in areas with lower housing costs. Managed by private contractors (Serco, Mears, Clearsprings)." },
@@ -33,6 +35,11 @@ const terms: Term[] = [
   { term: "Prime provider", slug: "prime-provider", definition: "The main contractor responsible for asylum accommodation in a region. There are seven regional contracts, held by three companies: Clearsprings Ready Homes (South of England, Wales), Serco (Midlands and East, North West) and Mears (North East and Yorkshire, Scotland, Northern Ireland). They subcontract to local landlords and hotel operators." },
   { term: "UKVI", slug: "ukvi", definition: "UK Visas and Immigration. The Home Office division that processes asylum claims, visa applications, and immigration decisions." },
   { term: "NAO", slug: "nao", definition: "National Audit Office. The independent body that scrutinises public spending on behalf of Parliament. Their reports on asylum accommodation costs are a primary source for this site." },
+  { term: "Civil penalty (illegal working)", slug: "civil-penalty", definition: "A fine the Home Office can issue to an employer who employs someone without the right to work and did not carry out correct right to work checks. It is a civil sanction, not a criminal conviction, of up to £60,000 for each illegal worker since 13 February 2024 (it was £20,000). The employer gets a civil penalty notice and 28 days to respond, and may object or appeal. The Home Office may publish the employer's details; it names those who have not paid once appeal rights are exhausted and those given a second or later penalty. Employing someone the employer knew, or had reasonable cause to believe, had no right to work is a separate criminal offence.", source: { label: "GOV.UK, Penalties for employing illegal workers; Immigration (Employment of Adults Subject to Immigration Control) (Maximum Penalty) (Amendment) Order 2024 (SI 2024/82)", url: "https://www.gov.uk/penalties-for-employing-illegal-workers" } },
+  { term: "Right to work check", slug: "right-to-work-check", definition: "The check an employer must make, before employing someone, that they are allowed to do the work: online with a share code, by checking original documents with the person present, or through an identity service provider. An employer who made a correct check does not have to pay a civil penalty if the worker turns out not to have the right to work.", source: { label: "GOV.UK, Checking a job applicant's right to work", url: "https://www.gov.uk/check-job-applicant-right-to-work" } },
+  { term: "Permission to work (asylum seekers)", slug: "permission-to-work", definition: "People who claim asylum are not normally allowed to work while their claim is considered. The Home Office may grant permission to work when a claim has been outstanding for more than 12 months through no fault of the person. Those who applied on or before 26 March 2026 are restricted to jobs on the Immigration Salary List; those who applied from that date, to jobs on the Appendix Skilled Occupations at RQF level 6 or above (graduate level). Permission ends if the claim is refused and appeal rights are exhausted. Volunteering is allowed at any stage.", source: { label: "Home Office, Permission to work and volunteering for asylum seekers, version 18.0, 26 March 2026", url: "https://www.gov.uk/government/publications/handling-applications-for-permission-to-take-employment-instruction" } },
+  { term: "Closure notice (illegal working)", slug: "closure-notice", definition: "A notice an immigration officer can serve to shut business premises where an employer is employing illegal workers and has been penalised or prosecuted for it before. It lasts up to 24 hours, or up to 48 hours if issued by an immigration inspector or above, and the Home Office must then apply to a court for a compliance order, which can set conditions on the business. The power dates from 1 December 2016, under the Immigration Act 2016.", source: { label: "Home Office, Illegal working closure notices and compliance orders: guidance for frontline professionals", url: "https://www.gov.uk/government/publications/illegal-working-closure-notice-and-compliance-orders" } },
+  { term: "Sponsor licence", slug: "sponsor-licence", definition: "The licence an employer usually needs from UK Visas and Immigration to employ someone from outside the UK on a work visa. A licensed employer issues certificates of sponsorship for suitable jobs and must keep to the sponsor duties; the licence can be suspended or revoked if it does not.", source: { label: "GOV.UK, UK visa sponsorship for employers", url: "https://www.gov.uk/uk-visa-sponsorship-employers" } },
   { term: "Home Office", slug: "home-office", definition: "The government department responsible for immigration, asylum, policing, and national security. Makes all decisions on asylum claims and manages the asylum support system through contractors." }
 ];
 ---
@@ -52,6 +59,7 @@ const terms: Term[] = [
         <div class="glossary-entry" id={t.slug}>
           <h2 class="glossary-term-title">{t.term}</h2>
           <p class="glossary-definition">{t.definition}</p>
+          {t.source && <p class="glossary-source">Source: <a href={t.source.url}>{t.source.label}</a></p>}
         </div>
       ))}
     </div>
@@ -98,6 +106,14 @@ const terms: Term[] = [
     font-weight: 600;
     color: var(--accent);
     margin: 0 0 0.35rem;
+  }
+  .glossary-source {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 0.4rem 0 0;
+  }
+  .glossary-source a {
+    color: var(--accent);
   }
   .glossary-definition {
     font-size: 0.92rem;

@@ -16,7 +16,7 @@ interface Props {
 
 const { table, canonicalUrl } = Astro.props;
 const notes = rankNotes(table);
-const next = nextReleaseLine();
+const next = nextReleaseLine(undefined, table);
 const { source } = table;
 // A table with no rank column gets a heading that does not promise ranks.
 const ranked = table.columns.some((c) => c.kind === "rank");
@@ -56,12 +56,19 @@ const unpublished = table.columns.some((c) => !c.nullLabel && table.rows.some((r
   )}
 
   <h2>Source and edition</h2>
+  {source.line ? (
+    <p>
+      {source.line}. Crown copyright, reused under the Open Government Licence v3.0.
+      {" "}<a href={source.url}>{source.urlLabel ?? "The Home Office file"}</a>.
+    </p>
+  ) : (
   <p>
     {source.publisher}, <a href={source.releasePage}>{source.title}</a>, table {source.table}, as at
     {" "}{formatFindingDate(source.asAt)}{source.published ? `, published ${formatFindingDate(source.published)}` : ""}.
     Crown copyright, reused under the Open Government Licence v3.0.
     {" "}<a href={source.url}>The Home Office file</a>.
   </p>
+  )}
   {(table.columnSources ?? []).map((extra) => (
     <p>
       {table.columns.filter((c) => extra.columns.includes(c.key)).map((c) => c.label).join(" and ")}:{" "}

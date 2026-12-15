@@ -58,6 +58,7 @@ import { citeSource, placeAnswerSentence, placeChangeSentence } from "../../lib/
 import { placeCsvDistribution, placeCsvPath } from "../../lib/datasets";
 import PlaceQuestions from "../../components/PlaceQuestions.astro";
 import PlaceCite from "../../components/PlaceCite.astro";
+import IllegalWorkingRow from "../../components/IllegalWorkingRow.astro";
 import { figureAttrs } from "../../lib/figure-manifest";
 const localRouteLatest = loadLocalRouteLatest();
 const freshness = placeFreshness(ukRoutesManifest, localRouteLatest.snapshotDate, await loadPlaceAnnouncement(ukRoutesManifest));
@@ -299,6 +300,7 @@ const placeSections = [
   ...(socioData?.economicActivity ? [{ id: "tabpanel-economy", label: "Economy" }] : []),
   ...((sendProfile || ascProfile) ? [{ id: "tabpanel-services", label: "Services" }] : []),
   { id: "tabpanel-benchmarks", label: "Benchmarks" },
+  { id: "illegal-working", label: "Illegal working" },
   { id: "national-picture", label: "National" },
   ...(primaryMP ? [{ id: "local-mp", label: "MP" }] : [])
 ];
@@ -1059,6 +1061,8 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
 
     </div><!-- end tabpanel-benchmarks -->
   </div><!-- end place-tabs -->
+
+  <IllegalWorkingRow areaCode={area.areaCode} place={placeName} />
 
   {/*
     The MP sits at the foot of the page in a section of its own, with no figure in it.

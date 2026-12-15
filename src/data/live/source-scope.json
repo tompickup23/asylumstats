@@ -187,5 +187,14 @@
     "publiclyIncluded": "no",
     "use": "Held back unless an individual notice can be shown to be tied to asylum accommodation or a specific refugee or humanitarian route.",
     "sourceUrl": "https://www.contractsfinder.service.gov.uk/"
+  },
+  {
+    "name": "Illegal working civil penalties for UK employers (named lists, 2008 to 2026)",
+    "type": "official national",
+    "coverage": "Employer postcode, placed in a council through the ONS Postcode Directory",
+    "scope": "enforcement_context",
+    "publiclyIncluded": "yes",
+    "use": "Counts of employers named by the Home Office for illegal working, by council and list year. Named employers only, not all penalties; the workers' immigration status is not published, so no count is tied to asylum seekers.",
+    "sourceUrl": "https://www.gov.uk/government/publications/illegal-working-penalties-uk-report"
   }
 ]
