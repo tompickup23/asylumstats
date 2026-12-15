@@ -5,6 +5,7 @@ import { HOME_OFFICE_LOCAL_AUTHORITY_SOURCE, LOCAL_AUTHORITY_DATASET_ID, OGL_V3,
 import { ROUTES_RELEASE_DATE } from "./data-releases";
 import { SITE_NAME, SITE_URL, buildPlacePath, slugifyAreaName } from "./site-identity";
 import { citationSubjectOf } from "./citations";
+import { PUBLISHER_ABOUT_PATH, PUBLISHER_ID, PUBLISHER_NAME } from "./publisher";
 
 export { SITE_NAME, SITE_URL, buildPlacePath, slugifyAreaName };
 export const DEFAULT_DESCRIPTION =
@@ -26,6 +27,11 @@ export const SOCIAL_PROFILES = {
 
 export type StructuredDataNode = Record<string, unknown>;
 
+export const CONTACT_EMAIL = "info@asylumstats.co.uk";
+
+/** The page that sets out who runs the site and how it works; articles point at it. */
+export const ABOUT_URL = `${SITE_URL}/about/`;
+
 /**
  * The homepage Organization node. alternateName holds the spellings other publications
  * use for the site ("Asylumstats" in the Daily Express), so a search engine joins those
@@ -35,7 +41,10 @@ export type StructuredDataNode = Record<string, unknown>;
 export function organizationNode(siteOrigin: URL | string = SITE_URL): StructuredDataNode {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    // NewsMediaOrganization, a subtype of Organization, because correctionsPolicy and
+    // ownershipFundingInfo are declared on it; on a plain Organization a validator flags
+    // correctionsPolicy as unknown. Google reads the logo and sameAs on the subtype alike.
+    "@type": "NewsMediaOrganization",
     "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
     alternateName: ["Asylumstats", "Asylum Stats", "asylumstats.co.uk"],
@@ -50,8 +59,37 @@ export function organizationNode(siteOrigin: URL | string = SITE_URL): Structure
       height: 180
     },
     sameAs: Object.values(SOCIAL_PROFILES),
-    subjectOf: citationSubjectOf(SITE_URL)
+    subjectOf: citationSubjectOf(SITE_URL),
+    // A reference, not a second copy: the name comes from src/lib/publisher.ts, the one
+    // file allowed to hold it, and the Person node there carries the declared interest.
+    founder: { "@type": "Person", "@id": PUBLISHER_ID, name: PUBLISHER_NAME },
+    publishingPrinciples: `${SITE_URL}/methodology/`,
+    correctionsPolicy: `${SITE_URL}/corrections/`,
+    ownershipFundingInfo: `${SITE_URL}${PUBLISHER_ABOUT_PATH}`,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "editorial",
+      email: CONTACT_EMAIL,
+      url: `${SITE_URL}/about/#contact`
+    }
   };
+}
+
+/**
+ * Author and publisher for the Article and NewsArticle JSON-LD on findings and explainers.
+ * The site, never a person: a named individual and a headline statistic do not share an
+ * asset, so the publisher's name stays on /about/ and in the footer. publishingPrinciples
+ * points each article at the About page, which says who runs the site and how.
+ */
+export function articleAttribution(siteOrigin: URL | string = SITE_URL): StructuredDataNode {
+  const organization = {
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: { "@type": "ImageObject", url: new URL("/apple-touch-icon.png", siteOrigin).toString(), width: 180, height: 180 }
+  };
+  return { author: organization, publisher: organization, publishingPrinciples: ABOUT_URL };
 }
 
 export interface ReleaseEntry {
@@ -75,16 +113,19 @@ const INDEXABLE_STATIC_PATHS = [
   "/spending/",
   "/cost/",
   "/what-the-home-office-publishes/",
+  "/illegal-working/",
   "/entities/",
   "/compare/",
   "/routes/",
   "/findings/",
+  "/news/",
   "/releases/",
   "/corrections/",
   "/cited-by/",
   "/sources/",
   "/methodology/",
-  "/glossary/"
+  "/glossary/",
+  "/about/"
 ] as const;
 
 /**

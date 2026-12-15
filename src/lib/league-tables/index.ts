@@ -7,6 +7,7 @@
 import { asylumHotelsByCouncil, asylumSeekersByCouncil } from "./support";
 import { councilsWithNoAsylumSeekers, schemesByCouncil } from "./schemes";
 import { asylumSupportShareByCouncil } from "./fair-share";
+import { illegalWorkingPenaltiesByCouncil } from "./illegal-working";
 import type { LeagueTable } from "./types";
 
 export type { LeagueColumn, LeagueRow, LeagueSource, LeagueTable, CellValue, RateRank, ColumnSource, ColumnBasis } from "./types";
@@ -17,7 +18,8 @@ let cache: LeagueTable[] | null = null;
 
 export function getLeagueTables(): LeagueTable[] {
   cache ??= [
-    asylumSeekersByCouncil(), asylumHotelsByCouncil(), asylumSupportShareByCouncil(), schemesByCouncil(), councilsWithNoAsylumSeekers()
+    asylumSeekersByCouncil(), asylumHotelsByCouncil(), asylumSupportShareByCouncil(), schemesByCouncil(), councilsWithNoAsylumSeekers(),
+    illegalWorkingPenaltiesByCouncil()
   ];
   return cache;
 }

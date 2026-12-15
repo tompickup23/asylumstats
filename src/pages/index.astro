@@ -10,7 +10,8 @@ import { formatRatePer10k } from "../lib/rate-format";
 import { loadMoneyLedger } from "../lib/money-data";
 import { getSignificantDemographicShifts, getEthnicProjection, areasBelowFiftyBy, nationalWhiteBritishShare, distinctAreaCodes, countAreasAbove } from "../lib/ethnic-projections";
 import { getLikeForLikeQuarter, getYearEndingComparison } from "../lib/route-analytics";
-import { initialGrantRate, smallBoats, formatLongDate } from "../lib/headline-figures";
+import { initialGrantRate, smallBoats } from "../lib/headline-figures";
+import { smallBoatsCardContext as smallBoatsCardContextLead } from "../lib/small-boats-copy";
 import { getPublicPlaceAreas, slugifyAreaName, SITE_URL } from "../lib/site";
 import { getCollection } from "astro:content";
 import { findingDisplayDate, findingIsRevised, formatFindingDate } from "../lib/finding-dates";
@@ -135,7 +136,6 @@ const smallBoatSharePct = irregularEntryTotal > 0 ? (smallBoatArrivals / irregul
 // Presenting both without saying which is which is how the family reunion figures came
 // to read as a contradiction when both were correct.
 const sbYtd = smallBoats();
-const sbAsAt = formatLongDate(sbYtd.asAt);
 
 // One card, two measures, each labelled. The weekly series leads because it is the
 // figure a reader arrives for; the year-ending total follows because it is the official
@@ -143,10 +143,7 @@ const sbAsAt = formatLongDate(sbYtd.asAt);
 // dropped: they read as a contradiction, and seven cards orphan a row in a three-column
 // grid, which is what the desktop layout test caught.
 const smallBoatsCardContext = [
-  `1 January to ${sbAsAt}, against ${fmtInt(sbYtd.priorYearArrivals)} at the same point in ${sbYtd.priorYear}`,
-  sbYtd.changePct !== null
-    ? `, a ${sbYtd.changePct < 0 ? "fall" : "rise"} of ${Math.abs(sbYtd.changePct).toFixed(0)}%.`
-    : ".",
+  smallBoatsCardContextLead(sbYtd),
   ` Home Office weekly series, updated Fridays. The year ending ${smallBoatPeriod.replace(/^Year ending /, "")} total was ${fmtInt(smallBoatArrivals)}`,
   smallBoatSharePct !== null ? `, ${smallBoatSharePct.toFixed(0)}% of detected irregular entry.` : "."
 ].join("");
@@ -389,7 +386,7 @@ const heroStats = [
 
   <!-- ═══ TOP FINDINGS ═══ -->
   <section class="findings-strip shell">
-    <h2 class="strip-title">Latest</h2>
+    <h2 class="strip-title"><a href="/news/" class="strip-title-link">Latest <span aria-hidden="true">&rarr;</span></a></h2>
     <div class="findings-row">
       {topFindings.map((finding) => (
         <a href={`/findings/${finding.id.replace(/\.md$/, "")}/`} class="finding-strip-card">
@@ -1296,6 +1293,14 @@ const heroStats = [
     color: var(--text);
     margin: 0 0 1rem;
     letter-spacing: -0.02em;
+  }
+  .strip-title-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .strip-title-link:hover {
+    color: var(--accent);
+    text-decoration: underline;
   }
   .findings-row {
     display: grid;

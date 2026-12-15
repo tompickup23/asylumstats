@@ -8,7 +8,11 @@ import TrueCostAnswer from "../../components/TrueCostAnswer.astro";
 import FindingBody from "../../components/FindingBody.astro";
 import RelatedFindings from "../../components/RelatedFindings.astro";
 import { getCollection } from "astro:content";
-import { buildAbsoluteUrl, breadcrumbListNode } from "../../lib/site";
+import { articleAttribution, buildAbsoluteUrl, breadcrumbListNode } from "../../lib/site";
+import { FINDING_VIDEOS, videoObjectNode } from "../../lib/finding-videos";
+import { SITE_URL } from "../../lib/site-identity";
+import { newsHeadline } from "../../lib/news";
+import { isDraft } from "../../lib/research-sections";
 
 export async function getStaticPaths() {
   const findings = await getCollection("findings");
@@ -26,15 +30,23 @@ const findingSlug = finding.id.replace(/\.md$/, "");
 const ogImage = `/og/findings/${findingSlug}.png`;
 const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
 const crumbs = [{ label: "Findings", href: "/findings/" }, { label: finding.data.headline }];
+// News pieces are NewsArticle, whose headline Google caps at 110 characters; see src/lib/news.ts.
+// A draft is not published news, so it declares a plain Article until the flag comes off.
+const isNews = finding.data.content_type === "news" && !isDraft(finding.data);
 
-// Get related findings (same category)
+// Get related findings (same category). The illegal working pages relate only to one
+// another: their counts say nothing about asylum seekers, so asylum findings are not set
+// under them, nor they under asylum findings.
 const allFindings = await getCollection("findings");
+const isIllegalWorking = (id: string) => id.startsWith("illegal-working-");
 const relatedFindings = allFindings
   .filter(
     (f) =>
       f.data.category === finding.data.category &&
+      isIllegalWorking(f.id) === isIllegalWorking(finding.id) &&
       f.id !== finding.id &&
-      !f.data.superseded_by
+      !f.data.superseded_by &&
+      !f.data.draft
   )
   .slice(0, 3);
 
@@ -53,6 +65,11 @@ if (supersededBy && !replacement) {
 const replacementHref = replacement
   ? `/findings/${replacement.id.replace(/\.md$/, "")}/`
   : undefined;
+
+const embedded = finding.data.video_embed ? FINDING_VIDEOS[finding.data.video_embed] : undefined;
+if (finding.data.video_embed && !embedded) {
+  throw new Error(`Finding "${findingSlug}" names video_embed "${finding.data.video_embed}", which src/lib/finding-videos.ts does not hold.`);
+}
 
 const verdictColor: Record<string, string> = {
   alert: "var(--warning)",
@@ -74,19 +91,18 @@ const verdictLabel: Record<string, string> = {
   description={finding.data.seo_description ?? finding.data.summary}
   image={ogImage}
   canonicalOverride={replacementHref}
-  noIndex={finding.data.withdrawn}
+  noIndex={finding.data.withdrawn || finding.data.draft}
   structuredData={[breadcrumbListNode(crumbs, pageUrl), {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": finding.data.headline,
+    "@type": isNews ? "NewsArticle" : "Article",
+    "headline": isNews ? newsHeadline(finding.data, findingSlug) : finding.data.headline,
     "description": finding.data.summary,
     "url": pageUrl,
     "image": `https://asylumstats.co.uk${ogImage}`,
     "datePublished": editorialDateTime(finding.data.date),
     "dateModified": editorialDateTime(finding.data.updated ?? finding.data.date),
-    "author": { "@type": "Organization", "name": "asylumstats", "url": "https://asylumstats.co.uk" },
-    "publisher": { "@type": "Organization", "name": "asylumstats", "url": "https://asylumstats.co.uk" }
-  }]}
+    ...articleAttribution()
+  }, ...(embedded ? [videoObjectNode(embedded, pageUrl, SITE_URL)] : [])]}
 >
   <Breadcrumbs items={crumbs} />
 
@@ -97,6 +113,12 @@ const verdictLabel: Record<string, string> = {
         an earlier data release. The current version, on the latest figures, is
         <a href={replacementHref}>{replacement.data.headline}</a>. This page is kept so
         existing links to it still work.
+      </aside>
+    )}
+    {finding.data.draft && (
+      <aside class="superseded-note">
+        <strong>Draft.</strong> This finding has not yet been fact-checked for publication.
+        It is not listed on the site and is not offered to search engines.
       </aside>
     )}
 

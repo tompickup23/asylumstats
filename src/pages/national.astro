@@ -17,7 +17,7 @@ import { buildNationalDataset } from "../lib/datasets";
 const routeDashboard = loadRouteDashboard();
 const moneyLedger = loadMoneyLedger();
 const findings = (await getCollection("findings"))
-  .filter((f) => !f.data.superseded_by)
+  .filter((f) => !f.data.superseded_by && !f.data.draft)
   .sort(
   (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
 );

@@ -7,6 +7,9 @@
  * year-to-date comparison possible, and the weekly one carries preventions, which the
  * daily sheet does not.
  *
+ * The arithmetic (year to date, complete years) is in scripts/lib/small-boats-mart.mjs,
+ * so the change of year can be rehearsed on synthetic days in the tests.
+ *
  * Every period label is derived from the data and the code throws rather than defaults
  * if it cannot be. That is the guard PR #26 established after three hardcoded labels
  * shipped figures a quarter stale, and it matters more here than anywhere else on the
@@ -19,6 +22,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import xlsx from "../lib/xlsx.mjs";
+import { buildSmallBoatsMart } from "../lib/small-boats-mart.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const RAW_DIR = resolve(ROOT, "data/raw/small_boats");
@@ -100,70 +104,10 @@ for (const row of sheetRows("SB_02")) {
 }
 if (!weekly.length) throw new Error("No weekly rows parsed from SB_02");
 
-daily.sort((a, b) => a.date.localeCompare(b.date));
-weekly.sort((a, b) => a.weekEnding.localeCompare(b.weekEnding));
-
-const latestDaily = daily[daily.length - 1];
-const latestWeek = weekly[weekly.length - 1];
-const latestDate = new Date(`${latestDaily.date}T00:00:00Z`);
-const latestYear = latestDate.getUTCFullYear();
-
-/**
- * Year to date, cut at the same month and day in each year.
- *
- * Comparing a part-year against a whole year is the error that put an 89% collapse on
- * the homepage in PR #26. The cut-off is taken from the data, so it moves with the
- * series rather than being written down anywhere.
- */
-function yearToDate(year) {
-  return daily
-    .filter((day) => {
-      const date = new Date(`${day.date}T00:00:00Z`);
-      if (date.getUTCFullYear() !== year) return false;
-      return (
-        date.getUTCMonth() < latestDate.getUTCMonth() ||
-        (date.getUTCMonth() === latestDate.getUTCMonth() &&
-          date.getUTCDate() <= latestDate.getUTCDate())
-      );
-    })
-    .reduce((total, day) => total + day.arrivals, 0);
-}
-
-const currentYtd = yearToDate(latestYear);
-const priorYtd = yearToDate(latestYear - 1);
-
-const calendarYears = {};
-for (const day of daily) {
-  const year = day.date.slice(0, 4);
-  calendarYears[year] = (calendarYears[year] ?? 0) + day.arrivals;
-}
-// The current year is incomplete; publishing it beside finished years invites the
-// like-for-like error this file exists to avoid.
-delete calendarYears[String(latestYear)];
-
-const mart = {
-  source: "Home Office, migrants detected crossing the English Channel in small boats",
-  sourceFile,
-  landing:
-    "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats",
-  cadence: "weekly (Fridays)",
-  coverageStart: daily[0].date,
-  coverageEnd: latestDaily.date,
-  latestWeekEnding: latestWeek.weekEnding,
-  yearToDate: {
-    // Labels derived, never written down: the guard from PR #26.
-    asAt: latestDaily.date,
-    year: latestYear,
-    arrivals: currentYtd,
-    priorYear: latestYear - 1,
-    priorYearArrivals: priorYtd,
-    changePct: priorYtd ? Number((((currentYtd - priorYtd) / priorYtd) * 100).toFixed(1)) : null
-  },
-  latestWeek,
-  completeCalendarYears: calendarYears,
-  weekly,
-  daily
-};
+const mart = buildSmallBoatsMart({ sourceFile, daily, weekly });
+const latestYear = mart.yearToDate.year;
+const currentYtd = mart.yearToDate.arrivals;
+const priorYtd = mart.yearToDate.priorYearArrivals;
 
 mkdirSync(MART_DIR, { recursive: true });
 writeFileSync(resolve(MART_DIR, "small-boats.json"), `${JSON.stringify(mart, null, 2)}\n`);

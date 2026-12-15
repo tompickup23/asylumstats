@@ -3,15 +3,16 @@
  * A finding's article body, with the typography every finding shares.
  *
  * The markdown is rendered by the content layer; this component takes that HTML, wraps
- * and aligns its tables (src/lib/finding-body-html.ts) and, for the true-cost finding,
- * places the category chart under the "How much does asylum cost the UK a year?" heading
- * at the `#the-total` anchor, so the chart needs no edit to the article text.
+ * and aligns its tables (src/lib/finding-body-html.ts) and places any components listed for
+ * the finding in src/components/finding-inserts.ts at their anchors (the true-cost category
+ * chart at `#the-total`, the illegal working film, charts and tables), so a chart needs no
+ * code in the article text.
  *
  * Headings: h2 in the display face with a rule and space above, so a new section is
  * obvious when scrolling; h3 clearly larger than body text with its own space above.
  * Lists keep their markers (the site's CSS reset removes them everywhere else).
  */
-import TrueCostCategoryChart from "./TrueCostCategoryChart.astro";
+import { FINDING_INSERTS } from "./finding-inserts";
 import { enhanceArticleTables, splitAtAnchor } from "../lib/finding-body-html";
 
 interface Props {
@@ -26,26 +27,30 @@ if (html === undefined) {
 }
 
 const body = enhanceArticleTables(html);
-const chartAt = "the-total";
-const parts = slug === "true-cost-of-asylum" ? splitAtAnchor(body, chartAt) : null;
-if (slug === "true-cost-of-asylum" && !parts) {
-  throw new Error(
-    `FindingBody: the true-cost finding has lost its #${chartAt} anchor, which places the ` +
-      `category chart. Restore <span id="${chartAt}"></span> above the total section.`
-  );
+const inserts = FINDING_INSERTS[slug] ?? [];
+const parts: string[] = [body];
+for (const insert of inserts) {
+  const split = splitAtAnchor(parts.pop()!, insert.anchor);
+  if (!split) {
+    throw new Error(
+      `FindingBody: finding "${slug}" has lost its #${insert.anchor} anchor, which places a component ` +
+        `(src/components/finding-inserts.ts). Restore <span id="${insert.anchor}"></span>, in order.`
+    );
+  }
+  parts.push(split[0], split[1]);
 }
 ---
 
 <div class="finding-body">
-  {parts ? (
-    <>
-      <Fragment set:html={parts[0]} />
-      <TrueCostCategoryChart />
-      <Fragment set:html={parts[1]} />
-    </>
-  ) : (
-    <Fragment set:html={body} />
-  )}
+  {parts.map((part, i) => {
+    const Insert = inserts[i]?.component as unknown as typeof Fragment | undefined;
+    return (
+      <>
+        <Fragment set:html={part} />
+        {Insert && <Insert />}
+      </>
+    );
+  })}
 </div>
 
 <style>

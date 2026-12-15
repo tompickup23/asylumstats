@@ -1,0 +1,2676 @@
+{
+  "dataset": "home_office_enforcement",
+  "title": "Illegal working enforcement: official series",
+  "publisher": "Home Office",
+  "retrieved": "2026-12-14",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "nextEdition": "2027-02-25",
+  "basisRule": "Every series here is a published statistic. Cash collected (a written answer) and the audited accounts are other bases: they may be compared beside these figures with both named, and never summed with them, subtracted from them or divided into a rate unless the result is labelled derived and names its inputs.",
+  "scope": "National counts of enforcement activity and civil penalties. The worker's immigration status is not published, so none of these figures can be linked to asylum seekers.",
+  "penalties": {
+    "source": {
+      "publisher": "Home Office",
+      "title": "Immigration Enforcement data: July to September 2026",
+      "table": "CP_02",
+      "tableTitle": "Volume and value of illegal working civil penalties",
+      "edition": "July to September 2026",
+      "published": "2026-11-26",
+      "url": "https://assets.publishing.service.gov.uk/media/6b073454dd1c746a6c9dbf2f/immigration-enforcement-data-jul-to-sep-2026.ods",
+      "landing": "https://www.gov.uk/government/statistical-data-sets/migration-transparency-data",
+      "file": "immigration-enforcement-data-jul-to-sep-2026.ods",
+      "sha256": "f747aa20269708fb36b9ba4433de8acc55168f6e6d9469b21628d7c214f76fdd",
+      "basis": "published_statistic",
+      "notes": [
+        {
+          "number": 1,
+          "text": "With effect from 13th February 2024, fines have been more than tripled for employers and landlords who allow illegal migrants to work for them or rent their properties."
+        },
+        {
+          "number": 2,
+          "text": "The civil penalty for an employer found to be hiring an illegal migrant has risen to £45,000 per worker for a first breach, up from £15,000, and to £60,000 for repeat breaches, up from £20,000."
+        },
+        {
+          "number": 4,
+          "text": "There can be multiple workers/ multiple tenants on a single penalty issued"
+        },
+        {
+          "number": 5,
+          "text": "This figure is the gross value of penalties issued and is subject to adjustments made following objections/appeals, or may be reduced as part of the faster payment option"
+        },
+        {
+          "number": 6,
+          "text": "Figures rounded to the nearest 100"
+        }
+      ]
+    },
+    "quarters": [
+      {
+        "quarter": "2016 Q1",
+        "periodStart": "2016-01-01",
+        "periodEnd": "2016-03-31",
+        "penaltiesIssued": 837,
+        "grossValueGbpMillion": 13.8,
+        "cells": {
+          "penaltiesIssued": "CP_02!B4",
+          "grossValueGbpMillion": "CP_02!C4"
+        }
+      },
+      {
+        "quarter": "2016 Q2",
+        "periodStart": "2016-04-01",
+        "periodEnd": "2016-06-30",
+        "penaltiesIssued": 887,
+        "grossValueGbpMillion": 13.8,
+        "cells": {
+          "penaltiesIssued": "CP_02!B5",
+          "grossValueGbpMillion": "CP_02!C5"
+        }
+      },
+      {
+        "quarter": "2016 Q3",
+        "periodStart": "2016-07-01",
+        "periodEnd": "2016-09-30",
+        "penaltiesIssued": 662,
+        "grossValueGbpMillion": 10.2,
+        "cells": {
+          "penaltiesIssued": "CP_02!B6",
+          "grossValueGbpMillion": "CP_02!C6"
+        }
+      },
+      {
+        "quarter": "2016 Q4",
+        "periodStart": "2016-10-01",
+        "periodEnd": "2016-12-31",
+        "penaltiesIssued": 703,
+        "grossValueGbpMillion": 11.6,
+        "cells": {
+          "penaltiesIssued": "CP_02!B7",
+          "grossValueGbpMillion": "CP_02!C7"
+        }
+      },
+      {
+        "quarter": "2017 Q1",
+        "periodStart": "2017-01-01",
+        "periodEnd": "2017-03-31",
+        "penaltiesIssued": 681,
+        "grossValueGbpMillion": 10.6,
+        "cells": {
+          "penaltiesIssued": "CP_02!B8",
+          "grossValueGbpMillion": "CP_02!C8"
+        }
+      },
+      {
+        "quarter": "2017 Q2",
+        "periodStart": "2017-04-01",
+        "periodEnd": "2017-06-30",
+        "penaltiesIssued": 432,
+        "grossValueGbpMillion": 7.3,
+        "cells": {
+          "penaltiesIssued": "CP_02!B9",
+          "grossValueGbpMillion": "CP_02!C9"
+        }
+      },
+      {
+        "quarter": "2017 Q3",
+        "periodStart": "2017-07-01",
+        "periodEnd": "2017-09-30",
+        "penaltiesIssued": 600,
+        "grossValueGbpMillion": 10,
+        "cells": {
+          "penaltiesIssued": "CP_02!B10",
+          "grossValueGbpMillion": "CP_02!C10"
+        }
+      },
+      {
+        "quarter": "2017 Q4",
+        "periodStart": "2017-10-01",
+        "periodEnd": "2017-12-31",
+        "penaltiesIssued": 624,
+        "grossValueGbpMillion": 11.6,
+        "cells": {
+          "penaltiesIssued": "CP_02!B11",
+          "grossValueGbpMillion": "CP_02!C11"
+        }
+      },
+      {
+        "quarter": "2018 Q1",
+        "periodStart": "2018-01-01",
+        "periodEnd": "2018-03-31",
+        "penaltiesIssued": 438,
+        "grossValueGbpMillion": 7.7,
+        "cells": {
+          "penaltiesIssued": "CP_02!B12",
+          "grossValueGbpMillion": "CP_02!C12"
+        }
+      },
+      {
+        "quarter": "2018 Q2",
+        "periodStart": "2018-04-01",
+        "periodEnd": "2018-06-30",
+        "penaltiesIssued": 119,
+        "grossValueGbpMillion": 1.9,
+        "cells": {
+          "penaltiesIssued": "CP_02!B13",
+          "grossValueGbpMillion": "CP_02!C13"
+        }
+      },
+      {
+        "quarter": "2018 Q3",
+        "periodStart": "2018-07-01",
+        "periodEnd": "2018-09-30",
+        "penaltiesIssued": 202,
+        "grossValueGbpMillion": 3.6,
+        "cells": {
+          "penaltiesIssued": "CP_02!B14",
+          "grossValueGbpMillion": "CP_02!C14"
+        }
+      },
+      {
+        "quarter": "2018 Q4",
+        "periodStart": "2018-10-01",
+        "periodEnd": "2018-12-31",
+        "penaltiesIssued": 449,
+        "grossValueGbpMillion": 7.8,
+        "cells": {
+          "penaltiesIssued": "CP_02!B15",
+          "grossValueGbpMillion": "CP_02!C15"
+        }
+      },
+      {
+        "quarter": "2019 Q1",
+        "periodStart": "2019-01-01",
+        "periodEnd": "2019-03-31",
+        "penaltiesIssued": 530,
+        "grossValueGbpMillion": 9.4,
+        "cells": {
+          "penaltiesIssued": "CP_02!B16",
+          "grossValueGbpMillion": "CP_02!C16"
+        }
+      },
+      {
+        "quarter": "2019 Q2",
+        "periodStart": "2019-04-01",
+        "periodEnd": "2019-06-30",
+        "penaltiesIssued": 416,
+        "grossValueGbpMillion": 8.4,
+        "cells": {
+          "penaltiesIssued": "CP_02!B17",
+          "grossValueGbpMillion": "CP_02!C17"
+        }
+      },
+      {
+        "quarter": "2019 Q3",
+        "periodStart": "2019-07-01",
+        "periodEnd": "2019-09-30",
+        "penaltiesIssued": 574,
+        "grossValueGbpMillion": 10.6,
+        "cells": {
+          "penaltiesIssued": "CP_02!B18",
+          "grossValueGbpMillion": "CP_02!C18"
+        }
+      },
+      {
+        "quarter": "2019 Q4",
+        "periodStart": "2019-10-01",
+        "periodEnd": "2019-12-31",
+        "penaltiesIssued": 329,
+        "grossValueGbpMillion": 6,
+        "cells": {
+          "penaltiesIssued": "CP_02!B19",
+          "grossValueGbpMillion": "CP_02!C19"
+        }
+      },
+      {
+        "quarter": "2020 Q1",
+        "periodStart": "2020-01-01",
+        "periodEnd": "2020-03-31",
+        "penaltiesIssued": 223,
+        "grossValueGbpMillion": 3.8,
+        "cells": {
+          "penaltiesIssued": "CP_02!B20",
+          "grossValueGbpMillion": "CP_02!C20"
+        }
+      },
+      {
+        "quarter": "2020 Q2",
+        "periodStart": "2020-04-01",
+        "periodEnd": "2020-06-30",
+        "penaltiesIssued": 0,
+        "grossValueGbpMillion": 0,
+        "cells": {
+          "penaltiesIssued": "CP_02!B21",
+          "grossValueGbpMillion": "CP_02!C21"
+        }
+      },
+      {
+        "quarter": "2020 Q3",
+        "periodStart": "2020-07-01",
+        "periodEnd": "2020-09-30",
+        "penaltiesIssued": 0,
+        "grossValueGbpMillion": 0,
+        "cells": {
+          "penaltiesIssued": "CP_02!B22",
+          "grossValueGbpMillion": "CP_02!C22"
+        }
+      },
+      {
+        "quarter": "2020 Q4",
+        "periodStart": "2020-10-01",
+        "periodEnd": "2020-12-31",
+        "penaltiesIssued": 77,
+        "grossValueGbpMillion": 1.5,
+        "cells": {
+          "penaltiesIssued": "CP_02!B23",
+          "grossValueGbpMillion": "CP_02!C23"
+        }
+      },
+      {
+        "quarter": "2021 Q1",
+        "periodStart": "2021-01-01",
+        "periodEnd": "2021-03-31",
+        "penaltiesIssued": 115,
+        "grossValueGbpMillion": 2.1,
+        "cells": {
+          "penaltiesIssued": "CP_02!B24",
+          "grossValueGbpMillion": "CP_02!C24"
+        }
+      },
+      {
+        "quarter": "2021 Q2",
+        "periodStart": "2021-04-01",
+        "periodEnd": "2021-06-30",
+        "penaltiesIssued": 36,
+        "grossValueGbpMillion": 0.6,
+        "cells": {
+          "penaltiesIssued": "CP_02!B25",
+          "grossValueGbpMillion": "CP_02!C25"
+        }
+      },
+      {
+        "quarter": "2021 Q3",
+        "periodStart": "2021-07-01",
+        "periodEnd": "2021-09-30",
+        "penaltiesIssued": 86,
+        "grossValueGbpMillion": 1.3,
+        "cells": {
+          "penaltiesIssued": "CP_02!B26",
+          "grossValueGbpMillion": "CP_02!C26"
+        }
+      },
+      {
+        "quarter": "2021 Q4",
+        "periodStart": "2021-10-01",
+        "periodEnd": "2021-12-31",
+        "penaltiesIssued": 105,
+        "grossValueGbpMillion": 1.7,
+        "cells": {
+          "penaltiesIssued": "CP_02!B27",
+          "grossValueGbpMillion": "CP_02!C27"
+        }
+      },
+      {
+        "quarter": "2022 Q1",
+        "periodStart": "2022-01-01",
+        "periodEnd": "2022-03-31",
+        "penaltiesIssued": 152,
+        "grossValueGbpMillion": 2.5,
+        "cells": {
+          "penaltiesIssued": "CP_02!B28",
+          "grossValueGbpMillion": "CP_02!C28"
+        }
+      },
+      {
+        "quarter": "2022 Q2",
+        "periodStart": "2022-04-01",
+        "periodEnd": "2022-06-30",
+        "penaltiesIssued": 190,
+        "grossValueGbpMillion": 3.3,
+        "cells": {
+          "penaltiesIssued": "CP_02!B29",
+          "grossValueGbpMillion": "CP_02!C29"
+        }
+      },
+      {
+        "quarter": "2022 Q3",
+        "periodStart": "2022-07-01",
+        "periodEnd": "2022-09-30",
+        "penaltiesIssued": 240,
+        "grossValueGbpMillion": 4.4,
+        "cells": {
+          "penaltiesIssued": "CP_02!B30",
+          "grossValueGbpMillion": "CP_02!C30"
+        }
+      },
+      {
+        "quarter": "2022 Q4",
+        "periodStart": "2022-10-01",
+        "periodEnd": "2022-12-31",
+        "penaltiesIssued": 329,
+        "grossValueGbpMillion": 5.8,
+        "cells": {
+          "penaltiesIssued": "CP_02!B31",
+          "grossValueGbpMillion": "CP_02!C31"
+        }
+      },
+      {
+        "quarter": "2023 Q1",
+        "periodStart": "2023-01-01",
+        "periodEnd": "2023-03-31",
+        "penaltiesIssued": 346,
+        "grossValueGbpMillion": 6,
+        "cells": {
+          "penaltiesIssued": "CP_02!B32",
+          "grossValueGbpMillion": "CP_02!C32"
+        }
+      },
+      {
+        "quarter": "2023 Q2",
+        "periodStart": "2023-04-01",
+        "periodEnd": "2023-06-30",
+        "penaltiesIssued": 377,
+        "grossValueGbpMillion": 5.6,
+        "cells": {
+          "penaltiesIssued": "CP_02!B33",
+          "grossValueGbpMillion": "CP_02!C33"
+        }
+      },
+      {
+        "quarter": "2023 Q3",
+        "periodStart": "2023-07-01",
+        "periodEnd": "2023-09-30",
+        "penaltiesIssued": 496,
+        "grossValueGbpMillion": 8.9,
+        "cells": {
+          "penaltiesIssued": "CP_02!B34",
+          "grossValueGbpMillion": "CP_02!C34"
+        }
+      },
+      {
+        "quarter": "2023 Q4",
+        "periodStart": "2023-10-01",
+        "periodEnd": "2023-12-31",
+        "penaltiesIssued": 391,
+        "grossValueGbpMillion": 7.9,
+        "cells": {
+          "penaltiesIssued": "CP_02!B35",
+          "grossValueGbpMillion": "CP_02!C35"
+        }
+      },
+      {
+        "quarter": "2024 Q1",
+        "periodStart": "2024-01-01",
+        "periodEnd": "2024-03-31",
+        "penaltiesIssued": 412,
+        "grossValueGbpMillion": 8.1,
+        "cells": {
+          "penaltiesIssued": "CP_02!B36",
+          "grossValueGbpMillion": "CP_02!C36"
+        }
+      },
+      {
+        "quarter": "2024 Q2",
+        "periodStart": "2024-04-01",
+        "periodEnd": "2024-06-30",
+        "penaltiesIssued": 568,
+        "grossValueGbpMillion": 21.5,
+        "cells": {
+          "penaltiesIssued": "CP_02!B37",
+          "grossValueGbpMillion": "CP_02!C37"
+        }
+      },
+      {
+        "quarter": "2024 Q3",
+        "periodStart": "2024-07-01",
+        "periodEnd": "2024-09-30",
+        "penaltiesIssued": 366,
+        "grossValueGbpMillion": 18.5,
+        "cells": {
+          "penaltiesIssued": "CP_02!B38",
+          "grossValueGbpMillion": "CP_02!C38"
+        }
+      },
+      {
+        "quarter": "2024 Q4",
+        "periodStart": "2024-10-01",
+        "periodEnd": "2024-12-31",
+        "penaltiesIssued": 489,
+        "grossValueGbpMillion": 29.2,
+        "cells": {
+          "penaltiesIssued": "CP_02!B39",
+          "grossValueGbpMillion": "CP_02!C39"
+        }
+      },
+      {
+        "quarter": "2025 Q1",
+        "periodStart": "2025-01-01",
+        "periodEnd": "2025-03-31",
+        "penaltiesIssued": 748,
+        "grossValueGbpMillion": 41.6,
+        "cells": {
+          "penaltiesIssued": "CP_02!B40",
+          "grossValueGbpMillion": "CP_02!C40"
+        }
+      },
+      {
+        "quarter": "2025 Q2",
+        "periodStart": "2025-04-01",
+        "periodEnd": "2025-06-30",
+        "penaltiesIssued": 548,
+        "grossValueGbpMillion": 28.3,
+        "cells": {
+          "penaltiesIssued": "CP_02!B41",
+          "grossValueGbpMillion": "CP_02!C41"
+        }
+      },
+      {
+        "quarter": "2025 Q3",
+        "periodStart": "2025-07-01",
+        "periodEnd": "2025-09-30",
+        "penaltiesIssued": 617,
+        "grossValueGbpMillion": 34.3,
+        "cells": {
+          "penaltiesIssued": "CP_02!B42",
+          "grossValueGbpMillion": "CP_02!C42"
+        }
+      },
+      {
+        "quarter": "2025 Q4",
+        "periodStart": "2025-10-01",
+        "periodEnd": "2025-12-31",
+        "penaltiesIssued": 525,
+        "grossValueGbpMillion": 26.5,
+        "cells": {
+          "penaltiesIssued": "CP_02!B43",
+          "grossValueGbpMillion": "CP_02!C43"
+        }
+      },
+      {
+        "quarter": "2026 Q1",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-03-31",
+        "penaltiesIssued": 561,
+        "grossValueGbpMillion": 32.6,
+        "cells": {
+          "penaltiesIssued": "CP_02!B44",
+          "grossValueGbpMillion": "CP_02!C44"
+        }
+      },
+      {
+        "quarter": "2026 Q2",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "penaltiesIssued": 677,
+        "grossValueGbpMillion": 42,
+        "cells": {
+          "penaltiesIssued": "CP_02!B45",
+          "grossValueGbpMillion": "CP_02!C45"
+        }
+      },
+      {
+        "quarter": "2026 Q3",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "penaltiesIssued": 628,
+        "grossValueGbpMillion": 37.7,
+        "cells": {
+          "penaltiesIssued": "CP_02!B46",
+          "grossValueGbpMillion": "CP_02!C46"
+        }
+      }
+    ]
+  },
+  "sponsorActions": {
+    "source": {
+      "publisher": "Home Office",
+      "title": "Sponsorship transparency data: July to September 2026",
+      "table": "SC_01",
+      "tableTitle": "Action taken against Sponsors",
+      "edition": "July to September 2026",
+      "published": "2026-11-26",
+      "url": "https://assets.publishing.service.gov.uk/media/6b0581d76f387bc21cab8d91/sponsorship-transparency-data-jul-to-sep-2026.ods",
+      "landing": "https://www.gov.uk/government/statistical-data-sets/migration-transparency-data",
+      "file": "sponsorship-transparency-data-jul-to-sep-2026.ods",
+      "sha256": "ec46adfcaf43ed4a7209e8fdd1e5a184d54ea43c31c45dff72b81c2e451a7b65",
+      "basis": "published_statistic",
+      "notes": [
+        {
+          "number": 1,
+          "text": "Licences with multiple tiers have been counted in both tiers."
+        },
+        {
+          "number": null,
+          "text": "Skilled Worker sponsors were previously known as Tier 2"
+        },
+        {
+          "number": null,
+          "text": "Student sponsors were previously known as Tier 4"
+        },
+        {
+          "number": null,
+          "text": "Temporary Worker sponsors were previously know as Tier 5"
+        },
+        {
+          "number": 2,
+          "text": "Following a review of the definitions used in producing this data, there has been a change in the way this data is reported from Q2 2016. Figures now include administrative revocations and the suspension of a licence when an immediate revocation is completed. This means that these figures are not directly comparable to those published previously."
+        }
+      ]
+    },
+    "comparableFrom": "2016 Q2",
+    "quarters": [
+      {
+        "quarter": "2012 Q1",
+        "periodStart": "2012-01-01",
+        "periodEnd": "2012-03-31",
+        "skilledWorkerSuspended": 153,
+        "skilledWorkerRevoked": 106,
+        "studentIntentionToRevoke": 33,
+        "studentRevoked": 27,
+        "temporaryWorkerSuspended": 14,
+        "temporaryWorkerRevoked": 7
+      },
+      {
+        "quarter": "2012 Q2",
+        "periodStart": "2012-04-01",
+        "periodEnd": "2012-06-30",
+        "skilledWorkerSuspended": 101,
+        "skilledWorkerRevoked": 71,
+        "studentIntentionToRevoke": 92,
+        "studentRevoked": 75,
+        "temporaryWorkerSuspended": 9,
+        "temporaryWorkerRevoked": 8
+      },
+      {
+        "quarter": "2012 Q3",
+        "periodStart": "2012-07-01",
+        "periodEnd": "2012-09-30",
+        "skilledWorkerSuspended": 276,
+        "skilledWorkerRevoked": 108,
+        "studentIntentionToRevoke": 65,
+        "studentRevoked": 48,
+        "temporaryWorkerSuspended": 19,
+        "temporaryWorkerRevoked": 6
+      },
+      {
+        "quarter": "2012 Q4",
+        "periodStart": "2012-10-01",
+        "periodEnd": "2012-12-31",
+        "skilledWorkerSuspended": 152,
+        "skilledWorkerRevoked": 159,
+        "studentIntentionToRevoke": 88,
+        "studentRevoked": 66,
+        "temporaryWorkerSuspended": 20,
+        "temporaryWorkerRevoked": 9
+      },
+      {
+        "quarter": "2013 Q1",
+        "periodStart": "2013-01-01",
+        "periodEnd": "2013-03-31",
+        "skilledWorkerSuspended": 161,
+        "skilledWorkerRevoked": 135,
+        "studentIntentionToRevoke": 63,
+        "studentRevoked": 66,
+        "temporaryWorkerSuspended": 8,
+        "temporaryWorkerRevoked": 16
+      },
+      {
+        "quarter": "2013 Q2",
+        "periodStart": "2013-04-01",
+        "periodEnd": "2013-06-30",
+        "skilledWorkerSuspended": 147,
+        "skilledWorkerRevoked": 78,
+        "studentIntentionToRevoke": 128,
+        "studentRevoked": 66,
+        "temporaryWorkerSuspended": 29,
+        "temporaryWorkerRevoked": 6
+      },
+      {
+        "quarter": "2013 Q3",
+        "periodStart": "2013-07-01",
+        "periodEnd": "2013-09-30",
+        "skilledWorkerSuspended": 197,
+        "skilledWorkerRevoked": 107,
+        "studentIntentionToRevoke": 62,
+        "studentRevoked": 58,
+        "temporaryWorkerSuspended": 27,
+        "temporaryWorkerRevoked": 15
+      },
+      {
+        "quarter": "2013 Q4",
+        "periodStart": "2013-10-01",
+        "periodEnd": "2013-12-31",
+        "skilledWorkerSuspended": 228,
+        "skilledWorkerRevoked": 134,
+        "studentIntentionToRevoke": 38,
+        "studentRevoked": 18,
+        "temporaryWorkerSuspended": 39,
+        "temporaryWorkerRevoked": 16
+      },
+      {
+        "quarter": "2014 Q1",
+        "periodStart": "2014-01-01",
+        "periodEnd": "2014-03-31",
+        "skilledWorkerSuspended": 155,
+        "skilledWorkerRevoked": 104,
+        "studentIntentionToRevoke": 62,
+        "studentRevoked": 27,
+        "temporaryWorkerSuspended": 16,
+        "temporaryWorkerRevoked": 18
+      },
+      {
+        "quarter": "2014 Q2",
+        "periodStart": "2014-04-01",
+        "periodEnd": "2014-06-30",
+        "skilledWorkerSuspended": 221,
+        "skilledWorkerRevoked": 126,
+        "studentIntentionToRevoke": 94,
+        "studentRevoked": 39,
+        "temporaryWorkerSuspended": 18,
+        "temporaryWorkerRevoked": 10
+      },
+      {
+        "quarter": "2014 Q3",
+        "periodStart": "2014-07-01",
+        "periodEnd": "2014-09-30",
+        "skilledWorkerSuspended": 205,
+        "skilledWorkerRevoked": 166,
+        "studentIntentionToRevoke": 34,
+        "studentRevoked": 53,
+        "temporaryWorkerSuspended": 16,
+        "temporaryWorkerRevoked": 11
+      },
+      {
+        "quarter": "2014 Q4",
+        "periodStart": "2014-10-01",
+        "periodEnd": "2014-12-31",
+        "skilledWorkerSuspended": 194,
+        "skilledWorkerRevoked": 210,
+        "studentIntentionToRevoke": 26,
+        "studentRevoked": 31,
+        "temporaryWorkerSuspended": 23,
+        "temporaryWorkerRevoked": 12
+      },
+      {
+        "quarter": "2015 Q1",
+        "periodStart": "2015-01-01",
+        "periodEnd": "2015-03-31",
+        "skilledWorkerSuspended": 255,
+        "skilledWorkerRevoked": 191,
+        "studentIntentionToRevoke": 41,
+        "studentRevoked": 26,
+        "temporaryWorkerSuspended": 18,
+        "temporaryWorkerRevoked": 16
+      },
+      {
+        "quarter": "2015 Q2",
+        "periodStart": "2015-04-01",
+        "periodEnd": "2015-06-30",
+        "skilledWorkerSuspended": 265,
+        "skilledWorkerRevoked": 166,
+        "studentIntentionToRevoke": 25,
+        "studentRevoked": 18,
+        "temporaryWorkerSuspended": 36,
+        "temporaryWorkerRevoked": 15
+      },
+      {
+        "quarter": "2015 Q3",
+        "periodStart": "2015-07-01",
+        "periodEnd": "2015-09-30",
+        "skilledWorkerSuspended": 317,
+        "skilledWorkerRevoked": 238,
+        "studentIntentionToRevoke": 80,
+        "studentRevoked": 30,
+        "temporaryWorkerSuspended": 46,
+        "temporaryWorkerRevoked": 37
+      },
+      {
+        "quarter": "2015 Q4",
+        "periodStart": "2015-10-01",
+        "periodEnd": "2015-12-31",
+        "skilledWorkerSuspended": 207,
+        "skilledWorkerRevoked": 171,
+        "studentIntentionToRevoke": 69,
+        "studentRevoked": 23,
+        "temporaryWorkerSuspended": 12,
+        "temporaryWorkerRevoked": 22
+      },
+      {
+        "quarter": "2016 Q1",
+        "periodStart": "2016-01-01",
+        "periodEnd": "2016-03-31",
+        "skilledWorkerSuspended": 210,
+        "skilledWorkerRevoked": 123,
+        "studentIntentionToRevoke": 18,
+        "studentRevoked": 14,
+        "temporaryWorkerSuspended": 16,
+        "temporaryWorkerRevoked": 7
+      },
+      {
+        "quarter": "2016 Q2",
+        "periodStart": "2016-04-01",
+        "periodEnd": "2016-06-30",
+        "skilledWorkerSuspended": 155,
+        "skilledWorkerRevoked": 151,
+        "studentIntentionToRevoke": 10,
+        "studentRevoked": 8,
+        "temporaryWorkerSuspended": 16,
+        "temporaryWorkerRevoked": 8
+      },
+      {
+        "quarter": "2016 Q3",
+        "periodStart": "2016-07-01",
+        "periodEnd": "2016-09-30",
+        "skilledWorkerSuspended": 144,
+        "skilledWorkerRevoked": 175,
+        "studentIntentionToRevoke": 14,
+        "studentRevoked": 10,
+        "temporaryWorkerSuspended": 33,
+        "temporaryWorkerRevoked": 18
+      },
+      {
+        "quarter": "2016 Q4",
+        "periodStart": "2016-10-01",
+        "periodEnd": "2016-12-31",
+        "skilledWorkerSuspended": 168,
+        "skilledWorkerRevoked": 147,
+        "studentIntentionToRevoke": 16,
+        "studentRevoked": 9,
+        "temporaryWorkerSuspended": 19,
+        "temporaryWorkerRevoked": 15
+      },
+      {
+        "quarter": "2017 Q1",
+        "periodStart": "2017-01-01",
+        "periodEnd": "2017-03-31",
+        "skilledWorkerSuspended": 186,
+        "skilledWorkerRevoked": 147,
+        "studentIntentionToRevoke": 5,
+        "studentRevoked": 9,
+        "temporaryWorkerSuspended": 22,
+        "temporaryWorkerRevoked": 16
+      },
+      {
+        "quarter": "2017 Q2",
+        "periodStart": "2017-04-01",
+        "periodEnd": "2017-06-30",
+        "skilledWorkerSuspended": 271,
+        "skilledWorkerRevoked": 225,
+        "studentIntentionToRevoke": 7,
+        "studentRevoked": 4,
+        "temporaryWorkerSuspended": 19,
+        "temporaryWorkerRevoked": 16
+      },
+      {
+        "quarter": "2017 Q3",
+        "periodStart": "2017-07-01",
+        "periodEnd": "2017-09-30",
+        "skilledWorkerSuspended": 146,
+        "skilledWorkerRevoked": 138,
+        "studentIntentionToRevoke": 9,
+        "studentRevoked": 3,
+        "temporaryWorkerSuspended": 15,
+        "temporaryWorkerRevoked": 17
+      },
+      {
+        "quarter": "2017 Q4",
+        "periodStart": "2017-10-01",
+        "periodEnd": "2017-12-31",
+        "skilledWorkerSuspended": 151,
+        "skilledWorkerRevoked": 99,
+        "studentIntentionToRevoke": 3,
+        "studentRevoked": 2,
+        "temporaryWorkerSuspended": 12,
+        "temporaryWorkerRevoked": 3
+      },
+      {
+        "quarter": "2018 Q1",
+        "periodStart": "2018-01-01",
+        "periodEnd": "2018-03-31",
+        "skilledWorkerSuspended": 135,
+        "skilledWorkerRevoked": 95,
+        "studentIntentionToRevoke": 3,
+        "studentRevoked": 0,
+        "temporaryWorkerSuspended": 11,
+        "temporaryWorkerRevoked": 10
+      },
+      {
+        "quarter": "2018 Q2",
+        "periodStart": "2018-04-01",
+        "periodEnd": "2018-06-30",
+        "skilledWorkerSuspended": 85,
+        "skilledWorkerRevoked": 41,
+        "studentIntentionToRevoke": 6,
+        "studentRevoked": 1,
+        "temporaryWorkerSuspended": 23,
+        "temporaryWorkerRevoked": 3
+      },
+      {
+        "quarter": "2018 Q3",
+        "periodStart": "2018-07-01",
+        "periodEnd": "2018-09-30",
+        "skilledWorkerSuspended": 105,
+        "skilledWorkerRevoked": 61,
+        "studentIntentionToRevoke": 7,
+        "studentRevoked": 2,
+        "temporaryWorkerSuspended": 14,
+        "temporaryWorkerRevoked": 11
+      },
+      {
+        "quarter": "2018 Q4",
+        "periodStart": "2018-10-01",
+        "periodEnd": "2018-12-31",
+        "skilledWorkerSuspended": 92,
+        "skilledWorkerRevoked": 68,
+        "studentIntentionToRevoke": 1,
+        "studentRevoked": 1,
+        "temporaryWorkerSuspended": 7,
+        "temporaryWorkerRevoked": 3
+      },
+      {
+        "quarter": "2019 Q1",
+        "periodStart": "2019-01-01",
+        "periodEnd": "2019-03-31",
+        "skilledWorkerSuspended": 98,
+        "skilledWorkerRevoked": 43,
+        "studentIntentionToRevoke": 5,
+        "studentRevoked": 0,
+        "temporaryWorkerSuspended": 14,
+        "temporaryWorkerRevoked": 6
+      },
+      {
+        "quarter": "2019 Q2",
+        "periodStart": "2019-04-01",
+        "periodEnd": "2019-06-30",
+        "skilledWorkerSuspended": 115,
+        "skilledWorkerRevoked": 64,
+        "studentIntentionToRevoke": 11,
+        "studentRevoked": 2,
+        "temporaryWorkerSuspended": 11,
+        "temporaryWorkerRevoked": 4
+      },
+      {
+        "quarter": "2019 Q3",
+        "periodStart": "2019-07-01",
+        "periodEnd": "2019-09-30",
+        "skilledWorkerSuspended": 130,
+        "skilledWorkerRevoked": 105,
+        "studentIntentionToRevoke": 5,
+        "studentRevoked": 3,
+        "temporaryWorkerSuspended": 14,
+        "temporaryWorkerRevoked": 11
+      },
+      {
+        "quarter": "2019 Q4",
+        "periodStart": "2019-10-01",
+        "periodEnd": "2019-12-31",
+        "skilledWorkerSuspended": 201,
+        "skilledWorkerRevoked": 168,
+        "studentIntentionToRevoke": 9,
+        "studentRevoked": 2,
+        "temporaryWorkerSuspended": 13,
+        "temporaryWorkerRevoked": 8
+      },
+      {
+        "quarter": "2020 Q1",
+        "periodStart": "2020-01-01",
+        "periodEnd": "2020-03-31",
+        "skilledWorkerSuspended": 115,
+        "skilledWorkerRevoked": 68,
+        "studentIntentionToRevoke": 8,
+        "studentRevoked": 2,
+        "temporaryWorkerSuspended": 16,
+        "temporaryWorkerRevoked": 11
+      },
+      {
+        "quarter": "2020 Q2",
+        "periodStart": "2020-04-01",
+        "periodEnd": "2020-06-30",
+        "skilledWorkerSuspended": 150,
+        "skilledWorkerRevoked": 144,
+        "studentIntentionToRevoke": 3,
+        "studentRevoked": 1,
+        "temporaryWorkerSuspended": 14,
+        "temporaryWorkerRevoked": 13
+      },
+      {
+        "quarter": "2020 Q3",
+        "periodStart": "2020-07-01",
+        "periodEnd": "2020-09-30",
+        "skilledWorkerSuspended": 59,
+        "skilledWorkerRevoked": 76,
+        "studentIntentionToRevoke": 4,
+        "studentRevoked": 2,
+        "temporaryWorkerSuspended": 6,
+        "temporaryWorkerRevoked": 7
+      },
+      {
+        "quarter": "2020 Q4",
+        "periodStart": "2020-10-01",
+        "periodEnd": "2020-12-31",
+        "skilledWorkerSuspended": 0,
+        "skilledWorkerRevoked": 3,
+        "studentIntentionToRevoke": 3,
+        "studentRevoked": 5,
+        "temporaryWorkerSuspended": 0,
+        "temporaryWorkerRevoked": 1
+      },
+      {
+        "quarter": "2021 Q1",
+        "periodStart": "2021-01-01",
+        "periodEnd": "2021-03-31",
+        "skilledWorkerSuspended": 6,
+        "skilledWorkerRevoked": 2,
+        "studentIntentionToRevoke": 7,
+        "studentRevoked": 0,
+        "temporaryWorkerSuspended": 2,
+        "temporaryWorkerRevoked": 0
+      },
+      {
+        "quarter": "2021 Q2",
+        "periodStart": "2021-04-01",
+        "periodEnd": "2021-06-30",
+        "skilledWorkerSuspended": 5,
+        "skilledWorkerRevoked": 2,
+        "studentIntentionToRevoke": 2,
+        "studentRevoked": 1,
+        "temporaryWorkerSuspended": 1,
+        "temporaryWorkerRevoked": 0
+      },
+      {
+        "quarter": "2021 Q3",
+        "periodStart": "2021-07-01",
+        "periodEnd": "2021-09-30",
+        "skilledWorkerSuspended": 2,
+        "skilledWorkerRevoked": 2,
+        "studentIntentionToRevoke": 1,
+        "studentRevoked": 2,
+        "temporaryWorkerSuspended": 1,
+        "temporaryWorkerRevoked": 0
+      },
+      {
+        "quarter": "2021 Q4",
+        "periodStart": "2021-10-01",
+        "periodEnd": "2021-12-31",
+        "skilledWorkerSuspended": 40,
+        "skilledWorkerRevoked": 33,
+        "studentIntentionToRevoke": 1,
+        "studentRevoked": 0,
+        "temporaryWorkerSuspended": 5,
+        "temporaryWorkerRevoked": 3
+      },
+      {
+        "quarter": "2022 Q1",
+        "periodStart": "2022-01-01",
+        "periodEnd": "2022-03-31",
+        "skilledWorkerSuspended": 95,
+        "skilledWorkerRevoked": 73,
+        "studentIntentionToRevoke": 2,
+        "studentRevoked": 0,
+        "temporaryWorkerSuspended": 10,
+        "temporaryWorkerRevoked": 10
+      },
+      {
+        "quarter": "2022 Q2",
+        "periodStart": "2022-04-01",
+        "periodEnd": "2022-06-30",
+        "skilledWorkerSuspended": 143,
+        "skilledWorkerRevoked": 128,
+        "studentIntentionToRevoke": 4,
+        "studentRevoked": 2,
+        "temporaryWorkerSuspended": 15,
+        "temporaryWorkerRevoked": 12
+      },
+      {
+        "quarter": "2022 Q3",
+        "periodStart": "2022-07-01",
+        "periodEnd": "2022-09-30",
+        "skilledWorkerSuspended": 33,
+        "skilledWorkerRevoked": 29,
+        "studentIntentionToRevoke": 0,
+        "studentRevoked": 2,
+        "temporaryWorkerSuspended": 0,
+        "temporaryWorkerRevoked": 3
+      },
+      {
+        "quarter": "2022 Q4",
+        "periodStart": "2022-10-01",
+        "periodEnd": "2022-12-31",
+        "skilledWorkerSuspended": 60,
+        "skilledWorkerRevoked": 43,
+        "studentIntentionToRevoke": 0,
+        "studentRevoked": 0,
+        "temporaryWorkerSuspended": 3,
+        "temporaryWorkerRevoked": 2
+      },
+      {
+        "quarter": "2023 Q1",
+        "periodStart": "2023-01-01",
+        "periodEnd": "2023-03-31",
+        "skilledWorkerSuspended": 148,
+        "skilledWorkerRevoked": 139,
+        "studentIntentionToRevoke": 2,
+        "studentRevoked": 1,
+        "temporaryWorkerSuspended": 2,
+        "temporaryWorkerRevoked": 2
+      },
+      {
+        "quarter": "2023 Q2",
+        "periodStart": "2023-04-01",
+        "periodEnd": "2023-06-30",
+        "skilledWorkerSuspended": 89,
+        "skilledWorkerRevoked": 28,
+        "studentIntentionToRevoke": 4,
+        "studentRevoked": 0,
+        "temporaryWorkerSuspended": 2,
+        "temporaryWorkerRevoked": 1
+      },
+      {
+        "quarter": "2023 Q3",
+        "periodStart": "2023-07-01",
+        "periodEnd": "2023-09-30",
+        "skilledWorkerSuspended": 91,
+        "skilledWorkerRevoked": 65,
+        "studentIntentionToRevoke": 4,
+        "studentRevoked": 1,
+        "temporaryWorkerSuspended": 5,
+        "temporaryWorkerRevoked": 1
+      },
+      {
+        "quarter": "2023 Q4",
+        "periodStart": "2023-10-01",
+        "periodEnd": "2023-12-31",
+        "skilledWorkerSuspended": 241,
+        "skilledWorkerRevoked": 105,
+        "studentIntentionToRevoke": 6,
+        "studentRevoked": 2,
+        "temporaryWorkerSuspended": 5,
+        "temporaryWorkerRevoked": 6
+      },
+      {
+        "quarter": "2024 Q1",
+        "periodStart": "2024-01-01",
+        "periodEnd": "2024-03-31",
+        "skilledWorkerSuspended": 309,
+        "skilledWorkerRevoked": 210,
+        "studentIntentionToRevoke": 7,
+        "studentRevoked": 3,
+        "temporaryWorkerSuspended": 12,
+        "temporaryWorkerRevoked": 4
+      },
+      {
+        "quarter": "2024 Q2",
+        "periodStart": "2024-04-01",
+        "periodEnd": "2024-06-30",
+        "skilledWorkerSuspended": 524,
+        "skilledWorkerRevoked": 499,
+        "studentIntentionToRevoke": 6,
+        "studentRevoked": 4,
+        "temporaryWorkerSuspended": 54,
+        "temporaryWorkerRevoked": 47
+      },
+      {
+        "quarter": "2024 Q3",
+        "periodStart": "2024-07-01",
+        "periodEnd": "2024-09-30",
+        "skilledWorkerSuspended": 509,
+        "skilledWorkerRevoked": 513,
+        "studentIntentionToRevoke": 4,
+        "studentRevoked": 2,
+        "temporaryWorkerSuspended": 49,
+        "temporaryWorkerRevoked": 46
+      },
+      {
+        "quarter": "2024 Q4",
+        "periodStart": "2024-10-01",
+        "periodEnd": "2024-12-31",
+        "skilledWorkerSuspended": 351,
+        "skilledWorkerRevoked": 272,
+        "studentIntentionToRevoke": 13,
+        "studentRevoked": 2,
+        "temporaryWorkerSuspended": 31,
+        "temporaryWorkerRevoked": 29
+      },
+      {
+        "quarter": "2025 Q1",
+        "periodStart": "2025-01-01",
+        "periodEnd": "2025-03-31",
+        "skilledWorkerSuspended": 339,
+        "skilledWorkerRevoked": 276,
+        "studentIntentionToRevoke": 7,
+        "studentRevoked": 7,
+        "temporaryWorkerSuspended": 28,
+        "temporaryWorkerRevoked": 25
+      },
+      {
+        "quarter": "2025 Q2",
+        "periodStart": "2025-04-01",
+        "periodEnd": "2025-06-30",
+        "skilledWorkerSuspended": 869,
+        "skilledWorkerRevoked": 767,
+        "studentIntentionToRevoke": 8,
+        "studentRevoked": 5,
+        "temporaryWorkerSuspended": 20,
+        "temporaryWorkerRevoked": 20
+      },
+      {
+        "quarter": "2025 Q3",
+        "periodStart": "2025-07-01",
+        "periodEnd": "2025-09-30",
+        "skilledWorkerSuspended": 608,
+        "skilledWorkerRevoked": 541,
+        "studentIntentionToRevoke": 9,
+        "studentRevoked": 4,
+        "temporaryWorkerSuspended": 62,
+        "temporaryWorkerRevoked": 53
+      },
+      {
+        "quarter": "2025 Q4",
+        "periodStart": "2025-10-01",
+        "periodEnd": "2025-12-31",
+        "skilledWorkerSuspended": 1600,
+        "skilledWorkerRevoked": 1516,
+        "studentIntentionToRevoke": 13,
+        "studentRevoked": 8,
+        "temporaryWorkerSuspended": 116,
+        "temporaryWorkerRevoked": 101
+      },
+      {
+        "quarter": "2026 Q1",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-03-31",
+        "skilledWorkerSuspended": 1712,
+        "skilledWorkerRevoked": 1545,
+        "studentIntentionToRevoke": 7,
+        "studentRevoked": 3,
+        "temporaryWorkerSuspended": 111,
+        "temporaryWorkerRevoked": 108
+      },
+      {
+        "quarter": "2026 Q2",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "skilledWorkerSuspended": 920,
+        "skilledWorkerRevoked": 801,
+        "studentIntentionToRevoke": 11,
+        "studentRevoked": 3,
+        "temporaryWorkerSuspended": 51,
+        "temporaryWorkerRevoked": 49
+      },
+      {
+        "quarter": "2026 Q3",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "skilledWorkerSuspended": 1529,
+        "skilledWorkerRevoked": 1332,
+        "studentIntentionToRevoke": 10,
+        "studentRevoked": 9,
+        "temporaryWorkerSuspended": 62,
+        "temporaryWorkerRevoked": 54
+      }
+    ]
+  },
+  "activity": {
+    "source": {
+      "publisher": "Home Office",
+      "title": "Illegal working and enforcement activity to the end of June 2026",
+      "table": null,
+      "edition": "to the end of June 2026",
+      "published": "2026-08-07",
+      "updated": "2026-10-08",
+      "url": "https://www.gov.uk/government/publications/returns-from-the-uk-and-illegal-working-activity-since-july-2024/illegal-working-and-enforcement-activity-to-the-end-of-june-2026",
+      "landing": "https://www.gov.uk/government/publications/returns-from-the-uk-and-illegal-working-activity-since-july-2024",
+      "file": "activity-illegal-working-and-enforcement-activity-to-the-end-of-june-2026.json",
+      "sha256": "c8b7a39512288650f8f970a5c23672e985409f88858664e3bf6aad73d46a7f19",
+      "basis": "published_statistic",
+      "notes": [
+        "The data and statistics contained within this notice are provisional and were taken from live operational systems on 7 July 2026. In addition, the data has been matched to ONS regions based on the location of the event rather than by Immigration Compliance and Enforcement team region. As a result, data may differ from previously published numbers and are subject to further revision and change. This may occur due to open records being updated and closed, or as a result of regular data quality and assurance exercises being undertaken.",
+        "In order to protect individual identification, any count that is less than 5 has been replaced with “<5”.",
+        "Note that the civil penalties issued within this period may have been as a result of visits which took place in the preceding year, or years, due to the time lags in cases being referred and considered and statutory deadlines for employers to respond to requests for further information. Therefore, no direct correlation should be made to enforcement visits that have taken place in the same period.",
+        "Note that not all of these civil penalties are as a result of an enforcement visit, some employers have received a penalty following an intelligence referral from another department or as a result of routine data sharing with HMRC.",
+        "Returns data only captures those people who have left the UK since being arrested on an illegal working visit. Their return cannot be directly attributed to the arrest, with many additional events potentially taking place before their final departure. The Home Office publishes comprehensive statistics on immigration enforcement activity, including the number of returns, in its immigration system statistics quarterly release ."
+      ]
+    },
+    "halfYears": [
+      {
+        "period": "January to June 2019",
+        "periodStart": "2019-01-01",
+        "periodEnd": "2019-06-30",
+        "visits": 2921,
+        "arrests": 1480,
+        "warehousingVisits": 23,
+        "warehousingArrests": 22,
+        "detained": 815,
+        "returnedAfterVisit": 383
+      },
+      {
+        "period": "July to December 2019",
+        "periodStart": "2019-07-01",
+        "periodEnd": "2019-12-31",
+        "visits": 3085,
+        "arrests": 1673,
+        "warehousingVisits": 49,
+        "warehousingArrests": 70,
+        "detained": 916,
+        "returnedAfterVisit": 386
+      },
+      {
+        "period": "January to June 2020",
+        "periodStart": "2020-01-01",
+        "periodEnd": "2020-06-30",
+        "visits": 1304,
+        "arrests": 546,
+        "warehousingVisits": 15,
+        "warehousingArrests": 14,
+        "detained": 280,
+        "returnedAfterVisit": 101
+      },
+      {
+        "period": "July to December 2020",
+        "periodStart": "2020-07-01",
+        "periodEnd": "2020-12-31",
+        "visits": 428,
+        "arrests": 150,
+        "warehousingVisits": 9,
+        "warehousingArrests": 6,
+        "detained": 63,
+        "returnedAfterVisit": 25
+      },
+      {
+        "period": "January to June 2021",
+        "periodStart": "2021-01-01",
+        "periodEnd": "2021-06-30",
+        "visits": 435,
+        "arrests": 141,
+        "warehousingVisits": 5,
+        "warehousingArrests": null,
+        "detained": 34,
+        "returnedAfterVisit": 23
+      },
+      {
+        "period": "July to December 2021",
+        "periodStart": "2021-07-01",
+        "periodEnd": "2021-12-31",
+        "visits": 910,
+        "arrests": 366,
+        "warehousingVisits": 10,
+        "warehousingArrests": null,
+        "detained": 87,
+        "returnedAfterVisit": 80
+      },
+      {
+        "period": "January to June 2022",
+        "periodStart": "2022-01-01",
+        "periodEnd": "2022-06-30",
+        "visits": 1938,
+        "arrests": 726,
+        "warehousingVisits": 34,
+        "warehousingArrests": 46,
+        "detained": 218,
+        "returnedAfterVisit": 131
+      },
+      {
+        "period": "July to December 2022",
+        "periodStart": "2022-07-01",
+        "periodEnd": "2022-12-31",
+        "visits": 1830,
+        "arrests": 988,
+        "warehousingVisits": 29,
+        "warehousingArrests": 44,
+        "detained": 276,
+        "returnedAfterVisit": 194
+      },
+      {
+        "period": "January to June 2023",
+        "periodStart": "2023-01-01",
+        "periodEnd": "2023-06-30",
+        "visits": 3045,
+        "arrests": 1964,
+        "warehousingVisits": 89,
+        "warehousingArrests": 122,
+        "detained": 641,
+        "returnedAfterVisit": 392
+      },
+      {
+        "period": "July to December 2023",
+        "periodStart": "2023-07-01",
+        "periodEnd": "2023-12-31",
+        "visits": 3419,
+        "arrests": 2464,
+        "warehousingVisits": 92,
+        "warehousingArrests": 148,
+        "detained": 710,
+        "returnedAfterVisit": 545
+      },
+      {
+        "period": "January to June 2024",
+        "periodStart": "2024-01-01",
+        "periodEnd": "2024-06-30",
+        "visits": 3430,
+        "arrests": 2297,
+        "warehousingVisits": 75,
+        "warehousingArrests": 144,
+        "detained": 497,
+        "returnedAfterVisit": 439
+      },
+      {
+        "period": "July to December 2024",
+        "periodStart": "2024-07-01",
+        "periodEnd": "2024-12-31",
+        "visits": 4692,
+        "arrests": 3350,
+        "warehousingVisits": 126,
+        "warehousingArrests": 205,
+        "detained": 1045,
+        "returnedAfterVisit": 700
+      },
+      {
+        "period": "January to June 2025",
+        "periodStart": "2025-01-01",
+        "periodEnd": "2025-06-30",
+        "visits": 5554,
+        "arrests": 3969,
+        "warehousingVisits": 257,
+        "warehousingArrests": 373,
+        "detained": 920,
+        "returnedAfterVisit": 664
+      },
+      {
+        "period": "July to December 2025",
+        "periodStart": "2025-07-01",
+        "periodEnd": "2025-12-31",
+        "visits": 7277,
+        "arrests": 5039,
+        "warehousingVisits": 539,
+        "warehousingArrests": 733,
+        "detained": 1338,
+        "returnedAfterVisit": 721
+      },
+      {
+        "period": "January to June 2026",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-06-30",
+        "visits": 7270,
+        "arrests": 4756,
+        "warehousingVisits": 635,
+        "warehousingArrests": 635,
+        "detained": 297,
+        "returnedAfterVisit": 272
+      }
+    ],
+    "regions": {
+      "periods": [
+        {
+          "period": "January to June 2025",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-06-30"
+        },
+        {
+          "period": "January to June 2026",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-06-30"
+        }
+      ],
+      "visits": [
+        {
+          "name": "England",
+          "level": "country",
+          "values": [
+            4666,
+            6124
+          ]
+        },
+        {
+          "name": "East Midlands",
+          "level": "region",
+          "values": [
+            274,
+            282
+          ]
+        },
+        {
+          "name": "East of England",
+          "level": "region",
+          "values": [
+            233,
+            341
+          ]
+        },
+        {
+          "name": "London",
+          "level": "region",
+          "values": [
+            1260,
+            1814
+          ]
+        },
+        {
+          "name": "North East",
+          "level": "region",
+          "values": [
+            221,
+            216
+          ]
+        },
+        {
+          "name": "North West",
+          "level": "region",
+          "values": [
+            801,
+            752
+          ]
+        },
+        {
+          "name": "South East",
+          "level": "region",
+          "values": [
+            518,
+            660
+          ]
+        },
+        {
+          "name": "South West",
+          "level": "region",
+          "values": [
+            556,
+            895
+          ]
+        },
+        {
+          "name": "West Midlands",
+          "level": "region",
+          "values": [
+            593,
+            884
+          ]
+        },
+        {
+          "name": "Yorkshire and The Humber",
+          "level": "region",
+          "values": [
+            210,
+            280
+          ]
+        },
+        {
+          "name": "Northern Ireland",
+          "level": "country",
+          "values": [
+            72,
+            103
+          ]
+        },
+        {
+          "name": "Scotland",
+          "level": "country",
+          "values": [
+            272,
+            287
+          ]
+        },
+        {
+          "name": "Wales",
+          "level": "country",
+          "values": [
+            544,
+            756
+          ]
+        },
+        {
+          "name": "United Kingdom",
+          "level": "uk",
+          "values": [
+            5554,
+            7270
+          ]
+        }
+      ],
+      "arrests": [
+        {
+          "name": "England",
+          "level": "country",
+          "values": [
+            3356,
+            4143
+          ]
+        },
+        {
+          "name": "East Midlands",
+          "level": "region",
+          "values": [
+            90,
+            151
+          ]
+        },
+        {
+          "name": "East of England",
+          "level": "region",
+          "values": [
+            169,
+            273
+          ]
+        },
+        {
+          "name": "London",
+          "level": "region",
+          "values": [
+            953,
+            1256
+          ]
+        },
+        {
+          "name": "North East",
+          "level": "region",
+          "values": [
+            114,
+            91
+          ]
+        },
+        {
+          "name": "North West",
+          "level": "region",
+          "values": [
+            357,
+            393
+          ]
+        },
+        {
+          "name": "South East",
+          "level": "region",
+          "values": [
+            383,
+            390
+          ]
+        },
+        {
+          "name": "South West",
+          "level": "region",
+          "values": [
+            480,
+            693
+          ]
+        },
+        {
+          "name": "West Midlands",
+          "level": "region",
+          "values": [
+            574,
+            701
+          ]
+        },
+        {
+          "name": "Yorkshire and The Humber",
+          "level": "region",
+          "values": [
+            236,
+            195
+          ]
+        },
+        {
+          "name": "Northern Ireland",
+          "level": "country",
+          "values": [
+            106,
+            123
+          ]
+        },
+        {
+          "name": "Scotland",
+          "level": "country",
+          "values": [
+            187,
+            177
+          ]
+        },
+        {
+          "name": "Wales",
+          "level": "country",
+          "values": [
+            320,
+            313
+          ]
+        },
+        {
+          "name": "United Kingdom",
+          "level": "uk",
+          "values": [
+            3969,
+            4756
+          ]
+        }
+      ]
+    },
+    "sectors": {
+      "periods": [
+        {
+          "period": "January to June 2025",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-06-30"
+        },
+        {
+          "period": "January to June 2026",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-06-30"
+        }
+      ],
+      "visits": [
+        {
+          "name": "Restaurants, takeaways and cafes",
+          "level": "sector",
+          "values": [
+            1675,
+            2195
+          ]
+        },
+        {
+          "name": "Food, drink and tobacco retail",
+          "level": "sector",
+          "values": [
+            1029,
+            1409
+          ]
+        },
+        {
+          "name": "Beauty industry (nail bars, tanning salons, barbers)",
+          "level": "sector",
+          "values": [
+            779,
+            1041
+          ]
+        },
+        {
+          "name": "Warehousing, distribution and delivery services",
+          "level": "sector",
+          "values": [
+            257,
+            635
+          ]
+        },
+        {
+          "name": "Car washes",
+          "level": "sector",
+          "values": [
+            330,
+            404
+          ]
+        },
+        {
+          "name": "Retail (non-food)",
+          "level": "sector",
+          "values": [
+            245,
+            343
+          ]
+        },
+        {
+          "name": "Construction",
+          "level": "sector",
+          "values": [
+            107,
+            268
+          ]
+        },
+        {
+          "name": "Residential",
+          "level": "sector",
+          "values": [
+            695,
+            48
+          ]
+        },
+        {
+          "name": "All others",
+          "level": "sector",
+          "values": [
+            437,
+            927
+          ]
+        },
+        {
+          "name": "All sectors",
+          "level": "uk",
+          "values": [
+            5554,
+            7270
+          ]
+        }
+      ],
+      "arrests": [
+        {
+          "name": "Restaurants, takeaways and cafes",
+          "level": "sector",
+          "values": [
+            1210,
+            1589
+          ]
+        },
+        {
+          "name": "Beauty industry (nail bars, tanning salons, barbers)",
+          "level": "sector",
+          "values": [
+            421,
+            648
+          ]
+        },
+        {
+          "name": "Warehousing, distribution and delivery services",
+          "level": "sector",
+          "values": [
+            373,
+            635
+          ]
+        },
+        {
+          "name": "Food, drink and tobacco retail",
+          "level": "sector",
+          "values": [
+            378,
+            389
+          ]
+        },
+        {
+          "name": "Construction",
+          "level": "sector",
+          "values": [
+            256,
+            331
+          ]
+        },
+        {
+          "name": "Car washes",
+          "level": "sector",
+          "values": [
+            343,
+            277
+          ]
+        },
+        {
+          "name": "Retail (non-food)",
+          "level": "sector",
+          "values": [
+            105,
+            127
+          ]
+        },
+        {
+          "name": "Residential",
+          "level": "sector",
+          "values": [
+            483,
+            46
+          ]
+        },
+        {
+          "name": "All others",
+          "level": "sector",
+          "values": [
+            400,
+            714
+          ]
+        },
+        {
+          "name": "All sectors",
+          "level": "uk",
+          "values": [
+            3969,
+            4756
+          ]
+        }
+      ]
+    },
+    "penaltiesInNote": [
+      {
+        "quarter": "2026 Q1",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-03-31",
+        "penaltiesIssued": 561,
+        "grossValueGbpMillion": 32.6
+      },
+      {
+        "quarter": "2026 Q2",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "penaltiesIssued": 677,
+        "grossValueGbpMillion": 42
+      }
+    ],
+    "suppressed": [
+      "activity-illegal-working-and-enforcement-activity-to-the-end-of-june-2026.json: of which, warehousing, distribution and delivery services January to June 2021",
+      "activity-illegal-working-and-enforcement-activity-to-the-end-of-june-2026.json: of which, warehousing, distribution and delivery services July to December 2021"
+    ]
+  },
+  "regionYears": {
+    "source": {
+      "publisher": "Home Office",
+      "title": "Illegal working and enforcement data to the end of December 2025: by region",
+      "table": null,
+      "edition": "to the end of December 2025: by region",
+      "published": "2026-01-12",
+      "updated": "2026-10-08",
+      "url": "https://www.gov.uk/government/publications/returns-from-the-uk-and-illegal-working-activity-since-july-2024/illegal-working-and-enforcement-activity-to-the-end-of-december-2025",
+      "landing": "https://www.gov.uk/government/publications/returns-from-the-uk-and-illegal-working-activity-since-july-2024",
+      "file": "regionYears-illegal-working-and-enforcement-activity-to-the-end-of-december-2025.json",
+      "sha256": "51dff532263c0487e8db20c3fcbe25eae9487d76135d6c0d1204a001410dfb05",
+      "basis": "published_statistic",
+      "notes": [
+        "The data and statistics contained within this notice are provisional and were taken from live operational systems on 2 January 2026. In addition, the data has been matched to ONS regions based on the location of the event rather than by Immigration Compliance and Enforcement team region. As a result, data may differ from previously published numbers and are subject to further revision and change."
+      ]
+    },
+    "years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "visits": [
+      {
+        "name": "England",
+        "level": "country",
+        "values": [
+          5339,
+          1580,
+          1114,
+          3176,
+          5558,
+          6935,
+          10589
+        ]
+      },
+      {
+        "name": "East Midlands",
+        "level": "region",
+        "values": [
+          168,
+          117,
+          82,
+          258,
+          440,
+          461,
+          547
+        ]
+      },
+      {
+        "name": "East of England",
+        "level": "region",
+        "values": [
+          228,
+          45,
+          43,
+          157,
+          254,
+          383,
+          610
+        ]
+      },
+      {
+        "name": "London",
+        "level": "region",
+        "values": [
+          2047,
+          383,
+          155,
+          496,
+          1410,
+          2008,
+          2715
+        ]
+      },
+      {
+        "name": "North East",
+        "level": "region",
+        "values": [
+          222,
+          44,
+          17,
+          241,
+          254,
+          272,
+          512
+        ]
+      },
+      {
+        "name": "North West",
+        "level": "region",
+        "values": [
+          850,
+          341,
+          274,
+          560,
+          901,
+          924,
+          1771
+        ]
+      },
+      {
+        "name": "South East",
+        "level": "region",
+        "values": [
+          551,
+          184,
+          202,
+          289,
+          662,
+          910,
+          1210
+        ]
+      },
+      {
+        "name": "South West",
+        "level": "region",
+        "values": [
+          335,
+          113,
+          125,
+          365,
+          448,
+          688,
+          1289
+        ]
+      },
+      {
+        "name": "West Midlands",
+        "level": "region",
+        "values": [
+          561,
+          231,
+          187,
+          589,
+          743,
+          847,
+          1315
+        ]
+      },
+      {
+        "name": "Yorkshire and The Humber",
+        "level": "region",
+        "values": [
+          377,
+          122,
+          29,
+          221,
+          446,
+          442,
+          620
+        ]
+      },
+      {
+        "name": "Northern Ireland",
+        "level": "country",
+        "values": [
+          26,
+          5,
+          7,
+          24,
+          124,
+          106,
+          187
+        ]
+      },
+      {
+        "name": "Scotland",
+        "level": "country",
+        "values": [
+          308,
+          75,
+          90,
+          173,
+          338,
+          431,
+          695
+        ]
+      },
+      {
+        "name": "Wales",
+        "level": "country",
+        "values": [
+          331,
+          71,
+          134,
+          395,
+          444,
+          650,
+          1320
+        ]
+      },
+      {
+        "name": "United Kingdom",
+        "level": "uk",
+        "values": [
+          6004,
+          1731,
+          1345,
+          3768,
+          6464,
+          8122,
+          12791
+        ]
+      }
+    ],
+    "arrests": [
+      {
+        "name": "England",
+        "level": "country",
+        "values": [
+          2849,
+          653,
+          435,
+          1551,
+          3951,
+          4941,
+          7688
+        ]
+      },
+      {
+        "name": "East Midlands",
+        "level": "region",
+        "values": [
+          83,
+          53,
+          13,
+          70,
+          121,
+          154,
+          207
+        ]
+      },
+      {
+        "name": "East of England",
+        "level": "region",
+        "values": [
+          167,
+          30,
+          36,
+          114,
+          250,
+          324,
+          387
+        ]
+      },
+      {
+        "name": "London",
+        "level": "region",
+        "values": [
+          1214,
+          197,
+          76,
+          196,
+          999,
+          1474,
+          2172
+        ]
+      },
+      {
+        "name": "North East",
+        "level": "region",
+        "values": [
+          57,
+          24,
+          0,
+          59,
+          169,
+          198,
+          256
+        ]
+      },
+      {
+        "name": "North West",
+        "level": "region",
+        "values": [
+          197,
+          79,
+          61,
+          198,
+          505,
+          561,
+          841
+        ]
+      },
+      {
+        "name": "South East",
+        "level": "region",
+        "values": [
+          435,
+          71,
+          100,
+          180,
+          492,
+          631,
+          933
+        ]
+      },
+      {
+        "name": "South West",
+        "level": "region",
+        "values": [
+          206,
+          70,
+          41,
+          216,
+          378,
+          586,
+          1117
+        ]
+      },
+      {
+        "name": "West Midlands",
+        "level": "region",
+        "values": [
+          356,
+          108,
+          101,
+          396,
+          749,
+          714,
+          1254
+        ]
+      },
+      {
+        "name": "Yorkshire and The Humber",
+        "level": "region",
+        "values": [
+          134,
+          21,
+          7,
+          122,
+          288,
+          299,
+          521
+        ]
+      },
+      {
+        "name": "Northern Ireland",
+        "level": "country",
+        "values": [
+          16,
+          3,
+          2,
+          9,
+          99,
+          87,
+          234
+        ]
+      },
+      {
+        "name": "Scotland",
+        "level": "country",
+        "values": [
+          210,
+          30,
+          48,
+          71,
+          176,
+          269,
+          400
+        ]
+      },
+      {
+        "name": "Wales",
+        "level": "country",
+        "values": [
+          78,
+          9,
+          22,
+          85,
+          203,
+          350,
+          649
+        ]
+      },
+      {
+        "name": "United Kingdom",
+        "level": "uk",
+        "values": [
+          3153,
+          695,
+          507,
+          1716,
+          4429,
+          5647,
+          8971
+        ]
+      }
+    ],
+    "suppressed": []
+  },
+  "sectorYears": {
+    "source": {
+      "publisher": "Home Office",
+      "title": "Illegal working and enforcement activity to the end of December 2025: by illegal working sector",
+      "table": null,
+      "edition": "to the end of December 2025: by illegal working sector",
+      "published": "2026-02-04",
+      "updated": "2026-10-08",
+      "url": "https://www.gov.uk/government/publications/returns-from-the-uk-and-illegal-working-activity-since-july-2024/illegal-working-and-enforcement-activity-to-the-end-of-december-2025-by-illegal-working-sector",
+      "landing": "https://www.gov.uk/government/publications/returns-from-the-uk-and-illegal-working-activity-since-july-2024",
+      "file": "sectorYears-illegal-working-and-enforcement-activity-to-the-end-of-december-2025-by-illegal-working-sector.json",
+      "sha256": "05d6a0caceb07e8817a4f4235d89731e6cf121abe44693a30601fb08bf66ef23",
+      "basis": "published_statistic",
+      "notes": [
+        "The data and statistics contained within this notice are provisional and were taken from live operational systems on 22 January 2026. As a result, data may differ from previously published numbers and are subject to further revision and change. This may occur due to open records being updated and closed, or as a result of regular data quality and assurance exercises being undertaken.",
+        "Note that the visit categories were updated and rationalised for 2021 onwards, as such the data for 2019 and 2020 has been matched against the current relevant category where necessary.",
+        "In order to protect individual identification, any count that is less than 5 has been replaced with “<5”.",
+        "Note that the civil penalties issued within this period may have been as a result of visits which took place in the preceding year, or years, due to the time lags in cases being referred and considered and statutory deadlines for employers to respond to requests for further information. Therefore, no direct correlation should be made to enforcement visits that have taken place in the same period.",
+        "Note that not all of these civil penalties are as a result of an enforcement visit, some employers have received a penalty following an intelligence referral from another department or as a result of routine data sharing with HMRC."
+      ]
+    },
+    "years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "visits": [
+      {
+        "name": "Restaurants, takeaways and cafes",
+        "level": "sector",
+        "values": [
+          2623,
+          655,
+          446,
+          1522,
+          2269,
+          2695,
+          3559
+        ]
+      },
+      {
+        "name": "Food, drink and tobacco retail",
+        "level": "sector",
+        "values": [
+          404,
+          116,
+          188,
+          601,
+          1092,
+          1351,
+          2570
+        ]
+      },
+      {
+        "name": "Beauty industry (nail bars, tanning salons, barbers)",
+        "level": "sector",
+        "values": [
+          null,
+          null,
+          163,
+          466,
+          629,
+          1105,
+          1865
+        ]
+      },
+      {
+        "name": "Residential",
+        "level": "sector",
+        "values": [
+          null,
+          null,
+          46,
+          181,
+          721,
+          1008,
+          1331
+        ]
+      },
+      {
+        "name": "Car washes",
+        "level": "sector",
+        "values": [
+          307,
+          170,
+          129,
+          427,
+          541,
+          619,
+          808
+        ]
+      },
+      {
+        "name": "Warehousing, distribution and delivery services",
+        "level": "sector",
+        "values": [
+          149,
+          63,
+          21,
+          63,
+          181,
+          203,
+          796
+        ]
+      },
+      {
+        "name": "Retail (non-food)",
+        "level": "sector",
+        "values": [
+          1486,
+          409,
+          149,
+          168,
+          308,
+          415,
+          574
+        ]
+      },
+      {
+        "name": "Construction",
+        "level": "sector",
+        "values": [
+          298,
+          52,
+          52,
+          52,
+          140,
+          118,
+          290
+        ]
+      },
+      {
+        "name": "All others",
+        "level": "sector",
+        "values": [
+          739,
+          266,
+          151,
+          288,
+          583,
+          608,
+          1038
+        ]
+      },
+      {
+        "name": "All sectors",
+        "level": "uk",
+        "values": [
+          6006,
+          1732,
+          1345,
+          3768,
+          6464,
+          8122,
+          12831
+        ]
+      }
+    ],
+    "arrests": [
+      {
+        "name": "Restaurants, takeaways and cafes",
+        "level": "sector",
+        "values": [
+          1527,
+          299,
+          208,
+          772,
+          1559,
+          1922,
+          2523
+        ]
+      },
+      {
+        "name": "Food, drink and tobacco retail",
+        "level": "sector",
+        "values": [
+          186,
+          28,
+          47,
+          202,
+          435,
+          821,
+          823
+        ]
+      },
+      {
+        "name": "Beauty industry (nail bars, tanning salons, barbers)",
+        "level": "sector",
+        "values": [
+          null,
+          null,
+          42,
+          117,
+          326,
+          659,
+          1052
+        ]
+      },
+      {
+        "name": "Residential",
+        "level": "sector",
+        "values": [
+          null,
+          null,
+          16,
+          73,
+          563,
+          821,
+          993
+        ]
+      },
+      {
+        "name": "Car washes",
+        "level": "sector",
+        "values": [
+          90,
+          39,
+          22,
+          158,
+          518,
+          592,
+          664
+        ]
+      },
+      {
+        "name": "Warehousing, distribution and delivery services",
+        "level": "sector",
+        "values": [
+          167,
+          39,
+          13,
+          90,
+          270,
+          349,
+          1106
+        ]
+      },
+      {
+        "name": "Retail (non-food)",
+        "level": "sector",
+        "values": [
+          441,
+          119,
+          29,
+          62,
+          100,
+          146,
+          226
+        ]
+      },
+      {
+        "name": "Construction",
+        "level": "sector",
+        "values": [
+          407,
+          53,
+          60,
+          77,
+          218,
+          165,
+          588
+        ]
+      },
+      {
+        "name": "All others",
+        "level": "sector",
+        "values": [
+          335,
+          119,
+          70,
+          163,
+          439,
+          172,
+          1033
+        ]
+      },
+      {
+        "name": "All sectors",
+        "level": "uk",
+        "values": [
+          3153,
+          696,
+          507,
+          1714,
+          4428,
+          5647,
+          9008
+        ]
+      }
+    ],
+    "suppressed": [
+      "sectorYears-illegal-working-and-enforcement-activity-to-the-end-of-december-2025-by-illegal-working-sector.json: Visit category, Beauty industry (nail bars, tanning salons, barbers), 2020"
+    ]
+  },
+  "disagreements": [
+    {
+      "year": 2019,
+      "measure": "visits",
+      "values": [
+        {
+          "value": 6004,
+          "source": "regionYears"
+        },
+        {
+          "value": 6006,
+          "source": "sectorYears"
+        },
+        {
+          "value": 6006,
+          "source": "activity",
+          "basis": "derived",
+          "note": "the two half-years in the latest note, added together"
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "measure": "visits",
+      "values": [
+        {
+          "value": 1731,
+          "source": "regionYears"
+        },
+        {
+          "value": 1732,
+          "source": "sectorYears"
+        },
+        {
+          "value": 1732,
+          "source": "activity",
+          "basis": "derived",
+          "note": "the two half-years in the latest note, added together"
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "measure": "arrests",
+      "values": [
+        {
+          "value": 695,
+          "source": "regionYears"
+        },
+        {
+          "value": 696,
+          "source": "sectorYears"
+        },
+        {
+          "value": 696,
+          "source": "activity",
+          "basis": "derived",
+          "note": "the two half-years in the latest note, added together"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "measure": "arrests",
+      "values": [
+        {
+          "value": 1716,
+          "source": "regionYears"
+        },
+        {
+          "value": 1714,
+          "source": "sectorYears"
+        },
+        {
+          "value": 1714,
+          "source": "activity",
+          "basis": "derived",
+          "note": "the two half-years in the latest note, added together"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "measure": "arrests",
+      "values": [
+        {
+          "value": 4429,
+          "source": "regionYears"
+        },
+        {
+          "value": 4428,
+          "source": "sectorYears"
+        },
+        {
+          "value": 4428,
+          "source": "activity",
+          "basis": "derived",
+          "note": "the two half-years in the latest note, added together"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "measure": "visits",
+      "values": [
+        {
+          "value": 12791,
+          "source": "regionYears"
+        },
+        {
+          "value": 12831,
+          "source": "sectorYears"
+        },
+        {
+          "value": 12831,
+          "source": "activity",
+          "basis": "derived",
+          "note": "the two half-years in the latest note, added together"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "measure": "arrests",
+      "values": [
+        {
+          "value": 8971,
+          "source": "regionYears"
+        },
+        {
+          "value": 9008,
+          "source": "sectorYears"
+        },
+        {
+          "value": 9008,
+          "source": "activity",
+          "basis": "derived",
+          "note": "the two half-years in the latest note, added together"
+        }
+      ]
+    }
+  ]
+}

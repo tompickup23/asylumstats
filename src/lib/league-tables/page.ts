@@ -41,10 +41,12 @@ export function leagueStructuredData(table: LeagueTable) {
       creator: SITE_ORGANIZATION,
       publisher: SITE_ORGANIZATION,
       isBasedOn: table.columnSources?.length
-        ? [HOME_OFFICE_LOCAL_AUTHORITY_SOURCE, ...table.columnSources.map(columnSourceNode)]
-        : HOME_OFFICE_LOCAL_AUTHORITY_SOURCE,
-      ...(ROUTES_RELEASE_DATE ? { dateModified: ROUTES_RELEASE_DATE } : {}),
-      temporalCoverage: table.source.asAt,
+        ? [table.source.datasetNode ?? HOME_OFFICE_LOCAL_AUTHORITY_SOURCE, ...table.columnSources.map(columnSourceNode)]
+        : table.source.datasetNode ?? HOME_OFFICE_LOCAL_AUTHORITY_SOURCE,
+      ...(table.source.datasetNode
+        ? table.source.published ? { dateModified: table.source.published } : {}
+        : ROUTES_RELEASE_DATE ? { dateModified: ROUTES_RELEASE_DATE } : {}),
+      temporalCoverage: table.source.temporalCoverage ?? table.source.asAt,
       spatialCoverage: { "@type": "Country", name: "United Kingdom" },
       variableMeasured: table.columns.filter((c) => c.kind !== "rank").map((c) => c.label),
       distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE_URL}${tableCsvPath(table.slug)}` }]
@@ -83,7 +85,8 @@ export function rankNotes(table: LeagueTable): string[] {
 }
 
 /** "The next edition is due by 28 February 2027", or null once that date has passed. */
-export function nextReleaseLine(today = new Date().toISOString().slice(0, 10)): string | null {
+export function nextReleaseLine(today = new Date().toISOString().slice(0, 10), table?: LeagueTable): string | null {
+  if (table && table.nextRelease !== undefined) return table.nextRelease;
   const due = routesRelease().nextEditionDueBy;
   if (!due || due < today) return null;
   return `The Home Office's next edition of this table is due by ${formatFindingDate(due)}, and the table here rewrites itself when it is published.`;

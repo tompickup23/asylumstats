@@ -11,7 +11,7 @@ import AskedAndAnswered from "../../components/AskedAndAnswered.astro";
 import TrendChart from "../../components/TrendChart.astro";
 import ShareButton from "../../components/ShareButton.astro";
 import { getExplainers, TOPIC_LABELS, type Explainer } from "../../lib/explainers";
-import { SITE_NAME, SITE_URL, buildAbsoluteUrl, breadcrumbListNode } from "../../lib/site";
+import { SITE_URL, articleAttribution, buildAbsoluteUrl, breadcrumbListNode } from "../../lib/site";
 
 export function getStaticPaths() {
   return getExplainers().map((explainer) => ({ params: { slug: explainer.slug }, props: { explainer } }));
@@ -45,8 +45,7 @@ const charts = [explainer.answerChart, explainer.chart, ...(explainer.moreCharts
       image: `${SITE_URL}${ogImage}`,
       datePublished: explainerDateTime(explainer),
       dateModified: explainerDateTime(explainer),
-      author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-      publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+      ...articleAttribution(),
       isBasedOn: explainer.sources.map((source) => source.url)
     }
   ]}

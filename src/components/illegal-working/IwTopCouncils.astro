@@ -1,0 +1,35 @@
+---
+import "../../styles/illegal-working.css";
+/**
+ * The top of the council table, read from the league table builder so the order, the counts
+ * and the rate match /tables/illegal-working-penalties-by-council/ exactly.
+ */
+import { getLeagueTable, tablePath } from "../../lib/league-tables";
+import { PENALTY_TABLE_SLUG } from "../../lib/illegal-working-data";
+import { formatCell } from "../../lib/league-tables/shared";
+
+interface Props {
+  count?: number;
+}
+const { count = 10 } = Astro.props;
+const table = getLeagueTable(PENALTY_TABLE_SLUG);
+if (!table) throw new Error("IwTopCouncils: the illegal working table is missing");
+const shown = table.columns.filter((c) => ["named", "latest", "rate"].includes(c.key));
+const rows = table.rows.slice(0, count);
+---
+<div class="article-table-scroll iw-table" role="region" tabindex="0" aria-label="Top councils by named penalties, scrolls sideways on narrow screens">
+  <table>
+    <thead>
+      <tr><th scope="col">Council</th>{shown.map((c) => <th scope="col" class="num">{c.label}</th>)}</tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          <th scope="row"><a href={row.href}>{row.displayName}</a></th>
+          {shown.map((c) => <td class="num">{formatCell(c, row.cells[c.key])}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p><a href={tablePath(PENALTY_TABLE_SLUG)}>All {table.rows.length} councils, with the rate per 10,000 business sites and the CSV</a></p>

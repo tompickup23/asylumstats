@@ -18,7 +18,8 @@ const UNDATED = new Set([
   "/what-the-home-office-publishes/",
   "/methodology/",
   "/sources/",
-  "/glossary/"
+  "/glossary/",
+  "/about/"
 ]);
 
 const W3C_DATETIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/;
@@ -81,7 +82,8 @@ describe.skipIf(!built)("sitemap lastmod with time and zone", () => {
       const html = readFileSync(file, "utf8");
       const article = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
         .map(([, json]) => JSON.parse(json))
-        .find((node) => node["@type"] === "Article");
+        // News pieces are NewsArticle, a subtype of Article, and carry the same stamps.
+        .find((node) => node["@type"] === "Article" || node["@type"] === "NewsArticle");
       if (!article) {
         problems.push(`${entry.path}: no Article node`);
         continue;

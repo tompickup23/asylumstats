@@ -33,7 +33,7 @@ for (const release of releases) {
 }
 rows.sort((a, b) => b.date.localeCompare(a.date));
 
-const findingCount = findings.filter((f) => !f.data.superseded_by).length;
+const findingCount = findings.filter((f) => !f.data.superseded_by && !f.data.draft).length;
 const correctedFindings = new Set(rows.filter((r) => r.where === "finding").map((r) => r.href)).size;
 ---
 

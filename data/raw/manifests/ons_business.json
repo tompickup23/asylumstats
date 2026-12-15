@@ -1,0 +1,19 @@
+{
+  "dataset": "ons_business",
+  "publisher": "Office for National Statistics",
+  "title": "UK business: activity, size and location: 2026",
+  "table": "Table 16",
+  "tableTitle": "Number of VAT and/or PAYE based local units in districts, counties and unitary authorities within region and country by broad industry group",
+  "edition": "2026",
+  "published": "2026-09-24",
+  "asAt": "2026-03-13",
+  "asAtSource": "https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/bulletins/ukbusinessactivitysizeandlocation/2026",
+  "url": "https://www.ons.gov.uk/file?uri=/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation/2026/ukbusinessworkbook2026.xlsx",
+  "landing": "https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation",
+  "licence": "Open Government Licence v3.0",
+  "rounding": "Counts control rounded to base 5 (workbook note 7).",
+  "file": "ukbusinessworkbook2026.xlsx",
+  "sizeBytes": 1055829,
+  "sha256": "f9816fb1fcbe1019ab70b3f5fab7604d6c7d4fbce34b4b1aeb34e9969d3f6d0a",
+  "nextEdition": null
+}

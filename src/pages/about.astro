@@ -1,0 +1,158 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PUBLISHER_DISCLOSURE, publisherPersonNode } from "../lib/publisher";
+import { ABOUT_URL, CONTACT_EMAIL, SITE_NAME, SITE_URL, SOCIAL_PROFILES } from "../lib/site";
+
+// Gathers what other pages already say: the footer (who runs it, word for word), /sources/
+// and /methodology/ (inputs and rules), /corrections/, /terms/ and CLAUDE.md (licences). Keep it
+// that way: this page adds no claim of its own. The publisher's name reaches it only
+// through src/lib/publisher.ts, with the declaration attached (tests/anonymity.test.ts).
+const OGL = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/";
+const REPO_URL = "https://github.com/tompickup23/asylumstats";
+// The illegal working section may land before or after this page: the sentence about it
+// appears only when its hub is in the build, so it never links to a page that is not there.
+const hasIllegalWorking = Object.keys(import.meta.glob("./illegal-working.astro")).length > 0;
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${ABOUT_URL}#page`,
+    name: `About ${SITE_NAME}`,
+    url: ABOUT_URL,
+    inLanguage: "en-GB",
+    about: { "@id": `${SITE_URL}/#organization` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    author: publisherPersonNode()
+  }
+];
+---
+
+<BaseLayout
+  title="About asylumstats: who runs it and how it works"
+  description="Who runs asylumstats, where its asylum figures come from, how they are checked, how to report an error, and how to cite and reuse them."
+  structuredData={structuredData}
+>
+  <article class="about-page shell">
+    <p class="about-kicker">About</p>
+    <h1>About asylumstats</h1>
+    <p class="about-lede">
+      asylumstats publishes official statistics on asylum support, accommodation, cost and decisions, for the
+      UK and for each council.
+    </p>
+    <p class="about-intro">
+      It is an accountability project. Its questions are about how the system is run: Home Office secrecy,
+      dependence on hotels, slow decisions and opaque contracts.
+    </p>
+    {hasIllegalWorking && (
+      <p class="about-intro">
+        It also keeps the Home Office's <a href="/illegal-working/">named lists of illegal working penalties</a>. They do not
+        publish the workers' immigration status, so no count from them says anything about asylum seekers.
+      </p>
+    )}
+
+    <section class="about-section" id="who-runs-it" aria-labelledby="who-runs-it-title">
+      <h2 id="who-runs-it-title">Who runs it</h2>
+      <p>{PUBLISHER_DISCLOSURE}</p>
+      <p>
+        He writes the code that reads each official release and the pages that publish it.
+        The same rules apply to every figure, whatever it shows, and the code is public on <a href={REPO_URL} rel="noopener">GitHub</a>.
+      </p>
+    </section>
+
+    <section class="about-section" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">Where the figures come from</h2>
+      <p>
+        Every figure is read from a published source, most of them Home Office statistics and transparency
+        data, and names that source and its date. The <a href="/sources/">sources page</a> lists each
+        publication and what it is used for; the <a href="/methodology/">methodology</a> sets out the rules.
+      </p>
+      <p>
+        Each money figure also carries its basis: a published transaction, an audited account, a National Audit
+        Office estimate or our own calculation. Figures on different bases are shown side by side with both
+        named, never added together. When a new release is fetched, the site's tests run on the new data, and
+        data that fails them is held back until it has been checked.
+      </p>
+    </section>
+
+    <section class="about-section" id="corrections" aria-labelledby="corrections-title">
+      <h2 id="corrections-title">Corrections</h2>
+      <p>
+        A correction to a finding is a dated note on the finding itself. The <a href="/corrections/">corrections page</a>
+        collects every one of those notes, with the release diary entries that record a correction or withdrawal.
+        To report an error, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with the page address and the correct
+        figure and its source.
+      </p>
+    </section>
+
+    <section class="about-section" id="reuse" aria-labelledby="reuse-title">
+      <h2 id="reuse-title">Citing and reusing the figures</h2>
+      <p>
+        Home Office and other government figures are Crown copyright, reused under the <a href={OGL} rel="noopener">Open Government Licence v3.0</a>. National Audit Office figures are not:
+        they are National Audit Office copyright, so cite them and link the report rather than copying its
+        tables. When you use a figure from this site, please cite {SITE_NAME} and the original source. The <a href="/cited-by/">cited by page</a> lists where the site's figures have been used.
+      </p>
+      <p>
+        Sister sites: <a href="https://ukdemographics.co.uk" rel="noopener">UK Demographics</a> for population
+        projections and <a href="https://ukelections.co.uk" rel="noopener">UK Elections</a> for election results
+        and forecasts.
+      </p>
+    </section>
+
+    <section class="about-section" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>
+        Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. The site is also on <a href={SOCIAL_PROFILES.facebook} rel="me noopener">Facebook</a> and <a href={SOCIAL_PROFILES.youtube} rel="me noopener">YouTube</a>. The <a href="/privacy/">privacy notice</a> says what the site collects.
+      </p>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .about-page {
+    max-width: 720px;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+  }
+  .about-kicker {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0;
+  }
+  .about-page h1 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 600;
+    margin: 0.25rem 0 1rem;
+  }
+  .about-lede {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 0.85rem;
+  }
+  .about-intro {
+    line-height: 1.6;
+    margin: 0 0 0.85rem;
+  }
+  .about-section {
+    margin-top: 2rem;
+    scroll-margin-top: 5rem;
+  }
+  .about-section h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 0.6rem;
+  }
+  .about-section p {
+    line-height: 1.6;
+    margin: 0 0 0.85rem;
+  }
+  .about-section a {
+    color: var(--accent);
+    font-weight: 600;
+  }
+</style>
