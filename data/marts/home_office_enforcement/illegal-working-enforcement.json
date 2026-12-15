@@ -2,7 +2,7 @@
   "dataset": "home_office_enforcement",
   "title": "Illegal working enforcement: official series",
   "publisher": "Home Office",
-  "retrieved": "2026-12-14",
+  "retrieved": "2026-12-15",
   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
   "nextEdition": "2027-02-25",
   "basisRule": "Every series here is a published statistic. Cash collected (a written answer) and the audited accounts are other bases: they may be compared beside these figures with both named, and never summed with them, subtracted from them or divided into a rate unless the result is labelled derived and names its inputs.",
