@@ -56,6 +56,10 @@ const textColumns = [
         {regions.map((region) => <option value={region}>{region}</option>)}
       </select>
     </label>
+    <label class="lt-field">
+      <span>Sort by</span>
+      <select data-lt-sort></select>
+    </label>
     <button type="button" class="lt-download" data-lt-csv>Download this view as CSV</button>
     <p class="lt-count" data-lt-count aria-live="polite">Showing {rows.length.toLocaleString("en-GB")} of {rows.length.toLocaleString("en-GB")} councils</p>
   </div>

@@ -1,5 +1,5 @@
 /**
- * Sorting, region filter, council search and "download this view as CSV" for every
+ * Sorting (by heading, or by the "Sort by" menu where a phone hides the headings), region filter, council search and "download this view as CSV" for every
  * LeagueTable on the page. The table is complete and in its default order without this;
  * the script only reorders and hides rows the server already drew. Nulls sort last in
  * both directions, because "Not published" is not a small number.
@@ -28,6 +28,7 @@ function setUp(root: HTMLElement) {
   const region = root.querySelector<HTMLSelectElement>("[data-lt-region]");
   const count = root.querySelector<HTMLElement>("[data-lt-count]");
   const download = root.querySelector<HTMLButtonElement>("[data-lt-csv]");
+  const sortMenu = root.querySelector<HTMLSelectElement>("[data-lt-sort]");
   root.querySelector<HTMLElement>("[data-lt-controls]")?.removeAttribute("hidden");
 
   function sortBy(index: number, direction: Direction) {
@@ -45,6 +46,28 @@ function setUp(root: HTMLElement) {
     headers.forEach((th, i) => {
       if (i === index) th.setAttribute("aria-sort", direction);
       else if (th.hasAttribute("aria-sort")) th.setAttribute("aria-sort", "none");
+    });
+    if (sortMenu) sortMenu.value = `${index}:${direction}`;
+  }
+
+  // The menu offers every heading both ways, worded for what each end means.
+  const ends = (kind: string | undefined): [Direction, string][] =>
+    kind === "text"
+      ? [["ascending", "A to Z"], ["descending", "Z to A"]]
+      : kind === "rank"
+        ? [["ascending", "top first"], ["descending", "bottom first"]]
+        : [["descending", "highest first"], ["ascending", "lowest first"]];
+  if (sortMenu) {
+    headers.forEach((th, index) => {
+      for (const [direction, words] of ends(th.dataset.kind)) {
+        sortMenu.add(new Option(`${th.dataset.label ?? ""}: ${words}`, `${index}:${direction}`));
+      }
+    });
+    const opening = headers.findIndex((th) => th.getAttribute("aria-sort") === "ascending" || th.getAttribute("aria-sort") === "descending");
+    if (opening >= 0) sortMenu.value = `${opening}:${headers[opening].getAttribute("aria-sort")}`;
+    sortMenu.addEventListener("change", () => {
+      const [index, direction] = sortMenu.value.split(":");
+      sortBy(Number(index), direction as Direction);
     });
   }
 

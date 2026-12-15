@@ -34,6 +34,12 @@
 .lt-field input {
   min-width: 14rem;
 }
+.lt-field select {
+  max-width: 100%;
+}
+.lt-field {
+  max-width: 100%;
+}
 .lt-download {
   cursor: pointer;
   color: var(--accent);
