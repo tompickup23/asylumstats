@@ -5,14 +5,17 @@ name: Live site freshness
 # three days, something is stopping deploys, and this opens an issue saying so.
 #
 # Belt and braces with the report-failure job in deploy.yml: that one catches a failed
-# deploy, this one also catches a deploy that never ran.
+# deploy, this one also catches a deploy that never ran. The second step does the same
+# for the data refresh: it opens an issue when refresh-data.yml has not started for days.
 on:
   schedule:
     - cron: "0 9 * * *"
   workflow_dispatch:
 
+# actions: read is for listing refresh-data.yml runs in the second step.
 permissions:
   contents: read
+  actions: read
   issues: write
 
 jobs:
@@ -38,6 +41,43 @@ jobs:
               gh issue create --label deploy-failed \
                 --title "Live site is behind main" \
                 --body "The live site was built $live, but main changed $(date -u -d @"$main_epoch" +%F) and has not been deployed in $age_days days."
+            fi
+            exit 1
+          fi
+
+      # A refresh that never starts. refresh-data.yml is scheduled three days a week, and
+      # a run that fails says so in its own red status or in a refresh-failed issue. A run
+      # that never happens says nothing. GitHub schedules are best effort, and in
+      # December 2026 this repository's scheduled runs started 7 to 20 hours late. Sister
+      # repositories on the same account were just as late, including crons set at 15
+      # and 30 minutes past the hour, so it is GitHub's queue and not the cron lines.
+      # The Monday 14 December run had not started 17 hours after its slot.
+      #
+      # So if no refresh of any kind (scheduled or dispatched, red or green) has started
+      # for STALE_DAYS, open one issue. The longest gap between runs since the Thursday
+      # cron was added in August 2026 is 3.3 days, so five days is past any normal
+      # delay. This check is itself on a schedule and is delayed with the rest; it still
+      # notices within a day or so. Reads run dates only; no GitHub event data is
+      # interpolated here.
+      - name: Check a data refresh has run recently
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STALE_DAYS: 5
+        run: |
+          last="$(gh run list --workflow refresh-data.yml --limit 1 --json createdAt --jq '.[0].createdAt // empty')"
+          if [ -z "$last" ]; then
+            echo "No refresh-data.yml run found."
+            exit 1
+          fi
+          idle_days=$(( ($(date -u +%s) - $(date -u -d "$last" +%s)) / 86400 ))
+          echo "Last data refresh started $last, $idle_days day(s) ago."
+          if [ "$idle_days" -ge "$STALE_DAYS" ]; then
+            gh label create refresh-stale --color B60205 --description "No data refresh has run for days" --force
+            if [ -z "$(gh issue list --label refresh-stale --state open --json number --jq '.[0].number')" ]; then
+              gh issue create --label refresh-stale \
+                --title "No data refresh for $idle_days days" \
+                --body "The last run of refresh-data.yml started $last. It is scheduled Monday, Thursday and Saturday, so at least one should have started since. GitHub drops or delays scheduled runs under load; dispatch the refresh by hand (Actions, Refresh data, Run workflow) and close this issue once a run has started."
             fi
             exit 1
           fi

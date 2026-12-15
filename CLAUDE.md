@@ -109,7 +109,7 @@ npm run ingest:lancashirecc # Fetch + transform LCC data
 
 Push to `main` triggers `.github/workflows/deploy.yml`: `npm ci`, `npm test`, `npm run check`, build, the built-site guards, the Playwright mobile, desktop and search specs, IndexNow, then deploy to GitHub Pages. A failed deploy opens a `deploy-failed` issue, and `live-freshness.yml` opens one if the live build falls more than three days behind `main`.
 
-Data refresh: `.github/workflows/refresh-data.yml` (Monday 08:00 and Thursday 12:00 and 16:00 UTC, or dispatch). Runs every ingest, reports figures that moved 15% or more, runs `npm test` on the new data, and only then commits to `main` and dispatches a deploy. Data that fails the tests goes to a `data/refresh-failed-*` branch with a `refresh-failed` issue. Tests must check shape and cross-source agreement, never pin a figure from one release: two pinned values held every deploy for nine days in October 2026.
+Data refresh: `.github/workflows/refresh-data.yml` (Monday 08:00, Thursday 12:00 and 16:00, and Saturday 12:00 UTC, or dispatch). Those are the cron slots, not start times: in December 2026 scheduled runs started 7 to 20 hours late here and on sister repositories, whatever the minute, and `live-freshness.yml` opens a `refresh-stale` issue when no refresh has started for five days. Runs every ingest, reports figures that moved 15% or more, runs `npm test` on the new data, and only then commits to `main` and dispatches a deploy. Data that fails the tests goes to a `data/refresh-failed-*` branch with a `refresh-failed` issue. Tests must check shape and cross-source agreement, never pin a figure from one release: two pinned values held every deploy for nine days in October 2026.
 
 ## Critical Rules
 
