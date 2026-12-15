@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T22:29:33.718Z",
+  "generated_at": "2026-12-15T04:47:06.912Z",
   "dataset_id": "money_ledger",
   "source_files": [
     {
@@ -10,7 +10,7 @@
     {
       "name": "hotelEntityLedger",
       "path": "data/marts/hotel_entities/hotel-entity-ledger.json",
-      "sha256": "03e715da441eda726ccaaa5a76192a178d538ef023356353d2d7d8baefe095a5"
+      "sha256": "658fe4712f710082590c71c5f5af6d4cbe10fd09124bdb291f0caeb43d7db033"
     },
     {
       "name": "followMoney",

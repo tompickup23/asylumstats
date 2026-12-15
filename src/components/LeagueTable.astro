@@ -4,10 +4,12 @@
  * script. src/scripts/league-table.ts adds sort, region filter, search and a CSV of the
  * current view. Rows arrive ranked and ordered from src/lib/league-tables; nothing here
  * sorts, clamps or drops a value. Null is drawn "Not published" (or the column's own
- * nullLabel), never zero. The source is required, and is the table's caption.
+ * nullLabel), never zero. The source is required, and is the table's caption, drawn
+ * under the rows so the numbers come first.
  */
 import type { ColumnSource, LeagueColumn, LeagueRow, LeagueSource } from "../lib/league-tables";
 import { formatCell, sourceLine } from "../lib/league-tables";
+import { councilRowId } from "../lib/league-tables/place-comparison";
 import "../styles/league-table.css";
 
 interface Props {
@@ -32,21 +34,21 @@ const barColumn = columns.find((column) => column.bar);
 const barMax = barColumn ? Math.max(0, ...rows.map((row) => Number(row.cells[barColumn.key] ?? 0))) : 0;
 const barWidth = (value: unknown) =>
   typeof value === "number" && barMax > 0 ? (value / barMax).toFixed(4) : "0";
-// The overall rank sits beside the council; every other column follows in registry order.
+// The overall rank leads the row, then the council; every other column follows in
+// registry order, and the region last. Country stays in the CSV but is not drawn: the
+// region already names the nation outside England.
 const firstRank = columns.find((column) => column.key === "rank");
 const rest = columns.filter((column) => column !== firstRank);
 const ariaSort = (key: string) => (key === defaultSort.key ? defaultSort.direction : "none");
-const textColumns = [
-  { key: "region", label: "Region", value: (row: LeagueRow) => row.regionName },
-  { key: "country", label: "Country", value: (row: LeagueRow) => row.countryName }
-];
+const short = (column: LeagueColumn) => column.short ?? column.label;
+const count = rows.length.toLocaleString("en-GB");
 ---
 
 <div class="lt" id={id} data-league-table data-csv-name={csvName} data-source={sourceLine(source)}>
   <div class="lt-controls" data-lt-controls hidden>
-    <label class="lt-field">
+    <label class="lt-field lt-field-search">
       <span>Find a council</span>
-      <input type="search" data-lt-search autocomplete="off" />
+      <input type="search" data-lt-search autocomplete="off" placeholder="Type a name" />
     </label>
     <label class="lt-field">
       <span>Region</span>
@@ -55,59 +57,73 @@ const textColumns = [
         {regions.map((region) => <option value={region}>{region}</option>)}
       </select>
     </label>
-    <button type="button" class="lt-download" data-lt-csv>Download this view as CSV</button>
-    <p class="lt-count" data-lt-count aria-live="polite">Showing {rows.length.toLocaleString("en-GB")} of {rows.length.toLocaleString("en-GB")} councils</p>
+    <label class="lt-field">
+      <span>Sort by</span>
+      <select data-lt-sort></select>
+    </label>
+    <div class="lt-actions">
+      <button type="button" class="lt-button lt-reset" data-lt-reset hidden>Reset</button>
+      <button type="button" class="lt-button" data-lt-csv>Download this view (CSV)</button>
+    </div>
+    <p class="lt-count" data-lt-count aria-live="polite">Showing {count} of {count} councils</p>
   </div>
   <div class="lt-scroll" role="region" aria-labelledby={`${id}-caption`} tabindex="0">
     <table class="lt-table">
       <caption id={`${id}-caption`}><span class="lt-caption-text">{caption}</span></caption>
       <thead>
         <tr>
-          <th scope="col" class="lt-council" data-kind="text" data-label="Council" aria-sort="none">
-            <button type="button">Council</button>
-          </th>
           {firstRank && (
-            <th scope="col" class="lt-num" data-kind="rank" data-label={firstRank.label} aria-sort="none">
-              <button type="button">{firstRank.label}</button>
+            <th scope="col" class="lt-num lt-rank" data-kind="rank" data-label={firstRank.label} data-short={short(firstRank)} aria-sort="none">
+              <button type="button"><span class="lt-h">{short(firstRank)}</span>{firstRank.sub && <span class="lt-sub">{firstRank.sub}</span>}</button>
             </th>
           )}
-          {textColumns.map((column) => (
-            <th scope="col" class="lt-text lt-secondary" data-kind="text" data-label={column.label} aria-sort="none">
-              <button type="button">{column.label}</button>
-            </th>
-          ))}
+          <th scope="col" class="lt-council" data-kind="text" data-label="Council" data-short="Council" aria-sort="none">
+            <button type="button"><span class="lt-h">Council</span></button>
+          </th>
           {rest.map((column) => (
-            <th scope="col" class:list={["lt-num", { "lt-secondary": column.secondary }]} data-kind={column.kind} data-label={column.label} aria-sort={ariaSort(column.key)}>
-              <button type="button">{column.label}</button>
+            <th scope="col" class:list={["lt-num", { "lt-secondary": column.secondary, "lt-main": column.bar }]} data-kind={column.kind} data-label={column.label} data-short={short(column)} aria-sort={ariaSort(column.key)}>
+              <button type="button"><span class="lt-h">{short(column)}</span>{column.sub && <span class="lt-sub">{column.sub}</span>}</button>
             </th>
           ))}
+          <th scope="col" class="lt-text lt-secondary" data-kind="text" data-label="Region" data-short="Region" aria-sort="none">
+            <button type="button"><span class="lt-h">Region</span></button>
+          </th>
+          <th scope="col" class="lt-text lt-hide" data-kind="text" data-label="Country" aria-sort="none">Country</th>
         </tr>
       </thead>
       <tbody>
         {rows.map((row) => (
-            <tr data-region={row.regionName} data-code={row.areaCode} data-search={`${row.displayName} ${row.areaName}`.toLowerCase()}>
-              <th scope="row" class="lt-council"><a href={row.href}>{row.displayName}</a></th>
+            <tr data-region={row.regionName} data-code={row.areaCode} data-search={`${row.displayName} ${row.areaName}`.toLowerCase()} id={councilRowId(row.areaCode)}>
               {firstRank && (
-                <td class="lt-num lt-rank" data-label={firstRank.label} data-value={row.cells[firstRank.key] ?? ""}>
+                <td class="lt-num lt-rank" data-label={short(firstRank)} data-value={row.cells[firstRank.key] ?? ""}>
                   {formatCell(firstRank, row.cells[firstRank.key])}
                 </td>
               )}
-              {textColumns.map((column) => <td class="lt-text lt-secondary" data-label={column.label}>{column.value(row)}</td>)}
+              <th scope="row" class="lt-council"><a href={row.href}>{row.displayName}</a></th>
               {rest.map((column) => {
                 const value = row.cells[column.key];
                 return (
-                  <td class:list={["lt-num", { "lt-secondary": column.secondary, "lt-null": value === null, "lt-main": column.bar }]} data-label={column.label} data-value={value ?? ""}>
-                    {column.bar && <span class="lt-bar" style={`--lt-w: ${barWidth(value)}`} aria-hidden="true"></span>}
-                    <span class="lt-val">{formatCell(column, value)}</span>
+                  <td class:list={["lt-num", { "lt-secondary": column.secondary, "lt-null": value === null, "lt-main": column.bar }]} data-label={short(column)} data-value={value ?? ""}>
+                    {column.bar ? (
+                      <span class="lt-barcell">
+                        <span class="lt-track" aria-hidden="true"><span class="lt-bar" style={`--lt-w: ${barWidth(value)}`}></span></span>
+                        <span class="lt-val">{formatCell(column, value)}</span>
+                      </span>
+                    ) : (
+                      <span class="lt-val">{formatCell(column, value)}</span>
+                    )}
                   </td>
                 );
               })}
+              <td class="lt-text lt-secondary lt-region" data-label="Region">{row.regionName}</td>
+              <td class="lt-text lt-hide" data-label="Country">{row.countryName}</td>
             </tr>
         ))}
       </tbody>
     </table>
+    <p class="lt-empty" data-lt-empty hidden>No council matches. Clear the search or choose another region.</p>
   </div>
-  <button type="button" class="lt-more" data-lt-more hidden>Show all {rows.length.toLocaleString("en-GB")} councils</button>
+  <button type="button" class="lt-more" data-lt-more hidden>Show all {count} councils</button>
 </div>
 
 <script>

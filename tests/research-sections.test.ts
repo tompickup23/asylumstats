@@ -16,14 +16,15 @@ const items: ResearchItem[] = readdirSync(dir).map((file) => {
       updated: field("updated"),
       featured: field("featured") ? Number(field("featured")) : undefined,
       content_type: (field("content_type") ?? "finding") as ResearchItem["data"]["content_type"],
-      superseded_by: field("superseded_by")
+      superseded_by: field("superseded_by"),
+      draft: field("draft") === "true"
     }
   };
 });
 
 describe("research page order", () => {
   const { latest, featured, groups } = arrangeResearch(items);
-  const live = items.filter((item) => !item.data.superseded_by);
+  const live = items.filter((item) => !item.data.superseded_by && !item.data.draft);
 
   it("leads with the three most recently published or revised pieces", () => {
     const newest = [...live]

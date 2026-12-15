@@ -1,0 +1,36 @@
+/**
+ * Components placed inside a finding's article at a named anchor, so the markdown carries an
+ * empty `<span id="..."></span>` and no chart code. Each component lands under the heading
+ * that follows its anchor and that section's opening paragraph (splitAtAnchor in
+ * src/lib/finding-body-html.ts), or straight after the anchor when no heading follows.
+ * Anchors must appear in the article in the order listed; a missing one stops the build.
+ */
+import TrueCostCategoryChart from "./TrueCostCategoryChart.astro";
+import IwFilm from "./illegal-working/IwFilm.astro";
+import IwYearChart from "./illegal-working/IwYearChart.astro";
+import IwYearTable from "./illegal-working/IwYearTable.astro";
+import IwUnplaced from "./illegal-working/IwUnplaced.astro";
+import IwTopCouncils from "./illegal-working/IwTopCouncils.astro";
+import IwIssuedCollected from "./illegal-working/IwIssuedCollected.astro";
+import IwAuditedAccounts from "./illegal-working/IwAuditedAccounts.astro";
+
+export interface FindingInsert {
+  anchor: string;
+  // Astro components are typed loosely across .ts files.
+  component: (props: Record<string, never>) => unknown;
+}
+
+export const FINDING_INSERTS: Record<string, FindingInsert[]> = {
+  "true-cost-of-asylum": [{ anchor: "the-total", component: TrueCostCategoryChart }],
+  "illegal-working-penalties-2008-2026": [
+    { anchor: "iw-film", component: IwFilm },
+    { anchor: "iw-years", component: IwYearChart },
+    { anchor: "iw-year-table", component: IwYearTable },
+    { anchor: "iw-unplaced", component: IwUnplaced },
+    { anchor: "iw-councils", component: IwTopCouncils }
+  ],
+  "illegal-working-penalties-issued-and-collected": [
+    { anchor: "iw-panels", component: IwIssuedCollected },
+    { anchor: "iw-audited", component: IwAuditedAccounts }
+  ]
+};

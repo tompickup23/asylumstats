@@ -9,18 +9,19 @@
  */
 import type { QuotedItem } from "../official-figures";
 
-export type ExplainerTopic = "numbers" | "accommodation" | "arrivals" | "decisions" | "afterGrant";
+export type ExplainerTopic = "numbers" | "accommodation" | "arrivals" | "decisions" | "afterGrant" | "work";
 
 export const TOPIC_LABELS: Record<ExplainerTopic, string> = {
   numbers: "How many",
   accommodation: "Hotels, support and cost",
   arrivals: "Arrivals",
   decisions: "Decisions and appeals",
-  afterGrant: "After a grant"
+  afterGrant: "After a grant",
+  work: "Work and illegal working"
 };
 
 /** Topic order on the hubs: the questions with the most search interest first. */
-export const TOPIC_ORDER: ExplainerTopic[] = ["numbers", "accommodation", "arrivals", "decisions", "afterGrant"];
+export const TOPIC_ORDER: ExplainerTopic[] = ["numbers", "accommodation", "arrivals", "decisions", "afterGrant", "work"];
 
 export interface ExplainerSource {
   label: string;

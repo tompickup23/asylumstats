@@ -8,6 +8,8 @@ import { explainerPath, getExplainers } from "../lib/explainers";
 import { getLeagueTables, tablePath } from "../lib/league-tables";
 import { areaCostDateModified } from "../lib/area-cost-dataset";
 import { CITATIONS } from "../lib/citations";
+import { hubChangedOn } from "../lib/illegal-working-figures";
+import { arrangeNews } from "../lib/research-sections";
 import {
   editorialDateTime, explainerDateTime, newestDateTime, routesReleaseDateTime, ukDateTime,
   OFFICIAL_RELEASE_TIME
@@ -64,6 +66,18 @@ export const GET: APIRoute = async () => {
     }
   }
 
+  // A table read from its own source (the illegal working lists) changed when that source
+  // was last published, which its Dataset carries as dateModified, not on the Reg_02 day.
+  for (const table of getLeagueTables()) {
+    if (table.source.datasetNode && table.source.published) {
+      lastmod.set(tablePath(table.slug), ukDateTime(table.source.published, "00:00"));
+    }
+  }
+
+  // The illegal working hub shows figures from six sources; it changes when the newest of
+  // them was published.
+  lastmod.set("/illegal-working/", ukDateTime(hubChangedOn(), "00:00"));
+
   // /cost/ prices the Home Office count at published rates, so it changes when any of its
   // inputs is republished: the date its Dataset carries as dateModified.
   const costChanged = areaCostDateModified();
@@ -75,8 +89,8 @@ export const GET: APIRoute = async () => {
   // A superseded article declares another page canonical, so listing it here would ask
   // search engines to index a URL we have just told them is not the canonical one.
   const findings = (await getCollection("findings")).filter((f) => !f.data.superseded_by);
-  // A withdrawn finding is noindex, so it is not offered for indexing here either.
-  for (const finding of findings.filter((f) => !f.data.withdrawn)) {
+  // A withdrawn or draft finding is noindex, so it is not offered for indexing here either.
+  for (const finding of findings.filter((f) => !f.data.withdrawn && !f.data.draft)) {
     const path = `/findings/${finding.id.replace(/\.md$/, "")}/`;
     paths.push(path);
     const changed = finding.data.updated ?? finding.data.date;
@@ -97,6 +111,9 @@ export const GET: APIRoute = async () => {
   if (newestExplainer) lastmod.set("/explained/", newestExplainer);
 
   const newestFinding = newestDate(...findings.map((f) => f.data.updated ?? f.data.date));
+  // /news/ lists the news pieces, so it changed when the newest of them did.
+  const newestNews = newestDate(...arrangeNews(findings).map((f) => f.data.updated ?? f.data.date));
+  if (newestNews && paths.includes("/news/")) lastmod.set("/news/", editorialDateTime(newestNews));
   // /findings/ lists the explainers under "Questions answered" as well as the findings.
   const findingsHubChanged = newestDateTime(newestFinding && editorialDateTime(newestFinding), newestExplainer);
   if (findingsHubChanged) lastmod.set("/findings/", findingsHubChanged);
@@ -126,8 +143,8 @@ export const GET: APIRoute = async () => {
   // Left without lastmod, because no honest date exists: /spending/, /entities/ and
   // /what-the-home-office-publishes/ read the Home Office transparency files, whose
   // manifest records no publication date and whose mart generatedAt moves on every run
-  // whether or not a figure changed; /methodology/, /sources/ and /glossary/ are prose
-  // with no recorded revision date.
+  // whether or not a figure changed; /methodology/, /sources/, /glossary/ and /about/ are
+  // prose with no recorded revision date.
 
   const urlEntries = paths
     .map((path) => {

@@ -464,5 +464,246 @@ export const SMALL_BOATS_COUNT_SCOPE: {
   licence: "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
 };
 
+/**
+ * Illegal working: rules and figures that arrive as prose. Every one was read in the primary
+ * document on 14 December 2026. None refreshes itself; the quarterly series (penalties
+ * issued, visits, arrests, sponsor action) are in the illegal-working-enforcement mart.
+ *
+ * Basis. Penalties issued (CP_02) are a gross value at the point of issue, before
+ * objections, appeals and the faster payment discount. Debt collected (UIN 48370) is cash
+ * received in each quarter, for penalties issued in any year. They are different
+ * measures: shown side by side with both named, never summed, subtracted or turned into a
+ * collection rate (tests/illegal-working.test.ts).
+ */
+export const PENALTY_DEBT_COLLECTED = {
+  basis: "written_answer" as const,
+  label: "Illegal working civil penalty debt collected",
+  unit: "£ million",
+  /** As the answer's table prints them, quarter by quarter. */
+  quarters: [
+    ["2025 Q1", 6.6],
+    ["2025 Q2", 7],
+    ["2025 Q3", 6.7],
+    ["2025 Q4", 6.8],
+    ["2026 Q1", 7],
+    ["2026 Q2", 6.5],
+    ["2026 Q3", 6.6]
+  ] as Array<[string, number]>,
+  /** The answer's own total row, kept to check the quarters against. */
+  statedTotal: 47.2,
+  appliesTo: "January 2025 to September 2026",
+  quote: "payments received in any given year may relate to penalties issued in previous years",
+  source: "Home Office answer to written question UIN 48370, 4 December 2026",
+  url: "https://questions-statements.parliament.uk/written-questions/detail/2026-12-01/48370",
+  published: "2026-12-04",
+  read: "2026-12-14"
+};
+
+/**
+ * The question before UIN 48370 asked how much of each quarter's penalties had been
+ * collected. The Home Office answer of 1 December 2026, read in full through the Parliament
+ * written questions API on 14 December 2026, ends: "We are unable to provide cohort data on
+ * how many and what proportion of the penalties issued in each quarter have been paid."
+ */
+export const COHORT_ANSWER = {
+  quote: "unable to provide cohort data",
+  source: "Home Office answer to written question UIN 47091, 1 December 2026",
+  url: "https://questions-statements.parliament.uk/written-questions/detail/2026-11-26/47091",
+  published: "2026-12-01",
+  read: "2026-12-14"
+};
+
+/**
+ * The statutory maximum per illegal worker. SI 2024/82, article 2, substitutes "£60,000" for
+ * "£20,000" in the 2008 Maximum Penalty Order. Made 23 January 2024; article 1(2) brings it
+ * into force on 22 January 2024 "or, if later, on the twenty-first day after the day on
+ * which it is made", which is 13 February 2024. Article 2(2): the new maximum does not apply
+ * where the breach happened only before that date.
+ */
+export const ILLEGAL_WORKING_MAXIMUM_PENALTY = {
+  value: 60000,
+  previous: 20000,
+  label: "Maximum civil penalty per illegal worker",
+  inForce: "2024-02-13",
+  appliesTo: "breaches from 13 February 2024",
+  source:
+    "The Immigration (Employment of Adults Subject to Immigration Control) (Maximum Penalty) (Amendment) Order 2024 (SI 2024/82), article 2",
+  url: "https://www.legislation.gov.uk/uksi/2024/82/made",
+  published: "2024-01-23"
+} satisfies OfficialFigure & Record<string, string | number>;
+
+/**
+ * Where the Home Office starts the calculation, per worker, from the code of practice of
+ * 1 October 2026, section 5, page 32: £45,000 for a first breach within three years and
+ * £60,000 for a repeat breach within three years. The previous starting points, £15,000 and
+ * £20,000, are from note 2 to table CP_02 (Immigration Enforcement data, July to September
+ * 2026). The faster payment option is on page 29 of the code: 30 per cent off if paid within
+ * 21 days, first penalty only, not by instalments.
+ */
+export const ILLEGAL_WORKING_PENALTY_LEVELS = {
+  firstBreach: 45000,
+  repeatBreach: 60000,
+  previousFirstBreach: 15000,
+  previousRepeatBreach: 20000,
+  repeatWindowYears: 3,
+  fasterPaymentPct: 30,
+  fasterPaymentDays: 21,
+  source: "Home Office, Code of practice on preventing illegal working: Right to Work Scheme for employers, 1 October 2026, section 5 (page 32) and page 29",
+  url: "https://assets.publishing.service.gov.uk/media/6abe1532943e890cb55e5d97/Code_of_practice_on_preventing_illegal_working_-_Right_to_Work_Scheme_for_employers.pdf",
+  landing: "https://www.gov.uk/government/publications/illegal-working-penalties-codes-of-practice-for-employers",
+  codeDate: "1 October 2026",
+  published: "2026-11-20",
+  previousSource: "Home Office, Immigration Enforcement data: July to September 2026, table CP_02, note 2"
+};
+
+/**
+ * The criminal offence, which is separate from the civil penalty: section 21 of the
+ * Immigration, Asylum and Nationality Act 2006, for an employer who knows or has reasonable
+ * cause to believe the worker has no right to work. The code of practice (page 11) says it
+ * covers the civil scheme only. The sentence is from GOV.UK's own page.
+ */
+export const ILLEGAL_WORKING_OFFENCE = {
+  maxYears: 5,
+  fine: "an unlimited fine",
+  section: "section 21 of the Immigration, Asylum and Nationality Act 2006",
+  sectionUrl: "https://www.legislation.gov.uk/ukpga/2006/13/section/21",
+  source: "GOV.UK, Penalties for employing illegal workers",
+  url: "https://www.gov.uk/penalties-for-employing-illegal-workers",
+  read: "2026-12-14"
+};
+
+/**
+ * Section 48 of the Border Security, Asylum and Immigration Act 2025 extends the illegal
+ * working provisions of the 2006 Act beyond contracts of employment, to other working
+ * arrangements. Commenced on 1 October 2026 by SI 2026/683, regulation 2 (made 24 June 2026).
+ */
+export const SECTION_48_COMMENCEMENT = {
+  date: "2026-10-01",
+  dateLabel: "1 October 2026",
+  section: "Border Security, Asylum and Immigration Act 2025, section 48",
+  source: "The Border Security, Asylum and Immigration Act 2025 (Commencement No. 4) Regulations 2026 (SI 2026/683), regulation 2",
+  url: "https://www.legislation.gov.uk/uksi/2026/683/made",
+  published: "2026-06-24"
+};
+
+/**
+ * Who the Home Office names. Its quarterly list on GOV.UK covers employers who have not
+ * paid, or are not paying regularly, 28 days after exhausting objection and appeal rights,
+ * and employers served with a second or further penalty once those rights are exhausted,
+ * paid or not. Read from the publication page on 14 December 2026; the list then covered
+ * 1 April to 30 June 2026. So the list is a subset of penalties issued, never the total.
+ */
+export const NAMING_RULE = {
+  unpaidDays: 28,
+  latestListPeriod: "1 April to 30 June 2026",
+  source: "Home Office, Illegal working civil penalties for UK employers",
+  url: "https://www.gov.uk/government/publications/illegal-working-penalties-uk-report",
+  published: "2026-11-30",
+  read: "2026-12-14"
+};
+
+/**
+ * Permission to work for people seeking asylum. Immigration Rules Part 11B, paragraphs 360
+ * to 360E, read on GOV.UK on 14 December 2026 (page updated 26 March 2026): an applicant may
+ * apply if there is no first decision "within one year" of the claim being recorded, and
+ * only where the delay "cannot be attributed to the applicant". 360A: jobs in Appendix
+ * Skilled Occupations at RQF level 6 or above, no self-employment, no setting up a
+ * business. Caseworker guidance version 18.0 (26 March 2026) says applications made on or
+ * after 26 March 2026 are held to that list, and earlier ones to the Immigration Salary
+ * List; the change came in Statement of Changes HC 1691.
+ */
+export const PERMISSION_TO_WORK = {
+  waitMonths: 12,
+  changed: "2026-03-26",
+  changedLabel: "26 March 2026",
+  rule: "Appendix Skilled Occupations at RQF level 6 or above",
+  ruleBefore: "the Immigration Salary List",
+  statementOfChanges: "HC 1691",
+  rulesSource: "Immigration Rules, Part 11B, paragraphs 360 to 360E",
+  rulesUrl: "https://www.gov.uk/guidance/immigration-rules/immigration-rules-part-11b",
+  guidanceSource: "Home Office, Permission to work and volunteering for asylum seekers, version 18.0, 26 March 2026",
+  guidanceUrl:
+    "https://www.gov.uk/government/publications/handling-applications-for-permission-to-take-employment-instruction/permission-to-work-and-volunteering-for-asylum-seekers-accessible",
+  published: "2026-03-26",
+  read: "2026-12-14",
+  /**
+   * The guidance's stated reasons for the restriction, under "Policy intention", in our
+   * words. Its first reason, quoted: "ensure a clear distinction between economic migration
+   * and asylum".
+   */
+  policyQuote: "ensure a clear distinction between economic migration and asylum"
+};
+
+/**
+ * No count of asylum seekers granted permission to work was found in the Home Office's
+ * published statistics. Checked on 14 December 2026, every sheet of: Immigration and
+ * protection data, Asylum Support data and Visas, status and immigration data (migration
+ * transparency data, July to September 2026), and the asylum summary tables, year ending
+ * September 2026. Searched for "permission to work", "right to work", "permission to take"
+ * and "employment": no matches. If a count is published, replace this with it.
+ */
+export const PERMISSION_TO_WORK_COUNT_SEARCH = {
+  checked: "2026-12-14",
+  publications: [
+    {
+      label: "Home Office, migration transparency data, July to September 2026",
+      url: "https://www.gov.uk/government/statistical-data-sets/migration-transparency-data"
+    },
+    {
+      label: "Home Office, immigration system statistics data tables, year ending September 2026",
+      url: "https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables"
+    }
+  ]
+};
+
+/**
+ * Visits and arrests in 2025 as the Home Office Annual Report and Accounts 2025 to 2026
+ * (HC 440) states them, page 31: 12,831 visits and 9,008 arrests. They match the sector note
+ * of 4 February 2026 and the half-years in the June 2026 note; the regional note of
+ * 12 January 2026 gives 12,791 and 8,971.
+ */
+export const ANNUAL_REPORT_ILLEGAL_WORKING_2025 = {
+  visits: 12831,
+  arrests: 9008,
+  year: 2025,
+  source: "Home Office, Annual Report and Accounts 2025 to 2026 (HC 440), page 31",
+  url: "https://www.gov.uk/government/publications/home-office-annual-report-and-accounts-2025-to-2026",
+  published: "2026-07-14"
+};
+
+/**
+ * Civil penalties in the Home Office Trust Statement, Annual Report and Accounts 2025 to 2026
+ * (HC 440), read in the PDF (36.54_HO_ARA_25-26_WEB.pdf, sha256 c8cda7ee...1350, the file in
+ * data/raw/manifests/home_office_ara.json) on 14 December 2026. Pages are as printed; the PDF
+ * page is five higher. £ thousands as printed.
+ *
+ * Note 2.2 (page 357) is illegal working alone: revenue from illegal workers' civil penalties.
+ * Revenue is recognised "when a penalty is issued" (note 1.4, page 352), and illegal worker
+ * figures are "net of discounts for prompt payment" (note 1, page 350).
+ *
+ * Notes 3.1 (page 358) and 3.3 (page 359) cover every immigration civil penalty: illegal
+ * workers, right to rent, clandestine entrants and carriers (note 1.5, page 353). They are
+ * never shown as illegal working figures.
+ */
+export const TRUST_STATEMENT_CIVIL_PENALTIES_2025_26 = {
+  basis: "audited_account" as const,
+  year: "2025 to 2026",
+  yearEnd: "2026-03-31",
+  illegalWorkersRevenueGbpThousand: 96594,
+  illegalWorkersRevenuePage: 357,
+  allPenaltiesReceivablesBeforeImpairmentGbpThousand: 201064,
+  allPenaltiesImpairmentGbpThousand: 144723,
+  receivablesPage: 358,
+  allPenaltiesWrittenOffGbpThousand: 34280,
+  writtenOffPage: 359,
+  scopeNote: "Receivables, impairment and write-offs cover all immigration civil penalties, not only illegal working.",
+  publisher: "Home Office",
+  title: "Annual Report and Accounts 2025 to 2026 (HC 440)",
+  url: "https://assets.publishing.service.gov.uk/media/6a58e9953ae256c99b702f50/36.54_HO_ARA_25-26_WEB.pdf",
+  landing: "https://www.gov.uk/government/publications/home-office-annual-report-and-accounts-2025-to-2026",
+  published: "2026-07-14",
+  read: "2026-12-14"
+};
+
 export const gbp = (value: number) =>
   `£${value.toLocaleString("en-GB", { minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 })}`;

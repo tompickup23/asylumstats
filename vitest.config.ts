@@ -2,6 +2,15 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    include: ["tests/**/*.test.{ts,mjs}"],
-  },
+    projects: [
+      {
+        test: {
+          name: "unit",
+          include: ["tests/**/*.test.{ts,mjs}"],
+          exclude: ["tests/astro/**", "**/node_modules/**"]
+        }
+      },
+      "./vitest.astro.config.ts"
+    ]
+  }
 });

@@ -1,4 +1,5 @@
 ---
+import { SCOPE_LABELS } from "../lib/scope-labels";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageContents from "../components/PageContents.astro";
 import regionalSourceWatch from "../data/live/regional-source-watch.json";
@@ -19,23 +20,7 @@ type WatchRow = {
   notes: string;
 };
 
-const scopeGroups = [
-  {
-    id: "route_specific",
-    label: "Route specific",
-    description: "Direct asylum, refugee, or route-specific evidence that can support public charts and claims."
-  },
-  {
-    id: "local_route_relevant",
-    label: "Local route relevant",
-    description: "Place-level sources that are safe to publish when tied to a route or scheme with clear logic."
-  },
-  {
-    id: "context_only",
-    label: "Context only",
-    description: "Useful research or infrastructure sources that stay out of the public product unless promoted."
-  }
-];
+const scopeGroups = SCOPE_LABELS;
 
 const sourcesByScope = scopeGroups.map((group) => ({
   ...group,

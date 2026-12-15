@@ -41,6 +41,7 @@ export function leagueSource(): LeagueSource {
 
 /** "Home Office, <title>, table Reg_02, as at 30 September 2026": the caption and cite line. */
 export function sourceLine(source: LeagueSource): string {
+  if (source.line) return source.line;
   return `${source.publisher}, ${source.title}, table ${source.table}, as at ${formatFindingDate(source.asAt)}`;
 }
 

@@ -1,0 +1,45 @@
+---
+/**
+ * What the Home Office does not publish on illegal working, each item with the source that
+ * says so. Collection by year of issue is stated only as far as written answer UIN 48370
+ * supports it: its figures are cash by quarter of receipt.
+ */
+import { COHORT_ANSWER, PENALTY_DEBT_COLLECTED, PERMISSION_TO_WORK_COUNT_SEARCH } from "../../lib/official-figures";
+import { formatFindingDate } from "../../lib/finding-dates";
+const councilAnswer = "https://questions-statements.parliament.uk/written-questions/detail/2026-12-04/49894";
+const councilAnswerOther = "https://questions-statements.parliament.uk/written-questions/detail/2026-12-04/49892";
+---
+<ul class="iw-not-published">
+  <li>
+    <strong>Penalties by council.</strong> Asked in Parliament, the Home Office said it "records civil penalty activity by postcode rather than by
+    local authority area" and could not give council figures (written answers to questions <a href={councilAnswerOther}>49892</a>
+    and <a href={councilAnswer}>49894</a>, 14 December 2026). The <a href="/tables/illegal-working-penalties-by-council/">council table</a> here is
+    built from its named lists instead, and counts named penalties only.
+  </li>
+  <li>
+    <strong>The workers' immigration status.</strong> Neither the named lists nor the statistics on visits and arrests publish the immigration
+    status of the workers, so no figure in this section says anything about asylum seekers.
+  </li>
+  <li>
+    <strong>Asylum seekers granted permission to work.</strong> We found no published count. We looked, on
+    {" "}{formatFindingDate(PERMISSION_TO_WORK_COUNT_SEARCH.checked)}, in {PERMISSION_TO_WORK_COUNT_SEARCH.publications.map((p) => p.label).join(" and ")}.
+  </li>
+  <li>
+    <strong>Collection by year of issue.</strong> The latest collection figures given to Parliament are cash received by quarter
+    (<a href={PENALTY_DEBT_COLLECTED.url}>written answer UIN 48370</a>, {formatFindingDate(PENALTY_DEBT_COLLECTED.published)}). The answer says
+    "{PENALTY_DEBT_COLLECTED.quote}", so how much of any year's penalties was paid cannot be read from it. Asked for that directly, the Home
+    Office said it was "unable to provide cohort data" (<a href={COHORT_ANSWER.url}>written answer UIN 47091</a>,
+    {" "}{formatFindingDate(COHORT_ANSWER.published)}).
+  </li>
+</ul>
+
+<style>
+  .iw-not-published {
+    margin: 0.75rem 0 1.5rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .iw-not-published li + li {
+    margin-top: 0.6rem;
+  }
+</style>

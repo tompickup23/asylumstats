@@ -1,0 +1,56 @@
+---
+/**
+ * What the Home Office does publish on illegal working, one line per source, each saying
+ * what it counts and on what basis. Titles and dates are read from the marts and
+ * official-figures.ts.
+ */
+import { penaltyMart } from "../../lib/illegal-working-data";
+import { loadEnforcement } from "../../lib/illegal-working";
+import { PENALTY_DEBT_COLLECTED, TRUST_STATEMENT_CIVIL_PENALTIES_2025_26 as TRUST } from "../../lib/official-figures";
+import { formatFindingDate } from "../../lib/finding-dates";
+
+const mart = penaltyMart();
+const { penalties, activity } = loadEnforcement();
+const firstQuarter = penalties.quarters[0].quarter.slice(0, 4);
+---
+<dl class="iw-published">
+  <div>
+    <dt><a href={mart.source.collectionUrl}>{mart.source.title}</a></dt>
+    <dd>
+      Each quarter, the penalties named, with the employer's postcode and the penalty value. Named penalties only, replaced by the next list; the latest covers
+      {" "}{mart.source.latestList.periodAsPublished}, published {formatFindingDate(mart.source.latestList.published)}. Counted here from every
+      list kept since {formatFindingDate(mart.source.firstList).replace(/^\d{1,2} /, "")}.
+    </dd>
+  </div>
+  <div>
+    <dt><a href={penalties.source.landing}>{penalties.source.title}</a>, table {penalties.source.table}</dt>
+    <dd>All illegal working civil penalties issued and their gross value, by quarter from {firstQuarter}. A published statistic, national only.</dd>
+  </div>
+  <div>
+    <dt><a href={activity.source.url}>{activity.source.title}</a></dt>
+    <dd>Illegal working visits and arrests by half-year, region and sector. A published statistic.</dd>
+  </div>
+  <div>
+    <dt><a href={PENALTY_DEBT_COLLECTED.url}>Written answer UIN 48370</a>, {formatFindingDate(PENALTY_DEBT_COLLECTED.published)}</dt>
+    <dd>Penalty debt collected by quarter, {PENALTY_DEBT_COLLECTED.appliesTo}. Cash received, for penalties of any year.</dd>
+  </div>
+  <div>
+    <dt><a href={TRUST.landing}>{TRUST.title}</a>, Trust Statement</dt>
+    <dd>Revenue from illegal workers' penalties, and receivables, impairment and write-offs for all immigration civil penalties. An audited account, by financial year.</dd>
+  </div>
+</dl>
+
+<style>
+  .iw-published {
+    display: grid;
+    gap: 0.85rem;
+    margin: 0.75rem 0 1.5rem;
+  }
+  .iw-published dt {
+    font-weight: 600;
+  }
+  .iw-published dd {
+    margin: 0.2rem 0 0;
+    font-size: 0.95rem;
+  }
+</style>

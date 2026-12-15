@@ -38,6 +38,7 @@ src/data/mock/      → editorial content  → overview.json (official KPIs), re
 - `scripts/lib/csv-parser.mjs` — RFC 4180 CSV parser, `readCsv()`, `fileSha256()`, `hashId()`. Used by both transform scripts.
 - `scripts/sync/sync-from-ukd.mjs`: `src/data/live/ethnic-projections.json` is a byte-for-byte copy of UK Demographics' file at a named commit (`npm run sync:ukd -- --commit <sha>`), recorded with its sha256 in `data/sync/ukd-ethnic-projections.json`. Never edit it here or run the model scripts in `scripts/model/` against it: fix it in UKD and sync. `npm run sync:ukd:check`, `scripts/audit/projection-integrity.mjs` (check 0) and `tests/ukd-sync.test.ts` check identity. Barnsley and Sheffield are keyed E08000016 and E08000019 in that file and E08000038 and E08000039 in the Home Office data; `projectionCode()` in `src/lib/ethnic-projections.ts` resolves either.
 - `scripts/lib/nomis-guard.mjs`: `refuseNomisDatasetApi()`. Nomis's robots.txt disallows `nomisweb.co.uk/api/` for all agents, so since 12 Oct 2026 the four scripts that called it (`fetch-census-ethnicity`, `fetch-census-2011-ethnicity-age`, `fetch-census-2011-migration`, `fetch-economic-data`) stop there before any request and print the raw files already held and the ONS download for the same table, where one is identified. `tests/nomis-guard.test.ts` fails if any other file under `scripts/` mentions the dataset API.
+- `src/vendor/estate-kit/`: the Estate Kit at tag v0.6.5 (charts and tokens), guarded by `npm run verify:vendor` in pretest, prebuild and deploy. New charts use kit forms; no new chart component of the site's own. Never edit the copy. Refresh steps and what is not yet applied: `src/vendor/README.md`.
 
 ## Key File Locations
 
@@ -108,11 +109,12 @@ npm run ingest:lancashirecc # Fetch + transform LCC data
 
 Push to `main` triggers `.github/workflows/deploy.yml`: `npm ci`, `npm test`, `npm run check`, build, the built-site guards, the Playwright mobile, desktop and search specs, IndexNow, then deploy to GitHub Pages. A failed deploy opens a `deploy-failed` issue, and `live-freshness.yml` opens one if the live build falls more than three days behind `main`.
 
-Data refresh: `.github/workflows/refresh-data.yml` (Monday 08:00 and Thursday 12:00 and 16:00 UTC, or dispatch). Runs every ingest, reports figures that moved 15% or more, runs `npm test` on the new data, and only then commits to `main` and dispatches a deploy. Data that fails the tests goes to a `data/refresh-failed-*` branch with a `refresh-failed` issue. Tests must check shape and cross-source agreement, never pin a figure from one release: two pinned values held every deploy for nine days in October 2026.
+Data refresh: `.github/workflows/refresh-data.yml` (Monday 08:00, Thursday 12:00 and 16:00, and Saturday 12:00 UTC, or dispatch). Those are the cron slots, not start times: in December 2026 scheduled runs started 7 to 20 hours late here and on sister repositories, whatever the minute, and `live-freshness.yml` opens a `refresh-stale` issue when no refresh has started for five days. Runs every ingest, reports figures that moved 15% or more, runs `npm test` on the new data, and only then commits to `main` and dispatches a deploy. Data that fails the tests goes to a `data/refresh-failed-*` branch with a `refresh-failed` issue. Tests must check shape and cross-source agreement, never pin a figure from one release: two pinned values held every deploy for nine days in October 2026.
 
 ## Critical Rules
 
 1. **Scope discipline is law**: Only `route_specific` and `local_route_relevant` content on public pages. Generic council spending stays as `context_only` background infrastructure.
+   `enforcement_context` (labels in `src/lib/scope-labels.ts`) is allowed for the illegal working section only: Home Office named penalty lists, by council. **Worker status rule:** the lists do not publish the workers' immigration status, so no sentence may link those counts to asylum seekers, and every count is "penalties on the Home Office's named lists" (an employer penalised more than once is counted each time), never "penalties issued" and never a number of employers.
 2. **Source provenance on every claim**: Every KPI, chart, and data point must have a `sourceUrl` linking to the original official publication.
 3. **Do NOT reference AI DOGE or ECA CRM**: These are internal research tools. All published content must be self-standing. Tests enforce this.
 4. **Do NOT publish Lancashire council spending as asylum data**: The LCC layer is context infrastructure only.
@@ -201,6 +203,69 @@ description inside Google's pixel budget and every link to a page that exists.
   strip reads the same helper.
 - `content_type: news` is for dated pieces on this week's events; they should link on to
   the evergreen explainer.
+
+## Illegal working section (added 14 Dec 2026)
+
+Hub `/illegal-working/`, the council table `/tables/illegal-working-penalties-by-council/`, two
+findings (`illegal-working-penalties-2008-2026`, `illegal-working-penalties-issued-and-collected`),
+the news piece, three explainers (topic "work") and the place page row. Scope label
+`enforcement_context` (Critical Rule 1).
+
+**Two marts.**
+- `src/data/live/illegal-working-penalties.json` (committed): penalties named in every Home Office
+  list, by council and list year. Built by `npm run ingest:penalties` from a private store
+  (`~/observatory-data/raw/illegal_working_penalties/`) that CI cannot see, so it is **not** in the
+  refresh job. Loader `src/lib/illegal-working-data.ts`.
+- `illegal-working-enforcement.json` (CP_02 penalties issued, SC_01, visits and arrests), from public
+  GOV.UK files by `npm run ingest:enforcement`, which the refresh job runs. Loader `src/lib/illegal-working.ts`.
+- Rate denominator: `npm run fetch:businesssites` (ONS UK business workbook, Table 16 local units,
+  committed extract in `data/canonical/ons_business/`). Map outlines: `npm run fetch:ladboundaries`.
+  Both yearly, by hand.
+
+**Adding a new named list.** Add it to the store, run `npm run ingest:penalties`, check the
+reconciliation it prints, `npm test`, `BUILD_OG=1 npm run build`. Titles, the year chart, the
+table and the place rows move on their own. The film's figures in `src/lib/finding-videos.ts` do
+not: they describe the film, which covers lists to June 2026.
+
+**Copy rules.** Every count from the lists is "penalties on the Home Office's named lists", never "penalties
+issued" and never employers: an employer is named only if unpaid 28 days after appeal rights end, or on a
+second or later penalty, and one penalised more than once is counted each time. No count of distinct
+employers is published (it needs name matching the repo does not hold); `tests/illegal-working-unit.test.ts`
+guards this. The lists do not publish the workers' immigration status, so no sentence links a count to
+asylum seekers. List years are not a trend (the rule on who is named dates from a publishing policy of
+January 2012 and earlier lists followed other rules; one national list replaced six regional lists from
+October 2024, a format change; the maximum rose 13 February 2024): no per cent change, bars from zero, never a line. Bases (named list rows,
+CP_02 published statistic, written answer cash collected, HC 440 audited account) sit side by side,
+each named, and are never summed, subtracted or turned into a rate; the one cross-source figure,
+named penalties per 10,000 business sites, is labelled derived. No names of people or businesses.
+
+**Kit forms.** Every chart and tile in the section is an Estate Kit form reading
+`src/lib/illegal-working-figures.ts` (the figure record); add a figure there, never a typed number in
+a page. Components are in `src/components/illegal-working/`; findings place them through
+`src/components/finding-inserts.ts` at `<span id>` anchors. ZeroBar cannot draw a gap: a year with
+no list has no point, and the notes beside the chart name it.
+
+### News and the About page (added 14 Dec 2026)
+
+- **What counts as news:** a dated piece on something that happened this week: a new
+  official release, an announcement, a scheme's first figures. Analysis that stays true
+  after the week is a finding or an explainer. News stays at `/findings/<slug>/`;
+  `/news/` lists it (`arrangeNews()` in `research-sections.ts`), `/news-sitemap.xml`
+  offers pieces first published in the last two days, the feed marks them `News`, and
+  each emits `NewsArticle` with a headline of at most 110 characters (`newsHeadline()` in
+  `src/lib/news.ts` falls back to `seo_title`). `tests/news.test.ts` requires a date, a
+  headline inside the limit and at least one link to `/explained/`, `/tables/`, a place
+  page or a finding.
+- **Release-day rule:** `npm run news:draft` writes a draft from the two held editions of
+  the council support table (`src/data/live/local-route-releases.json`) to
+  `data/drafts/news/`, which is gitignored and outside the collection, so nothing is
+  built from it. It refuses when the two editions are the same. A person checks every
+  figure against both source files, adds the context, and moves the file into
+  `src/content/findings/` by hand. It is not wired into `refresh-data.yml`.
+- **No name on news.** A news piece, like every finding, explainer, place page and OG
+  card, never carries the publisher's name: its author and publisher are the site.
+  The name lives in `src/lib/publisher.ts` with the declared interest, and only the
+  footer and `/about/` read it (`tests/anonymity.test.ts` allowlists that one file).
 
 ## Cross-repo integration
 

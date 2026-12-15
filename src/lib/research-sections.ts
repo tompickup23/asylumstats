@@ -31,6 +31,7 @@ export interface ResearchItem {
     featured?: number;
     content_type: "finding" | "article" | "news";
     superseded_by?: string;
+    draft?: boolean;
   };
 }
 
@@ -49,7 +50,8 @@ const byDisplayDate = <T extends ResearchItem>(a: T, b: T) =>
   b.data.date.localeCompare(a.data.date);
 
 export function arrangeResearch<T extends ResearchItem>(items: T[]) {
-  const live = items.filter((item) => !item.data.superseded_by);
+  // Drafts are built at their URL for checking but are not promoted anywhere until published.
+  const live = items.filter((item) => !item.data.superseded_by && !item.data.draft);
   const latest = [...live].sort(byDisplayDate).slice(0, 3);
   const featured = live
     .filter((item) => item.data.featured !== undefined)
@@ -68,4 +70,21 @@ export function arrangeResearch<T extends ResearchItem>(items: T[]) {
     throw new Error(`Findings with no research group: ${orphans.map((item) => item.id).join(", ")}`);
   }
   return { latest, featured, groups };
+}
+
+/**
+ * True for a piece whose frontmatter says `draft: true`. It takes any object so that a
+ * collection entry type-checks whether or not its schema declares the flag.
+ */
+export const isDraft = (data: object): boolean => (data as { draft?: unknown }).draft === true;
+
+/**
+ * Every published news piece, newest shown date first: the /news/ index, the news sitemap and
+ * the Latest strip all order by the same rule, so the three never disagree about what is newest.
+ * A draft is built at its URL for checking and is left out here, as it is everywhere else.
+ */
+export function arrangeNews<T extends ResearchItem>(items: T[]): T[] {
+  return items
+    .filter((item) => item.data.content_type === "news" && !item.data.superseded_by && !isDraft(item.data))
+    .sort(byDisplayDate);
 }

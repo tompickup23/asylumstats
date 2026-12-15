@@ -1,0 +1,75 @@
+{
+  "dataset": "home_office_enforcement",
+  "publisher": "Home Office",
+  "release": "Migration transparency data (Immigration Enforcement and Sponsorship workbooks) and the illegal working enforcement activity notes",
+  "cadence": "quarterly (transparency data); the activity notes have no stated cycle",
+  "nextEdition": "2027-02-25",
+  "landing": "https://www.gov.uk/government/statistical-data-sets/migration-transparency-data",
+  "areaTier": "UK (national); regions and sectors in the activity notes",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "retrieved": "2026-12-15",
+  "fileCount": 5,
+  "totalBytes": 193427,
+  "files": [
+    {
+      "id": "enforcement",
+      "kind": "workbook",
+      "title": "Immigration Enforcement data: July to September 2026",
+      "table": "CP_02",
+      "file": "immigration-enforcement-data-jul-to-sep-2026.ods",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6b073454dd1c746a6c9dbf2f/immigration-enforcement-data-jul-to-sep-2026.ods",
+      "landing": "https://www.gov.uk/government/statistical-data-sets/migration-transparency-data",
+      "published": "2026-11-26",
+      "sizeBytes": 88051,
+      "sha256": "f747aa20269708fb36b9ba4433de8acc55168f6e6d9469b21628d7c214f76fdd"
+    },
+    {
+      "id": "sponsorship",
+      "kind": "workbook",
+      "title": "Sponsorship transparency data: July to September 2026",
+      "table": "SC_01",
+      "file": "sponsorship-transparency-data-jul-to-sep-2026.ods",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6b0581d76f387bc21cab8d91/sponsorship-transparency-data-jul-to-sep-2026.ods",
+      "landing": "https://www.gov.uk/government/statistical-data-sets/migration-transparency-data",
+      "published": "2026-11-26",
+      "sizeBytes": 59714,
+      "sha256": "ec46adfcaf43ed4a7209e8fdd1e5a184d54ea43c31c45dff72b81c2e451a7b65"
+    },
+    {
+      "id": "activity",
+      "kind": "html_note",
+      "title": "Illegal working and enforcement activity to the end of June 2026",
+      "file": "activity-illegal-working-and-enforcement-activity-to-the-end-of-june-2026.json",
+      "sourceUrl": "https://www.gov.uk/government/publications/returns-from-the-uk-and-illegal-working-activity-since-july-2024/illegal-working-and-enforcement-activity-to-the-end-of-june-2026",
+      "landing": "https://www.gov.uk/government/publications/returns-from-the-uk-and-illegal-working-activity-since-july-2024",
+      "published": "2026-08-07",
+      "updated": "2026-10-08",
+      "sizeBytes": 21644,
+      "sha256": "c8b7a39512288650f8f970a5c23672e985409f88858664e3bf6aad73d46a7f19"
+    },
+    {
+      "id": "regionYears",
+      "kind": "html_note",
+      "title": "Illegal working and enforcement data to the end of December 2025: by region",
+      "file": "regionYears-illegal-working-and-enforcement-activity-to-the-end-of-december-2025.json",
+      "sourceUrl": "https://www.gov.uk/government/publications/returns-from-the-uk-and-illegal-working-activity-since-july-2024/illegal-working-and-enforcement-activity-to-the-end-of-december-2025",
+      "landing": "https://www.gov.uk/government/publications/returns-from-the-uk-and-illegal-working-activity-since-july-2024",
+      "published": "2026-01-12",
+      "updated": "2026-10-08",
+      "sizeBytes": 15360,
+      "sha256": "51dff532263c0487e8db20c3fcbe25eae9487d76135d6c0d1204a001410dfb05"
+    },
+    {
+      "id": "sectorYears",
+      "kind": "html_note",
+      "title": "Illegal working and enforcement activity to the end of December 2025: by illegal working sector",
+      "file": "sectorYears-illegal-working-and-enforcement-activity-to-the-end-of-december-2025-by-illegal-working-sector.json",
+      "sourceUrl": "https://www.gov.uk/government/publications/returns-from-the-uk-and-illegal-working-activity-since-july-2024/illegal-working-and-enforcement-activity-to-the-end-of-december-2025-by-illegal-working-sector",
+      "landing": "https://www.gov.uk/government/publications/returns-from-the-uk-and-illegal-working-activity-since-july-2024",
+      "published": "2026-02-04",
+      "updated": "2026-10-08",
+      "sizeBytes": 8658,
+      "sha256": "05d6a0caceb07e8817a4f4235d89731e6cf121abe44693a30601fb08bf66ef23"
+    }
+  ]
+}

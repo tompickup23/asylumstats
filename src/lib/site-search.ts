@@ -22,6 +22,9 @@ export interface SiteSearchEntry {
 }
 
 const STATIC_PAGE_ENTRIES: SiteSearchEntry[] = [
+  { href: "/illegal-working/", title: "Illegal working penalties", kind: "page", kicker: "Named penalties, by council",
+    description: "What the Home Office publishes on illegal working penalties, issued and collected, and what it does not, with the council map.",
+    priority: 100, searchText: "illegal working penalties fines employers civil penalty named penalties named lists right to work council map issued collected arrests" },
   { href: "/cost/", title: "Asylum costs by town", kind: "page", kicker: "Cost and burden share",
     description: "Priced subtotals, missing costs and relative burden across every local authority.",
     priority: 118, searchText: "asylum costs town burden share taxpayers priced subtotal hotel rates csv" },
@@ -114,6 +117,24 @@ const STATIC_PAGE_ENTRIES: SiteSearchEntry[] = [
     description: "Every published investigation: data-backed findings with full source citations across spending, routes, demographics, backlog, accountability, crime, SEND, and social care.",
     priority: 115,
     searchText: "findings investigations research analysis published findings data-backed evidence citations spending routes demographics backlog accountability crime send social care pressure"
+  },
+  {
+    href: "/news/",
+    title: "News",
+    kind: "page",
+    kicker: "Dated pieces",
+    description: "News on asylum figures and announcements, newest first, each linking on to the explainer or table that stays current.",
+    priority: 112,
+    searchText: "news latest this week announcement new figures release day asylum news"
+  },
+  {
+    href: "/about/",
+    title: "About",
+    kind: "page",
+    kicker: "Who runs the site",
+    description: "Who runs asylumstats, where its figures come from, how they are checked, corrections, reuse and contact.",
+    priority: 103,
+    searchText: "about who runs it author publisher contact corrections licence reuse cite open government licence"
   },
   {
     href: "/releases/",

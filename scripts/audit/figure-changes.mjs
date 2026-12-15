@@ -8,11 +8,19 @@
 // for a week). A large move is not a fault; it is something worth a second look.
 //
 // Usage: node scripts/audit/figure-changes.mjs [--base HEAD] [--threshold 15] [--min 100]
-// Compares every JSON file under src/data/live/ in the working tree against --base.
+// Compares every JSON file under src/data/live/ in the working tree against --base, and
+// every mart that sync-live copies there. Those live copies are gitignored, so until
+// 14 December 2026 this report had nothing to compare them with and stayed silent on
+// small boats, routes, tribunals and fourteen other datasets.
+//
+// A year-to-date figure restarts on 1 January: 25,000 by December becomes 300 a week
+// later. That is not a move, so when a file's yearToDate.year changes the figures under
+// yearToDate are listed as restarted rather than compared.
 
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { SYNCED } from "../lib/synced-marts.mjs";
 
 const args = process.argv.slice(2);
 const option = (name, fallback) => {
@@ -62,15 +70,33 @@ function readBase(file) {
 }
 
 const changes = [];
-for (const name of readdirSync(liveDir).filter((entry) => entry.endsWith(".json")).sort()) {
-  const file = join(liveDir, name);
+const restarted = [];
+const syncedLive = new Set(Object.values(SYNCED));
+const files = [
+  ...readdirSync(liveDir)
+    .filter((entry) => entry.endsWith(".json") && !syncedLive.has(entry))
+    .sort()
+    .map((name) => ({ name, file: join(liveDir, name) })),
+  ...Object.entries(SYNCED).map(([martPath, name]) => ({ name, file: join("data/marts", martPath) }))
+];
+for (const { name, file } of files) {
   const before = readBase(file);
   if (before === null) continue;
-  const after = JSON.parse(readFileSync(file, "utf8"));
+  let after;
+  try {
+    after = JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    continue;
+  }
+  const beforeYear = before?.yearToDate?.year;
+  const afterYear = after?.yearToDate?.year;
+  const yearTurned = typeof beforeYear === "number" && typeof afterYear === "number" && beforeYear !== afterYear;
+  if (yearTurned) restarted.push({ file: name, beforeYear, afterYear });
   const beforeFlat = flatten(before, "", new Map());
   const afterFlat = flatten(after, "", new Map());
   for (const [path, oldValue] of beforeFlat) {
     if (!afterFlat.has(path) || /generated_?at/i.test(path)) continue;
+    if (yearTurned && path.startsWith("yearToDate.")) continue;
     const newValue = afterFlat.get(path);
     if (Math.max(Math.abs(oldValue), Math.abs(newValue)) < minValue || oldValue === 0) continue;
     const pct = ((newValue - oldValue) / Math.abs(oldValue)) * 100;
@@ -95,6 +121,13 @@ if (shown.length > 0) {
       `| ${change.file} | \`${change.path}\` | ${change.oldValue} | ${change.newValue} | ${change.pct > 0 ? "+" : ""}${change.pct.toFixed(1)}% |`
     );
   }
+}
+for (const { file, beforeYear, afterYear } of restarted) {
+  lines.push(
+    "",
+    `${file}: the year to date restarted, ${beforeYear} to ${afterYear}, so its yearToDate figures are not compared. ` +
+      `Check the page reads as the start of ${afterYear}, not as a fall.`
+  );
 }
 console.log(lines.join("\n"));
 
