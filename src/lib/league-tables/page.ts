@@ -47,7 +47,9 @@ export function leagueStructuredData(table: LeagueTable) {
         ? table.source.published ? { dateModified: table.source.published } : {}
         : ROUTES_RELEASE_DATE ? { dateModified: ROUTES_RELEASE_DATE } : {}),
       temporalCoverage: table.source.temporalCoverage ?? table.source.asAt,
-      spatialCoverage: { "@type": "Country", name: "United Kingdom" },
+      spatialCoverage: table.view
+        ? { "@type": "Place", name: `${table.view.area.name}, United Kingdom` }
+        : { "@type": "Country", name: "United Kingdom" },
       variableMeasured: table.columns.filter((c) => c.kind !== "rank").map((c) => c.label),
       distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE_URL}${tableCsvPath(table.slug)}` }]
     },

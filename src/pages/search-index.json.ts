@@ -3,6 +3,7 @@ import { getPublicSearchEntries } from "../lib/site-search";
 import { getCollection } from "astro:content";
 import { explainerPath, getExplainers } from "../lib/explainers";
 import { getLeagueTables, tablePath } from "../lib/league-tables";
+import { getLeagueTableViews } from "../lib/league-tables/views";
 
 export const prerender = true;
 
@@ -44,7 +45,27 @@ export const GET: APIRoute = async () => {
     searchText: `${t.title} ${t.seoTitle} ${t.summary} league table ranking councils`.toLowerCase()
   }));
 
-  return new Response(JSON.stringify([...entries, ...explainerEntries, ...tableEntries, ...findingEntries]), {
+  // Area views of the tables, below the UK tables: "asylum seekers in Lancashire" finds the view.
+  const viewEntries = getLeagueTableViews().map((v) => ({
+    href: tablePath(v.slug),
+    title: v.title,
+    kind: "page" as const,
+    kicker: "League table",
+    description: v.answer,
+    priority: 90,
+    searchText: `${v.title} ${v.seoTitle} ${v.view.area.name} league table councils`.toLowerCase()
+  }));
+  const chartsEntry = {
+    href: "/charts/",
+    title: "Charts to download",
+    kind: "page" as const,
+    kicker: "Charts",
+    description: "Every league table chart as an image to download and share, each with its source.",
+    priority: 60,
+    searchText: "charts download images share league table cards"
+  };
+
+  return new Response(JSON.stringify([...entries, ...explainerEntries, ...tableEntries, ...viewEntries, chartsEntry, ...findingEntries]), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "public, max-age=3600"

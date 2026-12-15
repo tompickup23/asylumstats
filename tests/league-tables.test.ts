@@ -8,6 +8,9 @@ import { rankNotes } from "../src/lib/league-tables/page";
 import { loadLocalRouteLatest } from "../src/lib/route-data";
 import { buildPlacePath } from "../src/lib/site-identity";
 import { descriptionWidth, titleWidth, DESCRIPTION_LIMIT_PX, TITLE_LIMIT_PX } from "../src/lib/serp";
+import { getLeagueTableViews, viewsForCouncil, ukRatePer10k, VIEW_MIN_COUNCILS, VIEW_TABLE_SLUGS } from "../src/lib/league-tables/views";
+import { CARD_MAX_ROWS, CHARTS_PAGE, getShareCards, cardRows } from "../src/lib/league-tables/cards";
+import { leagueStructuredData } from "../src/lib/league-tables/page";
 
 /**
  * The /tables/ pages list every council in the Home Office local authority table. They
@@ -196,6 +199,154 @@ describe("competition ranks", () => {
   });
 });
 
+const views = getLeagueTableViews();
+
+describe("area views of the tables", () => {
+  it("cuts only the three tables where a local cut means something, into areas with unique paths", () => {
+    expect(new Set(views.map((v) => v.view.parentSlug))).toEqual(new Set(VIEW_TABLE_SLUGS));
+    expect(new Set(views.map((v) => v.slug)).size).toBe(views.length);
+    // Every table is cut into the same areas, so each view links across to the others.
+    const areasOf = (slug: string) => views.filter((v) => v.view.parentSlug === slug).map((v) => v.view.area.slug).sort();
+    for (const slug of VIEW_TABLE_SLUGS) expect(areasOf(slug)).toEqual(areasOf(VIEW_TABLE_SLUGS[0]));
+  });
+
+  it("makes no two views of one table with the same councils", () => {
+    for (const slug of VIEW_TABLE_SLUGS) {
+      const keys = views.filter((v) => v.view.parentSlug === slug).map((v) => v.rows.map((r) => r.areaCode).sort().join());
+      expect(new Set(keys).size).toBe(keys.length);
+    }
+  });
+
+  for (const v of views) {
+    describe(v.slug, () => {
+      const parent = table(v.view.parentSlug);
+
+      it(`has at least ${VIEW_MIN_COUNCILS} councils, each the parent's own row with identical cells and ranks`, () => {
+        expect(v.rows.length).toBeGreaterThanOrEqual(VIEW_MIN_COUNCILS);
+        expect(v.view.councils).toBe(v.rows.length);
+        expect(v.view.ukCouncils).toBe(parent.rows.length);
+        const byCodeParent = new Map(parent.rows.map((r) => [r.areaCode, r]));
+        for (const row of v.rows) expect(row).toStrictEqual(byCodeParent.get(row.areaCode));
+        // In the parent's order.
+        const order = parent.rows.map((r) => r.areaCode).filter((code) => v.rows.some((r) => r.areaCode === code));
+        expect(v.rows.map((r) => r.areaCode)).toEqual(order);
+        expect(v.columns).toBe(parent.columns);
+        expect(v.source).toBe(parent.source);
+      });
+
+      it("keeps only councils of its area", () => {
+        const { area } = v.view;
+        if (area.kind !== "county") {
+          for (const row of v.rows) expect([row.regionName, row.countryName]).toContain(area.name);
+        }
+      });
+
+      it("totals equal the sum of its rows, and the UK totals the sum of the parent's", () => {
+        const sum = (rows: typeof v.rows, key: string) => rows.reduce((t, r) => t + ((r.cells[key] as number | null) ?? 0), 0);
+        for (const total of v.view.totals) {
+          expect(total.area).toBe(sum(v.rows, total.key));
+          expect(total.uk).toBe(sum(parent.rows, total.key));
+        }
+        if (v.view.rate) {
+          const people = sum(v.rows, v.view.rate.key);
+          const residents = v.rows.reduce((t, r) => t + byCode.get(r.areaCode)!.population, 0);
+          expect(v.view.rate.area).toBeCloseTo((people / residents) * 10_000, 9);
+          expect(v.view.rate.uk).toBe(ukRatePer10k(parent));
+        }
+      });
+
+      it("fits its title and description in what Google renders, with no dashes or gaps", () => {
+        expect(titleWidth(v.seoTitle), v.seoTitle).toBeLessThanOrEqual(TITLE_LIMIT_PX);
+        expect(descriptionWidth(v.seoDescription), v.seoDescription).toBeLessThanOrEqual(DESCRIPTION_LIMIT_PX);
+        const text = JSON.stringify({ ...v, rows: undefined, columns: undefined });
+        expect(text).not.toMatch(DASH);
+        expect(text).not.toMatch(/undefined|NaN|null%|\[object/);
+      });
+
+      it("writes a CSV through the same builder, one line per council", () => {
+        const lines = buildLeagueCsv(v).trim().split("\n");
+        expect(lines.length).toBe(v.rows.length + 1);
+        expect(lines[0]).toBe(buildLeagueCsv(parent).split("\n")[0]);
+        expect(v.csvPath).toBe(tableCsvPath(v.slug));
+        expect(tablePath(v.slug)).toBe(`/tables/${v.view.parentSlug}/${v.view.area.slug}/`);
+      });
+
+      it("describes its own area in structured data", () => {
+        const [dataset] = leagueStructuredData(v) as { spatialCoverage: { name: string } }[];
+        expect(dataset.spatialCoverage.name).toContain(v.view.area.name);
+      });
+    });
+  }
+
+  it("keeps the penalties views to the named lists' wording: penalties, never employers, nothing on asylum", () => {
+    for (const v of views.filter((x) => x.view.parentSlug === "illegal-working-penalties-by-council")) {
+      const copy = [v.title, v.seoTitle, v.seoDescription, v.answer, v.figureLabel, v.summary].join(" ");
+      expect(copy).toMatch(/penalties/i);
+      expect(copy).not.toMatch(/\d[\d,]* employers|asylum|penalties issued/i);
+    }
+  });
+
+  it("names the asylum hotel views' column in the parent's words", () => {
+    for (const v of views.filter((x) => x.view.parentSlug === "asylum-hotels-by-council")) {
+      expect(v.answer).toMatch(/contingency accommodation/);
+      expect(v.answer).not.toMatch(/\d+ hotels\b/);
+    }
+  });
+
+  it("gives every English council a region view on each table, and a county view where its county has one", () => {
+    for (const a of areas.filter((x) => x.countryName === "England")) {
+      const found = viewsForCouncil(a.areaCode, "asylum-seekers-by-council");
+      expect(found.some((v) => v.view.area.name === a.regionName), a.areaName).toBe(true);
+    }
+  });
+});
+
+const cards = getShareCards();
+
+describe("share cards", () => {
+  it("has a card for each table that has views, and the page title fits", () => {
+    for (const slug of VIEW_TABLE_SLUGS) expect(cards.some((c) => c.slug === slug), slug).toBe(true);
+    expect(titleWidth(CHARTS_PAGE.title)).toBeLessThanOrEqual(TITLE_LIMIT_PX);
+    expect(descriptionWidth(CHARTS_PAGE.description)).toBeLessThanOrEqual(DESCRIPTION_LIMIT_PX);
+  });
+
+  for (const card of cards) {
+    it(`${card.slug}: draws only rows and figures of its own table or view`, () => {
+      const source = [...tables, ...views].find((t) => t.slug === card.slug)!;
+      expect(source).toBeDefined();
+      const parent = table(source.view?.parentSlug ?? source.slug);
+      expect(card.rows.length).toBeGreaterThan(0);
+      expect(card.rows.length).toBeLessThanOrEqual(CARD_MAX_ROWS);
+      if (source.rows.length <= CARD_MAX_ROWS) {
+        expect(card.rows.length).toBe(cardRows(source, parent).drawn.length);
+      }
+      const valueKey = parent.slug === "illegal-working-penalties-by-council" ? "latest" : "rate";
+      const rankKey = parent.slug === "illegal-working-penalties-by-council" ? "rank" : "rateRank";
+      for (const row of card.rows) {
+        const match = source.rows.find((r) => r.displayName === row.label)!;
+        expect(match, row.label).toBeDefined();
+        expect(row.value).toBe(match.cells[valueKey]);
+        expect(row.rank.replace("=", "")).toBe(String(match.cells[rankKey]));
+      }
+      // Bars from zero, in rank order, never a tie group split at the foot.
+      const ranks = card.rows.map((r) => Number(r.rank.replace("=", "")));
+      expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+      const last = ranks.at(-1)!;
+      const groupSize = source.rows.filter((r) => r.cells[rankKey] === last && (r.cells[valueKey] as number) > 0).length;
+      expect(ranks.filter((r) => r === last).length).toBe(groupSize);
+      if (card.reference) expect(card.reference.value).toBe(ukRatePer10k(parent));
+      const text = JSON.stringify(card);
+      expect(text).not.toMatch(DASH);
+      expect(text).not.toMatch(/undefined|NaN|\[object/);
+      if (parent.slug === "illegal-working-penalties-by-council") {
+        expect(text).not.toMatch(/asylum|\d[\d,]* employers/i);
+      } else {
+        expect(card.notes.some((n) => /Home Office and its accommodation contractors decide/.test(n.text))).toBe(true);
+      }
+    });
+  }
+});
+
 // Built-site checks: run after `npm run build`, like the other dist guards.
 const DIST = resolve(import.meta.dirname ?? __dirname, "../dist");
 describe.skipIf(!existsSync(join(DIST, "tables", "index.html")))("league tables in the built site", () => {
@@ -210,6 +361,31 @@ describe.skipIf(!existsSync(join(DIST, "tables", "index.html")))("league tables 
       // Drawn in the default order without any script.
       const order = [...html.matchAll(/<tr data-region="[^"]*" data-code="([^"]+)"/g)].map((m) => m[1]);
       expect(order).toEqual(t.rows.map((r) => r.areaCode));
+    }
+  });
+
+  it("builds every view page and CSV, links it up to its table and the table down to it", () => {
+    for (const v of views) {
+      const html = readFileSync(join(DIST, "tables", v.slug, "index.html"), "utf8");
+      expect(existsSync(join(DIST, "data", "tables", `${v.slug}.csv`)), v.slug).toBe(true);
+      expect(html).toContain(`href="/tables/${v.view.parentSlug}/"`);
+      const order = [...html.matchAll(/<tr data-region="[^"]*" data-code="([^"]+)"/g)].map((m) => m[1]);
+      expect(order).toEqual(v.rows.map((r) => r.areaCode));
+      const parentHtml = readFileSync(join(DIST, "tables", v.view.parentSlug, "index.html"), "utf8");
+      expect(parentHtml).toContain(`href="/tables/${v.slug}/"`);
+    }
+  });
+
+  it.skipIf(!existsSync(join(DIST, "og", "share")))("renders every share card, linked from its page and from /charts/", () => {
+    const charts = readFileSync(join(DIST, "charts", "index.html"), "utf8");
+    for (const card of cards) {
+      const file = join(DIST, card.imagePath);
+      expect(existsSync(file), card.imagePath).toBe(true);
+      const png = readFileSync(file);
+      expect(png.readUInt32BE(16)).toBe(1080);
+      expect(png.readUInt32BE(20)).toBe(1350);
+      expect(readFileSync(join(DIST, card.pageHref, "index.html"), "utf8")).toContain(`href="${card.imagePath}"`);
+      expect(charts).toContain(`href="${card.imagePath}"`);
     }
   });
 

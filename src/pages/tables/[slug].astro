@@ -1,11 +1,7 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import Breadcrumbs from "../../components/Breadcrumbs.astro";
-import LeagueTable from "../../components/LeagueTable.astro";
-import LeagueTableNotes from "../../components/LeagueTableNotes.astro";
+import LeagueTablePage from "../../components/LeagueTablePage.astro";
 import { getLeagueTable, getLeagueTables, tablePath, type LeagueTable as Table } from "../../lib/league-tables";
-import { leagueStructuredData } from "../../lib/league-tables/page";
-import { buildAbsoluteUrl, breadcrumbListNode } from "../../lib/site";
+import { viewsOf } from "../../lib/league-tables/views";
 
 export function getStaticPaths() {
   return getLeagueTables().map((table) => ({ params: { slug: table.slug }, props: { table } }));
@@ -16,128 +12,13 @@ interface Props {
 }
 
 const { table } = Astro.props;
-const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
 const crumbs = [{ label: "League tables", href: "/tables/" }, { label: table.title }];
-const related = table.related.map((slug) => getLeagueTable(slug)).filter((t) => t !== undefined);
+const related = [
+  ...(table.hub ? [{ href: table.hub.href, label: table.hub.label, text: table.hub.text }] : []),
+  ...table.related.map((slug) => getLeagueTable(slug)).filter((t) => t !== undefined)
+    .map((other) => ({ href: tablePath(other.slug), label: other.title, text: other.summary }))
+];
+const views = viewsOf(table.slug).map((view) => ({ href: tablePath(view.slug), label: view.view.area.name }));
 ---
 
-<BaseLayout
-  title={table.seoTitle}
-  brandTitle={false}
-  description={table.seoDescription}
-  image={`/og/tables/${table.slug}.png`}
-  structuredData={[breadcrumbListNode(crumbs, pageUrl), ...leagueStructuredData(table)]}
->
-  <Breadcrumbs items={crumbs} />
-  <article class="league shell">
-    <p class="league-kicker">League table</p>
-    <h1 class="league-title">{table.title}</h1>
-    <p class="league-answer">{table.answer}</p>
-    {table.limits && (
-      <section class="league-limits" aria-labelledby="league-limits-title">
-        <h2 id="league-limits-title">What this table is not</h2>
-        <ul>{table.limits.map((limit) => <li>{limit}</li>)}</ul>
-      </section>
-    )}
-
-    <LeagueTable
-      id={`table-${table.slug}`}
-      title={table.title}
-      columns={table.columns}
-      rows={table.rows}
-      source={table.source}
-      defaultSort={table.defaultSort}
-      csvName={table.slug}
-      columnSources={table.columnSources}
-    />
-    <p class="league-hint">
-      Each council links to its own page. On a phone some columns are left out of each card; the{" "}
-      <a href={table.csvPath} download>full CSV</a> has them all.
-    </p>
-
-    <LeagueTableNotes table={table} canonicalUrl={pageUrl} />
-
-    <nav class="league-related" aria-labelledby="league-related-title">
-      <h2 id="league-related-title">Related tables</h2>
-      <ul>
-        {table.hub && <li><a href={table.hub.href}>{table.hub.label}</a>: {table.hub.text}</li>}
-        {related.map((other) => (
-          <li><a href={tablePath(other.slug)}>{other.title}</a>: {other.summary}</li>
-        ))}
-        <li><a href="/tables/">All league tables</a></li>
-        <li><a href="/places/">Look up any council</a></li>
-      </ul>
-    </nav>
-  </article>
-</BaseLayout>
-
-<style>
-  .league {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-  }
-  .league-kicker {
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin: 0 0 0.5rem;
-  }
-  .league-title {
-    font-family: var(--font-display);
-    font-size: clamp(1.7rem, 4.2vw, 2.3rem);
-    line-height: 1.15;
-    margin: 0;
-    max-width: 30ch;
-  }
-  .league-answer {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    max-width: 68ch;
-    margin: 1rem 0 0;
-  }
-  .league-limits {
-    max-width: 68ch;
-    margin: 1.25rem 0 0;
-    padding: 0.9rem 1.1rem;
-    border-left: 3px solid var(--accent);
-    background: var(--accent-wash);
-  }
-  .league-limits h2 {
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    margin: 0 0 0.4rem;
-  }
-  .league-limits ul {
-    margin: 0;
-    padding-left: 1.1rem;
-  }
-  .league-limits li {
-    line-height: 1.55;
-    margin: 0 0 0.3rem;
-  }
-  .league-hint {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    margin: 0.5rem 0 0;
-  }
-  .league-hint a,
-  .league-related a {
-    color: var(--accent);
-  }
-  .league-related h2 {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    margin: 2rem 0 0.6rem;
-  }
-  .league-related li {
-    line-height: 1.6;
-    margin: 0 0 0.4rem;
-  }
-  .league :global(.place-cite) {
-    width: auto;
-    padding-left: 0;
-    padding-right: 0;
-  }
-</style>
+<LeagueTablePage table={table} crumbs={crumbs} image={`/og/tables/${table.slug}.png`} related={related} views={views} />

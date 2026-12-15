@@ -6,6 +6,7 @@ import { parseCorrections } from "../lib/corrections-parse";
 import releases from "../data/site/releases.json";
 import { explainerPath, getExplainers } from "../lib/explainers";
 import { getLeagueTables, tablePath } from "../lib/league-tables";
+import { getLeagueTableViews } from "../lib/league-tables/views";
 import { areaCostDateModified } from "../lib/area-cost-dataset";
 import { CITATIONS } from "../lib/citations";
 import { hubChangedOn } from "../lib/illegal-working-figures";
@@ -48,7 +49,7 @@ export const GET: APIRoute = async () => {
   // per-record date rather than a build stamp: it comes from the fetch manifest, so it
   // only moves when the underlying data does. Pages built on data with no published
   // release date, and the editorial pages, are deliberately left without one.
-  const tablePaths = ["/tables/", ...getLeagueTables().map((table) => tablePath(table.slug))];
+  const tablePaths = ["/tables/", "/charts/", ...getLeagueTables().map((table) => tablePath(table.slug)), ...getLeagueTableViews().map((view) => tablePath(view.slug))];
   for (const path of tablePaths) if (!paths.includes(path)) paths.push(path);
   const routesChanged = routesReleaseDateTime(ROUTES_RELEASE_DATE);
   if (routesChanged) {
@@ -68,7 +69,7 @@ export const GET: APIRoute = async () => {
 
   // A table read from its own source (the illegal working lists) changed when that source
   // was last published, which its Dataset carries as dateModified, not on the Reg_02 day.
-  for (const table of getLeagueTables()) {
+  for (const table of [...getLeagueTables(), ...getLeagueTableViews()]) {
     if (table.source.datasetNode && table.source.published) {
       lastmod.set(tablePath(table.slug), ukDateTime(table.source.published, "00:00"));
     }

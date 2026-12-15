@@ -14,8 +14,9 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { COLORS, MARK_URI, cardFonts } from "./theme";
+import { renderShareCard } from "./share-card";
+import { getShareCards } from "../league-tables/cards";
 import { getCollection } from "astro:content";
 import { loadRouteDashboard, loadLocalRouteLatest } from "../route-data";
 import { getPublicPlaceAreas, slugifyAreaName } from "../site";
@@ -43,51 +44,12 @@ const SIZES = {
 
 type SizeName = keyof typeof SIZES;
 
-// The estate ground. Every social and Open Graph surface across the five sites uses the
-// same dark ground and the site's own accent-bright on top of it; only the accent varies.
-// Values from briefings/uk-network-brand/BRAND-SYSTEM-2026-08-23.md.
-const COLORS = {
-  ground: "#0f1317",
-  accent: "#82abcb",
-  text: "#f4f6f7",
-  muted: "#98a3ac",
-  alert: "#e8b661",
-  critical: "#e8897c",
-  resolved: "#7fc9a8"
-};
-
-// The mark, as a data URI because Satori takes SVG through an img rather than as elements.
-// Same two columns as the site header and the favicon, drawn on the same 64 unit grid.
-const MARK_SVG =
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">' +
-  '<rect x="17" y="14" width="13" height="36" rx="2" fill="#82abcb"/>' +
-  '<rect x="34" y="27" width="13" height="23" rx="2" fill="#5b86a6"/></svg>';
-const MARK_URI = `data:image/svg+xml;base64,${Buffer.from(MARK_SVG).toString("base64")}`;
-
 const verdictColor: Record<string, string> = {
   alert: COLORS.alert,
   critical: COLORS.critical,
   resolved: COLORS.resolved,
   info: COLORS.accent
 };
-
-// Source Serif 4 for display, Source Sans 3 for everything else, matching the site.
-// woff rather than woff2: Satori reads ttf, otf and woff, and silently falls back on
-// woff2, which would render these cards in a font nobody chose.
-let displaySemiBold: ArrayBuffer | null = null;
-let sansRegular: ArrayBuffer | null = null;
-let sansSemiBold: ArrayBuffer | null = null;
-
-function loadFont(fontFile: string): ArrayBuffer {
-  const fontPath = join(process.cwd(), "src", "assets", "fonts", fontFile);
-  return readFileSync(fontPath).buffer as ArrayBuffer;
-}
-
-function ensureFonts() {
-  if (!displaySemiBold) displaySemiBold = loadFont("SourceSerif4-SemiBold.woff");
-  if (!sansRegular) sansRegular = loadFont("SourceSans3-Regular.woff");
-  if (!sansSemiBold) sansSemiBold = loadFont("SourceSans3-SemiBold.woff");
-}
 
 export const getStaticPaths: GetStaticPaths = async () => {
   if (!BUILD_OG) return [];
@@ -234,8 +196,16 @@ export const getStaticPaths: GetStaticPaths = async () => {
     props: { title: table.title, stat: table.figure, statLabel: table.figureLabel, verdict: "info", size: "og" }
   }));
 
+  // The 1080 by 1350 share card of each table and area view (src/lib/league-tables/cards.ts),
+  // offered on the page as "Download this chart"; the page's og:image stays the 1200 by 630 card.
+  const sharePaths = getShareCards().map((card) => ({
+    params: { slug: `share/tables/${card.slug}` },
+    props: { share: card.slug }
+  }));
+
   return [
     ...sectionPaths,
+    ...sharePaths,
     ...explainerPaths,
     ...tablePaths,
     {
@@ -276,7 +246,14 @@ export const GET: APIRoute = async ({ props }) => {
   const cacheKey = JSON.stringify(props);
   const cached = renderedCards.get(cacheKey);
   if (cached) return imageResponse(cached);
-  ensureFonts();
+  const share = (props as { share?: string }).share;
+  if (share) {
+    const card = getShareCards().find((c) => c.slug === share);
+    if (!card) return new Response("Not found", { status: 404 });
+    const bytes = await renderShareCard(card);
+    renderedCards.set(cacheKey, bytes);
+    return imageResponse(bytes);
+  }
 
   const { title, stat, statLabel, verdict, size, details } = props as {
     title: string;
@@ -460,11 +437,7 @@ export const GET: APIRoute = async ({ props }) => {
     {
       width: S.width,
       height: S.height,
-      fonts: [
-        { name: "Source Sans 3", data: sansRegular!, weight: 400, style: "normal" },
-        { name: "Source Sans 3", data: sansSemiBold!, weight: 600, style: "normal" },
-        { name: "Source Serif 4", data: displaySemiBold!, weight: 600, style: "normal" }
-      ]
+      fonts: cardFonts()
     }
   );
 
