@@ -1,7 +1,7 @@
 ---
 headline: "What asylum costs: £179 per income taxpayer a year, in a range of £165 to £193"
 date: "2026-08-13"
-updated: "2026-12-13"
+updated: "2026-12-15"
 category: spending
 content_type: "article"
 stat_value: "£7.1B"
@@ -194,7 +194,7 @@ Source: Home Office immigration statistics, year ending December 2025. DWP benef
 
 The grants councils receive from the Home Office are already counted inside ASRA above. What is not counted there is the gap between those grants and what the services actually cost.
 
-Failed asylum seekers with no recourse to public funds cost local authorities £55-65 million per year (NRPF Network). Leaving-care support for former unaccompanied children adds an estimated £50-80 million. The NAO noted in December 2025 that asylum costs for councils are "poorly understood" and that the £1,200 per asylum seeker dispersal grant falls well short of actual service costs.
+Failed asylum seekers with no recourse to public funds cost local authorities £55-65 million per year (NRPF Network). Leaving-care support for former unaccompanied children adds an estimated £50-80 million. The NAO noted in December 2025 that asylum costs for councils are "poorly understood" and that the Asylum Grant, £1,200 a year for each supported asylum seeker in the area, falls well short of actual service costs.
 
 - Conservative estimate: **£105 million**
 - Central estimate: **£125 million**
@@ -259,7 +259,7 @@ This calculation covers 11 cost categories and still deliberately excludes costs
 - **Housing market displacement**: Dispersal of asylum seekers into areas with tight housing stock increases rents and reduces availability for local residents. No published estimate exists.
 - **The £715 million spent on the now-scrapped Rwanda scheme**: A sunk cost, not an annual liability.
 - **Social cohesion costs**: Policing community tensions, far-right activity, counter-extremism programmes in dispersal areas.
-- **Most local government unfunded costs**: only the two quantifiable parts are counted above. The £1,200 per asylum seeker dispersal grant falls far short of actual service costs and no council publishes the difference.
+- **Most local government unfunded costs**: only the two quantifiable parts are counted above. The Asylum Grant of £1,200 a year for each supported asylum seeker falls far short of actual service costs and no council publishes the difference.
 
 ## The lifetime fiscal impact
 
@@ -333,6 +333,8 @@ Around £7.1 billion. £179 per income taxpayer. Every year. The biggest single 
 ## Corrections and earlier editions
 
 Every correction to this page, and the note on its rebuild from the Home Office accounts, is kept here in full, newest first. The [corrections page](/corrections/) lists them alongside those for the rest of the site.
+
+> **Correction, 15 December 2026.** Two lines called the £1,200 a dispersal grant. It is the Asylum Grant, paid once a year for every supported asylum seeker in the area on 30 March, whatever their accommodation, hotels included, plus £100 a month for each extra bed space occupied. The amount is unchanged. Source: Home Office, *Funding Instruction for Local Authorities: Asylum Grant Financial Year 2026-2027*, Scheme Reference 395, v1.0, 31 March 2026, Schedule 1 paras 1.2 and 1.3, PDF p15.
 
 > **Correction, 13 December 2026.** Three estimated lines are removed, because each counted the whole cost of a national programme whose users are mostly not asylum seekers, and none could be traced to a primary source for both what the programme cost and the share of it that is asylum. Modern slavery support (£340M central, range £255M to £425M) was 17,004 National Referral Mechanism referrals, the 2023 count, times an unsourced £20,000 each, attributed in full although the article said only about 60% had an asylum claim. ESOL and integration (£250M, range £200M to £300M) was "approximately £200 million" of English language provision through the Adult Education Budget, which funds all learners, plus £50M of programmes. Translation and interpreting (£125M, range £80M to £170M) was NHS, HMCTS, council and police interpreting for every user. Each is now listed under what this calculation does not include. The central total falls from **£7,821M to £7,106M** (range £7,098M to £8,570M becomes £6,563M to £7,675M), and the cost per income taxpayer from **£197 to £179** (range £178 to £215 becomes £165 to £193). Per household it falls from £270 to £245. The audited share rises from 56% to 61%, and the audited or attributed share from 64% to 71%. The calculation now has 11 categories, not 14. The sentence saying each refugee enters the welfare system immediately now says that is the modelling assumption; its amounts are unchanged. The video summary, which stated the old total, is withdrawn from this page.
 
