@@ -16,6 +16,15 @@ import {
   smallBoatsRunningTotals
 } from "../headline-figures";
 import { SMALL_BOATS_COUNT_SCOPE } from "../official-figures";
+import {
+  peopleCrossed,
+  smallBoatsComparison,
+  smallBoatsPeriod,
+  smallBoatsPeriodLabel,
+  smallBoatsSeoDescription,
+  smallBoatsSeoTitle,
+  withoutYear
+} from "../small-boats-copy";
 import type { Explainer } from "./types";
 import { calendarYearTotals, latestFourQuarters, peakOf, smallBoatsLastSevenDays } from "./series";
 
@@ -266,10 +275,13 @@ function smallBoatCrossings(): Explainer {
   const years = Object.entries(boats.completeCalendarYears).sort(([a], [b]) => a.localeCompare(b));
   const [peakYear, peakValue] = years.reduce((max, entry) => (entry[1] > max[1] ? entry : max));
   const lastFullYear = requirePoint(years.at(-1), "complete calendar years");
+  // The latest finished year before the one the page is about. When the series ends on
+  // 31 December the year itself is finished, and is already the headline.
+  const previousFullYear = years.filter(([year]) => Number(year) < boats.year).at(-1);
   const asAt = formatLongDate(boats.asAt);
-  const change = boats.changePct;
-  const changeText =
-    change === null ? "" : `, ${Math.abs(change).toFixed(0)}% ${change < 0 ? "fewer" : "more"} than the ${fmtInt(boats.priorYearArrivals)} at the same point in ${boats.priorYear}`;
+  const period = smallBoatsPeriod(boats);
+  const periodLabel = smallBoatsPeriodLabel(boats);
+  const comparison = smallBoatsComparison(boats);
   const week = boats.latestWeek;
   const otherEntryMethods = loadRouteDashboard()
     .illegalEntryMethodsLatestYear.filter((row) => !/small boat/i.test(row.method))
@@ -278,40 +290,58 @@ function smallBoatCrossings(): Explainer {
     .replace(/, ([^,]*)$/, " and $1");
   const dayMonth = asAt.replace(/ \d{4}$/, "");
   const running = smallBoatsRunningTotals();
+  const daily = running.length > 1 && Date.parse(running[1].date) - Date.parse(running[0].date) === 86_400_000;
   const sevenDays = smallBoatsLastSevenDays();
-  const sevenDaysText = `${fmtInt(sevenDays.arrivals)} ${sevenDays.arrivals === 1 ? "person" : "people"} in ${fmtInt(sevenDays.boats)} ${sevenDays.boats === 1 ? "boat" : "boats"}`;
-  const weekSpan = `${formatLongDate(sevenDays.from).replace(/ \d{4}$/, "")} to ${formatLongDate(sevenDays.to)}`;
+  const sevenDaysText =
+    sevenDays.arrivals === 0
+      ? "no one"
+      : `${fmtInt(sevenDays.arrivals)} ${sevenDays.arrivals === 1 ? "person" : "people"} in ${fmtInt(sevenDays.boats)} ${sevenDays.boats === 1 ? "boat" : "boats"}`;
+  // Keep the first year when the seven days straddle New Year: "29 December 2026 to 4 January 2027".
+  const weekFrom = formatLongDate(sevenDays.from);
+  const weekSpan = `${sevenDays.from.slice(0, 4) === sevenDays.to.slice(0, 4) ? weekFrom.replace(/ \d{4}$/, "") : weekFrom} to ${formatLongDate(sevenDays.to)}`;
+  const weekText =
+    week.arrivals === 0
+      ? "no one"
+      : `${fmtInt(week.arrivals)} ${week.arrivals === 1 ? "person" : "people"} in ${fmtInt(week.boats)} ${week.boats === 1 ? "boat" : "boats"}`;
   const shortDate = (iso: string) =>
     new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  const lastSentence = previousFullYear && !boats.complete
+    ? `The whole of ${previousFullYear[0]} saw ${fmtInt(previousFullYear[1])}.`
+    : peakYear === String(boats.year)
+      ? `No year since the series began in ${years[0][0]} has seen more.`
+      : `The record year was ${peakYear}, with ${fmtInt(peakValue)}.`;
 
   return {
     slug: "how-many-small-boats-have-crossed-this-year",
     topic: "arrivals",
-    question: `How many small boats have crossed the Channel in ${boats.year}?`,
-    seoTitle: `Small boat crossings ${boats.year}: ${fmtInt(boats.arrivals)} so far`,
-    seoDescription:
-      `${fmtInt(boats.arrivals)} people crossed the Channel in small boats in ${boats.year} to ${asAt.replace(/ \d{4}$/, "")}` +
-      (change === null ? ". " : `, ${Math.abs(change).toFixed(0)}% ${change < 0 ? "fewer" : "more"} than by that date in ${boats.priorYear}. `) +
-      "Every year since 2018.",
+    question: boats.complete
+      ? `How many small boats crossed the Channel in ${boats.year}?`
+      : `How many small boats have crossed the Channel in ${boats.year}?`,
+    seoTitle: smallBoatsSeoTitle(boats),
+    seoDescription: smallBoatsSeoDescription(boats),
     figure: fmtInt(boats.arrivals),
-    figureLabel: `small boat arrivals, 1 January to ${asAt}`,
+    figureLabel: `small boat arrivals, ${periodLabel}`,
     answer:
-      `${fmtInt(boats.arrivals)} people crossed the Channel in small boats between 1 January and ${asAt}${changeText}. ` +
-      `In the last seven days of the series, ${weekSpan}, ${sevenDaysText} arrived. The whole of ${lastFullYear[0]} saw ${fmtInt(lastFullYear[1])}.`,
+      `${peopleCrossed(boats.arrivals)} the Channel in ${boats.arrivals === 0 ? "a small boat" : "small boats"} ${period}${comparison.clause}. ` +
+      (comparison.caveat ? `${comparison.caveat} ` : "") +
+      `In the last seven days of the series, ${weekSpan}, ${sevenDaysText} arrived. ${lastSentence}`,
     asAt: boats.asAt,
     published: boats.published,
     leadQuestions: [
       {
         question: "How many small boats crossed in the last seven days?",
-        answer: `${sevenDaysText} crossed the Channel in the seven days from ${weekSpan}, the latest days in the Home Office's published series, which it updates every Friday.`
+        answer: `${sevenDaysText.replace(/^n/, "N")} crossed the Channel in the seven days from ${weekSpan}, the latest days in the Home Office's published series, which it updates every Friday.`
       },
       {
         question: "How many small boats have crossed this week?",
-        answer: `The latest complete week in the Home Office's series ended on ${formatLongDate(week.weekEnding)}, when ${fmtInt(week.arrivals)} people crossed in ${fmtInt(week.boats)} boats.`
+        answer: `The latest complete week in the Home Office's series ended on ${formatLongDate(week.weekEnding)}, when ${weekText === "no one" ? "no one crossed" : `${weekText} crossed`}.`
       },
       {
         question: "How many small boats have crossed by year?",
-        answer: `${fmtInt(lastFullYear[1])} people crossed in ${lastFullYear[0]}, the latest complete year, against a record ${fmtInt(peakValue)} in ${peakYear}; every year since ${years[0][0]} is in the chart below.`
+        answer:
+          lastFullYear[0] === peakYear
+            ? `${fmtInt(lastFullYear[1])} people crossed in ${lastFullYear[0]}, the latest complete year and the most on record; every year since ${years[0][0]} is in the chart below.`
+            : `${fmtInt(lastFullYear[1])} people crossed in ${lastFullYear[0]}, the latest complete year, against a record ${fmtInt(peakValue)} in ${peakYear}; every year since ${years[0][0]} is in the chart below.`
       }
     ],
     sources: [
@@ -319,9 +349,9 @@ function smallBoatCrossings(): Explainer {
       ...(yearEnding ? [{ label: "Home Office, immigration system statistics: irregular migration", url: yearEnding.sourceUrl }] : [])
     ],
     keyFigures: [
-      { label: `${boats.year}, 1 January to ${asAt}`, value: fmtInt(boats.arrivals), note: `people, in ${fmtInt(boats.boats)} boats` },
-      { label: `${boats.priorYear}, same period`, value: fmtInt(boats.priorYearArrivals), note: `people, in ${fmtInt(boats.priorYearBoats)} boats` },
-      { label: `Week ending ${formatLongDate(week.weekEnding)}`, value: fmtInt(week.arrivals), note: `${fmtInt(week.boats)} boats` },
+      { label: boats.complete ? `${boats.year}, whole year` : `${boats.year}, ${withoutYear(periodLabel)}`, value: fmtInt(boats.arrivals), note: boats.boats === 0 ? "people" : `people, in ${fmtInt(boats.boats)} ${boats.boats === 1 ? "boat" : "boats"}` },
+      { label: boats.complete ? `${boats.priorYear}, whole year` : `${boats.priorYear}, same period`, value: fmtInt(boats.priorYearArrivals), note: boats.priorYearBoats === 0 ? "people" : `people, in ${fmtInt(boats.priorYearBoats)} ${boats.priorYearBoats === 1 ? "boat" : "boats"}` },
+      { label: `Week ending ${formatLongDate(week.weekEnding)}`, value: fmtInt(week.arrivals), note: week.boats === 0 ? "no boats" : `${fmtInt(week.boats)} ${week.boats === 1 ? "boat" : "boats"}` },
       ...(yearEnding ? [{ label: yearEnding.period, value: fmtInt(yearEnding.value), note: "official quarterly total" }] : []),
       { label: `Record year, ${peakYear}`, value: fmtInt(peakValue) }
     ],
@@ -334,9 +364,10 @@ function smallBoatCrossings(): Explainer {
       url: SMALL_BOATS_COUNT_SCOPE.url,
       read: SMALL_BOATS_COUNT_SCOPE.read
     },
-    answerChart: {
+    // A running total needs at least two readings; on 1 January there is one.
+    answerChart: running.length < 2 ? undefined : {
       title: `Small boat arrivals to ${dayMonth}: ${boats.year} against ${boats.priorYear}`,
-      description: `Running total of people from 1 January, plotted every seven days to the latest day in the Home Office series. The ${boats.priorYear} line covers the same calendar days.`,
+      description: `Running total of people from 1 January, plotted ${daily ? "day by day" : "every seven days"} to the latest day in the Home Office series. The ${boats.priorYear} line covers the same calendar days.`,
       points: running.map((point) => ({ label: shortDate(point.date), value: point.current })),
       comparison: {
         label: `${boats.priorYear}, same dates`,
@@ -349,7 +380,9 @@ function smallBoatCrossings(): Explainer {
     },
     chart: {
       title: "Small boat arrivals by calendar year",
-      description: `Complete years only, ${years[0][0]} to ${lastFullYear[0]}. ${boats.year} is not plotted because it is not finished.`,
+      description: boats.complete
+        ? `Complete years, ${years[0][0]} to ${lastFullYear[0]}.`
+        : `Complete years only, ${years[0][0]} to ${lastFullYear[0]}. ${boats.year} is not plotted because it is not finished.`,
       points: years.map(([year, value]) => ({ label: year, value })),
       source: "Home Office, small boats time series",
       sourceUrl: boats.sourceUrl
@@ -371,7 +404,7 @@ function smallBoatCrossings(): Explainer {
       },
       {
         question: "How many crossed last week?",
-        answer: `${fmtInt(week.arrivals)} people in ${fmtInt(week.boats)} boats in the week ending ${formatLongDate(week.weekEnding)}` +
+        answer: `${weekText === "no one" ? "No one crossed" : weekText} in the week ending ${formatLongDate(week.weekEnding)}` +
           (week.migrantsPrevented !== null ? `, with ${fmtInt(week.migrantsPrevented)} people prevented from crossing.` : ".")
       }
     ],
