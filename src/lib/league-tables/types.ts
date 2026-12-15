@@ -25,8 +25,12 @@ export type ColumnBasis = { basis: "published" } | { basis: "derived"; from: str
 
 export interface LeagueColumn {
   key: string;
-  /** Short heading. */
+  /** Full heading: the CSV header, and the table heading when there is no `short`. */
   label: string;
+  /** A shorter heading for the table, cards and sort menu, when `label` is long. */
+  short?: string;
+  /** A muted second line under the heading (a period, a unit). */
+  sub?: string;
   /** What the column counts, in a sentence: shown under the table and in the CSV notes. */
   counts: string;
   kind: ColumnKind;

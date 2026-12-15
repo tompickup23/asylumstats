@@ -100,6 +100,8 @@ export function illegalWorkingPenaltiesByCouncil(): LeagueTable {
     {
       key: "latest",
       label: `Named in the last four lists (${window})`,
+      short: "Named, last four lists",
+      sub: window,
       counts: `Penalties the Home Office named for illegal working in the four quarterly lists covering ${window}, placed in the council by the postcode each list prints. An employer named for two penalties counts twice.`,
       kind: "count",
       bar: true,
@@ -108,6 +110,8 @@ export function illegalWorkingPenaltiesByCouncil(): LeagueTable {
     {
       key: "rate",
       label: "Per 10,000 business sites, last four lists",
+      short: "Per 10,000 business sites",
+      sub: "last four lists",
       counts: `Penalties named in the four lists covering ${window}, per 10,000 VAT and/or PAYE based business sites (ONS local units) in the council at ${formatFindingDate(businessSitesSource.asAt)}. Given only where at least ${RATE_FLOOR} penalties were named in those lists.`,
       kind: "rate",
       nullLabel: `Under ${RATE_FLOOR} named`,
@@ -116,6 +120,8 @@ export function illegalWorkingPenaltiesByCouncil(): LeagueTable {
     {
       key: "named",
       label: `Named penalties, ${period.from} to ${period.to}`,
+      short: `Named since ${period.fromYear}`,
+      sub: `${period.from} to ${period.to}`,
       counts: `Penalties the Home Office named for illegal working in its lists from ${period.from} to ${period.to}, placed in the council by the postcode each list prints. Each named penalty counts once, so an employer named for two penalties counts twice.`,
       kind: "count",
       basis: { basis: "derived", from: "the rows of every named list, repeat printings removed, placed through the ONS Postcode Directory" }
@@ -123,6 +129,8 @@ export function illegalWorkingPenaltiesByCouncil(): LeagueTable {
     {
       key: "value",
       label: "Value as published (£)",
+      short: "Value as published",
+      sub: `£, since ${period.fromYear}`,
       counts: `The sum of the final penalty values the lists print for those penalties, ${period.from} to ${period.to}. To the nearest pound. This is the value once appeal rights were exhausted, not money paid.`,
       kind: "count",
       secondary: true,
