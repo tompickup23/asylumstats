@@ -31,6 +31,18 @@ export const TEMPLATE_DIR = join(ROOT, "scripts/findings/templates");
 export const FINDINGS_DIR = join(ROOT, "src/content/findings");
 
 const MEASURES = ["supported", "dispersal", "contingency", "ukraine"];
+
+// Who provides asylum housing. Prose sources, read in full (GOV.UK through the Content API,
+// the NAO report as its PDF) on 15 December 2026. NAO material is not OGL: cite and link only.
+const CONTRACT_SOURCES = {
+  award:
+    "[Home Office, New asylum accommodation contracts awarded, GOV.UK news story, 8 January 2019]" +
+    "(https://www.gov.uk/government/news/new-asylum-accommodation-contracts-awarded)",
+  nao:
+    "[National Audit Office, The Home Office's asylum accommodation contracts, HC 874, 7 May 2025, " +
+    "corrected 1 July 2025, paragraphs 1.4 and 1.12, pages 9 and 12]" +
+    "(https://www.nao.org.uk/reports/the-home-offices-asylum-accommodation-contracts/)"
+};
 const SIGNIFICANCE_LEVEL = 0.05;
 
 // ---------------------------------------------------------------------------------------
@@ -201,6 +213,8 @@ export function computeComparisonFindings(mart) {
     hmrcPublished: longDate(hmrc.publishedAt),
     hmrcEdition: hmrc.edition,
     hmrcUrl: hmrc.landingPage,
+    contractsAwardSource: CONTRACT_SOURCES.award,
+    contractsNaoSource: CONTRACT_SOURCES.nao,
     englandCouncils: int(england.length),
     fifthLargest: int(fifths[0].councils),
     fifthSmallest: int(fifths[4].councils),
