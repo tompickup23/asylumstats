@@ -92,6 +92,23 @@ const attr = (html: string, name: string) => {
   return m ? m[1] ?? "" : undefined;
 };
 
+describe("place comparison block in the Sections menu", () => {
+  // The block sits outside the tabs, straight after the citation block, so the page menu
+  // is the way to reach it. The entry must follow "Cite" and point at the block's own id.
+  const template = readFileSync(resolve(import.meta.dirname ?? __dirname, "../src/pages/places/[slug].astro"), "utf8");
+  const component = readFileSync(resolve(import.meta.dirname ?? __dirname, "../src/components/PlaceComparison.astro"), "utf8");
+  const ids = [...(template.match(/const placeSections = \[([\s\S]*?)\n\];/)?.[1] ?? "").matchAll(/id: "([^"]+)"/g)].map((m) => m[1]);
+
+  it("lists the block straight after the citation entry", () => {
+    expect(ids).toContain("place-comparison");
+    expect(ids.indexOf("place-comparison")).toBe(ids.indexOf("cite") + 1);
+  });
+
+  it("points at the id the block renders with", () => {
+    expect(component).toContain('<section id="place-comparison"');
+  });
+});
+
 const DIST = resolve(import.meta.dirname ?? __dirname, "../dist");
 
 describe.skipIf(!existsSync(join(DIST, "tables", FAIR_SHARE_SLUG, "index.html")))("place comparison block in the built site", () => {
@@ -108,6 +125,8 @@ describe.skipIf(!existsSync(join(DIST, "tables", FAIR_SHARE_SLUG, "index.html"))
         continue;
       }
       const html = readFileSync(file, "utf8");
+      const menu = html.match(/<nav[^>]*aria-label="Sections"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
+      if (!menu.includes('href="#place-comparison"')) problems.push(`${area.areaName}: no Sections link`);
       const block = html.match(/<section id="place-comparison"[\s\S]*?<\/section>/)?.[0];
       if (!block) {
         problems.push(`${area.areaName}: no block`);
