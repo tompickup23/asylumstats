@@ -2,12 +2,12 @@
   "description": "Provenance of src/data/live/asc-dashboard.json: a byte-for-byte copy of the UK Demographics file at the commit below. Written by scripts/sync/sync-from-ukd.mjs; checked by its --check mode and tests/ukd-sync.test.ts.",
   "source": {
     "repository": "tompickup23/ukdemographics",
-    "commit": "dd030214a07179d9f9bbb4a9fcaa42f8e3f81224",
-    "committedAt": "2026-10-12T12:13:11+01:00",
+    "commit": "e325082e1112f1046bc4254135cf93bc19008b32",
+    "committedAt": "2026-12-15T23:12:06Z",
     "path": "src/data/live/asc-dashboard.json"
   },
-  "sha256": "97600235973f6a73363eaf4148c571e2034dcfe20193cb377513359fa8158622",
-  "bytes": 85732,
+  "sha256": "01e773e77334c5c5b7b3d3ec5f7943174e41d4902bfdbdca6541f7f88dd11812",
+  "bytes": 89906,
   "areas": 153,
-  "syncedAt": "2026-10-12"
+  "syncedAt": "2026-12-16"
 }
