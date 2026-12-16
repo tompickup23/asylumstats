@@ -13,6 +13,7 @@ import type { APIRoute } from "astro";
 import { SITE_NAME, SITE_URL, buildAbsoluteUrl } from "../lib/site";
 import { explainerPath, getExplainers } from "../lib/explainers";
 import { getLeagueTables, tableCsvPath, tablePath } from "../lib/league-tables";
+import { getLeagueTableViews } from "../lib/league-tables/views";
 
 export const prerender = true;
 
@@ -48,6 +49,11 @@ function buildLlmsTxt(): string {
     "",
     link("League tables", "/tables/", "every UK council in the Home Office local authority table, one list per measure."),
     ...tables.map((t) => link(t.title, tablePath(t.slug), t.seoDescription)),
+    link("Charts", "/charts/", "every league table chart as a 1080 by 1350 image, grouped by table, each with its source."),
+    "",
+    "### By region, nation and county",
+    "",
+    ...getLeagueTableViews().map((v) => link(v.title, tablePath(v.slug), v.summary)),
     "",
     "## Method and sources",
     "",

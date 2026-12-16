@@ -160,4 +160,45 @@ export interface LeagueTable {
   topCount: number;
   related: string[];
   csvPath: string;
+  /** Set only on an area view of a table (src/lib/league-tables/views.ts). */
+  view?: ViewMeta;
+}
+
+/** A region, nation or ceremonial county whose councils a view keeps. */
+export interface ViewArea {
+  kind: "region" | "nation" | "county";
+  /** As people write it: "North West", "Lancashire", "West Midlands county". */
+  name: string;
+  /** For prose: "the North West", "Lancashire". */
+  inName: string;
+  slug: string;
+  /** The site's own page for the area, where there is one. */
+  placePath: string | null;
+}
+
+/** A sum over a count column, for the area and for the whole UK table. */
+export interface ViewTotal {
+  key: string;
+  label: string;
+  area: number;
+  uk: number;
+}
+
+/**
+ * What a view adds to its parent table, and nothing more: the area, its totals, and the UK
+ * figures for reference. Rows keep their UK ranks and identical cells.
+ */
+export interface ViewMeta {
+  parentSlug: string;
+  parentTitle: string;
+  area: ViewArea;
+  councils: number;
+  ukCouncils: number;
+  totals: ViewTotal[];
+  /**
+   * People per 10,000 residents across the councils, the area's count over its summed
+   * population and the UK's likewise: derived, from the count column and the population
+   * Reg_02 prints. Asylum tables only.
+   */
+  rate?: { key: string; label: string; area: number | null; uk: number | null };
 }
