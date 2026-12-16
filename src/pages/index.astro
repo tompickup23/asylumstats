@@ -894,13 +894,10 @@ const heroStats = [
     Rotates the hero figure. Enhancement only: the panel the server rendered stays put if
     any of this fails, and the JSON below is data, never executed.
 
-    Three accessibility rules shape it, and the site's own accessibility statement commits
-    to all three. Anything that auto-updates for more than five seconds beside other
-    content has to be pausable (WCAG 2.2 SC 2.2.2), so there is a real pause button and it
-    is the first control. prefers-reduced-motion means no automatic movement at all: the
-    dots still work, so the content is reachable, it just never moves on its own. And a
-    reader who takes control by pressing a dot is not then fought with, so any manual
-    choice stops the timer for good.
+    It starts paused (R192, December 2026): nothing moves until the reader presses Play,
+    which also meets WCAG 2.2 SC 2.2.2 and prefers-reduced-motion without a special case.
+    The Play and Pause button stays the first control, the dots reach every figure, and a
+    reader who presses a dot is not then fought with: any manual choice stops the timer.
   */
   (function () {
     var root = document.querySelector("[data-hero-rotator]");
@@ -927,7 +924,6 @@ const heroStats = [
     if (!valueEl || !labelEl || !deckEl || !basisEl || !sourceEl || !controls || !toggle || !dotWrap) return;
 
     var INTERVAL_MS = 7000;
-    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var index = 0;
     var timer = null;
 
@@ -981,7 +977,9 @@ const heroStats = [
 
     controls.hidden = false;
     show(0);
-    if (reduceMotion) stop(); else start();
+    // Paused until the reader presses Play (R192): the first figure stays put by default,
+    // and reduced motion makes no difference to that. The dots and Play still reach every figure.
+    stop();
   })();
 </script>
 
