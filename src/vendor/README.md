@@ -5,7 +5,7 @@
 Tom's private design kit, copied in at one tag because CI cannot reach a private repository.
 `estate-kit/VERSION` names the tag, the commit and a sha256 for every file.
 
-- **Tag:** v0.6.5 (commit 26847ee), parts `charts,tokens`, site key `asylumstats`. The `base`
+- **Tag:** v0.7.0 (commit 7ae8efb, 16 December 2026), parts `charts,tokens`, site key `asylumstats`. The `base`
   layer is left out on purpose: its type and motion rules risk the layout shift fixed in
   November 2026.
 - **Guard:** `npm run verify:vendor` runs `estate-kit/verify-vendor.mjs`. It also runs in the
@@ -15,7 +15,7 @@ Tom's private design kit, copied in at one tag because CI cannot reach a private
   commit, so vendor from a clean clone at the tag:
 
   ```bash
-  git clone ~/estate-kit /tmp/ek && cd /tmp/ek && git checkout v0.6.5 && npm ci
+  git clone ~/estate-kit /tmp/ek && cd /tmp/ek && git checkout v0.7.0 && npm ci
   npm run vendor -- <this repo>/src/vendor/estate-kit --parts charts,tokens --site asylumstats
   ```
 
@@ -31,8 +31,13 @@ Tom's private design kit, copied in at one tag because CI cannot reach a private
   which this site does not yet define (next bullet), so tile padding and table type fall back
   until they are added.
 - **Not yet applied:** the token block in `src/styles/global.css` is the August 2026 block, not
-  v0.6.5's (the kit's four series colours differ, and its `--space-*` and `--text-*` names, which
+  v0.7.0's (the kit's four series colours differ, and its `--space-*` and `--text-*` names, which
   `kit.css` uses, are missing). The kit's figure check (`scripts/check-figures.mjs`) is not in the
   build. See the PR that added this folder for both.
 - **Proof:** `tests/estate-kit-forms.test.ts` (string functions) and
   `tests/astro/estate-kit-components.test.ts` (the Astro wrappers, in the `astro` vitest project).
+- **New in v0.7.0, not used here yet:** the dated timeline (`DatedTimeline.astro`), class paint
+  (`paint.css`, for pages served with `style-src 'self'`), the sister links generator
+  (`dist/src/links/`) and the family footer (`FamilyFooter.astro`, marked experimental in the kit).
+  The kit's link rules treat Asylum Stats as an isolated tier: neither linked to nor linked from
+  other sites' page content, with the family footer as the one exception.

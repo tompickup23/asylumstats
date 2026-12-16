@@ -13,7 +13,7 @@ import { JSDOM } from "jsdom";
 import { contrast } from "../qa/colour.js";
 import { MIN_MARK_CONTRAST, resolve } from "../qa/gates.js";
 import { partyColour, partyName } from "../../generated/tokens.js";
-import { gatePalettes, n2, textWidth } from "./canvas.js";
+import { classPaint, gatePalettes, n2, paintClass, textWidth } from "./canvas.js";
 import { polylineObstacles, spread } from "./grammar/index.js";
 import { frame, niceMax } from "./frame.js";
 import { tableTwin } from "./table.js";
@@ -106,7 +106,13 @@ export function line(o) {
     // the chart already speaks through its own label, caption and table twin, so they go.
     let inner = chart.outerHTML.replace(/ class="plot-[^"]*"/g, "").replace(/ aria-label="[^"]*"/g, "");
     // Plot paints ticks and text in currentColor; give it the muted text token.
-    if (canvas.mode.kind === "css") {
+    if (classPaint(canvas.mode)) {
+        colours.forEach((c, i) => { if (!c.startsWith("#"))
+            inner = inner.replaceAll(`stroke="${placeholder(i)}"`, `class="${paintClass("stroke", c)}"`); });
+        inner = inner.replaceAll('stroke="#0000fe"', `class="${paintClass("stroke", "text")}"`);
+        inner = inner.replace("<svg ", `<svg class="${paintClass("color", "text-muted")}" `);
+    }
+    else if (canvas.mode.kind === "css") {
         colours.forEach((c, i) => { if (!c.startsWith("#"))
             inner = inner.replaceAll(`stroke="${placeholder(i)}"`, `style="stroke:var(--${c})"`); });
         inner = inner.replaceAll('stroke="#0000fe"', 'style="stroke:var(--text)"');

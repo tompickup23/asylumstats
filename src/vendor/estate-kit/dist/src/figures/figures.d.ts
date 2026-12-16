@@ -74,6 +74,11 @@ export interface SeriesFigure extends Base {
 }
 export type Figure = ValueRecord | SeriesFigure;
 export type DisplayForm = keyof Display;
+/**
+ * Problems with one source, as plain sentences: the rules every figure record's source
+ * meets, for a chart that carries sources of its own (DatedTimeline's dated events).
+ */
+export declare function sourceProblems(key: string, s: Partial<Source> | undefined): string[];
 /** Problems with one record, as plain sentences. Empty when the record is sound. */
 export declare function validateFigure(key: string, f: unknown): string[];
 /** One source as caption text, without the "Source:" lead. */
