@@ -10,6 +10,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import IwHubTiles from "../components/illegal-working/IwHubTiles.astro";
 import IwRateMap from "../components/illegal-working/IwRateMap.astro";
+import IwEnforcement from "../components/illegal-working/IwEnforcement.astro";
 import IwPublished from "../components/illegal-working/IwPublished.astro";
 import IwNotPublished from "../components/illegal-working/IwNotPublished.astro";
 import { buildAbsoluteUrl, breadcrumbListNode } from "../lib/site";
@@ -66,6 +67,11 @@ const dataset = buildIllegalWorkingDataset({
         {" "}<a href={tablePath(PENALTY_TABLE_SLUG)}>council table</a>, with a <a href={tableCsvPath(PENALTY_TABLE_SLUG)} download>CSV</a>.
       </p>
       <IwRateMap />
+    </section>
+
+    <section aria-labelledby="iw-enforcement-title">
+      <h2 id="iw-enforcement-title">Visits and arrests</h2>
+      <IwEnforcement />
     </section>
 
     <section aria-labelledby="iw-published-title">
