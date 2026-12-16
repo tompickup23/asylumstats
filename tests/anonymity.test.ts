@@ -59,6 +59,15 @@ describe("publication attribution", () => {
    */
   const DISCLOSURE_FILES = new Set(["src/lib/publisher.ts"]);
 
+  /**
+   * Vendored copies are not this site's writing. Since 0.7.0 the Estate Kit carries the
+   * publisher line of its family footer, and the kit's main entry re-exports it, so the copy
+   * cannot leave it out, and verify:vendor refuses a hand edit. Tom confirmed on 16 Dec 2026
+   * that the name in the kit copy is fine. Anything the site renders still passes through
+   * BaseLayout, whose footer carries the full declaration (third test below).
+   */
+  const VENDORED = "src/vendor/";
+
   // Personal-name attribution, not the account handle. Built from parts so this file
   // does not itself contain the string it searches for. Both orders, because
   // "<first> <last>" and "<last>, <first>" read the same to a reader.
@@ -87,7 +96,7 @@ describe("publication attribution", () => {
     const offenders: string[] = [];
 
     for (const file of trackedFiles) {
-      if (DISCLOSURE_FILES.has(file)) continue;
+      if (DISCLOSURE_FILES.has(file) || file.startsWith(VENDORED)) continue;
       const contents = readTracked(file);
       if (contents === null) continue;
       if (NAME_PATTERNS.some((pattern) => pattern.test(contents))) {
