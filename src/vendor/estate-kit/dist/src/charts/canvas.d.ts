@@ -15,15 +15,29 @@ import { type Checks, type Colour, type TextRole } from "../qa/gates.js";
  * (tokens.json skins.desk), where the kit's names take the desk's values.
  */
 export type Ground = "paper" | "desk";
+/**
+ * How css mode carries its paint. "style" (the default) writes style="fill:var(--x)" on each
+ * element. "class" writes class="ek-fill-x" instead, read by the published sheet
+ * src/components/paint.css (`paintCss()`), so a page that serves style-src 'self' and so
+ * refuses inline style attributes still paints every token, in both themes and on a desk.
+ */
+export type CssPaint = "style" | "class";
 export type Mode = {
     kind: "css";
     ground?: Ground;
+    paint?: CssPaint;
 } | {
     kind: "hex";
     theme: Theme;
     site: SiteKey;
     ground?: Ground;
 };
+/** True when a render carries its paint in classes for the published paint sheet. */
+export declare const classPaint: (mode: Mode) => boolean;
+/** The class that paints a property from a token: ek-fill-accent, ek-stroke-text-muted. */
+export declare const paintClass: (prop: string, token: string) => string;
+/** Merges repeated class attributes on one element, so a chart's own class and its paint classes meet. */
+export declare function mergeClasses(svg: string): string;
 /** True when a render draws on a desk. */
 export declare const onDesk: (mode: Mode) => boolean;
 export declare const esc: (s: string) => string;

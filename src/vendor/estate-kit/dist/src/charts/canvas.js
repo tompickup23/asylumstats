@@ -11,6 +11,21 @@ import { deskPalette, palette, skinPalette, DESK_KEYS, SITE_KEYS, SKIN_KEYS } fr
 import { tokens } from "../../generated/tokens.js";
 import { METRICS } from "../../generated/metrics.js";
 import { assertGates, emptyChecks } from "../qa/gates.js";
+/** True when a render carries its paint in classes for the published paint sheet. */
+export const classPaint = (mode) => mode.kind === "css" && mode.paint === "class";
+/** The class that paints a property from a token: ek-fill-accent, ek-stroke-text-muted. */
+export const paintClass = (prop, token) => `ek-${prop}-${token}`;
+/** Merges repeated class attributes on one element, so a chart's own class and its paint classes meet. */
+export function mergeClasses(svg) {
+    return svg.replace(/<[a-zA-Z][^<>]*>/g, (tag) => {
+        const found = [...tag.matchAll(/ class="([^"]*)"/g)];
+        if (found.length < 2)
+            return tag;
+        const merged = found.map((m) => m[1]).join(" ");
+        let first = true;
+        return tag.replace(/ class="[^"]*"/g, () => (first ? ((first = false), ` class="${merged}"`) : ""));
+    });
+}
 /** True when a render draws on a desk. */
 export const onDesk = (mode) => mode.ground === "desk";
 export const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -89,11 +104,14 @@ export class Canvas {
     paint(p) {
         const out = [];
         const style = [];
+        const classes = [];
         for (const [prop, c] of Object.entries(p)) {
             if (!c)
                 continue;
             if (c === "none" || c.startsWith("#"))
                 out.push(`${prop}="${c}"`);
+            else if (classPaint(this.mode))
+                classes.push(paintClass(prop, c));
             else if (this.mode.kind === "css")
                 style.push(`${prop}:var(--${c})`);
             else
@@ -101,6 +119,8 @@ export class Canvas {
         }
         if (style.length)
             out.push(`style="${style.join(";")}"`);
+        if (classes.length)
+            out.push(`class="${classes.join(" ")}"`);
         return out.join(" ");
     }
     add(svg) { this.parts.push(svg); }
@@ -169,7 +189,7 @@ export class Canvas {
     finish(what, label, extraAttrs = "", role = "img") {
         if (this.silent) {
             assertGates(this.checks, gatePalettes(this.mode), what);
-            const body = this.parts.join("").replace(/<title>[^<]*<\/title>/g, "");
+            const body = (classPaint(this.mode) ? mergeClasses(this.parts.join("")) : this.parts.join("")).replace(/<title>[^<]*<\/title>/g, "");
             if (/<text[\s>]/.test(body))
                 throw new Error(`${what}: a thumb draws no text`);
             const desk = onDesk(this.mode) ? ' data-ground="desk"' : "";
@@ -178,10 +198,11 @@ export class Canvas {
         this.checks.alt = label;
         assertGates(this.checks, gatePalettes(this.mode), what);
         const H = this.H;
+        const body = classPaint(this.mode) ? mergeClasses(this.parts.join("")) : this.parts.join("");
         // On a desk the SVG carries the marker itself, so the skin's [data-ground="desk"] rule
         // points its names at the desk wherever the string is inserted.
         const desk = onDesk(this.mode) ? ' data-ground="desk"' : "";
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n2(this.W)} ${n2(H)}" width="${n2(this.W)}" height="${n2(H)}" role="${role}" aria-label="${esc(label)}" class="ek-chart"${desk}${extraAttrs ? " " + extraAttrs : ""}>${this.parts.join("")}</svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n2(this.W)} ${n2(H)}" width="${n2(this.W)}" height="${n2(H)}" role="${role}" aria-label="${esc(label)}" class="ek-chart"${desk}${extraAttrs ? " " + extraAttrs : ""}>${body}</svg>`;
     }
 }
 function fail(token) {

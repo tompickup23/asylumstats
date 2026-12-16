@@ -11,6 +11,9 @@
  * its figures pass the figure record's validation; and the strings it returns are checked
  * once more for dashes and for an accessible name. A request that fails is named, with
  * every reason, and no result is returned for any request.
+ *
+ * DatedTimeline (K4) carries its dates in its options, each with its own source, since a
+ * date is not a figure record; its request needs no figures.
  */
 import { defineFigures } from "../figures/figures.js";
 import { DASHES } from "../qa/gates.js";
@@ -25,8 +28,9 @@ import { hemicycle } from "../charts/hemicycle.js";
 import { locatorMap } from "../charts/locatorMap.js";
 import { rankedBars } from "../charts/rankedBars.js";
 import { areaMap } from "../charts/areaMap.js";
+import { datedTimeline } from "../charts/datedTimeline.js";
 /** The charts a request may name, by the name each is exported under. */
-export const EXPORT_CHARTS = { zeroBar, line, waffle, statTile, scoreCard, billAnatomy, positionStrip, hemicycle, locatorMap, rankedBars, areaMap };
+export const EXPORT_CHARTS = { zeroBar, line, waffle, statTile, scoreCard, billAnatomy, positionStrip, hemicycle, locatorMap, rankedBars, areaMap, datedTimeline };
 /** Options a request sets on its own fields, not inside options. */
 const RESERVED = ["set", "site", "ground", "mode", "template"];
 /** Thrown with every failing request. The message names each request and each reason. */
@@ -39,7 +43,7 @@ export class ExportError extends Error {
 }
 const textOf = (html) => html.replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
 /** The checks on the returned strings, after the chart's own gates. */
-function stringErrors(out) {
+function stringErrors(out, classPaint = false) {
     const errs = [];
     for (const [what, text] of [["alt text", out.alt], ["caption", out.caption], ["table twin", textOf(out.table)], ["drawing", textOf(out.svg)]]) {
         if (DASHES.test(text))
@@ -47,6 +51,8 @@ function stringErrors(out) {
     }
     if (!/^<svg [^>]*role="(?:img|group)"[^>]*aria-label="[^"]+"/.test(out.svg))
         errs.push("the SVG has no role and accessible name");
+    if (classPaint && /\sstyle=/.test(out.svg))
+        errs.push("an inline style attribute in a class paint render");
     if (!out.alt.trim())
         errs.push("no alt text");
     if (!out.table.includes("<table"))
@@ -63,6 +69,10 @@ function requestErrors(r) {
         errs.push(`ground is "paper" or "desk", not "${r.ground}"`);
     if (r.theme !== undefined && r.theme !== "light" && r.theme !== "dark")
         errs.push(`theme is "light", "dark" or absent for css mode, not "${r.theme}"`);
+    if (r.paint !== undefined && r.paint !== "style" && r.paint !== "class")
+        errs.push(`paint is "style", "class" or absent, not "${r.paint}"`);
+    if (r.paint === "class" && r.theme !== undefined)
+        errs.push("paint \"class\" is for css mode: leave theme out, since a hex render writes plain colours with no style attribute");
     for (const k of RESERVED)
         if (r.options && k in r.options)
             errs.push(`options.${k} is not allowed: ${k === "template" ? "the export draws inline only" : `set it as the request's own field`}`);
@@ -75,12 +85,12 @@ export function renderRequest(r, shared = {}) {
         throw new Error(errs.join("\n"));
     const set = defineFigures({ ...shared, ...(r.figures ?? {}) });
     const site = r.site, ground = (r.ground ?? "paper");
-    const mode = r.theme ? { kind: "hex", theme: r.theme, site, ground } : { kind: "css", ground };
+    const mode = r.theme ? { kind: "hex", theme: r.theme, site, ground } : r.paint === "class" ? { kind: "css", ground, paint: "class" } : { kind: "css", ground };
     const out = EXPORT_CHARTS[r.chart]({ ...(r.options ?? {}), set, site, ground, mode, template: "inline" });
-    const after = stringErrors(out);
+    const after = stringErrors(out, r.paint === "class");
     if (after.length)
         throw new Error(after.join("\n"));
-    return { id: r.id, chart: r.chart, site, ground, mode: r.theme ? r.theme : "css", svg: out.svg, table: out.table, alt: out.alt, caption: out.caption, ...(out.title ? { title: out.title } : {}), width: out.width, height: out.height };
+    return { id: r.id, chart: r.chart, site, ground, mode: r.theme ? r.theme : "css", ...(r.paint === "class" ? { paint: "class" } : {}), svg: out.svg, table: out.table, alt: out.alt, caption: out.caption, ...(out.title ? { title: out.title } : {}), width: out.width, height: out.height };
 }
 /** Draws every request, in order. Throws an ExportError naming every request that fails. */
 export function renderRequests(input) {

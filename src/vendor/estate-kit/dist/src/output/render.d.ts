@@ -18,6 +18,12 @@ export interface ChartRequest {
     ground?: string;
     /** Absent for css mode, which follows the page's theme; "light" or "dark" for plain hex. */
     theme?: string;
+    /**
+     * Css mode only: "style" (the default) paints with inline style attributes; "class" paints
+     * with classes read by the published sheet ./paint.css, for a page whose CSP refuses inline
+     * styles (style-src 'self').
+     */
+    paint?: string;
 }
 export interface RequestFile {
     /** Figure records every request may draw on; a request's own figures are added to them. */
@@ -30,6 +36,8 @@ export interface ChartResult {
     site: string;
     ground: Ground;
     mode: "css" | Theme;
+    /** Present, as "class", only when the request asked for class paint. */
+    paint?: "class";
     svg: string;
     table: string;
     alt: string;

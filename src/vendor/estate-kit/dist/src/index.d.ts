@@ -24,5 +24,10 @@ export { summaryRowTiles, summaryRowHtml, type SummaryFact, type SummaryRowOptio
 export { linear, zeroDomain, zeroScale, bands, barPath, openBar, polylineObstacles, overlaps, firstClear, stackRows, spread, annotate, measure, zeroLine, type BarSpec, type Candidate, type Annotation, type Piece } from "./charts/grammar/index.js";
 export { rankedBars, type RankedBarsOptions, type RankedBarRow } from "./charts/rankedBars.js";
 export { areaMap, type AreaMapOptions } from "./charts/areaMap.js";
+export { datedTimeline, timelineProblems, isoDay, longDate, TENSE_WORDS, type DatedTimelineOptions, type DatedEvent, type Tense } from "./charts/datedTimeline.js";
 export { defineMapIndicators, mapClass, colourFor, type MapIndicator, type MapIndicatorRegistry, type FixedMapIndicator, type CategoricalMapIndicator } from "./charts/mapIndicators.js";
 export { thumb, type ThumbKind, type ThumbOptions, type SetThumbOptions, type MapThumbOptions } from "./charts/thumbs.js";
+export { paintCss, paintTokens, PAINT_PROPS } from "./output/paint.js";
+export { classPaint, paintClass, mergeClasses, type CssPaint } from "./charts/canvas.js";
+export { familyFooterHtml, familySites, familyMark, publisherLine, publisherJsonLd, familyHostCss, type FamilyOptions } from "./family/family.js";
+export { FAMILY, FAMILY_KEYS, PUBLISHER, type FamilyKey, type FamilyHost, type FamilySite } from "./family/registry.js";
