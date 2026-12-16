@@ -2,12 +2,12 @@
   "description": "Provenance of src/data/live/council-tax-spd.json: a byte-for-byte copy of the UK Demographics file at the commit below. Written by scripts/sync/sync-from-ukd.mjs; checked by its --check mode and tests/ukd-sync.test.ts.",
   "source": {
     "repository": "tompickup23/ukdemographics",
-    "commit": "2b6a2b83941f804409a731b66c64fb586946f7f6",
-    "committedAt": "2026-10-24T23:41:30+01:00",
+    "commit": "e325082e1112f1046bc4254135cf93bc19008b32",
+    "committedAt": "2026-12-15T23:12:06Z",
     "path": "src/data/live/council-tax-spd.json"
   },
-  "sha256": "a0fe814805ec6c65c5ddd30f696f6bed2744d866c44ab9381042966a471a9a70",
-  "bytes": 104167,
+  "sha256": "65d940b1d217a6e8b056a702a28e3865bcb49f8532a950193e3c9db30f06bae9",
+  "bytes": 104137,
   "areas": 296,
-  "syncedAt": "2026-10-24"
+  "syncedAt": "2026-12-16"
 }
