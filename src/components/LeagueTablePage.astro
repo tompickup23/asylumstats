@@ -1,0 +1,131 @@
+---
+/**
+ * The page around a league table: title, answer, limits, the table (the slot), notes and
+ * related tables. The table itself comes from the route, so the site's own LeagueTable
+ * (src/styles/league-table.css) and the Estate Kit league part (league.css), which share
+ * class names such as .lt and .lt-controls, are never bundled into the same page.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
+import LeagueTableNotes from "./LeagueTableNotes.astro";
+import { getLeagueTable, tablePath, type LeagueTable as Table } from "../lib/league-tables";
+import { leagueStructuredData } from "../lib/league-tables/page";
+import { buildAbsoluteUrl, breadcrumbListNode } from "../lib/site";
+
+interface Props {
+  table: Table;
+}
+
+const { table } = Astro.props;
+const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
+const crumbs = [{ label: "League tables", href: "/tables/" }, { label: table.title }];
+const related = table.related.map((slug) => getLeagueTable(slug)).filter((t) => t !== undefined);
+---
+
+<BaseLayout
+  title={table.seoTitle}
+  brandTitle={false}
+  description={table.seoDescription}
+  image={`/og/tables/${table.slug}.png`}
+  structuredData={[breadcrumbListNode(crumbs, pageUrl), ...leagueStructuredData(table)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <article class="league shell">
+    <p class="league-kicker">League table</p>
+    <h1 class="league-title">{table.title}</h1>
+    <p class="league-answer">{table.answer}</p>
+    {table.limits && (
+      <section class="league-limits" aria-labelledby="league-limits-title">
+        <h2 id="league-limits-title">What this table is not</h2>
+        <ul>{table.limits.map((limit) => <li>{limit}</li>)}</ul>
+      </section>
+    )}
+
+    <slot />
+
+    <LeagueTableNotes table={table} canonicalUrl={pageUrl} />
+
+    <nav class="league-related" aria-labelledby="league-related-title">
+      <h2 id="league-related-title">Related tables</h2>
+      <ul>
+        {table.hub && <li><a href={table.hub.href}>{table.hub.label}</a>: {table.hub.text}</li>}
+        {related.map((other) => (
+          <li><a href={tablePath(other.slug)}>{other.title}</a>: {other.summary}</li>
+        ))}
+        <li><a href="/tables/">All league tables</a></li>
+        <li><a href="/places/">Look up any council</a></li>
+      </ul>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .league {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+  }
+  .league-kicker {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 0 0.5rem;
+  }
+  .league-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 4.2vw, 2.3rem);
+    line-height: 1.15;
+    margin: 0;
+    max-width: 30ch;
+  }
+  .league-answer {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 68ch;
+    margin: 1rem 0 0;
+  }
+  .league-limits {
+    max-width: 68ch;
+    margin: 1.25rem 0 0;
+    padding: 0.9rem 1.1rem;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-wash);
+  }
+  .league-limits h2 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    margin: 0 0 0.4rem;
+  }
+  .league-limits ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  .league-limits li {
+    line-height: 1.55;
+    margin: 0 0 0.3rem;
+  }
+  .league :global(.league-hint) {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0.5rem 0 0;
+  }
+  .league :global(.league-hint a),
+  .league-related a {
+    color: var(--accent);
+  }
+  .league-related h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    margin: 2rem 0 0.6rem;
+  }
+  .league-related li {
+    line-height: 1.6;
+    margin: 0 0 0.4rem;
+  }
+  .league :global(.place-cite) {
+    width: auto;
+    padding-left: 0;
+    padding-right: 0;
+  }
+</style>
