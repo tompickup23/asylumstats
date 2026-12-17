@@ -5,7 +5,7 @@
 Tom's private design kit, copied in at one tag because CI cannot reach a private repository.
 `estate-kit/VERSION` names the tag, the commit and a sha256 for every file.
 
-- **Tag:** v0.7.0 (commit 7ae8efb, 16 December 2026), parts `charts,tokens`, site key `asylumstats`. The `base`
+- **Tag:** v0.9.0 (commit 329fd46, 17 December 2026), parts `charts,tokens,family,league,site-header`, site key `asylumstats`. The `base`
   layer is left out on purpose: its type and motion rules risk the layout shift fixed in
   November 2026.
 - **Guard:** `npm run verify:vendor` runs `estate-kit/verify-vendor.mjs`. It also runs in the
@@ -15,8 +15,8 @@ Tom's private design kit, copied in at one tag because CI cannot reach a private
   commit, so vendor from a clean clone at the tag:
 
   ```bash
-  git clone ~/estate-kit /tmp/ek && cd /tmp/ek && git checkout v0.7.0 && npm ci
-  npm run vendor -- <this repo>/src/vendor/estate-kit --parts charts,tokens --site asylumstats
+  git clone ~/estate-kit /tmp/ek && cd /tmp/ek && git checkout v0.9.0 && npm ci
+  npm run vendor -- <this repo>/src/vendor/estate-kit --parts charts,tokens,family,league,site-header --site asylumstats
   ```
 
   Then match the runtime packages in `package.json` (`@observablehq/plot`, `d3-geo`, `jsdom`,
@@ -41,3 +41,19 @@ Tom's private design kit, copied in at one tag because CI cannot reach a private
   (`dist/src/links/`) and the family footer (`FamilyFooter.astro`, marked experimental in the kit).
   The kit's link rules treat Asylum Stats as an isolated tier: neither linked to nor linked from
   other sites' page content, with the family footer as the one exception.
+
+### For kit 0.9.1 (found while adopting 0.9.0)
+
+- **Chart text on Linux.** `wrap()` in `src/charts/canvas.ts` wraps to the full plot width by the
+  font's advance widths. Chromium on Linux hints SVG text and rounds each glyph to a whole pixel,
+  so a line can draw wider than measured: in CI the rate map's 14 px description line drew 641 px
+  wide where the font gives 625, and ended 3 px past its 640 unit drawing; 13 px lines drew narrower. Minimal case: one
+  `<text font-size="14">` of that line in a 640 unit SVG, Linux Chromium, default
+  `text-rendering`. The site sets `text-rendering: geometricPrecision` on `svg.ek-chart text`
+  (`src/styles/illegal-working.css`), which draws the font's own widths on every platform; the kit
+  should carry that rule in `kit.css` or wrap short of the full width.
+- Wrap long labels in the phone drawing of a horizontal ZeroBar (the sector chart is drawn once).
+- Draw a map's geometry once across the two drawings (`/illegal-working/` carries it twice).
+- Carry `src/marks` in the `site-header` part (`tsconfig.json` excludes `src/header` meanwhile).
+- A supported way for a site to leave a sister out of the family block.
+- League class names that cannot clash with a site's own (`.lt`, `.lt-controls`, `.lt-bar`).
