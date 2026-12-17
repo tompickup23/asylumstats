@@ -2,7 +2,7 @@ parts charts,tokens,family,league,site-header
 site asylumstats
 version 0.9.0
 tag v0.9.0
-commit 1054928e9e9409d8b2790a5727770231c122fecf
+commit 329fd4600ad97a886af8c1e365212f8ba923e329
 repository tompickup23/estate-kit
 vendored 2026-12-17 by scripts/vendor.mjs
 
