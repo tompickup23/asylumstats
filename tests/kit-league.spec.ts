@@ -19,22 +19,22 @@ for (const width of [375, 1440]) {
       page.on("console", (m) => { if (m.type() === "error" && !m.text().startsWith("Failed to load resource")) errors.push(m.text()); });
       page.on("requestfailed", (r) => { if (!r.url().includes("cloudflareinsights")) errors.push(`failed ${r.url()}`); });
       await page.goto(`${TABLE}?pin=E07000117`);
-      const league = page.locator("section.lt#iw");
+      const league = page.locator("section.ek-lt#iw");
       await expect(league).toBeVisible();
-      await expect(league.locator(".lt-title")).toContainText("by named illegal working penalties");
+      await expect(league.locator(".ek-lt-title")).toContainText("by named illegal working penalties");
       await expect(page.locator("[data-by]")).toHaveValue("latest");
       // The pinned council is named in the "your council" field.
       await expect(page.locator("[data-pin]")).toHaveValue("Burnley");
       // A reader's own pin (a click on a row) is kept under the one estate key and announced.
       await page.evaluate(() => document.addEventListener("estate:place", (e) => ((window as unknown as { got: unknown }).got = (e as CustomEvent).detail)));
-      await league.locator('tr[data-id="E06000016"] td.lt-rk').first().click();
+      await league.locator('tr[data-id="E06000016"] td.ek-lt-rk').first().click();
       await expect(page.locator("[data-pin]")).toHaveValue("Leicester");
       expect(await page.evaluate(() => localStorage.getItem("estate:place"))).toBe("E06000016");
       expect(await page.evaluate(() => (window as unknown as { got?: { place: string; from: string } }).got)).toMatchObject({ place: "E06000016", from: "league" });
       // Row names are links to the place pages.
       await expect(league.locator('tbody th a[href="/places/burnley/"]').first()).toBeAttached();
       // Rank by the rate. On a phone the controls sit in a closed "Filter and sort" panel, as a reader finds them.
-      const controls = league.locator("details.lt-controls");
+      const controls = league.locator("details.ek-lt-controls");
       if (!(await controls.evaluate((d) => (d as HTMLDetailsElement).open))) await controls.locator("summary").click();
       await page.locator("[data-by]").selectOption("rate");
       await expect(league).toHaveAttribute("data-measure", "1");
@@ -46,7 +46,7 @@ for (const width of [375, 1440]) {
       for (const path of [`${TABLE}region/north-west/`, `${TABLE}near/burnley/`]) {
         const response = await page.goto(path);
         expect(response?.status(), path).toBe(200);
-        await expect(page.locator("section.lt")).toBeVisible();
+        await expect(page.locator("section.ek-lt")).toBeVisible();
         await expect(page.locator("h1")).toHaveCount(1);
       }
     });

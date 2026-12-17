@@ -208,8 +208,8 @@ describe.skipIf(!existsSync(join(DIST, "tables", "index.html")))("league tables 
         expect(existsSync(join(DIST, row.href, "index.html")), row.href).toBe(true);
       }
       // Drawn in the default order without any script.
-      if (html.includes('<section class="lt"')) {
-        // The Estate Kit league (illegal working, since 0.9.0): the same rows, and the same
+      if (html.includes('<section class="ek-lt"')) {
+        // The Estate Kit league (illegal working, since 0.9.0; class ek-lt since 0.9.1): the same rows, and the same
         // rank at every position. Inside a shared rank the kit orders councils A to Z by its
         // own name rule, which can differ from the site's.
         const ids = [...html.matchAll(/<tr id="[^"]+" data-id="([^"]+)" data-place=/g)].map((m) => m[1]);

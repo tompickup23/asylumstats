@@ -68,7 +68,7 @@ describe("illegal working league from the kit", () => {
   const dist = join(process.cwd(), "dist");
   it.skipIf(!existsSync(join(dist, "tables/illegal-working-penalties-by-council/index.html")))("is the table on the built page, ranked by count", () => {
     const html = readFileSync(join(dist, "tables/illegal-working-penalties-by-council/index.html"), "utf8");
-    expect(html).toContain('<section class="lt" id="iw"');
+    expect(html).toContain('<section class="ek-lt" id="iw"');
     expect(html).toContain('data-measure="0"');
     expect(html).not.toContain("data-league-table");
   });

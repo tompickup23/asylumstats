@@ -1,9 +1,9 @@
 ---
 /**
  * The page around a league table: title, answer, limits, the table (the slot), notes and
- * related tables. The table itself comes from the route, so the site's own LeagueTable
- * (src/styles/league-table.css) and the Estate Kit league part (league.css), which share
- * class names such as .lt and .lt-controls, are never bundled into the same page.
+ * related tables. The table itself comes from the route. Since kit 0.9.1 the kit's league
+ * classes are ek-lt-*, so they no longer clash with the site's .lt; the illegal working table
+ * keeps its own route so the five site tables do not carry the kit's league CSS and script.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "./Breadcrumbs.astro";
