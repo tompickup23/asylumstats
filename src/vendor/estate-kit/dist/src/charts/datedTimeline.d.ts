@@ -66,4 +66,5 @@ export declare function isoDay(v: unknown): number | undefined;
 export declare function longDate(iso: string): string;
 /** Problems with the request, as plain sentences. Empty when it can be drawn. */
 export declare function timelineProblems(o: Pick<DatedTimelineOptions, "events" | "today" | "todayLabel">): string[];
-export declare function datedTimeline(o: DatedTimelineOptions): ChartOutput;
+/** DatedTimeline, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export declare const datedTimeline: (o: DatedTimelineOptions) => ChartOutput;

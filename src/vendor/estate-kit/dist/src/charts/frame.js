@@ -8,9 +8,11 @@
 import { tokens } from "../../generated/tokens.js";
 import { TEMPLATES } from "../output/templates.js";
 import { markSvg } from "../output/marks.js";
-import { Canvas, esc, hexPalette, onDesk, textWidth, wrap } from "./canvas.js";
+import { Canvas, drawn, esc, hexPalette, onDesk, textWidth, wrap } from "./canvas.js";
 import { sourceLinesHtml } from "../figures/sources.js";
 import { currentFigures } from "../figures/figures.js";
+/** True for the page chart, as the pair or one of its drawings. */
+export const isInline = (t) => !t || t === "inline" || t === "phone" || t === "desk";
 /** Replaces {key} and {key:form} with a figure's display form, so prose never types a number. */
 export function fillSlots(text, set) {
     return text.replace(/\{([a-z0-9_.]+)(?::(full|round|short))?\}/gi, (_, key, form) => set.show(key, form ?? "full"));
@@ -20,7 +22,8 @@ export function fillSlots(text, set) {
  * height is the chart's own need; for a card it is what the fixed canvas leaves.
  */
 export function frame(o, caption, plotNeed, thumbForm, figures = []) {
-    const tpl = TEMPLATES[o.template ?? "inline"];
+    const key = !o.template || o.template === "inline" ? (o.drawing && o.drawing !== "pair" ? o.drawing : "desk") : o.template;
+    const tpl = TEMPLATES[key];
     if (tpl.thumb && !thumbForm)
         throw new Error("this chart has no thumb form: only ZeroBar, Waffle, BillAnatomy and PositionStrip draw the 160 by 64 thumb, beside the set and map thumb kinds");
     const set = currentFigures(o.set);
@@ -114,4 +117,65 @@ export function niceMax(max) {
         if (s * mag >= max)
             return s * mag;
     return 10 * mag;
+}
+const PAIR_FIELDS = ["alt", "caption", "table", "title", "sourceHtml", "titleHtml"];
+/**
+ * Wraps a form so that an inline call returns the pair (0.8.0): the form draws itself once
+ * at the phone template and once at the desk template, and the two must agree on every word
+ * a reader or a screen reader meets outside the picture (alt text, caption, title, source,
+ * table) and on the set of values printed inside it (a form whose labels are plates placed
+ * where they fit, AreaMap, is held to the words alone). Cards, thumbs, a single drawing and a
+ * hex render pass straight through as one drawing.
+ */
+export function paired(name, draw, how = {}) {
+    return (o) => {
+        const t = o.template ?? "inline";
+        if (o.drawing !== undefined && o.drawing !== "pair" && o.drawing !== "phone" && o.drawing !== "desk")
+            throw new Error(`${name}: drawing is "pair", "phone" or "desk"`);
+        if (t !== "inline") {
+            // The form's own refusal of a template comes first; then a drawing that cannot apply.
+            const out = draw(o);
+            if (o.drawing !== undefined && o.drawing !== "pair" && o.drawing !== t)
+                throw new Error(`${name}: drawing chooses between the inline drawings; the ${t} template is one drawing already`);
+            return withCsv(out);
+        }
+        const which = o.drawing ?? (o.mode?.kind === "hex" ? "desk" : "pair");
+        if (which !== "pair")
+            return withCsv(draw({ ...o, template: which }));
+        const phone = draw({ ...o, template: "phone", drawing: undefined });
+        const phoneValues = new Set(drawn.values);
+        const desk = draw({ ...o, template: "desk", drawing: undefined });
+        const deskValues = new Set(drawn.values);
+        for (const f of PAIR_FIELDS)
+            if (phone[f] !== desk[f])
+                throw new Error(`${name}: the phone and desk drawings disagree on the ${f}`);
+        const missing = [...phoneValues].filter((v) => !deskValues.has(v)).concat([...deskValues].filter((v) => !phoneValues.has(v)));
+        if (missing.length && !how.plates)
+            throw new Error(`${name}: the phone and desk drawings must print the same figures; only one prints ${missing.join(", ")}`);
+        const mark = (svg, k) => svg.replace('class="ek-chart"', `class="ek-chart ek-chart-${k}" data-ek-drawing="${k}"`);
+        const svg = `<div class="ek-drawings">${mark(phone.svg, "phone")}${mark(desk.svg, "desk")}</div>`;
+        return withCsv({
+            ...desk, svg,
+            drawings: { phone: { svg: mark(phone.svg, "phone"), width: phone.width, height: phone.height }, desk: { svg: mark(desk.svg, "desk"), width: desk.width, height: desk.height } }
+        });
+    };
+}
+function withCsv(out) {
+    return out.table ? { ...out, csv: tableCsv(out.table) } : out;
+}
+const unescape = (s) => s.replace(/<[^>]*>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+const cell = (s) => (/[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
+/**
+ * The table twin as CSV: the header row, every body row, then a blank line and the source
+ * line, so a file that leaves the page still names where its figures came from. Built from
+ * the twin, never from the drawing, so the file holds exactly the rows the reader can see.
+ */
+export function tableCsv(table) {
+    const rowsOf = (part) => [...part.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => unescape(c[1])));
+    const pick = (tag) => table.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`))?.[1] ?? "";
+    const head = rowsOf(pick("thead"));
+    const body = rowsOf(pick("tbody"));
+    const source = unescape(pick("tfoot"));
+    const lines = [...head, ...body].map((r) => r.map(cell).join(","));
+    return `${lines.join("\r\n")}\r\n\r\n${cell(source.trim())}\r\n`;
 }

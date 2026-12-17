@@ -15,12 +15,12 @@ import { MIN_MARK_CONTRAST, resolve } from "../qa/gates.js";
 import { partyColour, partyName } from "../../generated/tokens.js";
 import { classPaint, gatePalettes, n2, paintClass, textWidth } from "./canvas.js";
 import { polylineObstacles, spread } from "./grammar/index.js";
-import { frame, niceMax } from "./frame.js";
+import { frame, niceMax, paired } from "./frame.js";
 import { tableTwin } from "./table.js";
 import { currentFigures, formatValue, showPoint } from "../figures/figures.js";
 const SERIES_TOKENS = ["series-1", "series-2", "series-3", "series-4"];
 const monthYear = (d) => d.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
-export function line(o) {
+function drawLine(o) {
     const set = currentFigures(o.set);
     const figs = o.series.map((k) => set.series(k));
     if (figs.length === 0)
@@ -48,7 +48,12 @@ export function line(o) {
         const f = figs[i], last = f.points[f.points.length - 1];
         return `${names[i]} ${showPoint(f, last, "full")}`;
     };
-    const endW = Math.max(...figs.map((_, i) => textWidth(label(i), font.label, "sans", 600))) + 30;
+    const labelsW = Math.max(...figs.map((_, i) => textWidth(label(i), font.label, "sans", 600))) + 30;
+    // On the phone drawing, end labels that would take over a third of the width move to a key
+    // stacked beneath the plot, each row a sample of its line, so the plot keeps the width
+    // (0.8.0). The desk drawing and the cards keep the labels at the line ends.
+    const stacked = !!tpl.narrow && labelsW > fr.plot.w * 0.3;
+    const endW = stacked ? 12 : labelsW;
     const plotH = tpl.H ? fr.plot.h : tpl.plotH;
     const P = { x: fr.plot.x, y: fr.plot.y, w: fr.plot.w, h: plotH };
     // Placeholder colours in css mode, swapped for custom properties after Plot has drawn.
@@ -105,6 +110,9 @@ export function line(o) {
     // a g with no role is prohibited (axe aria-prohibited-attr, found by the catalogue), and
     // the chart already speaks through its own label, caption and table twin, so they go.
     let inner = chart.outerHTML.replace(/ class="plot-[^"]*"/g, "").replace(/ aria-label="[^"]*"/g, "");
+    // Plot's own svg sits inside the chart's svg; hidden from assistive technology, so the chart
+    // is met as one image with one name, not as an unnamed image inside it (0.8.0).
+    inner = inner.replace("<svg ", '<svg aria-hidden="true" ');
     // Plot paints ticks and text in currentColor; give it the muted text token.
     if (classPaint(canvas.mode)) {
         colours.forEach((c, i) => { if (!c.startsWith("#"))
@@ -134,12 +142,25 @@ export function line(o) {
     figs.forEach((f, i) => polylineObstacles(canvas, `the line for ${names[i]}`, f.points.map((p) => ({
         x: P.x + xS.apply(axis === "time" ? new Date(p.label) : p.label), y: P.y + yS.apply(p.value)
     })), cased[i] ? 5.2 : 3));
-    for (const e of ends) {
-        const lx = P.x + P.w - endW + 10;
-        canvas.add(`<line x1="${n2(lx)}" y1="${n2(e.y)}" x2="${n2(lx + 14)}" y2="${n2(e.y)}" ${canvas.paint({ stroke: colours[e.i] })} stroke-width="4" stroke-linecap="round"/>`);
-        canvas.text(lx + 20, e.y, label(e.i), { size: font.label, weight: 600, fill: "text", bg, baseline: "middle" });
+    let bottom = P.y + P.h;
+    if (stacked) {
+        // In the order the line ends stand, top to bottom, so the key reads as the lines do.
+        for (const e of ends) {
+            const ky = bottom + 6 + gapY / 2;
+            canvas.add(`<line x1="${n2(P.x)}" y1="${n2(ky)}" x2="${n2(P.x + 22)}" y2="${n2(ky)}" ${canvas.paint({ stroke: colours[e.i] })} stroke-width="4" stroke-linecap="round"/>`);
+            canvas.text(P.x + 30, ky, label(e.i), { size: font.label, weight: 600, fill: "text", bg, baseline: "middle" });
+            bottom += gapY;
+        }
+        bottom += 6;
     }
-    fr.close(P.y + P.h);
+    else {
+        for (const e of ends) {
+            const lx = P.x + P.w - endW + 10;
+            canvas.add(`<line x1="${n2(lx)}" y1="${n2(e.y)}" x2="${n2(lx + 14)}" y2="${n2(e.y)}" ${canvas.paint({ stroke: colours[e.i] })} stroke-width="4" stroke-linecap="round"/>`);
+            canvas.text(lx + 20, e.y, label(e.i), { size: font.label, weight: 600, fill: "text", bg, baseline: "middle" });
+        }
+    }
+    fr.close(bottom);
     const span = `${figs[0].points[0].label} to ${figs[0].points[figs[0].points.length - 1].label}`;
     const alt = o.alt ?? `Line chart of ${names.join(" and ")}, ${axis === "time" ? span.replace(/\d{4}-\d{2}-\d{2}/g, (d) => monthYear(new Date(d))) : span}. Latest: ${figs.map((_, i) => label(i)).join(", ")}.${fr.title ? " " + fr.title : ""}`;
     const svg = canvas.finish(`Line ${o.series.join("+")} ${tpl.key}`, alt);
@@ -153,3 +174,5 @@ export function line(o) {
     });
     return { ...fr.sourceOutput, svg, table, alt, caption, title: fr.title, width: canvas.W, height: canvas.H };
 }
+/** Line, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export const line = paired("Line", drawLine);

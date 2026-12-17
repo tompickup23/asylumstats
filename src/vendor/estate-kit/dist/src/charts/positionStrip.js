@@ -23,7 +23,7 @@
 import { checkNames } from "../qa/names.js";
 import { esc, n2, textWidth } from "./canvas.js";
 import { annotate, linear, stackRows } from "./grammar/index.js";
-import { frame } from "./frame.js";
+import { frame, paired } from "./frame.js";
 import { tableTwin } from "./table.js";
 import { currentFigures, formatValue, showPoint } from "../figures/figures.js";
 /** The fewest members a class may have: a 90th percentile of fewer values says little. */
@@ -43,7 +43,7 @@ export function stripStats(values) {
     const s = [...values].sort((a, b) => a - b);
     return { n: s.length, min: s[0], median: percentile(s, 0.5), p90: percentile(s, 0.9), max: s[s.length - 1] };
 }
-export function positionStrip(o) {
+function drawPositionStrip(o) {
     const set = currentFigures(o.set);
     const v = set.value(o.figure);
     const d = set.series(o.distribution);
@@ -177,3 +177,5 @@ export function positionStrip(o) {
     });
     return { ...fr.sourceOutput, svg, table, alt, caption, title: fr.title, width: canvas.W, height: canvas.H };
 }
+/** PositionStrip, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export const positionStrip = paired("PositionStrip", drawPositionStrip);

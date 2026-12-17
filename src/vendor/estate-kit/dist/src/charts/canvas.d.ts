@@ -74,6 +74,10 @@ export interface TextOpts {
     /** Texts sharing a group may touch (the lines of one wrapped block); all others may not. */
     group?: string;
 }
+/** The values the last finished drawing printed, read by paired() to hold both drawings to the same figures. */
+export declare const drawn: {
+    values: string[];
+};
 export declare class Canvas {
     parts: string[];
     checks: Checks;

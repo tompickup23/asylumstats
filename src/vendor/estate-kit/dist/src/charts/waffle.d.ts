@@ -28,4 +28,9 @@ export interface WaffleOptions extends ChartOptions {
      */
     total?: string;
 }
-export declare function waffle(o: WaffleOptions): ChartOutput;
+/**
+ * Waffle, drawn as the inline pair unless a card, a thumb or one drawing is asked for. The
+ * grid only waffle stays one drawing: it prints no text, so it has nothing to set for a
+ * phone, and a script that recolours it by class finds each square once.
+ */
+export declare const waffle: (o: WaffleOptions) => ChartOutput;

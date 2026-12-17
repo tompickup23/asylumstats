@@ -5,7 +5,7 @@ import { geoMercator, geoPath } from "d3-geo";
 import { tokens } from "../../generated/tokens.js";
 import { DASHES } from "../qa/gates.js";
 import { captionFor, currentFigures, defineFigures, formatValue } from "../figures/figures.js";
-import { frame } from "./frame.js";
+import { frame, paired, isInline } from "./frame.js";
 import { esc, n2, textWidth } from "./canvas.js";
 import { pole, rewind } from "./grammar/geo.js";
 import { placePlates } from "./grammar/plates.js";
@@ -20,8 +20,8 @@ function href(value) {
         throw new Error("every area needs a safe link: a site path, fragment or HTTP URL");
     return esc(value);
 }
-export function areaMap(o) {
-    if (o.template && o.template !== "inline")
+function drawAreaMap(o) {
+    if (o.template && !isInline(o.template))
         throw new Error("AreaMap draws the inline template only");
     for (const key of ["title", "description", "boundaryCredit", "notDrawn"])
         if (!o[key]?.trim())
@@ -95,7 +95,7 @@ export function areaMap(o) {
     });
     canvas.allow(...rows.map(r => r.shown));
     const fixed = ind.kind === "fixed";
-    const patternId = (i) => `${o.id}-pattern-${i}`;
+    const patternId = (i) => `${o.id}-${tpl.key}-pattern-${i}`;
     // Fixed classes are ordered: the sequential ramp on the estate ground, as LocatorMap and the
     // UK Demographics maps draw them, where lightness carries the order without a hatch, and an
     // unknown is the ramp's striped no figure fill. Categorical classes are unordered: the four
@@ -178,3 +178,7 @@ export function areaMap(o) {
     const table = tableTwin({ caption: fr.title, head: ["Area", ind.label, ...(ind.kind === "fixed" ? ["Class"] : [])], rows: rows.map(r => [r.a.properties.name, r.shown, ...(ind.kind === "fixed" ? [r.cls === null ? "Unknown" : labels[r.cls]] : [])]), rowLinks: rows.map(r => o.links[r.code]), source: caption, numeric: false });
     return { ...fr.sourceOutput, svg, table, alt, caption, title: fr.title, width: canvas.W, height: canvas.H };
 }
+/** AreaMap, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+// Plates are placed where they fit, so the phone drawing may set fewer of them; every value
+// is still in both drawings, in each area link's name, and in the table.
+export const areaMap = paired("AreaMap", drawAreaMap, { plates: true });

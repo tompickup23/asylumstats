@@ -39,6 +39,7 @@ jobs:
       - run: npm run test:mobile
       - run: npm run test:desktop
       - run: npm run test:search
+      - run: npm run test:kit
       - uses: actions/upload-artifact@v7
         if: failure()
         with:

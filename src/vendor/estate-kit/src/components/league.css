@@ -1,0 +1,308 @@
+/*
+  The league table (Estate Kit part "league"). Kit tokens and the site's skin only: no colour,
+  face or size of its own beyond what is derived here. docs/league-table/DESIGN.md says why
+  each choice was made; docs/LEAGUE-TABLE.md section 4 is the specification.
+
+  The signature, the same on a page and on every share image:
+  1. the head band on the band ground (--ek-band-*, one ground on every site, lifted one
+     step in the dark scheme) with the site's rule along its top; the scope tabs and the
+     controls are the band's lower deck. Under a site header band (data-ek-under-band on
+     the root) it joins that band: no rule, no lockup, no radius of its own,
+  2. rank numerals in the display serif, the first three in the accent,
+  3. one bar, in the accent, on the ranked measure, on a faint track to the scale's end,
+  4. the heavier rule under the first ten places,
+  5. the lockup at the foot: mark, domain in the accent, source.
+
+  Layout follows the table's own width (container queries), not the window's, so a league
+  in a side column takes the phone layout. Budget: 3.5 kB gzip (docs/LEAGUE-TABLE.md 4.9).
+*/
+
+.lt {
+  --lt-rule: 4px;
+  --lt-rank-w: 3.5rem;
+  --lt-bar-w: 8rem;
+  --lt-row-pad: 0.6rem;
+  --lt-ground: var(--ek-band-ground);
+  --lt-ink: var(--ek-band-ink);
+  --lt-muted: var(--ek-band-muted);
+  --lt-mark: var(--ek-band-rule);
+  --lt-hair: var(--ek-band-hairline);
+  --lt-edge: color-mix(in srgb, var(--lt-ink) 45%, transparent);
+  container: lt / inline-size;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.4;
+  margin-block: var(--space-xl);
+}
+
+.lt-vh {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 1. The head band: the band ground, the site's rule along its top. */
+.lt-head, .lt-controls { background: var(--lt-ground); color: var(--lt-ink); padding-inline: var(--space-lg); }
+.lt-head {
+  border-top: var(--lt-rule) solid var(--lt-mark);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  padding-block: var(--space-md) var(--space-sm);
+}
+.lt-on .lt-head { border-radius: 0; padding-bottom: 0; }
+/* The join: directly under the site header band, the head continues it. */
+[data-ek-under-band] .lt-head { border-top: 0; border-start-start-radius: 0; border-start-end-radius: 0; }
+[data-ek-under-band] .lt-brand { display: none; }
+.lt-brand {
+  display: flex; align-items: center; gap: 0.5rem;
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-display); font-weight: 600; font-size: var(--text-sm);
+}
+.lt-mark { width: 1.5rem; height: 1.5rem; flex: none; border-radius: 0.33rem; outline: 1px solid var(--lt-hair); }
+.lt-title {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: var(--display-1);
+  line-height: 1.15; letter-spacing: -0.01em;
+  margin: 0 0 0.4rem; color: var(--lt-ink);
+  text-wrap: balance; max-width: 46ch;
+}
+.lt-counts { margin: 0 0 0.5rem; color: var(--lt-muted); font-size: var(--text-sm); max-width: 70ch; }
+.lt-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; font-size: var(--text-sm); color: var(--lt-muted); font-variant-numeric: tabular-nums lining-nums; }
+.lt-meta strong { color: var(--lt-ink); font-weight: 600; }
+
+/* Scope tabs: one row along the foot of the band, the current scope underlined in the bright accent. */
+.lt-scopes ul {
+  display: flex; gap: 0 var(--space-md); list-style: none; margin: var(--space-sm) 0 0; padding: 0;
+  overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--lt-hair);
+  mask-image: linear-gradient(to left, transparent, #000 2rem);
+}
+.lt-scopes li { flex: none; }
+.lt-scopes a {
+  display: flex; align-items: center; min-height: 2.75rem;
+  color: var(--lt-muted); text-decoration: none; font-size: var(--text-sm); font-weight: 600;
+  box-shadow: inset 0 -3px 0 transparent;
+}
+.lt-scopes a:hover { color: var(--lt-ink); box-shadow: inset 0 -3px 0 var(--lt-edge); }
+.lt-scopes a[aria-current="page"] { color: var(--lt-ink); box-shadow: inset 0 -3px 0 var(--lt-mark); }
+.lt-head :focus-visible, .lt-controls :focus-visible { outline: 2px solid var(--lt-mark); outline-offset: 2px; }
+
+.lt-limits { margin: var(--space-sm) 0 0; font-size: var(--text-sm); color: var(--text-muted); }
+.lt-limits summary { cursor: pointer; font-weight: 600; color: var(--text); min-height: 1.5rem; }
+
+/* Controls: script only, the band's lower deck. A <details>: open on a wide table, one
+   "Filter and sort" button that opens the sheet on a narrow one, and it opens without script. */
+.lt-controls { color-scheme: dark; border-radius: 0 0 var(--radius-sm) var(--radius-sm); padding-block: var(--space-sm) var(--space-md); }
+.lt-controls[hidden] { display: none; }
+.lt-controls > summary { display: none; }
+.lt-controls::details-content { display: contents; }
+.lt-sheet { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-sm); align-items: end; }
+.lt-sheet > .lt-f { flex: 1 1 9rem; }
+.lt-sheet > .lt-find { flex: 2 1 14rem; }
+.lt-f { display: grid; gap: 0.25rem; font-size: var(--text-xs); font-weight: 600; color: var(--lt-muted); letter-spacing: 0.01em; }
+
+.lt input, .lt select, .lt button {
+  font: inherit; font-size: 1rem; min-height: 2.75rem; color: var(--text);
+  background: var(--bg); border: 1px solid var(--text-faint); border-radius: var(--radius-sm);
+  padding: 0 0.65rem; min-width: 0; width: 100%; box-sizing: border-box;
+}
+.lt-controls input, .lt-controls select { color: var(--lt-ink); background: color-mix(in srgb, var(--lt-ink) 7%, var(--lt-ground)); border-color: var(--lt-edge); font-weight: 400; letter-spacing: 0; }
+.lt-controls select { appearance: none; padding-inline-end: 2rem; text-overflow: ellipsis; background-image: linear-gradient(45deg, transparent 50%, var(--lt-muted) 50%), linear-gradient(-45deg, transparent 50%, var(--lt-muted) 50%); background-position: right 1.05rem center, right 0.7rem center; background-size: 0.35rem 0.35rem; background-repeat: no-repeat; }
+.lt-controls input:hover, .lt-controls select:hover { border-color: var(--lt-ink); }
+.lt button { width: auto; font-weight: 600; cursor: pointer; padding: 0 0.85rem; color: var(--accent); border-color: currentColor; background: transparent; white-space: nowrap; }
+.lt button:hover { background: var(--accent-wash); }
+.lt button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.lt :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lt-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; flex: 1 1 100%; padding-top: var(--space-xs); }
+.lt .lt-acts button { min-height: 2.25rem; font-size: var(--text-sm); color: var(--lt-ink); border-color: var(--lt-edge); border-radius: 999px; }
+.lt .lt-acts button:hover { background: var(--lt-hair); border-color: var(--lt-ink); }
+.lt .lt-acts button[aria-pressed="true"] { background: var(--lt-mark); border-color: var(--lt-mark); color: var(--lt-ground); }
+.lt-acts [hidden] { display: none; }
+.lt-status { margin: var(--space-sm) 0 0; font-size: var(--text-sm); color: var(--text-muted); min-height: 1.25rem; font-variant-numeric: tabular-nums; }
+.lt-status strong { color: var(--text); }
+
+.lt-table .lt-sortb {
+  all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 100%;
+  text-align: inherit; color: inherit; font: inherit; min-height: 1.5rem;
+}
+.lt-table .lt-sortb:hover .lt-h { color: var(--text); text-decoration: underline; text-underline-offset: 0.2em; }
+.lt-table .lt-sortb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+/* Every sortable heading (a button, so script only) carries a faint "can sort" mark; the sorted one an arrow in the accent. Hidden from speech: the button and aria-sort say it. */
+.lt-sortb .lt-h::after { content: " \2195" / ""; color: var(--text-faint); font-weight: 400; }
+.lt-table th[aria-sort] .lt-h { color: var(--text); }
+.lt-table th[aria-sort] .lt-h::after { content: " \2193"; content: " \2193" / ""; color: var(--accent); font-weight: 600; }
+.lt-table th[aria-sort="ascending"] .lt-h::after { content: " \2191"; content: " \2191" / ""; }
+
+/* Your place, and compare. */
+.lt-you, .lt-cmp {
+  margin-top: var(--space-sm); padding: var(--space-sm) var(--space-md);
+  background: var(--accent-wash); border-inline-start: var(--lt-rule) solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.lt-you[hidden], .lt-cmp[hidden] { display: none; }
+.lt-you-say, .lt-cmp-say { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--text-md); line-height: 1.3; text-wrap: balance; }
+.lt-you-acts { margin: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; font-size: var(--text-sm); }
+.lt-you-acts a { color: var(--accent); font-weight: 600; }
+.lt-you-acts a[hidden] { display: none; }
+.lt-cmp-t table { border-collapse: collapse; margin-top: 0.5rem; font-variant-numeric: tabular-nums; font-size: var(--text-sm); }
+.lt-cmp-t th, .lt-cmp-t td { padding: 0.3rem 0.75rem 0.3rem 0; text-align: end; border-bottom: 1px solid var(--border); }
+.lt-cmp-t th:first-child { text-align: start; }
+
+/* The table: hairlines only, figures in tabular lining numerals, one bold figure a row. */
+.lt-scroll { margin-top: var(--space-xs); }
+.lt-table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums lining-nums; }
+.lt-table th, .lt-table td { padding: var(--lt-row-pad) var(--space-sm); border-bottom: 1px solid var(--border); vertical-align: middle; text-align: end; }
+.lt-table thead th {
+  position: sticky; top: 0; z-index: 2; background: var(--bg);
+  font-size: var(--text-xs); font-weight: 600; color: var(--text-muted); letter-spacing: 0.01em;
+  vertical-align: bottom; border-bottom: 2px solid var(--text); line-height: 1.25; padding-block: 0.75rem 0.5rem;
+}
+.lt-table thead th[aria-sort] { box-shadow: inset 0 -3px 0 var(--accent); }
+.lt-sub { display: block; font-weight: 400; font-size: var(--text-xs); color: var(--text-muted); }
+.lt-c-rank, .lt-rk { width: var(--lt-rank-w); padding-inline-end: var(--space-xs) !important; }
+.lt-c-name, .lt-nm, .lt-c-t, .lt-t, .lt-c-g { text-align: start !important; }
+.lt-nm { font-weight: 600; }
+.lt-nm a { color: inherit; text-decoration: none; }
+.lt-nm a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.lt-gc { color: var(--text-muted); font-size: var(--text-sm); text-align: start !important; }
+.lt-grp { display: none; font-weight: 400; font-size: var(--text-xs); color: var(--text-muted); }
+.lt-t { color: var(--text-muted); font-size: var(--text-sm); }
+.lt-null { color: var(--text-muted); font-size: var(--text-sm); }
+
+/* 2. Rank numerals: the display serif, the first three in the accent, ties with a small "=". */
+.lt-rn { font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; line-height: 1; color: var(--text-muted); font-feature-settings: "tnum" 1, "lnum" 1; }
+.lt-r[data-top] .lt-rn { color: var(--accent); font-size: 1.375rem; }
+.lt-r[data-top="1"] .lt-rn { font-size: 1.75rem; }
+.lt-rn [aria-hidden] { color: var(--text-faint); font-family: var(--font-sans); font-weight: 400; font-size: 0.72em; margin-inline-end: 0.1em; vertical-align: 0.1em; }
+.lt-mv { display: block; margin-top: 0.15rem; font-size: 0.72rem; font-weight: 600; line-height: 1.1; color: var(--text-muted); white-space: nowrap; }
+.lt-mv-up { color: var(--positive); }
+.lt-mv-dn { color: var(--critical); }
+
+/* 3. The bar, on the ranked measure only: flat ends (a round cap adds length), on a track to the scale's end. */
+.lt-v { white-space: nowrap; }
+/* A reason in place of a figure may be long ("Scotland: no 0 to 5 rating"): it wraps rather than widen the column. */
+.lt-v.lt-null, .lt-why { white-space: normal; }
+.lt-bar { display: var(--lt-b, none); width: var(--lt-bar-w); height: 0.5rem; vertical-align: 0.1em; margin-inline-end: 0.75rem; fill: var(--accent); background: color-mix(in srgb, var(--text) 7%, transparent); }
+.lt-num { display: inline-block; min-width: 3ch; }
+/* A measure with a declared range: a dot on a hairline, the range's ends labelled under the heading. */
+.lt-dot { background: none; overflow: visible; }
+.lt-dot line { stroke: var(--text-faint); vector-effect: non-scaling-stroke; }
+.lt-dot .lt-dt { stroke: var(--accent); stroke-width: 0.7rem; stroke-linecap: round; }
+.lt-ax { display: var(--lt-b, none); margin-top: 0.2rem; white-space: nowrap; }
+.lt-ends { display: inline-flex; justify-content: space-between; width: var(--lt-bar-w); margin-inline-end: 0.75rem; font-weight: 400; }
+.lt-gh { visibility: hidden; height: 0; overflow: hidden; font-size: 1rem; }
+
+/* Eight measure slots in one rule: data-measure on the section picks the rank span, the bar,
+   the bold figure and (on a phone) the one column shown, through these three properties. */
+.lt[data-measure="0"] [data-i="0"], .lt[data-measure="1"] [data-i="1"], .lt[data-measure="2"] [data-i="2"], .lt[data-measure="3"] [data-i="3"],
+.lt[data-measure="4"] [data-i="4"], .lt[data-measure="5"] [data-i="5"], .lt[data-measure="6"] [data-i="6"], .lt[data-measure="7"] [data-i="7"] {
+  --lt-r: inline; --lt-b: inline-block; --lt-c: table-cell; font-weight: 600;
+}
+.lt-r { display: var(--lt-r, none); }
+
+/* 4. The cut line under the first ten, with air under it. */
+.lt-cut > * { border-bottom: 2px solid var(--text) !important; }
+.lt-cut + tr > * { padding-top: calc(var(--lt-row-pad) + 0.25rem); }
+
+/* Pinned rows: your place and its neighbours, held under the header. */
+.lt-pin[hidden] { display: none; }
+.lt-on .lt-body tr, .lt-on .lt-pin tr { cursor: pointer; }
+.lt-on tr[data-id]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.lt-pin tr > * { background: var(--bg); position: sticky; z-index: 1; }
+.lt-pin tr.lt-focus > *, .lt-body tr.lt-focus > *, .lt-body tr:target > * { background: var(--accent-wash); }
+.lt-pin tr:last-child > * { border-bottom: 2px solid var(--accent); }
+tr.lt-focus > :first-child { box-shadow: inset var(--lt-rule) 0 0 var(--accent); }
+.lt-body tr:hover > * { background: color-mix(in srgb, var(--accent) 6%, var(--bg)); }
+.lt-body tr:hover .lt-nm a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.lt-cmpbox { width: 1.25rem; height: 1.25rem; min-height: 0 !important; margin: 0 0.5rem 0 0; vertical-align: -0.2rem; accent-color: var(--accent); }
+
+.lt-empty { padding: var(--space-lg) 0; color: var(--text-muted); }
+.lt-empty[hidden] { display: none; }
+.lt-empty button { margin-inline-start: 0.5rem; }
+
+/* 5. The foot: source and notes, then the lockup as on every share image. */
+.lt-foot { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--text-muted); }
+.lt-src-h { margin: 0; font-weight: 600; color: var(--text); }
+.lt-src ul { margin: 0.2rem 0 0; padding: 0; list-style: none; }
+.lt-src li + li { margin-top: 0.25rem; }
+.lt-foot a { color: var(--accent); }
+.lt-notes { display: grid; grid-template-columns: minmax(8rem, max-content) 1fr; gap: 0.3rem 1rem; margin: var(--space-sm) 0 0; }
+.lt-notes dt { font-weight: 600; color: var(--text); }
+.lt-notes dd { margin: 0; max-width: 70ch; }
+.lt-sig {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem;
+  margin: var(--space-md) 0 0; padding-top: var(--space-sm); border-top: 2px solid var(--text);
+}
+.lt-sig .lt-mark { width: 1.25rem; height: 1.25rem; outline-color: color-mix(in srgb, var(--text) 18%, transparent); }
+.lt-domain { font-weight: 600; color: var(--accent); }
+.lt-sigsrc { flex: 1 1 20rem; text-align: end; }
+
+/* Desktop and tablet: every measure; priority 3 goes under 64rem. */
+@container lt (max-width: 64rem) {
+  .lt-table { --lt-bar-w: 5rem; }
+  /* A league with many measures may still be wider than a tablet: it scrolls in its own
+     region, never the page. Not on a desktop, where the region would hold the sticky
+     header to itself instead of the page. */
+  .lt-scroll { overflow-x: auto; }
+  .lt-table [data-p="3"] { display: none; }
+  .lt-c-t, .lt-t, .lt-gc, .lt-c-g { display: none; }
+  .lt-grp { display: block; }
+  .lt-c-name .lt-sub { display: block; }
+}
+@container lt (min-width: 64.01rem) { .lt-c-name .lt-sub { display: none; } }
+/* Phone: rank, name and the one ranked measure, with its bar across the cell. The controls fold
+   into one "Filter and sort" button whose sheet opens inside the band. */
+@container lt (max-width: 40rem) {
+  .lt-table { --lt-rank-w: 2.75rem; --lt-bar-w: 100%; }
+  .lt-head, .lt-controls { padding-inline: var(--space-md); }
+  .lt-counts { font-size: var(--text-xs); }
+  .lt-scopes ul { margin-inline: calc(-1 * var(--space-md)); padding-inline: var(--space-md); scroll-padding-inline: var(--space-md); }
+  .lt-limits { font-size: var(--text-xs); }
+  .lt-controls > summary {
+    display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; padding: 0 0.85rem;
+    list-style: none; cursor: pointer; font-weight: 600; font-size: var(--text-sm);
+    border: 1px solid var(--lt-edge); border-radius: var(--radius-sm);
+  }
+  .lt-controls > summary::-webkit-details-marker { display: none; }
+  .lt-controls > summary::after { content: ""; width: 0.45rem; height: 0.45rem; border: solid var(--lt-mark); border-width: 0 2px 2px 0; transform: translateY(-0.15rem) rotate(45deg); }
+  .lt-controls[open] > summary { border-color: var(--lt-mark); }
+  .lt-controls[open] > summary::after { transform: translateY(0.1rem) rotate(-135deg); }
+  .lt-controls::details-content { display: block; }
+  .lt-sheet { margin-top: var(--space-sm); padding-top: var(--space-sm); border-top: 1px solid var(--lt-hair); }
+  .lt-sheet > .lt-f, .lt-sheet > .lt-find { flex-basis: 100%; }
+
+  .lt-table th, .lt-table td { padding-inline: var(--space-xs); }
+  .lt-on .lt-table .lt-c-m, .lt-on .lt-table .lt-v { display: var(--lt-c, none); }
+  .lt-on .lt-v { width: 46%; }
+  .lt-on .lt-v .lt-bar { display: block; margin: 0 0 0.3rem; height: 0.45rem; }
+  .lt-on .lt-ax, .lt-on .lt-ends { width: 100%; margin: 0; }
+  .lt-on .lt-gh { display: none; }
+  .lt-sigsrc { text-align: start; }
+  .lt-notes { grid-template-columns: 1fr; }
+}
+/* Without script, or when the script has not run: every column, scrolled sideways, rank and name held. */
+.lt:not(.lt-on) .lt-scroll { overflow-x: auto; }
+.lt:not(.lt-on) .lt-table [data-p="3"], .lt:not(.lt-on) .lt-c-t, .lt:not(.lt-on) .lt-t { display: table-cell; }
+@container lt (max-width: 40rem) {
+  .lt:not(.lt-on) .lt-table { min-width: 36rem; }
+  .lt:not(.lt-on) .lt-rk, .lt:not(.lt-on) .lt-c-rank { position: sticky; left: 0; background: var(--bg); z-index: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) { animation-duration: var(--motion-base); animation-timing-function: var(--motion-ease); }
+}
+
+@media print {
+  .lt-controls, .lt-you, .lt-cmp, .lt-status, .lt-scopes, .lt-acts { display: none !important; }
+  .lt-head { background: none; color: #000; border-top-color: #000; padding-inline: 0; }
+  .lt-title, .lt-meta strong { color: #000; }
+  .lt-counts, .lt-meta { color: #333; }
+  .lt-table thead th { position: static; }
+  .lt-table tr { break-inside: avoid; }
+  .lt-bar { fill: #444; }
+}
+@media (forced-colors: active) {
+  .lt-bar { fill: CanvasText; }
+  .lt-head { border: 1px solid CanvasText; }
+  .lt-scopes a[aria-current="page"] { text-decoration: underline; }
+}

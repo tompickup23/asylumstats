@@ -84,6 +84,8 @@ export function wrap(s, maxW, size, family = "sans", weight = 400) {
         lines.push(line);
     return lines;
 }
+/** The values the last finished drawing printed, read by paired() to hold both drawings to the same figures. */
+export const drawn = { values: [] };
 export class Canvas {
     parts = [];
     checks = emptyChecks();
@@ -196,6 +198,10 @@ export class Canvas {
             return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n2(this.W)} ${n2(this.H)}" width="${n2(this.W)}" height="${n2(this.H)}" aria-hidden="true" focusable="false" class="ek-chart ek-thumb"${desk}${extraAttrs ? " " + extraAttrs : ""}>${body}</svg>`;
         }
         this.checks.alt = label;
+        // Every drawing refuses text past its own edges (0.8.0): PR 47 found a first axis label
+        // clipped in a prototype, and the phone drawing found a Waffle note past the right edge.
+        this.assertTextBounds();
+        drawn.values = this.checks.texts.filter((t) => t.role === "value").map((t) => t.content);
         assertGates(this.checks, gatePalettes(this.mode), what);
         const H = this.H;
         const body = classPaint(this.mode) ? mergeClasses(this.parts.join("")) : this.parts.join("");

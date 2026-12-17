@@ -39,7 +39,9 @@ describe("estate kit forms render from the vendored copy", () => {
   it("zeroBar draws one series from zero, with its source and table twin", () => {
     const out = zeroBar({ set, figure: "fx.visits.by_year", title: "Visits rose in each year shown", site: "asylumstats" });
     expectSourcedWithTwin(out, "Table 1");
-    expect(out.svg.match(/data-ek-bar=""/g)).toHaveLength(4);
+    // Since 0.8.0 the inline chart is a pair of drawings: count each one, not the pair.
+    expect(out.drawings!.desk.svg.match(/data-ek-bar=""/g)).toHaveLength(4);
+    expect(out.drawings!.phone.svg.match(/data-ek-bar=""/g)).toHaveLength(4);
     expect(out.table).toContain("<th scope=\"row\">2024</th>");
   });
 
@@ -51,7 +53,8 @@ describe("estate kit forms render from the vendored copy", () => {
     ).toThrow(/point 1 needs a finite value/);
     const out = zeroBar({ set, figure: "fx.arrests.by_year", site: "asylumstats" });
     // Three bars in three equal slots: nothing marks where 2022 would be.
-    expect(out.svg.match(/data-ek-bar=""/g)).toHaveLength(3);
+    expect(out.drawings!.desk.svg.match(/data-ek-bar=""/g)).toHaveLength(3);
+    expect(out.drawings!.phone.svg.match(/data-ek-bar=""/g)).toHaveLength(3);
     expect(out.table).not.toContain("2022");
   });
 

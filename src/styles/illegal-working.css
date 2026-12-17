@@ -30,9 +30,13 @@
   line-height: 1.45;
   color: var(--text-muted);
 }
-.iw-kit .ek-figure svg {
-  width: 100%;
-  height: auto;
+.iw-sector .ek-figure > svg.ek-chart {
+  /* One drawing at its printed size (IwEnforcement.astro): scroll, never shrink. */
+  display: block;
+  max-width: none;
+}
+.iw-sector .ek-figure {
+  overflow-x: auto;
 }
 .iw-basis {
   margin: 0.35rem 0 0;

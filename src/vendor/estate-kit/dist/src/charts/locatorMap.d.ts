@@ -41,4 +41,5 @@ export declare function rampSite(ramp: MapRamp | undefined, site: SiteKey | unde
  * the steps come from that ramp; with any other site, or none, from the estate ramp.
  */
 export declare function rampFor(classes: number, site?: SkinKey): string[];
-export declare function locatorMap(o: LocatorMapOptions): ChartOutput;
+/** LocatorMap, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export declare const locatorMap: (o: LocatorMapOptions) => ChartOutput;

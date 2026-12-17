@@ -3,11 +3,23 @@
  * names the publisher. Markup only, as a string, so an Astro site, a Python build and a hand written
  * page all take the same block. No inline style and no script, so a strict CSP needs nothing added.
  */
-import { FAMILY, FOOTERS, PUBLISHER, TITLES } from "./registry.js";
+import { FAMILY, FAMILY_GROUPS, FAMILY_LINES, FOOTERS, PUBLISHER, TITLES } from "./registry.js";
+// The family part's one entry (@tompickup23/estate-kit/family): the names the root index
+// carried up to 0.7.0, so a site that takes the part imports them all from here.
+export { FAMILY, FAMILY_GROUPS, FAMILY_KEYS, FAMILY_LINES, PUBLISHER, TITLES } from "./registry.js";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const byKey = new Map(FAMILY.map(s => [s.key, s]));
 const isHost = (site) => site === "tompickup" || byKey.has(site);
-/** The sites a host lists, in the order it lists them. A host never lists itself. */
+/** The groups a host shows, in order, each site flagged where it is the host. The same on every site. */
+export function familyGroups(host) {
+    if (!isHost(host))
+        throw new Error(`"${host}" is not in the family register`);
+    return FAMILY_GROUPS.map((g) => ({ id: g.id, name: g.name, sites: g.sites.map((k) => ({ ...byKey.get(k), here: k === host })) }));
+}
+/**
+ * The sites other than the host, in the related or the family order. The block no longer reads
+ * this (it lists the groups, familyGroups); kept for a caller that wants the others.
+ */
 export function familySites(host, order = "related") {
     if (!isHost(host))
         throw new Error(`"${host}" is not in the family register`);
@@ -56,23 +68,33 @@ function href(site, to) {
         throw new Error(`a page of record is a path on the site, starting with one slash: "${path}"`);
     return `https://${site.domain}${path}`;
 }
-/** The block. A `nav` landmark named by its heading, one list, one link per site, then the publisher line. */
+/**
+ * The block: one `nav` named by its visible heading; in full and compact a list per group, each
+ * named by its group name, with the reader's own site in its place, not a link, marked
+ * `aria-current="true"` and "(this site)"; in line one sentence of the others. Then the publisher
+ * line. No script, no inline style, no new window, no arrow.
+ */
 export function familyFooterHtml(host, o = {}) {
-    const sites = familySites(host, o.order);
-    const density = o.density ?? "full";
+    const groups = familyGroups(host);
+    const variant = o.variant ?? o.density ?? "full";
+    if (!["full", "compact", "line"].includes(variant))
+        throw new Error(`"${variant}" is not a family footer variant: full, compact or line`);
     const level = o.level ?? 2;
     const id = `ek-family-title${o.id ? `-${esc(o.id)}` : ""}`;
     const title = o.title ?? TITLES[host === "tompickup" ? "publisher" : "family"];
-    const foot = FOOTERS[host];
-    const items = sites.map(s => {
-        const about = density === "full" ? `<span class="ek-family-about">${esc(s.about)}</span>` : "";
-        return `<li class="ek-family-item"><a class="ek-family-site" href="${esc(href(s, o.to))}" data-family="${s.key}">${familyMark(s.key)}<span class="ek-family-text"><span class="ek-family-name">${esc(s.name)}</span>${about}</span></a></li>`;
-    }).join("");
-    return `<nav class="ek-family" aria-labelledby="${id}" data-host="${host}" data-ground="${foot.ground}" data-density="${density}">` +
-        `<h${level} class="ek-family-title" id="${id}">${esc(title)}</h${level}>` +
-        `<ul class="ek-family-list" role="list" data-wide="${sites.length % 4 !== 0 && sites.length % 3 === 0 ? 3 : 4}">${items}</ul>` +
-        publisherLine(host, o.sign) +
-        `</nav>`;
+    const item = (s) => {
+        const mark = variant === "full" ? familyMark(s.key) : "";
+        const about = variant === "full" ? `<span class="ek-family-about">${esc(FAMILY_LINES[s.key].line)}</span>` : "";
+        if (s.here)
+            return `<li class="ek-family-here" aria-current="true"><span class="ek-family-site">${mark}<span class="ek-family-text"><span><span class="ek-family-name">${esc(s.name)}</span> <span class="ek-family-now">(this site)</span></span>${about}</span></span></li>`;
+        return `<li><a class="ek-family-site" href="${esc(href(s, o.to))}">${mark}<span class="ek-family-text"><span class="ek-family-name">${esc(s.name)}</span>${about}</span></a></li>`;
+    };
+    const body = variant === "line"
+        ? `<ul class="ek-family-list">${groups.flatMap((g) => g.sites).filter((s) => !s.here).map(item).join("")}</ul>`
+        : groups.map((g) => `<div class="ek-family-group"><p class="ek-family-group-name" id="${id}-${g.id}">${esc(g.name)}</p><ul class="ek-family-list" role="list" aria-labelledby="${id}-${g.id}">${g.sites.map(item).join("")}</ul></div>`).join("");
+    return `<nav class="ek-family" aria-labelledby="${id}" data-variant="${variant}" data-host="${host}" data-ground="${FOOTERS[host].ground}">` +
+        `<h${level} class="ek-family-title" id="${id}">${esc(title)}${variant === "line" ? ":" : ""}</h${level}>` +
+        body + publisherLine(host, o.sign) + `</nav>`;
 }
 /**
  * The rules that differ by host: the ink of a site whose footer has its own colours. Where the live

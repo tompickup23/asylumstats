@@ -18,7 +18,7 @@
 import { geoMercator, geoPath } from "d3-geo";
 import { skin, tokens, SKIN_KEYS } from "../../generated/tokens.js";
 import { esc, n2, textWidth } from "./canvas.js";
-import { frame } from "./frame.js";
+import { frame, paired } from "./frame.js";
 import { gutterLabels, leaderAnchor, lockedWidth, placePlates, polylineObstacles, segmentHitsBox, segmentsCross } from "./grammar/index.js";
 import { tableTwin } from "./table.js";
 import { currentFigures, formatValue } from "../figures/figures.js";
@@ -48,7 +48,7 @@ export function rampFor(classes, site) {
         throw new Error(`a map takes 4 to ${all.length} classes, not ${classes}`);
     return Array.from({ length: classes }, (_, i) => all[Math.round((i * (all.length - 1)) / (classes - 1))]);
 }
-export function locatorMap(o) {
+function drawLocatorMap(o) {
     const set = currentFigures(o.set);
     if (!o.boundaryCredit)
         throw new Error("a map needs the boundary licence line in boundaryCredit");
@@ -183,12 +183,12 @@ export function locatorMap(o) {
     const path = geoPath(L.proj);
     const clipId = `ek-clip-${esc(o.focus)}-${tpl.key}`;
     canvas.mark("focus outline", R.ink, [R.ground]);
-    canvas.add(`<defs><pattern id="ek-na-${esc(o.focus)}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${R.na}"/><rect width="2.5" height="8" fill="${R.naStripe}"/></pattern><clipPath id="${clipId}"><rect x="${n2(P.x)}" y="${n2(P.y)}" width="${n2(P.w)}" height="${n2(P.h)}" rx="${tokens.radius["radius-sm"].replace("px", "")}"/></clipPath></defs>`);
+    canvas.add(`<defs><pattern id="ek-na-${esc(o.focus)}-${tpl.key}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${R.na}"/><rect width="2.5" height="8" fill="${R.naStripe}"/></pattern><clipPath id="${clipId}"><rect x="${n2(P.x)}" y="${n2(P.y)}" width="${n2(P.w)}" height="${n2(P.h)}" rx="${tokens.radius["radius-sm"].replace("px", "")}"/></clipPath></defs>`);
     canvas.add(`<g class="ek-map" clip-path="url(#${clipId})">`);
     for (const a of areas) {
         const code = a.properties.code;
         const f = figs[code];
-        const fill = f ? ramp[classOf(f.value)] : `url(#ek-na-${esc(o.focus)})`;
+        const fill = f ? ramp[classOf(f.value)] : `url(#ek-na-${esc(o.focus)}-${tpl.key})`;
         const d = path(a) ?? "";
         canvas.add(`<path d="${d}" fill="${fill}" stroke="${R.ground}" stroke-width="2" stroke-linejoin="round" data-ek-area="${esc(code)}"${f ? ` data-ek-class="${classOf(f.value)}"` : ' data-ek-na=""'}><title>${esc(`${a.properties.name}: ${f ? set.show(o.values[code]) : "no figure"}`)}</title></path>`);
     }
@@ -222,7 +222,7 @@ export function locatorMap(o) {
     canvas.text(keyX0, keyY0 + font.axis, (firstFig?.name ?? firstFig?.label ?? "").trim(), { size: font.axis, weight: 600, fill: "text-muted", bg });
     const rowsIn = [
         ...[...ramp].reverse().map((c, i) => [c, labels[ramp.length - 1 - i], edge]),
-        ...(hasNa ? [[`url(#ek-na-${esc(o.focus)})`, "No figure", edge]] : []),
+        ...(hasNa ? [[`url(#ek-na-${esc(o.focus)}-${tpl.key})`, "No figure", edge]] : []),
         ["none", focus.properties.name, ` ${canvas.paint({ stroke: "text" })} stroke-width="2.5"`]
     ];
     const perCol = Math.ceil(rowsIn.length / keyCols);
@@ -254,3 +254,5 @@ export function locatorMap(o) {
         fr.sourceOutput.sourceHtml += ` ${esc(o.boundaryCredit)}`;
     return { ...fr.sourceOutput, svg, table, alt, caption, title: fr.title, width: canvas.W, height: canvas.H };
 }
+/** LocatorMap, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export const locatorMap = paired("LocatorMap", drawLocatorMap);

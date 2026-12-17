@@ -14,7 +14,7 @@ import { contrast } from "../qa/colour.js";
 import { MIN_MARK_CONTRAST, resolve } from "../qa/gates.js";
 import { partyColour, partyKey, partyName } from "../../generated/tokens.js";
 import { esc, gatePalettes, n2, textWidth, wrap } from "./canvas.js";
-import { frame } from "./frame.js";
+import { frame, paired } from "./frame.js";
 import { tableTwin } from "./table.js";
 import { currentFigures } from "../figures/figures.js";
 // The UK Elections left to right order (CommonsHorseshoe.astro). The TUV name is the
@@ -26,7 +26,7 @@ const LEFT_TO_RIGHT = [
     "Traditional Unionist Voice \u002d TUV", "DUP", "Reform UK", "Restore Britain"
 ];
 const SERIES = ["series-1", "series-2", "series-3", "series-4"];
-export function hemicycle(o) {
+function drawHemicycle(o) {
     const set = currentFigures(o.set);
     const figs = o.parties.map((k) => set.value(k));
     const total = set.value(o.total);
@@ -170,3 +170,5 @@ export function hemicycle(o) {
     });
     return { ...fr.sourceOutput, svg, table, alt, caption, title: fr.title, width: canvas.W, height: canvas.H };
 }
+/** Hemicycle, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export const hemicycle = paired("Hemicycle", drawHemicycle);

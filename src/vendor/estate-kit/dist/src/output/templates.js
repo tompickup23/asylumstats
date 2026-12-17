@@ -1,11 +1,19 @@
-/** The templates every chart draws. The thumb is only for charts with a marks only form. */
-export const TEMPLATE_KEYS = ["inline", "og", "portrait"];
+export const DRAWING_KEYS = ["phone", "desk"];
+/**
+ * The drawings every chart makes: the inline pair's two, then the cards. The thumb is only
+ * for charts with a marks only form. "inline" is not here: it names the pair, not a drawing.
+ */
+export const TEMPLATE_KEYS = ["phone", "desk", "og", "portrait"];
 /** The card templates, in the order a card set renders them. */
 export const CARD_KEYS = ["og", "portrait"];
 export const TEMPLATES = {
-    inline: {
-        key: "inline", W: 600, H: 0, pad: 4, card: false, keyBeside: false, minText: 19, plotH: 300,
-        font: { brand: 0, title: 30, label: 20, value: 26, axis: 19, source: 19, stat: 76, statLabel: 24, perspective: 22 }
+    phone: {
+        key: "phone", W: 343, H: 0, pad: 2, card: false, keyBeside: false, narrow: true, minText: 13, plotH: 220,
+        font: { brand: 0, title: 17, label: 15, value: 16, axis: 13, source: 13, stat: 40, statLabel: 15, perspective: 15 }
+    },
+    desk: {
+        key: "desk", W: 640, H: 0, pad: 2, card: false, keyBeside: false, minText: 14, plotH: 280,
+        font: { brand: 0, title: 17, label: 15, value: 16, axis: 14, source: 14, stat: 44, statLabel: 15, perspective: 16 }
     },
     og: {
         key: "og", W: 1200, H: 630, pad: 56, card: true, keyBeside: true, minText: 19, plotH: 0,

@@ -2,12 +2,12 @@
 import { DASHES } from "../qa/gates.js";
 import { annotate } from "./grammar/annotation.js";
 import { currentFigures } from "../figures/figures.js";
-import { frame } from "./frame.js";
+import { frame, paired, isInline } from "./frame.js";
 import { esc, textWidth } from "./canvas.js";
 import { openBar, zeroDomain, zeroScale } from "./grammar/index.js";
 import { tableTwin } from "./table.js";
-export function rankedBars(o) {
-    if (o.template && o.template !== "inline")
+function drawRankedBars(o) {
+    if (o.template && !isInline(o.template))
         throw new Error("RankedBars draws the inline template only");
     if (o.density !== undefined && o.density !== "regular" && o.density !== "compact")
         throw new Error("RankedBars density must be regular or compact");
@@ -41,7 +41,10 @@ export function rankedBars(o) {
     const changeText = (r) => !r.c ? "" : r.c.value === null ? "Change unknown" : `${r.c.value > 0 ? "Rise" : r.c.value < 0 ? "Fall" : "No change"}: ${set.show(r.change)} (${r.c.label})`;
     const shown = rows.map(r => set.show(r.figure));
     canvas.allow(...shown, ...rows.filter(r => r.change).map(r => set.show(r.change)));
-    if (o.density === "compact") {
+    // Compact rows set name, bar, value and change on one line, four columns a phone cannot
+    // hold at a readable size. The phone drawing takes the regular row instead (0.8.0): name
+    // and value above the bar, the change beneath it, one column of annotation.
+    if (o.density === "compact" && !tpl.narrow) {
         const gap = 12, valueSize = size, rowHeight = size * 1.6, h = size * 0.55;
         const sharedChangeLabel = changes.length && changes.every(c => c.label === changes[0].label) ? changes[0].label : undefined;
         if (sharedChangeLabel)
@@ -56,7 +59,10 @@ export function rankedBars(o) {
                 ])];
         });
         const valueW = Math.max(...shown.map(s => textWidth(s, valueSize, "sans", 600)));
-        const changeW = Math.max(0, ...pieces.map(ps => ps.reduce((w, p) => w + textWidth(p.text, p.size), Math.max(0, ps.length - 1) * 6)));
+        // The change column ends at the drawing's edge, two units in. A browser may set the text
+        // a little wider than the font's advances say (Chromium on Linux ran 2.6% wider in CI),
+        // so the column is measured 4% wide and keeps that ink inside the edge.
+        const changeW = Math.max(0, ...pieces.map(ps => ps.reduce((w, p) => w + textWidth(p.text, p.size), Math.max(0, ps.length - 1) * 6))) * 1.04;
         const changeX = P.x + P.w - changeW;
         const valueX = changeX - (changes.length ? gap : 0);
         // Keep a visible plot even with long names. Never shrink text or shorten a name.
@@ -100,8 +106,10 @@ export function rankedBars(o) {
         // Names and numbers sit above the bar. Measure the remaining label column before wrapping.
         const valueW = Math.max(...shown.map(s => textWidth(s, tpl.font.value, "sans", 600)));
         const labelW = P.w - valueW - 24;
-        if (labelW < size * 5)
-            throw new Error("RankedBars value leaves no room for its label");
+        if (labelW < size * 5) {
+            const widest = rows[shown.indexOf(shown.reduce((a, b) => (textWidth(b, tpl.font.value, "sans", 600) > textWidth(a, tpl.font.value, "sans", 600) ? b : a)))];
+            throw new Error(`RankedBars value for "${widest.f.name ?? widest.f.label}" leaves no room for its label`);
+        }
         const scale = zeroScale(zeroDomain(rows.flatMap(r => r.f.value === null ? [] : [r.f.value])), P.x, P.w, "right");
         canvas.mark("bars", "series-1", [bg]);
         for (const [i, r] of rows.entries()) {
@@ -152,3 +160,5 @@ export function rankedBars(o) {
     const table = tableTwin({ caption: fr.title ?? `${o.classLabel}: ${o.basis}`, head: ["Area or service", first.label, ...(changes.length ? ["Change"] : [])], rows: tableRows, source: caption });
     return { ...fr.sourceOutput, svg, table, alt, caption, title: fr.title, width: canvas.W, height: canvas.H };
 }
+/** RankedBars, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export const rankedBars = paired("RankedBars", drawRankedBars);

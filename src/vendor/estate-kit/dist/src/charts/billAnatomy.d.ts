@@ -9,4 +9,5 @@ export interface BillAnatomyOptions extends ChartOptions {
     /** Opt in: every part and the total must carry a published `name` (see `nameErrors`). Off by default, as in 0.4.0. */
     requireNames?: boolean;
 }
-export declare function billAnatomy(o: BillAnatomyOptions): ChartOutput;
+/** BillAnatomy, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export declare const billAnatomy: (o: BillAnatomyOptions) => ChartOutput;

@@ -12,4 +12,5 @@ export interface RankedBarsOptions extends ChartOptions {
     /** Compact keeps each name, bar, value and change on one measured line. */
     density?: "regular" | "compact";
 }
-export declare function rankedBars(o: RankedBarsOptions): ChartOutput;
+/** RankedBars, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export declare const rankedBars: (o: RankedBarsOptions) => ChartOutput;

@@ -6,4 +6,5 @@ export interface LineOptions extends ChartOptions {
     colours?: "series" | "party";
     yFrom?: "zero" | "data";
 }
-export declare function line(o: LineOptions): ChartOutput;
+/** Line, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export declare const line: (o: LineOptions) => ChartOutput;

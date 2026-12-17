@@ -1,7 +1,29 @@
 /* The kit's component styles. Every value is a token from generated/tokens.css, so a site
    that carries the estate-tokens block needs nothing else. */
 .ek-figure { margin: 0 0 var(--space-lg); max-width: 40rem; }
-.ek-chart { display: block; width: 100%; height: auto; overflow: visible; }
+/* Two drawings per chart (0.8.0, docs/CHARTS-TWO-DRAWINGS.md). A chart is drawn in units
+   that print one for one with CSS pixels, so it never grows past its own width: max-width
+   lets it shrink in a narrower column and nothing lets it grow, so no chart text prints
+   larger than the body. The pair sits in .ek-drawings, which is the container: the phone
+   drawing shows below 36rem of column and the desk drawing from 36rem, by a container query,
+   with no script and no layout shift. The hidden drawing is display: none, so assistive
+   technology meets one drawing and its one accessible name. A browser without container
+   queries shows the phone drawing, which reads at every width. */
+.ek-chart { display: block; max-width: 100%; height: auto; overflow: visible; }
+.ek-drawings { container-type: inline-size; }
+.ek-drawings > .ek-chart-phone { width: 100%; max-width: 360px; }
+.ek-drawings > .ek-chart-desk { display: none; }
+@container (min-width: 36rem) {
+  .ek-drawings > .ek-chart-phone { display: none; }
+  .ek-drawings > .ek-chart-desk { display: block; }
+}
+@media print {
+  .ek-drawings { container-type: normal; }
+  .ek-drawings > .ek-chart-phone { display: none; }
+  .ek-drawings > .ek-chart-desk { display: block; }
+}
+.ek-csv { display: inline-block; margin-top: var(--space-xs); font-family: var(--font-sans); font-size: var(--text-sm); color: var(--accent); }
+.ek-csv:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .ek-thumb-slot { display: block; width: 160px; max-width: 100%; }
 .ek-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-xs); margin-top: var(--space-xs); font-family: var(--font-sans); font-size: var(--text-sm); }
 .ek-action { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--space-xs); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--accent); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }

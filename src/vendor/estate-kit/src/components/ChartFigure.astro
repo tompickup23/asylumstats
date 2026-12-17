@@ -1,13 +1,14 @@
 ---
 /**
- * The wrapper every kit chart renders through: the inline SVG, which carries its own
- * source line, the actions (when asked for), then the table twin in a details element.
+ * The wrapper every kit chart renders through: the inline drawings (the phone and desk pair
+ * since 0.8.0), which carry their own source line, the CSV link, the actions (when asked
+ * for), then the table twin in a details element.
  * A chart drawn with titlePlacement "html" (0.6.4) leads with its title as the figure's one
  * caption; a source line moved out of the drawing then follows the SVG as a paragraph.
  * The chart has direct labels on every key value, so nothing essential sits behind the
  * click.
  */
-import type { ChartOutput } from "../../dist/src/index.js";
+import { csvLinkHtml, type ChartOutput, type CsvLinkOptions } from "../../dist/src/index.js";
 import ChartActions from "./ChartActions.astro";
 
 export interface Props {
@@ -19,10 +20,17 @@ export interface Props {
   id?: string;
   /** Draw the actions row: true for the table alone, or the chart's prebuilt PNGs too. */
   actions?: boolean | { png?: { light: string; dark: string }; label?: string };
+  /**
+   * The "Download the data (CSV)" link (0.8.0), on by default. false leaves it out; name sets
+   * the saved file's name (default: from the id); href points at a file the page wrote with
+   * chartCsvFile(), needed when the CSV is over 8 KB as a data URI.
+   */
+  csv?: false | Partial<CsvLinkOptions>;
 }
 
-const { out, keys, tableOpen = false, class: className, actions } = Astro.props;
+const { out, keys, tableOpen = false, class: className, actions, csv } = Astro.props;
 const id = Astro.props.id ?? `ek-twin-${keys.join("-").replace(/[^A-Za-z0-9-]+/g, "-")}`;
+const csvHtml = csv === false || !out.table ? "" : csvLinkHtml(out, { name: csv?.name ?? id, href: csv?.href });
 const act = actions ? (actions === true ? {} : actions) : null;
 // A thumb is marks only and aria-hidden: no figure, no twin, no actions; the card around it speaks.
 const thumb = out.svg.includes('class="ek-chart ek-thumb"');
@@ -34,6 +42,7 @@ const thumb = out.svg.includes('class="ek-chart ek-thumb"');
     {out.titleHtml && <figcaption class="ek-caption"><span class="ek-title" set:html={out.titleHtml} /></figcaption>}
     <Fragment set:html={out.svg} />
     {out.sourceHtml && (out.titleHtml ? <p class="ek-source" set:html={out.sourceHtml} /> : <figcaption class="ek-source" set:html={out.sourceHtml} />)}
+    {csvHtml && <Fragment set:html={csvHtml} />}
     {act && <ChartActions twinId={id} label={act.label ?? out.title ?? out.alt} png={act.png} />}
     {out.table && (
       <details class="ek-twin" id={id} open={tableOpen}>

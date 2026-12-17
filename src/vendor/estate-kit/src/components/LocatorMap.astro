@@ -3,9 +3,9 @@
 import ChartFigure, { type Props as ChartFigureProps } from "./ChartFigure.astro";
 import { locatorMap, type LocatorMapOptions } from "../../dist/src/index.js";
 
-type Props = LocatorMapOptions & { tableOpen?: boolean; class?: string; id?: string; actions?: ChartFigureProps["actions"] };
+type Props = LocatorMapOptions & { csv?: ChartFigureProps["csv"]; tableOpen?: boolean; class?: string; id?: string; actions?: ChartFigureProps["actions"] };
 
-const { tableOpen, class: className, id, actions, ...opts } = Astro.props;
+const { tableOpen, class: className, id, actions, csv, ...opts } = Astro.props;
 const out = locatorMap(opts);
 ---
-<ChartFigure out={out} keys={Object.values(opts.values)} tableOpen={tableOpen} class={className} id={id} actions={actions} />
+<ChartFigure csv={csv} out={out} keys={Object.values(opts.values)} tableOpen={tableOpen} class={className} id={id} actions={actions} />

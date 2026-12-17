@@ -16,10 +16,10 @@
  */
 import { esc, n2, textWidth, wrap } from "./canvas.js";
 import { bands, firstClear, openBar, zeroDomain, zeroLine, zeroScale } from "./grammar/index.js";
-import { frame } from "./frame.js";
+import { frame, paired } from "./frame.js";
 import { tableTwin } from "./table.js";
 import { currentFigures, showPoint } from "../figures/figures.js";
-export function zeroBar(o) {
+function drawZeroBar(o) {
     const orientation = o.orientation ?? "vertical";
     const set = currentFigures(o.set);
     const f = set.series(o.figure);
@@ -96,7 +96,7 @@ export function zeroBar(o) {
             const inside = (left) => left >= P.x && left + w <= P.x + P.w;
             const endLeft = g.x + barW - w;
             const clear = firstClear([
-                { box: boxAt(cx - w / 2, y, w), at: { x: cx, y, anchor: "middle" } },
+                { box: boxAt(cx - w / 2, y, w), at: { x: cx, y, anchor: "middle" }, inside: inside(cx - w / 2) },
                 { box: boxAt(endLeft, y, w), at: { x: g.x + barW, y, anchor: "end" }, inside: inside(endLeft) },
                 { box: boxAt(g.x, y, w), at: { x: g.x, y, anchor: "start" }, inside: inside(g.x) }
             ], others(i));
@@ -183,3 +183,5 @@ export function zeroBar(o) {
     const table = tableTwin({ caption: fr.title ?? f.label, head: ["", f.name ?? f.label], rows: f.points.map((p, i) => [p.label, shown[i]]), source: caption });
     return { ...fr.sourceOutput, svg, table, alt, caption, title: fr.title, width: canvas.W, height: canvas.H };
 }
+/** ZeroBar, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export const zeroBar = paired("ZeroBar", drawZeroBar);

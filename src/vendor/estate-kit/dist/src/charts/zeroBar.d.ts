@@ -8,4 +8,5 @@ export interface ZeroBarOptions extends ChartOptions {
     /** Draw values either side of zero, the zero line inside the plot. */
     diverging?: boolean;
 }
-export declare function zeroBar(o: ZeroBarOptions): ChartOutput;
+/** ZeroBar, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export declare const zeroBar: (o: ZeroBarOptions) => ChartOutput;

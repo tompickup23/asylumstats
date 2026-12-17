@@ -55,9 +55,16 @@ const panel = (figure: string) => `Basis: ${BASIS_LABEL[FIGURE_BASIS[figure]]}`;
   </p>
 
   <h3 class="iw-sub">By sector, {BREAKDOWN_YEAR}</h3>
-  <div class="iw-panel iw-panel-wide" data-fact>
+  <div class="iw-panel iw-panel-wide iw-sector" data-fact>
     <p class="iw-basis">{panel("visitsBySectorLatest")}</p>
-    <ZeroBar set={set} figure="visitsBySectorLatest" orientation="horizontal" title={`Illegal working visits by sector, ${BREAKDOWN_YEAR}`} site="asylumstats" titlePlacement="html" sourcePlacement="html" id="iw-visits-sector" />
+    {/*
+      The desk drawing alone. The kit's phone drawing (343 units) does not wrap a horizontal
+      bar's label, and "Beauty industry (nail bars, tanning salons, barbers)" leaves no room
+      for the value, so the kit refuses it. The desk drawing is kept at its printed size and
+      scrolls sideways on a phone (illegal-working.css, .iw-sector), rather than shrinking
+      its text. Back to the pair when the kit wraps these labels.
+    */}
+    <ZeroBar set={set} figure="visitsBySectorLatest" orientation="horizontal" drawing="desk" title={`Illegal working visits by sector, ${BREAKDOWN_YEAR}`} site="asylumstats" titlePlacement="html" sourcePlacement="html" id="iw-visits-sector" />
   </div>
   <p class="tiny iw-panels-note">The sector groups are the Home Office's own, as its sector note prints them.</p>
 
