@@ -44,7 +44,7 @@ for (const width of [375, 1440]) {
                 const scale = box.width / (svg as SVGSVGElement).viewBox.baseVal.width;
                 const px = parseFloat(getComputedStyle(t).fontSize) * scale;
                 if (px < min - 0.01) small.push(`${t.textContent} ${px.toFixed(1)}px`);
-                if (r.left < box.left - 1 || r.right > box.right + 1) overflow.push(String(t.textContent));
+                if (r.left < box.left - 1 || r.right > box.right + 1) overflow.push(`${t.textContent} (${Math.max(box.left - r.left, r.right - box.right).toFixed(1)} px past)`);
               }
             }
             return {
