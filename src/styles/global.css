@@ -58,6 +58,13 @@
   /* === The only per site block. === */
   --accent: #2f5773;        /* links, headings and rules on white */
   --accent-bright: #82abcb; /* the mark and the URL on the dark ground */
+  /* The Estate Kit band (site header, league head): one ground on every site, this site's
+     bright accent as its rule. Values from the kit's generated/sites/asylumstats.css. */
+  --ek-band-rule: #82abcb;
+  --ek-band-ground: #0f1317;
+  --ek-band-ink: #f4f6f7;
+  --ek-band-muted: #98a3ac;
+  --ek-band-hairline: #34373b;
   --accent-wash: #eef3f7;   /* stat tiles and card hovers */
   /* What prints ON the accent: the skip link, a solid button, the white shape inside
      the site mark. It is a token rather than a hard coded #ffffff because the accent
@@ -119,6 +126,11 @@
   --accent-bright: #82abcb;
   --accent-wash: #122430;
   --accent-ink: #0f1317;
+  --ek-band-rule: #82abcb;
+  --ek-band-ground: #262d34;
+  --ek-band-ink: #f4f6f7;
+  --ek-band-muted: #98a3ac;
+  --ek-band-hairline: #474d53;
 
   --positive: #6fcf9a;
   --warning: #f0b03e;
@@ -154,6 +166,11 @@
     --accent-bright: #82abcb;
     --accent-wash: #122430;
     --accent-ink: #0f1317;
+    --ek-band-rule: #82abcb;
+    --ek-band-ground: #262d34;
+    --ek-band-ink: #f4f6f7;
+    --ek-band-muted: #98a3ac;
+    --ek-band-hairline: #474d53;
 
     --positive: #6fcf9a;
     --warning: #f0b03e;
