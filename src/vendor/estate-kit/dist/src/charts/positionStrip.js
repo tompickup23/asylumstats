@@ -21,7 +21,7 @@
  * the middle two.
  */
 import { checkNames } from "../qa/names.js";
-import { esc, n2, textWidth } from "./canvas.js";
+import { esc, n2, textWidth, wrapLabel } from "./canvas.js";
 import { annotate, linear, stackRows } from "./grammar/index.js";
 import { frame, paired } from "./frame.js";
 import { tableTwin } from "./table.js";
@@ -101,7 +101,9 @@ function drawPositionStrip(o) {
     const top = tpl.thumb ? P.y + P.h / 2 - font.value * 1.35 - (Math.max(10, font.label * 0.55) * 1.8) : P.y;
     annotate(canvas, {
         pieces: [
-            { text: placeName, size: font.label, fill: "text" },
+            // A place name too long for the run beside its value is cut with an ellipsis (0.9.1);
+            // the alt text and the table keep every word.
+            { text: wrapLabel(placeName, Math.max(font.label * 4, P.w - textWidth(shown.value, font.value, "sans", 600) - font.label * 0.4), font.label, "sans", 400, 1)[0], size: font.label, fill: "text" },
             { text: shown.value, size: font.value, weight: 600, fill: "text", tabular: true, role: "value" }
         ],
         gap: font.label * 0.4, x: dotX, y: top + font.value, within: { min: P.x, max: P.x + P.w }, bg

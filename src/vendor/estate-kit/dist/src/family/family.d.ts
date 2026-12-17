@@ -29,9 +29,18 @@ export interface FamilyOptions {
     level?: 2 | 3 | 4;
     /** A suffix for the heading id, when a page carries the block twice. */
     id?: string;
+    /**
+     * Sites the host leaves out, by key (0.9.1): Asylum Stats names no AI DOGE. Never the host
+     * itself, which stays marked in its place. A group whose every site is left out loses its
+     * heading and its list.
+     */
+    exclude?: readonly FamilyKey[];
 }
-/** The groups a host shows, in order, each site flagged where it is the host. The same on every site. */
-export declare function familyGroups(host: FamilyHost): {
+/**
+ * The groups a host shows, in order, each site flagged where it is the host. The same on every
+ * site, less any site the host excludes; a group left with no site is dropped (0.9.1).
+ */
+export declare function familyGroups(host: FamilyHost, exclude?: readonly FamilyKey[]): {
     id: string;
     name: string;
     sites: (FamilySite & {

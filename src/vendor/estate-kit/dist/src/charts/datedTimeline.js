@@ -176,8 +176,9 @@ function drawDatedTimeline(o) {
         const width = Math.min(room[side], cap);
         const parts = labels.map((l) => wrap(l, width, L));
         parts.forEach((p, k) => {
+            // Words wider than the space are broken by wrap() (0.9.1), so only the date can refuse.
             if (Math.max(dateW, ...p.map((l) => textWidth(l, L))) > room[side])
-                throw new Error(`DatedTimeline: "${labels[k]}" on ${shown} has a word too long for the space beside its mark`);
+                throw new Error(`DatedTimeline: "${labels[k]}" on ${shown} has no room for its date beside its mark`);
         });
         const w = Math.max(dateW, ...parts.flat().map((l) => textWidth(l, L)));
         const left = side === "right" ? x - r : x - r - gap - w;

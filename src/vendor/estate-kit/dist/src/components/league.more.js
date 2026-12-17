@@ -14,16 +14,16 @@ export function standing(c, r) {
     const { cfg, st, rows, rankOf } = c;
     const m = cfg.measures[st.m], rk = rankOf(r, st.m);
     if (rk === null)
-        return `${r.name} is not ranked on ${m.noun}: ${((c) => c?.querySelector(".lt-why")?.textContent ?? c?.textContent)(r.el.querySelector(`td[data-i="${st.m}"]`)) ?? "no figure"}.`;
+        return `${r.name} is not ranked on ${m.noun}: ${((c) => c?.querySelector(".ek-lt-why")?.textContent ?? c?.textContent)(r.el.querySelector(`td[data-i="${st.m}"]`)) ?? "no figure"}.`;
     const level = rows.filter((x) => x !== r && rankOf(x, st.m) === rk).length;
     return `${r.name} is ${ord(rk)} of ${nf(c.ranked(st.m))} ${cfg.unit.many} on ${m.noun}${level ? `, level with ${cw(level)} other${level > 1 ? "s" : ""}` : ""}.`;
 }
 /** The pinned place with the places either side of it on the shown measure. */
 export function pinPaint(c) {
     const { st, rows, byId, cfg, $, you } = c;
-    const pinBody = $(".lt-pin");
+    const pinBody = $(".ek-lt-pin");
     pinBody.replaceChildren();
-    rows.forEach((r) => r.el.classList.toggle("lt-focus", r.id === st.pin));
+    rows.forEach((r) => r.el.classList.toggle("ek-lt-focus", r.id === st.pin));
     const r = byId.get(st.pin);
     you.hidden = !r;
     if (!r) {
@@ -39,11 +39,11 @@ export function pinPaint(c) {
         // The copy must not share the row's view-transition-name, or a sort's transition aborts.
         t.removeAttribute("id");
         t.hidden = false;
-        t.classList.remove("lt-cut");
+        t.classList.remove("ek-lt-cut");
         t.style.removeProperty("view-transition-name");
         t.tabIndex = -1;
-        t.classList.toggle("lt-focus", x === r);
-        t.querySelectorAll(".lt-cmpbox").forEach((b) => b.remove());
+        t.classList.toggle("ek-lt-focus", x === r);
+        t.querySelectorAll(".ek-lt-cmpbox").forEach((b) => b.remove());
         pinBody.append(t);
     }
     pinBody.hidden = false;
@@ -78,11 +78,11 @@ export function cmpPaint(c) {
     const on = act("cmp").getAttribute("aria-pressed") === "true" || st.cmp.length > 0;
     act("cmp").setAttribute("aria-pressed", String(on));
     rows.forEach((r) => {
-        let b = r.el.querySelector(".lt-cmpbox");
+        let b = r.el.querySelector(".ek-lt-cmpbox");
         if (on && !b) {
             b = doc.createElement("input");
             b.type = "checkbox";
-            b.className = "lt-cmpbox";
+            b.className = "ek-lt-cmpbox";
             b.setAttribute("aria-label", `Compare ${r.name}`);
             b.addEventListener("change", () => {
                 if (b.checked && st.cmp.length >= 4) {
@@ -102,7 +102,7 @@ export function cmpPaint(c) {
             b.checked = st.cmp.includes(r.id);
     });
     const chosen = st.cmp.map((x) => byId.get(x));
-    $(".lt-cmp").hidden = chosen.length < 2;
+    $(".ek-lt-cmp").hidden = chosen.length < 2;
     if (chosen.length < 2)
         return;
     const t = doc.createElement("table");
@@ -116,7 +116,7 @@ export function cmpPaint(c) {
         chosen.forEach((r) => {
             const rk = c.rankOf(r, i);
             const cell = r.el.querySelector(`td[data-i="${i}"]`);
-            tr.insertCell().textContent = `${cell.querySelector(".lt-num")?.textContent ?? cell.textContent}${rk !== null ? ` (${ord(rk)})` : ""}`;
+            tr.insertCell().textContent = `${cell.querySelector(".ek-lt-num")?.textContent ?? cell.textContent}${rk !== null ? ` (${ord(rk)})` : ""}`;
         });
     });
     $("[data-cmp-t]").replaceChildren(t);
@@ -125,7 +125,7 @@ export function cmpPaint(c) {
 /** No row shown: say what was asked for, and offer the way back. */
 export function empty(c, clear) {
     const { cfg, st, doc } = c, f = Object.values(st.f).filter(Boolean);
-    const box = c.$(".lt-empty");
+    const box = c.$(".ek-lt-empty");
     box.textContent = `No ${cfg.unit.one} matches${st.q ? ` "${st.q}"` : ""}${f.length ? ` in ${f.join(", ")}` : ""}. `;
     const b = doc.createElement("button");
     b.type = "button";
@@ -144,7 +144,7 @@ export async function link(c) {
     }
 }
 export function share(c) {
-    c.win.navigator.share({ title: c.sec.querySelector(".lt-title")?.textContent ?? "", text: c.you.hidden ? undefined : c.$("[data-you]").textContent ?? undefined, url: c.win.location.href }).catch(() => undefined);
+    c.win.navigator.share({ title: c.sec.querySelector(".ek-lt-title")?.textContent ?? "", text: c.you.hidden ? undefined : c.$("[data-you]").textContent ?? undefined, url: c.win.location.href }).catch(() => undefined);
 }
 export function csv(c) {
     const { cfg, st, doc, win } = c;
@@ -154,7 +154,7 @@ export function csv(c) {
     for (const r of c.order()) {
         if (r.el.hidden)
             continue;
-        const rk = r.el.querySelector(`.lt-r[data-i="${st.m}"] .lt-rn`)?.textContent?.replace(/\s*\(shared\)/, "").replace("Not ranked on " + cfg.measures[st.m].label, "") ?? "";
+        const rk = r.el.querySelector(`.ek-lt-r[data-i="${st.m}"] .ek-lt-rn`)?.textContent?.replace(/\s*\(shared\)/, "").replace("Not ranked on " + cfg.measures[st.m].label, "") ?? "";
         lines.push([r.id, r.name, ...cfg.filters.map((k) => r.g[k] ?? ""), rk, ...r.v.map((v) => (v === null ? "" : String(v))), cfg.edition, cfg.source].map(cell).join(","));
     }
     const blob = new Blob(["﻿" + lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });

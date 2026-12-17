@@ -78,7 +78,6 @@ export interface LeagueCard {
  * number, and balanced so two lines are of a length rather than one long and one stub.
  */
 export declare function wrapSource(s: string, maxW: number, size: number): string[];
-/** One share image. Throws with the reason when the data cannot make it honestly. */
 export declare function leagueCard(data: LeagueTableData, rq: CardRequest): LeagueCard;
 /** Every way an image breaks the grammar, the type floors or contrast, as sentences. Empty when sound. */
 export declare function leagueCardErrors(card: LeagueCard, site: SiteKey): string[];

@@ -5,18 +5,6 @@
  */
 @import "../vendor/estate-kit/src/components/kit.css";
 
-/*
- * Draw chart text at the font's own advance widths. The kit wraps each line to those widths
- * with no margin (wrap() in canvas.ts). Chromium on Linux otherwise hints SVG text and rounds
- * every glyph to a whole pixel: measured in CI on 17 December 2026, a 14 px line of the rate
- * map's desk drawing drew 641 px where the font gives 625, 3 px past the drawing's edge. With
- * this rule Linux draws 625 px, the same as macOS, where it changes nothing. Kit 0.9.1 should
- * carry it in kit.css, or wrap short of the full width; then this rule can go.
- */
-svg.ek-chart text {
-  text-rendering: geometricPrecision;
-}
-
 .iw-kit {
   --space-2xs: 0.25rem;
   --space-xs: 0.5rem;
@@ -41,14 +29,6 @@ svg.ek-chart text {
   font-size: 0.8rem;
   line-height: 1.45;
   color: var(--text-muted);
-}
-.iw-sector .ek-figure > svg.ek-chart {
-  /* One drawing at its printed size (IwEnforcement.astro): scroll, never shrink. */
-  display: block;
-  max-width: none;
-}
-.iw-sector .ek-figure {
-  overflow-x: auto;
 }
 .iw-basis {
   margin: 0.35rem 0 0;
