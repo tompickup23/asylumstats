@@ -29,7 +29,7 @@
       "dateMeaning": "Snapshot date the counts are as at (last day of the quarter).",
       "publishedAt": "2026-11-26",
       "sourceUrl": "https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-regional-and-local-authority-data",
-      "attachmentUrl": "https://assets.publishing.service.gov.uk/media/6b04824b992d28898996bcb4/regional-and-local-authority-dataset-sep-2026.ods",
+      "attachmentUrl": "https://assets.publishing.service.gov.uk/media/6b2280bae5a4867a05ed2778/regional-and-local-authority-dataset-sep-2026.ods",
       "rowNote": "Read by scripts/transform/transform-routes.mjs from the column positions given on each measure. The worksheet row of each council is not held."
     },
     "homeOfficeEngland": {
@@ -41,7 +41,7 @@
       "date": "2026-09-30",
       "publishedAt": "2026-11-26",
       "sourceUrl": "https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-regional-and-local-authority-data",
-      "attachmentUrl": "https://assets.publishing.service.gov.uk/media/6b04824b992d28898996bcb4/regional-and-local-authority-dataset-sep-2026.ods"
+      "attachmentUrl": "https://assets.publishing.service.gov.uk/media/6b2280bae5a4867a05ed2778/regional-and-local-authority-dataset-sep-2026.ods"
     },
     "hmrc": {
       "publisher": "HM Revenue & Customs",
