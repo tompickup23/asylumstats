@@ -5,6 +5,7 @@ import SiteHeader from "../components/SiteHeader.astro";
 import FamilyFooter from "../vendor/estate-kit/src/components/FamilyFooter.astro";
 import "../vendor/estate-kit/src/components/family.css";
 import frame from "../data/site-frame.json";
+import type { FamilyOptions } from "../vendor/estate-kit/dist/src/family/family.js";
 import { PUBLISHER_ABOUT_PATH, PUBLISHER_DISCLOSURE } from "../lib/publisher";
 import "../styles/global.css";
 // The three faces every first screen uses. Preloaded so they arrive before first paint:
@@ -183,7 +184,7 @@ const structuredData = [
           <a href={SOCIAL_PROFILES.facebook} rel="me noopener">Facebook</a> &middot;
           <a href={SOCIAL_PROFILES.youtube} rel="me noopener">YouTube</a>
         </div>
-        <FamilyFooter host="asylumstats" variant={frame.footer.variant} sign={frame.footer.sign} />
+        <FamilyFooter host="asylumstats" variant={frame.footer.variant as FamilyOptions["variant"]} sign={frame.footer.sign as FamilyOptions["sign"]} />
         <div class="footer-legal">
           asylumstats.co.uk publishes asylum spending, dispersal and route data drawn from published government sources (ONS, Home Office, DfE, NHS Digital).
           {PUBLISHER_DISCLOSURE} <a href={PUBLISHER_ABOUT_PATH}>More on who runs it</a>.
