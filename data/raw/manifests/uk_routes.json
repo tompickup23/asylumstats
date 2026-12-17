@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T04:46:11.219Z",
+  "generatedAt": "2026-12-17T20:14:14.141Z",
   "dataset": "uk_routes",
   "datasetId": "uk_routes",
   "publisher": "Home Office",
@@ -15,12 +15,12 @@
     {
       "sourceId": "local_immigration_groups",
       "fileName": "regional-and-local-authority-dataset-sep-2026.ods",
-      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6b04824b992d28898996bcb4/regional-and-local-authority-dataset-sep-2026.ods",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6b2280bae5a4867a05ed2778/regional-and-local-authority-dataset-sep-2026.ods",
       "periodSlug": "september-2026",
       "periodLabel": "Year ending September 2026",
       "releaseDate": "2026-11-26",
-      "sizeBytes": 277839,
-      "fileSha256": "2654fac76d5ad823eb89d798f88e9466d3946b5563a0fe145d824601083d7036"
+      "sizeBytes": 277830,
+      "fileSha256": "d3af3124d2978f8d71b2a9c0a1050d34e56a79076485dceb52028e9a23af38f4"
     },
     {
       "sourceId": "local_resettlement_routes",
