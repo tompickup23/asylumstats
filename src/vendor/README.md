@@ -52,5 +52,5 @@ Tom's private design kit, copied in at one tag because CI cannot reach a private
 - A map writes each shape once (`<use data-ek-area>` inside `a.ek-area-link`): the rate map
   costs about 9 KB gzip over one drawing, not 150 KB.
 - The `site-header` part carries `src/marks`, so `tsconfig.json` no longer excludes `src/header`.
-- The family block takes `exclude`; the site leaves AI DOGE out with it (`site-frame.json`).
+- The family block takes `exclude`; the site uses it for the one sister it leaves out (`site-frame.json`, Critical Rule 3).
 - League classes are `ek-lt-*`, so they no longer clash with the site's own `.lt`.
