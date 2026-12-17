@@ -61,7 +61,7 @@ const SECTION_FILES = [
   "src/lib/explainers/work.ts",
   "src/pages/llms.txt.ts",
   "src/pages/glossary.astro",
-  "src/components/SiteHeader.astro",
+  "src/data/site-frame.json",
   "src/data/live/source-scope.json",
   ...readdirSync(join(ROOT, "src/components/illegal-working")).map((f) => `src/components/illegal-working/${f}`)
 ];

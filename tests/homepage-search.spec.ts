@@ -74,7 +74,8 @@ test.describe("homepage search", () => {
 
   test("header search still works, since all three read one index", async ({ page }) => {
     await loadWithIndex(page);
-    await page.click("[data-site-search-open]");
+    // The header's door opens the site search (src/components/SiteHeader.astro).
+    await page.locator("[data-door]:visible").first().click();
     await page.fill("[data-site-search-input]", "Burnley");
     await expect(page.locator("[data-site-search-results] a").first()).toContainText("Burnley");
   });

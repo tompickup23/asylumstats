@@ -125,7 +125,7 @@ describe.skipIf(!existsSync(join(DIST, "tables", FAIR_SHARE_SLUG, "index.html"))
         continue;
       }
       const html = readFileSync(file, "utf8");
-      const menu = html.match(/<nav[^>]*aria-label="Sections"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
+      const menu = html.match(/<nav[^>]*aria-label="On this page"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
       if (!menu.includes('href="#place-comparison"')) problems.push(`${area.areaName}: no Sections link`);
       const block = html.match(/<section id="place-comparison"[\s\S]*?<\/section>/)?.[0];
       if (!block) {
