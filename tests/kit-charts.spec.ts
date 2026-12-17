@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { measureKitFigures } from "./kit-charts-measure";
 
 /**
- * Estate Kit 0.9.0 draws each chart twice (a 343 unit phone drawing and a 640 unit desk
+ * Estate Kit 0.9.1 draws each chart twice (a 343 unit phone drawing and a 640 unit desk
  * drawing) and the page shows one by a container query (the kit's
  * docs/CHARTS-TWO-DRAWINGS.md). These checks run on every page with a kit chart, at the
  * phone width and the desk width: exactly one drawing of each chart is shown, every
@@ -30,6 +30,9 @@ for (const width of [375, 1440]) {
         const report = await page.evaluate(measureKitFigures, MIN_PX);
         expect(report.length, "no kit chart on the page").toBeGreaterThan(0);
         for (const f of report) {
+          // Every chart is the pair since kit 0.9.1, which wraps long labels in the phone drawing:
+          // the sector chart was drawn once (desk alone) under 0.9.0.
+          expect(f.drawings, `${f.id}: drawn as the phone and desk pair`).toBe(2);
           expect(f.shown, `${f.id}: drawings shown (${f.shownDrawings.join(", ")})`).toBe(1);
           expect(f.small, `${f.id}: text under ${MIN_PX} px`).toEqual([]);
           expect(f.overflow, `${f.id}: text past the drawing's edge`).toEqual([]);
