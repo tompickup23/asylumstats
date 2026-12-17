@@ -21,6 +21,9 @@ for (const width of [375, 1440]) {
     for (const path of PAGES) {
       test(`${path}: one drawing shown, text at ${MIN_PX} px or more, a CSV link`, async ({ page }) => {
         await page.goto(path);
+        // Measure the settled page: the kit wraps chart text to the site's web font (Source Sans 3),
+        // and a wider fallback font measured before it loads would read as text past the edge.
+        await page.evaluate(() => document.fonts.ready);
         const report = await page.evaluate((min) => {
           const shown = (el: Element) => {
             const r = el.getBoundingClientRect();
