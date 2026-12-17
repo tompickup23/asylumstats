@@ -49,7 +49,7 @@
         ] }
     ]
   },
-  "footer": { "variant": "compact", "sign": "none" },
+  "footer": { "variant": "compact", "sign": "none", "exclude": ["aidoge"] },
   "proposedWords": [
     "header.sections[explore].description: \"Places, regions and the national picture\"",
     "header.sections[money].description: \"Where asylum money goes, and how much of it is itemised\"",

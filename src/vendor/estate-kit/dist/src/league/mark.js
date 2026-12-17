@@ -16,7 +16,7 @@ export function siteMark(site) {
     const m = byKey.get(site);
     if (!m)
         return "";
-    return `<svg class="lt-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="${m.deep}"/>${m.glyph}</svg>`;
+    return `<svg class="ek-lt-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="${m.deep}"/>${m.glyph}</svg>`;
 }
 /** The mark as an SVG group for an image, `size` units square at x, y; a hairline when on a dark ground. */
 export function siteMarkGroup(site, x, y, size, hairline) {

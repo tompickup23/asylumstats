@@ -20,7 +20,7 @@
  * under 22 px and no name or figure under 28 px.
  */
 import { tokens } from "../../generated/tokens.js";
-import { textWidth, wrap } from "../charts/canvas.js";
+import { measure, textWidth, wrap } from "../charts/canvas.js";
 import { contrast } from "../qa/colour.js";
 import { DASHES } from "../qa/gates.js";
 import { column, firstPlaces, inOrder, movement, num, placings, rankedCount } from "./rank.js";
@@ -278,7 +278,24 @@ const clash = (line, col) => (col.clashWords ? `${line} ${col.clashWords}.` : li
 function flip(col) { return { ...col, better: (col.better ?? "higher") === "higher" ? "lower" : "higher" }; }
 function withCol(data, col) { return { ...data, columns: data.columns.map((c) => (c.key === col.key ? col : c)) }; }
 /** One share image. Throws with the reason when the data cannot make it honestly. */
+/**
+ * A card is rasterised by resvg from the same advances the kit's measure reads, so it is laid
+ * out from the advances alone, without the browser text width rule (0.9.1).
+ */
+function resvgMeasure(draw) {
+    const was = measure.browser;
+    measure.browser = false;
+    try {
+        return draw();
+    }
+    finally {
+        measure.browser = was;
+    }
+}
 export function leagueCard(data, rq) {
+    return resvgMeasure(() => drawLeagueCard(data, rq));
+}
+function drawLeagueCard(data, rq) {
     if ((data.level ?? "place") === "business" && !rq.allowBusinesses)
         throw new Error("league card: business level images are off by default; naming businesses on a share image is Tom's decision (allowBusinesses)");
     const theme = rq.theme ?? "dark";
@@ -469,6 +486,9 @@ const attr = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
 const unx = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 /** Every way an image breaks the grammar, the type floors or contrast, as sentences. Empty when sound. */
 export function leagueCardErrors(card, site) {
+    return resvgMeasure(() => cardErrors(card, site));
+}
+function cardErrors(card, site) {
     const f = FORMATS[card.format];
     const s = tokens.sites[site];
     const errs = [];

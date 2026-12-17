@@ -10,11 +10,23 @@ export { FAMILY, FAMILY_GROUPS, FAMILY_KEYS, FAMILY_LINES, PUBLISHER, TITLES } f
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const byKey = new Map(FAMILY.map(s => [s.key, s]));
 const isHost = (site) => site === "tompickup" || byKey.has(site);
-/** The groups a host shows, in order, each site flagged where it is the host. The same on every site. */
-export function familyGroups(host) {
+/**
+ * The groups a host shows, in order, each site flagged where it is the host. The same on every
+ * site, less any site the host excludes; a group left with no site is dropped (0.9.1).
+ */
+export function familyGroups(host, exclude = []) {
     if (!isHost(host))
         throw new Error(`"${host}" is not in the family register`);
-    return FAMILY_GROUPS.map((g) => ({ id: g.id, name: g.name, sites: g.sites.map((k) => ({ ...byKey.get(k), here: k === host })) }));
+    for (const k of exclude) {
+        if (!byKey.has(k))
+            throw new Error(`exclude: "${k}" is not in the family register`);
+        if (k === host)
+            throw new Error(`exclude: "${k}" is the reader's own site, which the block always marks in its place`);
+    }
+    const out = new Set(exclude);
+    return FAMILY_GROUPS
+        .map((g) => ({ id: g.id, name: g.name, sites: g.sites.filter((k) => !out.has(k)).map((k) => ({ ...byKey.get(k), here: k === host })) }))
+        .filter((g) => g.sites.length);
 }
 /**
  * The sites other than the host, in the related or the family order. The block no longer reads
@@ -75,7 +87,7 @@ function href(site, to) {
  * line. No script, no inline style, no new window, no arrow.
  */
 export function familyFooterHtml(host, o = {}) {
-    const groups = familyGroups(host);
+    const groups = familyGroups(host, o.exclude);
     const variant = o.variant ?? o.density ?? "full";
     if (!["full", "compact", "line"].includes(variant))
         throw new Error(`"${variant}" is not a family footer variant: full, compact or line`);

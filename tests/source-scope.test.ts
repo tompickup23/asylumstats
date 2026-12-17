@@ -23,9 +23,11 @@ describe("source-scope.json", () => {
     }
   });
 
-  it("does not reference AI DOGE", () => {
+  it("does not reference AI DOGE, by name or by address", () => {
+    // The address matters too: "General council spending corpus" linked aidoge.co.uk until
+    // December 2026 and passed a check for the name alone.
     const json = JSON.stringify(sources);
-    expect(json).not.toContain("AI DOGE");
+    expect(json).not.toMatch(/aidoge|ai[\s-]*doge/i);
   });
 
   it("does not reference ECA CRM", () => {

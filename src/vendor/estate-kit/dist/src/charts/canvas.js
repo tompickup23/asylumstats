@@ -58,6 +58,34 @@ function advances(face) {
  * which only ever makes the measure a little wider than the drawing.
  */
 export function textWidth(s, size, family = "sans", weight = 400) {
+    const raw = rawTextWidth(s, size, family, weight);
+    return raw && measure.browser ? raw * TEXT_SAFETY + size * TEXT_ALLOWANCE : raw;
+}
+/**
+ * Who sets the text of the drawing being laid out. A browser (css mode, the page chart) may set
+ * it wider than the advances, so the rule applies; a hex render (a PNG, a card) is set by resvg
+ * from the same TTF advances the estimate reads, so it needs none and is drawn as before 0.9.1.
+ * frame() sets this for every drawing from its paint mode; outside a drawing it is true.
+ */
+export const measure = { browser: true };
+/** True when a drawing in this mode and template is set by a browser. */
+export const setByBrowser = (mode, card = false) => !card && (mode?.kind ?? "css") === "css";
+/**
+ * The safety rule on every estimated text width (0.9.1): the font's own advances times
+ * TEXT_SAFETY, plus TEXT_ALLOWANCE of an em per string. A browser may set a line wider than
+ * the advances say. Chromium on Linux, which the CI runner uses, places each glyph on a whole
+ * pixel: measured against this estimate, short labels ran up to 7.8% wide (Source Sans 3
+ * SemiBold "Area A" at 13 px, 35.3 estimated, 38 drawn) and long lines up to 3.4%; macOS ran
+ * at most 0.4% wide. 1.03 and 0.2 em cover every one of 3,927 measures on each platform
+ * (three faces, eleven sizes, 119 strings), the stress strings included, at about 7 px on a
+ * 150 px label. Every layout decision reads textWidth(), so every one carries the rule; the
+ * measures are in tests/catalogue/text-width.spec.ts and docs/CHARTS-TWO-DRAWINGS.md.
+ */
+export const TEXT_SAFETY = 1.03;
+/** The per string part of the safety rule, in ems (0.9.1). */
+export const TEXT_ALLOWANCE = 0.2;
+/** The width from the font's own advances, with no safety factor: for measuring the measure. */
+export function rawTextWidth(s, size, family = "sans", weight = 400) {
     const face = faceFor(family, weight);
     const t = advances(face);
     const m = METRICS[face];
@@ -66,9 +94,12 @@ export function textWidth(s, size, family = "sans", weight = 400) {
         units += t.get(ch.codePointAt(0)) ?? m.notdef;
     return (units / m.unitsPerEm) * size;
 }
-/** Greedy word wrap to a width. */
+/**
+ * Greedy word wrap to a width. A word wider than the line on its own is broken between
+ * characters (0.9.1), so no word runs past the edge it was wrapped to.
+ */
 export function wrap(s, maxW, size, family = "sans", weight = 400) {
-    const words = s.split(/\s+/).filter(Boolean);
+    const words = s.split(/\s+/).filter(Boolean).flatMap((w) => breakWord(w, maxW, size, family, weight));
     const lines = [];
     let line = "";
     for (const w of words) {
@@ -83,6 +114,45 @@ export function wrap(s, maxW, size, family = "sans", weight = 400) {
     if (line)
         lines.push(line);
     return lines;
+}
+/** A word in pieces no wider than maxW, at least one character each. */
+function breakWord(w, maxW, size, family, weight) {
+    if (textWidth(w, size, family, weight) <= maxW)
+        return [w];
+    const out = [];
+    let piece = "";
+    for (const ch of w) {
+        if (piece && textWidth(piece + ch, size, family, weight) > maxW) {
+            out.push(piece);
+            piece = ch;
+        }
+        else
+            piece += ch;
+    }
+    if (piece)
+        out.push(piece);
+    return out;
+}
+/** The most lines a category label takes before it is cut (0.9.1). */
+export const LABEL_LINES = 3;
+/** Lines for a label in a template: three in a drawing, one on a card, whose height is fixed. */
+export const labelLines = (tpl) => (tpl.card ? 1 : LABEL_LINES);
+/**
+ * A category label wrapped to a width in at most `maxLines` lines (0.9.1). Past that the last
+ * line is cut and ends with an ellipsis; the caller keeps the full text in the mark's title
+ * and in the table twin, so a cut label never loses a word for a reader. No form refuses a
+ * chart for the length of a label.
+ */
+export function wrapLabel(s, maxW, size, family = "sans", weight = 400, maxLines = LABEL_LINES) {
+    const lines = wrap(s, maxW, size, family, weight);
+    if (lines.length <= maxLines)
+        return lines;
+    const kept = lines.slice(0, maxLines);
+    let last = [...lines.slice(maxLines - 1).join(" ")];
+    while (last.length && textWidth(`${last.join("").trimEnd()}…`, size, family, weight) > maxW)
+        last.pop();
+    kept[maxLines - 1] = `${last.join("").trimEnd().replace(/[\s,;:(]+$/, "")}…`;
+    return kept;
 }
 /** The values the last finished drawing printed, read by paired() to hold both drawings to the same figures. */
 export const drawn = { values: [] };
@@ -156,7 +226,7 @@ export class Canvas {
     /** Wrapped text from a top line; returns the y below the last line. */
     para(x, y, content, maxW, o) {
         const lh = o.size * (o.lineHeight ?? 1.3);
-        const lines = wrap(content, maxW, o.size, o.family, o.weight);
+        const lines = o.maxLines ? wrapLabel(content, maxW, o.size, o.family, o.weight, o.maxLines) : wrap(content, maxW, o.size, o.family, o.weight);
         const group = o.group ?? `para${++this.paras}`;
         lines.forEach((l, i) => this.text(x, y + o.size + i * lh, l, { ...o, group }));
         return y + o.size + (lines.length - 1) * lh + (lh - o.size);

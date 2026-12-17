@@ -1,9 +1,9 @@
 ---
 import SiteHeader from "../components/SiteHeader.astro";
-// The estate's family block (Estate Kit family part, 0.9.0): compact, and signed "none",
+// The estate's family block (Estate Kit family part, 0.9.1): compact, and signed "none",
 // because the footer's own statement below names the publisher with his declared interest.
-// AI DOGE is left out (Critical Rule 3): SiteFamilyFooter filters the kit's block.
-import SiteFamilyFooter from "../components/SiteFamilyFooter.astro";
+// AI DOGE is left out by the kit's own exclude option (Critical Rule 3), from site-frame.json.
+import FamilyFooter from "../vendor/estate-kit/src/components/FamilyFooter.astro";
 import "../vendor/estate-kit/src/components/family.css";
 import frame from "../data/site-frame.json";
 import type { FamilyOptions } from "../vendor/estate-kit/dist/src/family/family.js";
@@ -185,7 +185,7 @@ const structuredData = [
           <a href={SOCIAL_PROFILES.facebook} rel="me noopener">Facebook</a> &middot;
           <a href={SOCIAL_PROFILES.youtube} rel="me noopener">YouTube</a>
         </div>
-        <SiteFamilyFooter variant={frame.footer.variant as FamilyOptions["variant"]} sign={frame.footer.sign as FamilyOptions["sign"]} />
+        <FamilyFooter host="asylumstats" variant={frame.footer.variant as FamilyOptions["variant"]} sign={frame.footer.sign as FamilyOptions["sign"]} exclude={frame.footer.exclude as FamilyOptions["exclude"]} />
         <div class="footer-legal">
           asylumstats.co.uk publishes asylum spending, dispersal and route data drawn from published government sources (ONS, Home Office, DfE, NHS Digital).
           {PUBLISHER_DISCLOSURE} <a href={PUBLISHER_ABOUT_PATH}>More on who runs it</a>.
