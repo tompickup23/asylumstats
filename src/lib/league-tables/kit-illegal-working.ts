@@ -1,0 +1,115 @@
+/**
+ * The illegal working penalties table as an Estate Kit league (league part, 0.9.0). The
+ * site's own table (illegal-working.ts) stays the producer: every value, word and source
+ * here is read from it, and nothing is recomputed but the ranks, which the kit works out
+ * from the values. The check at the end stops the build if any rank the kit gives differs
+ * from the rank the site publishes for that row (the "rank" column of the same table, also
+ * in the CSV), so moving onto the kit cannot move a published position.
+ *
+ * Ranked by default on the last four lists, by count, as the site has always ranked it
+ * (Tom's decision of 17 December 2026); the rate is a measure one tap away, given only
+ * where a council has at least RATE_FLOOR named penalties in those lists.
+ */
+import { assertLeague, leaguePages, placings, type LeagueImageRule, type LeaguePage, type LeagueTableData, type ScopeDecl } from "../../vendor/estate-kit/dist/src/league/index.js";
+import { RATE_FLOOR, businessSitesSource } from "../illegal-working-figures";
+import { penaltyPeriod } from "../illegal-working-data";
+import { illegalWorkingPenaltiesByCouncil } from "./illegal-working";
+import { tablePath } from "./shared";
+import type { LeagueTable } from "./types";
+
+export const IW_SCOPES: ScopeDecl[] = [{ kind: "all" }, { kind: "group", key: "region" }, { kind: "near", n: 5 }];
+
+const column = (table: LeagueTable, key: string) => {
+  const c = table.columns.find((x) => x.key === key);
+  if (!c) throw new Error(`kit-illegal-working: no ${key} column`);
+  return c;
+};
+
+export function iwLeague(table: LeagueTable = illegalWorkingPenaltiesByCouncil()): LeagueTableData {
+  const period = penaltyPeriod();
+  const window = `${period.windowFrom} to ${period.windowTo}`;
+  const latest = column(table, "latest");
+  const rate = column(table, "rate");
+  const named = column(table, "named");
+  const value = column(table, "value");
+  const s = table.source;
+  const b = businessSitesSource;
+  const data: LeagueTableData = {
+    id: "iw",
+    site: "asylumstats",
+    unit: { one: "council", many: "councils" },
+    counts:
+      "Penalties the Home Office named for illegal working, placed in a council by the employer's published postcode. An employer named for two penalties counts twice. Named penalties are not all penalties.",
+    rankBy: "latest",
+    path: tablePath(table.slug),
+    filters: [{ key: "region", label: "Region", all: "All regions and nations" }],
+    columns: [
+      { key: "latest", label: latest.label, short: latest.short, sub: latest.sub, kind: "count", priority: 1, noun: "named illegal working penalties", period: window, counts: latest.counts, basis: latest.basis ?? { basis: "published" } },
+      {
+        key: "rate", label: rate.label, short: rate.short, sub: rate.sub, kind: "rate", decimals: 1, priority: 2,
+        noun: "named penalties per 10,000 business sites", period: window, counts: rate.counts,
+        basis: rate.basis ?? { basis: "published" }, source: "ons",
+        nullReasons: { floor: rate.nullLabel ?? `Under ${RATE_FLOOR} named` }
+      },
+      { key: "named", label: named.label, short: named.short, sub: named.sub, kind: "count", priority: 2, noun: "named penalties since " + period.fromYear, period: `${period.from} to ${period.to}`, counts: named.counts, basis: named.basis ?? { basis: "published" } },
+      // A count of pounds, printed as the site prints it (no £ in the cell; the heading says £).
+      { key: "value", label: value.label, short: value.short, sub: value.sub, kind: "count", priority: 3, noun: "value of named penalties", period: `${period.from} to ${period.to}`, counts: value.counts, basis: value.basis ?? { basis: "published" } }
+    ],
+    rows: table.rows.map((r) => ({
+      id: r.areaCode,
+      name: r.displayName,
+      href: r.href,
+      groups: { region: r.regionName },
+      alias: r.areaName !== r.displayName ? [r.areaName] : undefined,
+      cells: { latest: r.cells.latest, rate: r.cells.rate, named: r.cells.named, value: r.cells.value },
+      ...(r.cells.rate === null ? { why: { rate: "floor" } } : {})
+    })),
+    sources: [
+      {
+        id: "ho", publisher: s.publisher, title: s.title, table: s.table, edition: s.asAt,
+        ...(s.published ? { published: s.published } : {}), url: s.url, licence: "Open Government Licence v3.0",
+        ...(s.line ? { line: s.line } : {}),
+        short: `Home Office, named illegal working penalty lists to ${period.to}`
+      },
+      {
+        id: "ons", publisher: b.publisher, title: b.title, table: b.table, edition: b.asAt, published: b.published, url: b.url, licence: b.licence,
+        line: table.columnSources?.[0]?.line, short: `ONS business sites, ${b.table}`
+      }
+    ],
+    limits: table.limits,
+    csvUrl: table.csvPath
+  };
+  // The check: the kit's ranks on the default measure equal the site's, row by row.
+  const kit = placings(data, data.rows, "latest");
+  const differ = table.rows.filter((r) => kit.get(r.areaCode)?.rank !== r.cells.rank).map((r) => `${r.displayName}: kit ${kit.get(r.areaCode)?.rank}, published ${r.cells.rank}`);
+  if (differ.length) throw new Error(`kit-illegal-working: ranks differ from the published ranks on ${differ.length} rows:\n${differ.join("\n")}`);
+  return data;
+}
+
+/**
+ * Share images (Tom's decisions of 17 December 2026): the first ten of all councils and of
+ * each region, and for each council its own place and stat images. Never the bottom ten
+ * (74 councils tie at none), and never an image naming a business: the rows are councils.
+ * An image the data cannot fill honestly is skipped by the kit with its reason.
+ */
+export const IW_IMAGES: LeagueImageRule[] = [
+  { template: "top", formats: ["square", "og"], themes: ["dark"], scopes: ["all", "group"] },
+  { template: "place", formats: ["square", "og"], themes: ["dark"], scopes: ["near"] },
+  { template: "stat", formats: ["square"], themes: ["dark"], scopes: ["near"] }
+];
+
+let cached: { data: LeagueTableData; pages: LeaguePage[] } | undefined;
+/** The league and every scope page, built once per build. */
+export function iwLeaguePages(): { data: LeagueTableData; pages: LeaguePage[] } {
+  if (!cached) {
+    const data = iwLeague();
+    assertLeague(data);
+    cached = { data, pages: leaguePages(data, IW_SCOPES, { images: IW_IMAGES }) };
+  }
+  return cached;
+}
+
+/** The near page of a council ("this council and the councils either side"), if it is ranked. */
+export function iwNearPath(areaCode: string): string | undefined {
+  return iwLeaguePages().pages.find((p) => p.scope.kind === "near" && (p.scope as { focus?: string }).focus === areaCode)?.path;
+}

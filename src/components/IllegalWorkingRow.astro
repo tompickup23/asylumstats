@@ -7,6 +7,7 @@
  */
 import { PENALTY_TABLE_SLUG, penaltiesForArea, penaltyPeriod, penaltySourceLine } from "../lib/illegal-working-data";
 import { tablePath } from "../lib/league-tables";
+import { iwNearPath } from "../lib/league-tables/kit-illegal-working";
 
 interface Props {
   areaCode: string;
@@ -21,6 +22,9 @@ const period = penaltyPeriod();
 const n = (value: number) => value.toLocaleString("en-GB");
 const penalties = (count: number) => `${n(count)} ${count === 1 ? "penalty" : "penalties"}`;
 const Heading = headingLevel === 2 ? "h2" : "h3";
+// The table opens with this council pinned (the estate place contract: "pin" in the address).
+const tableHref = `${tablePath(PENALTY_TABLE_SLUG)}?pin=${encodeURIComponent(areaCode)}`;
+const nearHref = iwNearPath(areaCode);
 ---
 
 <section id="illegal-working" class="section section-anchor iw" aria-labelledby="iw-title">
@@ -47,7 +51,11 @@ const Heading = headingLevel === 2 ? "h2" : "h3";
     not publish the workers' immigration status. Some lists are missing, and the rules changed over time, so the years are not a trend.
   </p>
   <p class="tiny">Source: {penaltySourceLine()}.</p>
-  <p><a href={tablePath(PENALTY_TABLE_SLUG)}>Every council, with the gaps in the lists</a> · <a href="/illegal-working/">What the Home Office publishes on illegal working</a></p>
+  <p>
+    <a href={tableHref}>Every council, with the gaps in the lists</a>
+    {nearHref && <> · <a href={nearHref}>{place} and the councils ranked either side</a></>}
+    {" "}· <a href="/illegal-working/">What the Home Office publishes on illegal working</a>
+  </p>
 </section>
 
 <style>

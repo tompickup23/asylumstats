@@ -3,6 +3,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import LeagueTable from "../../components/LeagueTable.astro";
 import LeagueTableNotes from "../../components/LeagueTableNotes.astro";
+import KitLeague from "../../components/KitLeague.astro";
+import { leaguePageHtml } from "../../vendor/estate-kit/dist/src/league/index.js";
+import { iwLeaguePages } from "../../lib/league-tables/kit-illegal-working";
+import { PENALTY_TABLE_SLUG } from "../../lib/illegal-working-data";
 import { getLeagueTable, getLeagueTables, tablePath, type LeagueTable as Table } from "../../lib/league-tables";
 import { leagueStructuredData } from "../../lib/league-tables/page";
 import { buildAbsoluteUrl, breadcrumbListNode } from "../../lib/site";
@@ -18,6 +22,11 @@ interface Props {
 const { table } = Astro.props;
 const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
 const crumbs = [{ label: "League tables", href: "/tables/" }, { label: table.title }];
+// The illegal working table is drawn by the Estate Kit league part; the other tables still
+// use the site's own LeagueTable. The kit's limits are left out: this page draws them above.
+const kit = table.slug === PENALTY_TABLE_SLUG ? iwLeaguePages() : undefined;
+// No lockup in the table's head: the site header above already carries the mark.
+const kitHtml = kit && leaguePageHtml({ ...kit.data, limits: undefined }, kit.pages.find((p) => p.scope.kind === "all")!, { brand: false });
 const related = table.related.map((slug) => getLeagueTable(slug)).filter((t) => t !== undefined);
 ---
 
@@ -40,20 +49,26 @@ const related = table.related.map((slug) => getLeagueTable(slug)).filter((t) => 
       </section>
     )}
 
-    <LeagueTable
-      id={`table-${table.slug}`}
-      title={table.title}
-      columns={table.columns}
-      rows={table.rows}
-      source={table.source}
-      defaultSort={table.defaultSort}
-      csvName={table.slug}
-      columnSources={table.columnSources}
-    />
-    <p class="league-hint">
-      Each council links to its own page. On a phone some columns are left out of each card; the{" "}
-      <a href={table.csvPath} download>full CSV</a> has them all.
-    </p>
+    {kitHtml ? (
+      <KitLeague html={kitHtml} />
+    ) : (
+      <>
+        <LeagueTable
+          id={`table-${table.slug}`}
+          title={table.title}
+          columns={table.columns}
+          rows={table.rows}
+          source={table.source}
+          defaultSort={table.defaultSort}
+          csvName={table.slug}
+          columnSources={table.columnSources}
+        />
+        <p class="league-hint">
+          Each council links to its own page. On a phone some columns are left out of each card; the{" "}
+          <a href={table.csvPath} download>full CSV</a> has them all.
+        </p>
+      </>
+    )}
 
     <LeagueTableNotes table={table} canonicalUrl={pageUrl} />
 

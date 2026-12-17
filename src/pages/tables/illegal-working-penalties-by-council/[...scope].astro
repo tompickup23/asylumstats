@@ -1,0 +1,63 @@
+---
+/**
+ * The illegal working league's scope pages, from the Estate Kit league part (0.9.0): one per
+ * region and nation, and one per ranked council with the councils either side of it. Ranks
+ * on a region page are within the region; on an "either side" page they are the UK ranks.
+ * Every word of the title and description is written by the kit from the measure and scope.
+ */
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import KitLeague from "../../../components/KitLeague.astro";
+import { leaguePageHtml, type LeaguePage } from "../../../vendor/estate-kit/dist/src/league/index.js";
+import { iwLeaguePages } from "../../../lib/league-tables/kit-illegal-working";
+import { getLeagueTable, tablePath } from "../../../lib/league-tables";
+import { PENALTY_TABLE_SLUG } from "../../../lib/illegal-working-data";
+import { buildAbsoluteUrl, breadcrumbListNode } from "../../../lib/site";
+
+export function getStaticPaths() {
+  const { pages } = iwLeaguePages();
+  const base = tablePath(PENALTY_TABLE_SLUG);
+  return pages
+    .filter((page) => page.scope.kind !== "all")
+    .map((page) => ({ params: { scope: page.path.slice(base.length).replace(/\/$/, "") }, props: { page } }));
+}
+
+interface Props {
+  page: LeaguePage;
+}
+
+const { page } = Astro.props;
+const { data } = iwLeaguePages();
+const table = getLeagueTable(PENALTY_TABLE_SLUG)!;
+const crumbs = [
+  { label: "League tables", href: "/tables/" },
+  { label: table.title, href: tablePath(PENALTY_TABLE_SLUG) },
+  { label: page.scope.name }
+];
+const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
+// The kit draws each page its own preview image after the build (scripts/build/league-images.mjs).
+const og = process.env.BUILD_OG === "1" && page.og ? page.og.href : `/og/tables/${PENALTY_TABLE_SLUG}.png`;
+---
+
+<BaseLayout title={page.title} brandTitle={false} description={page.description} image={og} structuredData={[breadcrumbListNode(crumbs, pageUrl)]}>
+  <Breadcrumbs items={crumbs} />
+  <article class="league shell">
+    <p class="league-kicker">League table</p>
+    <h1 class="league-title">{table.title}</h1>
+    <p class="league-answer">
+      {page.scope.kind === "near"
+        ? `${page.scope.name} and the councils ranked either side of it, with their UK ranks.`
+        : `Councils in ${page.scope.name}, ranked among themselves.`}{" "}
+      <a href={tablePath(PENALTY_TABLE_SLUG)}>Every council</a> has the notes, the sources and what this table is not.
+    </p>
+    <KitLeague html={leaguePageHtml({ ...data, limits: undefined }, page, { brand: false })} />
+  </article>
+</BaseLayout>
+
+<style>
+  .league { padding-top: 2rem; padding-bottom: 3rem; }
+  .league-kicker { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 0.5rem; }
+  .league-title { font-family: var(--font-display); font-size: clamp(1.7rem, 4.2vw, 2.3rem); line-height: 1.15; margin: 0; max-width: 30ch; }
+  .league-answer { font-size: 1.05rem; line-height: 1.6; max-width: 68ch; margin: 1rem 0 0; }
+  .league-answer a { color: var(--accent); }
+</style>
