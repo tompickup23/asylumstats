@@ -2,6 +2,9 @@
 /**
  * One Estate Kit league page fragment (league part, 0.9.1): the table HTML the kit wrote
  * for a scope page, its styles and its script. The fragment is whole with no script.
+ * The table keeps the kit's own block margin and its head rule: on every page here it sits
+ * below the page's title and answer, not directly beneath the header band, so it does not
+ * take underBand (data-ek-under-band).
  */
 import "../vendor/estate-kit/src/components/league.css";
 interface Props {
@@ -9,13 +12,8 @@ interface Props {
 }
 const { html } = Astro.props;
 ---
-<div class="kit-league"><Fragment set:html={html} /></div>
+<Fragment set:html={html} />
 <script>
   import { enhanceLeagues } from "../vendor/estate-kit/src/components/league.client.ts";
   enhanceLeagues(document);
 </script>
-<style>
-  .kit-league {
-    margin: 1.5rem 0 0;
-  }
-</style>
