@@ -7,7 +7,8 @@ import { measureKitFigures } from "./kit-charts-measure";
  * drawing rules (kit.css): it measures the shown drawing only, ignores text in a hidden
  * drawing and in a <pattern>, and still fails a line 3 px past the edge, the size of the
  * overflow Linux CI found on 17 December 2026. textLength fixes each line's drawn width, so
- * the fixture does not depend on the platform's fonts.
+ * the fixture barely depends on the platform's fonts: the 3 px line measures 3.0 on macOS
+ * and 3.2 on Linux, so the message is matched to one decimal place.
  */
 const KIT_CSS = readFileSync(new URL("../src/vendor/estate-kit/src/components/kit.css", import.meta.url), "utf8");
 
@@ -46,7 +47,7 @@ test.describe("kit chart measure on a fixture", () => {
     await page.setContent(fixture(3));
     const [f] = await page.evaluate(measureKitFigures, 13);
     expect(f.overflow).toHaveLength(1);
-    expect(f.overflow[0]).toMatch(/^desk drawing: desk drawing line at the edge \(3\.0 px past\)$/);
+    expect(f.overflow[0]).toMatch(/^desk drawing: desk drawing line at the edge \(3\.\d px past\)$/);
   });
 
   test("phone width: the phone drawing is the one measured, and its overflow fails", async ({ page }) => {
