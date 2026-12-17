@@ -1,0 +1,12 @@
+{
+  "_note": "Share image rules for the illegal working league (src/lib/league-tables/kit-illegal-working.ts). The deploy uses the light set unless LEAGUE_IMAGES=full. npm run league:images:social draws the full set into social/league-images/ for social posts, outside the deploy.",
+  "light": [
+    { "template": "top", "formats": ["square", "og"], "themes": ["dark"], "scopes": ["all", "group"] },
+    { "template": "place", "formats": ["og"], "themes": ["dark"], "scopes": ["near"] }
+  ],
+  "full": [
+    { "template": "top", "formats": ["square", "og"], "themes": ["dark"], "scopes": ["all", "group"] },
+    { "template": "place", "formats": ["square", "og"], "themes": ["dark"], "scopes": ["near"] },
+    { "template": "stat", "formats": ["square"], "themes": ["dark"], "scopes": ["near"] }
+  ]
+}

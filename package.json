@@ -11,6 +11,7 @@
     "prebuild": "node src/vendor/estate-kit/verify-vendor.mjs && node scripts/build/sync-live.mjs",
     "build": "astro build",
     "postbuild": "node scripts/build/figures.mjs && node scripts/build/league-images.mjs",
+    "league:images:social": "node scripts/build/league-images.mjs --social",
     "preview": "astro preview",
     "news:draft": "node scripts/news/draft-release-news.mjs",
     "precheck": "node scripts/build/sync-live.mjs",

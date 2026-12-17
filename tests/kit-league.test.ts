@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { placings } from "../src/vendor/estate-kit/dist/src/league/index.js";
-import { IW_IMAGES, IW_SCOPES, iwLeague, iwLeaguePages } from "../src/lib/league-tables/kit-illegal-working";
+import { IW_IMAGES, IW_IMAGE_SET, IW_IMAGE_SETS, IW_SCOPES, iwLeague, iwLeaguePages } from "../src/lib/league-tables/kit-illegal-working";
 import { illegalWorkingPenaltiesByCouncil } from "../src/lib/league-tables/illegal-working";
 
 /**
@@ -41,11 +41,21 @@ describe("illegal working league from the kit", () => {
     expect(pages.filter((p) => p.scope.kind === "near").length).toBe(data.rows.length);
   });
 
-  it("draws no bottom image and no image of a business", () => {
-    expect(IW_IMAGES.map((r) => r.template)).not.toContain("bottom");
+  it("draws no bottom image and no image of a business, in either image set", () => {
+    for (const set of [IW_IMAGE_SETS.light, IW_IMAGE_SETS.full]) expect(set.map((r) => r.template)).not.toContain("bottom");
     expect(data.level ?? "place").toBe("place");
     const templates = new Set(iwLeaguePages().pages.flatMap((p) => p.images.map((i) => i.card.template)));
-    expect([...templates].sort()).toEqual(["place", "stat", "top"]);
+    expect([...templates].sort()).toEqual(IW_IMAGE_SET === "full" ? ["place", "stat", "top"] : ["place", "top"]);
+  });
+
+  it("deploys the light image set unless LEAGUE_IMAGES=full, and the light set is inside the full one", () => {
+    expect(IW_IMAGE_SET).toBe(process.env.LEAGUE_IMAGES === "full" ? "full" : "light");
+    expect(IW_IMAGES).toBe(IW_IMAGE_SETS[IW_IMAGE_SET]);
+    const keys = (set: typeof IW_IMAGES) => set.flatMap((r) => r.formats.flatMap((f) => r.scopes!.map((s) => `${r.template} ${f} ${s}`)));
+    const full = new Set(keys(IW_IMAGE_SETS.full));
+    for (const k of keys(IW_IMAGE_SETS.light)) expect(full.has(k), k).toBe(true);
+    // Every scope page keeps a link preview image.
+    if (IW_IMAGE_SET === "light") for (const p of iwLeaguePages().pages) expect(p.og, p.path).toBeTruthy();
   });
 
   it("keeps the copy rules in every word the kit prints from the data", () => {

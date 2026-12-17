@@ -16,6 +16,7 @@ import { penaltyPeriod } from "../illegal-working-data";
 import { illegalWorkingPenaltiesByCouncil } from "./illegal-working";
 import { tablePath } from "./shared";
 import type { LeagueTable } from "./types";
+import imageSets from "../../data/league-images.json";
 
 export const IW_SCOPES: ScopeDecl[] = [{ kind: "all" }, { kind: "group", key: "region" }, { kind: "near", n: 5 }];
 
@@ -91,12 +92,16 @@ export function iwLeague(table: LeagueTable = illegalWorkingPenaltiesByCouncil()
  * each region, and for each council its own place and stat images. Never the bottom ten
  * (74 councils tie at none), and never an image naming a business: the rows are councils.
  * An image the data cannot fill honestly is skipped by the kit with its reason.
+ *
+ * Two sets, in src/data/league-images.json. The full set is 1,109 images; the deploy carries
+ * the light set by default: top images (square and og) for all councils and each region, and
+ * each council's place image in og only, which is its "either side" page's link preview. The
+ * square place and stat images are for social posts: npm run league:images:social draws the
+ * full set outside the deploy. LEAGUE_IMAGES=full puts the full set back in the build.
  */
-export const IW_IMAGES: LeagueImageRule[] = [
-  { template: "top", formats: ["square", "og"], themes: ["dark"], scopes: ["all", "group"] },
-  { template: "place", formats: ["square", "og"], themes: ["dark"], scopes: ["near"] },
-  { template: "stat", formats: ["square"], themes: ["dark"], scopes: ["near"] }
-];
+export const IW_IMAGE_SETS = imageSets as { light: LeagueImageRule[]; full: LeagueImageRule[] };
+export const IW_IMAGE_SET: "light" | "full" = process.env.LEAGUE_IMAGES === "full" ? "full" : "light";
+export const IW_IMAGES: LeagueImageRule[] = IW_IMAGE_SETS[IW_IMAGE_SET];
 
 let cached: { data: LeagueTableData; pages: LeaguePage[] } | undefined;
 /** The league and every scope page, built once per build. */
