@@ -20,7 +20,7 @@
  * text, and past the four series the parts take the same four again with a diagonal
  * stroke, then with a cross, so no two parts look alike in greyscale either.
  */
-import { Canvas, esc, n2, onDesk, textWidth } from "./canvas.js";
+import { Canvas, esc, n2, onDesk, textWidth, labelLines } from "./canvas.js";
 import { reconcile } from "./money.js";
 import { frame, withGround, paired, isInline, tableCsv } from "./frame.js";
 import { tableTwin } from "./table.js";
@@ -189,7 +189,7 @@ function drawWaffle(o) {
             const top = ky;
             canvas.add(square(kx, ky + font.label * 0.2, sw, r));
             canvas.obstacle(`the key square for ${r.label}`, { x: kx, y: ky + font.label * 0.2, w: sw, h: sw });
-            const end = canvas.para(kx + sw + 10, ky - font.label * 0.15, r.label, nameW, { size: font.label, fill: "text", bg });
+            const end = canvas.para(kx + sw + 10, ky - font.label * 0.15, r.label, nameW, { size: font.label, fill: "text", bg, maxLines: labelLines(tpl) });
             const base = top + font.label * 0.85;
             // The amount is the figure's display form; the share is computed from the parts and printed as such.
             canvas.allow(r.shown, r.share);
@@ -216,7 +216,7 @@ function drawWaffle(o) {
         for (const r of runs) {
             canvas.add(square(kx, ky + 4, sw, r));
             canvas.obstacle(`the key square for ${r.label}`, { x: kx, y: ky + 4, w: sw, h: sw });
-            ky = canvas.para(kx + sw + 10, ky - font.label * 0.15, r.label, kw - sw - 10, { size: font.label, fill: "text", bg }) + 10;
+            ky = canvas.para(kx + sw + 10, ky - font.label * 0.15, r.label, kw - sw - 10, { size: font.label, fill: "text", bg, maxLines: labelLines(tpl) }) + 10;
         }
         canvas.text(kx, ky + font.axis + 4, "Each square is one per cent.", { size: font.axis, fill: "text-muted", bg });
         ky += font.axis + 8;

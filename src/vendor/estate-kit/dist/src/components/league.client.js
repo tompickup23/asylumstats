@@ -20,19 +20,19 @@ export { ord, nf, fold };
 const BIG = 1000, FIRST = 200, CHUNK = 1000;
 export function enhanceLeague(sec, win = window) {
     const doc = sec.ownerDocument;
-    const cfg = JSON.parse(sec.querySelector(".lt-config").textContent);
+    const cfg = JSON.parse(sec.querySelector(".ek-lt-config").textContent);
     const $ = (s) => sec.querySelector(s);
-    const body = $(".lt-body"), pinBody = $(".lt-pin");
-    const controls = $(".lt-controls");
-    const many = doc.querySelectorAll(".lt").length > 1;
+    const body = $(".ek-lt-body"), pinBody = $(".ek-lt-pin");
+    const controls = $(".ek-lt-controls");
+    const many = doc.querySelectorAll(".ek-lt").length > 1;
     const pre = many ? `${cfg.id}.` : "";
     const reduce = win.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     const collator = new Intl.Collator("en-GB", { sensitivity: "base", numeric: true });
     const rows = [...body.rows].map((el) => ({
-        el, id: el.dataset.id, name: el.querySelector("th").textContent.replace(el.querySelector(".lt-grp")?.textContent ?? "", "").trim(), s: el.dataset.s,
+        el, id: el.dataset.id, name: el.querySelector("th").textContent.replace(el.querySelector(".ek-lt-grp")?.textContent ?? "", "").trim(), s: el.dataset.s,
         v: cfg.measures.map((_, i) => { const d = el.querySelector(`td[data-i="${i}"]`)?.dataset.v; return d ? Number(d) : null; }),
         // Ranks per measure (data-rk, empty when not ranked) and filter values, read from the page once: a sort reads no DOM.
-        k: cfg.measures.map((_, i) => { const t = el.querySelector(`.lt-r[data-i="${i}"]`)?.dataset.rk; return t ? Number(t) : null; }),
+        k: cfg.measures.map((_, i) => { const t = el.querySelector(`.ek-lt-r[data-i="${i}"]`)?.dataset.rk; return t ? Number(t) : null; }),
         g: Object.fromEntries(cfg.filters.map((f) => [f, el.dataset[`g${f.charAt(0).toUpperCase()}${f.slice(1)}`]])), a: 0
     }));
     [...rows].sort((x, y) => collator.compare(x.name, y.name)).forEach((r, i) => (r.a = i));
@@ -45,12 +45,12 @@ export function enhanceLeague(sec, win = window) {
     // Header buttons: added by script, so no inert control is drawn without it.
     const heads = [...sec.querySelectorAll("thead th")];
     heads.forEach((th) => {
-        const i = th.dataset.i !== undefined ? Number(th.dataset.i) : th.classList.contains("lt-c-name") ? -1 : null;
+        const i = th.dataset.i !== undefined ? Number(th.dataset.i) : th.classList.contains("ek-lt-c-name") ? -1 : null;
         if (i === null)
             return;
         const b = doc.createElement("button");
         b.type = "button";
-        b.className = "lt-sortb";
+        b.className = "ek-lt-sortb";
         b.append(...th.childNodes);
         th.append(b);
         b.addEventListener("click", () => {
@@ -70,8 +70,8 @@ export function enhanceLeague(sec, win = window) {
     const q = $("[data-q]"), by = $("[data-by]"), pinIn = $("[data-pin]");
     const fsel = [...sec.querySelectorAll("[data-filter]")];
     const status = $("[data-status]"), live = $("[data-live]");
-    const you = $(".lt-you");
-    const empty = $(".lt-empty");
+    const you = $(".ek-lt-you");
+    const empty = $(".ek-lt-empty");
     const act = (a) => $(`[data-act="${a}"]`);
     // Read the address, then storage for the pin.
     const P = new URLSearchParams(win.location.search);
@@ -95,7 +95,7 @@ export function enhanceLeague(sec, win = window) {
     if (!byId.has(st.pin))
         st.pin = "";
     st.cmp = (P.get(`${pre}cmp`) ?? "").split(",").filter((x) => byId.has(x)).slice(0, 4);
-    let timer = 0, jobs = 0, cutRow = body.querySelector(".lt-cut") ?? undefined;
+    let timer = 0, jobs = 0, cutRow = body.querySelector(".ek-lt-cut") ?? undefined;
     function say(text, delay = 0) { win.clearTimeout(timer); timer = win.setTimeout(() => (live.textContent = text), delay); }
     let more;
     const load = () => import("./league.more.js").then((m) => (more = m));
@@ -121,7 +121,7 @@ export function enhanceLeague(sec, win = window) {
     function paint(seq) {
         let shown = 0;
         // The row holding the cut may be out of the document while a long league is still drawing.
-        cutRow?.classList.remove("lt-cut");
+        cutRow?.classList.remove("ek-lt-cut");
         close = false;
         words = fold(st.q).split(" ").filter(Boolean);
         // Nothing matches exactly: the forgiving search is loaded once, then the view is drawn again.
@@ -187,7 +187,7 @@ export function enhanceLeague(sec, win = window) {
                     last = r;
             }
             if (last && ranked(st.m) > cfg.cut)
-                (cutRow = last.el).classList.add("lt-cut");
+                (cutRow = last.el).classList.add("ek-lt-cut");
         }
         return shown;
     }
@@ -195,7 +195,7 @@ export function enhanceLeague(sec, win = window) {
         sec.dataset.measure = String(st.m);
         sec.dataset.dir = st.dir;
         heads.forEach((th) => {
-            const i = th.dataset.i !== undefined ? Number(th.dataset.i) : th.classList.contains("lt-c-name") ? -1 : null;
+            const i = th.dataset.i !== undefined ? Number(th.dataset.i) : th.classList.contains("ek-lt-c-name") ? -1 : null;
             const on = i === -1 ? !!st.name : i !== null && !st.name && i === st.m;
             if (!on)
                 th.removeAttribute("aria-sort");
@@ -281,10 +281,15 @@ export function enhanceLeague(sec, win = window) {
     } });
     fsel.forEach((s) => s.addEventListener("change", () => { st.f[s.dataset.filter] = s.value; apply("filter"); }));
     by.addEventListener("change", () => { const [k, w] = by.value.split(":"); st.m = cfg.measures.findIndex((m) => m.key === k); st.dir = w === "worst" ? "worst" : "best"; st.name = 0; apply("sort"); });
-    pinIn.addEventListener("change", () => { const f = fold(pinIn.value); const r = rows.find((x) => fold(x.name) === f); if (r)
+    // Safari fires no change on Enter in a text field (0.9.1), so Enter chooses too; a choice
+    // already pinned is left alone, so the change that may follow does not pin it twice.
+    const choose = () => { const f = fold(pinIn.value); const r = rows.find((x) => fold(x.name) === f); if (r && r.id !== st.pin)
         pin(r.id);
-    else if (!f)
-        pin(""); });
+    else if (!f && st.pin)
+        pin(""); };
+    pinIn.addEventListener("change", choose);
+    pinIn.addEventListener("keydown", (e) => { if (e.key === "Enter")
+        choose(); });
     act("unpin").addEventListener("click", () => pin(""));
     act("cmp").addEventListener("click", () => { const on = act("cmp").getAttribute("aria-pressed") !== "true"; if (!on)
         st.cmp = []; act("cmp").setAttribute("aria-pressed", String(on)); cmpPaint(); write(); });
@@ -346,13 +351,13 @@ export function enhanceLeague(sec, win = window) {
     if (sec.getBoundingClientRect().width < 640 && !st.q && !Object.values(st.f).some(Boolean))
         controls.removeAttribute("open");
     controls.hidden = false;
-    sec.classList.add("lt-on");
+    sec.classList.add("ek-lt-on");
     apply("load");
     if (st.cmp.length)
         act("cmp").setAttribute("aria-pressed", "true"), cmpPaint();
     hashRow();
 }
 export function enhanceLeagues(doc = document) {
-    doc.querySelectorAll(".lt[data-lt]").forEach((s) => { if (!s.classList.contains("lt-on"))
+    doc.querySelectorAll(".ek-lt[data-lt]").forEach((s) => { if (!s.classList.contains("ek-lt-on"))
         enhanceLeague(s, doc.defaultView ?? window); });
 }

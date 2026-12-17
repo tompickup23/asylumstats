@@ -8,7 +8,7 @@
 import { tokens } from "../../generated/tokens.js";
 import { TEMPLATES } from "../output/templates.js";
 import { markSvg } from "../output/marks.js";
-import { Canvas, drawn, esc, hexPalette, onDesk, textWidth, wrap } from "./canvas.js";
+import { Canvas, drawn, esc, hexPalette, measure, onDesk, setByBrowser, textWidth, wrap } from "./canvas.js";
 import { sourceLinesHtml } from "../figures/sources.js";
 import { currentFigures } from "../figures/figures.js";
 /** True for the page chart, as the pair or one of its drawings. */
@@ -29,6 +29,8 @@ export function frame(o, caption, plotNeed, thumbForm, figures = []) {
     const set = currentFigures(o.set);
     const site = o.site ?? "ukdemographics";
     const mode = tpl.card ? { kind: "hex", theme: "dark", site } : withGround(o.mode ?? { kind: "css" }, o.ground);
+    // The text width rule applies to a drawing a browser sets, not to a hex render (0.9.1).
+    measure.browser = setByBrowser(mode, tpl.card);
     const htmlSource = !tpl.card && !tpl.thumb && mode.kind === "css" && o.sourcePlacement === "html";
     const sourceOutput = htmlSource ? { sourceHtml: o.sourceFormat ? sourceLinesHtml(figures, o.sourceFormat) : esc(caption) } : undefined;
     const title = o.title ? fillSlots(o.title, set) : undefined;
@@ -118,6 +120,19 @@ export function niceMax(max) {
             return s * mag;
     return 10 * mag;
 }
+export const SHARE = "__ekShareGeometry";
+/** The geometry sharing a form was asked for, if any. */
+export const shareOf = (o) => o[SHARE];
+/**
+ * The transform that carries the desk projection's shapes onto this drawing's projection.
+ * Both are Mercator fitted by scale and offset alone, so the map is one uniform scale.
+ */
+export function shareTransform(from, to) {
+    const k = to.scale() / from.scale;
+    const [tx, ty] = to.translate();
+    const r = (v) => (Math.round(v * 10000) / 10000).toString();
+    return { k, attr: `transform="matrix(${r(k)} 0 0 ${r(k)} ${r(tx - k * from.translate[0])} ${r(ty - k * from.translate[1])})"` };
+}
 const PAIR_FIELDS = ["alt", "caption", "table", "title", "sourceHtml", "titleHtml"];
 /**
  * Wraps a form so that an inline call returns the pair (0.8.0): the form draws itself once
@@ -129,6 +144,17 @@ const PAIR_FIELDS = ["alt", "caption", "table", "title", "sourceHtml", "titleHtm
  */
 export function paired(name, draw, how = {}) {
     return (o) => {
+        // The measure is set before the form draws, since a form may read a width before frame(),
+        // and set back afterwards, so a width read outside a drawing carries the rule.
+        measure.browser = setByBrowser(o.mode, !!o.template && o.template !== "inline" && o.template !== "phone" && o.template !== "desk" && o.template !== "thumb");
+        try {
+            return drawPair(o);
+        }
+        finally {
+            measure.browser = true;
+        }
+    };
+    function drawPair(o) {
         const t = o.template ?? "inline";
         if (o.drawing !== undefined && o.drawing !== "pair" && o.drawing !== "phone" && o.drawing !== "desk")
             throw new Error(`${name}: drawing is "pair", "phone" or "desk"`);
@@ -142,14 +168,30 @@ export function paired(name, draw, how = {}) {
         const which = o.drawing ?? (o.mode?.kind === "hex" ? "desk" : "pair");
         if (which !== "pair")
             return withCsv(draw({ ...o, template: which }));
-        const phone = draw({ ...o, template: "phone", drawing: undefined });
-        const phoneValues = new Set(drawn.values);
-        const desk = draw({ ...o, template: "desk", drawing: undefined });
-        const deskValues = new Set(drawn.values);
+        let phone, desk, phoneValues, deskValues;
+        if (how.share) {
+            // Geometry once (0.9.1): the desk drawing defines each shape in its defs and the phone
+            // drawing places the same shapes with <use>, through one scale and offset.
+            const define = { role: "define" };
+            desk = draw({ ...o, template: "desk", drawing: undefined, [SHARE]: define });
+            deskValues = new Set(drawn.values);
+            if (!define.projection)
+                throw new Error(`${name}: the desk drawing defined no shared geometry`);
+            phone = draw({ ...o, template: "phone", drawing: undefined, [SHARE]: { role: "use", from: define.projection } });
+            phoneValues = new Set(drawn.values);
+        }
+        else {
+            phone = draw({ ...o, template: "phone", drawing: undefined });
+            phoneValues = new Set(drawn.values);
+            desk = draw({ ...o, template: "desk", drawing: undefined });
+            deskValues = new Set(drawn.values);
+        }
         for (const f of PAIR_FIELDS)
             if (phone[f] !== desk[f])
                 throw new Error(`${name}: the phone and desk drawings disagree on the ${f}`);
-        const missing = [...phoneValues].filter((v) => !deskValues.has(v)).concat([...deskValues].filter((v) => !phoneValues.has(v)));
+        // A form whose phone drawing may print part of the rows (a long compact RankedBars, 0.9.1)
+        // is held to a subset: the phone prints nothing the desk does not.
+        const missing = [...phoneValues].filter((v) => !deskValues.has(v)).concat(how.subset?.(o) ? [] : [...deskValues].filter((v) => !phoneValues.has(v)));
         if (missing.length && !how.plates)
             throw new Error(`${name}: the phone and desk drawings must print the same figures; only one prints ${missing.join(", ")}`);
         const mark = (svg, k) => svg.replace('class="ek-chart"', `class="ek-chart ek-chart-${k}" data-ek-drawing="${k}"`);
@@ -158,7 +200,8 @@ export function paired(name, draw, how = {}) {
             ...desk, svg,
             drawings: { phone: { svg: mark(phone.svg, "phone"), width: phone.width, height: phone.height }, desk: { svg: mark(desk.svg, "desk"), width: desk.width, height: desk.height } }
         });
-    };
+    }
+    ;
 }
 function withCsv(out) {
     return out.table ? { ...out, csv: tableCsv(out.table) } : out;

@@ -3,9 +3,11 @@ import { DASHES } from "../qa/gates.js";
 import { annotate } from "./grammar/annotation.js";
 import { currentFigures } from "../figures/figures.js";
 import { frame, paired, isInline } from "./frame.js";
-import { esc, textWidth } from "./canvas.js";
+import { esc, textWidth, wrapLabel, LABEL_LINES } from "./canvas.js";
 import { openBar, zeroDomain, zeroScale } from "./grammar/index.js";
 import { tableTwin } from "./table.js";
+/** The rows a long compact chart's phone drawing draws unless the caller says otherwise. */
+export const PHONE_ROWS = 24;
 function drawRankedBars(o) {
     if (o.template && !isInline(o.template))
         throw new Error("RankedBars draws the inline template only");
@@ -18,6 +20,8 @@ function drawRankedBars(o) {
         throw new Error("RankedBars needs a classLabel and basis for one comparable group");
     if (new Set(o.rows.map(r => r.figure)).size !== o.rows.length)
         throw new Error("each row must appear once");
+    if (o.phoneRows !== undefined && o.phoneRows !== "all" && !(Number.isInteger(o.phoneRows) && o.phoneRows > 0))
+        throw new Error("RankedBars phoneRows is a whole number above zero, or all");
     const rows = o.rows.map(r => ({ ...r, f: set.valueRecord(r.figure), c: r.change ? set.valueRecord(r.change) : undefined }));
     const first = rows[0].f;
     for (const r of rows) {
@@ -59,20 +63,24 @@ function drawRankedBars(o) {
                 ])];
         });
         const valueW = Math.max(...shown.map(s => textWidth(s, valueSize, "sans", 600)));
-        // The change column ends at the drawing's edge, two units in. A browser may set the text
-        // a little wider than the font's advances say (Chromium on Linux ran 2.6% wider in CI),
-        // so the column is measured 4% wide and keeps that ink inside the edge.
-        const changeW = Math.max(0, ...pieces.map(ps => ps.reduce((w, p) => w + textWidth(p.text, p.size), Math.max(0, ps.length - 1) * 6))) * 1.04;
+        // The change column ends at the drawing's edge. A browser may set text wider than the
+        // font's advances say; the shared measure carries that allowance for every form (0.9.1),
+        // so this column no longer adds its own 4%.
+        const changeW = Math.max(0, ...pieces.map(ps => ps.reduce((w, p) => w + textWidth(p.text, p.size), Math.max(0, ps.length - 1) * 6)));
         const changeX = P.x + P.w - changeW;
         const valueX = changeX - (changes.length ? gap : 0);
-        // Keep a visible plot even with long names. Never shrink text or shorten a name.
+        // Keep a visible plot even with long names. Never shrink text. A name wider than the
+        // room left wraps onto a second and third line, and is cut with an ellipsis past that
+        // (0.9.1); the bar's title and the table keep every word. Only values and changes too
+        // wide to leave a name column at all still refuse the chart.
         const minBarW = size * 3;
         const labelLimit = P.w - valueW - changeW - gap * (changes.length ? 3 : 2) - minBarW;
-        const nameWidths = rows.map(r => textWidth(r.f.name ?? r.f.label, size));
-        rows.forEach((r, i) => {
-            if (nameWidths[i] > labelLimit)
-                throw new Error(`RankedBars compact row "${r.f.name ?? r.f.label}" leaves no room for its label, bar, value and change`);
-        });
+        if (labelLimit < size * 4) {
+            const widest = rows[shown.indexOf(shown.reduce((a, b) => (textWidth(b, valueSize, "sans", 600) > textWidth(a, valueSize, "sans", 600) ? b : a)))];
+            throw new Error(`RankedBars compact value for "${widest.f.name ?? widest.f.label}" leaves no room for a name column; use the regular density`);
+        }
+        const nameLines = rows.map(r => wrapLabel(r.f.name ?? r.f.label, labelLimit, size));
+        const nameWidths = nameLines.map(ls => Math.max(...ls.map(l => textWidth(l, size))));
         const barX = P.x + Math.max(...nameWidths) + gap;
         const barW = valueX - valueW - gap - barX;
         const scale = zeroScale(zeroDomain(rows.flatMap(r => r.f.value === null ? [] : [r.f.value])), barX, barW, "right");
@@ -80,7 +88,7 @@ function drawRankedBars(o) {
         for (const [i, r] of rows.entries()) {
             const name = r.f.name ?? r.f.label, baseline = y + size, barY = baseline - size * 0.29 - h / 2;
             canvas.add(`<g data-ek-row="${esc(r.figure)}" data-ek-zero="${scale.zero}">`);
-            canvas.text(P.x, baseline, name, { size, fill: "text", bg });
+            nameLines[i].forEach((l, j) => canvas.text(P.x, baseline + j * size * 1.25, l, { size, fill: "text", bg, group: `name-${i}` }));
             canvas.text(valueX, baseline, shown[i], { size: valueSize, weight: 600, fill: "text", bg, anchor: "end", role: "value", tabular: true });
             if (r.f.value === null) {
                 canvas.rect(barX, barY, h, h, "none", `${canvas.paint({ stroke: "text-muted" })} stroke-width="1.5" data-ek-unknown=""`);
@@ -99,10 +107,15 @@ function drawRankedBars(o) {
             if (r.c)
                 annotate(canvas, { pieces: pieces[i], gap: 6, x: changeX, y: baseline, within: { min: changeX, max: P.x + P.w }, bg });
             canvas.add("</g>");
-            y += rowHeight;
+            y += rowHeight + (nameLines[i].length - 1) * size * 1.25;
         }
     }
     else {
+        // A long compact chart's phone drawing draws its first rows and points to the table for
+        // the rest (0.9.1): 164 regular rows were a phone screen 8,000 units tall and added 17 KB
+        // gzip to the pair.
+        const limit = o.density === "compact" && tpl.narrow && o.phoneRows !== "all" ? o.phoneRows ?? PHONE_ROWS : Infinity;
+        const rest = Math.max(0, rows.length - limit);
         // Names and numbers sit above the bar. Measure the remaining label column before wrapping.
         const valueW = Math.max(...shown.map(s => textWidth(s, tpl.font.value, "sans", 600)));
         const labelW = P.w - valueW - 24;
@@ -113,8 +126,10 @@ function drawRankedBars(o) {
         const scale = zeroScale(zeroDomain(rows.flatMap(r => r.f.value === null ? [] : [r.f.value])), P.x, P.w, "right");
         canvas.mark("bars", "series-1", [bg]);
         for (const [i, r] of rows.entries()) {
+            if (i >= limit)
+                break;
             const name = r.f.name ?? r.f.label;
-            const labelEnd = canvas.para(P.x, y, name, labelW, { size, fill: "text", bg });
+            const labelEnd = canvas.para(P.x, y, name, labelW, { size, fill: "text", bg, maxLines: LABEL_LINES });
             canvas.text(P.x + P.w, y + tpl.font.value, shown[i], { size: tpl.font.value, weight: 600, fill: "text", bg, anchor: "end", role: "value", tabular: true });
             y = Math.max(labelEnd, y + tpl.font.value * 1.25) + 8;
             const h = size * 0.55;
@@ -147,6 +162,8 @@ function drawRankedBars(o) {
             }
             y += 12;
         }
+        if (rest)
+            y = canvas.para(P.x, y, `The other ${rest} rows are in the table beneath, with every row in order.`, P.w, { size: tpl.font.axis, fill: "text-muted", bg }) + 8;
     }
     const tableRows = rows.map((r, i) => [r.f.name ?? r.f.label, shown[i], ...(changes.length ? [changeText(r) || "Not supplied"] : [])]);
     if (tpl.H && y > P.y + P.h)
@@ -161,4 +178,7 @@ function drawRankedBars(o) {
     return { ...fr.sourceOutput, svg, table, alt, caption, title: fr.title, width: canvas.W, height: canvas.H };
 }
 /** RankedBars, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
-export const rankedBars = paired("RankedBars", drawRankedBars);
+// A long compact chart's phone drawing prints its first rows only, so its values are a part of the desk's.
+export const rankedBars = paired("RankedBars", drawRankedBars, {
+    subset: (o) => o.density === "compact" && o.phoneRows !== "all" && o.rows.length > (o.phoneRows ?? PHONE_ROWS)
+});

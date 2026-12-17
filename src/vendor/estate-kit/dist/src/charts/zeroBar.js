@@ -14,7 +14,7 @@
  * printed value, so colour never carries it alone. Without the flag a negative still
  * throws, so a chart meant to be all positive cannot quietly turn into a diverging one.
  */
-import { esc, n2, textWidth, wrap } from "./canvas.js";
+import { esc, n2, textWidth, wrapLabel, labelLines } from "./canvas.js";
 import { bands, firstClear, openBar, zeroDomain, zeroLine, zeroScale } from "./grammar/index.js";
 import { frame, paired } from "./frame.js";
 import { tableTwin } from "./table.js";
@@ -62,9 +62,10 @@ function drawZeroBar(o) {
         const barW = band.band;
         const showAll = n <= 6;
         // Category labels wrap to their bar's width, so long service names stack rather than
-        // collide; a one line label sits where it always has.
+        // collide; a one line label sits where it always has. Past three lines a label is cut
+        // with an ellipsis (0.9.1); its bar's title and the table keep every word.
         const lh = font.axis * 1.15;
-        const catLines = f.points.map((p) => wrap(p.label, step - 6, font.axis));
+        const catLines = f.points.map((p) => wrapLabel(p.label, step - 6, font.axis, "sans", 400, labelLines(tpl)));
         const maxLines = thumb ? 1 : Math.max(...catLines.map((l) => l.length));
         const top = thumb ? P.y : P.y + (hi > 0 ? font.value + 14 : 6);
         const bottom = thumb ? P.y + plotH : P.y + plotH - font.axis - 14 - (maxLines - 1) * lh - (lo < 0 ? font.value + 14 : 0);
@@ -140,10 +141,18 @@ function drawZeroBar(o) {
     else {
         const valueW = (pts) => (thumb || !pts.length ? 0 : Math.max(...pts.map((i) => textWidth(shown[i], font.value, "sans", 600))) + 12);
         const idx = f.points.map((_, i) => i);
-        const labelW = thumb ? 0 : Math.max(...f.points.map((p) => textWidth(p.label, font.label))) + 14;
+        // The label column is as wide as the longest label, up to 45% of the plot (0.9.1); a
+        // longer label wraps onto a second and third line and is cut with an ellipsis past that,
+        // its bar's title and the table keeping every word. It used to take whatever width the
+        // longest label asked, so a long one pushed the chart past its own edge and was refused.
+        const natural = thumb ? 0 : Math.max(...f.points.map((p) => textWidth(p.label, font.label))) + 14;
+        const labelW = Math.min(natural, Math.round(fr.plot.w * 0.45));
+        const catLines = f.points.map((p) => (thumb ? [] : wrapLabel(p.label, labelW - 14, font.label, "sans", 400, labelLines(tpl))));
+        const llh = font.label * 1.2;
+        const maxLines = Math.max(1, ...catLines.map((l) => l.length));
         const negW = valueW(idx.filter((i) => f.points[i].value < 0));
         const posW = valueW(idx.filter((i) => f.points[i].value >= 0));
-        const rowH = Math.max(font.value * 1.7, 36);
+        const rowH = Math.max(font.value * 1.7, 36, maxLines * llh + 12);
         const P = { x: fr.plot.x, y: fr.plot.y, w: fr.plot.w, h: tpl.H ? fr.plot.h : rowH * n };
         const band = bands(n, P.y, P.h);
         const barH = Math.min(band.step * 0.62, font.value * 1.25);
@@ -165,7 +174,8 @@ function drawZeroBar(o) {
                 title: `${p.label}: ${shown[i]}`, what: `the bar for ${p.label}`,
                 attrs: `data-ek-bar="" data-value="${p.value}" data-base="${n2(zero)}" data-end="${n2(end)}"${focusAttr(p.label)}`
             });
-            canvas.text(P.x + labelW - 10, y + barH / 2, p.label, { size: font.label, fill: "text", bg, anchor: "end", baseline: "middle" });
+            const ls = catLines[i];
+            ls.forEach((l, j) => canvas.text(P.x + labelW - 10, y + barH / 2 + (j - (ls.length - 1) / 2) * llh, l, { size: font.label, fill: "text", bg, anchor: "end", baseline: "middle", group: `cat-${i}` }));
             canvas.text(right ? end + 8 : end - 8, y + barH / 2, shown[i], { size: font.value, weight: 600, fill: "text", bg, baseline: "middle", tabular: true, anchor: right ? "start" : "end", role: "value" });
             canvas.add(`</g>`);
         });

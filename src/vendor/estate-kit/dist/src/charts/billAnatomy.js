@@ -14,7 +14,7 @@
  * identity (clawd .claude/rules/dataviz.md: more than about five series, one accent plus
  * grey). A 2 unit surface gap separates the segments.
  */
-import { esc, n2, textWidth, wrap } from "./canvas.js";
+import { esc, n2, textWidth, wrapLabel, labelLines } from "./canvas.js";
 import { frame, paired } from "./frame.js";
 import { tableTwin } from "./table.js";
 import { currentFigures, formatValue } from "../figures/figures.js";
@@ -82,7 +82,8 @@ function drawBillAnatomy(o) {
     const lineH = font.label * 1.25;
     let y = P.y + barH + 18;
     parts.forEach((_, i) => {
-        const lines = wrap(names[i], nameW, font.label);
+        // Three lines at most, then cut with an ellipsis (0.9.1); the table keeps every word.
+        const lines = wrapLabel(names[i], nameW, font.label, "sans", 400, labelLines(tpl));
         canvas.add(`<rect x="${n2(P.x)}" y="${n2(y + (rowH - sw) / 2)}" width="${n2(sw)}" height="${n2(sw)}" rx="2" ${canvas.paint({ fill: colours[i] })}/>`);
         canvas.obstacle(`the key swatch for ${names[i]}`, { x: P.x, y: y + (rowH - sw) / 2, w: sw, h: sw });
         lines.forEach((l, j) => canvas.text(P.x + sw + 10, y + rowH / 2 + j * lineH, l, { size: font.label, fill: "text", bg, baseline: "middle", group: `bill-name-${i}` }));
@@ -92,9 +93,10 @@ function drawBillAnatomy(o) {
     });
     canvas.line(P.x, y + 4, P.x + P.w, y + 4, "border-strong", 1);
     y += 8;
-    canvas.text(P.x + sw + 10, y + rowH / 2, total.name ?? total.label, { size: font.label, weight: 600, fill: "text", bg, baseline: "middle" });
+    const totalLines = wrapLabel(total.name ?? total.label, nameW, font.label, "sans", 600, labelLines(tpl));
+    totalLines.forEach((l, j) => canvas.text(P.x + sw + 10, y + rowH / 2 + j * lineH, l, { size: font.label, weight: 600, fill: "text", bg, baseline: "middle", group: "bill-total" }));
     canvas.text(P.x + P.w - shareW, y + rowH / 2, set.show(o.total), { size: font.label, weight: 600, fill: "text", bg, baseline: "middle", anchor: "end", tabular: true, role: "value" });
-    y += rowH;
+    y += rowH + (totalLines.length - 1) * lineH;
     fr.close(y);
     const alt = o.alt ?? `A bar from zero splitting ${(total.name ?? total.label).toLowerCase()}, ${set.show(o.total)}, into ${parts.length} parts: ${names.map((n, i) => `${n} ${shown[i]} (${share[i]})`).join(", ")}.${fr.title ? " " + fr.title : ""}`;
     const svg = canvas.finish(`BillAnatomy ${o.total} ${tpl.key}`, alt);

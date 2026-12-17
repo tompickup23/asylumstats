@@ -13,7 +13,7 @@ import { JSDOM } from "jsdom";
 import { contrast } from "../qa/colour.js";
 import { MIN_MARK_CONTRAST, resolve } from "../qa/gates.js";
 import { partyColour, partyName } from "../../generated/tokens.js";
-import { classPaint, gatePalettes, n2, paintClass, textWidth } from "./canvas.js";
+import { classPaint, gatePalettes, n2, paintClass, textWidth, wrapLabel, labelLines } from "./canvas.js";
 import { polylineObstacles, spread } from "./grammar/index.js";
 import { frame, niceMax, paired } from "./frame.js";
 import { tableTwin } from "./table.js";
@@ -52,8 +52,12 @@ function drawLine(o) {
     // On the phone drawing, end labels that would take over a third of the width move to a key
     // stacked beneath the plot, each row a sample of its line, so the plot keeps the width
     // (0.8.0). The desk drawing and the cards keep the labels at the line ends.
-    const stacked = !!tpl.narrow && labelsW > fr.plot.w * 0.3;
-    const endW = stacked ? 12 : labelsW;
+    // A label wider than 45% of any drawing goes to the key too (0.9.1), so a long series
+    // name never takes the plot's width; in the key it wraps onto three lines at most.
+    // A card has a fixed height, so it keeps its labels at the line ends, cut to that width.
+    const endCap = fr.plot.w * 0.45;
+    const stacked = !tpl.card && ((!!tpl.narrow && labelsW > fr.plot.w * 0.3) || labelsW > endCap);
+    const endW = stacked ? 12 : Math.min(labelsW, endCap);
     const plotH = tpl.H ? fr.plot.h : tpl.plotH;
     const P = { x: fr.plot.x, y: fr.plot.y, w: fr.plot.w, h: plotH };
     // Placeholder colours in css mode, swapped for custom properties after Plot has drawn.
@@ -148,8 +152,9 @@ function drawLine(o) {
         for (const e of ends) {
             const ky = bottom + 6 + gapY / 2;
             canvas.add(`<line x1="${n2(P.x)}" y1="${n2(ky)}" x2="${n2(P.x + 22)}" y2="${n2(ky)}" ${canvas.paint({ stroke: colours[e.i] })} stroke-width="4" stroke-linecap="round"/>`);
-            canvas.text(P.x + 30, ky, label(e.i), { size: font.label, weight: 600, fill: "text", bg, baseline: "middle" });
-            bottom += gapY;
+            const lines = wrapLabel(label(e.i), P.w - 30, font.label, "sans", 600, labelLines(tpl));
+            lines.forEach((l, j) => canvas.text(P.x + 30, ky + j * gapY, l, { size: font.label, weight: 600, fill: "text", bg, baseline: "middle", group: `key-${e.i}` }));
+            bottom += gapY * lines.length;
         }
         bottom += 6;
     }
@@ -157,7 +162,7 @@ function drawLine(o) {
         for (const e of ends) {
             const lx = P.x + P.w - endW + 10;
             canvas.add(`<line x1="${n2(lx)}" y1="${n2(e.y)}" x2="${n2(lx + 14)}" y2="${n2(e.y)}" ${canvas.paint({ stroke: colours[e.i] })} stroke-width="4" stroke-linecap="round"/>`);
-            canvas.text(lx + 20, e.y, label(e.i), { size: font.label, weight: 600, fill: "text", bg, baseline: "middle" });
+            canvas.text(lx + 20, e.y, wrapLabel(label(e.i), endW - 30, font.label, "sans", 600, 1)[0], { size: font.label, weight: 600, fill: "text", bg, baseline: "middle" });
         }
     }
     fr.close(bottom);

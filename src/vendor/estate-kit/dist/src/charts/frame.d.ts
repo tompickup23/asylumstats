@@ -116,6 +116,43 @@ export declare const NICE_STEPS: number[];
 /** A round ceiling at or above max, so the top gridline is a readable number. */
 export declare function niceMax(max: number): number;
 /**
+ * How a map's pair writes its shapes once (0.9.1). Passed by paired() under the SHARE key,
+ * never by a caller. The desk drawing ("define") writes each area's path once, in its defs,
+ * with no paint of its own, and records its projection; the phone drawing ("use") places
+ * those paths with <use> inside one transform from the desk's projection to its own, and
+ * paints them itself, so nothing it shows depends on paint inside the hidden desk drawing.
+ */
+export type ShareGeometry = {
+    role: "define";
+    projection?: {
+        scale: number;
+        translate: [number, number];
+    };
+} | {
+    role: "use";
+    from: {
+        scale: number;
+        translate: [number, number];
+    };
+};
+export declare const SHARE = "__ekShareGeometry";
+/** The geometry sharing a form was asked for, if any. */
+export declare const shareOf: (o: object) => ShareGeometry | undefined;
+/**
+ * The transform that carries the desk projection's shapes onto this drawing's projection.
+ * Both are Mercator fitted by scale and offset alone, so the map is one uniform scale.
+ */
+export declare function shareTransform(from: {
+    scale: number;
+    translate: [number, number];
+}, to: {
+    scale: () => number;
+    translate: () => [number, number];
+}): {
+    k: number;
+    attr: string;
+};
+/**
  * Wraps a form so that an inline call returns the pair (0.8.0): the form draws itself once
  * at the phone template and once at the desk template, and the two must agree on every word
  * a reader or a screen reader meets outside the picture (alt text, caption, title, source,
@@ -125,6 +162,8 @@ export declare function niceMax(max: number): number;
  */
 export declare function paired<O extends ChartOptions>(name: string, draw: (o: O) => ChartOutput, how?: {
     plates?: boolean;
+    share?: boolean;
+    subset?: (o: O) => boolean;
 }): (o: O) => ChartOutput;
 /**
  * The table twin as CSV: the header row, every body row, then a blank line and the source
