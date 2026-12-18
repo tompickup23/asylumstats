@@ -6,6 +6,7 @@ content_type: finding
 stat_value: "16,671"
 stat_label: "of 106,957 cells in the Ministry of Justice's convictions by nationality workbook are suppressed"
 verdict: alert
+draft: true
 source_url: "https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025"
 source_label: "Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025, data tables and information sheet, 18 December 2026"
 summary: "The Ministry of Justice's convictions by nationality release suppresses every count below 10, where the Information Commissioner had found only counts below 5 could be withheld. Its police computer count of violence breaks in 2023 against the courts data, unknown nationality is far higher for sexual offences, and one 2023 row sits in the wrong table."

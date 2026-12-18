@@ -115,6 +115,7 @@ Data refresh: `.github/workflows/refresh-data.yml` (Monday 08:00, Thursday 12:00
 
 1. **Scope discipline is law**: Only `route_specific` and `local_route_relevant` content on public pages. Generic council spending stays as `context_only` background infrastructure.
    `enforcement_context` (labels in `src/lib/scope-labels.ts`) is allowed for the illegal working section only: Home Office named penalty lists, by council. **Worker status rule:** the lists do not publish the workers' immigration status, so no sentence may link those counts to asylum seekers, and every count is "penalties on the Home Office's named lists" (an employer penalised more than once is counted each time), never "penalties issued" and never a number of employers.
+   `justice_context` is allowed for the convictions by nationality section only: Ministry of Justice conviction occasions by recorded nationality. **Status rule:** the data hold no immigration status, so no sentence may link a count or ratio there to asylum seekers or any immigration status, and the section's findings relate only to one another.
 2. **Source provenance on every claim**: Every KPI, chart, and data point must have a `sourceUrl` linking to the original official publication.
 3. **Do NOT reference AI DOGE or ECA CRM**: These are internal research tools. All published content must be self-standing. Tests enforce this.
 4. **Do NOT publish Lancashire council spending as asylum data**: The LCC layer is context infrastructure only.
@@ -266,6 +267,42 @@ no list has no point, and the notes beside the chart name it.
   card, never carries the publisher's name: its author and publisher are the site.
   The name lives in `src/lib/publisher.ts` with the declared interest, and only the
   footer and `/about/` read it (`tests/anonymity.test.ts` allowlists that one file).
+
+## Convictions by nationality section (added 18 Dec 2026)
+
+Hub `/convictions-by-nationality/`, the nationality table `/tables/convictions-by-nationality/`, four
+findings (slugs in `src/lib/convictions-section.ts`, all `draft: true` until Tom publishes them), three
+explainers (topic "crime", `src/lib/explainers/crime.ts`), a methodology block and a /sources/ entry.
+Scope label `justice_context` (Critical Rule 1). Tom set the house rule against nationality and crime
+aside for this section on 18 December 2026, on condition that it stays academically defensible; the
+rules below are that condition.
+
+**Mart.** `src/data/live/convictions-nationality.json` (committed), built by `npm run ingest:convictions`
+from the Ministry of Justice release "PNC conviction data by Nationality Adhoc 2020-2025" (18 Dec 2026)
+and the analysis export in `data/canonical/moj_pnc_nationality/` (its SOURCE.md names the checksum). The
+transform recomputes every count and share from the workbook and refuses to write if one disagrees with
+the export. Not in the refresh job: the release is ad hoc. Figure record `src/lib/convictions-figures.ts`;
+`headline()` refuses any figure the analysis did not reproduce twice, and only those lead a page, tile,
+explainer answer or card. Cards: `node scripts/build/convictions-cards.mjs <folder>` (uses `jiti` from the
+dependency tree to read the TypeScript record).
+
+**Copy rules** (`tests/convictions.test.ts`, over the section's files and, after a build, its pages):
+counts are "conviction occasions" recorded on the Police National Computer, never offenders, criminals,
+crimes committed or a number of people; "recorded under a foreign nationality", never migrants or
+foreigners as the subject of a count; a ratio is a "ratio to the age and sex benchmark", never a crime
+rate or a propensity; no sentence sets asylum beside a number; no ranking words for nationalities, which
+are listed alphabetically within a verdict; trends compare 2020 to 2022 pooled with 2023 to 2025 pooled,
+never single years, and every raw change sits beside the change per head.
+
+**Both bases.** Every ratio carries its range and names both population bases (country of birth and
+passport). A nationality's verdict is above or below only if every measure agrees; the public verdict
+counts the passport basis even where it is unreliable.
+
+**What is not published.** The ethnicity strand; nationality ratios for single detailed offence codes
+other than 20A.2 and 19C; any police computer violence figure after 2022 outside the faults block (the
+count breaks in 2023 against the courts data), and any trend or total that includes it. Sexual assault
+on a female (20A.2) is always worded "above the age and sex benchmark on every basis tested for usual
+residents; not tested against people not usually resident", with the break-even shares beside it.
 
 ## Cross-repo integration
 

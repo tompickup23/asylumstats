@@ -190,7 +190,7 @@ function copyProblems(name: string, text: string): string[] {
     if (/\b(crime|offending)\b/i.test(s) && /\bratio\b/i.test(s) && /(?<!not a )\brate\b/i.test(s)) problems.push(`${name}: ratio called a rate: ${s.slice(0, 140)}`);
     const years = new Set(singleYears(s));
     if (years.size >= 2 && CHANGE.test(s)) problems.push(`${name}: single-year comparison: ${s.slice(0, 140)}`);
-    if (/\bviolen/i.test(s) && /\b202[345]\b/.test(s) && /\d[\d,]*(?:\.\d+)?%|\b\d{1,3},\d{3}\b/.test(s)) problems.push(`${name}: violence figure after 2022: ${s.slice(0, 140)}`);
+    if (/\bviolen/i.test(s.replace(/without violence( against the person)?/gi, "")) && /\b202[345]\b/.test(s) && /\d[\d,]*(?:\.\d+)?%|\b\d{1,3},\d{3}\b/.test(s)) problems.push(`${name}: violence figure after 2022: ${s.slice(0, 140)}`);
   }
   return problems;
 }

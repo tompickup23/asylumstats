@@ -6,6 +6,7 @@ content_type: finding
 stat_value: "31.0%"
 stat_label: "of 2025 conviction occasions for sexual assault on a female (code 20A.2) with a recorded nationality were recorded under a foreign nationality: 470 of 1,518 (range 28.6% to 36.3%)"
 verdict: info
+draft: true
 source_url: "https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025"
 source_label: "Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025, Table 6C, 18 December 2026"
 summary: "In 2025, 31.0% of conviction occasions for sexual assault on a female with a recorded nationality were recorded under a foreign nationality. Set against an age and sex benchmark, the figure is above what the population predicts on every basis tested for usual residents. It was not tested against people not usually resident."

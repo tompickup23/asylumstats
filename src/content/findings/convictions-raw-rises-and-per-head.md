@@ -6,6 +6,7 @@ content_type: finding
 stat_value: "+70%"
 stat_label: "rise in sexual offence conviction occasions recorded under a foreign nationality, 2023 to 2025 against 2020 to 2022; per head of the matching population, +22% to +57%"
 verdict: info
+draft: true
 source_url: "https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025"
 source_label: "Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025, Tables 1A to 6A, 18 December 2026"
 summary: "Sexual offence conviction occasions recorded under a foreign nationality rose 70% from 2020 to 2022 to 2023 to 2025. The non-UK population grew too: per head, the rise is 22% to 57%, against 44% to 54% for occasions recorded as United Kingdom."

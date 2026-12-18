@@ -6,6 +6,7 @@ content_type: news
 stat_value: "13.2%"
 stat_label: "of 2025 conviction occasions in England and Wales with a recorded nationality were recorded under a foreign nationality (range 12.9% to 15.2%)"
 verdict: info
+draft: true
 source_url: "https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025"
 source_label: "Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025, Tables 1A to 6A, 18 December 2026"
 summary: "The Ministry of Justice has published Police National Computer conviction occasions by recorded nationality for 2020 to 2025. In 2025, 13.2% of occasions with a recorded nationality were recorded under a foreign one. Set against an age and sex benchmark, the seven offence groups together sit below what the population predicts on the main model."

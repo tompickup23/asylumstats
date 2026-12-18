@@ -13,6 +13,7 @@ import { FINDING_VIDEOS, videoObjectNode } from "../../lib/finding-videos";
 import { SITE_URL } from "../../lib/site-identity";
 import { newsHeadline } from "../../lib/news";
 import { isDraft } from "../../lib/research-sections";
+import { CONVICTIONS_FINDINGS } from "../../lib/convictions-section";
 
 export async function getStaticPaths() {
   const findings = await getCollection("findings");
@@ -36,14 +37,18 @@ const isNews = finding.data.content_type === "news" && !isDraft(finding.data);
 
 // Get related findings (same category). The illegal working pages relate only to one
 // another: their counts say nothing about asylum seekers, so asylum findings are not set
-// under them, nor they under asylum findings.
+// under them, nor they under asylum findings. The convictions by nationality pages are kept
+// apart in the same way: the data hold no immigration status (scope label justice_context).
 const allFindings = await getCollection("findings");
 const isIllegalWorking = (id: string) => id.startsWith("illegal-working-");
+const convictionSlugs = new Set<string>(CONVICTIONS_FINDINGS.map((f) => f.slug));
+const isConvictions = (id: string) => convictionSlugs.has(id.replace(/\.md$/, ""));
 const relatedFindings = allFindings
   .filter(
     (f) =>
       f.data.category === finding.data.category &&
       isIllegalWorking(f.id) === isIllegalWorking(finding.id) &&
+      isConvictions(f.id) === isConvictions(finding.id) &&
       f.id !== finding.id &&
       !f.data.superseded_by &&
       !f.data.draft

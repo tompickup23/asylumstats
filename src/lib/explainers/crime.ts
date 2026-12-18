@@ -22,7 +22,17 @@ import {
   withRange
 } from "../convictions-figures";
 import { CONVICTIONS_FINDINGS, CONVICTIONS_HUB_PATH, CONVICTIONS_TABLE_PATH } from "../convictions-section";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Explainer, ExplainerSource } from "./types";
+
+/**
+ * The section's findings are drafts until Tom publishes them, and an explainer may not link to a
+ * draft (ExplainerRelated refuses). So each explainer lists a finding only once its frontmatter no
+ * longer says `draft: true`, and the links appear on the build after the flag comes off.
+ */
+const published = (...slugs: string[]) =>
+  slugs.filter((slug) => !/^draft:\s*true\s*$/m.test(readFileSync(join(process.cwd(), "src/content/findings", `${slug}.md`), "utf8")));
 
 /** Reads a figure for an answer: refuses one not reproduced twice. */
 const h = (key: string) => {
@@ -117,7 +127,7 @@ function shareOfConvictions(): Explainer {
         answer: `Because more of those conviction occasions have no recorded nationality. The 2025 sexual offences share is ${hr("share.sexual.2025")}, and the high end assumes every Unknown was foreign.`
       }
     ],
-    relatedFindings: [CONVICTIONS_FINDINGS[0].slug, CONVICTIONS_FINDINGS[1].slug],
+    relatedFindings: published(CONVICTIONS_FINDINGS[0].slug, CONVICTIONS_FINDINGS[1].slug),
     relatedExplainers: ["are-foreign-nationals-convicted-more-than-their-numbers-predict", "why-nationality-crime-league-tables-are-unreliable"],
     relatedPages: SECTION_LINKS
   };
@@ -183,7 +193,7 @@ function againstBenchmark(): Explainer {
         answer: "No. The Police National Computer data hold no immigration status, so no figure here says anything about any immigration route."
       }
     ],
-    relatedFindings: [CONVICTIONS_FINDINGS[1].slug, CONVICTIONS_FINDINGS[2].slug],
+    relatedFindings: published(CONVICTIONS_FINDINGS[1].slug, CONVICTIONS_FINDINGS[2].slug),
     relatedExplainers: ["share-of-convictions-recorded-under-a-foreign-nationality", "why-nationality-crime-league-tables-are-unreliable"],
     relatedPages: SECTION_LINKS
   };
@@ -226,7 +236,7 @@ function leagueTables(): Explainer {
         answer: "Because conviction rates differ sharply by age and sex, and the population from each country has its own age and sex profile. A crude rate compares a group of young men with a whole population. The age and sex benchmark corrects for that."
       }
     ],
-    relatedFindings: [CONVICTIONS_FINDINGS[3].slug, CONVICTIONS_FINDINGS[0].slug],
+    relatedFindings: published(CONVICTIONS_FINDINGS[3].slug, CONVICTIONS_FINDINGS[0].slug),
     relatedExplainers: ["share-of-convictions-recorded-under-a-foreign-nationality", "are-foreign-nationals-convicted-more-than-their-numbers-predict"],
     relatedPages: SECTION_LINKS
   };
