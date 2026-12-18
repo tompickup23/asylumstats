@@ -72,12 +72,31 @@ export interface LeagueCard {
     height: number;
     title: string;
     alt: string;
+    /** The measure drawn (0.9.2). */
+    key: string;
+    /**
+     * How many places the image draws (0.9.2): a first n can draw fewer than n when ties or a long
+     * title leave no room, so a label names what is drawn, never what was asked for.
+     */
+    places: number;
+    /** Text the head had no room for, cut at a sentence end (0.9.2). Empty when every line is whole. */
+    dropped: string[];
 }
 /**
  * A source line in as few lines as fit, never breaking a date ("27 September 2026") or a table
  * number, and balanced so two lines are of a length rather than one long and one stub.
  */
 export declare function wrapSource(s: string, maxW: number, size: number): string[];
+/**
+ * A head line fitted to two lines (0.9.2): a strong line shrinks to the floor first; past that the
+ * line is cut after its last whole sentence that fits, never inside one, and what is left out is
+ * returned so the build can say so. A first sentence too long for two lines may take a third.
+ */
+export declare function fitLine(s: string, w: number, size: number, floor: number, weight: number): {
+    lines: string[];
+    size: number;
+    dropped: string;
+};
 export declare function leagueCard(data: LeagueTableData, rq: CardRequest): LeagueCard;
 /** Every way an image breaks the grammar, the type floors or contrast, as sentences. Empty when sound. */
 export declare function leagueCardErrors(card: LeagueCard, site: SiteKey): string[];

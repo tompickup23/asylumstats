@@ -38,3 +38,9 @@ export declare function movement(data: Pick<LeagueTableData, "columns" | "previo
 export declare function firstPlaces(data: Pick<LeagueTableData, "columns">, rows: LeagueRow[], key: string, n: number, dir?: "best" | "worst"): LeagueRow[];
 /** The checks a build runs. Throws with every problem. */
 export declare function assertLeague(data: LeagueTableData): void;
+/**
+ * What a build should hear about but need not stop for (0.9.2): a measure drawn as bars from
+ * zero whose figures sit so close together, far from zero, that every bar is about the same
+ * length. Such a measure wants `range: "league"` (docs/LEAGUE-TABLE.md section 4.15).
+ */
+export declare function leagueWarnings(data: LeagueTableData): string[];

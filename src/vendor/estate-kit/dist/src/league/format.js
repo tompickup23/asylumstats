@@ -96,3 +96,54 @@ export function longDate(iso) {
 export const slug = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 /** Search folding: accent, case and punctuation insensitive, "St." finds "St", "&" finds "and". */
 export const fold = (s) => slug(s).replace(/-/g, " ");
+/**
+ * A round step for a scale's ends: the nearest of 1, 2, 2.5 and 5 times a power of ten to
+ * `about`, and never finer than the places the measure prints to.
+ */
+export function roundStep(about, decimals = 0) {
+    const floor = 10 ** -decimals;
+    if (!(about > floor))
+        return floor;
+    const k = 10 ** Math.floor(Math.log10(about));
+    // The nearest round step, measured as a ratio: 25.04 gives 25, 36 gives 50, 14 gives 10.
+    const step = [1, 2, 2.5, 5, 10].map((m) => m * k).reduce((a, b) => (Math.abs(Math.log(b / about)) < Math.abs(Math.log(a / about)) ? b : a));
+    return Math.max(step, floor);
+}
+/**
+ * The scale a measure's dots sit on, or undefined for a bar from zero (section 4.15). A declared
+ * `{ from, to }` is used as given. `"league"` takes the lowest and highest figure in `rows`,
+ * which every caller passes as the whole league, so each scope page of it shares the scale:
+ * the ends are rounded outward to a round step of about a twentieth of the spread.
+ */
+export function rangeOf(col, rows) {
+    if (!col.range)
+        return undefined;
+    if (col.range !== "league")
+        return col.range;
+    const vs = rows.map((r) => num(r.cells[col.key])).filter((v) => v !== null);
+    if (!vs.length)
+        return undefined;
+    const lo = Math.min(...vs), hi = Math.max(...vs);
+    const step = roundStep((hi - lo) / 20, col.decimals ?? 0);
+    const dp = Math.max(0, -Math.floor(Math.log10(step) + 1e-9) + (String(step).includes(".5") ? 1 : 0));
+    const at = (v) => Number(v.toFixed(Math.min(dp, 10)));
+    const from = at(Math.floor(lo / step + 1e-9) * step);
+    let to = at(Math.ceil(hi / step - 1e-9) * step);
+    if (to <= from)
+        to = at(from + step);
+    return { from, to };
+}
+/** The league with every `range: "league"` worked out from its whole rows: the same scale on each scope page. */
+export function withRanges(data) {
+    if (!data.columns.some((c) => c.range === "league"))
+        return data;
+    return { ...data, columns: data.columns.map((c) => (c.range === "league" ? { ...c, range: rangeOf(c, data.rows) } : c)) };
+}
+/** A scale's end as labelled: the column's unit where it is a sign ("£2,250", "40%"), the places it needs. */
+export function scaleEnd(col, v) {
+    const s = Math.abs(v).toLocaleString("en-GB", { maximumFractionDigits: 3 });
+    const sign = v < 0 ? MINUS : "";
+    if (col.unit === "£")
+        return `${sign}£${s}`;
+    return col.unit === "%" ? `${sign}${s}%` : `${sign}${s}`;
+}

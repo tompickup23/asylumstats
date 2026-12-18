@@ -47,6 +47,11 @@ export interface LeaguePage {
     /** Images a rule asked for that the data cannot fill: every row tied, nothing ranked. */
     skipped: SkippedImage[];
     links: ScopeLink[];
+    /**
+     * What the build should hear (0.9.2): text an image had to leave out of its description, and
+     * measures whose bars from zero would all look alike. leaguePages also prints each once.
+     */
+    warnings: string[];
 }
 export interface LeaguePagesOptions {
     images?: LeagueImageRule[];
@@ -56,8 +61,24 @@ export interface LeaguePagesOptions {
     linkKinds?: Scope["kind"][];
     /** Build only scopes whose id is one of these or starts with one (the tabs still list every scope). */
     only?: string[];
+    /** Keep the warnings on each page's `warnings` and print nothing. */
+    quiet?: boolean;
 }
 /** Every page of a league: one per declared scope. */
 export declare function leaguePages(data: LeagueTableData, decls: ScopeDecl[], o?: LeaguePagesOptions): LeaguePage[];
 /** The table HTML for one page, with its scope tabs and image links filled in. */
 export declare function leaguePageHtml(data: LeagueTableData, page: LeaguePage, o?: Omit<LeagueHtmlOptions, "scope" | "scopeLinks" | "images">): string;
+/**
+ * What an image shows, in words, from its template, the places it draws and the league's own
+ * noun (0.9.2): "First 9 councils", "This council and those either side", "This council's figure".
+ */
+export declare function imageWords(data: Pick<LeagueTableData, "unit">, card: Pick<LeagueCard, "template" | "places">): string;
+/**
+ * The links to a page's images, each labelled by what it shows and its format, unique within the
+ * list (0.9.2): two images of one template and format on different measures add the measure, and
+ * any still alike are numbered.
+ */
+export declare function imageLinks(data: LeagueTableData, images: LeagueImage[]): {
+    label: string;
+    href: string;
+}[];

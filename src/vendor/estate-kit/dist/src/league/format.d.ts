@@ -39,3 +39,29 @@ export declare function longDate(iso: string): string;
 export declare const slug: (s: string) => string;
 /** Search folding: accent, case and punctuation insensitive, "St." finds "St", "&" finds "and". */
 export declare const fold: (s: string) => string;
+/**
+ * A round step for a scale's ends: the nearest of 1, 2, 2.5 and 5 times a power of ten to
+ * `about`, and never finer than the places the measure prints to.
+ */
+export declare function roundStep(about: number, decimals?: number): number;
+/**
+ * The scale a measure's dots sit on, or undefined for a bar from zero (section 4.15). A declared
+ * `{ from, to }` is used as given. `"league"` takes the lowest and highest figure in `rows`,
+ * which every caller passes as the whole league, so each scope page of it shares the scale:
+ * the ends are rounded outward to a round step of about a twentieth of the spread.
+ */
+export declare function rangeOf(col: LeagueColumn, rows: {
+    cells: Record<string, Cell>;
+}[]): {
+    from: number;
+    to: number;
+} | undefined;
+/** The league with every `range: "league"` worked out from its whole rows: the same scale on each scope page. */
+export declare function withRanges<D extends {
+    columns: LeagueColumn[];
+    rows: {
+        cells: Record<string, Cell>;
+    }[];
+}>(data: D): D;
+/** A scale's end as labelled: the column's unit where it is a sign ("£2,250", "40%"), the places it needs. */
+export declare function scaleEnd(col: LeagueColumn, v: number): string;
