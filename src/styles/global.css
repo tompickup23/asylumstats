@@ -4079,7 +4079,9 @@ button.region-map-shortlist-link {
 
 /* The site's bare table rules stop at the Estate Kit league table (.ek-lt-table), which styles
    itself: before this, uppercase headings and a stray line under the last row leaked into it.
-   :where() keeps each selector's weight as it was. */
+   :where() keeps each selector's weight as it was. Kit 0.9.2 resets text-transform itself, but
+   without this scoping "tbody th[scope=row]" still sets council names at 0.92rem not 1rem, and
+   "tr:last-child td" still takes the line from the last row's cells (checked 18 Dec 2026). */
 table:where(:not(.ek-lt-table)) {
   width: 100%;
   border-collapse: collapse;
