@@ -67,5 +67,19 @@ for (const width of [375, 1440]) {
         [...tr.children].filter((c) => getComputedStyle(c).display !== "none").map((c) => getComputedStyle(c).borderBottomWidth));
       expect(new Set(last).size, `last row borders ${last.join(", ")}`).toBe(1);
     });
+
+    test("the limits sit beside the opening on a wide screen and under it on a phone", async ({ page }) => {
+      await page.route(/cloudflareinsights\.com/, (route) => route.abort());
+      await page.goto(TABLE);
+      const box = async (sel: string) => (await page.locator(sel).first().boundingBox())!;
+      const answer = await box(".league-answer");
+      const limits = await box(".league-limits");
+      if (width >= 1100) {
+        expect(limits.x, "limits to the right of the answer").toBeGreaterThanOrEqual(answer.x + answer.width);
+        expect(limits.y, "limits start beside the opening").toBeLessThan(answer.y);
+      } else {
+        expect(limits.y, "limits under the answer").toBeGreaterThan(answer.y + answer.height);
+      }
+    });
   });
 }

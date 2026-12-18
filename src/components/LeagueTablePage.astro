@@ -31,15 +31,19 @@ const related = table.related.map((slug) => getLeagueTable(slug)).filter((t) => 
 >
   <Breadcrumbs items={crumbs} />
   <article class="league shell">
-    <p class="league-kicker">League table</p>
-    <h1 class="league-title">{table.title}</h1>
-    <p class="league-answer">{table.answer}</p>
-    {table.limits && (
-      <section class="league-limits" aria-labelledby="league-limits-title">
-        <h2 id="league-limits-title">What this table is not</h2>
-        <ul>{table.limits.map((limit) => <li>{limit}</li>)}</ul>
-      </section>
-    )}
+    <div class:list={["league-open", { "league-open-limits": table.limits }]}>
+      <div class="league-lead">
+        <p class="league-kicker">League table</p>
+        <h1 class="league-title">{table.title}</h1>
+        <p class="league-answer">{table.answer}</p>
+      </div>
+      {table.limits && (
+        <section class="league-limits" aria-labelledby="league-limits-title">
+          <h2 id="league-limits-title">What this table is not</h2>
+          <ul>{table.limits.map((limit) => <li>{limit}</li>)}</ul>
+        </section>
+      )}
+    </div>
 
     <slot />
 
@@ -91,6 +95,20 @@ const related = table.related.map((slug) => getLeagueTable(slug)).filter((t) => 
     padding: 0.9rem 1.1rem;
     border-left: 3px solid var(--accent);
     background: var(--accent-wash);
+  }
+  /* On a wide screen the limits sit beside the opening rather than under it, so the opening
+     fills the page's width and the table starts about 330px higher at 1440px. */
+  @media (min-width: 1100px) {
+    .league-open-limits {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 28rem);
+      column-gap: 3rem;
+      align-items: start;
+    }
+    .league-open-limits .league-limits {
+      margin-top: 0;
+      max-width: none;
+    }
   }
   .league-limits h2 {
     font-family: var(--font-display);
