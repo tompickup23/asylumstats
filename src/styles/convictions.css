@@ -264,3 +264,8 @@
   margin: 0 0.75rem 0 0;
   font-size: 1.25rem;
 }
+
+/* Row labels such as "Sexual assault on a female (code 20A.2), 2020 to 2025" need room to read. */
+.cv-table th[scope="row"] {
+  min-width: 11rem;
+}
