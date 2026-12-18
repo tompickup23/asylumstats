@@ -115,6 +115,7 @@ Data refresh: `.github/workflows/refresh-data.yml` (Monday 08:00, Thursday 12:00
 
 1. **Scope discipline is law**: Only `route_specific` and `local_route_relevant` content on public pages. Generic council spending stays as `context_only` background infrastructure.
    `enforcement_context` (labels in `src/lib/scope-labels.ts`) is allowed for the illegal working section only: Home Office named penalty lists, by council. **Worker status rule:** the lists do not publish the workers' immigration status, so no sentence may link those counts to asylum seekers, and every count is "penalties on the Home Office's named lists" (an employer penalised more than once is counted each time), never "penalties issued" and never a number of employers.
+   `justice_context` (same file) is allowed for the convictions by nationality section only: Ministry of Justice conviction occasions on the Police National Computer by recorded nationality. **Status rule:** the data hold no immigration status, so no sentence may link a count or ratio there to asylum seekers or any immigration status, and every count is "conviction occasions", never people (see "Convictions by nationality section").
 2. **Source provenance on every claim**: Every KPI, chart, and data point must have a `sourceUrl` linking to the original official publication.
 3. **Do NOT reference AI DOGE or ECA CRM**: These are internal research tools. All published content must be self-standing. Tests enforce this.
 4. **Do NOT publish Lancashire council spending as asylum data**: The LCC layer is context infrastructure only.
@@ -266,6 +267,53 @@ no list has no point, and the notes beside the chart name it.
   card, never carries the publisher's name: its author and publisher are the site.
   The name lives in `src/lib/publisher.ts` with the declared interest, and only the
   footer and `/about/` read it (`tests/anonymity.test.ts` allowlists that one file).
+
+## Convictions by nationality section (added 18 Dec 2026)
+
+Hub `/convictions-by-nationality/`, table `/tables/convictions-by-nationality/`, four findings (slugs in
+`src/lib/convictions-section.ts`, `draft: true` until Tom publishes them), three explainers
+(`src/lib/explainers/crime.ts`), a `/methodology/` block. Scope label `justice_context` (Critical Rule 1). Tom
+set the house rule against nationality and crime aside for this section on 18 December 2026, on condition
+that it stays academically defensible; the rules below are that condition.
+
+**Data.** `src/data/live/convictions-nationality.json` (committed) from `npm run ingest:convictions`: the
+Ministry of Justice workbook plus two analysis files in `data/canonical/moj_pnc_nationality/` (checksums in
+SOURCE.md), `convictions-nationality-export.json` for counts, shares, benchmarks, trends and faults, and
+`nationality_public.json` for nationality results. The transform refuses to write if a recomputed count or
+share disagrees, and prints the stress and symmetry moves and the count by state. Ad hoc release, so not in
+the refresh job. Figure record `src/lib/convictions-figures.ts`: `headline()` lets only figures reproduced
+twice lead. Cards: `node scripts/build/convictions-cards.mjs <folder>`.
+
+**Wiring.** `src/data/site-frame.json` (menu), `src/lib/site.ts`, `src/lib/site-search.ts`,
+`src/pages/llms.txt.ts`, the sitemap, and a row in `src/data/live/source-scope.json`. A finding appears on the
+hub or any listing only once its draft flag is off. `tests/convictions-wiring.test.ts` holds this.
+
+**Copy rules** (`tests/convictions.test.ts`, over the section's files, the card script and the built pages).
+Counts are "conviction occasions", never people, offenders or crimes; "recorded under a foreign nationality",
+never migrants or foreigners; a "ratio to the age and sex benchmark", never a crime rate. Nothing sets asylum
+or any immigration status beside a count or ratio. Nationalities alphabetical, never ranked or sortable.
+Benchmarks and trends lead with the six groups without violence; trends pool 2020 to 2022 against 2023 to
+2025, each raw change beside the change per head. The 2025 seven-group share is always "in the seven
+published offence groups" (Table 6A), in titles, questions and cards too.
+
+**Nationality results.** Six states (`VERDICT_LABEL`): above; above on the country of birth measure only;
+below; below on the country of birth measure only; depends on the population measure; not distinguishable.
+A passport measure counts only where its Census 2021 count is at least 35 per cent of the birth count; an
+unusable one enters no range, and only its side of 1 is kept, in words. The stress step: a range that
+sensitivities (iii) and (iv) take across 1 is not distinguishable, shown widened and marked calculated once.
+The symmetry step: above or below with no usable passport measure is "on the country of birth measure only".
+Birth measure wording is `BIRTH_MEASURE_NOTE` (both directions; never "can only understate"); range wording
+is `RANGE_DESCRIPTION`. Every above carries "for usual residents; not tested against people not usually
+resident". Counts by state are computed (`gridSummary()`), never typed.
+
+**The Commissioner's decision** of 22 June 2026 found section 40(2) applied only to numbers below five; the
+Commissioner's page lists it as under appeal (FT/EA/2026/0269). Never call the appeal settled or the decision an order, or
+say the release answers it.
+
+**Not published.** The ethnicity strand; nationality results for single offence codes, except 20A.2 and 19C
+in the full table only; any police computer violence figure after 2022, or total, benchmark or trend
+including it, outside the faults block. 20A.2 is always "above the age and sex benchmark on every basis
+tested for usual residents; not tested against people not usually resident", beside the break-even shares.
 
 ## Cross-repo integration
 

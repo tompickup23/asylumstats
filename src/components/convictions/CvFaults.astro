@@ -1,0 +1,104 @@
+---
+/**
+ * Faults in the release. The police computer violence count after 2022 appears here and nowhere
+ * else in the section: it breaks against the courts data, and the break is itself the finding.
+ * Every figure is read from the figure record; † marks one calculated once.
+ */
+import "../../styles/convictions.css";
+import ZeroBar from "../../vendor/estate-kit/src/components/ZeroBar.astro";
+import { BOTH_BASES, ICO, MISPLACED_ROW, faultFigure, fig, kitFigures, range, show } from "../../lib/convictions-figures";
+
+["bench.all7.2020-2025", "benchAll.all7.2020-2025"].forEach(faultFigure);
+
+const set = kitFigures();
+const years = set.series("series.violence.pnc").points.map((p) => p.label);
+const mark = (key: string) => (fig(key).checked === "single_run" ? " †" : "");
+const thirdParty = ICO.facts.filter((f) => f.confirmed_on_ico_page === false);
+const yearsAsked = thirdParty.find((f) => f.item === "years requested")?.text;
+---
+<div class="cv-kit">
+  <h3 id="cv-fault-violence">1. The violence count breaks in 2023</h3>
+  <p>
+    From 2023 the police computer count of conviction occasions for violence against the person falls while the courts count of
+    defendants convicted of the same group rises. Neither source explains it. Until the Ministry does, the police computer violence figures
+    for 2023 to 2025 cannot be used for a trend, and nor can any total that includes them. Sexual offences show no such break.
+  </p>
+  <p>
+    The total for all seven published groups carries this break. Its ratio to the age and sex benchmark, 2020 to 2025, is
+    {" "}{range("bench.all7.2020-2025")} on the main model and {range("benchAll.all7.2020-2025")} across every sensitivity, on the {BOTH_BASES},
+    and it includes the police computer violence count for 2023 to 2025. That is why every other benchmark and trend in this section leads
+    with the six groups without violence.
+  </p>
+  <div class="cv-pair">
+    <div data-fact>
+      <ZeroBar set={set} figure="series.violence.pnc" title="Violence against the person: police computer conviction occasions" site="asylumstats" titlePlacement="html" sourcePlacement="html" id="cv-violence-pnc" />
+    </div>
+    <div data-fact>
+      <ZeroBar set={set} figure="series.violence.courts" title="Violence against the person: defendants convicted in the courts data" site="asylumstats" titlePlacement="html" sourcePlacement="html" id="cv-violence-courts" />
+    </div>
+  </div>
+  <div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label="Police computer against courts, by year">
+    <table>
+      <caption>Two different counts side by side: conviction occasions on the police computer and defendants convicted in the courts data. The last two columns are a coverage check, not a rate.</caption>
+      <thead>
+        <tr><th scope="col">Year</th><th scope="col" class="num">Police computer, violence</th><th scope="col" class="num">Courts, violence</th><th scope="col" class="num">Coverage, violence</th><th scope="col" class="num">Coverage, sexual offences</th></tr>
+      </thead>
+      <tbody>
+        {years.map((y) => (
+          <tr>
+            <th scope="row">{y}</th>
+            <td class="num">{show(`fault.violence.pnc.${y}`)}</td>
+            <td class="num">{show(`fault.violence.courts.${y}`)}</td>
+            <td class="num">{show(`fault.violence.coverage.${y}`)}</td>
+            <td class="num">{show(`fault.sexual.coverage.${y}`)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="cv-fault-unknown">2. Unknown nationality is far higher in sexual offence convictions</h3>
+  <p>
+    The share of conviction occasions with nationality recorded as Unknown is higher for sexual offences than for all groups together in
+    every year. That matters because the high reading of any sexual offence share counts every Unknown as foreign, and the Ministry says
+    Unknown may include both UK and foreign nationals.
+  </p>
+  <div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label="Unknown nationality by year">
+    <table>
+      <caption>Unknown nationality as a share of conviction occasions. Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025, Tables 1A to 6A, published 18 December 2026. Derived.</caption>
+      <thead><tr><th scope="col">Year</th><th scope="col" class="num">All seven groups</th><th scope="col" class="num">Sexual offences</th></tr></thead>
+      <tbody>
+        {years.map((y) => (
+          <tr><th scope="row">{y}</th><td class="num">{show(`fault.unknown.all7.${y}`)}</td><td class="num">{show(`fault.unknown.sexual.${y}`)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="cv-fault-suppression">3. A suppressed cell is not always 1 to 9</h3>
+  <p>
+    The information sheet says every count below {show("release.threshold")} is suppressed, with secondary suppression. Of
+    {" "}{show("fault.cells.total")} cells in the workbook, {show("fault.cells.suppressed")} are suppressed. The published totals prove that
+    {" "}{show("fault.cells.forcedZero")} suppressed cells are zero and {show("fault.cells.forcedTenPlus")}{mark("fault.cells.forcedTenPlus")} hold
+    10 or more, so a suppressed cell cannot simply be read as 1 to 9.
+  </p>
+
+  <h3 id="cv-fault-threshold">4. The Commissioner's decision and the release</h3>
+  <p>
+    The Information Commissioner's decision of {ICO.date} ({ICO.reference}) found that section 40(2), the personal information exemption,
+    applied only to numbers below {show("ico.threshold")}, and that the Ministry of Justice had not shown the cost limit was engaged. The
+    Commissioner's page lists that decision as under appeal ({ICO.tribunal}); whether the appeal is still live is not established. The
+    release suppresses every count below {show("release.threshold")}. The release and its information sheet do not mention the request, the
+    decision or the appeal.
+    {yearsAsked && <> A copy of the notice published by a third party, not checked against the Commissioner's own document, gives the years requested as {yearsAsked}; the release covers 2020 to 2025.</>}
+  </p>
+
+  <h3 id="cv-fault-row">5. A row in the wrong table</h3>
+  <p>
+    In the 2023 sexual offences detail table (Table 4C) the row for {MISPLACED_ROW} has {show("fault.row4C.filled")}† filled cells and
+    {" "}{show("fault.row4C.blank")}† blank ones. Table 4G, drug offences, has {show("fault.row4C.columns4G")}† columns that year, and the
+    same row is missing from it. The filled cells look like the drug offences row placed in the wrong table. That is an inference from the
+    layout; the workbook does not say so.
+  </p>
+  <p class="tiny">† calculated once, not independently reproduced. Sources: Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025 and its information sheet, published 18 December 2026; Criminal Justice Statistics Quarterly: December 2025, Outcomes by Offence data; Information Commissioner's Office, decision notice {ICO.reference}, summary page.</p>
+</div>

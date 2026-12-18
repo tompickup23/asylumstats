@@ -1,0 +1,78 @@
+---
+/**
+ * The benchmark result by offence: the foreign recorded share against the share the non-UK
+ * population's age and sex alone would give, as a ratio range on both population bases. Grouped
+ * by result, never ordered by size, after the six groups without violence, which lead (the section's
+ * headline benchmark). Pooled 2020 to 2025; violence 2020 to 2022 only, because the police computer
+ * series breaks in 2023.
+ */
+import "../../styles/convictions.css";
+import { benchmarkReading, fig, range, withRange, CHECKED_LABEL } from "../../lib/convictions-figures";
+import { offenceName } from "../../lib/convictions-data";
+
+/** The all-seven total carries the violence break, so its benchmark sits in the faults block only. */
+const ROWS = ["six", "sexual", "20A.2", "19C", "robbery", "theft", "cda", "drugs", "weapons", "violence"];
+const periodOf = (k: string) => (k === "violence" ? "2020-2022" : "2020-2025");
+
+function result(k: string): { group: "above" | "below" | "mixed" | "nd"; text: string } {
+  const r = benchmarkReading(k, periodOf(k));
+  if (r.main === "above 1" && r.all === "above 1") return { group: "above", text: "Above on every population basis tested for usual residents; not tested against people not usually resident" };
+  if (r.main === "below 1" && r.all === "below 1") return { group: "below", text: "Below on every construction tested" };
+  if (r.main === "below 1") return { group: "mixed", text: "Below on the main population model; not distinguishable across every sensitivity, which includes Census 2021 populations held fixed" };
+  if (r.main === "above 1") return { group: "mixed", text: "Above on the main population model; not distinguishable in the sensitivities" };
+  return { group: "nd", text: "Not distinguishable from the benchmark" };
+}
+/** The six groups without violence lead the table; every other row sits under its result. */
+const LEAD = "six";
+const GROUPS = [
+  { id: "lead", title: "Six offence groups without violence against the person" },
+  { id: "above", title: "Above the benchmark" },
+  { id: "below", title: "Below the benchmark" },
+  { id: "mixed", title: "Below on the main model only" },
+  { id: "nd", title: "Not distinguishable from the benchmark" }
+] as const;
+const rows = ROWS.map((k) => ({ k, p: periodOf(k), ...result(k) }));
+const inGroup = (g: string) => rows.filter((r) => (g === "lead" ? r.k === LEAD : r.k !== LEAD && r.group === g));
+const mark = (key: string) => (fig(key).checked === "single_run" ? " †" : "");
+---
+<div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label="Benchmark results by offence, scrolls sideways on narrow screens">
+  <table>
+    <caption>
+      Ratio to the age and sex benchmark: the foreign recorded share of conviction occasions divided by the share the population born outside
+      the UK, or holding no UK passport, would have if each age and sex band had the whole population's conviction rate in the courts data.
+      Ranges cover both population bases, the low, recorded and high shares and the population bounds. † calculated once, not independently
+      reproduced. Sources: Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025 (Tables 1A to 6A, 1C to 6C), published 18
+      December 2026; Criminal Justice Statistics Quarterly: December 2025; ONS mid-year estimates and Census 2021. Derived.
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Offence</th>
+        <th scope="col" class="num">Foreign recorded share</th>
+        <th scope="col" class="num">Share age and sex would give (passport; birth)</th>
+        <th scope="col" class="num">Ratio, main model</th>
+        <th scope="col" class="num">Ratio, every sensitivity</th>
+        <th scope="col">Result</th>
+      </tr>
+    </thead>
+    {GROUPS.filter((g) => inGroup(g.id).length).map((g) => (
+      <tbody>
+        <tr class="group"><th scope="rowgroup" colspan="6">{g.title}</th></tr>
+        {inGroup(g.id).map((r) => (
+          <tr>
+            <th scope="row">{offenceName(r.k)}{r.k === "violence" ? ", 2020 to 2022 only" : ", 2020 to 2025"}</th>
+            <td class="num">{withRange(`share.${r.k}.${r.p}`)}</td>
+            <td class="num">{withRange(`expected.${r.k}.${r.p}.passport`)}; {withRange(`expected.${r.k}.${r.p}.birth`)}</td>
+            <td class="num">{range(`bench.${r.k}.${r.p}`)}{mark(`bench.${r.k}.${r.p}`)}</td>
+            <td class="num">{range(`benchAll.${r.k}.${r.p}`)}{mark(`benchAll.${r.k}.${r.p}`)}</td>
+            <td>{r.text}</td>
+          </tr>
+        ))}
+      </tbody>
+    ))}
+  </table>
+</div>
+<p class="tiny">
+  A ratio above 1 means more foreign recorded conviction occasions than age and sex alone would give; below 1, fewer. It is a ratio of
+  recorded conviction occasions to a benchmark, not a measure of offending. The total for all seven groups is left out here because it includes the
+  police computer violence count, which breaks from 2023; the faults block gives it. {CHECKED_LABEL.reproduced_twice} unless marked †.
+</p>

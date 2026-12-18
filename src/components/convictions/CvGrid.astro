@@ -1,0 +1,68 @@
+---
+/**
+ * The nationality by offence group grid: one row per recorded nationality with at least three of the
+ * seven offence groups over the threshold, in alphabetical order, which is not a ranking. Each cell is
+ * the public state and the range shown: the usable bases only, never an unusable passport basis. Single
+ * codes (20A.2, 19C) are in the full table alone. The counts in the summary are computed here from the
+ * mart, never typed.
+ */
+import "../../styles/convictions.css";
+import { BIRTH_MEASURE_NOTE, GRID_OFFENCES, RANGE_DESCRIPTION, VERDICT_LABEL, VERDICT_ORDER, excludedPairs, gridSummary, ratioRange } from "../../lib/convictions-figures";
+import { offenceShort } from "../../lib/convictions-data";
+
+const { rows, cells, total, byState, calculatedOnce } = gridSummary();
+/** A blank cell means fewer than 50 occasions only while no pair without a usable measure sits in a grid row. */
+const noMeasureInGrid = excludedPairs().filter((e) => rows.includes(e.nationality) && (GRID_OFFENCES as readonly string[]).includes(e.offenceKey));
+const blankMeaning = noMeasureInGrid.length === 0 ? "A blank cell had fewer than 50 conviction occasions." : "A blank cell had fewer than 50 conviction occasions or no usable population measure.";
+const cell = (name: string, k: string) => cells.find((n) => n.nationality === name && n.offenceKey === k);
+---
+<p class="cv-grid-summary">
+  {byState.above} of {total} results are above the age and sex benchmark on every test, including the strictest, on both population measures,
+  for usual residents; not tested against people not usually resident. {byState["above on the country of birth measure only"]} more are above on
+  the country of birth measure only. {byState.below} are below on both measures, {byState["below on the country of birth measure only"]} below on the
+  country of birth measure only, {byState["depends on the population measure"]} depend on the measure, and {byState["not distinguishable"]} are not
+  distinguishable from the benchmark.
+</p>
+<ul class="cv-legend" aria-label="Key">
+  {VERDICT_ORDER.map((v) => <li><span class="cv-swatch" data-v={v} aria-hidden="true"></span>{VERDICT_LABEL[v]}</li>)}
+  <li><span class="cv-swatch" data-v="not distinguishable" data-checked="single_run" aria-hidden="true"></span>Dotted edge: calculated once</li>
+</ul>
+<div class="article-table-scroll cv-table cv-grid" role="region" tabindex="0" aria-label="Nationality by offence group results, scrolls in both directions">
+  <table>
+    <caption>
+      Each cell: the result against the age and sex benchmark, pooled 2020 to 2025 (violence 2020 to 2022 only), and the range shown, the
+      {RANGE_DESCRIPTION}. A result is above or below only if it holds on every test, including the strictest. {BIRTH_MEASURE_NOTE} {calculatedOnce} of {total} cells were moved to not distinguishable by that strictest test; their
+      wider range was calculated once and is drawn with a dotted edge. Every other range was reproduced by two independent calculations.
+      {" "}{blankMeaning} Alphabetical; not a ranking. Source: Asylum Stats analysis of Ministry of Justice,
+      PNC conviction data by Nationality Adhoc 2020-2025, published 18 December 2026, with courts data and ONS population figures. Derived.
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Recorded nationality</th>
+        {GRID_OFFENCES.map((k) => <th scope="col">{offenceShort(k)}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((name) => (
+        <tr>
+          <th scope="row">{name}</th>
+          {GRID_OFFENCES.map((k) => {
+            const n = cell(name, k);
+            return n ? (
+              <td>
+                <span class="cv-verdict" data-v={n.verdict} data-checked={n.checked}>{VERDICT_LABEL[n.verdict]}{n.checked === "single_run" ? " †" : ""}</span>
+                <span class="cv-range">{ratioRange(n.range.min, n.range.max)}</span>
+              </td>
+            ) : (
+              <td class="cv-empty"><span class="cv-sr">No result</span></td>
+            );
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="tiny">
+  † calculated once. "Above", on either measure, is for usual residents; not tested against people not usually resident. Depends with a range
+  below 1: the only usable measure is below 1; an unreliable passport measure points the other way.
+</p>

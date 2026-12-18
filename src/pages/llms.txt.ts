@@ -40,6 +40,8 @@ function buildLlmsTxt(): string {
     link("Cost by area", "/cost/", "each area's asylum support priced at published Home Office rates."),
     link("What the Home Office publishes", "/what-the-home-office-publishes/", "Home Office spending over £25,000 on asylum, set against the audited total."),
     link("Illegal working penalties", "/illegal-working/", "illegal working penalties the Home Office named, by council, beside penalties issued and collected, each with its source."),
+    link("Convictions by nationality", "/convictions-by-nationality/", "conviction occasions on the Police National Computer by recorded nationality, 2020 to 2025, from the Ministry of Justice release of 18 December 2026: shares with ranges, an age and sex benchmark and the faults in the release. Occasions, not people; the data hold no immigration status."),
+    link("Convictions by recorded nationality: the full table", "/tables/convictions-by-nationality/", "every recorded nationality, listed alphabetically, with its ratio to the age and sex benchmark on the usable population measures."),
     "",
     "## Questions answered",
     "",

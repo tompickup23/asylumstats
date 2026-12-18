@@ -4,6 +4,8 @@
  * layer. enforcement_context is allowed for the illegal working section only, and carries
  * the worker status rule with it: the Home Office lists do not publish the immigration
  * status of the workers, so nothing labelled with it may be tied to asylum seekers.
+ * justice_context is allowed for the convictions by nationality section only, and carries the
+ * same kind of status rule: the Police National Computer counts hold no immigration status.
  */
 export const SCOPE_LABELS = [
   {
@@ -21,6 +23,12 @@ export const SCOPE_LABELS = [
     label: "Enforcement context",
     description:
       "Home Office immigration enforcement records, published in the illegal working section only. The workers' immigration status is not published, so no figure here is tied to asylum seekers."
+  },
+  {
+    id: "justice_context",
+    label: "Justice context",
+    description:
+      "Ministry of Justice conviction counts by recorded nationality, published in the convictions by nationality section only. The data hold no immigration status, so no count or ratio here is tied to asylum seekers or to any immigration status."
   },
   {
     id: "context_only",

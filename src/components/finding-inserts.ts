@@ -13,6 +13,8 @@ import IwUnplaced from "./illegal-working/IwUnplaced.astro";
 import IwTopCouncils from "./illegal-working/IwTopCouncils.astro";
 import IwIssuedCollected from "./illegal-working/IwIssuedCollected.astro";
 import IwAuditedAccounts from "./illegal-working/IwAuditedAccounts.astro";
+import CvTrends from "./convictions/CvTrends.astro";
+import CvFaults from "./convictions/CvFaults.astro";
 
 export interface FindingInsert {
   anchor: string;
@@ -32,5 +34,7 @@ export const FINDING_INSERTS: Record<string, FindingInsert[]> = {
   "illegal-working-penalties-issued-and-collected": [
     { anchor: "iw-panels", component: IwIssuedCollected },
     { anchor: "iw-audited", component: IwAuditedAccounts }
-  ]
+  ],
+  "convictions-raw-rises-and-per-head": [{ anchor: "cv-trends", component: CvTrends }],
+  "convictions-release-withheld-and-wrong": [{ anchor: "cv-faults", component: CvFaults }]
 };

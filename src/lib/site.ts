@@ -114,6 +114,8 @@ const INDEXABLE_STATIC_PATHS = [
   "/cost/",
   "/what-the-home-office-publishes/",
   "/illegal-working/",
+  "/convictions-by-nationality/",
+  "/tables/convictions-by-nationality/",
   "/entities/",
   "/compare/",
   "/routes/",

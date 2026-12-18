@@ -1,0 +1,44 @@
+---
+/**
+ * Trends: 2023 to 2025 pooled against 2020 to 2022 pooled, the raw change in conviction occasions
+ * always beside the change per head of the matching population. No single years, and no violence:
+ * the police computer violence count breaks in 2023, so the all groups trend is left out too.
+ */
+import "../../styles/convictions.css";
+import { range, show, TREND_OFFENCES } from "../../lib/convictions-figures";
+import { offenceName } from "../../lib/convictions-data";
+---
+<div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label="Change between 2020 to 2022 and 2023 to 2025, scrolls sideways on narrow screens">
+  <table>
+    <caption>
+      Change from 2020 to 2022 pooled to 2023 to 2025 pooled. Raw: conviction occasions. Per head: occasions per person aged 10 and over in
+      the matching population (born outside the UK or holding no UK passport, for foreign recorded; everyone else, for United Kingdom), across
+      both population bases, the low, central and high population estimates and the Poisson interval. Sources: Ministry of Justice, PNC
+      conviction data by Nationality Adhoc 2020-2025, published 18 December 2026; ONS mid-year estimates and Census 2021. Derived.
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Offence</th>
+        <th scope="col" class="num">Foreign recorded, raw</th>
+        <th scope="col" class="num">Foreign recorded, per head</th>
+        <th scope="col" class="num">United Kingdom, raw</th>
+        <th scope="col" class="num">United Kingdom, per head</th>
+      </tr>
+    </thead>
+    <tbody>
+      {TREND_OFFENCES.map((k) => (
+        <tr>
+          <th scope="row">{offenceName(k)}</th>
+          <td class="num">{show(`trend.${k}.foreign.raw`)}</td>
+          <td class="num">{range(`trend.${k}.foreign.perHead`)}</td>
+          <td class="num">{show(`trend.${k}.uk.raw`)}</td>
+          <td class="num">{range(`trend.${k}.uk.perHead`)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="tiny">
+  The non-UK population grew faster than the rest after 2021, so part of any raw rise in foreign recorded occasions reflects a rise in the number
+  of people. The per head ranges rest on modelled populations: no official population by nationality exists after Census Day 2021.
+</p>
