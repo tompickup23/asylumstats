@@ -280,6 +280,14 @@ textarea {
   margin: 0 auto;
 }
 
+/* The kit header's content lines up with .shell on a wide screen: 1220px of content with 1rem
+   either side, the shell's own width and margin. The kit's default (76rem with up to 2rem of
+   padding) put the wordmark 35px inside the page's left edge at 1440px. */
+header.sh {
+  --sh-pad: 1rem;
+  --sh-max: calc(1220px + 2rem);
+}
+
 .site-search-shell {
   position: fixed;
   inset: 0;
@@ -4069,7 +4077,12 @@ button.region-map-shortlist-link {
   }
 }
 
-table {
+/* The site's bare table rules stop at the Estate Kit league table (.ek-lt-table), which styles
+   itself: before this, uppercase headings and a stray line under the last row leaked into it.
+   :where() keeps each selector's weight as it was. Kit 0.9.2 resets text-transform itself, but
+   without this scoping "tbody th[scope=row]" still sets council names at 0.92rem not 1rem, and
+   "tr:last-child td" still takes the line from the last row's cells (checked 18 Dec 2026). */
+table:where(:not(.ek-lt-table)) {
   width: 100%;
   border-collapse: collapse;
 }
@@ -4083,15 +4096,15 @@ caption {
   caption-side: top;
 }
 
-th,
-td {
+:where(table:not(.ek-lt-table)) th,
+:where(table:not(.ek-lt-table)) td {
   padding: 1rem;
   border-bottom: 1px solid var(--border);
   text-align: left;
   vertical-align: top;
 }
 
-th {
+:where(table:not(.ek-lt-table)) th {
   color: var(--text-muted);
   font-size: 0.78rem;
   font-weight: 600;
@@ -4100,7 +4113,7 @@ th {
   background: var(--bg-subtle);
 }
 
-tbody th[scope="row"] {
+:where(table:not(.ek-lt-table)) tbody th[scope="row"] {
   color: var(--text);
   font-size: 0.92rem;
   font-weight: 600;
@@ -4109,11 +4122,11 @@ tbody th[scope="row"] {
   background: transparent;
 }
 
-tbody tr:hover td {
+:where(table:not(.ek-lt-table)) tbody tr:hover td {
   background: var(--bg-subtle);
 }
 
-tr:last-child td {
+:where(table:not(.ek-lt-table)) tr:last-child td {
   border-bottom: 0;
 }
 
@@ -4650,8 +4663,8 @@ tr:last-child td {
     min-width: 0;
   }
 
-  th,
-  td {
+  :where(table:not(.ek-lt-table)) th,
+  :where(table:not(.ek-lt-table)) td {
     padding: 0.85rem 0.8rem;
   }
 

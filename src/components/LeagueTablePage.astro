@@ -1,0 +1,190 @@
+---
+/**
+ * The page around a league table: title, answer, limits, the table (the slot), notes and
+ * related tables. The table itself comes from the route. Since kit 0.9.1 the kit's league
+ * classes are ek-lt-*, so they no longer clash with the site's .lt; the illegal working table
+ * keeps its own route so the five site tables do not carry the kit's league CSS and script.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
+import LeagueTableNotes from "./LeagueTableNotes.astro";
+import { getLeagueTable, tablePath, type LeagueTable as Table } from "../lib/league-tables";
+import { leagueStructuredData } from "../lib/league-tables/page";
+import { buildAbsoluteUrl, breadcrumbListNode } from "../lib/site";
+
+interface Props {
+  table: Table;
+}
+
+const { table } = Astro.props;
+const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
+const crumbs = [{ label: "League tables", href: "/tables/" }, { label: table.title }];
+const related = table.related.map((slug) => getLeagueTable(slug)).filter((t) => t !== undefined);
+---
+
+<BaseLayout
+  title={table.seoTitle}
+  brandTitle={false}
+  description={table.seoDescription}
+  image={`/og/tables/${table.slug}.png`}
+  structuredData={[breadcrumbListNode(crumbs, pageUrl), ...leagueStructuredData(table)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <article class="league shell">
+    <div class:list={["league-open", { "league-open-limits": table.limits }]}>
+      <div class="league-lead">
+        <p class="league-kicker">League table</p>
+        <h1 class="league-title">{table.title}</h1>
+        <p class="league-answer">{table.answer}</p>
+      </div>
+      {table.limits && (
+        <details class="league-limits" data-league-limits>
+          <summary><h2 id="league-limits-title">What this table is not</h2></summary>
+          <ul>{table.limits.map((limit) => <li>{limit}</li>)}</ul>
+        </details>
+      )}
+    </div>
+
+    <slot />
+
+    <LeagueTableNotes table={table} canonicalUrl={pageUrl} />
+
+    <nav class="league-related" aria-labelledby="league-related-title">
+      <h2 id="league-related-title">Related tables</h2>
+      <ul>
+        {table.hub && <li><a href={table.hub.href}>{table.hub.label}</a>: {table.hub.text}</li>}
+        {related.map((other) => (
+          <li><a href={tablePath(other.slug)}>{other.title}</a>: {other.summary}</li>
+        ))}
+        <li><a href="/tables/">All league tables</a></li>
+        <li><a href="/places/">Look up any council</a></li>
+      </ul>
+    </nav>
+  </article>
+</BaseLayout>
+
+<script>
+  // From 1100px "What this table is not" sits open beside the opening; on a phone it starts
+  // closed. Script off, it is a closed <details> at every width that a reader can open.
+  const wide = window.matchMedia("(min-width: 1100px)");
+  const sync = () => {
+    for (const el of document.querySelectorAll<HTMLDetailsElement>("details[data-league-limits]")) {
+      el.open = wide.matches;
+      // Beside the opening the summary is a heading, not a control: out of the tab order.
+      el.querySelector("summary")?.setAttribute("tabindex", wide.matches ? "-1" : "0");
+    }
+  };
+  sync();
+  wide.addEventListener("change", sync);
+</script>
+
+<style>
+  .league {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+  }
+  .league-kicker {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 0 0.5rem;
+  }
+  .league-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 4.2vw, 2.3rem);
+    line-height: 1.15;
+    margin: 0;
+    max-width: 30ch;
+  }
+  .league-answer {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 68ch;
+    margin: 1rem 0 0;
+  }
+  .league-limits {
+    max-width: 68ch;
+    margin: 1.25rem 0 0;
+    padding: 0.9rem 1.1rem;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-wash);
+  }
+  /* On a wide screen the limits sit beside the opening rather than under it, so the opening
+     fills the page's width and the table starts about 330px higher at 1440px. */
+  @media (min-width: 1100px) {
+    .league-open-limits {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 28rem);
+      column-gap: 3rem;
+      align-items: start;
+    }
+    .league-open-limits .league-limits {
+      margin-top: 0;
+      max-width: none;
+    }
+  }
+  .league-limits h2 {
+    display: inline;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    margin: 0;
+  }
+  /* On a phone the limits are a closed <details>, so the table starts higher; a tap, or Enter,
+     opens them, with or without script. From 1100px they sit open beside the opening: the
+     page's script opens the element, and where ::details-content is supported the CSS shows the
+     list before any script runs, so nothing moves on load. */
+  .league-limits summary {
+    cursor: pointer;
+  }
+  .league-limits[open] summary {
+    margin: 0 0 0.4rem;
+  }
+  @media (min-width: 1100px) {
+    .league-limits summary {
+      list-style: none;
+      cursor: auto;
+      pointer-events: none;
+      margin: 0 0 0.4rem;
+    }
+    .league-limits summary::-webkit-details-marker {
+      display: none;
+    }
+    .league-limits::details-content {
+      content-visibility: visible;
+      display: block;
+    }
+  }
+  .league-limits ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  .league-limits li {
+    line-height: 1.55;
+    margin: 0 0 0.3rem;
+  }
+  .league :global(.league-hint) {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0.5rem 0 0;
+  }
+  .league :global(.league-hint a),
+  .league-related a {
+    color: var(--accent);
+  }
+  .league-related h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    margin: 2rem 0 0.6rem;
+  }
+  .league-related li {
+    line-height: 1.6;
+    margin: 0 0 0.4rem;
+  }
+  .league :global(.place-cite) {
+    width: auto;
+    padding-left: 0;
+    padding-right: 0;
+  }
+</style>

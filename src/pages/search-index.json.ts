@@ -3,6 +3,7 @@ import { getPublicSearchEntries } from "../lib/site-search";
 import { getCollection } from "astro:content";
 import { explainerPath, getExplainers } from "../lib/explainers";
 import { getLeagueTables, tablePath } from "../lib/league-tables";
+import { iwScopePages } from "../lib/league-tables/kit-illegal-working";
 
 export const prerender = true;
 
@@ -44,7 +45,20 @@ export const GET: APIRoute = async () => {
     searchText: `${t.title} ${t.seoTitle} ${t.summary} league table ranking councils`.toLowerCase()
   }));
 
-  return new Response(JSON.stringify([...entries, ...explainerEntries, ...tableEntries, ...findingEntries]), {
+  // The illegal working table's 12 region and nation pages. Their words name the region, not
+  // its councils, and they rank below the place and region pages, so a search for a place
+  // lands on its place page. The 361 "either side" pages are left out for the same reason.
+  const regionLeagueEntries = iwScopePages("group").map((p) => ({
+    href: p.path,
+    title: p.title,
+    kind: "page" as const,
+    kicker: "League table",
+    description: p.description,
+    priority: 60,
+    searchText: `${p.title} ${p.name} illegal working penalties league table ranking councils region`.toLowerCase()
+  }));
+
+  return new Response(JSON.stringify([...entries, ...explainerEntries, ...tableEntries, ...regionLeagueEntries, ...findingEntries]), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "public, max-age=3600"

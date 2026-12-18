@@ -85,5 +85,14 @@ for (const width of [375, 1440]) {
         expect(hrefs, href).toContain(href);
       }
     });
+
+    test("the wordmark lines up with the page's left edge", async ({ page }) => {
+      // header.sh sets the kit's --sh-max and --sh-pad to the site's .shell (global.css). On a
+      // phone the page's own text sits 1rem in, where the wordmark is.
+      await page.goto("/tables/illegal-working-penalties-by-council/");
+      const mark = await page.locator(".sh-lockup").evaluate((e) => e.getBoundingClientRect().left);
+      const edge = await page.locator(width >= 1024 ? "nav.breadcrumbs" : ".league-title").evaluate((e) => e.getBoundingClientRect().left);
+      expect(Math.abs(mark - edge)).toBeLessThanOrEqual(1);
+    });
   });
 }

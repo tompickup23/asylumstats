@@ -1,0 +1,24 @@
+---
+/**
+ * The illegal working penalty table, drawn by the Estate Kit league part (0.9.1). Its own
+ * route keeps the kit's league.css and league script off the five site tables, which the
+ * [slug] route draws with the site's LeagueTable.
+ */
+import LeagueTablePage from "../../../components/LeagueTablePage.astro";
+import KitLeague from "../../../components/KitLeague.astro";
+import { leaguePageHtml } from "../../../vendor/estate-kit/dist/src/league/index.js";
+import { iwLeaguePages } from "../../../lib/league-tables/kit-illegal-working";
+import { PENALTY_TABLE_SLUG } from "../../../lib/illegal-working-data";
+import { getLeagueTable } from "../../../lib/league-tables";
+
+const table = getLeagueTable(PENALTY_TABLE_SLUG);
+if (!table) throw new Error("the illegal working league table is missing");
+const kit = iwLeaguePages();
+// No lockup in the table's head: the site header above already carries the mark. The kit's
+// limits are left out: the page draws them above the table.
+const html = leaguePageHtml({ ...kit.data, limits: undefined }, kit.pages.find((p) => p.scope.kind === "all")!, { brand: false });
+---
+
+<LeagueTablePage table={table}>
+  <KitLeague html={html} />
+</LeagueTablePage>

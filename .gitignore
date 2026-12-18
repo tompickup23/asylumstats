@@ -110,3 +110,6 @@ data/raw/ons_business/*.xlsx
 
 # Release-day news drafts (scripts/news/draft-release-news.mjs). Never committed or built.
 data/drafts/
+
+# Full set of league share images for social posts (npm run league:images:social)
+social/

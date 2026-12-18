@@ -25,7 +25,7 @@ function formatHint(): string {
   return navigator.userAgent.toLowerCase().includes("mac") ? "Cmd+K" : "Ctrl+K";
 }
 
-function scoreEntry(entry: SiteSearchEntry, query: string): number {
+export function scoreEntry(entry: SiteSearchEntry, query: string): number {
   const normalizedQuery = normalise(query);
   const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
 
