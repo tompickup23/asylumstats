@@ -11,8 +11,10 @@ import type { BasisEntry, NationalityRecord } from "../../lib/convictions-data";
 
 interface Props {
   offence: string;
+  /** Drawn open; the others start closed so the page stays a sensible length. */
+  open?: boolean;
 }
-const { offence } = Astro.props;
+const { offence, open = false } = Astro.props;
 const rows = nationalityRecords(offence);
 const basisText = (b: BasisEntry | null, n: NationalityRecord, which: "birth" | "passport") => {
   if (!b) return which === "passport" && n.flags.birthBasisOnly ? "No separate census category" : "Not available";
@@ -27,8 +29,8 @@ const notes = (n: NationalityRecord) =>
   ].filter(Boolean).join("; ");
 const id = `cv-t-${offence.replace(/[^a-z0-9]/gi, "")}`;
 ---
-<section aria-labelledby={id}>
-  <h2 id={id}>{offenceName(offence)}</h2>
+<details class="cv-drawer" open={open}>
+  <summary><h2 id={id}>{offenceName(offence)}</h2>{" "}<span class="tiny">{rows.length} recorded nationalities</span></summary>
   <div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label={`${offenceName(offence)}: results by recorded nationality`}>
     <table data-cv-sortable>
       <thead>
@@ -57,4 +59,4 @@ const id = `cv-t-${offence.replace(/[^a-z0-9]/gi, "")}`;
       </tbody>
     </table>
   </div>
-</section>
+</details>
