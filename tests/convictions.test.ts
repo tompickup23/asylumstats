@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import * as XLSX from "xlsx";
 import { convictionsMart } from "../src/lib/convictions-data";
-import { allFigures, faultFigure, fig, fmt, gridSummary, headline, kitFigures, nationalityRecords, ratioRange, ratioText, VERDICT_ORDER } from "../src/lib/convictions-figures";
+import { allFigures, BIRTH_MEASURE_NOTE, excludedPairs, faultFigure, fig, fmt, GRID_OFFENCES, gridSummary, headline, kitFigures, nationalityRecords, ratioRange, ratioText, VERDICT_ORDER } from "../src/lib/convictions-figures";
 import { CONVICTIONS_FINDINGS, CONVICTIONS_SOURCE_FILES } from "../src/lib/convictions-section";
 import { getExplainers } from "../src/lib/explainers";
 
@@ -80,7 +80,7 @@ describe("convictions mart: shape and identities", () => {
   it("gives each nationality a verdict and lists them alphabetically, never ranked", () => {
     const sexual = nationalityRecords("sexual").map((n) => n.nationality);
     expect(sexual).toEqual([...sexual].sort((a, b) => a.localeCompare(b, "en-GB")));
-    const STATES = ["above", "below", "below on the country of birth measure only", "depends on the population measure", "not distinguishable"];
+    const STATES = ["above", "above on the country of birth measure only", "below", "below on the country of birth measure only", "depends on the population measure", "not distinguishable"];
     expect([...VERDICT_ORDER].sort()).toEqual([...STATES].sort());
     expect([...new Set(mart.nationalities.map((n) => n.verdict))].sort()).toEqual([...STATES].sort());
   });
@@ -354,6 +354,16 @@ const sectionText = (file: string) =>
     .replace(file.endsWith(".astro") ? /^---[\s\S]*?\n---\n/ : /(?!)/, "")
     .replace(/<[^>]+>/g, " ");
 
+const CARDS = "scripts/build/convictions-cards.mjs";
+/** The card script's prose: its string and template literals with words in them, one per line. */
+const cardProse = () =>
+  [...read(CARDS).matchAll(/"((?:[^"\\\n]|\\.){12,})"|`((?:[^`\\\n]|\\.){12,})`/g)]
+    .map((m) => m[1] ?? m[2])
+    .filter((t) => / [a-z]+ /i.test(t))
+    .join("\n\n");
+/** Section text, with the card script read as its prose only. */
+const proseOf = (file: string) => (file === CARDS ? cardProse() : sectionText(file));
+
 describe("convictions rulings", () => {
   it("caveat guard can fire", () => {
     expect(caveatProblems("planted", ["Sexual assault on a female was above the benchmark.", "It is one code."]).length).toBe(1);
@@ -362,7 +372,10 @@ describe("convictions rulings", () => {
 
   it("says 'not tested against people not usually resident' wherever sexual assault on a female is above", () => {
     const problems: string[] = [];
-    for (const file of CONVICTIONS_SOURCE_FILES.filter((f) => !f.endsWith(".ts"))) problems.push(...caveatProblems(file, sentences(sectionText(file))));
+    for (const file of CONVICTIONS_SOURCE_FILES.filter((f) => !f.endsWith(".ts"))) problems.push(...caveatProblems(file, sentences(proseOf(file))));
+    // A card headline may shorten the caveat to "for usual residents"; the card's own text then carries it in full.
+    problems.push(...caveatProblems(CARDS, sentences(cardProse()).filter((x) => !/for usual residents/.test(x))));
+    expect(cardProse()).toMatch(/not tested against people not usually resident/);
     for (const e of getExplainers().filter((x) => x.topic === "crime")) {
       const parts = [e.seoDescription, e.answer, ...e.basis, ...e.questions.map((x) => x.answer), ...(e.keyFigures ?? []).map((k) => `${k.label}: ${k.value}; ${k.note ?? ""}.`)];
       for (const part of parts) problems.push(...caveatProblems(e.slug, sentences(part)));
@@ -382,8 +395,17 @@ describe("convictions rulings", () => {
     expect(fig("share.all7.2025").label).toMatch(/seven published offence groups/);
     expect(fig("share.all7.2025").source.table).toBe("Table 6A");
     for (const e of getExplainers().filter((x) => x.topic === "crime")) {
-      for (const s of sentences([e.seoDescription, e.answer].join("\n\n"))) {
-        if (s.includes(fmt(fig("share.all7.2025").value!, "percent", 1))) expect(s, e.slug).toMatch(/seven published offence groups/);
+      const fields = [e.seoTitle, e.question, e.seoDescription, e.figureLabel ?? "", e.answer, ...e.basis, ...e.questions.map((x) => `${x.question} ${x.answer}`)];
+      for (const field of fields) {
+        for (const s of sentences(field)) {
+          if (s.includes(fmt(fig("share.all7.2025").value!, "percent", 1))) expect(s, `${e.slug}: ${s}`).toMatch(/seven published offence groups/i);
+        }
+      }
+    }
+    // Findings: any front matter or body sentence carrying the share says the same.
+    for (const f of CONVICTIONS_FINDINGS) {
+      for (const s of sentences(read(`src/content/findings/${f.slug}.md`))) {
+        if (s.includes(fmt(fig("share.all7.2025").value!, "percent", 1)) && !/stat_value/.test(s)) expect(s, f.slug).toMatch(/seven published offence groups/i);
       }
     }
   });
@@ -402,6 +424,49 @@ describe("convictions rulings", () => {
     expect(g.rows).toEqual([...g.rows].sort((a, b) => a.localeCompare(b, "en-GB")));
     const csv = join(ROOT, "data/canonical/moj_pnc_nationality/matrix_public.csv");
     if (existsSync(csv)) expect(g.rows).toEqual(readFileSync(csv, "utf8").trim().split("\n").slice(1).map((l) => l.split(",")[0]).sort((a, b) => a.localeCompare(b, "en-GB")));
+  });
+
+  it("words the Commissioner's decision as the ruling has it: only below 5, listed as under appeal, not answered by the release", () => {
+    const crime = read("src/lib/explainers/crime.ts");
+    const faults = read("src/components/convictions/CvFaults.astro");
+    for (const text of [crime, faults]) expect(text).toMatch(/only to numbers below/);
+    expect(crime).toMatch(/lists that decision as under appeal/);
+    const bad = /\bis under appeal\b(?! \()|\bhas been appealed\b|appeal (?:was|has been) (?:upheld|dismissed|decided)|in response to the (?:notice|decision)|following the (?:notice|decision)|answers? the (?:notice|decision)/i;
+    const problems: string[] = [];
+    for (const file of [...CONVICTIONS_SOURCE_FILES, CARDS]) for (const s of sentences(proseOf(file))) if (bad.test(s) && !/\bdoes not (?:say|mention)\b/.test(s)) problems.push(`${file}: ${s.slice(0, 140)}`);
+    expect(problems).toEqual([]);
+    expect(bad.test("The decision is under appeal.")).toBe(true);
+    expect(bad.test("The release was made in response to the notice.")).toBe(true);
+  });
+
+  it("never says the country of birth measure can only understate, and gives both directions where it is described", () => {
+    const problems: string[] = [];
+    for (const file of [...CONVICTIONS_SOURCE_FILES, CARDS, "src/lib/convictions-figures.ts", "src/data/live/convictions-nationality.json"]) {
+      if (/can only understate|only understates?|can only (?:pull|push) (?:it|a ratio) down/i.test(read(file))) problems.push(file);
+    }
+    expect(problems).toEqual([]);
+    expect(BIRTH_MEASURE_NOTE).toMatch(/pulls a ratio down/);
+    expect(BIRTH_MEASURE_NOTE).toMatch(/pulls it up/);
+  });
+
+  it("describes figures calculated once where they actually appear", () => {
+    const method = sectionText("src/components/convictions/CvMethod.astro");
+    const g = gridSummary();
+    if (g.calculatedOnce > 0) expect(method).toMatch(/calculated once appear only in the full table and the hub grid/);
+    expect(method).not.toMatch(/calculated once appear only in the full table, marked/);
+    expect(read(CARDS)).toMatch(/hollow/);
+  });
+
+  it("matches the grid caption's blank-cell sentence to the pairs with no usable measure", () => {
+    const g = gridSummary();
+    const inGrid = excludedPairs().filter((e) => g.rows.includes(e.nationality) && (GRID_OFFENCES as readonly string[]).includes(e.offenceKey));
+    const grid = read("src/components/convictions/CvGrid.astro");
+    expect(grid).toMatch(/noMeasureInGrid\.length === 0 \? "A blank cell had fewer than 50 conviction occasions\."/);
+    const built = join(DIST, "convictions-by-nationality/index.html");
+    if (existsSync(built)) {
+      const html = readFileSync(built, "utf8");
+      expect(html.includes("or no usable population measure.")).toBe(inGrid.length > 0);
+    }
   });
 
   it("does not call the Commissioner's finding an order, or a limit on what could be withheld", () => {
@@ -470,21 +535,52 @@ describe("convictions rulings", () => {
         expect([n.range.min, n.range.max]).toEqual([lo, hi]);
         expect(n.checked).toBe("single_run");
       } else {
-        expect(n.verdict).toBe(p.public_verdict);
+        expect(n.verdict).toBe(p.public_verdict === "above" && p.flags.birth_basis_only ? "above on the country of birth measure only" : p.public_verdict);
         expect([n.range.min, n.range.max]).toEqual([ulo, uhi]);
         expect(n.checked).toBe(p.checked);
       }
     }
     expect(moved).toBe(nationalityRecords().filter((n) => n.stressApplied).length);
     // Every above or below that stands holds on the strictest test too.
-    for (const n of nationalityRecords()) if (n.verdict === "above" || n.verdict === "below") expect(n.range.min > 1 || n.range.max < 1).toBe(true);
+    for (const n of nationalityRecords()) if (/^(above|below)/.test(n.verdict)) expect(n.strictest.min > 1 || n.strictest.max < 1).toBe(true);
   });
 
-  it("draws solid colour only for results reproduced twice", () => {
-    for (const n of nationalityRecords()) if (n.checked !== "reproduced_twice") expect(n.verdict).toBe("not distinguishable");
+  it.skipIf(!existsSync(join(DIST, "convictions-by-nationality/index.html")))("marks every grid cell calculated once in the built page, and draws none of them solid", () => {
+    const html = readFileSync(join(DIST, "convictions-by-nationality/index.html"), "utf8");
+    const cells = [...html.matchAll(/<span class="cv-verdict" data-v="([^"]+)" data-checked="([^"]+)"[^>]*>([^<]*)<\/span>/g)];
+    const once = cells.filter((c) => c[2] === "single_run");
+    expect(once.length).toBe(gridSummary().calculatedOnce);
+    for (const c of once) {
+      expect(c[1]).toBe("not distinguishable");
+      expect(c[3]).toMatch(/†$/);
+    }
+    for (const c of cells.filter((x) => x[2] === "reproduced_twice")) expect(c[3]).not.toMatch(/†/);
     const css = read("src/styles/convictions.css");
     expect(css).toMatch(/data-checked="single_run"\][^{]*\{[^}]*border-style: dotted/);
-    expect(read("scripts/build/convictions-cards.mjs")).toMatch(/once \? "transparent" : st\.fill/);
+    expect(css).toMatch(/\.cv-swatch\[data-v="not distinguishable"\]|border: 2px solid var\(--cv-neutral\);\s*background: transparent/);
+    // The card swatch: a result not reproduced twice is never filled.
+    expect(read(CARDS)).toMatch(/once \? "transparent" : st\.fill/);
+  });
+
+  it("gives each above and below result in the full table the strictest-test bound nearest 1, calculated once", () => {
+    const table = read("src/components/convictions/CvNationalityTable.astro");
+    expect(table).toMatch(/strictest test reaches down to \$\{ratioText\(n\.strictest\.min, 2\)\} †/);
+    expect(table).toMatch(/strictest test reaches up to \$\{ratioText\(n\.strictest\.max, 2\)\} †/);
+    for (const n of nationalityRecords()) {
+      expect(n.strictest.min).toBeLessThanOrEqual(n.range.min);
+      expect(n.strictest.max).toBeGreaterThanOrEqual(n.range.max);
+      if (n.verdict.startsWith("above")) expect(n.strictest.min).toBeGreaterThan(1);
+      if (n.verdict.startsWith("below")) expect(n.strictest.max).toBeLessThan(1);
+    }
+  });
+
+  it("makes above and below symmetric: a result on the country of birth measure alone says so either way", () => {
+    for (const n of nationalityRecords()) {
+      if (n.verdict === "above" || n.verdict === "below") expect(n.passportStatus, `${n.nationality} ${n.offenceKey}`).toBe("usable");
+      if (n.verdict.endsWith("country of birth measure only")) expect(n.flags.birthBasisOnly).toBe(true);
+    }
+    const css = read("src/styles/convictions.css");
+    expect(css).toMatch(/data-v="above on the country of birth measure only"\][^{]*\{[^}]*--cv-above-light/);
   });
 
   it("computes the grid's headline counts from the data", () => {
@@ -494,6 +590,7 @@ describe("convictions rulings", () => {
     expect(Object.values(g.byState).reduce((a, b) => a + b, 0)).toBe(g.total);
     const grid = read("src/components/convictions/CvGrid.astro");
     expect(grid).toMatch(/\{byState\.above\} of \{total\} results/);
+    expect(read(CARDS)).toMatch(/\$\{s1\.above\} of \$\{g\.total\} results are above what age and sex predict on every test and both measures, for usual residents/);
     expect(grid).not.toMatch(/\b\d{2,3} of \d{2,3} results/);
   });
 

@@ -87,7 +87,7 @@ function shareOfConvictions(): Explainer {
     slug: "share-of-convictions-recorded-under-a-foreign-nationality",
     topic: "crime",
     question: "What share of convictions are recorded under a foreign nationality?",
-    seoTitle: `Share of convictions under a foreign nationality: ${h("share.all7.2025")}`,
+    seoTitle: `Foreign nationality share, seven published offence groups: ${h("share.all7.2025")}`,
     seoDescription: `${h("share.all7.2025")} of 2025 conviction occasions in the seven published offence groups with a known nationality were recorded under a foreign one.`,
     figure: h("share.all7.2025"),
     figureLabel: "of 2025 conviction occasions in the seven published offence groups with a recorded nationality, recorded under a foreign nationality",

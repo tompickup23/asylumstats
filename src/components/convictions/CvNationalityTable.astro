@@ -7,7 +7,7 @@
  * listed with their counts only. † marks a range calculated once.
  */
 import "../../styles/convictions.css";
-import { alphabetical, excludedPairs, nationalityRecords, observedText, ratioRange, VERDICT_LABEL } from "../../lib/convictions-figures";
+import { alphabetical, BIRTH_MEASURE_NOTE, excludedPairs, nationalityRecords, observedText, ratioRange, ratioText, VERDICT_LABEL } from "../../lib/convictions-figures";
 import { offenceName } from "../../lib/convictions-data";
 import type { BasisEntry, NationalityRecord } from "../../lib/convictions-data";
 
@@ -34,13 +34,19 @@ const passportText = (n: NationalityRecord) =>
 const pointsOtherWay = (n: NationalityRecord) =>
   n.unusablePassportSide !== null &&
   ((n.range.max < 1 && n.unusablePassportSide === "above 1") || (n.range.min > 1 && n.unusablePassportSide === "below 1"));
+const isAbove = (n: NationalityRecord) => n.verdict === "above" || n.verdict === "above on the country of birth measure only";
+const isBelow = (n: NationalityRecord) => n.verdict === "below" || n.verdict === "below on the country of birth measure only";
+/** The bound the strictest test reaches nearest 1, for an above or below result; calculated once. */
+const strictestNote = (n: NationalityRecord) =>
+  isAbove(n) ? `strictest test reaches down to ${ratioText(n.strictest.min, 2)} †` : isBelow(n) ? `strictest test reaches up to ${ratioText(n.strictest.max, 2)} †` : "";
 const notes = (n: NationalityRecord) =>
   [
-    n.verdict === "above" ? "Above for usual residents; not tested against people not usually resident" : "",
-    n.verdict === "above" && n.flags.fewerThan100 ? "fewer than 100 occasions in six years" : "",
+    isAbove(n) ? "Above for usual residents; not tested against people not usually resident" : "",
+    isAbove(n) && n.flags.fewerThan100 ? "fewer than 100 occasions in six years" : "",
+    strictestNote(n),
     n.stressApplied ? "not distinguishable on the strictest test; range widened by it" : "",
     pointsOtherWay(n) ? "a passport measure exists but is unreliable here and points the other way" : "",
-    n.verdict === "below on the country of birth measure only" ? "the country of birth measure counts naturalised British citizens, so it can only understate" : "",
+    n.verdict.endsWith("country of birth measure only") ? BIRTH_MEASURE_NOTE : "",
     n.flags.violence2020To2022Only ? "2020 to 2022 only" : "",
     n.observed.lower !== n.observed.upper ? "suppressed cells in the pool, so the count is a range" : ""
   ].filter(Boolean).join("; ");

@@ -37,7 +37,7 @@ const jiti = createJiti(import.meta.url);
 const F = await jiti.import("../../src/lib/convictions-figures.ts");
 const D = await jiti.import("../../src/lib/convictions-data.ts");
 const S = await jiti.import("../../src/lib/convictions-section.ts");
-const { headline, show, range, withRange, fmt, fig, ICO, nationalityRecords, ratioRange, BOTH_BASES, gridSummary, GRID_OFFENCES, VERDICT_ORDER, VERDICT_LABEL } = F;
+const { headline, show, range, withRange, fmt, fig, ICO, nationalityRecords, ratioRange, BOTH_BASES, gridSummary, GRID_OFFENCES, VERDICT_ORDER, VERDICT_LABEL, BIRTH_MEASURE_NOTE } = F;
 const mart = D.convictionsMart();
 
 /* ---------------------------------------------------------------------------------------------- */
@@ -161,8 +161,10 @@ async function render(name, size, tree) {
  * Only a result reproduced twice is drawn solid edged; a result calculated once has a dashed edge.
  */
 const BELOW_LIGHT = "#c9dcea";
+const ABOVE_LIGHT = "#f3dcae";
 const STATE = {
   above: { fill: C.above, edge: C.above },
+  "above on the country of birth measure only": { fill: ABOVE_LIGHT, edge: ABOVE_LIGHT },
   below: { fill: C.below, edge: C.below },
   "below on the country of birth measure only": { fill: BELOW_LIGHT, edge: BELOW_LIGHT },
   "depends on the population measure": { hatch: C.neutral, edge: C.neutral },
@@ -304,21 +306,21 @@ const cards = [];
       ),
       legend(z, { withOnce: true }),
       para(z, { fontSize: `${z.small - 2}px`, color: C.muted, lineHeight: 1.3 },
-        `Against an age and sex benchmark, 2020 to 2025, on the usable population measures. Above or below only if every test agrees, including the strictest. Above is for usual residents; not tested against people not usually resident. Alphabetical; a dot means no result. *Violence 2020 to 2022 only.`)
+        `Against an age and sex benchmark, 2020 to 2025, on the usable population measures. Above or below only if every test agrees, including the strictest. ${s1["above on the country of birth measure only"]} more results are above on the country of birth measure only. Above, on either measure, is for usual residents; not tested against people not usually resident. ${BIRTH_MEASURE_NOTE} Alphabetical; a dot means no result. *Violence 2020 to 2022 only.`)
     );
   };
   const s1 = g.byState;
   cards.push({
     name: "01-nationality-by-offence-group",
     kicker: "Convictions by nationality, 2020 to 2025",
-    title: `${s1.above} of ${g.total} results are above what age and sex predict on every test`,
+    title: `${s1.above} of ${g.total} results are above what age and sex predict on every test and both measures, for usual residents`,
     body: grid,
     source: ANALYSIS_LINE("Tables 1A to 6A"),
     figures: [
       `Grid of ${g.rows.length} recorded nationalities with at least three of the seven offence groups over the threshold, ${g.total} results in the seven groups and the six-group total (counted from the mart at build time): ${VERDICT_ORDER.map((v) => `${VERDICT_LABEL[v].toLowerCase()} ${s1[v]}`).join(", ")}.`,
       `${g.calculatedOnce} of those results were moved to not distinguishable by the strictest test and are drawn with a dashed edge (calculated once); every other result was reproduced twice. The card prints no ratio.`
     ],
-    post: `Conviction occasions by recorded nationality, 2020 to 2025, against what age and sex predict: ${s1.above} of ${g.total} results above on every test, for usual residents. Nationalities alphabetical, never ranked. Occasions, not people.`
+    post: `Conviction occasions by recorded nationality, 2020 to 2025, against what age and sex predict: ${s1.above} of ${g.total} results above on every test and both measures, for usual residents. Nationalities alphabetical, never ranked. Occasions, not people.`
   });
 }
 
@@ -434,7 +436,7 @@ const cards = [];
   cards.push({
     name: "04-six-groups-against-benchmark",
     kicker: "Convictions by nationality, 2020 to 2025",
-    title: "Six offence groups: below what age and sex predict on the main model, not on every measure",
+    title: "Convictions in six offence groups: below what age and sex predict on the main model, not on every measure",
     body,
     source: ANALYSIS_LINE("Tables 1A to 6A"),
     figures: ["bench.six.2020-2025", "benchAll.six.2020-2025", "benchAll.theft.2020-2025"],
@@ -464,7 +466,7 @@ const cards = [];
     );
   cards.push({
     name: "05-sexual-offences-raw-and-per-head",
-    kicker: "Sexual offences, 2023 to 2025 against 2020 to 2022",
+    kicker: "Sexual offence convictions, 2023 to 2025 against 2020 to 2022",
     title: "A raw rise is not a rise per head",
     body,
     source: ANALYSIS_LINE("Tables 1A to 6A"),
@@ -482,7 +484,8 @@ const cards = [];
   const groups = VERDICT_ORDER.map((v) => ({ v, items: recs.filter((n) => n.verdict === v) })).filter((x) => x.items.length);
   const NOTE = {
     above: "For usual residents; not tested against people not usually resident.",
-    "depends on the population measure": "The measures point opposite ways. The country of birth measure counts naturalised British citizens, so it can only understate."
+    "above on the country of birth measure only": "For usual residents; not tested against people not usually resident.",
+    "depends on the population measure": "The measures point opposite ways."
   };
   const body = (z, size) => {
     const fs = size === "portrait" ? z.small - 3 : z.small - 3;
@@ -496,23 +499,24 @@ const cards = [];
           row({ gap: "10px", fontSize: `${fs}px` },
             text({ width: `${nameW}px`, flexShrink: 0, color: C.text }, n.nationality),
             text({ width: `${rangeW}px`, flexShrink: 0, color: C.text }, ratioRange(n.range.min, n.range.max)),
-            text({ color: C.muted, flexShrink: 1 }, g.v === "above" ? `${basisOf(n)}; ${occ(n)} occasions` : g.v === "depends on the population measure" && !n.passport ? `${basisOf(n)}; passport measure unreliable here, points the other way` : basisOf(n))
+            text({ color: C.muted, flexShrink: 1 }, g.v.startsWith("above") ? `${basisOf(n)}; ${occ(n)} occasions` : g.v === "depends on the population measure" && !n.passport ? `${basisOf(n)}; passport measure unreliable here, points the other way` : basisOf(n))
           )
         )
       );
     if (size === "portrait")
       return col({ gap: "10px" }, groups.map(block),
-        para(z, { fontSize: `${z.small - 4}px`, color: C.muted, lineHeight: 1.3 }, "Range shown: lowest to highest ratio on the usable population measures across every test. Country of birth measure: people born in the country. Both measures: also people holding its passport."));
+        para(z, { fontSize: `${z.small - 4}px`, color: C.muted, lineHeight: 1.3 }, `Range shown: lowest to highest ratio on the usable population measures across every sensitivity; the strictest test decides the result and can reach beyond it. ${BIRTH_MEASURE_NOTE}`));
     const half = Math.ceil(groups.length / 2);
     return row({ gap: "36px" },
-      col({ gap: "8px", width: "540px" }, groups.slice(0, half).map(block)),
+      col({ gap: "8px", width: "540px" }, groups.slice(0, half).map(block),
+        el("div", { width: "500px", marginTop: "10px", fontSize: `${z.small - 3}px`, color: C.muted, lineHeight: 1.3 }, `Range: lowest to highest ratio on the usable measures across every sensitivity; the strictest test decides the result and can reach beyond it. ${BIRTH_MEASURE_NOTE}`)),
       col({ gap: "8px", width: "540px" }, groups.slice(half).map(block)));
   };
   const counts = Object.fromEntries(VERDICT_ORDER.map((v) => [v, recs.filter((n) => n.verdict === v).length]));
   cards.push({
     name: "06-sexual-offences-by-nationality",
-    kicker: "Sexual offences, 2020 to 2025",
-    title: "Sexual offences by recorded nationality, against age and sex",
+    kicker: "Sexual offence convictions, 2020 to 2025",
+    title: "Sexual offence convictions by recorded nationality, against age and sex",
     body,
     source: ANALYSIS_LINE("Tables 1A to 6A"),
     figures: [
@@ -564,7 +568,7 @@ const cards = [];
   cards.push({
     name: "07-offence-groups-against-benchmark",
     kicker: "Convictions by nationality, 2020 to 2025",
-    title: "Theft below on every measure; one sexual assault code above for usual residents",
+    title: "Theft convictions below on every measure; one sexual assault code above for usual residents",
     body,
     source: ANALYSIS_LINE("Tables 1A to 6A and 1C to 6C"),
     figures: ROWS.flatMap(([k]) => [`bench.${k}.2020-2025`, `benchAll.${k}.2020-2025`]),
@@ -614,7 +618,7 @@ const cards = [];
   cards.push({
     name: "10-five-against-ten",
     kicker: "What was withheld",
-    title: `The Commissioner found the personal information exemption covered numbers below ${show("ico.threshold")}. The release suppresses below ${show("release.threshold")}.`,
+    title: `The Commissioner found the personal information exemption covered only numbers below ${show("ico.threshold")}, in a decision listed as under appeal. The release suppresses below ${show("release.threshold")}.`,
     body,
     source: `Source: Information Commissioner's Office, decision notice ${ICO.reference}, ${ICO.date}; Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025, information sheet and data tables, 18 December 2026.`,
     figures: ["ico.threshold", "release.threshold", "fault.cells.suppressed", "fault.cells.total", `Decision notice ${ICO.reference}, ${ICO.date}; tribunal reference ${ICO.tribunal} (from the Commissioner's own summary page)`],
@@ -636,7 +640,7 @@ const cards = [];
   cards.push({
     name: "11-unknown-nationality",
     kicker: "A fault in the release",
-    title: "Nationality unknown far more often for sexual offences",
+    title: "Nationality unknown far more often in sexual offence convictions",
     body,
     source: PNC_LINE("Tables 1A to 6A"),
     figures: years.flatMap((y) => [`fault.unknown.sexual.${y}`, `fault.unknown.all7.${y}`]),

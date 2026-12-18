@@ -2,7 +2,7 @@
 /**
  * How the section's results are built, in brief. Used on the hub and on /methodology/.
  */
-import { BOTH_BASES } from "../../lib/convictions-figures";
+import { BIRTH_MEASURE_NOTE, BOTH_BASES, RANGE_DESCRIPTION } from "../../lib/convictions-figures";
 ---
 <div class="cv-method">
   <p>
@@ -34,15 +34,16 @@ import { BOTH_BASES } from "../../lib/convictions-figures";
     <strong>Nationalities.</strong> A nationality has a result for an offence only with at least 50 conviction occasions over 2020 to 2025 at the
     lower suppression bound, and a population measure that can carry it. The passport measure is used only where the Census 2021 passport count
     is at least 35 per cent of the country of birth count; below that it is unreliable, enters no range, and only the side of 1 it falls on is kept. The rule
-    was fixed before the results were seen: above if the lowest figure on the usable measures is above 1; below if a usable passport measure
-    exists and the highest figure is below 1; below on the country of birth measure only where that is the only usable measure and it is wholly
-    below 1, because it counts naturalised British citizens and so can only understate; depends on the measure where the measures point
-    opposite ways; not distinguishable otherwise.
+    was fixed before the results were seen: above if the lowest figure on the usable measures is above 1, and below if the highest is below
+    1, on both measures; above, or below, on the country of birth measure only where that is the only usable measure; depends on the measure
+    where the measures point opposite ways; not distinguishable otherwise. {BIRTH_MEASURE_NOTE} So a result on that measure alone is
+    shown as such, above or below alike.
   </p>
   <p>
     <strong>The strictest test.</strong> A result is above or below only if it holds on every test, including the strictest, which combines
     the younger, more male growth profiles with the population bounds. Where that test takes the range across 1, the result is not
-    distinguishable and the wider range, calculated once, is shown. Nationalities are listed alphabetically, never ranked.
+    distinguishable and the wider range, calculated once, is shown. Every other range shown is the {RANGE_DESCRIPTION}; the full table gives,
+    for each above and below result, the bound the strictest test reaches nearest 1. Nationalities are listed alphabetically, never ranked.
   </p>
   <p>
     <strong>Trends.</strong> 2020 to 2022 pooled against 2023 to 2025 pooled, never single years, and every raw change sits beside the change per
@@ -50,7 +51,7 @@ import { BOTH_BASES } from "../../lib/convictions-figures";
   </p>
   <p>
     <strong>Checks.</strong> A figure is marked reproduced twice when two separate calculations agree within 3 per cent; only those lead a page,
-    a tile or a card. Figures calculated once appear only in the full table, marked.
+    a tile or a card. Figures calculated once appear only in the full table and the hub grid, marked; cards draw them hollow, with no number.
   </p>
   <p>
     <strong>Not published here.</strong> Nationality results for single detailed offence codes, which rest on small populations and one code

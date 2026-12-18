@@ -170,6 +170,7 @@
 .cv-hub,
 .cv-full {
   --cv-above: #c98a1e;
+  --cv-above-light: #ecd3a6;
   --cv-below: #3d6d93;
   --cv-below-light: #a9c4da;
   --cv-neutral: #8a939b;
@@ -191,6 +192,14 @@
 .cv-grid .cv-verdict[data-v="above"]::before {
   background: var(--cv-above);
   border-color: var(--cv-above);
+}
+.cv-swatch[data-v="above on the country of birth measure only"],
+.cv-grid .cv-verdict[data-v="above on the country of birth measure only"]::before {
+  background: var(--cv-above-light);
+  border-color: var(--cv-above-light);
+}
+.cv-verdict[data-v="above on the country of birth measure only"] {
+  white-space: normal;
 }
 .cv-swatch[data-v="below"],
 .cv-grid .cv-verdict[data-v="below"]::before {

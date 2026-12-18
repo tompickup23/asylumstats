@@ -40,15 +40,7 @@
   "path": "data/canonical/moj_pnc_nationality/nationality_public.json",
   "sha256": "10445e0e0b8934d769d335996549edd4469f7debd0a29301fc926776520a3e3d",
   "built": "2026-12-18",
-  "run": "second independent computation (code/verify2)",
-  "verdictRule": [
-   "The country of birth basis counts naturalised British citizens in the population, so it can only understate a ratio; that direction of bias is the reason for the asymmetry below.",
-   "\"above\": the minimum of range_usable is greater than 1.",
-   "\"below\": a usable passport basis exists and the maximum of range_usable (both bases) is less than 1.",
-   "\"below on the country of birth measure only\": no usable passport basis, the maximum of the birth-basis range is less than 1, and the unusable passport central ratio (if one exists) is also below 1 or does not exist.",
-   "\"depends on the population measure\": either the two usable bases have central ratios on opposite sides of 1 with non-overlapping Poisson intervals, or there is no usable passport basis, the birth-basis range is wholly below 1, and the unusable passport central ratio is above 1.",
-   "otherwise \"not distinguishable\"."
-  ]
+  "run": "second independent computation (code/verify2)"
  },
  "unit": "conviction occasions on the Police National Computer, primary offence, first recorded nationality, England and Wales; not people, not offences committed; no age, sex, place or immigration status",
  "foreignRecordedDefinition": "Total conviction occasions less United Kingdom less Unknown (includes the row Other)",
@@ -11175,6 +11167,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.6742,
+    "max": 2.2092,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -11219,6 +11216,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1409,
+    "max": 0.3833,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -11263,6 +11265,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3213,
+    "max": 0.9367,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -11307,6 +11314,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3345,
+    "max": 1.0342,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -11351,6 +11363,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2786,
+    "max": 0.5709,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -11395,6 +11412,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2753,
+    "max": 0.767,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -11439,6 +11461,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.4329,
+    "max": 1.4432,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -11483,6 +11510,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1804,
+    "max": 0.4086,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -11520,13 +11552,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 11.0748,
     "max": 16.793,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 8.4338,
+    "max": 16.793,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -11571,6 +11608,11 @@
     "checked": "single_run"
    },
    "stressApplied": true,
+   "strictest": {
+    "min": 0.7872,
+    "max": 1.8508,
+    "checked": "single_run"
+   },
    "checked": "single_run",
    "flags": {
     "birthBasisOnly": true,
@@ -11615,6 +11657,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3151,
+    "max": 0.6051,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -11652,13 +11699,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 4.4188,
     "max": 6.7001,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 3.4597,
+    "max": 6.7001,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -11696,13 +11748,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 7.61,
     "max": 16.329,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 5.6076,
+    "max": 16.329,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -11740,13 +11797,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 3.5395,
     "max": 5.2606,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 2.9021,
+    "max": 5.2606,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -11784,13 +11846,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 1.569,
     "max": 2.6225,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.1572,
+    "max": 2.6225,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -11835,6 +11902,11 @@
     "checked": "single_run"
    },
    "stressApplied": true,
+   "strictest": {
+    "min": 0.8447,
+    "max": 2.4285,
+    "checked": "single_run"
+   },
    "checked": "single_run",
    "flags": {
     "birthBasisOnly": true,
@@ -11879,6 +11951,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.6268,
+    "max": 1.2411,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -11916,13 +11993,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 2.6541,
     "max": 4.0679,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 2.0616,
+    "max": 4.0679,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -11967,6 +12049,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3999,
+    "max": 1.1968,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12011,6 +12098,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1616,
+    "max": 1.2821,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12055,6 +12147,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3146,
+    "max": 0.7602,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12099,6 +12196,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0408,
+    "max": 0.095,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12143,6 +12245,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1185,
+    "max": 0.2734,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12187,6 +12294,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0926,
+    "max": 0.1765,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12231,6 +12343,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0878,
+    "max": 0.2047,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12275,6 +12392,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2271,
+    "max": 0.4984,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12319,6 +12441,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1463,
+    "max": 0.5259,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12363,6 +12490,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1265,
+    "max": 0.2639,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12407,6 +12539,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1096,
+    "max": 0.332,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12451,6 +12588,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3707,
+    "max": 0.8509,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12495,6 +12637,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.7046,
+    "max": 0.9856,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12539,6 +12686,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.4027,
+    "max": 0.6285,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12583,6 +12735,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.6553,
+    "max": 1.0933,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12627,6 +12784,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1342,
+    "max": 0.2728,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12671,6 +12833,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5666,
+    "max": 0.8403,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12715,6 +12882,11 @@
     "checked": "single_run"
    },
    "stressApplied": true,
+   "strictest": {
+    "min": 0.7889,
+    "max": 2.4128,
+    "checked": "single_run"
+   },
    "checked": "single_run",
    "flags": {
     "birthBasisOnly": true,
@@ -12759,6 +12931,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3647,
+    "max": 1.6867,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12815,6 +12992,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0315,
+    "max": 0.1541,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -12871,6 +13053,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0253,
+    "max": 0.1883,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -12915,6 +13102,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1938,
+    "max": 0.6369,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12959,6 +13151,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1462,
+    "max": 0.8335,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -12996,13 +13193,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 1.6316,
     "max": 2.2959,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.6316,
+    "max": 2.2959,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -13040,13 +13242,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 1.1003,
     "max": 1.6384,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.0809,
+    "max": 1.6384,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -13084,13 +13291,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 1.6965,
     "max": 2.7874,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.6662,
+    "max": 2.7874,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -13135,6 +13347,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5666,
+    "max": 1.0439,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -13172,13 +13389,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 1.395,
     "max": 2.1323,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.3853,
+    "max": 2.1323,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -13223,6 +13445,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.33,
+    "max": 0.8062,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -13267,6 +13494,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.354,
+    "max": 0.9048,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -13311,6 +13543,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3218,
+    "max": 0.9833,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -13348,13 +13585,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 1.6635,
     "max": 4.17,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.2482,
+    "max": 4.17,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -13399,6 +13641,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2788,
+    "max": 0.7017,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -13443,6 +13690,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3545,
+    "max": 0.9685,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -13487,6 +13739,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.6596,
+    "max": 1.8872,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -13531,6 +13788,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.468,
+    "max": 0.9761,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -13575,6 +13837,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.4247,
+    "max": 1.1634,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -13619,6 +13886,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.324,
+    "max": 1.0509,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -13663,6 +13935,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1661,
+    "max": 1.1654,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -13719,6 +13996,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2226,
+    "max": 0.3465,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -13775,6 +14057,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2492,
+    "max": 0.3991,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -13831,6 +14118,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2682,
+    "max": 0.5084,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -13887,6 +14179,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1602,
+    "max": 0.3006,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -13943,6 +14240,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2503,
+    "max": 0.413,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -13987,6 +14289,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1955,
+    "max": 0.7835,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -14024,13 +14331,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 1.4916,
     "max": 2.5453,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.0958,
+    "max": 2.5453,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -14075,6 +14387,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5219,
+    "max": 1.8042,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -14112,13 +14429,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 2.8229,
     "max": 6.6648,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.9391,
+    "max": 6.6648,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -14163,6 +14485,11 @@
     "checked": "single_run"
    },
    "stressApplied": true,
+   "strictest": {
+    "min": 0.8722,
+    "max": 4.8725,
+    "checked": "single_run"
+   },
    "checked": "single_run",
    "flags": {
     "birthBasisOnly": true,
@@ -14219,6 +14546,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0577,
+    "max": 0.2419,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -14275,6 +14607,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1006,
+    "max": 0.3685,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -14331,6 +14668,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0722,
+    "max": 0.3876,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -14387,6 +14729,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.047,
+    "max": 0.3484,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -14443,6 +14790,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0759,
+    "max": 0.5859,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -14499,6 +14851,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1115,
+    "max": 0.5849,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -14555,6 +14912,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0659,
+    "max": 0.6028,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -14599,6 +14961,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.6234,
+    "max": 0.9655,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -14643,6 +15010,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2293,
+    "max": 0.5362,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -14687,6 +15059,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3262,
+    "max": 0.494,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -14731,6 +15108,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1748,
+    "max": 0.3024,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -14775,6 +15157,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.4762,
+    "max": 0.8531,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -14819,6 +15206,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1609,
+    "max": 0.32,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -14863,6 +15255,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2933,
+    "max": 0.5176,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -14919,6 +15316,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1713,
+    "max": 1.2373,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -14975,6 +15377,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0475,
+    "max": 0.273,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -15031,6 +15438,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0242,
+    "max": 0.1583,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -15087,6 +15499,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.044,
+    "max": 0.302,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -15143,6 +15560,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0461,
+    "max": 0.1794,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -15199,6 +15621,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0471,
+    "max": 0.2816,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -15255,6 +15682,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.339,
+    "max": 2.7216,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -15299,6 +15731,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.6459,
+    "max": 1.6055,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -15343,6 +15780,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.4087,
+    "max": 0.8085,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -15387,6 +15829,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5168,
+    "max": 1.1192,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -15431,6 +15878,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5712,
+    "max": 1.3098,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -15475,6 +15927,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3359,
+    "max": 0.6114,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -15519,6 +15976,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.4913,
+    "max": 1.0061,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -15563,6 +16025,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.747,
+    "max": 1.783,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -15607,6 +16074,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2526,
+    "max": 0.4956,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -15651,6 +16123,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.7242,
+    "max": 1.4483,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -15695,6 +16172,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.8465,
+    "max": 1.7771,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -15739,6 +16221,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5062,
+    "max": 0.8413,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -15783,6 +16270,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5316,
+    "max": 1.0367,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -15839,6 +16331,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3537,
+    "max": 0.8626,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -15895,6 +16392,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.895,
+    "max": 2.5232,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -15951,6 +16453,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.4522,
+    "max": 2.6917,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -16007,6 +16514,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.4361,
+    "max": 0.9621,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -16063,6 +16575,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5991,
+    "max": 1.3634,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -16119,6 +16636,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.6296,
+    "max": 1.3374,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -16175,6 +16697,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.9267,
+    "max": 1.7787,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -16231,6 +16758,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2726,
+    "max": 0.7512,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -16287,6 +16819,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1042,
+    "max": 0.2242,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -16343,6 +16880,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2611,
+    "max": 0.5196,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -16399,6 +16941,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.226,
+    "max": 0.5133,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -16455,6 +17002,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1146,
+    "max": 0.2773,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -16511,6 +17063,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1969,
+    "max": 0.3986,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -16555,6 +17112,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3498,
+    "max": 1.5829,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -16599,6 +17161,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1742,
+    "max": 0.5485,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -16643,6 +17210,11 @@
     "checked": "single_run"
    },
    "stressApplied": true,
+   "strictest": {
+    "min": 0.9275,
+    "max": 3.0858,
+    "checked": "single_run"
+   },
    "checked": "single_run",
    "flags": {
     "birthBasisOnly": true,
@@ -16687,6 +17259,11 @@
     "checked": "single_run"
    },
    "stressApplied": true,
+   "strictest": {
+    "min": 0.8217,
+    "max": 2.7303,
+    "checked": "single_run"
+   },
    "checked": "single_run",
    "flags": {
     "birthBasisOnly": true,
@@ -16731,6 +17308,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.6347,
+    "max": 1.2237,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -16775,6 +17357,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.54,
+    "max": 1.6702,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -16819,6 +17406,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0851,
+    "max": 0.3886,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -16863,6 +17455,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0412,
+    "max": 0.3957,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -16907,6 +17504,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2288,
+    "max": 0.7179,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -16951,6 +17553,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2641,
+    "max": 0.8651,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -16995,6 +17602,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2076,
+    "max": 1.0638,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -17039,6 +17651,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5417,
+    "max": 1.4941,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -17083,6 +17700,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.77,
+    "max": 1.0886,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -17127,6 +17749,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.6174,
+    "max": 0.898,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -17164,13 +17791,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 1.1456,
     "max": 1.7907,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.1456,
+    "max": 1.7907,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -17215,6 +17847,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.8683,
+    "max": 1.286,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -17259,6 +17896,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.7494,
+    "max": 1.1073,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -17303,6 +17945,11 @@
     "checked": "single_run"
    },
    "stressApplied": true,
+   "strictest": {
+    "min": 0.8446,
+    "max": 1.9586,
+    "checked": "single_run"
+   },
    "checked": "single_run",
    "flags": {
     "birthBasisOnly": true,
@@ -17347,6 +17994,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5446,
+    "max": 1.6885,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -17391,6 +18043,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.6181,
+    "max": 2.1932,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -17447,6 +18104,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.7856,
+    "max": 1.4055,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -17503,6 +18165,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.8401,
+    "max": 1.1657,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -17559,6 +18226,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.0644,
+    "max": 1.4476,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -17615,6 +18287,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.1865,
+    "max": 1.8003,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -17671,6 +18348,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.8499,
+    "max": 1.2078,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -17727,6 +18409,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.9574,
+    "max": 1.3033,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -17783,6 +18470,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0805,
+    "max": 0.617,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -17839,6 +18531,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0341,
+    "max": 0.5095,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -17883,6 +18580,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0932,
+    "max": 0.248,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -17927,6 +18629,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0568,
+    "max": 0.3711,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -17971,6 +18678,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.8251,
+    "max": 1.7847,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -18015,6 +18727,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5837,
+    "max": 1.596,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -18059,6 +18776,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.6337,
+    "max": 1.9181,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -18103,6 +18825,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2031,
+    "max": 0.3591,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -18140,13 +18867,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 1.1963,
     "max": 1.65,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.1914,
+    "max": 1.65,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -18191,6 +18923,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.7632,
+    "max": 1.2961,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -18235,6 +18972,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3782,
+    "max": 0.6917,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -18279,6 +19021,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.6867,
+    "max": 1.1049,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -18335,6 +19082,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1505,
+    "max": 1.7701,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -18391,6 +19143,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0295,
+    "max": 0.266,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -18447,6 +19204,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0715,
+    "max": 0.6916,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -18503,6 +19265,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0652,
+    "max": 0.6756,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -18559,6 +19326,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1138,
+    "max": 0.5095,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -18615,6 +19387,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0603,
+    "max": 0.5459,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -18659,6 +19436,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3025,
+    "max": 0.6836,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -18703,6 +19485,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0298,
+    "max": 0.0648,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -18747,6 +19534,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0866,
+    "max": 0.1948,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -18791,6 +19583,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0873,
+    "max": 0.2093,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -18835,6 +19632,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0949,
+    "max": 0.1576,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -18879,6 +19681,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0747,
+    "max": 0.1608,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -18923,6 +19730,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3903,
+    "max": 1.1825,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -18979,6 +19791,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5731,
+    "max": 0.9409,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -19035,6 +19852,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3389,
+    "max": 0.6001,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -19091,6 +19913,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3602,
+    "max": 0.5161,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -19147,6 +19974,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.4895,
+    "max": 1.0549,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -19203,6 +20035,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.564,
+    "max": 0.781,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -19259,6 +20096,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.9561,
+    "max": 1.3323,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -19315,6 +20157,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5929,
+    "max": 0.825,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -19371,6 +20218,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5162,
+    "max": 0.7033,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -19427,6 +20279,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.2376,
+    "max": 2.1644,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -19483,6 +20340,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5337,
+    "max": 1.7401,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -19539,6 +20401,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.4802,
+    "max": 1.6928,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -19595,6 +20462,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1814,
+    "max": 0.4987,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -19651,6 +20523,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5095,
+    "max": 1.3377,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -19707,6 +20584,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5136,
+    "max": 1.4825,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -19763,6 +20645,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2783,
+    "max": 0.8102,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -19819,6 +20706,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3809,
+    "max": 0.9844,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -19875,6 +20767,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.888,
+    "max": 1.3842,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -19931,6 +20828,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.9424,
+    "max": 1.4698,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -19987,6 +20889,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.9327,
+    "max": 2.5598,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -20043,6 +20950,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.4553,
+    "max": 1.0951,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -20099,6 +21011,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2832,
+    "max": 0.4054,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -20155,6 +21072,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.8634,
+    "max": 1.244,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -20211,6 +21133,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.4038,
+    "max": 0.5923,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -20267,6 +21194,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.1336,
+    "max": 1.5037,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -20323,6 +21255,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.3448,
+    "max": 2.3177,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -20379,6 +21316,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.2609,
+    "max": 2.4572,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -20423,6 +21365,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0757,
+    "max": 0.3215,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -20467,6 +21414,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0336,
+    "max": 0.4979,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -20511,6 +21463,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.6281,
+    "max": 1.8332,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -20555,6 +21512,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2489,
+    "max": 1.4617,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -20592,13 +21554,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 2.4609,
     "max": 4.6949,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 2.4451,
+    "max": 4.6949,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -20636,13 +21603,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 1.0926,
     "max": 1.5322,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.0926,
+    "max": 1.5322,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -20687,6 +21659,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5852,
+    "max": 0.8907,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -20724,13 +21701,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 1.3178,
     "max": 2.0843,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.3075,
+    "max": 2.0843,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -20775,6 +21757,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.4992,
+    "max": 0.8433,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -20819,6 +21806,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.9935,
+    "max": 1.4213,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -20863,6 +21855,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.4144,
+    "max": 1.378,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -20907,6 +21904,11 @@
     "checked": "single_run"
    },
    "stressApplied": true,
+   "strictest": {
+    "min": 0.8806,
+    "max": 2.9077,
+    "checked": "single_run"
+   },
    "checked": "single_run",
    "flags": {
     "birthBasisOnly": true,
@@ -20951,6 +21953,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2652,
+    "max": 0.5562,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -20995,6 +22002,11 @@
     "checked": "single_run"
    },
    "stressApplied": true,
+   "strictest": {
+    "min": 0.7876,
+    "max": 1.7169,
+    "checked": "single_run"
+   },
    "checked": "single_run",
    "flags": {
     "birthBasisOnly": true,
@@ -21039,6 +22051,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.6304,
+    "max": 1.503,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -21083,6 +22100,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.7023,
+    "max": 1.1195,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -21127,6 +22149,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5424,
+    "max": 1.1269,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -21171,6 +22198,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0383,
+    "max": 0.0943,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -21215,6 +22247,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0751,
+    "max": 0.1909,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -21259,6 +22296,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1324,
+    "max": 0.2449,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -21303,6 +22345,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0573,
+    "max": 0.177,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -21359,6 +22406,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3528,
+    "max": 1.216,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -21415,6 +22467,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1555,
+    "max": 0.3393,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -21471,6 +22528,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1853,
+    "max": 0.4159,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -21527,6 +22589,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3013,
+    "max": 0.7103,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -21583,6 +22650,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1259,
+    "max": 0.3347,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -21639,6 +22711,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1997,
+    "max": 0.4484,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -21683,6 +22760,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0338,
+    "max": 0.125,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -21727,6 +22809,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0519,
+    "max": 0.1761,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -21771,6 +22858,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1593,
+    "max": 0.3172,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -21815,6 +22907,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0525,
+    "max": 0.2207,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -21852,13 +22949,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 2.087,
     "max": 4.711,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 1.6566,
+    "max": 4.711,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -21903,6 +23005,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3445,
+    "max": 0.8028,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -21947,6 +23054,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.4303,
+    "max": 1.0719,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -21991,6 +23103,11 @@
     "checked": "single_run"
    },
    "stressApplied": true,
+   "strictest": {
+    "min": 0.822,
+    "max": 2.2354,
+    "checked": "single_run"
+   },
    "checked": "single_run",
    "flags": {
     "birthBasisOnly": true,
@@ -22035,6 +23152,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.555,
+    "max": 1.0737,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -22079,6 +23201,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5415,
+    "max": 1.3191,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -22116,13 +23243,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 3.7928,
     "max": 14.0124,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 3.0083,
+    "max": 14.0124,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -22167,6 +23299,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.5403,
+    "max": 1.2354,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -22211,6 +23348,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2377,
+    "max": 1.136,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -22255,6 +23397,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1541,
+    "max": 0.5035,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -22299,6 +23446,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2211,
+    "max": 0.6978,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -22343,6 +23495,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3223,
+    "max": 1.2906,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -22387,6 +23544,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2381,
+    "max": 0.8233,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -22431,6 +23593,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.3199,
+    "max": 1.9342,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -22475,6 +23642,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1113,
+    "max": 1.9113,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -22519,6 +23691,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.8023,
+    "max": 2.1839,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -22563,6 +23740,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.4362,
+    "max": 2.4714,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -22619,6 +23801,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2665,
+    "max": 2.5462,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -22675,6 +23862,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0406,
+    "max": 0.3179,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -22731,6 +23923,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1753,
+    "max": 0.9689,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -22787,6 +23984,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2352,
+    "max": 1.467,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -22843,6 +24045,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1811,
+    "max": 0.8553,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -22899,6 +24106,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1295,
+    "max": 0.7844,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -22943,6 +24155,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1561,
+    "max": 0.8142,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -22987,6 +24204,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0763,
+    "max": 0.7587,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -23031,6 +24253,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0323,
+    "max": 0.4707,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -23075,6 +24302,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0248,
+    "max": 0.6145,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -23131,6 +24363,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0687,
+    "max": 0.3341,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -23187,6 +24424,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0752,
+    "max": 0.5692,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -23243,6 +24485,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0778,
+    "max": 0.2749,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -23299,6 +24546,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.0419,
+    "max": 0.2961,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": false,
@@ -23336,13 +24588,18 @@
    "passportStatus": "none",
    "unusablePassportSide": null,
    "fileVerdict": "above",
-   "verdict": "above",
+   "verdict": "above on the country of birth measure only",
    "range": {
     "min": 3.4002,
     "max": 6.5103,
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 2.7015,
+    "max": 6.5103,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -23387,6 +24644,11 @@
     "checked": "single_run"
    },
    "stressApplied": true,
+   "strictest": {
+    "min": 0.9973,
+    "max": 2.5855,
+    "checked": "single_run"
+   },
    "checked": "single_run",
    "flags": {
     "birthBasisOnly": true,
@@ -23431,6 +24693,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.127,
+    "max": 0.314,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -23475,6 +24742,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2075,
+    "max": 0.5971,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -23519,6 +24791,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2273,
+    "max": 0.7114,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -23563,6 +24840,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.2974,
+    "max": 0.5361,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,
@@ -23607,6 +24889,11 @@
     "checked": "reproduced_twice"
    },
    "stressApplied": false,
+   "strictest": {
+    "min": 0.1779,
+    "max": 0.48,
+    "checked": "single_run"
+   },
    "checked": "reproduced_twice",
    "flags": {
     "birthBasisOnly": true,

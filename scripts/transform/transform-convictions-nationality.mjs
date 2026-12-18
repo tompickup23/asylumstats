@@ -220,6 +220,8 @@ const nat = JSON.parse(natBuf.toString("utf8"));
 const OFFENCE_MAP = { six_groups: "six", damage: "cda", violence: "violence_2020_2022" };
 const keyOf = (o) => OFFENCE_MAP[o] ?? o;
 const STATES = ["above", "below", "below on the country of birth measure only", "depends on the population measure", "not distinguishable"];
+/** The public states: the file's five plus "above on the country of birth measure only", made symmetric with below. */
+const PUBLIC_STATES = ["above", "above on the country of birth measure only", "below", "below on the country of birth measure only", "depends on the population measure", "not distinguishable"];
 const STRESS_SENSITIVITIES = ["growth_as_men_18_to_39", "asylum_claimant_profile"];
 const tablesFor = (k) => (k === "20A.2" || k === "19C" ? "Tables 1C to 6C" : k === "violence_2020_2022" ? "Tables 1A to 3A" : "Tables 1A to 6A");
 const crosses = (lo, hi) => lo <= 1 && hi >= 1;
@@ -258,6 +260,13 @@ const nationalities = nat.pairs.map((p) => {
   }
   const stressApplied = !crosses(ulo, uhi) && crosses(lo, hi);
   if (stressApplied) stressMoves.push(`${p.nationality} ${offenceKey}: ${p.public_verdict} to not distinguishable`);
+  // Symmetry step, after the stress step: an "above" resting on the country of birth measure alone (no usable
+  // passport measure) is "above on the country of birth measure only", exactly as below is. That measure
+  // counts naturalised British citizens, which pulls a ratio down, and misses nationals born elsewhere,
+  // which pulls it up; which is nearer the truth is not known, so neither direction is privileged.
+  const afterStress = stressApplied ? "not distinguishable" : p.public_verdict;
+  const verdict = afterStress === "above" && p.flags.birth_basis_only ? "above on the country of birth measure only" : afterStress;
+  if (!PUBLIC_STATES.includes(verdict)) fail(`unexpected state ${verdict}`);
   const usableStatus = p.passport_basis_status === "usable" ? "usable" : p.passport_basis_status.startsWith("unusable") ? "unusable" : "none";
   return {
     nationality: p.nationality,
@@ -272,9 +281,11 @@ const nationalities = nat.pairs.map((p) => {
     /** Which side of 1 an unusable passport basis falls on. Its number is never published. */
     unusablePassportSide: p.unusable_passport_side_of_1 ?? null,
     fileVerdict: p.public_verdict,
-    verdict: stressApplied ? "not distinguishable" : p.public_verdict,
+    verdict,
     range: stressApplied ? { min: lo, max: hi, checked: "single_run" } : { min: ulo, max: uhi, checked: p.checked },
     stressApplied,
+    /** The range the strictest test reaches (calculated once): the usable range widened by the stress figures. */
+    strictest: { min: lo, max: hi, checked: "single_run" },
     checked: stressApplied ? "single_run" : p.checked,
     flags: {
       birthBasisOnly: p.flags.birth_basis_only,
@@ -330,7 +341,7 @@ const mart = {
     courts: ex.meta.sources.find((s) => s.id === "moj_cjsq")
   },
   export: { path: "data/canonical/moj_pnc_nationality/convictions-nationality-export.json", sha256: sha256(exportBuf), built: ex.meta.built },
-  nationalityExport: { path: "data/canonical/moj_pnc_nationality/nationality_public.json", sha256: sha256(natBuf), built: nat.meta.built, run: nat.meta.run, verdictRule: nat.meta.verdict_rule },
+  nationalityExport: { path: "data/canonical/moj_pnc_nationality/nationality_public.json", sha256: sha256(natBuf), built: nat.meta.built, run: nat.meta.run },
   unit: ex.meta.unit,
   foreignRecordedDefinition: ex.meta.foreign_recorded_definition,
   shareDefinitions: ex.meta.share_definitions,
@@ -349,6 +360,8 @@ const mart = {
 writeFileSync(OUT, `${JSON.stringify(mart, null, 1)}\n`);
 console.log(`Checked ${checkedCounts} counts and ${checkedShares} shares against the workbook: all equal.`);
 for (const line of looseBounds) console.log(`Bounded share (inside the export range, tighter): ${line}`);
+const symmetric = nationalities.filter((n) => n.verdict === "above on the country of birth measure only");
+console.log(`Symmetry step moved ${symmetric.length} pairs from above to above on the country of birth measure only.`);
 const tally = {};
 for (const n of nationalities) tally[n.verdict] = (tally[n.verdict] ?? 0) + 1;
 console.log(`Stress rule moved ${stressMoves.length} pairs: ${stressMoves.join("; ") || "none"}.`);

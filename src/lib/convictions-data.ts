@@ -92,9 +92,10 @@ export interface BasisEntry {
   range: [number, number];
 }
 
-/** The five public states, from the second computation's rule plus the stricter stress step. */
+/** The six public states: the second computation's five, the stress step, and above made symmetric with below. */
 export type Verdict =
   | "above"
+  | "above on the country of birth measure only"
   | "below"
   | "below on the country of birth measure only"
   | "depends on the population measure"
@@ -118,6 +119,8 @@ export interface NationalityRecord {
   /** The range shown: the usable range, or the stress-widened range where the stress step applied. */
   range: { min: number; max: number; checked: Checked };
   stressApplied: boolean;
+  /** The range the strictest test reaches, calculated once: the usable range widened by the stress figures. */
+  strictest: { min: number; max: number; checked: Checked };
   checked: Checked;
   flags: { birthBasisOnly: boolean; passportUnusable: boolean; violence2020To2022Only: boolean; fewerThan100: boolean; nonResidentCaveat: boolean };
 }
@@ -166,7 +169,7 @@ export interface ConvictionsMart {
   excludedNoBasis: ExcludedPair[];
   /** The grid's rows: nationalities with at least three of the seven offence groups over the threshold. */
   matrixRows: string[];
-  nationalityExport: { path: string; sha256: string; built: string; run: string; verdictRule: string[] };
+  nationalityExport: { path: string; sha256: string; built: string; run: string };
   faults: {
     violenceSeries: { rows: ViolenceYear[]; note: string };
     unknownShare: Array<{ offence_key: string; offence: string; year: number; unknown_share: V }>;

@@ -518,20 +518,40 @@ export function kitFigures(): FigureSet {
 
 export const VERDICT_LABEL: Record<Verdict, string> = {
   above: "Above",
+  "above on the country of birth measure only": "Above on the country of birth measure only",
   below: "Below",
   "below on the country of birth measure only": "Below on the country of birth measure only",
   "depends on the population measure": "Depends on the measure",
   "not distinguishable": "Not distinguishable"
 };
 export const VERDICT_SENTENCE: Record<Verdict, string> = {
-  above: "above the age and sex benchmark on every test, including the strictest, for usual residents; not tested against people not usually resident",
-  below: "below the age and sex benchmark on every test, on both population measures",
-  "below on the country of birth measure only": "below the benchmark on the country of birth measure, the only usable one; that measure counts naturalised British citizens, so it can only understate",
+  above: "above the age and sex benchmark on every test, including the strictest, on both population measures, for usual residents; not tested against people not usually resident",
+  "above on the country of birth measure only": "above the benchmark on every test on the country of birth measure, the only usable one, for usual residents; not tested against people not usually resident",
+  below: "below the age and sex benchmark on every test, including the strictest, on both population measures",
+  "below on the country of birth measure only": "below the benchmark on every test on the country of birth measure, the only usable one",
   "depends on the population measure": "above or below the benchmark depending on the population measure",
   "not distinguishable": "not distinguishable from the age and sex benchmark"
 };
 /** Verdict groups in display order: never an order of size. */
-export const VERDICT_ORDER: Verdict[] = ["above", "below", "below on the country of birth measure only", "depends on the population measure", "not distinguishable"];
+export const VERDICT_ORDER: Verdict[] = [
+  "above",
+  "above on the country of birth measure only",
+  "below",
+  "below on the country of birth measure only",
+  "depends on the population measure",
+  "not distinguishable"
+];
+
+/** The two states that rest on the country of birth measure alone; read them with BIRTH_MEASURE_NOTE. */
+export const BIRTH_ONLY: Verdict[] = ["above on the country of birth measure only", "below on the country of birth measure only"];
+
+/** What the country of birth measure does to a ratio: both directions, neither privileged. */
+export const BIRTH_MEASURE_NOTE =
+  "The country of birth measure counts naturalised British citizens, which pulls a ratio down, and misses nationals born elsewhere, which pulls it up. Which is nearer the truth is not known.";
+
+/** How every displayed nationality range is described. */
+export const RANGE_DESCRIPTION =
+  "lowest to highest ratio on the usable population measures across every sensitivity; the strictest test decides the result and can reach beyond the range shown";
 
 /** Offence groups in the grid: the seven groups (violence 2020 to 2022 only) and the six groups. Single codes stay in the full table. */
 export const GRID_OFFENCES = ["sexual", "robbery", "theft", "cda", "drugs", "weapons", "violence_2020_2022", "six"] as const;
