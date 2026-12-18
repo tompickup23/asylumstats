@@ -13,6 +13,7 @@ import type { APIRoute } from "astro";
 import { SITE_NAME, SITE_URL, buildAbsoluteUrl } from "../lib/site";
 import { explainerPath, getExplainers } from "../lib/explainers";
 import { getLeagueTables, tableCsvPath, tablePath } from "../lib/league-tables";
+import { iwScopePages } from "../lib/league-tables/kit-illegal-working";
 
 export const prerender = true;
 
@@ -48,6 +49,14 @@ function buildLlmsTxt(): string {
     "",
     link("League tables", "/tables/", "every UK council in the Home Office local authority table, one list per measure."),
     ...tables.map((t) => link(t.title, tablePath(t.slug), t.seoDescription)),
+    "",
+    "## Illegal working penalties by region and nation",
+    "",
+    ...iwScopePages("group").map((p) => link(p.title, p.path, p.description)),
+    "",
+    "## Illegal working penalties: each council and the councils either side of it",
+    "",
+    ...iwScopePages("near").map((p) => link(p.title, p.path, p.description)),
     "",
     "## Method and sources",
     "",

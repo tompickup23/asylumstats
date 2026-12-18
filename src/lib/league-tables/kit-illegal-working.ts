@@ -124,3 +124,14 @@ export function iwLeaguePages(): { data: LeagueTableData; pages: LeaguePage[] } 
 export function iwNearPath(areaCode: string): string | undefined {
   return iwLeaguePages().pages.find((p) => p.scope.kind === "near" && (p.scope as { focus?: string }).focus === areaCode)?.path;
 }
+
+/**
+ * The league's scope pages, all councils left out: the 12 region and nation pages ("group")
+ * and the 361 "either side" pages ("near"). The sitemap and llms.txt list all 373; the
+ * search index takes the regions only, so a search for a council lands on its place page.
+ */
+export function iwScopePages(kind?: "group" | "near"): { path: string; title: string; description: string; kind: "group" | "near"; name: string }[] {
+  return iwLeaguePages()
+    .pages.filter((p) => p.scope.kind !== "all" && (!kind || p.scope.kind === kind))
+    .map((p) => ({ path: p.path, title: p.title, description: p.description, kind: p.scope.kind as "group" | "near", name: p.scope.name }));
+}
