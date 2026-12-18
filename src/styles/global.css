@@ -26,6 +26,19 @@
 :root {
   color-scheme: light dark;
 
+  /* === Estate Kit scale names (0.9.0). The kit's header, family footer and league read
+     these; the values are the kit's own for this site (src/vendor/estate-kit/generated/
+     sites/asylumstats.css). Only the names this sheet lacked: no existing token changes. === */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-md: 1.1875rem;
+
   /* === Shared neutrals. Identical on all five sites. === */
   --bg: #ffffff;
   --bg-subtle: #f5f6f7;
@@ -45,6 +58,13 @@
   /* === The only per site block. === */
   --accent: #2f5773;        /* links, headings and rules on white */
   --accent-bright: #82abcb; /* the mark and the URL on the dark ground */
+  /* The Estate Kit band (site header, league head): one ground on every site, this site's
+     bright accent as its rule. Values from the kit's generated/sites/asylumstats.css. */
+  --ek-band-rule: #82abcb;
+  --ek-band-ground: #0f1317;
+  --ek-band-ink: #f4f6f7;
+  --ek-band-muted: #98a3ac;
+  --ek-band-hairline: #34373b;
   --accent-wash: #eef3f7;   /* stat tiles and card hovers */
   /* What prints ON the accent: the skip link, a solid button, the white shape inside
      the site mark. It is a token rather than a hard coded #ffffff because the accent
@@ -106,6 +126,11 @@
   --accent-bright: #82abcb;
   --accent-wash: #122430;
   --accent-ink: #0f1317;
+  --ek-band-rule: #82abcb;
+  --ek-band-ground: #262d34;
+  --ek-band-ink: #f4f6f7;
+  --ek-band-muted: #98a3ac;
+  --ek-band-hairline: #474d53;
 
   --positive: #6fcf9a;
   --warning: #f0b03e;
@@ -141,6 +166,11 @@
     --accent-bright: #82abcb;
     --accent-wash: #122430;
     --accent-ink: #0f1317;
+    --ek-band-rule: #82abcb;
+    --ek-band-ground: #262d34;
+    --ek-band-ink: #f4f6f7;
+    --ek-band-muted: #98a3ac;
+    --ek-band-hairline: #474d53;
 
     --positive: #6fcf9a;
     --warning: #f0b03e;
@@ -248,152 +278,6 @@ textarea {
   z-index: 1;
   width: min(1220px, calc(100% - 2rem));
   margin: 0 auto;
-}
-
-.skip-link {
-  position: absolute;
-  left: 1rem;
-  top: 1rem;
-  z-index: 40;
-  padding: 0.85rem 1rem;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 600;
-  text-decoration: none;
-  transform: translateY(-150%);
-}
-
-.skip-link:focus-visible {
-  transform: translateY(0);
-}
-
-/* The accent is a 4px rule along the top of the header, not a fill behind it.
-   A solid brand-coloured bar pushes a public-data site towards looking like an official
-   scheme, which is the last thing a site republishing Home Office figures should look
-   like. The rule reads as brand at a glance and claims nothing. */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  border-top: 4px solid var(--accent);
-  border-bottom: 1px solid var(--border);
-  background: var(--bg);
-}
-
-.site-header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.7rem 0;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.9rem;
-  text-decoration: none;
-}
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-}
-
-.brand-copy {
-  display: grid;
-  gap: 0.12rem;
-}
-
-.brand-copy > span {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  color: var(--text);
-}
-
-.brand-copy small {
-  color: var(--text-faint);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.45rem;
-}
-
-.site-tools {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  flex: 1;
-}
-
-.site-nav a {
-  padding: 0.72rem 1rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: var(--bg-subtle);
-  color: var(--text);
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.site-nav a.priority {
-  border-color: var(--border);
-  background: var(--bg-subtle);
-}
-
-.site-nav a:hover,
-.site-nav a:focus-visible {
-  border-color: var(--border-strong);
-  background: var(--bg-subtle);
-}
-
-.site-nav a[aria-current="page"] {
-  color: var(--accent-ink);
-  border-color: var(--border);
-  background: var(--accent);
-}
-
-.search-launch {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  min-height: 2.9rem;
-  padding: 0.68rem 0.9rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg-subtle);
-  color: var(--text);
-  cursor: pointer;
-}
-
-.search-launch:hover,
-.search-launch:focus-visible {
-  border-color: var(--border-strong);
-  background: var(--bg-subtle);
-}
-
-.search-shortcut {
-  padding: 0.18rem 0.46rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg-subtle);
-  color: var(--text-muted);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .site-search-shell {
@@ -1173,14 +1057,6 @@ button.source-pill {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   overflow: hidden;
-}
-
-.home-layout .site-header {
-  top: 0;
-}
-
-.home-layout .brand-copy > span {
-  font-size: 1rem;
 }
 
 .home-main {
@@ -4558,34 +4434,6 @@ tr:last-child td {
 }
 
 @media (max-width: 900px) {
-  /* These used to stack the header into a column, because the header itself was the flex
-     row. It is now a full-width band with .site-header-inner inside it, and stacking is
-     the wrong answer anyway: brand, search and menu fit on one row at 375px and the
-     header should stay one line deep. */
-  .site-header-inner {
-    padding: 0.55rem 0;
-    gap: 0.5rem;
-  }
-
-  .site-tools {
-    flex: 0 0 auto;
-    gap: 0.35rem;
-  }
-
-  .site-nav {
-    width: 100%;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    overflow-x: auto;
-    padding-bottom: 0.2rem;
-  }
-
-  .site-nav a {
-    padding: 0.66rem 0.85rem;
-    font-size: 0.84rem;
-    white-space: nowrap;
-  }
-
   .page-contents-links {
     overflow-x: auto;
     padding-bottom: 0.2rem;
@@ -4607,10 +4455,6 @@ tr:last-child td {
   .region-map-stage,
   .region-map-stage.is-compact {
     grid-template-columns: 1fr;
-  }
-
-  .home-layout .site-header {
-    top: 0;
   }
 
   .home-screen.priority-section {

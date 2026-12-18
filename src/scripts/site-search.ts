@@ -101,7 +101,8 @@ export function initSiteSearch(): void {
   }
 
   const panel = root.querySelector<HTMLElement>("[data-site-search-panel]");
-  const openButtons = Array.from(document.querySelectorAll<HTMLElement>("[data-site-search-open]"));
+  // The header's door ([data-door], a link to /places/ with no script) and any page button.
+  const openButtons = Array.from(document.querySelectorAll<HTMLElement>("[data-site-search-open], [data-door]"));
   const closeButtons = Array.from(root.querySelectorAll<HTMLElement>("[data-site-search-close]"));
   const input = root.querySelector<HTMLInputElement>("[data-site-search-input]");
   const status = root.querySelector<HTMLElement>("[data-site-search-status]");
@@ -120,6 +121,7 @@ export function initSiteSearch(): void {
   hint && (hint.textContent = formatHint());
 
   function setOpen(nextOpen: boolean): void {
+    for (const button of openButtons) button.setAttribute("aria-expanded", String(nextOpen));
     rootElement.hidden = !nextOpen;
     rootElement.toggleAttribute("inert", !nextOpen);
     rootElement.setAttribute("aria-hidden", nextOpen ? "false" : "true");
@@ -136,7 +138,9 @@ export function initSiteSearch(): void {
     }
 
     inputElement.blur();
-    lastFocusedElement?.focus();
+    // A door inside the closed phone menu is no longer shown: return to one that is.
+    const back = lastFocusedElement?.offsetParent ? lastFocusedElement : openButtons.find((button) => button.offsetParent);
+    back?.focus();
   }
 
   function renderEntry(entry: SiteSearchEntry): string {
@@ -197,7 +201,12 @@ export function initSiteSearch(): void {
   }
 
   for (const button of openButtons) {
-    button.addEventListener("click", () => setOpen(true));
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      // The phone menu is a <details>: close it so the dialog is not opened behind it.
+      button.closest<HTMLDetailsElement>("details[open]")?.removeAttribute("open");
+      setOpen(true);
+    });
   }
 
   for (const button of closeButtons) {
