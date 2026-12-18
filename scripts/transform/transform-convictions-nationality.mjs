@@ -25,7 +25,7 @@
  *   node scripts/transform/transform-convictions-nationality.mjs
  */
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import XLSX from "../lib/xlsx.mjs";
@@ -33,6 +33,8 @@ import XLSX from "../lib/xlsx.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const RAW = resolve(ROOT, "data/raw/moj_pnc_nationality");
 const EXPORT_PATH = resolve(ROOT, "data/canonical/moj_pnc_nationality/convictions-nationality-export.json");
+/** The second, independent computation of the nationality results: the public verdicts and ranges. */
+const NATIONALITY_PATH = resolve(ROOT, "data/canonical/moj_pnc_nationality/nationality_public.json");
 const OUT = resolve(ROOT, "src/data/live/convictions-nationality.json");
 
 const YEARS = [2020, 2021, 2022, 2023, 2024, 2025];
@@ -210,50 +212,103 @@ for (const rec of ex.shares) {
 const benchmarks = ex.benchmarks.filter((b) => OFFENCE_KEYS.has(b.offence_key) && b.offence_key !== "20A.1");
 const trends = ex.trends;
 
-/** Keep a basis entry's quotable fields; the sensitivities stay as min, max and central. */
-function basisEntry(b) {
+// 4. Nationality results, from the second computation (nationality_public.json). Nothing from the first
+// export's nationality section is used: its passport-counted verdict and range let an unusable passport
+// basis into the published range.
+const natBuf = readFileSync(NATIONALITY_PATH);
+const nat = JSON.parse(natBuf.toString("utf8"));
+const OFFENCE_MAP = { six_groups: "six", damage: "cda", violence: "violence_2020_2022" };
+const keyOf = (o) => OFFENCE_MAP[o] ?? o;
+const STATES = ["above", "below", "below on the country of birth measure only", "depends on the population measure", "not distinguishable"];
+const STRESS_SENSITIVITIES = ["growth_as_men_18_to_39", "asylum_claimant_profile"];
+const tablesFor = (k) => (k === "20A.2" || k === "19C" ? "Tables 1C to 6C" : k === "violence_2020_2022" ? "Tables 1A to 3A" : "Tables 1A to 6A");
+const crosses = (lo, hi) => lo <= 1 && hi >= 1;
+
+/** A usable basis: the census category it is counted on and its own range. No unusable basis is ever kept. */
+function basisOut(b) {
   if (!b) return null;
-  const sens = {};
-  for (const [k, v] of Object.entries(b.sensitivities ?? {})) if (v) sens[k] = { central: v.central?.value ?? null, checked: v.central?.checked ?? null, min: v.min, max: v.max };
   return {
-    usedInVerdict: b.used_in_verdict,
-    label: b.label ?? null,
+    census: b.census_label,
     passportOverBirthCensus: b.passport_over_birth_census ?? null,
     ratioCentral: b.ratio_central,
-    ratioPoisson95: b.ratio_poisson_95,
-    envelope: b.envelope,
-    range: b.range,
-    sensitivities: sens
+    poisson95: b.poisson_95,
+    range: b.range
   };
 }
 
-const nationalities = ex.nationalities
-  .filter((n) => NATIONALITY_KEYS.has(n.offence_key))
-  .map((n) => ({
-    nationality: n.nationality,
-    offenceKey: n.offence_key,
-    offence: n.offence,
-    period: n.period,
-    sourceTables: n.source_tables,
-    observed: { lower: n.observed.lower, upper: n.observed.upper, central: n.observed.central ?? null, suppressedCellsInPool: n.observed.suppressed_cells_in_pool },
-    birth: basisEntry(n.bases.birth),
-    passport: basisEntry(n.bases.passport),
-    // The public verdict is the stricter one, with the unreliable passport measure counted.
-    verdict: n.verdict_if_unreliable_passport_counted,
-    range: {
-      min: n.overall_range_if_unreliable_passport_counted.min,
-      max: n.overall_range_if_unreliable_passport_counted.max,
-      basis: "derived",
-      checked: "single_run"
-    },
-    verdictUsableBasesOnly: n.verdict,
-    flags: {
-      birthBasisOnly: n.flags.birth_basis_only,
-      passportUnreliable: n.flags.passport_unreliable,
-      violence2020To2022Only: n.flags.violence_2020_2022_only,
-      pncCourtsCodeMismatch: n.flags.pnc_courts_code_mismatch
+const stressMoves = [];
+const nationalities = nat.pairs.map((p) => {
+  const offenceKey = keyOf(p.offence);
+  if (!NATIONALITY_KEYS.has(offenceKey)) fail(`unexpected offence ${p.offence} in nationality_public.json`);
+  if (!STATES.includes(p.public_verdict)) fail(`unexpected verdict "${p.public_verdict}" for ${p.nationality} ${p.offence}`);
+  const [ulo, uhi] = p.range_usable;
+  // The stricter step: widen the usable range with the stress test of sensitivities (iii) and (iv), the
+  // same structures combined with the population bounds. Where the widened range crosses 1 and the usable
+  // range did not, the result holds on every test but the strictest, so it is not distinguishable; the
+  // widened range is shown, and it was calculated once.
+  let lo = ulo;
+  let hi = uhi;
+  for (const b of Object.values(p.bases)) {
+    for (const k of STRESS_SENSITIVITIES) {
+      const sv = b.sensitivities?.[k];
+      if (!sv) continue;
+      if (typeof sv.stress_min_at_high_population === "number") lo = Math.min(lo, sv.stress_min_at_high_population);
+      if (typeof sv.stress_max_at_low_population === "number") hi = Math.max(hi, sv.stress_max_at_low_population);
     }
-  }));
+  }
+  const stressApplied = !crosses(ulo, uhi) && crosses(lo, hi);
+  if (stressApplied) stressMoves.push(`${p.nationality} ${offenceKey}: ${p.public_verdict} to not distinguishable`);
+  const usableStatus = p.passport_basis_status === "usable" ? "usable" : p.passport_basis_status.startsWith("unusable") ? "unusable" : "none";
+  return {
+    nationality: p.nationality,
+    offenceKey,
+    offence: p.offence_label,
+    period: p.period,
+    sourceTables: tablesFor(offenceKey),
+    observed: { lower: p.observed.lower, upper: p.observed.upper, central: p.observed.central },
+    birth: basisOut(p.bases.birth),
+    passport: basisOut(p.bases.passport),
+    passportStatus: usableStatus,
+    /** Which side of 1 an unusable passport basis falls on. Its number is never published. */
+    unusablePassportSide: p.unusable_passport_side_of_1 ?? null,
+    fileVerdict: p.public_verdict,
+    verdict: stressApplied ? "not distinguishable" : p.public_verdict,
+    range: stressApplied ? { min: lo, max: hi, checked: "single_run" } : { min: ulo, max: uhi, checked: p.checked },
+    stressApplied,
+    checked: stressApplied ? "single_run" : p.checked,
+    flags: {
+      birthBasisOnly: p.flags.birth_basis_only,
+      passportUnusable: p.flags.passport_unusable,
+      violence2020To2022Only: p.flags.violence_2020_2022_only,
+      fewerThan100: p.flags.fewer_than_100_occasions,
+      nonResidentCaveat: p.flags.non_resident_caveat
+    }
+  };
+});
+// Guard: no displayed range may come from an unusable passport basis. Every shown end is a usable basis's
+// range end or a stress figure from a usable basis.
+for (const n of nationalities) {
+  const ends = [n.birth?.range, n.passport?.range].filter(Boolean).flat();
+  if (!n.stressApplied && !(ends.includes(n.range.min) && ends.includes(n.range.max))) fail(`${n.nationality} ${n.offenceKey}: range not set by a usable basis`);
+}
+const excludedNoBasis = nat.excluded_no_usable_basis.map((e) => ({
+  nationality: e.nationality,
+  offenceKey: keyOf(e.offence),
+  observed: { lower: e.observed_lower, upper: e.observed_upper },
+  reason: "no usable population measure"
+}));
+
+// The grid's rows: nationalities with at least three of the seven offence groups passing the threshold,
+// counting pairs with no usable basis, as matrix_public.csv does.
+const SEVEN = ["sexual", "robbery", "theft", "cda", "drugs", "weapons", "violence_2020_2022"];
+const passing = new Map();
+for (const r of [...nationalities, ...excludedNoBasis]) if (SEVEN.includes(r.offenceKey)) passing.set(r.nationality, (passing.get(r.nationality) ?? 0) + 1);
+const matrixRows = [...passing.entries()].filter(([, c]) => c >= 3).map(([n]) => n).sort((a, b) => a.localeCompare(b, "en-GB"));
+const MATRIX_CSV = resolve(dirname(NATIONALITY_PATH), "matrix_public.csv");
+if (existsSync(MATRIX_CSV)) {
+  const fromCsv = readFileSync(MATRIX_CSV, "utf8").trim().split("\n").slice(1).map((l) => l.split(",")[0]).sort((a, b) => a.localeCompare(b, "en-GB"));
+  if (JSON.stringify(fromCsv) !== JSON.stringify(matrixRows)) fail("the grid's rows differ from matrix_public.csv");
+}
 
 const faults = {
   violenceSeries: ex.faults.violence_series,
@@ -275,6 +330,7 @@ const mart = {
     courts: ex.meta.sources.find((s) => s.id === "moj_cjsq")
   },
   export: { path: "data/canonical/moj_pnc_nationality/convictions-nationality-export.json", sha256: sha256(exportBuf), built: ex.meta.built },
+  nationalityExport: { path: "data/canonical/moj_pnc_nationality/nationality_public.json", sha256: sha256(natBuf), built: nat.meta.built, run: nat.meta.run, verdictRule: nat.meta.verdict_rule },
   unit: ex.meta.unit,
   foreignRecordedDefinition: ex.meta.foreign_recorded_definition,
   shareDefinitions: ex.meta.share_definitions,
@@ -284,6 +340,8 @@ const mart = {
   benchmarks,
   trends,
   nationalities,
+  excludedNoBasis,
+  matrixRows,
   faults,
   provenance: ex.provenance
 };
@@ -291,4 +349,8 @@ const mart = {
 writeFileSync(OUT, `${JSON.stringify(mart, null, 1)}\n`);
 console.log(`Checked ${checkedCounts} counts and ${checkedShares} shares against the workbook: all equal.`);
 for (const line of looseBounds) console.log(`Bounded share (inside the export range, tighter): ${line}`);
+const tally = {};
+for (const n of nationalities) tally[n.verdict] = (tally[n.verdict] ?? 0) + 1;
+console.log(`Stress rule moved ${stressMoves.length} pairs: ${stressMoves.join("; ") || "none"}.`);
+console.log(`Public states: ${Object.entries(tally).map(([k, v]) => `${k} ${v}`).join("; ")}. Grid rows: ${matrixRows.length}. No usable basis: ${excludedNoBasis.length}.`);
 console.log(`Wrote ${OUT.replace(`${ROOT}/`, "")}: ${published.length} count rows, ${shares.length} share rows, ${benchmarks.length} benchmarks, ${trends.length} trends, ${nationalities.length} nationality records.`);

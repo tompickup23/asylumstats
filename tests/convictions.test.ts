@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import * as XLSX from "xlsx";
 import { convictionsMart } from "../src/lib/convictions-data";
-import { allFigures, faultFigure, fig, fmt, headline, kitFigures, nationalityRecords, ratioRange, ratioText } from "../src/lib/convictions-figures";
+import { allFigures, faultFigure, fig, fmt, gridSummary, headline, kitFigures, nationalityRecords, ratioRange, ratioText, VERDICT_ORDER } from "../src/lib/convictions-figures";
 import { CONVICTIONS_FINDINGS, CONVICTIONS_SOURCE_FILES } from "../src/lib/convictions-section";
 import { getExplainers } from "../src/lib/explainers";
 
@@ -80,7 +80,9 @@ describe("convictions mart: shape and identities", () => {
   it("gives each nationality a verdict and lists them alphabetically, never ranked", () => {
     const sexual = nationalityRecords("sexual").map((n) => n.nationality);
     expect(sexual).toEqual([...sexual].sort((a, b) => a.localeCompare(b, "en-GB")));
-    for (const n of mart.nationalities) expect(["above", "below", "not distinguishable", "depends on the population measure"]).toContain(n.verdict);
+    const STATES = ["above", "below", "below on the country of birth measure only", "depends on the population measure", "not distinguishable"];
+    expect([...VERDICT_ORDER].sort()).toEqual([...STATES].sort());
+    expect([...new Set(mart.nationalities.map((n) => n.verdict))].sort()).toEqual([...STATES].sort());
   });
 });
 
@@ -99,6 +101,8 @@ describe("convictions mart: agreement with the sources", () => {
   it("records the export's checksum in SOURCE.md, so a changed file is noticed", () => {
     const source = read("data/canonical/moj_pnc_nationality/SOURCE.md");
     expect(source).toContain(mart.export.sha256);
+    expect(source).toContain(mart.nationalityExport.sha256);
+    expect(mart.nationalityExport.sha256).toBe(createHash("sha256").update(readFileSync(join(ROOT, mart.nationalityExport.path))).digest("hex"));
   });
 
   it.skipIf(!existsSync(WORKBOOK))("matches the Ministry's workbook for the two detailed codes, every year", () => {
@@ -392,8 +396,12 @@ describe("convictions rulings", () => {
     }
   });
 
-  it("keeps single codes (20A.2, 19C) out of the hub grid", () => {
-    expect(read("src/components/convictions/CvGrid.astro")).toMatch(/GRID_OFFENCES = NATIONALITY_OFFENCES\.filter\(\(k\) => k !== "20A\.2" && k !== "19C"\)/);
+  it("keeps single codes (20A.2, 19C) out of the hub grid, and its rows match the analysis's matrix", () => {
+    const g = gridSummary();
+    expect(g.cells.some((c) => c.offenceKey === "20A.2" || c.offenceKey === "19C")).toBe(false);
+    expect(g.rows).toEqual([...g.rows].sort((a, b) => a.localeCompare(b, "en-GB")));
+    const csv = join(ROOT, "data/canonical/moj_pnc_nationality/matrix_public.csv");
+    if (existsSync(csv)) expect(g.rows).toEqual(readFileSync(csv, "utf8").trim().split("\n").slice(1).map((l) => l.split(",")[0]).sort((a, b) => a.localeCompare(b, "en-GB")));
   });
 
   it("does not call the Commissioner's finding an order, or a limit on what could be withheld", () => {
@@ -427,11 +435,73 @@ describe("convictions rulings", () => {
     expect(problems).toEqual([]);
   });
 
-  // WAIT: the corrected nationality file (v2) replaces the nationality and grid sections. Until it
-  // lands the printed overall range still counts a passport basis the analysis calls unusable (for
-  // example Somalia robbery "1.24 to 274"), so this guard is written but not yet switched on.
-  it.skip("prints no nationality ratio range that includes an unusable passport basis (switch on with v2)", () => {
-    const bad = nationalityRecords().filter((n) => n.passport && !n.passport.usedInVerdict && (n.range.max > (n.birth?.range.max ?? 0) || n.range.min < (n.birth?.range.min ?? Infinity)));
+  it("prints no nationality ratio range that includes an unusable passport basis", () => {
+    const bad = nationalityRecords().filter((n) => {
+      if (n.stressApplied) return false;
+      const ends = [n.birth?.range, n.passport?.range].filter((r): r is [number, number] => Boolean(r)).flat();
+      return !(ends.includes(n.range.min) && ends.includes(n.range.max));
+    });
     expect(bad.map((n) => `${n.nationality} ${n.offenceKey}`)).toEqual([]);
+    // An unusable passport basis is kept only as a side of 1: no record carries its number.
+    for (const n of nationalityRecords()) if (n.passportStatus !== "usable") expect(n.passport).toBeNull();
+    expect(JSON.stringify(mart)).not.toMatch(/if_unreliable_passport_counted|usedInVerdict|verdictUsableBasesOnly/);
+  });
+
+  it("applies the stress rule: a usable range clear of 1 that the strictest test takes across 1 is not distinguishable", () => {
+    const nat = JSON.parse(read("data/canonical/moj_pnc_nationality/nationality_public.json"));
+    const keyOf = (o: string) => ({ six_groups: "six", damage: "cda", violence: "violence_2020_2022" } as Record<string, string>)[o] ?? o;
+    let moved = 0;
+    for (const p of nat.pairs) {
+      const n = nationalityRecords().find((r) => r.nationality === p.nationality && r.offenceKey === keyOf(p.offence))!;
+      let [lo, hi] = p.range_usable as [number, number];
+      for (const b of Object.values(p.bases) as Array<{ sensitivities: Record<string, { stress_min_at_high_population?: number; stress_max_at_low_population?: number } | null> }>) {
+        for (const k of ["growth_as_men_18_to_39", "asylum_claimant_profile"]) {
+          const sv = b.sensitivities?.[k];
+          if (typeof sv?.stress_min_at_high_population === "number") lo = Math.min(lo, sv.stress_min_at_high_population);
+          if (typeof sv?.stress_max_at_low_population === "number") hi = Math.max(hi, sv.stress_max_at_low_population);
+        }
+      }
+      const [ulo, uhi] = p.range_usable;
+      const clear = ulo > 1 || uhi < 1;
+      const widenedCrosses = lo <= 1 && hi >= 1;
+      if (clear && widenedCrosses) {
+        moved += 1;
+        expect(n.verdict).toBe("not distinguishable");
+        expect([n.range.min, n.range.max]).toEqual([lo, hi]);
+        expect(n.checked).toBe("single_run");
+      } else {
+        expect(n.verdict).toBe(p.public_verdict);
+        expect([n.range.min, n.range.max]).toEqual([ulo, uhi]);
+        expect(n.checked).toBe(p.checked);
+      }
+    }
+    expect(moved).toBe(nationalityRecords().filter((n) => n.stressApplied).length);
+    // Every above or below that stands holds on the strictest test too.
+    for (const n of nationalityRecords()) if (n.verdict === "above" || n.verdict === "below") expect(n.range.min > 1 || n.range.max < 1).toBe(true);
+  });
+
+  it("draws solid colour only for results reproduced twice", () => {
+    for (const n of nationalityRecords()) if (n.checked !== "reproduced_twice") expect(n.verdict).toBe("not distinguishable");
+    const css = read("src/styles/convictions.css");
+    expect(css).toMatch(/data-checked="single_run"\][^{]*\{[^}]*border-style: dotted/);
+    expect(read("scripts/build/convictions-cards.mjs")).toMatch(/once \? "transparent" : st\.fill/);
+  });
+
+  it("computes the grid's headline counts from the data", () => {
+    const g = gridSummary();
+    const counted = Object.fromEntries(VERDICT_ORDER.map((v) => [v, g.cells.filter((c) => c.verdict === v).length]));
+    expect(g.byState).toEqual(counted);
+    expect(Object.values(g.byState).reduce((a, b) => a + b, 0)).toBe(g.total);
+    const grid = read("src/components/convictions/CvGrid.astro");
+    expect(grid).toMatch(/\{byState\.above\} of \{total\} results/);
+    expect(grid).not.toMatch(/\b\d{2,3} of \d{2,3} results/);
+  });
+
+  it("flags small above results and lists pairs with no usable measure by count only", () => {
+    const table = read("src/components/convictions/CvNationalityTable.astro");
+    expect(table).toContain("fewer than 100 occasions in six years");
+    expect(table).toContain("No usable population measure");
+    expect(mart.excludedNoBasis.length).toBe(JSON.parse(read("data/canonical/moj_pnc_nationality/nationality_public.json")).excluded_no_usable_basis.length);
+    for (const e of mart.excludedNoBasis) expect(Object.keys(e).sort()).toEqual(["nationality", "observed", "offenceKey", "reason"]);
   });
 });

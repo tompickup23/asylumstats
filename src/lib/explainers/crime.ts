@@ -231,13 +231,13 @@ function leagueTables(): Explainer {
     ],
     basis: [
       `Four things can move a nationality's position whatever the real difference. Which population is counted: born in the country, or holding its passport. How many conviction occasions have no recorded nationality, which for sexual offences runs from ${UNKNOWN_SEXUAL} a year. Suppression of every count below ${h("release.threshold")}. And the police computer's break in violence counts from 2023.`,
-      `This section gives each nationality a verdict and a range on both bases, lists nationalities alphabetically, and publishes no single-number ranking. A nationality's verdict is above only if the lowest figure on every measure is above 1. The full table is at ${CONVICTIONS_TABLE_PATH}.`,
+      `This section gives each nationality a result and its range on the usable population measures, lists nationalities alphabetically, and publishes no single-number ranking. A result is above or below only if it holds on every test, including the strictest, and an unreliable passport measure enters no range. The full table is at ${CONVICTIONS_TABLE_PATH}.`,
       ICO_SENTENCE
     ],
     questions: [
       {
         question: "Does this section rank nationalities?",
-        answer: "No. Each nationality with enough conviction occasions has a verdict for each offence group, above, below, not distinguishable or depends on the measure, with its range on both bases. They are listed alphabetically."
+        answer: "No. Each nationality with enough conviction occasions has a result for each offence group (above, below, below on the country of birth measure only, depends on the measure, or not distinguishable) with its range on the usable population measures. They are listed alphabetically."
       },
       {
         question: "Why not just divide convictions by population?",

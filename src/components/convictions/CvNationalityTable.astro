@@ -1,11 +1,13 @@
 ---
 /**
- * One offence's nationality results for the full table: occasions 2020 to 2025 with bounds, the ratio
- * range on each population basis, the overall range and the verdict, alphabetical. The sort control on
- * the page reorders rows by occasions only, never by ratio. Ratio ranges were calculated once (†).
+ * One offence's nationality results for the full table, alphabetical, never ranked: occasions 2020 to
+ * 2025 with bounds, the range on each usable population basis, the range shown, the state and notes.
+ * An unusable passport basis enters no range and no number of it is printed; where it points the other
+ * way from the range shown, the notes say so in words. Pairs over the threshold with no usable basis are
+ * listed with their counts only. † marks a range calculated once.
  */
 import "../../styles/convictions.css";
-import { nationalityRecords, observedText, ratioRange, VERDICT_LABEL } from "../../lib/convictions-figures";
+import { alphabetical, excludedPairs, nationalityRecords, observedText, ratioRange, VERDICT_LABEL } from "../../lib/convictions-figures";
 import { offenceName } from "../../lib/convictions-data";
 import type { BasisEntry, NationalityRecord } from "../../lib/convictions-data";
 
@@ -15,28 +17,41 @@ interface Props {
   open?: boolean;
 }
 const { offence, open = false } = Astro.props;
-const rows = nationalityRecords(offence);
-const basisText = (b: BasisEntry | null, n: NationalityRecord, which: "birth" | "passport") => {
-  if (!b) return which === "passport" && n.flags.birthBasisOnly ? "No separate census category" : "Not available";
-  const r = `${ratioRange(b.range.min, b.range.max)}${b.range.checked === "single_run" ? " †" : ""}`;
-  return b.usedInVerdict ? r : `${r} (unreliable: most people born there hold another passport)`;
-};
-/** Which side of 1 a basis's range lies: the words for the note on a basis judged unreliable. */
-const side = (b: BasisEntry | null) => (!b ? "not available" : b.range.min > 1 ? "above" : b.range.max < 1 ? "below" : "not distinguishable");
-const twoSided = (n: NationalityRecord) =>
-  `${VERDICT_LABEL[n.verdictUsableBasesOnly]} on the country of birth basis; ${side(n.passport)} on the passport basis, which is unreliable for this nationality`;
+const fmtCount = (v: number) => new Intl.NumberFormat("en-GB").format(v);
+type Row = { name: string; rec?: NationalityRecord; occasions: string };
+const rows: Row[] = alphabetical<Row>([
+  ...nationalityRecords(offence).map((n) => ({ name: n.nationality, rec: n, occasions: observedText(n) })),
+  ...excludedPairs(offence).map((e) => ({
+    name: e.nationality,
+    occasions: e.observed.lower === e.observed.upper ? fmtCount(e.observed.lower) : `${fmtCount(e.observed.lower)} to ${fmtCount(e.observed.upper)}`
+  }))
+]);
+
+const birthText = (b: BasisEntry | null) => (b ? ratioRange(b.range[0], b.range[1]) : "No usable category");
+const passportText = (n: NationalityRecord) =>
+  n.passport ? ratioRange(n.passport.range[0], n.passport.range[1]) : n.passportStatus === "unusable" ? "Unreliable here" : "No separate census category";
+/** An unusable passport basis that falls on the other side of 1 from the range shown. */
+const pointsOtherWay = (n: NationalityRecord) =>
+  n.unusablePassportSide !== null &&
+  ((n.range.max < 1 && n.unusablePassportSide === "above 1") || (n.range.min > 1 && n.unusablePassportSide === "below 1"));
 const notes = (n: NationalityRecord) =>
   [
+    n.verdict === "above" ? "Above for usual residents; not tested against people not usually resident" : "",
+    n.verdict === "above" && n.flags.fewerThan100 ? "fewer than 100 occasions in six years" : "",
+    n.stressApplied ? "not distinguishable on the strictest test; range widened by it" : "",
+    pointsOtherWay(n) ? "a passport measure exists but is unreliable here and points the other way" : "",
+    n.verdict === "below on the country of birth measure only" ? "the country of birth measure counts naturalised British citizens, so it can only understate" : "",
     n.flags.violence2020To2022Only ? "2020 to 2022 only" : "",
-    n.observed.suppressedCellsInPool > 0 ? `${n.observed.suppressedCellsInPool} suppressed cells in the pool` : "",
-    n.verdict !== n.verdictUsableBasesOnly ? twoSided(n) : ""
+    n.observed.lower !== n.observed.upper ? "suppressed cells in the pool, so the count is a range" : ""
   ].filter(Boolean).join("; ");
 const id = `cv-t-${offence.replace(/[^a-z0-9]/gi, "")}`;
 /** A single offence code: its results carry the non-resident caveat. */
 const singleCode = offence === "20A.2" || offence === "19C";
+const results = rows.filter((r) => r.rec).length;
+const noMeasure = rows.length > results ? rows.filter((r) => !r.rec).length : 0;
 ---
 <details class="cv-drawer" open={open}>
-  <summary><h2 id={id}>{offenceName(offence)}</h2>{" "}<span class="tiny">{rows.length} recorded nationalities</span></summary>
+  <summary><h2 id={id}>{offenceName(offence)}</h2>{" "}<span class="tiny">{results} recorded nationalities{noMeasure ? `, and ${noMeasure} with no usable population measure` : ""}</span></summary>
   {singleCode && (
     <p class="tiny">
       One detailed offence code, so each result rests on a small count: read it with its conviction occasions. Every ratio assumes the people
@@ -50,25 +65,34 @@ const singleCode = offence === "20A.2" || offence === "19C";
         <tr>
           <th scope="col">Recorded nationality</th>
           <th scope="col" class="num">Conviction occasions</th>
-          <th scope="col" class="num">Ratio, country of birth basis</th>
-          <th scope="col" class="num">Ratio, passport basis</th>
-          <th scope="col" class="num">Overall range</th>
+          <th scope="col" class="num">Ratio, country of birth measure</th>
+          <th scope="col" class="num">Ratio, passport measure</th>
+          <th scope="col" class="num">Range shown</th>
           <th scope="col">Result</th>
           <th scope="col">Notes</th>
         </tr>
       </thead>
       <tbody>
-        {rows.map((n) => (
-          <tr>
-            <th scope="row">{n.nationality}</th>
-            <td class="num">{observedText(n)}</td>
-            <td class="num">{basisText(n.birth, n, "birth")}</td>
-            <td class="num">{basisText(n.passport, n, "passport")}</td>
-            <td class="num">{ratioRange(n.range.min, n.range.max)} †</td>
-            <td><span class="cv-verdict" data-v={n.verdict}>{VERDICT_LABEL[n.verdict]}</span></td>
-            <td>{notes(n)}</td>
-          </tr>
-        ))}
+        {rows.map(({ name, rec: n, occasions }) =>
+          n ? (
+            <tr>
+              <th scope="row">{name}</th>
+              <td class="num">{occasions}</td>
+              <td class="num">{birthText(n.birth)}</td>
+              <td class="num">{passportText(n)}</td>
+              <td class="num">{ratioRange(n.range.min, n.range.max)}{n.checked === "single_run" ? " †" : ""}</td>
+              <td><span class="cv-verdict" data-v={n.verdict} data-checked={n.checked}>{VERDICT_LABEL[n.verdict]}</span></td>
+              <td>{notes(n)}</td>
+            </tr>
+          ) : (
+            <tr>
+              <th scope="row">{name}</th>
+              <td class="num">{occasions}</td>
+              <td colspan="4">No usable population measure</td>
+              <td></td>
+            </tr>
+          )
+        )}
       </tbody>
     </table>
   </div>

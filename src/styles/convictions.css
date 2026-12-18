@@ -154,15 +154,74 @@
   font-weight: 600;
   white-space: nowrap;
 }
-.cv-verdict[data-v="above"] {
-  color: var(--accent);
-}
-.cv-verdict[data-v="below"] {
-  color: var(--text);
-}
 .cv-verdict[data-v="not distinguishable"],
 .cv-verdict[data-v="depends on the population measure"] {
   color: var(--text-muted);
+}
+.cv-verdict[data-v="below on the country of birth measure only"] {
+  white-space: normal;
+}
+
+/*
+ * State swatches. Above and below solid; below on the country of birth measure only a lighter tint of
+ * below; depends a hatched neutral grey (never the amber of above); not distinguishable an empty outline.
+ * A result calculated once has a dotted edge.
+ */
+.cv-hub,
+.cv-full {
+  --cv-above: #c98a1e;
+  --cv-below: #3d6d93;
+  --cv-below-light: #a9c4da;
+  --cv-neutral: #8a939b;
+}
+.cv-swatch,
+.cv-grid .cv-verdict::before {
+  content: "";
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.35em;
+  vertical-align: -0.08em;
+  border-radius: 2px;
+  box-sizing: border-box;
+  border: 2px solid var(--cv-neutral);
+  background: transparent;
+}
+.cv-swatch[data-v="above"],
+.cv-grid .cv-verdict[data-v="above"]::before {
+  background: var(--cv-above);
+  border-color: var(--cv-above);
+}
+.cv-swatch[data-v="below"],
+.cv-grid .cv-verdict[data-v="below"]::before {
+  background: var(--cv-below);
+  border-color: var(--cv-below);
+}
+.cv-swatch[data-v="below on the country of birth measure only"],
+.cv-grid .cv-verdict[data-v="below on the country of birth measure only"]::before {
+  background: var(--cv-below-light);
+  border-color: var(--cv-below-light);
+}
+.cv-swatch[data-v="depends on the population measure"],
+.cv-grid .cv-verdict[data-v="depends on the population measure"]::before {
+  background: repeating-linear-gradient(45deg, var(--cv-neutral) 0 2px, transparent 2px 4px);
+}
+.cv-swatch[data-checked="single_run"],
+.cv-grid .cv-verdict[data-checked="single_run"]::before {
+  border-style: dotted;
+}
+.cv-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.cv-grid-summary {
+  font-weight: 600;
 }
 .cv-range {
   display: block;

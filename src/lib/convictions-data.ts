@@ -82,17 +82,23 @@ export interface Trend {
   uk_recorded: TrendSide;
 }
 
+/** A usable population basis for one nationality and offence. An unusable basis is never kept. */
 export interface BasisEntry {
-  usedInVerdict: boolean;
-  label: string | null;
+  /** The Census 2021 category the population is counted on: "country of birth" or "passport". */
+  census: string;
   passportOverBirthCensus: number | null;
-  ratioCentral: V;
-  ratioPoisson95: { lower: number; upper: number; basis: Basis; checked: Checked };
-  envelope: MinMax;
-  range: MinMax;
+  ratioCentral: number;
+  poisson95: [number, number];
+  range: [number, number];
 }
 
-export type Verdict = "above" | "below" | "not distinguishable" | "depends on the population measure";
+/** The five public states, from the second computation's rule plus the stricter stress step. */
+export type Verdict =
+  | "above"
+  | "below"
+  | "below on the country of birth measure only"
+  | "depends on the population measure"
+  | "not distinguishable";
 
 export interface NationalityRecord {
   nationality: string;
@@ -100,13 +106,28 @@ export interface NationalityRecord {
   offence: string;
   period: string;
   sourceTables: string;
-  observed: { lower: V; upper: V; central: V | null; suppressedCellsInPool: number };
+  observed: { lower: number; upper: number; central: number };
   birth: BasisEntry | null;
   passport: BasisEntry | null;
+  passportStatus: "usable" | "unusable" | "none";
+  /** Which side of 1 an unusable passport basis falls on; its number is never published. */
+  unusablePassportSide: "above 1" | "below 1" | null;
+  /** The state in nationality_public.json, before the stress step. */
+  fileVerdict: Verdict;
   verdict: Verdict;
-  range: MinMax;
-  verdictUsableBasesOnly: Verdict;
-  flags: { birthBasisOnly: boolean; passportUnreliable: boolean; violence2020To2022Only: boolean; pncCourtsCodeMismatch: boolean };
+  /** The range shown: the usable range, or the stress-widened range where the stress step applied. */
+  range: { min: number; max: number; checked: Checked };
+  stressApplied: boolean;
+  checked: Checked;
+  flags: { birthBasisOnly: boolean; passportUnusable: boolean; violence2020To2022Only: boolean; fewerThan100: boolean; nonResidentCaveat: boolean };
+}
+
+/** A pair over the threshold with no usable population measure: shown with counts only. */
+export interface ExcludedPair {
+  nationality: string;
+  offenceKey: string;
+  observed: { lower: number; upper: number };
+  reason: string;
 }
 
 export interface ViolenceYear {
@@ -142,6 +163,10 @@ export interface ConvictionsMart {
   benchmarks: Benchmark[];
   trends: Trend[];
   nationalities: NationalityRecord[];
+  excludedNoBasis: ExcludedPair[];
+  /** The grid's rows: nationalities with at least three of the seven offence groups over the threshold. */
+  matrixRows: string[];
+  nationalityExport: { path: string; sha256: string; built: string; run: string; verdictRule: string[] };
   faults: {
     violenceSeries: { rows: ViolenceYear[]; note: string };
     unknownShare: Array<{ offence_key: string; offence: string; year: number; unknown_share: V }>;

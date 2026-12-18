@@ -30,3 +30,19 @@ https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-ad
 - **Not published from this file:** the ethnicity strand, and nationality ratios for single detailed
   offence codes other than 20A.2 and 19C (codes 39, 46, 92A.10, 28.2 and 30A.2 are dropped by the
   transform). See CLAUDE.md, "Convictions by nationality section".
+
+## nationality_public.json (the nationality results)
+
+- **Built:** 18 December 2026, outside this repository, by a second, independent computation written
+  without reading the first export's nationality code or results; every pair was then compared with the
+  first export. All 259 nationality and offence pairs are `reproduced_twice` (central ratios identical,
+  range ends within 3 per cent). It replaces the first export's `nationalities` section, whose
+  passport-counted verdict and range let an unusable passport basis into the published range.
+- **This file's sha256:** `10445e0e0b8934d769d335996549edd4469f7debd0a29301fc926776520a3e3d`.
+- **What the site takes from it:** each pair's observed occasions, its usable bases, `range_usable`,
+  `public_verdict` (five states), which side of 1 an unusable passport basis falls on (never its number),
+  the flags, `checked`, the stress test figures of sensitivities (iii) and (iv), and the pairs with no
+  usable basis. Everything else in the section still comes from `convictions-nationality-export.json`.
+- **The stricter step:** the transform widens each pair's usable range with those stress figures. Where
+  the widened range crosses 1 and the usable range did not, the published state is "not distinguishable",
+  the widened range is shown, and the pair is marked as calculated once.

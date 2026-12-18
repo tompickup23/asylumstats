@@ -5,8 +5,8 @@
  *
  *   node scripts/build/convictions-cards.mjs <output folder> [--include-waiting]
  *
- * Cards marked `wait` (01 and 06, which wait for the corrected nationality file) are described in
- * cards.md but their images are left as they are unless --include-waiting is given.
+ * A card marked `wait` is described in cards.md but its images are left as they are unless
+ * --include-waiting is given. No card is marked at present.
  *
  * Writes each card at 1080x1350 (portrait) and 1200x675 (landscape), and cards.md beside them:
  * headline, every figure with what it counts and its source table, and post text. Every number is
@@ -37,7 +37,7 @@ const jiti = createJiti(import.meta.url);
 const F = await jiti.import("../../src/lib/convictions-figures.ts");
 const D = await jiti.import("../../src/lib/convictions-data.ts");
 const S = await jiti.import("../../src/lib/convictions-section.ts");
-const { headline, show, range, withRange, fmt, fig, ICO, nationalityRecords, ratioRange, BOTH_BASES } = F;
+const { headline, show, range, withRange, fmt, fig, ICO, nationalityRecords, ratioRange, BOTH_BASES, gridSummary, GRID_OFFENCES, VERDICT_ORDER, VERDICT_LABEL } = F;
 const mart = D.convictionsMart();
 
 /* ---------------------------------------------------------------------------------------------- */
@@ -155,27 +155,39 @@ async function render(name, size, tree) {
 /* Shared pieces                                                                                   */
 /* ---------------------------------------------------------------------------------------------- */
 
-const VERDICT_COLOUR = { above: C.above, below: C.below, "not distinguishable": C.neutral, "depends on the population measure": C.above };
-const VERDICT_WORD = { above: "Above", below: "Below", "not distinguishable": "Not distinguishable", "depends on the population measure": "Depends on the measure" };
+/*
+ * State colours. Above and below solid; below on the country of birth measure only a clearly lighter tint of
+ * below; depends a hatched neutral grey (never the amber of above); not distinguishable an empty outline.
+ * Only a result reproduced twice is drawn solid edged; a result calculated once has a dashed edge.
+ */
+const BELOW_LIGHT = "#c9dcea";
+const STATE = {
+  above: { fill: C.above, edge: C.above },
+  below: { fill: C.below, edge: C.below },
+  "below on the country of birth measure only": { fill: BELOW_LIGHT, edge: BELOW_LIGHT },
+  "depends on the population measure": { hatch: C.neutral, edge: C.neutral },
+  "not distinguishable": { fill: "transparent", edge: C.neutral }
+};
+const VERDICT_WORD = VERDICT_LABEL;
 
-function swatch(verdict, px) {
-  const filled = verdict === "above" || verdict === "below";
+function swatch(verdict, px, checked = "reproduced_twice") {
+  const st = STATE[verdict];
+  const once = checked !== "reproduced_twice";
   return el("div", {
     width: `${px}px`,
     height: `${px}px`,
     borderRadius: "3px",
     boxSizing: "border-box",
-    background: filled ? VERDICT_COLOUR[verdict] : "transparent",
-    border: filled ? "none" : `2px solid ${VERDICT_COLOUR[verdict]}`
+    background: st.hatch ? `repeating-linear-gradient(45deg, ${st.hatch} 0px, ${st.hatch} 2px, transparent 2px, transparent 5px)` : once ? "transparent" : st.fill,
+    border: `2px ${once ? "dashed" : "solid"} ${st.edge}`
   });
 }
 
-function legend(z) {
+function legend(z, { withOnce = false } = {}) {
   return row(
-    { gap: "18px", flexWrap: "wrap", fontSize: `${z.small}px`, color: C.muted },
-    ["above", "below", "not distinguishable", "depends on the population measure"].map((v) =>
-      row({ alignItems: "center", gap: "6px" }, swatch(v, z.small), text({}, VERDICT_WORD[v]))
-    )
+    { gap: "8px 18px", flexWrap: "wrap", fontSize: `${z.small}px`, color: C.muted, width: `${z.inner}px` },
+    VERDICT_ORDER.map((v) => row({ alignItems: "center", gap: "6px" }, swatch(v, z.small), text({}, VERDICT_WORD[v]))),
+    withOnce ? row({ alignItems: "center", gap: "6px" }, swatch("not distinguishable", z.small, "single_run"), text({}, "Dashed edge: calculated once")) : null
   );
 }
 
@@ -256,66 +268,57 @@ function ratioRows(z, { rows, max, width, nameWidth }) {
 
 const cards = [];
 
-// 1. Nationality by offence group: verdicts.
+// 1. Nationality by offence group: the five states, counted from the mart at build time.
 {
-  const OFF = [
-    ["sexual", "Sexual"], ["robbery", "Robbery"], ["theft", "Theft"], ["cda", "Damage"], ["drugs", "Drugs"], ["weapons", "Weapons"], ["violence_2020_2022", "Violence*"], ["six", "Six groups"]
-  ];
-  const byNat = new Map();
-  for (const n of nationalityRecords()) {
-    if (!OFF.some(([k]) => k === n.offenceKey)) continue;
-    if (!byNat.has(n.nationality)) byNat.set(n.nationality, new Map());
-    byNat.get(n.nationality).set(n.offenceKey, n.verdict);
-  }
-  const nats = [...byNat.entries()].filter(([, m]) => m.size >= 3).sort((a, b) => a[0].localeCompare(b[0], "en-GB"));
-  const counts = { above: 0, below: 0, "not distinguishable": 0, "depends on the population measure": 0 };
-  for (const [, m] of nats) for (const v of m.values()) counts[v]++;
+  const LABELS = { sexual: "Sexual", robbery: "Robbery", theft: "Theft", cda: "Damage", drugs: "Drugs", weapons: "Weapons", violence_2020_2022: "Violence*", six: "Six groups" };
+  const OFF = GRID_OFFENCES.map((k) => [k, LABELS[k]]);
+  const g = gridSummary();
+  const nats = g.rows.map((name) => [name, new Map(g.cells.filter((c) => c.nationality === name).map((c) => [c.offenceKey, c]))]);
   const grid = (z, size) => {
     const perCol = size === "portrait" ? Math.ceil(nats.length / 2) : Math.ceil(nats.length / 3);
     const groups = [];
     for (let i = 0; i < nats.length; i += perCol) groups.push(nats.slice(i, i + perCol));
-    const cell = size === "portrait" ? 20 : 14;
+    const cell = size === "portrait" ? 20 : 13;
     const gap = size === "portrait" ? 6 : 4;
     const nameW = size === "portrait" ? 200 : 150;
-    const rowH = size === "portrait" ? 28 : 15;
+    const rowH = size === "portrait" ? 27 : 15;
     const fs = size === "portrait" ? 18 : 12;
     const headH = size === "portrait" ? 100 : 62;
     const header = row({ gap: `${gap}px`, height: `${headH}px`, alignItems: "flex-end", paddingBottom: "4px" }, el("div", { width: `${nameW}px` }),
       OFF.map(([, label]) => el("div", { position: "relative", width: `${cell}px`, height: `${headH}px` },
-        text({ position: "absolute", left: `${Math.round(cell * 1.5 - fs * 0.6)}px`, bottom: "0px", width: `${headH}px`, height: `${Math.round(fs * 1.2)}px`, fontSize: `${fs - 1}px`, color: C.muted, transformOrigin: "0% 100%", transform: `translateY(-${Math.round(fs * 1.2)}px) rotate(-90deg) translateX(-${0}px)`, whiteSpace: "nowrap" }, label)))
+        text({ position: "absolute", left: `${Math.round(cell * 1.5 - fs * 0.6)}px`, bottom: "0px", width: `${headH}px`, height: `${Math.round(fs * 1.2)}px`, fontSize: `${fs - 1}px`, color: C.muted, transformOrigin: "0% 100%", transform: `translateY(-${Math.round(fs * 1.2)}px) rotate(-90deg)`, whiteSpace: "nowrap" }, label)))
     );
     return col(
-      { gap: `${size === "portrait" ? 14 : 8}px` },
+      { gap: `${size === "portrait" ? 12 : 6}px` },
       row({ gap: `${size === "portrait" ? 40 : 22}px` },
-        groups.map((g) =>
+        groups.map((grp) =>
           col({ gap: "0px" }, header,
-            g.map(([name, m]) =>
+            grp.map(([name, m]) =>
               row({ gap: `${gap}px`, height: `${rowH}px`, alignItems: "center" },
                 text({ width: `${nameW}px`, fontSize: `${fs}px`, color: C.text }, name),
-                OFF.map(([k]) => (m.has(k) ? swatch(m.get(k), cell) : el("div", { width: `${cell}px`, height: `${cell}px`, alignItems: "center", justifyContent: "center" }, el("div", { width: "4px", height: "4px", borderRadius: "2px", background: C.rule }))))
+                OFF.map(([k]) => (m.has(k) ? swatch(m.get(k).verdict, cell, m.get(k).checked) : el("div", { width: `${cell}px`, height: `${cell}px`, alignItems: "center", justifyContent: "center" }, el("div", { width: "4px", height: "4px", borderRadius: "2px", background: C.rule }))))
               )
             )
           )
         )
       ),
-      legend(z),
-      para(z, { fontSize: `${z.small - 2}px`, color: C.muted, lineHeight: 1.3  },
-        `Set against an age and sex benchmark, 2020 to 2025, on the ${BOTH_BASES}. Above or below only if every measure agrees. Alphabetical; a dot means fewer than 50 occasions. *Violence 2020 to 2022 only.`)
+      legend(z, { withOnce: true }),
+      para(z, { fontSize: `${z.small - 2}px`, color: C.muted, lineHeight: 1.3 },
+        `Against an age and sex benchmark, 2020 to 2025, on the usable population measures. Above or below only if every test agrees, including the strictest. Above is for usual residents; not tested against people not usually resident. Alphabetical; a dot means no result. *Violence 2020 to 2022 only.`)
     );
   };
+  const s1 = g.byState;
   cards.push({
     name: "01-nationality-by-offence-group",
-    kicker: "Convictions by nationality",
-    title: "Against what age and sex predict, most results are not above",
+    kicker: "Convictions by nationality, 2020 to 2025",
+    title: `${s1.above} of ${g.total} results are above what age and sex predict on every test`,
     body: grid,
     source: ANALYSIS_LINE("Tables 1A to 6A"),
     figures: [
-      `Grid of ${nats.length} recorded nationalities with results for at least three of the eight offence measures shown, and their verdicts: above ${counts.above}, below ${counts.below}, not distinguishable ${counts["not distinguishable"]}, depends on the measure ${counts["depends on the population measure"]} (cells counted from the mart).`,
-      "Verdicts are words, not figures. Each rests on the analysis's fixed rule applied to a range across every sensitivity, a range calculated once (single_run); the card prints no ratio."
+      `Grid of ${g.rows.length} recorded nationalities with at least three of the seven offence groups over the threshold, ${g.total} results in the seven groups and the six-group total (counted from the mart at build time): ${VERDICT_ORDER.map((v) => `${VERDICT_LABEL[v].toLowerCase()} ${s1[v]}`).join(", ")}.`,
+      `${g.calculatedOnce} of those results were moved to not distinguishable by the strictest test and are drawn with a dashed edge (calculated once); every other result was reproduced twice. The card prints no ratio.`
     ],
-    post: "Convictions by recorded nationality, 2020 to 2025, set against what age and sex predict. Most results are below or not distinguishable; nationalities alphabetical, ranges on two population bases. Conviction occasions, not people.",
-    caveat: "WAIT: not regenerated in batch one. The verdicts count a passport basis the analysis calls unusable and rest on ranges calculated once; this card is rebuilt from the corrected nationality file (v2), with solid colour only for results reproduced twice.",
-    wait: true
+    post: `Conviction occasions by recorded nationality, 2020 to 2025, against what age and sex predict: ${s1.above} of ${g.total} results above on every test, for usual residents. Nationalities alphabetical, never ranked. Occasions, not people.`
   });
 }
 
@@ -470,37 +473,42 @@ const cards = [];
   });
 }
 
-// 6. Sexual offences by nationality, grouped by verdict.
+// 6. Sexual offences by nationality, grouped by state, alphabetical within each.
 {
   const recs = nationalityRecords("sexual");
-  const basisText = (n) => {
-    const parts = [];
-    for (const [b, label] of [["birth", "birth"], ["passport", "passport"]]) {
-      const e = n[b];
-      if (!e) continue;
-      if (e.envelope.checked !== "reproduced_twice") return null;
-      parts.push(`${label} ${ratioRange(e.envelope.min, e.envelope.max)}${e.usedInVerdict ? "" : " (unreliable)"}`);
-    }
-    return parts.join("; ");
+  for (const n of recs) if (n.checked !== "reproduced_twice") throw new Error(`Card 06 would name ${n.nationality} on a range calculated once; draw it hollow first`);
+  const basisOf = (n) => (n.passport ? "both measures" : "country of birth measure");
+  const occ = (n) => (n.observed.lower === n.observed.upper ? `${n.observed.lower}` : `${n.observed.lower} to ${n.observed.upper}`);
+  const groups = VERDICT_ORDER.map((v) => ({ v, items: recs.filter((n) => n.verdict === v) })).filter((x) => x.items.length);
+  const NOTE = {
+    above: "For usual residents; not tested against people not usually resident.",
+    "depends on the population measure": "The measures point opposite ways. The country of birth measure counts naturalised British citizens, so it can only understate."
   };
-  const order = ["above", "below", "depends on the population measure", "not distinguishable"];
   const body = (z, size) => {
-    const fs = size === "portrait" ? z.small : z.small - 2;
-    const groups = order.map((v) => ({ v, items: recs.filter((n) => n.verdict === v) }));
+    const fs = size === "portrait" ? z.small - 3 : z.small - 3;
+    const nameW = size === "portrait" ? 150 : 110;
+    const rangeW = size === "portrait" ? 120 : 90;
     const block = (g) =>
-      col({ gap: "4px" },
-        row({ alignItems: "center", gap: "8px" }, swatch(g.v, fs), text({ fontSize: `${fs + 2}px`, fontWeight: 600, color: C.text }, `${VERDICT_WORD[g.v]} (${g.items.length})`)),
-        g.v === "not distinguishable"
-          ? para(z, { fontSize: `${fs}px`, color: C.text, lineHeight: 1.35  }, g.items.map((n) => n.nationality).join(", "))
-          : g.items.map((n) => {
-              const t = basisText(n);
-              return row({ gap: "10px", fontSize: `${fs}px` }, text({ width: `${size === "portrait" ? 160 : 120}px`, color: C.text }, n.nationality), text({ color: C.muted }, t ?? "range calculated once: on the site"));
-            })
+      col({ gap: size === "portrait" ? "2px" : "1px" },
+        row({ alignItems: "center", gap: "8px" }, swatch(g.v, fs), text({ fontSize: `${fs + 1}px`, fontWeight: 600, color: C.text }, `${VERDICT_WORD[g.v]} (${g.items.length})`)),
+        NOTE[g.v] ? text({ fontSize: `${fs - 1}px`, color: C.muted }, NOTE[g.v]) : null,
+        g.items.map((n) =>
+          row({ gap: "10px", fontSize: `${fs}px` },
+            text({ width: `${nameW}px`, flexShrink: 0, color: C.text }, n.nationality),
+            text({ width: `${rangeW}px`, flexShrink: 0, color: C.text }, ratioRange(n.range.min, n.range.max)),
+            text({ color: C.muted, flexShrink: 1 }, g.v === "above" ? `${basisOf(n)}; ${occ(n)} occasions` : g.v === "depends on the population measure" && !n.passport ? `${basisOf(n)}; passport measure unreliable here, points the other way` : basisOf(n))
+          )
+        )
       );
-    if (size === "portrait") return col({ gap: "20px" }, groups.map(block), para(z, { fontSize: `${z.small - 2}px`, color: C.muted, lineHeight: 1.3  }, "Main model range on each population basis, where reproduced twice. Birth: born in the country. Passport: holding its passport; unreliable where most people born there hold another."));
-    return row({ gap: "40px" }, col({ gap: "12px", width: "560px" }, block(groups[0]), block(groups[1])), col({ gap: "12px", width: "520px" }, block(groups[2]), block(groups[3])));
+    if (size === "portrait")
+      return col({ gap: "10px" }, groups.map(block),
+        para(z, { fontSize: `${z.small - 4}px`, color: C.muted, lineHeight: 1.3 }, "Range shown: lowest to highest ratio on the usable population measures across every test. Country of birth measure: people born in the country. Both measures: also people holding its passport."));
+    const half = Math.ceil(groups.length / 2);
+    return row({ gap: "36px" },
+      col({ gap: "8px", width: "540px" }, groups.slice(0, half).map(block)),
+      col({ gap: "8px", width: "540px" }, groups.slice(half).map(block)));
   };
-  const counts = Object.fromEntries(order.map((v) => [v, recs.filter((n) => n.verdict === v).length]));
+  const counts = Object.fromEntries(VERDICT_ORDER.map((v) => [v, recs.filter((n) => n.verdict === v).length]));
   cards.push({
     name: "06-sexual-offences-by-nationality",
     kicker: "Sexual offences, 2020 to 2025",
@@ -508,12 +516,11 @@ const cards = [];
     body,
     source: ANALYSIS_LINE("Tables 1A to 6A"),
     figures: [
-      `Verdicts for the ${recs.length} recorded nationalities with at least 50 sexual offence conviction occasions, 2020 to 2025: above ${counts.above}, below ${counts.below}, depends on the measure ${counts["depends on the population measure"]}, not distinguishable ${counts["not distinguishable"]}. Alphabetical within each verdict.`,
-      "Ranges printed are the main-model envelope on each basis, printed only where reproduced twice; others say the range is on the site."
+      `Results for the ${recs.length} recorded nationalities with at least 50 sexual offence conviction occasions, 2020 to 2025: ${VERDICT_ORDER.map((v) => `${VERDICT_LABEL[v].toLowerCase()} ${counts[v]}`).join(", ")}. Alphabetical within each state.`,
+      "Every range printed is the range shown on the site (usable measures only), reproduced twice; each names its population basis. Above entries carry the non-resident caveat and their conviction occasions over six years."
     ],
-    post: "Sexual offence convictions by recorded nationality, 2020 to 2025, against what age and sex predict: most nationalities not distinguishable from the benchmark; a few above, a few below. Ranges on two population bases. Occasions, not people.",
-    caveat: "WAIT: not regenerated in batch one. To be rebuilt from the corrected nationality file (v2): a range for every nationality named, the non-resident caveat for above, the population basis named, solid colour only for results reproduced twice.",
-    wait: true
+    post: "Sexual offence conviction occasions by recorded nationality, 2020 to 2025, against what age and sex predict: most not distinguishable; two above for usual residents, not tested against people not usually resident. Ranges and bases on the card.",
+    caveat: "Rebuilt from the corrected nationality file (v2). Each name carries its range and population basis; the two above carry the caveat and their occasions."
   });
 }
 
@@ -644,7 +651,7 @@ const cards = [];
 const dash = /—|–|&mdash;|&ndash;| - /;
 const md = [];
 md.push("# Convictions by nationality: social cards, 18 December 2026", "");
-md.push(`Generated by \`node scripts/build/convictions-cards.mjs\` from the figure record (src/lib/convictions-figures.ts). Every figure named below was reproduced twice by the analysis; the script refuses any other. Each card is written at 1080x1350 and 1200x675.`, "");
+md.push(`Generated by \`node scripts/build/convictions-cards.mjs\` from the figure record (src/lib/convictions-figures.ts). Every figure named below was reproduced twice by the analysis; the script refuses any other. The one exception is drawn, not printed: on card 01, results the strictest test moved to not distinguishable were calculated once, carry no number and are drawn hollow with a dashed edge. The nationality results come from the second, independent computation (nationality_public.json); no range includes an unusable passport measure. Each card is written at 1080x1350 and 1200x675.`, "");
 md.push("Every card carries: the source line, \"Conviction occasions, not people.\", the site address, and no publisher name.", "");
 
 const RENDER_WAITING = process.argv.includes("--include-waiting");

@@ -519,17 +519,46 @@ export function kitFigures(): FigureSet {
 export const VERDICT_LABEL: Record<Verdict, string> = {
   above: "Above",
   below: "Below",
-  "not distinguishable": "Not distinguishable",
-  "depends on the population measure": "Depends on the measure"
+  "below on the country of birth measure only": "Below on the country of birth measure only",
+  "depends on the population measure": "Depends on the measure",
+  "not distinguishable": "Not distinguishable"
 };
 export const VERDICT_SENTENCE: Record<Verdict, string> = {
-  above: "above the age and sex benchmark on every population measure tested",
-  below: "below the age and sex benchmark on every population measure tested",
-  "not distinguishable": "not distinguishable from the age and sex benchmark",
-  "depends on the population measure": "above or below the benchmark depending on the population measure"
+  above: "above the age and sex benchmark on every test, including the strictest, for usual residents; not tested against people not usually resident",
+  below: "below the age and sex benchmark on every test, on both population measures",
+  "below on the country of birth measure only": "below the benchmark on the country of birth measure, the only usable one; that measure counts naturalised British citizens, so it can only understate",
+  "depends on the population measure": "above or below the benchmark depending on the population measure",
+  "not distinguishable": "not distinguishable from the age and sex benchmark"
 };
 /** Verdict groups in display order: never an order of size. */
-export const VERDICT_ORDER: Verdict[] = ["above", "below", "not distinguishable", "depends on the population measure"];
+export const VERDICT_ORDER: Verdict[] = ["above", "below", "below on the country of birth measure only", "depends on the population measure", "not distinguishable"];
+
+/** Offence groups in the grid: the seven groups (violence 2020 to 2022 only) and the six groups. Single codes stay in the full table. */
+export const GRID_OFFENCES = ["sexual", "robbery", "theft", "cda", "drugs", "weapons", "violence_2020_2022", "six"] as const;
+
+/** The grid: its rows, its cells and the counts by state, all computed from the mart at build time. */
+export function gridSummary() {
+  const rows = mart.matrixRows;
+  const cells = mart.nationalities.filter((n) => rows.includes(n.nationality) && (GRID_OFFENCES as readonly string[]).includes(n.offenceKey));
+  const byState = Object.fromEntries(VERDICT_ORDER.map((v) => [v, cells.filter((c) => c.verdict === v).length])) as Record<Verdict, number>;
+  const calculatedOnce = cells.filter((c) => c.checked === "single_run").length;
+  return { rows, cells, total: cells.length, byState, calculatedOnce };
+}
+
+/** Names in alphabetical order (en-GB): the only order the section uses for nationalities. */
+export function alphabetical<T extends { name: string }>(rows: T[]): T[] {
+  return [...rows].sort((a, b) => a.name.localeCompare(b.name, "en-GB"));
+}
+
+/** Pairs over the threshold with no usable population measure, for one offence or all. */
+export function excludedPairs(offence?: string) {
+  return mart.excludedNoBasis.filter((e) => !offence || e.offenceKey === offence);
+}
+
+/** The verdict counts across every pair: the reply and the tests read these, never a typed number. */
+export function verdictCounts(): Record<Verdict, number> {
+  return Object.fromEntries(VERDICT_ORDER.map((v) => [v, mart.nationalities.filter((n) => n.verdict === v).length])) as Record<Verdict, number>;
+}
 
 export function nationalityRecords(offence?: string): NationalityRecord[] {
   return mart.nationalities
@@ -550,8 +579,8 @@ export function ratioRange(min: number, max: number): string {
 
 /** Observed occasions, 2020 to 2025 pooled, with bounds where suppressed cells feed the pool. */
 export function observedText(n: NationalityRecord): string {
-  const lo = n.observed.lower.value;
-  const hi = n.observed.upper.value;
+  const lo = n.observed.lower;
+  const hi = n.observed.upper;
   return lo === hi ? nf(0).format(lo) : `${nf(0).format(lo)} to ${nf(0).format(hi)}`;
 }
 

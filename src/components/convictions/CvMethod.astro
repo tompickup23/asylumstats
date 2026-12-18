@@ -27,14 +27,22 @@ import { BOTH_BASES } from "../../lib/convictions-figures";
     <strong>Ranges, not single figures.</strong> Every ratio covers both bases, the low, recorded and high shares, the low and high population
     estimates and an exact Poisson interval. The wider range adds sensitivities: same-year conviction rates, Census 2021 populations held fixed,
     an allowance for how completely the police computer covers each offence, and two ways of giving population growth since 2021 a younger,
-    more male profile. One of those uses the age and sex of people claiming asylum from the same country, from Home Office data.
+    more male profile. One of those approximates that profile from the share of men and of young adults among asylum claims from the same
+    country; it describes population growth only, not who was convicted.
   </p>
   <p>
     <strong>Nationalities.</strong> A nationality has a result for an offence only with at least 50 conviction occasions over 2020 to 2025 at the
-    lower suppression bound. The verdict was fixed before the results were seen: above if the lowest figure on every measure is above 1, below if
-    the highest is below 1, depends on the measure if the two bases point opposite ways and their intervals do not overlap, and not
-    distinguishable otherwise. The passport measure is counted even where few people born in a country hold its passport, which makes a verdict
-    harder to reach, not easier. Nationalities are listed alphabetically, never ranked.
+    lower suppression bound, and a population measure that can carry it. The passport measure is used only where the Census 2021 passport count
+    is at least 35 per cent of the country of birth count; below that it is unreliable, enters no range, and only the side of 1 it falls on is kept. The rule
+    was fixed before the results were seen: above if the lowest figure on the usable measures is above 1; below if a usable passport measure
+    exists and the highest figure is below 1; below on the country of birth measure only where that is the only usable measure and it is wholly
+    below 1, because it counts naturalised British citizens and so can only understate; depends on the measure where the measures point
+    opposite ways; not distinguishable otherwise.
+  </p>
+  <p>
+    <strong>The strictest test.</strong> A result is above or below only if it holds on every test, including the strictest, which combines
+    the younger, more male growth profiles with the population bounds. Where that test takes the range across 1, the result is not
+    distinguishable and the wider range, calculated once, is shown. Nationalities are listed alphabetically, never ranked.
   </p>
   <p>
     <strong>Trends.</strong> 2020 to 2022 pooled against 2023 to 2025 pooled, never single years, and every raw change sits beside the change per

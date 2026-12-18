@@ -32,8 +32,9 @@ const description = "Conviction occasions 2020 to 2025 by recorded nationality a
       <ul>
         <li>Conviction occasions on the Police National Computer, pooled 2020 to 2025: not people, and not offences committed. Where suppressed cells feed the pool, the count is a range.</li>
         <li>Country of birth basis: people born in that country. Passport basis: people holding that country's passport. Both are modelled after Census 2021.</li>
-        <li>The result counts the passport basis even where it is unreliable, which makes a result of above or below harder to reach.</li>
-        <li>† calculated once, not independently reproduced. The data hold no immigration status.</li>
+        <li>A passport measure is used only where the Census 2021 passport count is at least 35 per cent of the country of birth count. Below that it is unreliable: it enters no range and no number of it is printed.</li>
+        <li>A result is above or below only if it holds on every test, including the strictest. Above is for usual residents; not tested against people not usually resident.</li>
+        <li>Every range was reproduced by two independent calculations, except those marked †, calculated once. The data hold no immigration status.</li>
       </ul>
     </div>
     {NATIONALITY_OFFENCES.map((k, i) => <CvNationalityTable offence={k} open={i === 0} />)}
