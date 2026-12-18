@@ -676,3 +676,13 @@ describe("convictions pre-launch check", () => {
     expect(readFileSync(BUILT_TABLE, "utf8")).not.toMatch(/known\.;|\b1 recorded nationalities/);
   });
 });
+
+describe("convictions: the population born abroad is not described as more male", () => {
+  it("never says the population born abroad is more male than the rest (Census 2021: 47.2% male against 49.0%)", () => {
+    for (const rel of CONVICTIONS_SOURCE_FILES) {
+      const flat = read(rel).replace(/\s+/g, " ");
+      expect(flat, rel).not.toMatch(/born abroad is younger and more male/i);
+      expect(flat, rel).not.toMatch(/more male than the rest/i);
+    }
+  });
+});
