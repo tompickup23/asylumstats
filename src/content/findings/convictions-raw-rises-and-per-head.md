@@ -3,8 +3,8 @@ headline: "Raw rises in convictions recorded under a foreign nationality, set ag
 date: "2026-12-18"
 category: crime
 content_type: finding
-stat_value: "+70%"
-stat_label: "rise in sexual offence conviction occasions recorded under a foreign nationality, 2023 to 2025 against 2020 to 2022; per head of the matching population, +22% to +57%"
+stat_value: "+22% to +57%"
+stat_label: "per head rise in sexual offence conviction occasions recorded under a foreign nationality, 2023 to 2025 against 2020 to 2022 (raw rise +70%). Recorded as United Kingdom: +44% to +54% per head. The ranges overlap."
 verdict: info
 draft: true
 source_url: "https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025"
@@ -34,11 +34,11 @@ For code 20A.2 the raw rise under a foreign nationality is 64%, from 729 to 1,19
 
 ## Six offence groups, without violence
 
-Across the six groups other than violence, the raw rise under a foreign nationality is 40%, and 5% to 24% per head. Under United Kingdom it is 24% raw and 21% to 25% per head. Violence against the person is left out of every trend here, and so is any total that includes it, because the police computer count of violence breaks in 2023 against the courts data. [What the Ministry withheld, and what is wrong in what it published](/findings/convictions-release-withheld-and-wrong/) shows the break.
+Across the six groups other than violence, the raw rise under a foreign nationality is 40%, or 5% to 24% per head. Under United Kingdom it is 24% raw, or 21% to 25% per head. Violence against the person is left out of every trend here. So is any total that includes it. The reason is that the police computer count of violence breaks in 2023 against the courts data. [What the Ministry withheld, and what is wrong in what it published](/findings/convictions-release-withheld-and-wrong/) shows the break.
 
 ## What per head means here
 
-Per head is conviction occasions per person aged 10 and over in the matching population: born outside the UK or holding no UK passport for foreign recorded occasions, and everyone else for United Kingdom. Each range covers both population bases, the low, central and high population estimates and an exact Poisson interval. No official population by nationality exists after Census Day 2021, so the later populations are modelled. The method is on the [convictions by nationality](/convictions-by-nationality/) page, and [what share of convictions are recorded under a foreign nationality?](/explained/share-of-convictions-recorded-under-a-foreign-nationality/) gives the shares.
+Per head means conviction occasions per person aged 10 and over in the matching population. For foreign recorded occasions, that is people born outside the UK or holding no UK passport. For United Kingdom, it is everyone else. Each range covers both population bases and the low, central and high population estimates. It also allows for chance, using an exact Poisson interval. There is no official population by nationality after Census Day 2021, so the later populations are modelled. The method is on the [convictions by nationality](/convictions-by-nationality/) page, and [what share of convictions are recorded under a foreign nationality?](/explained/share-of-convictions-recorded-under-a-foreign-nationality/) gives the shares.
 
 ## Sources
 

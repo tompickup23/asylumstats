@@ -370,7 +370,7 @@ const cards = [];
     body,
     source: ANALYSIS_LINE("Table 6C and Tables 1C to 6C"),
     figures: ["share.20A.2.2025", "count.20A.2.2025.foreign", "count.20A.2.2025.known", "bench.20A.2.2020-2025", "benchAll.20A.2.2020-2025", "breakeven.lowestMain", "benchAll.sexual.2020-2025"],
-    post: `${show("share.20A.2.2025")} of 2025 conviction occasions for sexual assault on a female were recorded under a foreign nationality. Against age and sex: above for usual residents, ${range("bench.20A.2.2020-2025")}; not tested for non-residents. Occasions, not people.`
+    post: `Sexual assault on a female, 2025: ${show("share.20A.2.2025")} of conviction occasions with a recorded nationality were recorded under a foreign one. Above the age and sex benchmark on every basis tested for usual residents; not tested against people not usually resident.`
   });
 }
 
@@ -572,7 +572,7 @@ let chosen = [];
     source: ANALYSIS_LINE("Tables 1A to 6A"),
     figures: chosen.map((n) => `${n.nationality}, ${offName(n.offenceKey)}: ${n.verdict}; ${basisLine(n).join("; ")}; ${F.observedText(n)} conviction occasions 2020 to 2025 (main-model envelopes, reproduced twice; occasions count reproduced twice at its bounds)`),
     post: "Four nationality results by offence group, 2020 to 2025, where every measure agrees: two above what age and sex predict and two below, chosen by the number of conviction occasions behind them. Every other result is in the table.",
-    caveat: "Selection rule: verdict above or below; both population bases' main-model ranges reproduced twice; single offence groups only (not the six-group total, not 2020 to 2022 violence, not detailed codes); most conviction occasions at the lower bound; two above and two below; one result per nationality."
+    caveat: "HOLD: do not post without Tom's decision. The presentation check (18 December 2026) found that a standalone share card naming four nationalities beside offence groups reads, once cropped, as linking a nationality to a crime, and that choosing by number of occasions is a ranking by volume. The brief asked for this card; the table carries the same results with every other nationality beside them. Selection rule: verdict above or below; both population bases' main-model ranges reproduced twice; single offence groups only (not the six-group total, not 2020 to 2022 violence, not detailed codes); most conviction occasions at the lower bound; two above and two below; one result per nationality."
   });
 }
 
@@ -618,7 +618,7 @@ let chosen = [];
   cards.push({
     name: "10-five-against-ten",
     kicker: "What was withheld",
-    title: "Withholdable below five, the Commissioner found; suppressed below ten",
+    title: `Only counts below ${show("ico.threshold")} could be withheld, the Commissioner found. The Ministry suppressed below ${show("release.threshold")}.`,
     body,
     source: `Source: Information Commissioner's Office, decision notice ${ICO.reference}, ${ICO.date}; Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025, information sheet and data tables, 18 December 2026.`,
     figures: ["ico.threshold", "release.threshold", "fault.cells.suppressed", "fault.cells.total", `Decision notice ${ICO.reference}, ${ICO.date}; tribunal reference ${ICO.tribunal} (from the Commissioner's own summary page)`],

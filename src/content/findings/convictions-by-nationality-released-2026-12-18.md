@@ -24,13 +24,13 @@ For sexual offences the share was 16.9% (15.8% to 22.4%), and for sexual assault
 
 ## Against what age and sex predict
 
-A share says nothing on its own: the population born abroad is younger and more male than the rest, and conviction rates are highest among young men. Set against an age and sex benchmark for 2020 to 2025, the ratio for all seven offence groups is 0.48 to 0.94 on the main model, on the country of birth and passport bases, and 0.47 to 1.07 across every sensitivity. Theft is below on every construction.
+A share says nothing on its own. The population born abroad is younger and more male than the rest, and conviction rates are highest among young men. So each count is set against an age and sex benchmark for 2020 to 2025. For all seven offence groups together, the ratio to that benchmark is 0.48 to 0.94 on the main model, on the country of birth and passport bases. Across every sensitivity it is 0.47 to 1.07. Theft is below on every construction.
 
-Sexual assault on a female is above on every basis tested for usual residents, 1.10 to 2.48 on the main model. That was not tested against people not usually resident, who can be convicted here but are in no population count. [Are foreign nationals convicted more than their numbers predict?](/explained/are-foreign-nationals-convicted-more-than-their-numbers-predict/) sets out each offence group.
+Sexual assault on a female (code 20A.2): above the age and sex benchmark on every basis tested for usual residents; not tested against people not usually resident. Its ratio to the age and sex benchmark is 1.10 to 2.48 on the main model, on the country of birth and passport bases. People not usually resident can be convicted here but are in no population count. [Are foreign nationals convicted more than their numbers predict?](/explained/are-foreign-nationals-convicted-more-than-their-numbers-predict/) sets out each offence group.
 
 ## What the release does not settle
 
-The police computer count of violence against the person breaks in 2023 against the courts data, every count below 10 is suppressed, and the Information Commissioner had found that only counts below 5 could be withheld. [What the Ministry withheld, and what is wrong in what it published](/findings/convictions-release-withheld-and-wrong/) sets out each fault. The full results, nationality by nationality with ranges and in alphabetical order, are on the [convictions by nationality](/convictions-by-nationality/) page and the [nationality table](/tables/convictions-by-nationality/).
+Faults limit what the release can show. The police computer count of violence against the person breaks in 2023 against the courts data. Every count below 10 is suppressed, though the Information Commissioner had found that only counts below 5 could be withheld. [What the Ministry withheld, and what is wrong in what it published](/findings/convictions-release-withheld-and-wrong/) sets out each fault. Full results by nationality, in alphabetical order and with ranges, are on the [convictions by nationality](/convictions-by-nationality/) page and the [nationality table](/tables/convictions-by-nationality/).
 
 ## Sources
 

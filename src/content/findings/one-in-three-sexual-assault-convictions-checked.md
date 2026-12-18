@@ -9,7 +9,7 @@ verdict: info
 draft: true
 source_url: "https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025"
 source_label: "Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025, Table 6C, 18 December 2026"
-summary: "In 2025, 31.0% of conviction occasions for sexual assault on a female with a recorded nationality were recorded under a foreign nationality. Set against an age and sex benchmark, the figure is above what the population predicts on every basis tested for usual residents. It was not tested against people not usually resident."
+summary: "In 2025, 31.0% of conviction occasions for sexual assault on a female with a recorded nationality were recorded under a foreign nationality (28.6% to 36.3%). The fair statement: above the age and sex benchmark on every basis tested for usual residents; not tested against people not usually resident."
 seo_title: "One in three sexual assault convictions? The figure, checked"
 seo_description: "31.0% of 2025 sexual assault on a female conviction occasions with a recorded nationality were under a foreign one. What that means against age and sex."
 ---
@@ -28,11 +28,11 @@ On age and sex alone, the non-UK population would account for 23.1% of these occ
 
 ## The test it was not given
 
-The benchmark counts usual residents. People not usually resident, such as visitors, can be convicted here but are in no population figure, so every ratio is pushed up by an amount no source measures. The lowest main-model ratio would fall to 1 if about 12% of the foreign recorded occasions involved people not usually resident; the central ratio on the passport basis would need about 58%. So the fair statement is: above the age and sex benchmark on every basis tested for usual residents; not tested against people not usually resident.
+The benchmark counts usual residents. Visitors and others not usually resident can be convicted here, but they are in no population figure. That pushes every ratio up, by an amount no source measures. The lowest main-model ratio would fall to 1 if about 12% of the foreign recorded occasions involved people not usually resident. The central ratio on the passport basis would need about 58%. So the fair statement is: above the age and sex benchmark on every basis tested for usual residents; not tested against people not usually resident.
 
 ## The wider group
 
-Sexual offences as a group are not distinguishable from the benchmark: 0.60 to 1.66 on the main model, 0.59 to 1.90 across every sensitivity. Rape of a female aged 16 or over (code 19C) is not distinguishable either: 0.93 to 1.97, and 0.90 to 2.26. A single code is a narrow base, which is why this section publishes results for only two of them. Results by nationality are on the [nationality table](/tables/convictions-by-nationality/), with ranges and in alphabetical order. The [convictions by nationality](/convictions-by-nationality/) page explains the method, and [are foreign nationals convicted more than their numbers predict?](/explained/are-foreign-nationals-convicted-more-than-their-numbers-predict/) covers every offence group.
+Sexual offences as a group are not distinguishable from the benchmark. The ratio is 0.60 to 1.66 on the main model, and 0.59 to 1.90 across every sensitivity. Rape of a female aged 16 or over (code 19C) is not distinguishable either: 0.93 to 1.97, and 0.90 to 2.26. A single code is a narrow base, which is why this section publishes results for only two of them. Results by nationality are on the [nationality table](/tables/convictions-by-nationality/), with ranges and in alphabetical order. The [convictions by nationality](/convictions-by-nationality/) page explains the method, and [are foreign nationals convicted more than their numbers predict?](/explained/are-foreign-nationals-convicted-more-than-their-numbers-predict/) covers every offence group.
 
 ## Sources
 
