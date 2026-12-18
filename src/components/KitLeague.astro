@@ -1,18 +1,42 @@
 ---
 /**
- * One Estate Kit league page fragment (league part, 0.9.1): the table HTML the kit wrote
+ * One Estate Kit league page fragment (league part, 0.9.2): the table HTML the kit wrote
  * for a scope page, its styles and its script. The fragment is whole with no script.
- * The table keeps the kit's own block margin and its head rule: on every page here it sits
- * below the page's title and answer, not directly beneath the header band, so it does not
- * take underBand (data-ek-under-band).
+ *
+ * The all councils table sits below the page's own title, answer and limits, so it keeps the
+ * kit's block margin and head rule. A region or "either side" page opens with the table
+ * (underBand): its head joins the header band, and two named slots put the page's own words
+ * inside that head, since the kit's head takes neither (0.9.2):
+ *  - "start": first in the head, above the title (the breadcrumb);
+ *  - "lead": straight after the counts sentence (the line pointing to the full table).
+ * Each split point must occur exactly once in the kit's markup, or the build stops.
  */
 import "../vendor/estate-kit/src/components/league.css";
 interface Props {
   html: string;
 }
 const { html } = Astro.props;
+const START = '<header class="ek-lt-head">';
+const COUNTS = /<p class="ek-lt-counts">[^<]*<\/p>/g;
+
+function splitOnce(text: string, at: string | RegExp, what: string): [string, string] {
+  const hits = typeof at === "string" ? text.split(at).length - 1 : [...text.matchAll(at)].length;
+  if (hits !== 1) throw new Error(`KitLeague: expected the kit's ${what} once, found ${hits}`);
+  if (typeof at === "string") {
+    const i = text.indexOf(at) + at.length;
+    return [text.slice(0, i), text.slice(i)];
+  }
+  const m = [...text.matchAll(at)][0];
+  const i = m.index! + m[0].length;
+  return [text.slice(0, i), text.slice(i)];
+}
+
+const hasStart = Astro.slots.has("start");
+const hasLead = Astro.slots.has("lead");
+const [a, rest] = hasStart ? splitOnce(html, START, "head") : ["", html];
+const [b, c] = hasLead ? splitOnce(rest, COUNTS, "counts sentence") : [rest, ""];
 ---
-<Fragment set:html={html} />
+{hasStart && <Fragment set:html={a} />}{hasStart && <slot name="start" />}<Fragment set:html={b} />{hasLead && <slot name="lead" />}{hasLead && <Fragment set:html={c} />}
 <script>
   import { enhanceLeagues } from "../vendor/estate-kit/src/components/league.client.ts";
   enhanceLeagues(document);

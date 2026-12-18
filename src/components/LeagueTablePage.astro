@@ -38,10 +38,10 @@ const related = table.related.map((slug) => getLeagueTable(slug)).filter((t) => 
         <p class="league-answer">{table.answer}</p>
       </div>
       {table.limits && (
-        <section class="league-limits" aria-labelledby="league-limits-title">
-          <h2 id="league-limits-title">What this table is not</h2>
+        <details class="league-limits" data-league-limits>
+          <summary><h2 id="league-limits-title">What this table is not</h2></summary>
           <ul>{table.limits.map((limit) => <li>{limit}</li>)}</ul>
-        </section>
+        </details>
       )}
     </div>
 
@@ -62,6 +62,21 @@ const related = table.related.map((slug) => getLeagueTable(slug)).filter((t) => 
     </nav>
   </article>
 </BaseLayout>
+
+<script>
+  // From 1100px "What this table is not" sits open beside the opening; on a phone it starts
+  // closed. Script off, it is a closed <details> at every width that a reader can open.
+  const wide = window.matchMedia("(min-width: 1100px)");
+  const sync = () => {
+    for (const el of document.querySelectorAll<HTMLDetailsElement>("details[data-league-limits]")) {
+      el.open = wide.matches;
+      // Beside the opening the summary is a heading, not a control: out of the tab order.
+      el.querySelector("summary")?.setAttribute("tabindex", wide.matches ? "-1" : "0");
+    }
+  };
+  sync();
+  wide.addEventListener("change", sync);
+</script>
 
 <style>
   .league {
@@ -111,9 +126,35 @@ const related = table.related.map((slug) => getLeagueTable(slug)).filter((t) => 
     }
   }
   .league-limits h2 {
+    display: inline;
     font-family: var(--font-display);
     font-size: 1.05rem;
+    margin: 0;
+  }
+  /* On a phone the limits are a closed <details>, so the table starts higher; a tap, or Enter,
+     opens them, with or without script. From 1100px they sit open beside the opening: the
+     page's script opens the element, and where ::details-content is supported the CSS shows the
+     list before any script runs, so nothing moves on load. */
+  .league-limits summary {
+    cursor: pointer;
+  }
+  .league-limits[open] summary {
     margin: 0 0 0.4rem;
+  }
+  @media (min-width: 1100px) {
+    .league-limits summary {
+      list-style: none;
+      cursor: auto;
+      pointer-events: none;
+      margin: 0 0 0.4rem;
+    }
+    .league-limits summary::-webkit-details-marker {
+      display: none;
+    }
+    .league-limits::details-content {
+      content-visibility: visible;
+      display: block;
+    }
   }
   .league-limits ul {
     margin: 0;

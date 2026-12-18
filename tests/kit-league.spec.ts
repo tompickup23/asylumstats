@@ -41,19 +41,56 @@ for (const width of [375, 1440]) {
       expect(errors).toEqual([]);
     });
 
-    test("region and either side pages load", async ({ page }) => {
+    test("region and either side pages open with the league head joined to the header band", async ({ page }) => {
+      // Tom, 18 December 2026: one h1, the head's own scope title; the head directly under the
+      // header band (data-ek-under-band); the pointer to the full table inside the head; and,
+      // since the limits box is not on these pages, the head's counts sentence carries
+      // "Named penalties are not all penalties."
       await page.route(/cloudflareinsights\.com/, (route) => route.abort());
-      for (const path of [`${TABLE}region/north-west/`, `${TABLE}near/burnley/`]) {
+      const titles: Record<string, string> = {
+        "region/north-west/": "Councils in the North West by named illegal working penalties, most first",
+        "region/wales/": "Councils in Wales by named illegal working penalties, most first",
+        "near/burnley/": "Councils ranked either side of Burnley by named illegal working penalties"
+      };
+      for (const [scope, title] of Object.entries(titles)) {
+        const path = `${TABLE}${scope}`;
         const response = await page.goto(path);
         expect(response?.status(), path).toBe(200);
-        await expect(page.locator("section.ek-lt")).toBeVisible();
+        const league = page.locator("section.ek-lt");
+        await expect(league).toBeVisible();
         await expect(page.locator("h1")).toHaveCount(1);
+        await expect(page.locator("h1")).toHaveText(title);
+        await expect(page.locator("h1")).toHaveClass(/ek-lt-title/);
+        await expect(league).toHaveAttribute("data-ek-under-band", "");
+        const band = await page.locator("header.sh").evaluate((e) => e.getBoundingClientRect().bottom);
+        const head = await league.locator(".ek-lt-head").evaluate((e) => e.getBoundingClientRect().top);
+        expect(Math.abs(head - band), "the head starts where the header band ends").toBeLessThanOrEqual(1);
+        await expect(league.locator(".ek-lt-counts")).toContainText("Named penalties are not all penalties.");
+        await expect(league.locator(`.ek-lt-head .league-pointer a[href="${TABLE}"]`)).toHaveText("Every council");
+        await expect(league.locator(".ek-lt-head nav.breadcrumbs")).toBeVisible();
+        // The first council is on the first screen.
+        const row = await league.locator(".ek-lt-body tr").first().evaluate((e) => e.getBoundingClientRect().top);
+        if (width >= 1440) expect(row, "first row on the first screen").toBeLessThan(900);
       }
-      // An English region reads with "the"; a nation does not (the kit's withArticle).
-      await page.goto(`${TABLE}region/north-west/`);
-      await expect(page.locator(".league-answer")).toContainText("Councils in the North West, ranked among themselves.");
-      await page.goto(`${TABLE}region/wales/`);
-      await expect(page.locator(".league-answer")).toContainText("Councils in Wales, ranked among themselves.");
+    });
+
+    test("the breadcrumb never starts a line with its separator", async ({ page }) => {
+      await page.route(/cloudflareinsights\.com/, (route) => route.abort());
+      for (const path of [`${TABLE}near/stockton-on-tees/`, `${TABLE}region/yorkshire-and-the-humber/`, TABLE]) {
+        await page.goto(path);
+        const starts = await page.locator("nav.breadcrumbs li").evaluateAll((items) => {
+          // Where a step starts a new line, its first drawn text must not be a separator.
+          const out: string[] = [];
+          let lastTop = -1;
+          for (const li of items) {
+            const r = li.getBoundingClientRect();
+            if (lastTop >= 0 && r.top > lastTop + 2) out.push((li.textContent ?? "").trim());
+            lastTop = r.top;
+          }
+          return out;
+        });
+        expect(starts.filter((t) => t.startsWith("/")), path).toEqual([]);
+      }
     });
 
     test("the site's own table rules stay out of the kit table", async ({ page }) => {
@@ -68,18 +105,37 @@ for (const width of [375, 1440]) {
       expect(new Set(last).size, `last row borders ${last.join(", ")}`).toBe(1);
     });
 
-    test("the limits sit beside the opening on a wide screen and under it on a phone", async ({ page }) => {
+    test("the limits sit open beside the opening on a wide screen and folded under it on a phone", async ({ page }) => {
       await page.route(/cloudflareinsights\.com/, (route) => route.abort());
       await page.goto(TABLE);
       const box = async (sel: string) => (await page.locator(sel).first().boundingBox())!;
+      const limits = page.locator("details.league-limits");
+      await expect(limits.locator("summary")).toContainText("What this table is not");
       const answer = await box(".league-answer");
-      const limits = await box(".league-limits");
+      const limitsBox = await box(".league-limits");
       if (width >= 1100) {
-        expect(limits.x, "limits to the right of the answer").toBeGreaterThanOrEqual(answer.x + answer.width);
-        expect(limits.y, "limits start beside the opening").toBeLessThan(answer.y);
+        await expect(limits).toHaveJSProperty("open", true);
+        await expect(limits.locator("li").first()).toBeVisible();
+        expect(limitsBox.x, "limits to the right of the answer").toBeGreaterThanOrEqual(answer.x + answer.width);
+        expect(limitsBox.y, "limits start beside the opening").toBeLessThan(answer.y);
       } else {
-        expect(limits.y, "limits under the answer").toBeGreaterThan(answer.y + answer.height);
+        await expect(limits).toHaveJSProperty("open", false);
+        await expect(limits.locator("li").first()).toBeHidden();
+        expect(limitsBox.y, "limits under the answer").toBeGreaterThan(answer.y + answer.height);
+        await limits.locator("summary").click();
+        await expect(limits.locator("li").first()).toBeVisible();
       }
     });
   });
 }
+
+test.describe("the limits with script off", () => {
+  test.use({ viewport: { width: 375, height: 900 }, javaScriptEnabled: false });
+  test("are a details a reader can open", async ({ page }) => {
+    await page.goto(TABLE);
+    const limits = page.locator("details.league-limits");
+    await expect(limits.locator("li").first()).toBeHidden();
+    await limits.locator("summary").click();
+    await expect(limits.locator("li").first()).toBeVisible();
+  });
+});

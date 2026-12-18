@@ -4,11 +4,21 @@
  * region and nation, and one per ranked council with the councils either side of it. Ranks
  * on a region page are within the region; on an "either side" page they are the UK ranks.
  * Every word of the title and description is written by the kit from the measure and scope.
+ *
+ * The page opens with the table (decided 18 December 2026, one band per screen): the league
+ * head sits directly under the header band and joins it (underBand, data-ek-under-band), its
+ * scope title is the page's one h1, and the breadcrumb and the line pointing to the full table
+ * go inside the head through KitLeague's slots. The head's counts sentence ends "Named
+ * penalties are not all penalties.", which these pages need, since the limits are not here.
+ *
+ * The kit types `level` as 2 or 3 (0.9.2) but writes `h${level}`, so 1 gives an h1. The cast is
+ * the smallest change that gives one h1; tests/kit-league.test.ts fails if the kit stops
+ * honouring it. The kit option wanted: `level?: 1 | 2 | 3`, for a table that opens its page.
  */
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import KitLeague from "../../../components/KitLeague.astro";
-import { leaguePageHtml, withArticle, type LeaguePage } from "../../../vendor/estate-kit/dist/src/league/index.js";
+import { leaguePageHtml, type LeaguePage } from "../../../vendor/estate-kit/dist/src/league/index.js";
 import { iwLeaguePages } from "../../../lib/league-tables/kit-illegal-working";
 import { getLeagueTable, tablePath } from "../../../lib/league-tables";
 import { PENALTY_TABLE_SLUG } from "../../../lib/illegal-working-data";
@@ -39,25 +49,31 @@ const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
 const og = process.env.BUILD_OG === "1" && page.og ? page.og.href : `/og/tables/${PENALTY_TABLE_SLUG}.png`;
 ---
 
-<BaseLayout title={page.title} brandTitle={false} description={page.description} image={og} structuredData={[breadcrumbListNode(crumbs, pageUrl)]}>
-  <Breadcrumbs items={crumbs} />
+<BaseLayout mainClass="main-under-band" title={page.title} brandTitle={false} description={page.description} image={og} structuredData={[breadcrumbListNode(crumbs, pageUrl)]}>
   <article class="league shell">
-    <p class="league-kicker">League table</p>
-    <h1 class="league-title">{table.title}</h1>
-    <p class="league-answer">
-      {page.scope.kind === "near"
-        ? `${page.scope.name} and the councils ranked either side of it, with their UK ranks.`
-        : `Councils in ${withArticle(page.scope.name)}, ranked among themselves.`}{" "}
-      <a href={tablePath(PENALTY_TABLE_SLUG)}>Every council</a> has the notes, the sources and what this table is not.
-    </p>
-    <KitLeague html={leaguePageHtml({ ...data, limits: undefined }, page, { brand: false })} />
+    <KitLeague html={leaguePageHtml({ ...data, limits: undefined }, page, { brand: false, underBand: true, level: 1 as unknown as 2 })}>
+      <Breadcrumbs slot="start" items={crumbs} />
+      <p slot="lead" class="league-pointer">
+        <a href={tablePath(PENALTY_TABLE_SLUG)}>Every council</a> has the notes, the sources and what this table is not.
+      </p>
+    </KitLeague>
   </article>
 </BaseLayout>
 
 <style>
-  .league { padding-top: 2rem; padding-bottom: 3rem; }
-  .league-kicker { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 0.5rem; }
-  .league-title { font-family: var(--font-display); font-size: clamp(1.7rem, 4.2vw, 2.3rem); line-height: 1.15; margin: 0; max-width: 30ch; }
-  .league-answer { font-size: 1.05rem; line-height: 1.6; max-width: 68ch; margin: 1rem 0 0; }
-  .league-answer a { color: var(--accent); }
+  /* No gap between the header band and the league head: main's own top padding goes too. */
+  :global(main.main-under-band) { padding-top: 0; }
+  .league { padding-top: 0; padding-bottom: 3rem; }
+  /* The head's title is the page's h1. The kit sizes it with --display-1, a skin token this
+     site has not taken yet, so without it the h1 drew at body size. The kit skins' value, here
+     only: the all councils table keeps its accepted head under the page's own h1. */
+  .league :global(.ek-lt) { --display-1: clamp(1.3rem, 1.16rem + 0.62vw, 1.6rem); }
+  /* Inside the band the breadcrumb and the pointer take the band's ink, not the page's. */
+  .league :global(.ek-lt-head .breadcrumbs ol) { color: inherit; margin-bottom: 0.75rem; }
+  .league :global(.ek-lt-head .breadcrumbs a),
+  .league :global(.ek-lt-head .breadcrumbs [aria-current="page"]) { color: inherit; }
+  .league :global(.ek-lt-head .breadcrumbs a) { text-decoration: underline; text-underline-offset: 0.2em; }
+  .league :global(.ek-lt-head .bc-sep) { opacity: 0.6; }
+  .league-pointer { font-size: 0.95rem; line-height: 1.5; margin: 0.5rem 0 0; max-width: 68ch; }
+  .league-pointer a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
 </style>
