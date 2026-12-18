@@ -49,6 +49,23 @@ for (const width of [375, 1440]) {
         await expect(page.locator("section.ek-lt")).toBeVisible();
         await expect(page.locator("h1")).toHaveCount(1);
       }
+      // An English region reads with "the"; a nation does not (the kit's withArticle).
+      await page.goto(`${TABLE}region/north-west/`);
+      await expect(page.locator(".league-answer")).toContainText("Councils in the North West, ranked among themselves.");
+      await page.goto(`${TABLE}region/wales/`);
+      await expect(page.locator(".league-answer")).toContainText("Councils in Wales, ranked among themselves.");
+    });
+
+    test("the site's own table rules stay out of the kit table", async ({ page }) => {
+      // global.css styles bare th and td for the site's older tables; in the kit table they
+      // set the headings in capitals and drew a line under the last name only.
+      await page.route(/cloudflareinsights\.com/, (route) => route.abort());
+      await page.goto(TABLE);
+      const head = page.locator(".ek-lt-table thead th").first();
+      expect(await head.evaluate((e) => getComputedStyle(e).textTransform)).toBe("none");
+      const last = await page.locator(".ek-lt-table tbody tr:visible").last().evaluate((tr) =>
+        [...tr.children].filter((c) => getComputedStyle(c).display !== "none").map((c) => getComputedStyle(c).borderBottomWidth));
+      expect(new Set(last).size, `last row borders ${last.join(", ")}`).toBe(1);
     });
   });
 }
