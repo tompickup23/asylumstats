@@ -196,5 +196,14 @@
     "publiclyIncluded": "yes",
     "use": "Counts of illegal working penalties the Home Office named, by council and list year. Named penalties only, not all penalties, and an employer named more than once is counted each time; the workers' immigration status is not published, so no count is tied to asylum seekers.",
     "sourceUrl": "https://www.gov.uk/government/publications/illegal-working-penalties-uk-report"
+  },
+  {
+    "name": "Police National Computer conviction occasions by recorded nationality (2020 to 2025)",
+    "type": "official national",
+    "coverage": "England and Wales, seven offence groups and the sexual offence codes, by first recorded nationality",
+    "scope": "justice_context",
+    "publiclyIncluded": "yes",
+    "use": "Conviction occasions recorded under a foreign nationality, as shares with ranges and against an age and sex benchmark on two population bases. Occasions, not people; the data hold no immigration status, so no count or ratio is tied to asylum seekers.",
+    "sourceUrl": "https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025"
   }
 ]

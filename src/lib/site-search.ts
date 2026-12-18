@@ -25,6 +25,14 @@ const STATIC_PAGE_ENTRIES: SiteSearchEntry[] = [
   { href: "/illegal-working/", title: "Illegal working penalties", kind: "page", kicker: "Named penalties, by council",
     description: "What the Home Office publishes on illegal working penalties, issued and collected, and what it does not, with the council map.",
     priority: 100, searchText: "illegal working penalties fines employers civil penalty named penalties named lists right to work council map issued collected arrests" },
+  // The convictions by nationality section (scope label justice_context). The words are the pages'
+  // own titles and descriptions; tests/convictions-wiring.test.ts holds them to the section's copy rules.
+  { href: "/convictions-by-nationality/", title: "Convictions by nationality", kind: "page", kicker: "Ministry of Justice release, 18 December 2026",
+    description: "Conviction occasions on the Police National Computer by recorded nationality, 2020 to 2025: shares with ranges, an age and sex benchmark, per head trends and the faults in the release.",
+    priority: 100, searchText: "convictions by nationality conviction occasions recorded nationality police national computer pnc ministry of justice moj foreign recorded share age and sex benchmark per head" },
+  { href: "/tables/convictions-by-nationality/", title: "Convictions by recorded nationality: the full table", kind: "page", kicker: "Convictions by nationality",
+    description: "Conviction occasions 2020 to 2025 by recorded nationality and offence, with the ratio to the age and sex benchmark on both population bases.",
+    priority: 95, searchText: "convictions by nationality full table conviction occasions recorded nationality offence ratio age and sex benchmark country of birth passport" },
   { href: "/cost/", title: "Asylum costs by town", kind: "page", kicker: "Cost and burden share",
     description: "Priced subtotals, missing costs and relative burden across every local authority.",
     priority: 118, searchText: "asylum costs town burden share taxpayers priced subtotal hotel rates csv" },

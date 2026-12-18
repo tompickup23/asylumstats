@@ -1,7 +1,9 @@
 /**
  * The convictions by nationality section's pages, in one place, so the hub, the findings, the
- * explainers and the table link to the same set. Wiring into the sitemap, search index, llms.txt
- * and the header menu waits for the Estate Kit pull requests (234, 235, 236) to land.
+ * explainers and the table link to the same set. The hub and the table are wired into the header
+ * menu (src/data/site-frame.json), the sitemap, the search index (src/lib/site-search.ts) and
+ * llms.txt; the section's source is a justice_context row in src/data/live/source-scope.json.
+ * tests/convictions-wiring.test.ts holds that wiring.
  */
 export const CONVICTIONS_HUB_PATH = "/convictions-by-nationality/";
 export const CONVICTIONS_TABLE_PATH = "/tables/convictions-by-nationality/";
@@ -31,17 +33,3 @@ export const CONVICTIONS_SOURCE_FILES = [
   ...CONVICTIONS_FINDINGS.map((f) => `src/content/findings/${f.slug}.md`)
 ];
 
-/**
- * The section's entry on /sources/, in the shape of src/data/live/source-scope.json. It lives here
- * until that file gains the same entry (the brief for this pull request kept that file unchanged, so
- * the entry waits for a person to add it); sources.astro adds it to the justice_context group only if the file has none.
- */
-export const CONVICTIONS_SOURCE_ENTRY = {
-  name: "Police National Computer conviction occasions by recorded nationality (2020 to 2025)",
-  type: "official national",
-  coverage: "England and Wales, seven offence groups and the sexual offence codes, by first recorded nationality",
-  scope: "justice_context",
-  publiclyIncluded: "yes",
-  use: "Conviction occasions recorded under a foreign nationality, as shares with ranges and against an age and sex benchmark on two population bases. Occasions, not people; the data hold no immigration status, so no count or ratio is tied to asylum seekers.",
-  sourceUrl: "https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025"
-} as const;

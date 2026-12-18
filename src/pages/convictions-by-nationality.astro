@@ -6,6 +6,7 @@
  * src/lib/convictions-figures.ts. The data hold no immigration status: nothing here is tied to asylum
  * seekers.
  */
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import CvShareTiles from "../components/convictions/CvShareTiles.astro";
@@ -27,6 +28,10 @@ const title = "Convictions by nationality: what the Ministry of Justice released
 const description =
   "Conviction occasions on the Police National Computer by recorded nationality, 2020 to 2025: shares with ranges, an age and sex benchmark, per head trends and the faults in the release.";
 const explainers = getExplainers().filter((e) => e.topic === "crime");
+// The rule ExplainerRelated applies: a public page lists a finding only once its draft flag is off,
+// so the links appear on the build after Tom publishes each one.
+const published = new Set((await getCollection("findings")).filter((f) => !f.data.draft).map((f) => f.id.replace(/\.md$/, "")));
+const findings = CONVICTIONS_FINDINGS.filter((f) => published.has(f.slug));
 ---
 
 <BaseLayout title={title} description={description} structuredData={[breadcrumbListNode(crumbs, pageUrl)]}>
@@ -99,7 +104,7 @@ const explainers = getExplainers().filter((e) => e.topic === "crime");
       <h2 id="cv-read">Read more</h2>
       <ul class="cv-links">
         <li><a href={CONVICTIONS_TABLE_PATH}>Convictions by recorded nationality: the full table</a></li>
-        {CONVICTIONS_FINDINGS.map((f) => <li><a href={`/findings/${f.slug}/`}>{f.title}</a></li>)}
+        {findings.map((f) => <li><a href={`/findings/${f.slug}/`}>{f.title}</a></li>)}
         {explainers.map((e) => <li><a href={`/explained/${e.slug}/`}>{e.question}</a></li>)}
         <li>The source: Ministry of Justice, <a href={PNC_PAGE}>{PNC_TITLE}</a>, data tables and information sheet, published 18 December 2026</li>
       </ul>

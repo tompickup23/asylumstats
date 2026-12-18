@@ -30,11 +30,6 @@
   line-height: 1.45;
   color: var(--text-muted);
 }
-.cv-kit .ek-figure svg {
-  width: 100%;
-  height: auto;
-}
-
 .cv-tiles {
   display: grid;
   grid-template-columns: 1fr;

@@ -11,6 +11,8 @@ import { PENALTY_TABLE_SLUG } from "../lib/illegal-working-data";
 import { areaCostDateModified } from "../lib/area-cost-dataset";
 import { CITATIONS } from "../lib/citations";
 import { hubChangedOn } from "../lib/illegal-working-figures";
+import { SECTION_CHANGED_ON as CONVICTIONS_CHANGED_ON } from "../lib/convictions-figures";
+import { CONVICTIONS_HUB_PATH, CONVICTIONS_TABLE_PATH } from "../lib/convictions-section";
 import { arrangeNews } from "../lib/research-sections";
 import {
   editorialDateTime, explainerDateTime, newestDateTime, routesReleaseDateTime, ukDateTime,
@@ -87,6 +89,11 @@ export const GET: APIRoute = async () => {
   // The illegal working hub shows figures from six sources; it changes when the newest of
   // them was published.
   lastmod.set("/illegal-working/", ukDateTime(hubChangedOn(), "00:00"));
+
+  // The convictions by nationality hub and table read one Ministry of Justice release (ad hoc,
+  // not in the refresh job), so they changed when it was published.
+  lastmod.set(CONVICTIONS_HUB_PATH, ukDateTime(CONVICTIONS_CHANGED_ON, "00:00"));
+  lastmod.set(CONVICTIONS_TABLE_PATH, ukDateTime(CONVICTIONS_CHANGED_ON, "00:00"));
 
   // /cost/ prices the Home Office count at published rates, so it changes when any of its
   // inputs is republished: the date its Dataset carries as dateModified.

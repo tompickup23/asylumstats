@@ -14,7 +14,11 @@ import { measureKitFigures } from "./kit-charts-measure";
 const PAGES = [
   "/illegal-working/",
   "/findings/illegal-working-penalties-2008-2026/",
-  "/findings/illegal-working-penalties-issued-and-collected/"
+  "/findings/illegal-working-penalties-issued-and-collected/",
+  // The convictions by nationality section: the faults block's two ZeroBar charts, on the hub and
+  // in the finding that places it (still a draft, built with noindex).
+  "/convictions-by-nationality/",
+  "/findings/convictions-release-withheld-and-wrong/"
 ];
 const MIN_PX = 13;
 

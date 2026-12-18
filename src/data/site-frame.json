@@ -36,6 +36,7 @@
           { "href": "/explained/", "label": "Explained", "description": "Asylum questions, answered" },
           { "href": "/findings/", "label": "Findings", "description": "Investigations and latest" },
           { "href": "/illegal-working/", "label": "Illegal working", "description": "Named penalties, by council" },
+          { "href": "/convictions-by-nationality/", "label": "Convictions by nationality", "description": "Conviction occasions, by recorded nationality" },
           { "href": "/news/", "label": "News", "description": "Dated pieces on this week's releases" },
           { "href": "/releases/", "label": "Releases", "description": "Version history" }
         ] },
@@ -83,6 +84,7 @@
     { "where": "header", "label": "Explained", "href": "/explained/", "goes": "sections.research" },
     { "where": "header", "label": "Findings", "href": "/findings/", "goes": "sections.research" },
     { "where": "header", "label": "Illegal working", "href": "/illegal-working/", "goes": "sections.research" },
+    { "where": "header", "label": "Convictions by nationality", "href": "/convictions-by-nationality/", "goes": "sections.research", "note": "added 18 December 2026 with the convictions by nationality section (PR 239)" },
     { "where": "header", "label": "News", "href": "/news/", "goes": "sections.research" },
     { "where": "header", "label": "Releases", "href": "/releases/", "goes": "sections.research" },
     { "where": "header", "label": "Methodology", "href": "/methodology/", "goes": "sections.about" },
