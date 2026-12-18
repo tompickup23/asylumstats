@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import * as XLSX from "xlsx";
 import { convictionsMart } from "../src/lib/convictions-data";
-import { allFigures, BIRTH_MEASURE_NOTE, excludedPairs, faultFigure, fig, fmt, GRID_OFFENCES, gridSummary, headline, kitFigures, nationalityRecords, ratioRange, ratioText, VERDICT_ORDER } from "../src/lib/convictions-figures";
+import { allFigures, BIRTH_MEASURE_NOTE, excludedPairs, faultFigure, fig, fmt, GRID_OFFENCES, gridSummary, headline, kitFigures, nationalityRecords, ratioRange, ratioText, VERDICT_LABEL, VERDICT_ORDER } from "../src/lib/convictions-figures";
 import { CONVICTIONS_FINDINGS, CONVICTIONS_SOURCE_FILES } from "../src/lib/convictions-section";
 import { getExplainers } from "../src/lib/explainers";
 
@@ -600,5 +600,79 @@ describe("convictions rulings", () => {
     expect(table).toContain("No usable population measure");
     expect(mart.excludedNoBasis.length).toBe(JSON.parse(read("data/canonical/moj_pnc_nationality/nationality_public.json")).excluded_no_usable_basis.length);
     for (const e of mart.excludedNoBasis) expect(Object.keys(e).sort()).toEqual(["nationality", "observed", "offenceKey", "reason"]);
+  });
+});
+
+/**
+ * The pre-launch check of 18 December 2026 (one test per item it found): wording and wiring
+ * faults on the five public pages that the earlier guards let through.
+ */
+describe("convictions pre-launch check", () => {
+  const BUILT_HUB = join(DIST, "convictions-by-nationality/index.html");
+  const BUILT_TABLE = join(DIST, "tables/convictions-by-nationality/index.html");
+  const crime = () => getExplainers().filter((e) => e.topic === "crime");
+  const text = (html: string) =>
+    html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&#x27;/g, "'").replace(/\s+/g, " ");
+
+  it("claims no rule was fixed before the results were seen, beyond the threshold the protocol fixed", () => {
+    for (const rel of CONVICTIONS_SOURCE_FILES) expect(read(rel), rel).not.toMatch(/rule was fixed before|fixed before the results/i);
+  });
+
+  it("names all six states wherever an explainer lists them", () => {
+    const answer = crime().flatMap((e) => e.questions).find((x) => /rank nationalities/.test(x.question))!.answer;
+    for (const v of VERDICT_ORDER) expect(answer).toContain(VERDICT_LABEL[v].toLowerCase());
+  });
+
+  it("never answers that a share alone settles whether anyone offends more", () => {
+    const qa = crime().flatMap((e) => e.questions).find((x) => /higher share/.test(x.question))!;
+    expect(qa.answer).not.toMatch(/^No\b/);
+  });
+
+  it("carries the seven-group wording in the question of the explainer whose figure is the seven-group share", () => {
+    const share = fmt(fig("share.all7.2025").value!, "percent", 1);
+    for (const e of crime()) if (e.figure.includes(share)) expect(e.question, e.slug).toMatch(/seven published offence groups/);
+  });
+
+  it.skipIf(!existsSync(join(DIST, "explained/index.html")))("prints the seven-group share beside the seven-group wording on every built explainer and its Read next cards", () => {
+    const share = fmt(fig("share.all7.2025").value!, "percent", 1);
+    for (const e of crime()) {
+      const t = text(readFileSync(join(DIST, "explained", e.slug, "index.html"), "utf8"));
+      let at = t.indexOf(share);
+      while (at !== -1) {
+        // A pooled range can contain the same digits ("14.4% (13.2% to 21.7%)"); only a standalone figure counts.
+        if (t[at - 1] !== "(") expect(t.slice(Math.max(0, at - 200), at + 260), e.slug).toMatch(/seven published offence groups/);
+        at = t.indexOf(share, at + 1);
+      }
+    }
+  });
+
+  it("describes the full table's ratios on the usable population measures, not both bases", () => {
+    for (const rel of ["src/pages/tables/convictions-by-nationality.astro", "src/lib/site-search.ts", "src/pages/llms.txt.ts"]) {
+      const lines = read(rel).split("\n").filter((l) => l.includes("full table") || l.includes("tables/convictions-by-nationality") || l.startsWith("const description"));
+      for (const l of lines) expect(l, rel).not.toMatch(/both population bases/);
+    }
+  });
+
+  it("gives the 20A.2 benchmark answer the ruled wording", () => {
+    const answer = crime().find((e) => /age and sex predict/.test(e.question))!.answer;
+    expect(answer).toMatch(/above the age and sex benchmark on every basis tested for usual residents/);
+  });
+
+  it.skipIf(!existsSync(BUILT_HUB))("leads the built hub's benchmark table with the six groups without violence", () => {
+    const html = readFileSync(BUILT_HUB, "utf8");
+    const table = html.slice(html.indexOf('id="cv-bench"'), html.indexOf('id="cv-trends"'));
+    const firstRow = text(table.match(/<th scope="row"[^>]*>[\s\S]*?<\/th>/)![0]);
+    expect(firstRow).toMatch(/Six groups without violence/i);
+  });
+
+  it.skipIf(!existsSync(BUILT_TABLE))("says fewer than 100 occasions only where the whole count range is below 100", () => {
+    const rows = readFileSync(BUILT_TABLE, "utf8").split("<tr>").map(text);
+    for (const r of rows) {
+      const m = r.match(/^\s*[^|]*?\s(\d[\d,]*)(?: to (\d[\d,]*))?\s/);
+      if (!m || !/(?<!possibly )fewer than 100 occasions/.test(r)) continue;
+      const upper = Number((m[2] ?? m[1]).replace(/,/g, ""));
+      expect(upper, r.slice(0, 80)).toBeLessThan(100);
+    }
+    expect(readFileSync(BUILT_TABLE, "utf8")).not.toMatch(/known\.;|\b1 recorded nationalities/);
   });
 });

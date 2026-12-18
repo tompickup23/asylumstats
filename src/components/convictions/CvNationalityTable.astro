@@ -42,14 +42,20 @@ const strictestNote = (n: NationalityRecord) =>
 const notes = (n: NationalityRecord) =>
   [
     isAbove(n) ? "Above for usual residents; not tested against people not usually resident" : "",
-    isAbove(n) && n.flags.fewerThan100 ? "fewer than 100 occasions in six years" : "",
+    // The flag reads the lower bound; where suppressed cells could take the count to 100 or more, say "possibly".
+    isAbove(n) && n.flags.fewerThan100 ? (n.observed.upper < 100 ? "fewer than 100 occasions in six years" : "possibly fewer than 100 occasions in six years") : "",
     strictestNote(n),
     n.stressApplied ? "not distinguishable on the strictest test; range widened by it" : "",
     pointsOtherWay(n) ? "a passport measure exists but is unreliable here and points the other way" : "",
-    n.verdict.endsWith("country of birth measure only") ? BIRTH_MEASURE_NOTE : "",
     n.flags.violence2020To2022Only ? "2020 to 2022 only" : "",
     n.observed.lower !== n.observed.upper ? "suppressed cells in the pool, so the count is a range" : ""
   ].filter(Boolean).join("; ");
+/** The notes, then the birth measure note as its own sentences, so no "known.;" run-on. */
+const notesText = (n: NationalityRecord) => {
+  const list = notes(n);
+  const birth = n.verdict.endsWith("country of birth measure only") ? BIRTH_MEASURE_NOTE : "";
+  return [list ? `${list}.` : "", birth].filter(Boolean).join(" ");
+};
 const id = `cv-t-${offence.replace(/[^a-z0-9]/gi, "")}`;
 /** A single offence code: its results carry the non-resident caveat. */
 const singleCode = offence === "20A.2" || offence === "19C";
@@ -57,7 +63,7 @@ const results = rows.filter((r) => r.rec).length;
 const noMeasure = rows.length > results ? rows.filter((r) => !r.rec).length : 0;
 ---
 <details class="cv-drawer" open={open}>
-  <summary><h2 id={id}>{offenceName(offence)}</h2>{" "}<span class="tiny">{results} recorded nationalities{noMeasure ? `, and ${noMeasure} with no usable population measure` : ""}</span></summary>
+  <summary><h2 id={id}>{offenceName(offence)}</h2>{" "}<span class="tiny">{results} recorded {results === 1 ? "nationality" : "nationalities"}{noMeasure ? `, and ${noMeasure} with no usable population measure` : ""}</span></summary>
   {singleCode && (
     <p class="tiny">
       One detailed offence code, so each result rests on a small count: read it with its conviction occasions. Every ratio assumes the people
@@ -88,7 +94,7 @@ const noMeasure = rows.length > results ? rows.filter((r) => !r.rec).length : 0;
               <td class="num">{passportText(n)}</td>
               <td class="num">{ratioRange(n.range.min, n.range.max)}{n.checked === "single_run" ? " †" : ""}</td>
               <td><span class="cv-verdict" data-v={n.verdict} data-checked={n.checked}>{VERDICT_LABEL[n.verdict]}</span></td>
-              <td>{notes(n)}</td>
+              <td>{notesText(n)}</td>
             </tr>
           ) : (
             <tr>

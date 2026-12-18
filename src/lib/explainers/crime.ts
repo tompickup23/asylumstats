@@ -12,6 +12,8 @@
 import {
   BOTH_BASES,
   ICO,
+  VERDICT_LABEL,
+  VERDICT_ORDER,
   PNC_PAGE,
   PNC_PUBLISHED,
   PNC_TITLE,
@@ -86,7 +88,8 @@ function shareOfConvictions(): Explainer {
   return {
     slug: "share-of-convictions-recorded-under-a-foreign-nationality",
     topic: "crime",
-    question: "What share of convictions are recorded under a foreign nationality?",
+    // The question is the label beside the figure on other pages' "Read next" cards, so it carries the seven-group wording too.
+    question: "What share of convictions in the seven published offence groups are recorded under a foreign nationality?",
     seoTitle: `Foreign nationality share, seven published offence groups: ${h("share.all7.2025")}`,
     seoDescription: `${h("share.all7.2025")} of 2025 conviction occasions in the seven published offence groups with a known nationality were recorded under a foreign one.`,
     figure: h("share.all7.2025"),
@@ -128,7 +131,7 @@ function shareOfConvictions(): Explainer {
       {
         question: "Does a higher share mean foreign nationals offend more?",
         answer:
-          `No. A share says nothing about population size or age. The population born abroad is younger and more male than the rest, and conviction rates are highest among young men, so the share has to be set against an age and sex benchmark before anything can be said. ` +
+          `Not on its own. A share says nothing about population size or age. The population born abroad is younger and more male than the rest, and conviction rates are highest among young men, so the share has to be set against an age and sex benchmark before anything can be said. ` +
           `Against it, the six groups without violence sit at ${hrange("bench.six.2020-2025")} on the main model, 2020 to 2025, and ${hrange("benchAll.six.2020-2025")} across every sensitivity, which straddles 1.`
       },
       {
@@ -154,9 +157,9 @@ function againstBenchmark(): Explainer {
     figure: hrange("bench.six.2020-2025"),
     figureLabel: `ratio to the age and sex benchmark, six offence groups without violence, 2020 to 2025, main model, ${BOTH_BASES}`,
     answer:
-      `Not on the main model. In six offence groups without violence, 2020 to 2025, foreign recorded conviction occasions ran at ${hrange("bench.six.2020-2025")} times what age and sex predict, ` +
-      `on the ${BOTH_BASES}; across every sensitivity, ${hrange("benchAll.six.2020-2025")}, which straddles 1. ` +
-      `Sexual assault on a female was above for usual residents, ${hrange("bench.20A.2.2020-2025")}; not tested against people not usually resident.`,
+      `Not on the main model: in six offence groups without violence, 2020 to 2025, foreign recorded conviction occasions ran at ${hrange("bench.six.2020-2025")} times the benchmark ` +
+      `on the ${BOTH_BASES}, and ${hrange("benchAll.six.2020-2025")} across every sensitivity, straddling 1. ` +
+      `Sexual assault on a female was above the age and sex benchmark on every basis tested for usual residents; not tested against people not usually resident.`,
     asAt: "2025-12-31",
     asAtLabel: "2020 to 2025",
     published: RELEASE_DATE,
@@ -237,7 +240,7 @@ function leagueTables(): Explainer {
     questions: [
       {
         question: "Does this section rank nationalities?",
-        answer: "No. Each nationality with enough conviction occasions has a result for each offence group (above, below, below on the country of birth measure only, depends on the measure, or not distinguishable) with its range on the usable population measures. They are listed alphabetically."
+        answer: `No. Each nationality with enough conviction occasions has a result for each offence group (${VERDICT_ORDER.map((v) => VERDICT_LABEL[v].toLowerCase()).join(", ").replace(/, ([^,]+)$/, ", or $1")}) with its range on the usable population measures. They are listed alphabetically.`
       },
       {
         question: "Why not just divide convictions by population?",

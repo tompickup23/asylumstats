@@ -2,8 +2,9 @@
 /**
  * The benchmark result by offence: the foreign recorded share against the share the non-UK
  * population's age and sex alone would give, as a ratio range on both population bases. Grouped
- * by result, never ordered by size. Pooled 2020 to 2025; violence 2020 to 2022 only, because the
- * police computer series breaks in 2023.
+ * by result, never ordered by size, after the six groups without violence, which lead (the section's
+ * headline benchmark). Pooled 2020 to 2025; violence 2020 to 2022 only, because the police computer
+ * series breaks in 2023.
  */
 import "../../styles/convictions.css";
 import { benchmarkReading, fig, range, withRange, CHECKED_LABEL } from "../../lib/convictions-figures";
@@ -21,13 +22,17 @@ function result(k: string): { group: "above" | "below" | "mixed" | "nd"; text: s
   if (r.main === "above 1") return { group: "mixed", text: "Above on the main population model; not distinguishable in the sensitivities" };
   return { group: "nd", text: "Not distinguishable from the benchmark" };
 }
+/** The six groups without violence lead the table; every other row sits under its result. */
+const LEAD = "six";
 const GROUPS = [
+  { id: "lead", title: "Six offence groups without violence against the person" },
   { id: "above", title: "Above the benchmark" },
   { id: "below", title: "Below the benchmark" },
   { id: "mixed", title: "Below on the main model only" },
   { id: "nd", title: "Not distinguishable from the benchmark" }
 ] as const;
 const rows = ROWS.map((k) => ({ k, p: periodOf(k), ...result(k) }));
+const inGroup = (g: string) => rows.filter((r) => (g === "lead" ? r.k === LEAD : r.k !== LEAD && r.group === g));
 const mark = (key: string) => (fig(key).checked === "single_run" ? " †" : "");
 ---
 <div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label="Benchmark results by offence, scrolls sideways on narrow screens">
@@ -49,10 +54,10 @@ const mark = (key: string) => (fig(key).checked === "single_run" ? " †" : "");
         <th scope="col">Result</th>
       </tr>
     </thead>
-    {GROUPS.map((g) => (
+    {GROUPS.filter((g) => inGroup(g.id).length).map((g) => (
       <tbody>
         <tr class="group"><th scope="rowgroup" colspan="6">{g.title}</th></tr>
-        {rows.filter((r) => r.group === g.id).map((r) => (
+        {inGroup(g.id).map((r) => (
           <tr>
             <th scope="row">{offenceName(r.k)}{r.k === "violence" ? ", 2020 to 2022 only" : ", 2020 to 2025"}</th>
             <td class="num">{withRange(`share.${r.k}.${r.p}`)}</td>
@@ -68,6 +73,6 @@ const mark = (key: string) => (fig(key).checked === "single_run" ? " †" : "");
 </div>
 <p class="tiny">
   A ratio above 1 means more foreign recorded conviction occasions than age and sex alone would give; below 1, fewer. It is a ratio of
-  recorded convictions to a benchmark, not a measure of offending. The total for all seven groups is left out here because it includes the
+  recorded conviction occasions to a benchmark, not a measure of offending. The total for all seven groups is left out here because it includes the
   police computer violence count, which breaks from 2023; the faults block gives it. {CHECKED_LABEL.reproduced_twice} unless marked †.
 </p>
