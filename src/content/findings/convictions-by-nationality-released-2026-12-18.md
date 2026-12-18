@@ -1,12 +1,11 @@
 ---
-headline: "Ministry of Justice publishes convictions by recorded nationality, 2020 to 2025"
+headline: "Convictions by recorded nationality in seven published offence groups: the Ministry of Justice release"
 date: "2026-12-18"
 category: crime
 content_type: news
 stat_value: "13.2%"
 stat_label: "of 2025 conviction occasions in the seven published offence groups with a recorded nationality were recorded under a foreign nationality (range 12.9% to 15.2%)"
 verdict: info
-draft: true
 source_url: "https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025"
 source_label: "Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025, Table 6A, 18 December 2026"
 summary: "The Ministry of Justice has published Police National Computer conviction occasions by recorded nationality for 2020 to 2025. In 2025, in the seven published offence groups, 13.2% of occasions with a recorded nationality were recorded under a foreign one. Set against an age and sex benchmark, the six groups without violence sit below it on the main model and are not distinguishable from it across every sensitivity."
@@ -24,7 +23,7 @@ For sexual offences the share was 16.9% (15.8% to 22.4%), and for sexual assault
 
 ## Against what age and sex predict
 
-A share says nothing on its own. The population born abroad is younger and more male than the rest, and conviction rates are highest among young men. So each count is set against an age and sex benchmark for 2020 to 2025. For the six offence groups without violence, the ratio to that benchmark is 0.52 to 0.99 on the main model, on the country of birth and passport bases. Across every sensitivity it is 0.52 to 1.14, which straddles 1. Violence is left out because the police computer count breaks in 2023. Theft is below on every construction.
+A share says nothing on its own. The population born abroad is younger than the rest, with a larger share of young men, and conviction rates are highest among young men. So each count is set against an age and sex benchmark for 2020 to 2025. For the six offence groups without violence, the ratio to that benchmark is 0.52 to 0.99 on the main model, on the country of birth and passport bases. Across every sensitivity it is 0.52 to 1.14, which straddles 1. Violence is left out because the police computer count breaks in 2023. Theft is below on every construction.
 
 Sexual assault on a female (code 20A.2): above the age and sex benchmark on every basis tested for usual residents; not tested against people not usually resident. Its ratio to the age and sex benchmark is 1.10 to 2.48 on the main model, on the country of birth and passport bases. People not usually resident can be convicted here but are in no population count. [Conviction occasions under a foreign nationality, against age and sex](/explained/conviction-occasions-under-a-foreign-nationality-against-age-and-sex/) sets out each offence group.
 

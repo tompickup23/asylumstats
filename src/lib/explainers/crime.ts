@@ -131,7 +131,7 @@ function shareOfConvictions(): Explainer {
       {
         question: "Does a higher share mean foreign nationals offend more?",
         answer:
-          `Not on its own. A share says nothing about population size or age. The population born abroad is younger and more male than the rest, and conviction rates are highest among young men, so the share has to be set against an age and sex benchmark before anything can be said. ` +
+          `Not on its own. A share says nothing about population size or age. The population born abroad is younger than the rest, with a larger share of young men, and conviction rates are highest among young men, so the share has to be set against an age and sex benchmark before anything can be said. ` +
           `Against it, the six groups without violence sit at ${hrange("bench.six.2020-2025")} on the main model, 2020 to 2025, and ${hrange("benchAll.six.2020-2025")} across every sensitivity, which straddles 1.`
       },
       {
