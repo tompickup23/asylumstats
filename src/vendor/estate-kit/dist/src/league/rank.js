@@ -145,7 +145,8 @@ export function assertLeague(data) {
         if (c.range) {
             if (!isMeasure(c.kind))
                 errs.push(`column "${c.key}" has a range but is not a measure`);
-            if (!(Number.isFinite(c.range.from) && Number.isFinite(c.range.to) && c.range.from < c.range.to))
+            if (c.range === "league") { /* worked out from the rows (section 4.15) */ }
+            else if (!(Number.isFinite(c.range.from) && Number.isFinite(c.range.to) && c.range.from < c.range.to))
                 errs.push(`column "${c.key}": a range runs from a lower number to a higher one`);
             else
                 for (const r of data.rows) {
@@ -179,4 +180,24 @@ export function assertLeague(data) {
         errs.push("path is an absolute path on the site ending in /");
     if (errs.length)
         throw new Error(`league "${data.id}":\n  ${errs.join("\n  ")}`);
+}
+/**
+ * What a build should hear about but need not stop for (0.9.2): a measure drawn as bars from
+ * zero whose figures sit so close together, far from zero, that every bar is about the same
+ * length. Such a measure wants `range: "league"` (docs/LEAGUE-TABLE.md section 4.15).
+ */
+export function leagueWarnings(data) {
+    const out = [];
+    for (const c of data.columns) {
+        if (!isMeasure(c.kind) || c.range)
+            continue;
+        const vs = data.rows.map((r) => num(r.cells[c.key])).filter((v) => v !== null);
+        if (vs.length < 2)
+            continue;
+        const lo = Math.min(...vs), hi = Math.max(...vs);
+        // The gap between the lowest and highest is under a quarter of the highest.
+        if (lo > 0 && lo / hi > 0.75)
+            out.push(`league "${data.id}" column "${c.key}": every figure lies between ${lo} and ${hi}, so bars from zero all look alike; consider range: "league" (docs/LEAGUE-TABLE.md section 4.15)`);
+    }
+    return out;
 }

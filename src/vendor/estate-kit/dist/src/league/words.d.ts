@@ -36,7 +36,14 @@ export declare function standingSentence(data: LeagueTableData, row: LeagueRow, 
 export declare function movementWords(m: number | null | undefined, previous?: {
     label: string;
 }): string;
-/** The meta description of a league or scope page, by rule. */
+/** The longest a description may be: search results cut a meta description near 160 characters. */
+export declare const DESCRIPTION_MAX = 160;
+/**
+ * The meta description of a league or scope page, by rule, at most 160 characters (0.9.2). An
+ * either side page says where its place stands in the whole league rather than "ranked" twice.
+ * Each candidate is a whole set of sentences, richest first; the first that fits is used, so
+ * nothing is cut mid sentence.
+ */
 export declare function leagueDescription(data: LeagueTableData, scope: Scope | undefined, p: Map<string, Placing>, key?: string): string;
 /** One line naming the source for an image or a caption: "Source: Home Office, Illegal working civil penalties, named lists, to 30 June 2026". */
 export declare function sourceLine(data: LeagueTableData, key?: string, short?: boolean): string;

@@ -24,7 +24,7 @@ import { measure, textWidth, wrap } from "../charts/canvas.js";
 import { contrast } from "../qa/colour.js";
 import { DASHES } from "../qa/gates.js";
 import { column, firstPlaces, inOrder, movement, num, placings, rankedCount } from "./rank.js";
-import { count, countWord, fitPlaces, ordinal, rankText, show, withUnit } from "./format.js";
+import { count, countWord, fitPlaces, ordinal, rankText, scaleEnd, show, withRanges, withUnit } from "./format.js";
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 import { extreme, firstLine, firstTitle, movementWords, sourceLine, standing } from "./words.js";
 import { siteMarkGroup } from "./mark.js";
@@ -116,6 +116,36 @@ export function wrapSource(s, maxW, size) {
     }
     return fill(hi);
 }
+/** A description's sentences: split after a full stop, question or exclamation mark and a space. */
+const sentences = (s) => s.split(/(?<=[.!?])\s+(?=\S)/);
+/**
+ * A head line fitted to two lines (0.9.2): a strong line shrinks to the floor first; past that the
+ * line is cut after its last whole sentence that fits, never inside one, and what is left out is
+ * returned so the build can say so. A first sentence too long for two lines may take a third.
+ */
+export function fitLine(s, w, size, floor, weight) {
+    let z = size, ls = wrap(s, w, z, "sans", weight);
+    while (ls.length > 2 && z > floor) {
+        z -= 1;
+        ls = wrap(s, w, z, "sans", weight);
+    }
+    if (ls.length <= 2)
+        return { lines: ls, size: z, dropped: "" };
+    const parts = sentences(s);
+    let keep = "";
+    for (const part of parts) {
+        const next = keep ? `${keep} ${part}` : part;
+        if (wrap(next, w, z, "sans", weight).length > 2)
+            break;
+        keep = next;
+    }
+    if (!keep) {
+        keep = parts[0];
+        if (wrap(keep, w, z, "sans", weight).length > 3)
+            throw new Error(`league card: the sentence "${keep}" needs more than three lines at ${z} px; give the column a shorter cardCounts`);
+    }
+    return { lines: wrap(keep, w, z, "sans", weight), size: z, dropped: s.slice(keep.length).trim() };
+}
 /** The head band (lockup, title, lines) and the footer (rule, mark, domain, source). Returns the free area between. */
 function frame(data, req, title, lines, src) {
     const f = FORMATS[req.format], theme = req.theme ?? "dark", p = palette(data.site, theme), site = data.site;
@@ -155,10 +185,13 @@ function frame(data, req, title, lines, src) {
         y += Math.round(tsz * 1.12);
     }
     y += Math.round(f.min * 0.2);
+    const dropped = [];
     for (const l of lines) {
-        const ls = wrap(l.s, w, l.strong ? Math.round(f.min * 1.1) : f.min, "sans", l.strong ? 600 : 400);
-        for (const one of ls.slice(0, 2)) {
-            const sz = l.strong ? Math.round(f.min * 1.1) : f.min;
+        const fl = fitLine(l.s, w, l.strong ? Math.round(f.min * 1.1) : f.min, f.min, l.strong ? 600 : 400);
+        if (fl.dropped)
+            dropped.push(fl.dropped);
+        for (const one of fl.lines) {
+            const sz = fl.size;
             head.push(text(x, y, one, { size: sz, fill: l.strong ? p.bright : p.bandMuted, weight: l.strong ? 600 : 400, role: "ek-line", ground: p.band }));
             y += Math.round(sz * 1.3);
         }
@@ -175,14 +208,18 @@ function frame(data, req, title, lines, src) {
     svg.push(text(x + markS + 14, fy, s.domain, { size: fsz, fill: p.accent, weight: 600, role: "ek-domain", ground: p.paper }));
     const sy0 = srcBelow ? fy + lh : fy;
     srcLines.forEach((l, i) => svg.push(text(f.W - x, sy0 + i * lh, l, { size: srcSize, fill: p.muted, anchor: "end", role: "ek-source", ground: p.paper })));
-    return { svg, f, p, top: bandBottom + Math.round(f.min * 0.8), bottom: footTop - Math.round(f.min * 0.8), alt: [], site };
+    return { svg, f, p, top: bandBottom + Math.round(f.min * 0.8), bottom: footTop - Math.round(f.min * 0.8), alt: [], site, dropped };
 }
+const rangeIn = (c) => (c.range && c.range !== "league" ? c.range : undefined);
 /** Rows of a league: rank numeral, name, figure, and a bar from zero under the name (a dot on its range, where the measure declares one). */
 function rows(fr, data, col, list, max, o = {}) {
     const { f, p } = fr;
     const x0 = o.x0 ?? f.pad, x1 = o.x1 ?? f.W - f.pad;
     const top = o.top ?? fr.top, bottom = o.bottom ?? fr.bottom;
-    const n = list.length + (o.note ? 1 : 0);
+    const range = col.range && col.range !== "league" ? col.range : undefined;
+    // Two columns of one image pass the same slots, so their rows share one height and the
+    // marks are drawn in both or in neither (0.9.2).
+    const n = Math.max(o.slots ?? 0, list.length + (o.note ? 1 : 0));
     const sizes = (room) => {
         const h = Math.min(o.maxRowH ?? f.minRow * 2.6, room / n);
         return { rowH: h, fs: Math.max(f.nameRow ?? f.minRow, Math.min(Math.round(h * 0.5), Math.round(f.minRow * 1.3))) };
@@ -190,7 +227,7 @@ function rows(fr, data, col, list, max, o = {}) {
     let { rowH, fs } = sizes(bottom - top);
     // A measure with a range is drawn as dots, whose scale's ends are labelled on a line under the
     // rows: room is made for it when the rows have room for their marks at all.
-    let ends = col.range && rowH > fs * 1.6 ? Math.round(f.min * 1.6) : 0;
+    let ends = range && rowH > fs * 1.6 ? Math.round(f.min * 1.6) : 0;
     if (ends)
         ({ rowH, fs } = sizes(bottom - top - ends));
     if (rowH <= fs * 1.6)
@@ -247,14 +284,14 @@ function rows(fr, data, col, list, max, o = {}) {
         }
         fr.svg.push(text(x1, base, vals[i] || "", { size: fs, fill: p.ink, weight: 600, anchor: "end", role: "ek-row", ground: focus ? p.wash : p.paper }));
         const v = num(l.row.cells[col.key]);
-        if (v !== null && col.range && rowH > fs * 1.6) {
+        if (v !== null && range && rowH > fs * 1.6) {
             // A dot on the range, on a hairline track that spans it.
             const cy = r1(base + Math.round(fs * 0.36) + barH / 2);
-            const cx = nameX + ((v - col.range.from) / (col.range.to - col.range.from)) * nameW;
+            const cx = nameX + ((v - range.from) / (range.to - range.from)) * nameW;
             fr.svg.push(`<rect x="${r1(nameX)}" y="${r1(cy - 1)}" width="${r1(nameW)}" height="2" fill="${p.ink}" fill-opacity="0.3"/>`);
             fr.svg.push(`<circle cx="${r1(cx)}" cy="${cy}" r="${r1(barH * 1.4)}" fill="${p.accent}" data-ek-dot="1"/>`);
         }
-        else if (v !== null && max > 0 && rowH > fs * 1.6) {
+        else if (v !== null && max > 0 && o.bars !== false && rowH > fs * 1.6) {
             const by = r1(base + Math.round(fs * 0.36));
             const bw = Math.max(2, (Math.abs(v) / max) * nameW);
             fr.svg.push(`<rect x="${r1(nameX)}" y="${by}" width="${r1(nameW)}" height="${barH}" fill="${p.ink}" fill-opacity="0.08"/>`);
@@ -264,12 +301,12 @@ function rows(fr, data, col, list, max, o = {}) {
             fr.svg.push(`<line x1="${x0}" x2="${x1}" y1="${r1(yT + rowH)}" y2="${r1(yT + rowH)}" stroke="${p.line}" stroke-width="1"/>`);
         fr.alt.push(`${rk || "not ranked"} ${l.row.name} ${withUnit(col, l.row.cells[col.key]) ?? ""}${nm.cut ? " (name shortened on the image)" : ""}`.trim());
     });
-    if (ends && col.range) {
-        const y = blockTop + slot * rowH + Math.round(f.min * 1.2);
-        const end = (x) => x.toLocaleString("en-GB", { maximumFractionDigits: 3 });
-        fr.svg.push(text(nameX, y, end(col.range.from), { size: f.min, fill: p.muted, weight: 400, role: "ek-end", ground: p.paper }));
-        fr.svg.push(text(nameX + nameW, y, end(col.range.to), { size: f.min, fill: p.muted, weight: 400, anchor: "end", role: "ek-end", ground: p.paper }));
-        fr.alt.push(`Each figure is a dot on a scale from ${end(col.range.from)} to ${end(col.range.to)}, not from zero.`);
+    if (ends && range) {
+        const y = blockTop + n * rowH + Math.round(f.min * 1.2);
+        const end = (x) => scaleEnd(col, x);
+        fr.svg.push(text(nameX, y, end(range.from), { size: f.min, fill: p.muted, weight: 400, role: "ek-end", ground: p.paper }));
+        fr.svg.push(text(nameX + nameW, y, end(range.to), { size: f.min, fill: p.muted, weight: 400, anchor: "end", role: "ek-end", ground: p.paper }));
+        fr.alt.push(`Each figure is a dot on a scale from ${end(range.from)} to ${end(range.to)}, not from zero.`);
     }
 }
 const req = (fr) => `${fr.f.W}x${fr.f.H}`;
@@ -296,6 +333,8 @@ export function leagueCard(data, rq) {
     return resvgMeasure(() => drawLeagueCard(data, rq));
 }
 function drawLeagueCard(data, rq) {
+    // A range: "league" takes the whole league's lowest and highest figure, the page's scale.
+    data = withRanges(data);
     if ((data.level ?? "place") === "business" && !rq.allowBusinesses)
         throw new Error("league card: business level images are off by default; naming businesses on a share image is Tom's decision (allowBusinesses)");
     const theme = rq.theme ?? "dark";
@@ -307,9 +346,13 @@ function drawLeagueCard(data, rq) {
     const f = FORMATS[rq.format];
     const n = rq.n ?? 10;
     // Every image states its period: from the counts sentence when it already names it, else in front of it.
-    const periodLine = col0.period && !col0.counts.includes(col0.period) ? `${cap(col0.period)}. ${col0.counts}` : col0.counts;
+    const said = col0.cardCounts ?? col0.counts;
+    const periodLine = col0.period && !said.includes(col0.period) ? `${cap(col0.period)}. ${said}` : said;
     const src = sourceLine(data, key, true);
-    let fr, title;
+    let fr, title, places = 0;
+    // Bars keep the league's scale; when every figure drawn would be under an eighth of it, the
+    // image draws figures only rather than a column of stubs (0.9.2), decided once for the image.
+    const stubs = (list, max) => !rangeIn(col0) && max > 0 && list.every((r) => Math.abs(num(r.cells[key]) ?? 0) / max < 1 / 8);
     if (rq.template === "top" || rq.template === "bottom") {
         const col = rq.template === "top" ? col0 : flip(col0);
         const d = withCol(data, col);
@@ -334,13 +377,19 @@ function drawLeagueCard(data, rq) {
             fr = frame(data, rq, title, [{ s: firstLine(data, list, p, nn, "best") + (rq.template === "bottom" ? `, ${extreme(col0, "worst")} first` : ""), strong: true }, { s: clash(periodLine, fc) }], src);
             const items = list.map((row) => ({ row, pl: p.get(row.id), mv: mv.get(row.id) ?? null }));
             try {
+                const bars = !stubs(list, max);
+                if (!bars)
+                    fr.alt.push("Figures only: every bar would be a stub on the whole league's scale");
                 if (f.cols === 2 && items.length > 5) {
+                    // One row height for both columns, the larger column's, so the rows line up and the
+                    // bars are drawn in both columns or in neither.
                     const half = Math.ceil(items.length / 2), mid = f.W / 2;
-                    rows(fr, data, fc, items.slice(0, half), max, { x1: mid - 28 });
-                    rows(fr, data, fc, items.slice(half), max, { x0: mid + 28 });
+                    rows(fr, data, fc, items.slice(0, half), max, { x1: mid - 28, slots: half, bars });
+                    rows(fr, data, fc, items.slice(half), max, { x0: mid + 28, slots: half, bars });
                 }
                 else
-                    rows(fr, data, fc, items, max);
+                    rows(fr, data, fc, items, max, { bars });
+                places = items.length;
                 break;
             }
             catch (e) {
@@ -373,7 +422,11 @@ function drawLeagueCard(data, rq) {
         const fc = fitPlaces(col0, list.map((r) => r.cells[key]));
         fr = frame(data, rq, title, [{ s: `${standing(data, pl, total)}${scope && scope.kind !== "all" && scope.kind !== "near" ? ` ${scope.phrase}` : ""}${mvw ? `. ${mvw}` : ""}`, strong: true }, { s: clash(periodLine, fc) }], src);
         const max = Math.max(0, ...rankRows.map((r) => Math.abs(num(r.cells[key]) ?? 0)));
-        rows(fr, data, fc, list.map((r) => ({ row: r, pl: p.get(r.id), mv: mvs.get(r.id) ?? null })), max, { focus: id, note: tieNote ? { after: id, text: tieNote } : undefined });
+        const bars = !stubs(list, max);
+        if (!bars)
+            fr.alt.push("Figures only: every bar would be a stub on the whole league's scale");
+        rows(fr, data, fc, list.map((r) => ({ row: r, pl: p.get(r.id), mv: mvs.get(r.id) ?? null })), max, { focus: id, note: tieNote ? { after: id, text: tieNote } : undefined, bars });
+        places = list.length;
     }
     else if (rq.template === "stat") {
         const id = rq.place;
@@ -389,6 +442,7 @@ function drawLeagueCard(data, rq) {
         const fc = fitPlaces(col0, [row.cells[key], Math.min(...vals), Math.max(...vals)]);
         fr = frame(data, rq, title, [{ s: clash(periodLine, fc) }], src);
         stat(fr, data, fc, row, pl, total, rankRows, key);
+        places = 1;
     }
     else {
         const [a, b] = rq.versus ?? [];
@@ -398,10 +452,11 @@ function drawLeagueCard(data, rq) {
         title = `${ra.name} and ${rb.name}: ${col0.noun}`;
         fr = frame(data, rq, title, [{ s: periodLine }], src);
         versus(fr, data, [ra, rb], rankRows, key);
+        places = 2;
     }
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${f.W}" height="${f.H}" viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="${xesc(title)}">${fr.svg.join("")}</svg>`;
     const alt = `${title}. ${fr.alt.join("; ")}. ${src}.`;
-    const card = { template: rq.template, format: rq.format, theme, svg, width: f.W, height: f.H, title, alt };
+    const card = { template: rq.template, format: rq.format, theme, svg, width: f.W, height: f.H, title, alt, key, places, dropped: fr.dropped };
     const errs = leagueCardErrors(card, data.site);
     if (errs.length)
         throw new Error(`league card failed its gate:\n  ${errs.join("\n  ")}`);
