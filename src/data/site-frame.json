@@ -45,7 +45,7 @@
           { "href": "/sources/", "label": "Sources", "description": "Data provenance" },
           { "href": "/cited-by/", "label": "Cited by", "description": "Where our figures are used" },
           { "href": "/glossary/", "label": "Glossary", "description": "Terms and definitions" },
-          { "href": "/about/", "label": "About", "description": "Who runs the site, corrections, contact" }
+          { "href": "/about/", "label": "About this site", "description": "Who runs the site, corrections, contact" }
         ] }
     ]
   },
@@ -89,7 +89,7 @@
     { "where": "header", "label": "Sources", "href": "/sources/", "goes": "sections.about" },
     { "where": "header", "label": "Cited by", "href": "/cited-by/", "goes": "sections.about" },
     { "where": "header", "label": "Glossary", "href": "/glossary/", "goes": "sections.about" },
-    { "where": "header", "label": "About", "href": "/about/", "goes": "sections.about" },
+    { "where": "header", "label": "About this site", "href": "/about/", "goes": "sections.about" },
     { "where": "header", "label": "Search (a button that opens the site search dialog; no address)", "href": "/places/", "goes": "door.browse", "note": "the door replaces the search dialog; with scripts off it is a link to All places, where the old button did nothing" },
     { "where": "footer", "label": "ukdemographics.co.uk (sister card)", "href": "https://ukdemographics.co.uk/", "goes": "family", "note": "the card linked without a trailing slash; the block links the home page" },
     { "where": "footer", "label": "ukelections.co.uk (sister card)", "href": "https://ukelections.co.uk/", "goes": "family" },
