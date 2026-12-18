@@ -13,7 +13,7 @@
 import { tokens } from "../../generated/tokens.js";
 import { isMeasure } from "./types.js";
 import { column, inOrder, measures, movement, nullText, num, placings, rankedCount } from "./rank.js";
-import { count, fitPlaces, fold, longDate, rankText, show, spoken } from "./format.js";
+import { count, fitPlaces, fold, longDate, rankText, scaleEnd, show, spoken, withRanges } from "./format.js";
 import { leagueTitle, movementWords, orderWords, sourceLine, standing, unitIn } from "./words.js";
 import { siteMark } from "./mark.js";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -37,20 +37,20 @@ function rankCell(row, all, previous) {
         return `<span class="ek-lt-r" data-i="${i}" data-rk="${pl.rank ?? ""}"${top}><span class="ek-lt-rn">${inner}</span>${mvHtml}</span>`;
     }).join("");
 }
-function measureCell(col, i, row, max, min, pl) {
+function measureCell(col, i, row, max, min, pl, bars = true) {
     const v = num(row.cells[col.key]);
     if (v === null)
         return `<td class="ek-lt-v ek-lt-null" data-i="${i}" data-p="${col.priority}" data-v="">${esc(nullText(col, row))}</td>`;
     const s = show(col, row.cells[col.key]);
     const say = spoken(col, row.cells[col.key]);
-    let bar;
-    if (col.range) {
+    let bar = "";
+    if (col.range && col.range !== "league") {
         // A dot on the declared range: a hairline track, the dot a round capped stroke of no length,
         // which keeps its shape when the drawing is stretched to the cell.
         const x = Math.round(((v - col.range.from) / (col.range.to - col.range.from)) * 1000);
         bar = `<svg class="ek-lt-bar ek-lt-dot" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line x2="1000" y1="5" y2="5"/><line class="ek-lt-dt" x1="${x}" x2="${x}" y1="5" y2="5"/></svg>`;
     }
-    else {
+    else if (bars) {
         const span = Math.max(max, 0) - Math.min(min, 0);
         // Bars from zero: a measure with negative values draws both ways from a zero line.
         const zero = span > 0 ? (-Math.min(min, 0) / span) * 1000 : 0;
@@ -62,21 +62,24 @@ function measureCell(col, i, row, max, min, pl) {
     const why = pl && pl.rank === null && pl.why ? `<span class="ek-lt-sub ek-lt-why">${esc(pl.why)}</span>` : "";
     return `<td class="ek-lt-v" data-i="${i}" data-p="${col.priority}" data-v="${v}">${bar}<span class="ek-lt-num"${say !== s ? ` aria-label="${esc(say)}"` : ""}>${esc(s)}</span>${why}</td>`;
 }
-/** A range's end as the heading labels it: plain, with no places it does not need. */
-const end = (n) => n.toLocaleString("en-GB", { maximumFractionDigits: 3 });
 /**
  * The labelled ends of a range, under its heading and lined up with the dots: the ends span the
  * drawing's width, and a hidden copy of the widest figure stands in for the figures beside it.
  */
-const axis = (col, widest) => col.range
-    ? `<span class="ek-lt-ax" aria-hidden="true"><span class="ek-lt-ends"><span>${end(col.range.from)}</span><span>${end(col.range.to)}</span></span><span class="ek-lt-num ek-lt-gh">${esc(widest)}</span></span>`
+const axis = (col, widest) => col.range && col.range !== "league"
+    ? `<span class="ek-lt-ax" aria-hidden="true"><span class="ek-lt-ends"><span>${esc(scaleEnd(col, col.range.from))}</span><span>${esc(scaleEnd(col, col.range.to))}</span></span><span class="ek-lt-num ek-lt-gh">${esc(widest)}</span></span>`
     : "";
 const headCell = (col, i, sorted, dir, widest = "") => `<th scope="col" class="ek-lt-c-m" data-i="${i}" data-key="${esc(col.key)}" data-kind="${col.kind}" data-p="${col.priority}"${sorted ? ` aria-sort="${dir}"` : ""}><span class="ek-lt-h" title="${esc(col.label)}">${esc(col.short ?? col.label)}</span>${col.sub ? `<span class="ek-lt-sub">${esc(col.sub)}</span>` : ""}${axis(col, widest)}</th>`;
+/** A source line ends with a full stop before the link that follows it, so the two never run together. */
+const stop = (s, more) => (more && !/[.!?]$/.test(s) ? `${s}.` : s);
 /** The league as HTML. Pure: the same data and options give the same string. */
 export function leagueHtml(data, o = {}) {
     const scope = o.scope;
     const rows = scope?.rows ?? data.rows;
     // Places are fitted to the rows this page shows (section 4.14); ranks still come from the full figures.
+    // A range: "league" is worked out from the whole league, so every scope page shares the scale.
+    const declared = data.columns;
+    data = withRanges(data);
     const given = data.columns;
     data = { ...data, columns: data.columns.map((c) => fitPlaces(c, rows.map((r) => r.cells[c.key]))) };
     const rankRows = scope && !scope.ranksWithin ? data.rows : rows;
@@ -104,6 +107,16 @@ export function leagueHtml(data, o = {}) {
     const ext = ms.map((col) => {
         const vals = data.rows.map((r) => num(r.cells[col.key])).filter((v) => v !== null);
         return { max: Math.max(0, ...vals), min: Math.min(0, ...vals) };
+    });
+    // Bars keep the whole league's scale on every page, so a figure never looks bigger on one page
+    // than another. On a scope page where every bar would be under an eighth of the track, the bars
+    // say nothing: that column shows figures only, and the notes say why (0.9.2).
+    const stubs = ms.map((col, i) => {
+        if (!scope || scope.kind === "all" || col.range)
+            return false;
+        const span = ext[i].max - ext[i].min;
+        const vs = rows.map((r) => num(r.cells[col.key])).filter((v) => v !== null);
+        return span > 0 && vs.length > 0 && vs.every((v) => Math.abs(v) / span < 1 / 8);
     });
     const filters = data.filters ?? [];
     const look = o.look ?? "standings";
@@ -148,14 +161,14 @@ ${filters.map(fLabel).join("")}
     const groupKey = filters[0]?.key;
     // The widest figure each range column prints, so its labelled ends line up with its dots.
     const widestOf = (c) => rows.map((r) => show(c, r.cells[c.key]) ?? "").reduce((a, b) => (b.length > a.length ? b : a), "");
-    const head = `<thead><tr><th scope="col" class="ek-lt-c-rank">Rank</th><th scope="col" class="ek-lt-c-name">${esc(data.unit.one.charAt(0).toUpperCase() + data.unit.one.slice(1))}${groupKey ? `<span class="ek-lt-sub">and ${esc(filters[0].label.toLowerCase())}</span>` : ""}</th>${ms.map((c, i) => headCell(c, i, i === mi, (c.better ?? "higher") === "higher" ? "descending" : "ascending", c.range ? widestOf(c) : "")).join("")}${groupKey ? `<th scope="col" class="ek-lt-c-g"><span class="ek-lt-h">${esc(filters[0].label)}</span></th>` : ""}${texts.map((c) => `<th scope="col" class="ek-lt-c-t" data-p="${c.priority}" data-key="${esc(c.key)}"><span class="ek-lt-h">${esc(c.short ?? c.label)}</span></th>`).join("")}</tr></thead>`;
+    const head = `<thead><tr><th scope="col" class="ek-lt-c-rank">Rank</th><th scope="col" class="ek-lt-c-name">${esc(data.unit.one.charAt(0).toUpperCase() + data.unit.one.slice(1))}${groupKey ? `<span class="ek-lt-sub">and ${esc(filters[0].label.toLowerCase())}</span>` : ""}</th>${ms.map((c, i) => headCell(c, i, i === mi, (c.better ?? "higher") === "higher" ? "descending" : "ascending", c.range ? widestOf(c) : "")).join("")}${groupKey ? `<th scope="col" class="ek-lt-c-g"><span class="ek-lt-h">${esc(filters[0].label)}</span></th>` : ""}${texts.map((c) => `<th scope="col" class="ek-lt-c-t" data-kind="${c.kind}" data-p="${c.priority}" data-key="${esc(c.key)}"><span class="ek-lt-h">${esc(c.short ?? c.label)}</span></th>`).join("")}</tr></thead>`;
     const body = ordered.map((r) => {
         const g = filters.map((f) => (r.groups?.[f.key] ? ` data-g-${esc(f.key)}="${esc(r.groups[f.key])}"` : "")).join("");
         const search = fold([r.name, ...(r.alias ?? [])].join(" "));
         const name = r.href ? `<a href="${esc(r.href)}">${esc(r.name)}</a>` : esc(r.name);
         const grp = groupKey && r.groups?.[groupKey] ? `<span class="ek-lt-grp">${esc(r.groups[groupKey])}</span>` : "";
         const cls = r.id === cutId ? ` class="ek-lt-cut"` : "";
-        return `<tr id="${id}-${esc(r.id)}" data-id="${esc(r.id)}" data-place="${esc(r.id)}" data-s="${esc(search)}"${g}${cls}><td class="ek-lt-rk">${rankCell(r, all, data.previous)}</td><th scope="row" class="ek-lt-nm">${name}${grp}</th>${ms.map((c, i) => measureCell(c, i, r, ext[i].max, ext[i].min, all[i].p.get(r.id))).join("")}${groupKey ? `<td class="ek-lt-gc">${esc(r.groups?.[groupKey] ?? "")}</td>` : ""}${texts.map((c) => `<td class="ek-lt-t" data-p="${c.priority}">${esc(show(c, r.cells[c.key]) ?? "")}</td>`).join("")}</tr>`;
+        return `<tr id="${id}-${esc(r.id)}" data-id="${esc(r.id)}" data-place="${esc(r.id)}" data-s="${esc(search)}"${g}${cls}><td class="ek-lt-rk">${rankCell(r, all, data.previous)}</td><th scope="row" class="ek-lt-nm">${name}${grp}</th>${ms.map((c, i) => measureCell(c, i, r, ext[i].max, ext[i].min, all[i].p.get(r.id), !stubs[i])).join("")}${groupKey ? `<td class="ek-lt-gc">${esc(r.groups?.[groupKey] ?? "")}</td>` : ""}${texts.map((c) => `<td class="ek-lt-t" data-p="${c.priority}">${esc(show(c, r.cells[c.key]) ?? "")}</td>`).join("")}</tr>`;
     }).join("\n");
     const caption = `<caption class="ek-lt-vh">${esc(title)}. ${count(rows.length)} ${esc(data.unit.many)}, ${count(total)} ranked on ${esc(col0.short ?? col0.label)}. Column headings sort the table once the page's script has run.</caption>`;
     const notes = [];
@@ -163,8 +176,15 @@ ${filters.map(fLabel).join("")}
     for (const c of ms)
         notes.push({ term: c.label, text: c.counts + (c.basis.basis === "derived" ? ` Worked out by the site from ${c.basis.from}.` : "") });
     notes.push({ term: "Ties", text: `${data.unit.many.charAt(0).toUpperCase() + data.unit.many.slice(1)} with the same figure share a rank, marked "=", and the next rank is skipped (1, 2, =3, =3, 5). Ranks are among the ${count(rankRows.length)} ${data.unit.many} in ${scope && scope.ranksWithin && scope.kind !== "all" ? "this league" : "the whole league"}.` });
-    for (const c of ms.filter((m) => m.range))
-        notes.push({ term: `Scale of ${c.short ?? c.label}`, text: `Each figure is a dot on a scale from ${end(c.range.from)} to ${end(c.range.to)}, not a bar from zero, so close figures can be told apart. The ends are labelled under the heading.` });
+    for (const c of ms) {
+        const r = c.range;
+        if (r && r !== "league")
+            notes.push({ term: `Scale of ${c.short ?? c.label}`, text: `Each figure is a dot on a scale from ${scaleEnd(c, r.from)} to ${scaleEnd(c, r.to)}, not a bar from zero, so close figures can be told apart.${declared.find((g) => g.key === c.key)?.range === "league" ? " The scale runs from the lowest to the highest figure in the whole league, rounded outward, so it is the same on every page of this league." : ""} The ends are labelled under the heading.` });
+    }
+    ms.forEach((c, i) => {
+        if (stubs[i])
+            notes.push({ term: `Bars on ${c.short ?? c.label}`, text: `Not drawn on this page: every figure here is under an eighth of the highest in the whole league, ${scaleEnd(c, ext[i].max)}, so each bar would be a stub. Bars keep the whole league's scale, so a figure never looks bigger on one page than on another.` });
+    });
     const floors = ms.filter((c) => c.rankFloor);
     for (const c of floors)
         notes.push({ term: `Not ranked on ${c.short ?? c.label}`, text: c.rankFloor.reason });
@@ -175,7 +195,7 @@ ${filters.map(fLabel).join("")}
         notes.push({ term: "Figures", text: fitted.map((c) => c.clashWords ?? `${c.short ?? c.label} prints to ${c.decimals} place${c.decimals === 1 ? "" : "s"} here, the fewest that keep every two different ranks apart`).join(". ") + ". The CSV of this view has every figure in full." });
     for (const n of data.notes ?? [])
         notes.push(n);
-    const sources = data.sources.map((s) => `<li>${esc(s.line ?? `${s.publisher}, ${s.title}, ${s.table}, ${longDate(s.edition)}${s.published ? `, published ${longDate(s.published)}` : ""}`)}${s.url ? ` <a href="${esc(s.url)}">Source page</a>` : ""}${s.licence ? `. ${esc(s.licence)}` : ""}</li>`).join("");
+    const sources = data.sources.map((s) => `<li>${esc(stop(s.line ?? `${s.publisher}, ${s.title}, ${s.table}, ${longDate(s.edition)}${s.published ? `, published ${longDate(s.published)}` : ""}`, !!s.url))}${s.url ? ` <a href="${esc(s.url)}">Source page</a>` : ""}${s.licence ? `. ${esc(s.licence)}` : ""}</li>`).join("");
     const foot = `<footer class="ek-lt-foot">
 <div class="ek-lt-src"><p class="ek-lt-src-h">Source</p><ul>${sources}</ul>${data.csvUrl ? `<p><a href="${esc(data.csvUrl)}" download>Full table as CSV</a></p>` : ""}</div>
 <dl class="ek-lt-notes">${notes.map((n) => `<dt>${esc(n.term)}</dt><dd>${esc(n.text)}</dd>`).join("")}</dl>
@@ -192,7 +212,7 @@ ${o.images?.length ? `<p class="ek-lt-imgs">Images of this table: ${o.images.map
 <header class="ek-lt-head">${brand}<${H} class="ek-lt-title" id="${id}-h">${esc(title)}</${H}>
 <p class="ek-lt-counts">${esc(data.counts)}</p>${meta}${scopeNav}</header>
 ${controls}${podium}${limits}${standingBox}${status}
-<div class="ek-lt-scroll" role="region" aria-labelledby="${id}-h" tabindex="0">
+<div class="ek-lt-scroll" role="region" aria-label="${esc(title)}, the table" tabindex="0">
 <table class="ek-lt-table">${caption}${head}<tbody class="ek-lt-pin" hidden></tbody><tbody class="ek-lt-body">
 ${body}
 </tbody></table>

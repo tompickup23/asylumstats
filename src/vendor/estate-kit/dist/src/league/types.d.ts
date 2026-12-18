@@ -79,11 +79,22 @@ export interface LeagueColumn {
      * from `from` to `to`, both ends labelled, instead of a bar from zero, and the notes say the
      * scale does not start at zero. Every figure must lie inside it. Display only. Without it a
      * measure is drawn as a bar from zero, the default.
+     *
+     * `"league"` (0.9.2): the kit works the scale out: the lowest and highest figure in the whole
+     * league, rounded outward to a round step (about a twentieth of the spread, never finer than
+     * the printed places), so every scope page of the league shares one scale and a place's dot
+     * sits in the same spot on each. docs/LEAGUE-TABLE.md section 4.15 says when to use it.
      */
     range?: {
         from: number;
         to: number;
-    };
+    } | "league";
+    /**
+     * The sentence share images draw in place of `counts`, when `counts` is longer than an image
+     * holds (0.9.2). Without it an image draws `counts`, cut at a sentence end if it must be, and
+     * the build warns.
+     */
+    cardCounts?: string;
     /** Not ranked when column `of` is under `min`. `reason` is what the reader is told. */
     rankFloor?: {
         min: number;

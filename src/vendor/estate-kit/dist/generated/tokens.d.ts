@@ -1,4 +1,4 @@
-export declare const VERSION = "0.9.1";
+export declare const VERSION = "0.9.2";
 export declare const tokens: {
     readonly color: {
         readonly light: {
