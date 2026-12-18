@@ -1,0 +1,148 @@
+---
+/**
+ * The convictions by nationality hub (scope label justice_context). The Ministry of Justice release of
+ * 18 December 2026: what it counts, the shares, the age and sex benchmark, raw rises beside per head,
+ * the nationality grid, the faults in the release and what it cannot tell you. Every figure comes from
+ * src/lib/convictions-figures.ts. The data hold no immigration status: nothing here is tied to asylum
+ * seekers.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import CvShareTiles from "../components/convictions/CvShareTiles.astro";
+import CvBenchmarks from "../components/convictions/CvBenchmarks.astro";
+import CvSexualAssault from "../components/convictions/CvSexualAssault.astro";
+import CvTrends from "../components/convictions/CvTrends.astro";
+import CvGrid from "../components/convictions/CvGrid.astro";
+import CvFaults from "../components/convictions/CvFaults.astro";
+import CvCannotTell from "../components/convictions/CvCannotTell.astro";
+import CvMethod from "../components/convictions/CvMethod.astro";
+import { buildAbsoluteUrl, breadcrumbListNode } from "../lib/site";
+import { PNC_PAGE, PNC_TITLE } from "../lib/convictions-figures";
+import { getExplainers } from "../lib/explainers";
+import { CONVICTIONS_FINDINGS, CONVICTIONS_TABLE_PATH } from "../lib/convictions-section";
+
+const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
+const crumbs = [{ label: "Convictions by nationality" }];
+const title = "Convictions by nationality: what the Ministry of Justice released";
+const description =
+  "Conviction occasions on the Police National Computer by recorded nationality, 2020 to 2025: shares with ranges, an age and sex benchmark, per head trends and the faults in the release.";
+const explainers = getExplainers().filter((e) => e.topic === "crime");
+---
+
+<BaseLayout title={title} description={description} structuredData={[breadcrumbListNode(crumbs, pageUrl)]}>
+  <Breadcrumbs items={crumbs} />
+  <article class="cv-hub shell">
+    <p class="cv-kicker">Convictions by nationality</p>
+    <h1>Convictions by recorded nationality: what the Ministry of Justice released, and what it shows</h1>
+    <p class="lede">
+      On 18 December 2026 the Ministry of Justice published counts of conviction occasions on the Police National Computer by first recorded
+      nationality, for seven offence groups and their detailed offences, for 2020 to 2025. This page sets out what those counts show once age,
+      sex and population are allowed for, what is wrong with the release, and what it cannot tell you.
+    </p>
+
+    <section aria-labelledby="cv-counts">
+      <h2 id="cv-counts">What the release counts</h2>
+      <p>
+        Each count is a conviction occasion: one person convicted on three occasions is counted three times. Only the primary offence is
+        counted, and only the first nationality on the record. Counts are not people and not offences committed, and the workbook holds no
+        age, sex, place or immigration status. "Foreign recorded" here means every nationality other than United Kingdom and Unknown.
+      </p>
+    </section>
+
+    <section aria-labelledby="cv-shares">
+      <h2 id="cv-shares">Shares recorded under a foreign nationality, 2025</h2>
+      <CvShareTiles />
+    </section>
+
+    <section aria-labelledby="cv-bench">
+      <h2 id="cv-bench">Against what age and sex would give</h2>
+      <p>
+        A share on its own says little, because conviction rates differ sharply by age and sex and the population born abroad is younger and
+        more male than the rest. Each result below compares the foreign recorded share with the share age and sex alone would give, on two
+        population measures, as a range.
+      </p>
+      <CvBenchmarks />
+      <CvSexualAssault />
+    </section>
+
+    <section aria-labelledby="cv-trends">
+      <h2 id="cv-trends">Raw rises, and rises per head</h2>
+      <p>Every raw change sits beside the change per head of the matching population, because the population born abroad grew after 2021.</p>
+      <CvTrends />
+    </section>
+
+    <section aria-labelledby="cv-grid">
+      <h2 id="cv-grid">By recorded nationality and offence</h2>
+      <p>
+        Most results turn on the population measure, so each cell gives a verdict on both measures and the range behind it. Alphabetical; not a
+        ranking. Every figure, with occasions and the range on each measure, is in the <a href={CONVICTIONS_TABLE_PATH}>full table</a>.
+      </p>
+      <CvGrid />
+    </section>
+
+    <section aria-labelledby="cv-faults">
+      <h2 id="cv-faults">Faults in the release</h2>
+      <CvFaults />
+    </section>
+
+    <section aria-labelledby="cv-cannot">
+      <h2 id="cv-cannot">What this cannot tell you</h2>
+      <CvCannotTell />
+    </section>
+
+    <section aria-labelledby="cv-method">
+      <h2 id="cv-method">How the figures are built</h2>
+      <CvMethod />
+    </section>
+
+    <section aria-labelledby="cv-read">
+      <h2 id="cv-read">Read more</h2>
+      <ul class="cv-links">
+        <li><a href={CONVICTIONS_TABLE_PATH}>Convictions by recorded nationality: the full table</a></li>
+        {CONVICTIONS_FINDINGS.map((f) => <li><a href={`/findings/${f.slug}/`}>{f.title}</a></li>)}
+        {explainers.map((e) => <li><a href={`/explained/${e.slug}/`}>{e.question}</a></li>)}
+        <li>The source: Ministry of Justice, <a href={PNC_PAGE}>{PNC_TITLE}</a>, data tables and information sheet, published 18 December 2026</li>
+      </ul>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .cv-hub {
+    max-width: 960px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+  }
+  .cv-kicker {
+    margin: 0 0 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .cv-hub h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    line-height: 1.15;
+    margin: 0 0 1rem;
+  }
+  .cv-hub h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem);
+    margin: 2.5rem 0 0.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .cv-hub :global(h3) {
+    margin: 1.5rem 0 0.4rem;
+    font-size: 1.08rem;
+  }
+  .cv-links {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .cv-links li + li {
+    margin-top: 0.4rem;
+  }
+</style>

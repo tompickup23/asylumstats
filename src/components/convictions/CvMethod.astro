@@ -1,0 +1,53 @@
+---
+/**
+ * How the section's results are built, in brief. Used on the hub and on /methodology/.
+ */
+import { BOTH_BASES } from "../../lib/convictions-figures";
+---
+<div class="cv-method">
+  <p>
+    <strong>The counts.</strong> Conviction occasions on the Police National Computer, primary offence only, by first recorded nationality,
+    England and Wales, 2020 to 2025, as the Ministry of Justice published them on 18 December 2026. Foreign recorded means the total less United
+    Kingdom less Unknown, so it includes the Ministry's row "Other". Every count and share is recomputed from the workbook on each build of the
+    data and checked against the analysis.
+  </p>
+  <p>
+    <strong>Three readings of every share.</strong> Low counts every Unknown as United Kingdom, recorded leaves Unknown out, and high counts every
+    Unknown as foreign. The recorded reading is shown with the low to high range beside it.
+  </p>
+  <p>
+    <strong>The age and sex benchmark.</strong> Conviction rates differ sharply by age and sex, and the population born abroad is younger and more
+    male than the rest. So each result compares the foreign recorded share with the share the non-UK population would have if every age and sex
+    band, ages 10 and over, had the whole population's conviction rate for that offence in the courts data. The ratio of the two is a ratio to
+    the age and sex benchmark, not a rate of offending. It is given on two population measures, the {BOTH_BASES}: people born outside the UK,
+    and people holding no UK passport. Naturalised British citizens pull the two in opposite directions, and which is nearer the truth is not
+    known, so both are always shown.
+  </p>
+  <p>
+    <strong>Ranges, not single figures.</strong> Every ratio covers both bases, the low, recorded and high shares, the low and high population
+    estimates and an exact Poisson interval. The wider range adds sensitivities: same-year conviction rates, Census 2021 populations held fixed,
+    an allowance for how completely the police computer covers each offence, and two ways of giving population growth since 2021 a younger,
+    more male profile. One of those uses the age and sex of people claiming asylum from the same country, from Home Office data.
+  </p>
+  <p>
+    <strong>Nationalities.</strong> A nationality has a result for an offence only with at least 50 conviction occasions over 2020 to 2025 at the
+    lower suppression bound. The verdict was fixed before the results were seen: above if the lowest figure on every measure is above 1, below if
+    the highest is below 1, depends on the measure if the two bases point opposite ways and their intervals do not overlap, and not
+    distinguishable otherwise. The passport measure is counted even where few people born in a country hold its passport, which makes a verdict
+    harder to reach, not easier. Nationalities are listed alphabetically, never ranked.
+  </p>
+  <p>
+    <strong>Trends.</strong> 2020 to 2022 pooled against 2023 to 2025 pooled, never single years, and every raw change sits beside the change per
+    head. Violence against the person is left out of trends because the police computer count breaks in 2023.
+  </p>
+  <p>
+    <strong>Checks.</strong> An independent recalculation reproduced the main figures with new code before reading the first. A figure it
+    reproduced within 3 per cent is marked as reproduced twice; only those lead a page, a tile or a card. Figures calculated once appear only in
+    the full table, marked.
+  </p>
+  <p>
+    <strong>Not published here.</strong> Results for single detailed offence codes other than sexual assault on a female (20A.2) and rape of a
+    female aged 16 or over (19C), which rest on small populations and one code each, and an ethnicity analysis of the courts data, which is on a
+    different basis.
+  </p>
+</div>

@@ -1,0 +1,60 @@
+---
+/**
+ * One offence's nationality results for the full table: occasions 2020 to 2025 with bounds, the ratio
+ * range on each population basis, the overall range and the verdict, alphabetical. The sort control on
+ * the page reorders rows by occasions only, never by ratio. Ratio ranges were calculated once (†).
+ */
+import "../../styles/convictions.css";
+import { nationalityRecords, observedText, ratioRange, VERDICT_LABEL } from "../../lib/convictions-figures";
+import { offenceName } from "../../lib/convictions-data";
+import type { BasisEntry, NationalityRecord } from "../../lib/convictions-data";
+
+interface Props {
+  offence: string;
+}
+const { offence } = Astro.props;
+const rows = nationalityRecords(offence);
+const basisText = (b: BasisEntry | null, n: NationalityRecord, which: "birth" | "passport") => {
+  if (!b) return which === "passport" && n.flags.birthBasisOnly ? "No separate census category" : "Not available";
+  const r = `${ratioRange(b.range.min, b.range.max)}${b.range.checked === "single_run" ? " †" : ""}`;
+  return b.usedInVerdict ? r : `${r} (unreliable: most people born there hold another passport)`;
+};
+const notes = (n: NationalityRecord) =>
+  [
+    n.flags.violence2020To2022Only ? "2020 to 2022 only" : "",
+    n.observed.suppressedCellsInPool > 0 ? `${n.observed.suppressedCellsInPool} suppressed cells in the pool` : "",
+    n.verdict !== n.verdictUsableBasesOnly ? `${VERDICT_LABEL[n.verdictUsableBasesOnly]} on the reliable measures alone` : ""
+  ].filter(Boolean).join("; ");
+const id = `cv-t-${offence.replace(/[^a-z0-9]/gi, "")}`;
+---
+<section aria-labelledby={id}>
+  <h2 id={id}>{offenceName(offence)}</h2>
+  <div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label={`${offenceName(offence)}: results by recorded nationality`}>
+    <table data-cv-sortable>
+      <thead>
+        <tr>
+          <th scope="col">Recorded nationality</th>
+          <th scope="col" class="num">Conviction occasions</th>
+          <th scope="col" class="num">Ratio, country of birth basis</th>
+          <th scope="col" class="num">Ratio, passport basis</th>
+          <th scope="col" class="num">Overall range</th>
+          <th scope="col">Result</th>
+          <th scope="col">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((n) => (
+          <tr data-name={n.nationality} data-occ={n.observed.lower.value}>
+            <th scope="row">{n.nationality}</th>
+            <td class="num">{observedText(n)}</td>
+            <td class="num">{basisText(n.birth, n, "birth")}</td>
+            <td class="num">{basisText(n.passport, n, "passport")}</td>
+            <td class="num">{ratioRange(n.range.min, n.range.max)} †</td>
+            <td><span class="cv-verdict" data-v={n.verdict}>{VERDICT_LABEL[n.verdict]}</span></td>
+            <td>{notes(n)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

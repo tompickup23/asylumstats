@@ -3,7 +3,8 @@ import { SCOPE_LABELS } from "../lib/scope-labels";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageContents from "../components/PageContents.astro";
 import regionalSourceWatch from "../data/live/regional-source-watch.json";
-import sourceScope from "../data/live/source-scope.json";
+import sourceScopeFile from "../data/live/source-scope.json";
+import { CONVICTIONS_SOURCE_ENTRY } from "../lib/convictions-section";
 
 type WatchRow = {
   entryId: string;
@@ -20,6 +21,8 @@ type WatchRow = {
   notes: string;
 };
 
+// The convictions section's entry, until source-scope.json carries it (see convictions-section.ts).
+const sourceScope = sourceScopeFile.some((s) => s.scope === "justice_context") ? sourceScopeFile : [...sourceScopeFile, CONVICTIONS_SOURCE_ENTRY];
 const scopeGroups = SCOPE_LABELS;
 
 const sourcesByScope = scopeGroups.map((group) => ({

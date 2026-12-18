@@ -1,0 +1,51 @@
+---
+/**
+ * The nationality by offence grid: one row per recorded nationality with results for at least
+ * three offences, in alphabetical order, which is not a ranking. Each cell is the verdict on both
+ * population bases (the stricter one, with the passport measure counted even where it is
+ * unreliable) and the range behind it. The ranges were calculated once and are marked so.
+ */
+import "../../styles/convictions.css";
+import { nationalityRecords, ratioRange, VERDICT_LABEL } from "../../lib/convictions-figures";
+import { NATIONALITY_OFFENCES, offenceShort } from "../../lib/convictions-data";
+
+const all = nationalityRecords();
+const names = [...new Set(all.map((n) => n.nationality))]
+  .filter((name) => all.filter((n) => n.nationality === name && (NATIONALITY_OFFENCES as readonly string[]).includes(n.offenceKey)).length >= 3)
+  .sort((a, b) => a.localeCompare(b, "en-GB"));
+const cell = (name: string, k: string) => all.find((n) => n.nationality === name && n.offenceKey === k);
+---
+<div class="article-table-scroll cv-table cv-grid" role="region" tabindex="0" aria-label="Nationality by offence results, scrolls in both directions">
+  <table>
+    <caption>
+      Each cell: the result against the age and sex benchmark, pooled 2020 to 2025 (violence 2020 to 2022 only), and the lowest and highest
+      ratio across both population bases and every sensitivity. Calculated once; the full figures are in the table linked below. A blank cell
+      had fewer than 50 conviction occasions. Alphabetical; not a ranking. Source: Asylum Stats analysis of Ministry of Justice, PNC conviction
+      data by Nationality Adhoc 2020-2025, published 18 December 2026, with courts data and ONS population figures. Derived.
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Recorded nationality</th>
+        {NATIONALITY_OFFENCES.map((k) => <th scope="col">{offenceShort(k)}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {names.map((name) => (
+        <tr>
+          <th scope="row">{name}</th>
+          {NATIONALITY_OFFENCES.map((k) => {
+            const n = cell(name, k);
+            return n ? (
+              <td>
+                <span class="cv-verdict" data-v={n.verdict}>{VERDICT_LABEL[n.verdict]}</span>
+                <span class="cv-range">{ratioRange(n.range.min, n.range.max)}</span>
+              </td>
+            ) : (
+              <td class="cv-empty"><span class="cv-sr">No result</span></td>
+            );
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -28,7 +28,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import XLSX from "xlsx";
+import XLSX from "../lib/xlsx.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const RAW = resolve(ROOT, "data/raw/moj_pnc_nationality");

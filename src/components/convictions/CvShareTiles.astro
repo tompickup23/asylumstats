@@ -1,0 +1,26 @@
+---
+/**
+ * The three 2025 shares, each the recorded reading (Unknown left out) with the low to high range
+ * beside it. Counts are conviction occasions, not people.
+ */
+import CvTile from "./CvTile.astro";
+---
+<div class="cv-kit cv-tiles">
+  <CvTile
+    figure="share.all7.2025"
+    perspective="{count.all7.2025.foreign} of {count.all7.2025.known} occasions with a recorded nationality. Low to high reading: {share.all7.2025.low} to {share.all7.2025.high}"
+  />
+  <CvTile
+    figure="share.sexual.2025"
+    perspective="{count.sexual.2025.foreign} of {count.sexual.2025.known} occasions with a recorded nationality. Low to high reading: {share.sexual.2025.low} to {share.sexual.2025.high}"
+  />
+  <CvTile
+    figure="share.20A.2.2025"
+    perspective="{count.20A.2.2025.foreign} of {count.20A.2.2025.known} occasions with a recorded nationality. Low to high reading: {share.20A.2.2025.low} to {share.20A.2.2025.high}"
+  />
+</div>
+<p class="tiny">
+  Recorded reading: Unknown nationality left out. Low: every Unknown counted as United Kingdom. High: every Unknown counted as foreign.
+  Foreign recorded is the total less United Kingdom less Unknown, so it includes the Ministry's row "Other". The all groups figure
+  includes violence against the person, whose police computer count breaks from 2023 (see the faults below).
+</p>
