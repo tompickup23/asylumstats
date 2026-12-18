@@ -176,8 +176,8 @@
     "coverage": "Single authority",
     "scope": "context_only",
     "publiclyIncluded": "no",
-    "use": "Background accountability context only, not published as route-specific asylum or refugee spend.",
-    "sourceUrl": "https://aidoge.co.uk/councils/lancashire_cc/"
+    "use": "Background accountability context only, not published as route-specific asylum or refugee spend. Publisher: Lancashire County Council, Payments to suppliers, its monthly reports of payments to suppliers over £250 including VAT, searched by month on the council's transparency search (page read 17 December 2026). The site holds a compiled copy of those reports and did not download them from that page.",
+    "sourceUrl": "https://www.lancashire.gov.uk/council/transparency/published-information/council-information/check-council-spending/payments-to-suppliers/"
   },
   {
     "name": "Generic council Contracts Finder notices",

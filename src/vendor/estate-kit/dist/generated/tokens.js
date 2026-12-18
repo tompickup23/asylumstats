@@ -1,5 +1,5 @@
 // Generated from tokens/tokens.json by scripts/build-tokens.mjs. Do not hand edit: run npm run tokens.
-export const VERSION = "0.7.0";
+export const VERSION = "0.9.2";
 export const tokens = {
     "color": {
         "light": {
@@ -51,6 +51,21 @@ export const tokens = {
             "series-neutral-soft": "#7b838c",
             "tooltip-bg": "#e6edf3",
             "tooltip-fg": "#0d1117"
+        }
+    },
+    "band": {
+        "about": "The one band per screen (decided by Tom on 17 December 2026): the site header, and a league head or landing opening joined beneath it, sit on one ground, set as --ek-band-ground, --ek-band-ink, --ek-band-muted and --ek-band-hairline, the same on every site; a skin leaves them alone. Light: the estate's dark social ground (color.light.ground). Dark: the same ground lifted one step, so the band stands off a dark page at 1.25 to 1 or better on every family and editorial skin, with ink and muted text at 4.5 to 1 or better on it. The hairline is the ink at 16% over the ground, written solid. The site shows through --ek-band-rule, its bright accent in both schemes, which each site block sets from sites (an editorial skin from its accent). tests/band.test.ts holds the contrasts.",
+        "light": {
+            "ground": "#0f1317",
+            "ink": "#f4f6f7",
+            "muted": "#98a3ac",
+            "hairline": "#34373b"
+        },
+        "dark": {
+            "ground": "#262d34",
+            "ink": "#f4f6f7",
+            "muted": "#98a3ac",
+            "hairline": "#474d53"
         }
     },
     "sites": {

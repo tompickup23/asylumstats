@@ -23,9 +23,22 @@ describe("source-scope.json", () => {
     }
   });
 
-  it("does not reference AI DOGE", () => {
+  it("does not reference AI DOGE, by name or by address", () => {
+    // The address matters too: "General council spending corpus" linked aidoge.co.uk until
+    // December 2026 and passed a check for the name alone.
     const json = JSON.stringify(sources);
-    expect(json).not.toContain("AI DOGE");
+    expect(json).not.toMatch(/aidoge|ai[\s-]*doge/i);
+  });
+
+  // Tom, 18 December 2026: the row cites the council's own page as publisher and says
+  // plainly that the site's copy was not downloaded from it. The copy's repository is not named.
+  it("cites the council page for the general council spending corpus and says where the copy is from", () => {
+    const row = sources.find((s) => s.name === "General council spending corpus");
+    expect(row?.sourceUrl).toBe(
+      "https://www.lancashire.gov.uk/council/transparency/published-information/council-information/check-council-spending/payments-to-suppliers/"
+    );
+    expect(row?.use).toContain("The site holds a compiled copy of those reports and did not download them from that page.");
+    expect(JSON.stringify(row)).not.toMatch(/github|tompickup23|gh-pages/i);
   });
 
   it("does not reference ECA CRM", () => {

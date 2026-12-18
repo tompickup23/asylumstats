@@ -1,4 +1,4 @@
-export declare const VERSION = "0.7.0";
+export declare const VERSION = "0.9.2";
 export declare const tokens: {
     readonly color: {
         readonly light: {
@@ -50,6 +50,21 @@ export declare const tokens: {
             readonly "series-neutral-soft": "#7b838c";
             readonly "tooltip-bg": "#e6edf3";
             readonly "tooltip-fg": "#0d1117";
+        };
+    };
+    readonly band: {
+        readonly about: "The one band per screen (decided by Tom on 17 December 2026): the site header, and a league head or landing opening joined beneath it, sit on one ground, set as --ek-band-ground, --ek-band-ink, --ek-band-muted and --ek-band-hairline, the same on every site; a skin leaves them alone. Light: the estate's dark social ground (color.light.ground). Dark: the same ground lifted one step, so the band stands off a dark page at 1.25 to 1 or better on every family and editorial skin, with ink and muted text at 4.5 to 1 or better on it. The hairline is the ink at 16% over the ground, written solid. The site shows through --ek-band-rule, its bright accent in both schemes, which each site block sets from sites (an editorial skin from its accent). tests/band.test.ts holds the contrasts.";
+        readonly light: {
+            readonly ground: "#0f1317";
+            readonly ink: "#f4f6f7";
+            readonly muted: "#98a3ac";
+            readonly hairline: "#34373b";
+        };
+        readonly dark: {
+            readonly ground: "#262d34";
+            readonly ink: "#f4f6f7";
+            readonly muted: "#98a3ac";
+            readonly hairline: "#474d53";
         };
     };
     readonly sites: {

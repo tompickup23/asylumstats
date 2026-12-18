@@ -1,0 +1,297 @@
+/*
+  The league table (Estate Kit part "league"). Kit tokens and the site's skin only: no colour,
+  face or size of its own beyond what is derived here. docs/league-table/DESIGN.md says why
+  each choice was made; docs/LEAGUE-TABLE.md section 4 is the specification.
+
+  The signature, the same on a page and on every share image:
+  1. the head band on the band ground (--ek-band-*, one ground on every site, lifted one
+     step in the dark scheme) with the site's rule along its top; the scope tabs and the
+     controls are the band's lower deck. Under a site header band (data-ek-under-band on
+     the root) it joins that band: no rule, no lockup, no radius of its own,
+  2. rank numerals in the display serif, the first three in the accent,
+  3. one bar, in the accent, on the ranked measure, on a faint track to the scale's end,
+  4. the heavier rule under the first ten places,
+  5. the lockup at the foot: mark, domain in the accent, source.
+
+  Layout follows the table's own width (container queries), not the window's, so a league
+  in a side column takes the phone layout. Budget: 3.5 kB gzip (docs/LEAGUE-TABLE.md 4.9).
+*/
+
+.ek-lt {
+  --lt-rule: 4px;
+  --lt-rank-w: 3.5rem;
+  --lt-bar-w: 8rem;
+  --lt-row-pad: 0.6rem;
+  --lt-edge: color-mix(in srgb, var(--ek-band-ink) 45%, transparent);
+  container: ek-lt / inline-size;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.4;
+  margin-block: var(--space-xl);
+}
+
+/* Anything the script hides stays hidden, whatever display a rule gives it. */
+.ek-lt [hidden] { display: none !important; }
+
+.ek-lt-vh {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 1. The head band: the band ground, the site's rule along its top. */
+.ek-lt-head, .ek-lt-controls { background: var(--ek-band-ground); color: var(--ek-band-ink); padding-inline: var(--space-lg); }
+.ek-lt-head {
+  border-top: var(--lt-rule) solid var(--ek-band-rule);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  padding-block: var(--space-md) var(--space-sm);
+}
+.ek-lt-on .ek-lt-head { border-radius: 0; padding-bottom: 0; }
+/* The join: directly under the site header band, the head continues it, with no gap above. */
+.ek-lt[data-ek-under-band] { margin-top: 0; }
+[data-ek-under-band] .ek-lt-head { border-top: 0; border-start-start-radius: 0; border-start-end-radius: 0; }
+[data-ek-under-band] .ek-lt-brand { display: none; }
+.ek-lt-brand {
+  display: flex; align-items: center; gap: 0.5rem;
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-display); font-weight: 600; font-size: var(--text-sm);
+}
+.ek-lt-mark { width: 1.5rem; height: 1.5rem; flex: none; border-radius: 0.33rem; outline: 1px solid var(--ek-band-hairline); }
+.ek-lt-title {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: var(--display-1);
+  line-height: 1.15; letter-spacing: -0.01em;
+  margin: 0 0 0.4rem; color: var(--ek-band-ink);
+  text-wrap: balance; max-width: 40em;
+}
+.ek-lt-counts { margin: 0 0 0.5rem; color: var(--ek-band-muted); font-size: var(--text-sm); max-width: 70ch; }
+.ek-lt-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; font-size: var(--text-sm); color: var(--ek-band-muted); font-variant-numeric: tabular-nums lining-nums; }
+.ek-lt-meta strong { color: var(--ek-band-ink); font-weight: 600; }
+
+/* Scope tabs: one row along the foot of the band, the current scope underlined in the bright accent. */
+.ek-lt-scopes ul {
+  display: flex; gap: 0 var(--space-md); list-style: none; margin: var(--space-sm) 0 0; padding: 0;
+  overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--ek-band-hairline);
+  mask-image: linear-gradient(to left, transparent, #000 2rem);
+}
+.ek-lt-scopes li { flex: none; }
+.ek-lt-scopes a {
+  display: flex; align-items: center; min-height: 2.75rem;
+  color: var(--ek-band-muted); text-decoration: none; font-size: var(--text-sm); font-weight: 600;
+}
+.ek-lt-scopes a:hover { color: var(--ek-band-ink); box-shadow: inset 0 -3px 0 var(--lt-edge); }
+.ek-lt-scopes a[aria-current="page"] { color: var(--ek-band-ink); box-shadow: inset 0 -3px 0 var(--ek-band-rule); }
+
+.ek-lt-limits { margin: var(--space-sm) 0 0; font-size: var(--text-sm); color: var(--text-muted); }
+.ek-lt-limits summary { cursor: pointer; font-weight: 600; color: var(--text); min-height: 1.5rem; }
+
+/* Controls: script only, the band's lower deck. A <details>: open on a wide table, one
+   "Filter and sort" button that opens the sheet on a narrow one, and it opens without script. */
+.ek-lt-controls { color-scheme: dark; border-radius: 0 0 var(--radius-sm) var(--radius-sm); padding-block: var(--space-sm) var(--space-md); }
+.ek-lt-controls > summary { display: none; }
+.ek-lt-controls::details-content { display: contents; }
+.ek-lt-sheet { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-sm); align-items: end; }
+.ek-lt-sheet > .ek-lt-f { flex: 1 1 9rem; }
+.ek-lt-sheet > :is(.ek-lt-find, .ek-lt-by) { flex: 2 1 14rem; }
+.ek-lt-f { display: grid; gap: 0.25rem; font-size: var(--text-xs); font-weight: 600; color: var(--ek-band-muted); letter-spacing: 0.01em; }
+
+.ek-lt input, .ek-lt select, .ek-lt button {
+  font: inherit; font-size: 1rem; min-height: 2.75rem; color: var(--text);
+  background: var(--bg); border: 1px solid var(--text-faint); border-radius: var(--radius-sm);
+  padding: 0 0.65rem; min-width: 0; width: 100%; box-sizing: border-box;
+}
+.ek-lt-controls input, .ek-lt-controls select { color: var(--ek-band-ink); background: color-mix(in srgb, var(--ek-band-ink) 7%, var(--ek-band-ground)); border-color: var(--lt-edge); font-weight: 400; }
+.ek-lt-controls select { appearance: none; padding-inline-end: 2rem; text-overflow: ellipsis; background-image: linear-gradient(45deg, transparent 50%, var(--ek-band-muted) 50%), linear-gradient(-45deg, transparent 50%, var(--ek-band-muted) 50%); background-position: right 1.05rem center, right 0.7rem center; background-size: 0.35rem 0.35rem; background-repeat: no-repeat; }
+.ek-lt-controls input:hover, .ek-lt-controls select:hover { border-color: var(--ek-band-ink); }
+.ek-lt button { width: auto; font-weight: 600; cursor: pointer; padding: 0 0.85rem; color: var(--accent); border-color: currentColor; background: transparent; white-space: nowrap; }
+.ek-lt button:hover { background: var(--accent-wash); }
+.ek-lt button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.ek-lt :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* In the band the ring takes the band's rule colour; this follows the rule above, which it once preceded and lost to. */
+.ek-lt-head :focus-visible, .ek-lt-controls :focus-visible { outline-color: var(--ek-band-rule); }
+.ek-lt-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; flex: 1 1 100%; padding-top: var(--space-xs); }
+.ek-lt .ek-lt-acts button { min-height: 2.25rem; font-size: var(--text-sm); color: var(--ek-band-ink); border-color: var(--lt-edge); border-radius: 999px; }
+.ek-lt .ek-lt-acts button:hover { background: var(--ek-band-hairline); border-color: var(--ek-band-ink); }
+.ek-lt .ek-lt-acts button[aria-pressed="true"] { background: var(--ek-band-rule); border-color: var(--ek-band-rule); color: var(--ek-band-ground); }
+.ek-lt-status { margin: var(--space-sm) 0 0; font-size: var(--text-sm); color: var(--text-muted); min-height: 1.25rem; font-variant-numeric: tabular-nums; }
+.ek-lt-status strong { color: var(--text); }
+
+.ek-lt-table .ek-lt-sortb {
+  all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 100%; min-height: 1.5rem;
+}
+.ek-lt-table .ek-lt-sortb:hover .ek-lt-h { color: var(--text); text-decoration: underline; text-underline-offset: 0.2em; }
+.ek-lt-table .ek-lt-sortb:focus-visible { border-radius: 2px; }
+/* Every sortable heading (a button, so script only) carries a faint "can sort" mark; the sorted one an arrow in the accent. Hidden from speech: the button and aria-sort say it. */
+.ek-lt-sortb .ek-lt-h::after { content: " \2195" / ""; color: var(--text-faint); font-weight: 400; }
+.ek-lt-table th[aria-sort] .ek-lt-h { color: var(--text); }
+.ek-lt-table th[aria-sort] .ek-lt-h::after { content: " \2193"; content: " \2193" / ""; color: var(--accent); font-weight: 600; }
+.ek-lt-table th[aria-sort="ascending"] .ek-lt-h::after { content: " \2191"; content: " \2191" / ""; }
+
+/* Your place, and compare. */
+.ek-lt-you, .ek-lt-cmp {
+  margin-top: var(--space-sm); padding: var(--space-sm) var(--space-md);
+  background: var(--accent-wash); border-inline-start: var(--lt-rule) solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.ek-lt-you-say, .ek-lt-cmp-say { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--text-md); line-height: 1.3; text-wrap: balance; }
+.ek-lt-you-acts { margin: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; font-size: var(--text-sm); }
+.ek-lt-you-acts a { color: var(--accent); font-weight: 600; }
+.ek-lt-cmp-t table { border-collapse: collapse; margin-top: 0.5rem; font-variant-numeric: tabular-nums; font-size: var(--text-sm); }
+.ek-lt-cmp-t th, .ek-lt-cmp-t td { padding: 0.3rem 0.75rem 0.3rem 0; text-align: end; border-bottom: 1px solid var(--border); }
+.ek-lt-cmp-t th:first-child { text-align: start; }
+
+/* The table: hairlines only, figures in tabular lining numerals, one bold figure a row. */
+.ek-lt-scroll { margin-top: var(--space-xs); }
+.ek-lt-table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums lining-nums; }
+.ek-lt-table th, .ek-lt-table td { padding: var(--lt-row-pad) var(--space-sm); border-bottom: 1px solid var(--border); vertical-align: middle; text-align: end; text-transform: none; }
+.ek-lt-table thead th {
+  position: sticky; top: 0; z-index: 2; background: var(--bg);
+  font-size: var(--text-xs); font-weight: 600; color: var(--text-muted); letter-spacing: 0.01em;
+  vertical-align: bottom; border-bottom: 2px solid var(--text); line-height: 1.25; padding-block: 0.75rem 0.5rem;
+}
+.ek-lt-table thead th[aria-sort] { box-shadow: inset 0 -3px 0 var(--accent); }
+.ek-lt-sub { display: block; font-weight: 400; font-size: var(--text-xs); color: var(--text-muted); }
+.ek-lt-c-rank, .ek-lt-rk { width: var(--lt-rank-w); padding-inline-end: var(--space-xs) !important; }
+.ek-lt-c-name, .ek-lt-nm, .ek-lt-c-t, .ek-lt-t, .ek-lt-c-g, .ek-lt-gc { text-align: start !important; }
+.ek-lt-nm { font-weight: 600; }
+.ek-lt-nm a { color: inherit; text-decoration: none; }
+.ek-lt-nm a:hover, .ek-lt-body tr:hover .ek-lt-nm a { text-decoration: underline 1px; text-underline-offset: 0.2em; }
+.ek-lt-grp { display: none; font-weight: 400; font-size: var(--text-xs); color: var(--text-muted); }
+.ek-lt-gc, .ek-lt-t, .ek-lt-null { color: var(--text-muted); font-size: var(--text-sm); }
+
+/* 2. Rank numerals: the display serif, the first three in the accent, ties with a small "=". */
+.ek-lt-rn { font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; line-height: 1; color: var(--text-muted); }
+.ek-lt-r[data-top] .ek-lt-rn { color: var(--accent); font-size: 1.375rem; }
+.ek-lt-r[data-top="1"] .ek-lt-rn { font-size: 1.75rem; }
+.ek-lt-rn [aria-hidden] { color: var(--text-faint); font-family: var(--font-sans); font-weight: 400; font-size: 0.72em; margin-inline-end: 0.1em; vertical-align: 0.1em; }
+.ek-lt-mv { display: block; margin-top: 0.15rem; font-size: 0.72rem; font-weight: 600; line-height: 1.1; color: var(--text-muted); white-space: nowrap; }
+.ek-lt-mv-up { color: var(--positive); }
+.ek-lt-mv-dn { color: var(--critical); }
+
+/* 3. The bar, on the ranked measure only: flat ends (a round cap adds length), on a track to the scale's end. */
+.ek-lt-v, .ek-lt-gc { white-space: nowrap; }
+/* Note and text columns take a set width, so a long note wraps in its own column instead of crowding the figures. */
+.ek-lt-c-t { width: 9rem; }
+[data-kind=note] { width: 14rem; }
+/* A reason in place of a figure may be long ("Scotland: no 0 to 5 rating"): it wraps rather than widen the column. */
+.ek-lt-v.ek-lt-null, .ek-lt-why { white-space: normal; }
+.ek-lt-bar { display: var(--lt-b, none); width: var(--lt-bar-w); height: 0.5rem; vertical-align: 0.1em; margin-inline-end: 0.75rem; fill: var(--accent); background: color-mix(in srgb, var(--text) 7%, transparent); }
+.ek-lt-num { display: inline-block; min-width: 3ch; }
+/* A measure with a declared range: a dot on a hairline, the range's ends labelled under the heading. */
+.ek-lt-dot { background: none; overflow: visible; }
+.ek-lt-dot line { stroke: var(--text-faint); vector-effect: non-scaling-stroke; }
+.ek-lt-dot .ek-lt-dt { stroke: var(--accent); stroke-width: 0.7rem; stroke-linecap: round; }
+.ek-lt-ax { display: var(--lt-b, none); margin-top: 0.2rem; white-space: nowrap; }
+.ek-lt-ends { display: inline-flex; justify-content: space-between; width: var(--lt-bar-w); margin-inline-end: 0.75rem; font-weight: 400; }
+.ek-lt-gh { visibility: hidden; height: 0; overflow: hidden; font-size: 1rem; }
+
+/* Eight measure slots in one rule: data-measure on the section picks the rank span, the bar,
+   the bold figure and (on a phone) the one column shown, through these three properties. */
+.ek-lt[data-measure="0"] [data-i="0"], .ek-lt[data-measure="1"] [data-i="1"], .ek-lt[data-measure="2"] [data-i="2"], .ek-lt[data-measure="3"] [data-i="3"],
+.ek-lt[data-measure="4"] [data-i="4"], .ek-lt[data-measure="5"] [data-i="5"], .ek-lt[data-measure="6"] [data-i="6"], .ek-lt[data-measure="7"] [data-i="7"] {
+  --lt-r: inline; --lt-b: inline-block; --lt-c: table-cell; font-weight: 600;
+}
+.ek-lt-r { display: var(--lt-r, none); }
+
+/* 4. The cut line under the first ten, with air under it. */
+.ek-lt-cut > * { border-bottom: 2px solid var(--text) !important; }
+.ek-lt-cut + tr > * { padding-top: calc(var(--lt-row-pad) + 0.25rem); }
+
+/* Pinned rows: your place and its neighbours, held under the header. */
+.ek-lt-on .ek-lt-body tr, .ek-lt-on .ek-lt-pin tr { cursor: pointer; }
+.ek-lt-on tr[data-id]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ek-lt-pin tr > * { background: var(--bg); position: sticky; z-index: 1; }
+.ek-lt-pin tr.ek-lt-focus > *, .ek-lt-body tr.ek-lt-focus > *, .ek-lt-body tr:target > * { background: var(--accent-wash); }
+.ek-lt-pin tr:last-child > * { border-bottom: 2px solid var(--accent); }
+tr.ek-lt-focus > :first-child { box-shadow: inset var(--lt-rule) 0 0 var(--accent); }
+.ek-lt-body tr:hover > * { background: color-mix(in srgb, var(--accent) 6%, var(--bg)); }
+.ek-lt-cmpbox { width: 1.25rem; height: 1.25rem; min-height: 0 !important; margin: 0 0.5rem 0 0; vertical-align: -0.2rem; accent-color: var(--accent); }
+
+.ek-lt-empty { padding: var(--space-lg) 0; color: var(--text-muted); }
+.ek-lt-empty button { margin-inline-start: 0.5rem; }
+
+/* 5. The foot: source and notes, then the lockup as on every share image. */
+.ek-lt-foot { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--text-muted); }
+.ek-lt-src-h { margin: 0; font-weight: 600; color: var(--text); }
+.ek-lt-src ul { margin: 0.2rem 0 0; padding: 0; list-style: none; }
+.ek-lt-src li + li { margin-top: 0.25rem; }
+.ek-lt-foot a { color: var(--accent); }
+.ek-lt-notes { display: grid; grid-template-columns: minmax(8rem, max-content) 1fr; gap: 0.3rem 1rem; margin: var(--space-sm) 0 0; }
+.ek-lt-notes dt { font-weight: 600; color: var(--text); }
+.ek-lt-notes dd { margin: 0; max-width: 70ch; }
+.ek-lt-sig {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem;
+  margin: var(--space-md) 0 0; padding-top: var(--space-sm); border-top: 2px solid var(--text);
+}
+.ek-lt-sig .ek-lt-mark { width: 1.25rem; height: 1.25rem; outline-color: color-mix(in srgb, var(--text) 18%, transparent); }
+.ek-lt-domain { font-weight: 600; color: var(--accent); }
+.ek-lt-sigsrc { flex: 1 1 20rem; text-align: end; }
+
+/* Desktop and tablet: every measure; priority 3 goes under 64rem. */
+@container ek-lt (max-width: 64rem) {
+  .ek-lt-table { --lt-bar-w: 5rem; }
+  /* A league with many measures may still be wider than a tablet: it scrolls in its own
+     region, never the page. Not on a desktop, where the region would hold the sticky
+     header to itself instead of the page. */
+  .ek-lt-scroll { overflow-x: auto; }
+  .ek-lt-table [data-p="3"] { display: none; }
+  .ek-lt-c-t, .ek-lt-t, .ek-lt-gc, .ek-lt-c-g { display: none; }
+  .ek-lt-grp { display: block; }
+}
+@container ek-lt (min-width: 64.01rem) { .ek-lt-c-name .ek-lt-sub { display: none; } .ek-lt-scopes ul { flex-wrap: wrap; mask: none; } }
+/* Phone: rank, name and the one ranked measure, with its bar across the cell. The controls fold
+   into one "Filter and sort" button whose sheet opens inside the band. */
+@container ek-lt (max-width: 40rem) {
+  .ek-lt-table { --lt-rank-w: 2.75rem; --lt-bar-w: 100%; }
+  .ek-lt-head, .ek-lt-controls { padding-inline: var(--space-md); }
+  .ek-lt-scopes ul { margin-inline: calc(-1 * var(--space-md)); padding-inline: var(--space-md); scroll-padding-inline: var(--space-md); }
+  .ek-lt-counts, .ek-lt-limits { font-size: var(--text-xs); }
+  .ek-lt-controls > summary {
+    display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; padding: 0 0.85rem;
+    list-style: none; cursor: pointer; font-weight: 600; font-size: var(--text-sm);
+    border: 1px solid var(--lt-edge); border-radius: var(--radius-sm);
+  }
+  .ek-lt-controls > summary::-webkit-details-marker { display: none; }
+  .ek-lt-controls > summary::after { content: ""; width: 0.45rem; height: 0.45rem; border: solid var(--ek-band-rule); border-width: 0 2px 2px 0; transform: translateY(-0.15rem) rotate(45deg); }
+  .ek-lt-controls[open] > summary { border-color: var(--ek-band-rule); }
+  .ek-lt-controls[open] > summary::after { transform: translateY(0.1rem) rotate(-135deg); }
+  .ek-lt-controls::details-content { display: block; }
+  .ek-lt-sheet { margin-top: var(--space-sm); padding-top: var(--space-sm); border-top: 1px solid var(--ek-band-hairline); }
+  .ek-lt-sheet > .ek-lt-f { flex-basis: 100%; }
+
+  .ek-lt-table th, .ek-lt-table td { padding-inline: var(--space-xs); }
+  .ek-lt-on .ek-lt-table .ek-lt-c-m, .ek-lt-on .ek-lt-table .ek-lt-v { display: var(--lt-c, none); }
+  .ek-lt-on .ek-lt-v { width: 46%; }
+  .ek-lt-on .ek-lt-v .ek-lt-bar { display: block; margin: 0 0 0.3rem; height: 0.45rem; }
+  .ek-lt-on .ek-lt-ax, .ek-lt-on .ek-lt-ends { width: 100%; margin: 0; }
+  .ek-lt-on .ek-lt-gh { display: none; }
+  .ek-lt-sigsrc { text-align: start; }
+  .ek-lt-notes { grid-template-columns: 1fr; }
+  /* Without script: every column, scrolled sideways, rank and name held. */
+  .ek-lt:not(.ek-lt-on) .ek-lt-table { min-width: 36rem; }
+  .ek-lt:not(.ek-lt-on) .ek-lt-rk, .ek-lt:not(.ek-lt-on) .ek-lt-c-rank { position: sticky; left: 0; background: var(--bg); z-index: 1; }
+}
+/* Without script, or when the script has not run: every column, scrolled sideways. */
+.ek-lt:not(.ek-lt-on) .ek-lt-scroll { overflow-x: auto; }
+.ek-lt:not(.ek-lt-on) .ek-lt-table [data-p="3"], .ek-lt:not(.ek-lt-on) .ek-lt-c-t, .ek-lt:not(.ek-lt-on) .ek-lt-t { display: table-cell; }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) { animation-duration: var(--motion-base); animation-timing-function: var(--motion-ease); }
+}
+
+@media print {
+  .ek-lt-controls, .ek-lt-you, .ek-lt-cmp, .ek-lt-status, .ek-lt-scopes { display: none !important; }
+  /* The band prints as ink on paper: its ground goes, its ink and rule turn black. */
+  .ek-lt { --ek-band-ground: none; --ek-band-ink: #000; --ek-band-muted: #333; --ek-band-rule: #000; }
+  .ek-lt-head { padding-inline: 0; }
+  .ek-lt-table thead th { position: static; }
+  .ek-lt-table tr { break-inside: avoid; }
+  .ek-lt-bar { fill: #444; }
+}
+@media (forced-colors: active) {
+  .ek-lt-bar { fill: CanvasText; }
+  .ek-lt-head { border: 1px solid CanvasText; }
+  .ek-lt-scopes a[aria-current="page"] { text-decoration: underline; }
+}

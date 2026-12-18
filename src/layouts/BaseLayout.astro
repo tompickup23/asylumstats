@@ -1,5 +1,12 @@
 ---
 import SiteHeader from "../components/SiteHeader.astro";
+// The estate's family block (Estate Kit family part, 0.9.1): compact, and signed "none",
+// because the footer's own statement below names the publisher with his declared interest.
+// AI DOGE is left out by the kit's own exclude option (Critical Rule 3), from site-frame.json.
+import FamilyFooter from "../vendor/estate-kit/src/components/FamilyFooter.astro";
+import "../vendor/estate-kit/src/components/family.css";
+import frame from "../data/site-frame.json";
+import type { FamilyOptions } from "../vendor/estate-kit/dist/src/family/family.js";
 import { PUBLISHER_ABOUT_PATH, PUBLISHER_DISCLOSURE } from "../lib/publisher";
 import "../styles/global.css";
 // The three faces every first screen uses. Preloaded so they arrive before first paint:
@@ -154,155 +161,42 @@ const structuredData = [
     ))}
   </head>
   <body class={bodyClass}>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
     <SiteHeader />
     <main id="main-content" class:list={["shell", mainClass]} tabindex="-1">
       <slot />
     </main>
     {!hideFooter && (
       <footer class="shell footer">
-        <section class="footer-sisters" aria-labelledby="footer-sisters-heading">
-          <!-- A label, not a heading, so the strip is not the last entry in every page's
-               outline. The section still takes its accessible name from it. -->
-          <p id="footer-sisters-heading" class="footer-sisters-eyebrow">Sister sites</p>
-          <div class="footer-sisters-grid">
-            <a class="footer-sister-card footer-sister-card--ukd" href="https://ukdemographics.co.uk" rel="noopener">
-              <span class="footer-sister-tile" aria-hidden="true">UKD</span>
-              <span class="footer-sister-body">
-                <span class="footer-sister-name">ukdemographics.co.uk</span>
-                <span class="footer-sister-tagline">Population projections for every UK community</span>
-              </span>
-              <span class="footer-sister-arrow" aria-hidden="true">&#8599;</span>
-            </a>
-            <a class="footer-sister-card footer-sister-card--uke" href="https://ukelections.co.uk" rel="noopener">
-              <span class="footer-sister-tile" aria-hidden="true">UKE</span>
-              <span class="footer-sister-body">
-                <span class="footer-sister-name">ukelections.co.uk</span>
-                <span class="footer-sister-tagline">Election forecasts, council control &amp; by&#8209;election outcomes</span>
-              </span>
-              <span class="footer-sister-arrow" aria-hidden="true">&#8599;</span>
-            </a>
-          </div>
-        </section>
         <div class="footer-main">
-          Every headline figure is traceable to its source and methodology. &middot;
-          <a href="/sources/">Sources</a> &middot;
-          <a href="/methodology/">Methodology</a> &middot;
-          <a href="/findings/">Findings</a> &middot;
-          <a href="/tables/">League tables</a> &middot;
-          <a href="/corrections/">Corrections</a> &middot;
-          <a href="/cited-by/">Cited by</a> &middot;
-          <a href="/glossary/">Glossary</a> &middot;
+          Every headline figure is traceable to its source and methodology. &middot;{" "}
+          <a href="/sources/">Sources</a> &middot;{" "}
+          <a href="/methodology/">Methodology</a> &middot;{" "}
+          <a href="/findings/">Findings</a> &middot;{" "}
+          <a href="/tables/">League tables</a> &middot;{" "}
+          <a href="/corrections/">Corrections</a> &middot;{" "}
+          <a href="/cited-by/">Cited by</a> &middot;{" "}
+          <a href="/glossary/">Glossary</a> &middot;{" "}
           <a href="/about/">About</a>
         </div>
         <div class="footer-legal-links">
-          <a href="/privacy/">Privacy</a> &middot;
-          <a href="/terms/">Terms</a> &middot;
-          <a href="/accessibility/">Accessibility</a> &middot;
-          <a href={SOCIAL_PROFILES.facebook} rel="me noopener">Facebook</a> &middot;
+          <a href="/privacy/">Privacy</a> &middot;{" "}
+          <a href="/terms/">Terms</a> &middot;{" "}
+          <a href="/accessibility/">Accessibility</a> &middot;{" "}
+          <a href={SOCIAL_PROFILES.facebook} rel="me noopener">Facebook</a> &middot;{" "}
           <a href={SOCIAL_PROFILES.youtube} rel="me noopener">YouTube</a>
         </div>
+        <FamilyFooter host="asylumstats" variant={frame.footer.variant as FamilyOptions["variant"]} sign={frame.footer.sign as FamilyOptions["sign"]} exclude={frame.footer.exclude as FamilyOptions["exclude"]} />
         <div class="footer-legal">
-          asylumstats.co.uk publishes asylum spending, dispersal and route data drawn from published government sources (ONS, Home Office, DfE, NHS Digital).
+          asylumstats.co.uk publishes asylum spending, dispersal and route data drawn from published government sources (ONS, Home Office, DfE, NHS Digital).{" "}
           {PUBLISHER_DISCLOSURE} <a href={PUBLISHER_ABOUT_PATH}>More on who runs it</a>.
           Every headline figure is traceable to the source it came from, the method is published in full, and corrections are logged publicly.
           No cookies. No advertising or behavioural tracking. Cookieless page counts only.
           Contact: <a href="mailto:info@asylumstats.co.uk">info@asylumstats.co.uk</a>.
-          &copy; {new Date().getFullYear()} asylumstats.co.uk. All projections are demographic estimates, not predictions.
+          &copy; {new Date().getFullYear()} asylumstats.co.uk. All projections are demographic estimates, not predictions.{" "}
           <a href="/methodology/">Full methodology &amp; limitations</a>.
         </div>
       </footer>
     )}
 
-    <style is:global>
-      .footer-sisters {
-        margin: 0 0 1.5rem;
-      }
-      .footer-sisters-eyebrow {
-        /* Was an h2, and took the display face from the global heading rule. */
-        font-family: var(--font-display);
-        font-size: 0.72rem;
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--text-muted);
-        margin: 0 0 0.65rem;
-      }
-      .footer-sisters-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.85rem;
-      }
-      .footer-sister-card {
-        display: grid;
-        grid-template-columns: 44px 1fr auto;
-        align-items: center;
-        gap: 0.85rem;
-        padding: 0.85rem 1rem;
-        border-radius: 14px;
-        text-decoration: none;
-        border: 1px solid var(--border);
-        background: var(--bg-subtle);
-        transition: transform 180ms, border-color 180ms, box-shadow 180ms, background 180ms;
-      }
-      .footer-sister-card:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
-      }
-      .footer-sister-tile {
-        width: 44px;
-        height: 44px;
-        border-radius: 10px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 600;
-        font-size: 0.78rem;
-        letter-spacing: 0.04em;
-        color: #ffffff;
-      }
-      .footer-sister-body {
-        display: flex;
-        flex-direction: column;
-        gap: 0.15rem;
-        min-width: 0;
-      }
-      .footer-sister-name {
-        font-weight: 600;
-        font-size: 0.92rem;
-        color: var(--text);
-        line-height: 1.2;
-      }
-      .footer-sister-tagline {
-        font-size: 0.78rem;
-        color: var(--text-muted);
-        line-height: 1.3;
-      }
-      .footer-sister-arrow {
-        font-size: 1rem;
-        color: var(--text-muted);
-        align-self: start;
-        margin-top: 2px;
-      }
-      .footer-sister-card--ukd .footer-sister-tile {
-        background: #4338ca;
-        box-shadow: 0 6px 14px rgba(79, 70, 229, 0.32);
-      }
-      .footer-sister-card--ukd:hover {
-        border-color: rgba(79, 70, 229, 0.55);
-      }
-      .footer-sister-card--uke .footer-sister-tile {
-        background: var(--accent);
-        box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 32%, transparent);
-      }
-      .footer-sister-card--uke:hover {
-        border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-      }
-      @media (max-width: 640px) {
-        .footer-sisters-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-    </style>
   </body>
 </html>

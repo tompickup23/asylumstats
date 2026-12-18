@@ -10,7 +10,7 @@
  * SVG for cards and film plates.
  */
 import { n2, textWidth, wrap } from "./canvas.js";
-import { frame, fillSlots } from "./frame.js";
+import { frame, fillSlots, paired } from "./frame.js";
 import { tableTwin } from "./table.js";
 import { sourceLinesHtml } from "../figures/sources.js";
 import { currentFigures } from "../figures/figures.js";
@@ -34,7 +34,7 @@ export function statTileParts(o, set = currentFigures(o.set), hasSlot = false) {
         keys
     };
 }
-export function statTile(o) {
+function drawStatTile(o) {
     const set = currentFigures(o.set);
     const parts = statTileParts(o, set);
     const fr = frame({ ...o, set }, parts.caption, 0, undefined, parts.keys.map(k => set.get(k)));
@@ -59,7 +59,7 @@ export function statTile(o) {
     const table = tableTwin({ caption: parts.label, head: ["", "Figure"], rows: [[parts.label, parts.value]], source: parts.caption });
     return { ...fr.sourceOutput, svg, table, alt, caption: parts.caption, title: fr.title, width: canvas.W, height: canvas.H };
 }
-export function scoreCard(o) {
+function drawScoreCard(o) {
     const set = currentFigures(o.set);
     const max = o.max ?? 100;
     if (o.rows.length < 1 || o.rows.length > 8)
@@ -149,3 +149,7 @@ export function scoreCard(o) {
     });
     return { ...fr.sourceOutput, svg, table, alt, caption, title: fr.title, width: canvas.W, height: canvas.H };
 }
+/** StatTile, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export const statTile = paired("StatTile", drawStatTile);
+/** ScoreCard, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export const scoreCard = paired("ScoreCard", drawScoreCard);

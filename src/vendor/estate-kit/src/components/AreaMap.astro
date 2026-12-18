@@ -1,8 +1,8 @@
 ---
-import ChartFigure from "./ChartFigure.astro";
+import ChartFigure, { type Props as ChartFigureProps } from "./ChartFigure.astro";
 import { areaMap, type AreaMapOptions } from "../../dist/src/index.js";
-type Props = AreaMapOptions & { tableOpen?: boolean; class?: string };
-const { tableOpen = true, class: className, ...opts } = Astro.props;
+type Props = AreaMapOptions & { csv?: ChartFigureProps["csv"]; tableOpen?: boolean; class?: string };
+const { tableOpen = true, class: className, csv, ...opts } = Astro.props;
 const out = areaMap(opts);
 ---
-<ChartFigure out={out} keys={opts.modeData === "fixed" ? Object.values(opts.values) : []} tableOpen={tableOpen} class={className} id={`${opts.id}-table`} />
+<ChartFigure csv={csv} out={out} keys={opts.modeData === "fixed" ? Object.values(opts.values) : []} tableOpen={tableOpen} class={className} id={`${opts.id}-table`} />

@@ -13,8 +13,8 @@
 import { contrast } from "../qa/colour.js";
 import { MIN_MARK_CONTRAST, resolve } from "../qa/gates.js";
 import { partyColour, partyKey, partyName } from "../../generated/tokens.js";
-import { esc, gatePalettes, n2, textWidth, wrap } from "./canvas.js";
-import { frame } from "./frame.js";
+import { esc, gatePalettes, n2, textWidth, wrapLabel, labelLines } from "./canvas.js";
+import { frame, paired } from "./frame.js";
 import { tableTwin } from "./table.js";
 import { currentFigures } from "../figures/figures.js";
 // The UK Elections left to right order (CommonsHorseshoe.astro). The TUV name is the
@@ -26,7 +26,7 @@ const LEFT_TO_RIGHT = [
     "Traditional Unionist Voice \u002d TUV", "DUP", "Reform UK", "Restore Britain"
 ];
 const SERIES = ["series-1", "series-2", "series-3", "series-4"];
-export function hemicycle(o) {
+function drawHemicycle(o) {
     const set = currentFigures(o.set);
     const figs = o.parties.map((k) => set.value(k));
     const total = set.value(o.total);
@@ -77,7 +77,7 @@ export function hemicycle(o) {
     const lineH = font.label * 1.25;
     const sw = font.label * 0.75;
     const emptyName = o.emptyLabel ?? "Vacant";
-    const keyLines = (kw, name, count) => wrap(name, Math.max(font.label * 4, kw - sw - 10 - textWidth(count, font.label, "sans", 600) - 12), font.label);
+    const keyLines = (kw, name, count) => wrapLabel(name, Math.max(font.label * 4, kw - sw - 10 - textWidth(count, font.label, "sans", 600) - 12), font.label, "sans", 400, labelLines(tpl));
     const keyHeight = (kw) => idx.reduce((h, i) => h + rowH + (keyLines(kw, names[i], set.show(o.parties[i])).length - 1) * lineH, 0)
         + (empty > 0 ? rowH + (keyLines(kw, emptyName, String(empty)).length - 1) * lineH : 0);
     const under = font.axis + 30 + (below ? 14 + keyHeight(fr.plot.w) : 0);
@@ -170,3 +170,5 @@ export function hemicycle(o) {
     });
     return { ...fr.sourceOutput, svg, table, alt, caption, title: fr.title, width: canvas.W, height: canvas.H };
 }
+/** Hemicycle, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export const hemicycle = paired("Hemicycle", drawHemicycle);

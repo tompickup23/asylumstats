@@ -20,9 +20,9 @@
  * text, and past the four series the parts take the same four again with a diagonal
  * stroke, then with a cross, so no two parts look alike in greyscale either.
  */
-import { Canvas, esc, n2, onDesk, textWidth } from "./canvas.js";
+import { Canvas, esc, n2, onDesk, textWidth, labelLines } from "./canvas.js";
 import { reconcile } from "./money.js";
-import { frame, withGround } from "./frame.js";
+import { frame, withGround, paired, isInline, tableCsv } from "./frame.js";
 import { tableTwin } from "./table.js";
 import { currentFigures, formatValue } from "../figures/figures.js";
 import { squareClass, squaresFor, WAFFLE_MAX_PARTS, WAFFLE_PAINTS } from "./waffleRule.js";
@@ -36,7 +36,7 @@ function publishedTotal(set, o, figs) {
     reconcile(o.parts.map((k, i) => [k, figs[i]]), [o.total, t], "a part of a whole");
     return { key: o.total, shown: set.show(o.total), label: t.name ?? t.label };
 }
-export function waffle(o) {
+function drawWaffle(o) {
     if (o.total !== undefined && !o.parts)
         throw new Error(`${o.total}: a published total goes with parts, a split of money, not a single share`);
     if (o.grid)
@@ -118,7 +118,9 @@ export function waffle(o) {
     // it for the small size and on a portrait card, where the grid takes the width the key
     // leaves.
     // A split's key has an amount and a share per row, so inline it always goes below.
-    const below = small || (tpl.card && !tpl.keyBeside) || (!!o.parts && !tpl.card);
+    // The phone drawing (0.8.0) stacks the key under the grid too: beside a 300 unit grid a
+    // 343 unit column leaves the key too little width, and its note ran past the edge.
+    const below = small || !!tpl.narrow || (tpl.card && !tpl.keyBeside) || (!!o.parts && !tpl.card);
     const share = headline ? font.stat * (below ? 0.5 : 0.8) : 0;
     const keyRows = runs.length + 2;
     const keyNeed = (share ? share + 18 : 0) + keyRows * font.label * 1.4 + 20 + font.axis + 40;
@@ -187,7 +189,7 @@ export function waffle(o) {
             const top = ky;
             canvas.add(square(kx, ky + font.label * 0.2, sw, r));
             canvas.obstacle(`the key square for ${r.label}`, { x: kx, y: ky + font.label * 0.2, w: sw, h: sw });
-            const end = canvas.para(kx + sw + 10, ky - font.label * 0.15, r.label, nameW, { size: font.label, fill: "text", bg });
+            const end = canvas.para(kx + sw + 10, ky - font.label * 0.15, r.label, nameW, { size: font.label, fill: "text", bg, maxLines: labelLines(tpl) });
             const base = top + font.label * 0.85;
             // The amount is the figure's display form; the share is computed from the parts and printed as such.
             canvas.allow(r.shown, r.share);
@@ -199,8 +201,12 @@ export function waffle(o) {
             // The published total, as its figure shows it, so the reader sees what the hundred squares make.
             const lead = "Each square is one hundredth of the published total, ";
             canvas.allow(total.shown);
-            canvas.text(kx, ky + font.axis + 4, lead, { size: font.axis, fill: "text-muted", bg, group: "total-note" });
-            canvas.text(kx + textWidth(lead, font.axis), ky + font.axis + 4, total.shown, { size: font.axis, weight: 600, fill: "text", bg, tabular: true, role: "value", group: "total-note" });
+            const fits = textWidth(lead, font.axis) + textWidth(total.shown, font.axis, "sans", 600) <= kw;
+            canvas.text(kx, ky + font.axis + 4, fits ? lead : lead.trimEnd().replace(/,$/, ":"), { size: font.axis, fill: "text-muted", bg, group: "total-note" });
+            // Too wide for one line (the phone drawing, 0.8.0): the total takes the line below.
+            if (!fits)
+                ky += font.axis * 1.3;
+            canvas.text(fits ? kx + textWidth(lead, font.axis) : kx, ky + font.axis + 4, total.shown, { size: font.axis, weight: 600, fill: "text", bg, tabular: true, role: "value", group: "total-note" });
         }
         else
             canvas.text(kx, ky + font.axis + 4, "Each square is one hundredth of the total.", { size: font.axis, fill: "text-muted", bg });
@@ -210,7 +216,7 @@ export function waffle(o) {
         for (const r of runs) {
             canvas.add(square(kx, ky + 4, sw, r));
             canvas.obstacle(`the key square for ${r.label}`, { x: kx, y: ky + 4, w: sw, h: sw });
-            ky = canvas.para(kx + sw + 10, ky - font.label * 0.15, r.label, kw - sw - 10, { size: font.label, fill: "text", bg }) + 10;
+            ky = canvas.para(kx + sw + 10, ky - font.label * 0.15, r.label, kw - sw - 10, { size: font.label, fill: "text", bg, maxLines: labelLines(tpl) }) + 10;
         }
         canvas.text(kx, ky + font.axis + 4, "Each square is one per cent.", { size: font.axis, fill: "text-muted", bg });
         ky += font.axis + 8;
@@ -232,7 +238,7 @@ function hatchPaths(x, y, s) {
  * carries its fill as a presentation attribute, which any stylesheet rule overrides.
  */
 function waffleGrid(o) {
-    if (o.template && o.template !== "inline")
+    if (o.template && !isInline(o.template))
         throw new Error("a grid only waffle is the inline grid; cards and thumbs take the full waffle");
     if (o.figure && o.parts)
         throw new Error("Waffle takes either figure (one percentage) or parts (a split), not both");
@@ -328,3 +334,17 @@ function waffleGrid(o) {
     const svg = canvas.finish(`Waffle grid ${keys[0] ?? "empty"}`, alt, 'data-ek-grid=""');
     return { svg, table, alt, caption, width: W, height: W };
 }
+const pairedWaffle = paired("Waffle", drawWaffle);
+/**
+ * Waffle, drawn as the inline pair unless a card, a thumb or one drawing is asked for. The
+ * grid only waffle stays one drawing: it prints no text, so it has nothing to set for a
+ * phone, and a script that recolours it by class finds each square once.
+ */
+export const waffle = (o) => {
+    if (!o.grid)
+        return pairedWaffle(o);
+    if (o.drawing !== undefined && o.drawing !== "pair")
+        throw new Error("a grid only waffle is one drawing already; leave drawing out");
+    const out = drawWaffle(o);
+    return out.table ? { ...out, csv: tableCsv(out.table) } : out;
+};

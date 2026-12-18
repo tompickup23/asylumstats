@@ -66,7 +66,7 @@ describe("the finding agrees with the derived constant", () => {
     expect(home).toContain("UK_TAXPAYERS / 1_000_000");
     expect(home).toContain("PER_TAXPAYER_GBP.central");
     expect(home).not.toMatch(/34\.1(?:M| million)/);
-    const nav = readFileSync(join(process.cwd(), "src/components/SiteHeader.astro"), "utf8");
+    const nav = readFileSync(join(process.cwd(), "src/data/site-frame.json"), "utf8");
     expect(nav).not.toMatch(/£229|34\.1(?:M| million)/);
   });
 

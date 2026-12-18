@@ -106,7 +106,9 @@ describe.skipIf(!built)("SVG names in the built site", () => {
     // The one exception: the Estate Kit AreaMap (src/vendor/estate-kit) names its SVG as a
     // group, because every area in it is a link. role=img would make its children
     // presentational and hide those links from assistive technology.
-    const kitMap = (svg: { role: string | null; context: string }) => svg.role === "group" && svg.context.startsWith("figure.ek-figure");
+    // Since 0.8.0 the map is one of a pair of drawings inside div.ek-drawings.
+    const kitMap = (svg: { role: string | null; context: string }) =>
+      svg.role === "group" && (svg.context.startsWith("figure.ek-figure") || svg.context.startsWith("div.ek-drawings"));
     const missing = pages.flatMap(({ page, svgs }) =>
       svgs.filter((svg) => svg.named && !svg.hidden && svg.role !== "img" && !kitMap(svg)).map((svg) => `${page}: ${svg.context}`)
     );

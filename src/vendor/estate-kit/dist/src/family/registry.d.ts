@@ -71,8 +71,34 @@ export interface FamilyFooter {
  * and muted ink to WCAG AA on every one of these grounds.
  */
 export declare const FOOTERS: Record<FamilyHost, FamilyFooter>;
-/** The heading over the block. The publisher's own site lists its sites as what they are. */
+/**
+ * The heading over the block: "Sister sites", the word six of the sites already use, and on the
+ * publisher's own site "Public data sites" (Tom's decision 1 of 17 December 2026, pull request 45).
+ */
 export declare const TITLES: Record<"family" | "publisher", string>;
+/**
+ * The two groups of the family footer, in order, with their sites in order: the names and the
+ * order tompickup.co.uk publishes on its projects page (PROJECT_GROUPS, src/data/projects.ts,
+ * origin/main 25d79231), with "and" for "&". UK Council Tax, not on that page, sits beside UK
+ * Councils. Public money and democracy first (Tom's decision 3 of 17 December 2026, pull
+ * request 45). Every family site is in exactly one group; tests/family.test.ts holds it.
+ */
+export declare const FAMILY_GROUPS: readonly {
+    id: "money" | "places";
+    name: string;
+    sites: readonly FamilyKey[];
+}[];
+/**
+ * The one line each site is described by in the full footer: a run of words from the site's own
+ * published title, meta description or footer, in sentence case, at most six words, no figure,
+ * no coverage word, nothing ranked or loaded, no dash, no full stop (docs/family-footer/STANDARD.md
+ * section 6). `source` says where the words were read. If a site changes its words, the line
+ * follows at the next kit release.
+ */
+export declare const FAMILY_LINES: Record<FamilyKey, {
+    line: string;
+    source: string;
+}>;
 /** What a page is about, and the code it is joined on: a council by its GSS code, a 2024 Westminster constituency by its PCON24 code. */
 export type PageKind = "council" | "constituency";
 export declare const JOIN_KEY: Record<PageKind, "gss" | "pcon24">;
