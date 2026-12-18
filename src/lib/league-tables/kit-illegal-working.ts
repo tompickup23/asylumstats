@@ -20,6 +20,9 @@ import imageSets from "../../data/league-images.json";
 
 export const IW_SCOPES: ScopeDecl[] = [{ kind: "all" }, { kind: "group", key: "region" }, { kind: "near", n: 5 }];
 
+/** A source line closes with a full stop: the kit sets its "Source page" link straight after it. */
+export const endStop = (line: string | undefined) => (line && !/[.!?]$/.test(line.trim()) ? `${line.trim()}.` : line);
+
 const column = (table: LeagueTable, key: string) => {
   const c = table.columns.find((x) => x.key === key);
   if (!c) throw new Error(`kit-illegal-working: no ${key} column`);
@@ -69,12 +72,12 @@ export function iwLeague(table: LeagueTable = illegalWorkingPenaltiesByCouncil()
       {
         id: "ho", publisher: s.publisher, title: s.title, table: s.table, edition: s.asAt,
         ...(s.published ? { published: s.published } : {}), url: s.url, licence: "Open Government Licence v3.0",
-        ...(s.line ? { line: s.line } : {}),
+        ...(s.line ? { line: endStop(s.line) } : {}),
         short: `Home Office, named illegal working penalty lists to ${period.to}`
       },
       {
         id: "ons", publisher: b.publisher, title: b.title, table: b.table, edition: b.asAt, published: b.published, url: b.url, licence: b.licence,
-        line: table.columnSources?.[0]?.line, short: `ONS business sites, ${b.table}`
+        line: endStop(table.columnSources?.[0]?.line), short: `ONS business sites, ${b.table}`
       }
     ],
     limits: table.limits,

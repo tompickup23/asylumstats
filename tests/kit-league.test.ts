@@ -58,6 +58,10 @@ describe("illegal working league from the kit", () => {
     if (IW_IMAGE_SET === "light") for (const p of iwLeaguePages().pages) expect(p.og, p.path).toBeTruthy();
   });
 
+  it("ends every source line with a full stop, before the kit's Source page link", () => {
+    for (const src of data.sources) if (src.line) expect(src.line, src.id).toMatch(/[.!?]$/);
+  });
+
   it("keeps the copy rules in every word the kit prints from the data", () => {
     const words = JSON.stringify(data) + JSON.stringify(iwLeaguePages().pages.map((p) => [p.title, p.description]));
     expect(words).not.toMatch(/penalties issued/i);
