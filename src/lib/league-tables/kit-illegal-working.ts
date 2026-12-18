@@ -48,7 +48,10 @@ export function iwLeague(table: LeagueTable = illegalWorkingPenaltiesByCouncil()
     path: tablePath(table.slug),
     filters: [{ key: "region", label: "Region", all: "All regions and nations" }],
     columns: [
-      { key: "latest", label: latest.label, short: latest.short, sub: latest.sub, kind: "count", priority: 1, noun: "named illegal working penalties", period: window, counts: latest.counts, basis: latest.basis ?? { basis: "published" } },
+      { key: "latest", label: latest.label, short: latest.short, sub: latest.sub, kind: "count", priority: 1, noun: "named illegal working penalties", period: window, counts: latest.counts,
+        // Share images draw this one sentence in place of counts (kit 0.9.2), so no image drops the caveat.
+        cardCounts: `Penalties on the Home Office's named lists covering ${window}, placed by postcode; an employer named for two penalties counts twice.`,
+        basis: latest.basis ?? { basis: "published" } },
       {
         key: "rate", label: rate.label, short: rate.short, sub: rate.sub, kind: "rate", decimals: 1, priority: 2,
         noun: "named penalties per 10,000 business sites", period: window, counts: rate.counts,

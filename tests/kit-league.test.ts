@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { placings } from "../src/vendor/estate-kit/dist/src/league/index.js";
+import { leaguePages, placings } from "../src/vendor/estate-kit/dist/src/league/index.js";
 import { IW_IMAGES, IW_IMAGE_SET, IW_IMAGE_SETS, IW_SCOPES, iwLeague, iwLeaguePages } from "../src/lib/league-tables/kit-illegal-working";
 import { illegalWorkingPenaltiesByCouncil } from "../src/lib/league-tables/illegal-working";
 
@@ -58,8 +58,20 @@ describe("illegal working league from the kit", () => {
     if (IW_IMAGE_SET === "light") for (const p of iwLeaguePages().pages) expect(p.og, p.path).toBeTruthy();
   });
 
-  it("ends every source line with a full stop, before the kit's Source page link", () => {
+  it("ends every source line with a full stop: the kit 0.9.2 stops the source list, not its signature line", () => {
     for (const src of data.sources) if (src.line) expect(src.line, src.id).toMatch(/[.!?]$/);
+  });
+
+  it("keeps the counts twice caveat on every share image, with nothing left out, in either image set", () => {
+    for (const set of [IW_IMAGE_SETS.light, IW_IMAGE_SETS.full]) {
+      const pages = leaguePages(data, IW_SCOPES, { images: set, quiet: true });
+      expect(pages.flatMap((p) => p.warnings ?? [])).toEqual([]);
+      for (const { card } of pages.flatMap((p) => p.images)) {
+        expect(card.dropped ?? [], card.title).toEqual([]);
+        const drawn = [...card.svg.matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)].map((m) => m[1]).join(" ");
+        expect(drawn, `${card.template} ${card.format} ${card.title}`).toMatch(/counts\s+twice/);
+      }
+    }
   });
 
   it("keeps the copy rules in every word the kit prints from the data", () => {
