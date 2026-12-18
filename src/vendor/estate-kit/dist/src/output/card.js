@@ -99,7 +99,8 @@ export function card(chart, o, format = "og", extras = {}) {
     return { format, svg: out.svg, png: toPalettePng(out.svg, { xmp }), width: out.width, height: out.height, title: out.title, alt: out.alt, caption: out.caption, table: out.table, xmp };
 }
 /**
- * One chart as a PNG per theme, for ChartActions: the inline template in hex mode, on its
+ * One chart as a PNG per theme, for ChartActions: the desk drawing of the inline pair (640
+ * wide; pass drawing: "phone" for the 343 wide one) in hex mode, on its
  * own ground, the source line inside the drawing, palette quantised with the licence
  * metadata. Render these in the build pass and link to them; nothing is drawn in the
  * browser. Write each under chartPngNames(name) from the actions module.
@@ -109,7 +110,7 @@ export function chartPngs(chart, o, extras = {}) {
         throw new Error("chartPngs draws the inline chart; use card() for a card");
     const site = o.site ?? "ukdemographics";
     const one = (theme) => {
-        const out = chart({ ...o, sourcePlacement: "drawing", template: "inline", mode: { kind: "hex", theme, site } });
+        const out = chart({ ...o, sourcePlacement: "drawing", template: "inline", drawing: o.drawing === "phone" ? "phone" : "desk", mode: { kind: "hex", theme, site } });
         const xmp = cardXmp({ title: out.title ?? out.alt, caption: out.caption, site, licence: extras.licence, year: extras.year });
         return { png: toPalettePng(out.svg, { xmp }), svg: out.svg, width: out.width, height: out.height };
     };

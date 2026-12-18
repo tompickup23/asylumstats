@@ -12,11 +12,14 @@ export { positionStrip, percentile, stripStats, SCALE_LABELS, MIN_CLASS } from "
 export { hemicycle } from "./charts/hemicycle.js";
 export { locatorMap, rampFor, rampSite } from "./charts/locatorMap.js";
 export { statTile, statTileParts, scoreCard } from "./charts/statTile.js";
-export { fillSlots } from "./charts/frame.js";
-export { TEMPLATES, TEMPLATE_KEYS, CARD_KEYS } from "./output/templates.js";
+export { fillSlots, paired, tableCsv, isInline } from "./charts/frame.js";
+export { csvLinkHtml, csvDataUri, csvName, chartCsvFile, CSV_INLINE_LIMIT } from "./output/csv.js";
+export { TEMPLATES, TEMPLATE_KEYS, CARD_KEYS, DRAWING_KEYS } from "./output/templates.js";
 export { hasMark, markSvg } from "./output/marks.js";
 export { chartActionsHtml, chartPngNames } from "./output/actions.js";
 // The card package renders PNG through resvg, so it is its own entry: @tompickup23/estate-kit/card.
+// The estate's place contract (0.8.0): one storage key and the estate:place and estate:view events (docs/PLACE.md).
+export { PLACE_KEY, PLACE_EVENT, VIEW_EVENT, recallPlace, rememberPlace } from "./components/place.js";
 export { assertGates, gateErrors, DASHES } from "./qa/gates.js";
 export { contrast, seenDistance, VISIONS } from "./qa/colour.js";
 export { linkedSource, shortSourceText, shortSourceHtml, sourceEntryHtml, sourceLinesHtml } from "./figures/sources.js";
@@ -31,5 +34,7 @@ export { defineMapIndicators, mapClass, colourFor } from "./charts/mapIndicators
 export { thumb } from "./charts/thumbs.js";
 export { paintCss, paintTokens, PAINT_PROPS } from "./output/paint.js";
 export { classPaint, paintClass, mergeClasses } from "./charts/canvas.js";
-export { familyFooterHtml, familySites, familyMark, publisherLine, publisherJsonLd, familyHostCss } from "./family/family.js";
-export { FAMILY, FAMILY_KEYS, PUBLISHER } from "./family/registry.js";
+// The family footer and the sister links are not exported here. They name the publisher, so
+// they are opt in vendor parts (--parts family, --parts links) and a site that does not ask
+// for them must still load this index. Import them from @tompickup23/estate-kit/family and
+// @tompickup23/estate-kit/links, which carry the same names.

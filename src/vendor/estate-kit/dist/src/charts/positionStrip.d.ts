@@ -33,4 +33,5 @@ export interface StripStats {
 }
 /** The five numbers of a class, from its published values. */
 export declare function stripStats(values: number[]): StripStats;
-export declare function positionStrip(o: PositionStripOptions): ChartOutput;
+/** PositionStrip, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export declare const positionStrip: (o: PositionStripOptions) => ChartOutput;

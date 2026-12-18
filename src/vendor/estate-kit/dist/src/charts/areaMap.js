@@ -5,7 +5,7 @@ import { geoMercator, geoPath } from "d3-geo";
 import { tokens } from "../../generated/tokens.js";
 import { DASHES } from "../qa/gates.js";
 import { captionFor, currentFigures, defineFigures, formatValue } from "../figures/figures.js";
-import { frame } from "./frame.js";
+import { frame, paired, isInline, shareOf, shareTransform } from "./frame.js";
 import { esc, n2, textWidth } from "./canvas.js";
 import { pole, rewind } from "./grammar/geo.js";
 import { placePlates } from "./grammar/plates.js";
@@ -20,8 +20,8 @@ function href(value) {
         throw new Error("every area needs a safe link: a site path, fragment or HTTP URL");
     return esc(value);
 }
-export function areaMap(o) {
-    if (o.template && o.template !== "inline")
+function drawAreaMap(o) {
+    if (o.template && !isInline(o.template))
         throw new Error("AreaMap draws the inline template only");
     for (const key of ["title", "description", "boundaryCredit", "notDrawn"])
         if (!o[key]?.trim())
@@ -68,6 +68,13 @@ export function areaMap(o) {
     // Fit all supplied geometry, never crop to a focus area or silently omit an island.
     const projection = geoMercator().fitExtent([[panel.x + 12, panel.y + 12], [panel.x + panel.w - 12, panel.y + panel.h - 12]], { type: "FeatureCollection", features: areas });
     const path = geoPath(projection);
+    // Geometry once (0.9.1): in the pair the desk drawing defines each area's path in its defs
+    // and records its projection; the phone drawing places the same paths through one transform.
+    const share = shareOf(o);
+    if (share?.role === "define")
+        share.projection = { scale: projection.scale(), translate: projection.translate() };
+    const placed = share?.role === "use" ? shareTransform(share.from, projection) : undefined;
+    const geoId = (i) => `${o.id}-geo-${i}`;
     const labels = ind.kind === "categorical" ? ind.categories.map(c => c.label) : Array.from({ length: ind.breaks.length + 1 }, (_, i) => {
         const show = (v) => {
             const [mantissa, exponent = "0"] = String(v).split("e");
@@ -95,46 +102,62 @@ export function areaMap(o) {
     });
     canvas.allow(...rows.map(r => r.shown));
     const fixed = ind.kind === "fixed";
-    const patternId = (i) => `${o.id}-pattern-${i}`;
+    const patternId = (i) => `${o.id}-${tpl.key}-pattern-${i}`;
     // Fixed classes are ordered: the sequential ramp on the estate ground, as LocatorMap and the
     // UK Demographics maps draw them, where lightness carries the order without a hatch, and an
     // unknown is the ramp's striped no figure fill. Categorical classes are unordered: the four
     // gated series, each with its own pattern so no class rests on colour alone.
     const ramp = fixed ? rampFor(labels.length, accentSite) : [];
-    const fillFor = (cls) => cls === null ? `url(#${patternId(7)})` : fixed ? ramp[cls] : `url(#${patternId(cls)})`;
+    const fillFor = (cls, geo = "") => cls === null ? `url(#${patternId(7)}${geo})` : fixed ? ramp[cls] : `url(#${patternId(cls)}${geo})`;
+    // Patterns paint in the user space of the shape that uses them, so the phone's placed shapes,
+    // drawn at the desk's scale and shrunk by the transform, take their own copy scaled back up:
+    // the hatch is the same size as in the key.
+    const variants = [["", ""], ...(placed ? [["-geo", `scale(${n2(1 / placed.k)}) `]] : [])];
     const ground = fixed ? R.ground : bg;
     canvas.add("<defs>");
     if (fixed) {
         canvas.mark("map plates", R.ink, [R.ground]);
-        canvas.add(`<pattern id="${patternId(7)}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${R.na}"/><rect width="2.5" height="8" fill="${R.naStripe}"/></pattern>`);
+        for (const [suffix, scale] of variants)
+            canvas.add(`<pattern id="${patternId(7)}${suffix}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="${scale}rotate(45)"><rect width="8" height="8" fill="${R.na}"/><rect width="2.5" height="8" fill="${R.naStripe}"/></pattern>`);
     }
     else {
         const colourTokens = [...new Set(labels.map((_, i) => `series-${i % 4 + 1}`))];
         canvas.series("map classes", colourTokens);
         for (const c of [...colourTokens, "text-muted"])
             canvas.mark(`map fill and pattern ${c}`, c, [bg]);
-        for (const i of [...labels.map((_, i) => i), 7]) {
-            const fill = i === 7 ? "text-muted" : `series-${i % 4 + 1}`;
-            canvas.add(`<pattern id="${patternId(i)}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" ${canvas.paint({ fill })}/>`);
-            if (i === 4)
-                canvas.add(`<circle cx="4" cy="4" r="1.5" ${canvas.paint({ fill: bg })}/>`);
-            else if (i === 5)
-                canvas.add(`<circle cx="4" cy="4" r="2.5" fill="none" ${canvas.paint({ stroke: bg })} stroke-width="1.2"/>`);
-            else
-                canvas.add(`<path d="${strokes[i]}" ${canvas.paint({ stroke: bg })} stroke-width="1.3" fill="none"/>`);
-            canvas.add("</pattern>");
-        }
+        for (const [suffix, scale] of variants)
+            for (const i of [...labels.map((_, i) => i), 7]) {
+                const fill = i === 7 ? "text-muted" : `series-${i % 4 + 1}`;
+                canvas.add(`<pattern id="${patternId(i)}${suffix}" width="8" height="8" patternUnits="userSpaceOnUse"${scale ? ` patternTransform="${scale.trim()}"` : ""}><rect width="8" height="8" ${canvas.paint({ fill })}/>`);
+                if (i === 4)
+                    canvas.add(`<circle cx="4" cy="4" r="1.5" ${canvas.paint({ fill: bg })}/>`);
+                else if (i === 5)
+                    canvas.add(`<circle cx="4" cy="4" r="2.5" fill="none" ${canvas.paint({ stroke: bg })} stroke-width="1.2"/>`);
+                else
+                    canvas.add(`<path d="${strokes[i]}" ${canvas.paint({ stroke: bg })} stroke-width="1.3" fill="none"/>`);
+                canvas.add("</pattern>");
+            }
     }
+    // The shared shapes carry no paint: each drawing paints its own <use>. A non scaling stroke
+    // keeps the boundary line the same width in the phone drawing as in the desk drawing.
+    if (share?.role === "define")
+        rows.forEach((r, i) => canvas.add(`<path id="${geoId(i)}" d="${r.d}" vector-effect="non-scaling-stroke"/>`));
     canvas.add("</defs>");
     canvas.add(`<title>${esc(fr.title)}</title><desc>${esc(o.description)} Not drawn: ${esc(o.notDrawn)}</desc>`);
     if (fixed)
         canvas.rect(panel.x, panel.y, panel.w, panel.h, R.ground, `rx="${tokens.radius["radius-sm"].replace("px", "")}"`);
     const stroke = fixed ? `stroke="${R.ground}"` : canvas.paint({ stroke: bg });
-    for (const r of rows) {
+    if (placed)
+        canvas.add(`<g ${placed.attr}>`);
+    for (const [i, r] of rows.entries()) {
         // In categorical mode the shown value is the class label, so it is not repeated.
         const name = `${r.a.properties.name}: ${r.shown}${r.cls === null || !fixed ? "" : `; ${labels[r.cls]}`}`;
-        canvas.add(`<a href="${r.link}" role="link" aria-label="${esc(name)}" class="ek-area-link"><path d="${r.d}" fill="${fillFor(r.cls)}" ${stroke} stroke-width="1.5" stroke-linejoin="round" data-ek-area="${esc(r.code)}" data-ek-class="${r.cls ?? "unknown"}"><title>${esc(name)}</title></path></a>`);
+        const shape = share ? `use href="#${geoId(i)}" fill="${fillFor(r.cls, placed ? "-geo" : "")}"` : `path d="${r.d}" fill="${fillFor(r.cls)}"`;
+        const tag = share ? "use" : "path";
+        canvas.add(`<a href="${r.link}" role="link" aria-label="${esc(name)}" class="ek-area-link"><${shape} ${stroke} stroke-width="1.5" stroke-linejoin="round" data-ek-area="${esc(r.code)}" data-ek-class="${r.cls ?? "unknown"}"><title>${esc(name)}</title></${tag}></a>`);
     }
+    if (placed)
+        canvas.add("</g>");
     // Grounded plates deliberately overlay geography, as in LocatorMap. Only key swatches
     // are obstacles: treating area bounding boxes as obstacles would forbid every plate.
     const candidates = rows.map(r => {
@@ -178,3 +201,8 @@ export function areaMap(o) {
     const table = tableTwin({ caption: fr.title, head: ["Area", ind.label, ...(ind.kind === "fixed" ? ["Class"] : [])], rows: rows.map(r => [r.a.properties.name, r.shown, ...(ind.kind === "fixed" ? [r.cls === null ? "Unknown" : labels[r.cls]] : [])]), rowLinks: rows.map(r => o.links[r.code]), source: caption, numeric: false });
     return { ...fr.sourceOutput, svg, table, alt, caption, title: fr.title, width: canvas.W, height: canvas.H };
 }
+/** AreaMap, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+// Plates are placed where they fit, so the phone drawing may set fewer of them; every value
+// is still in both drawings, in each area link's name, and in the table.
+// The pair writes each area's shape once (0.9.1): the desk drawing defines it, both place it.
+export const areaMap = paired("AreaMap", drawAreaMap, { plates: true, share: true });

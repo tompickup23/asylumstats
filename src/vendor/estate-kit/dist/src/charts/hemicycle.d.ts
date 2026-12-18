@@ -13,4 +13,5 @@ export interface HemicycleOptions extends ChartOptions {
     /** What to call seats nobody holds. */
     emptyLabel?: string;
 }
-export declare function hemicycle(o: HemicycleOptions): ChartOutput;
+/** Hemicycle, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export declare const hemicycle: (o: HemicycleOptions) => ChartOutput;

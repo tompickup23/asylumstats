@@ -2,8 +2,8 @@
  * The string export (K5 of the Council Intel kit upgrade plan, 11 November 2026): chart
  * requests in, strings out, for a caller that cannot import the kit's components, such as
  * the Council Intel pack generator, which is Python. Each request names a chart, carries
- * its figure records, its options, its site and its ground; each result is the inline SVG
- * string, the table twin and the alt text, with the caption and the size.
+ * its figure records, its options, its site and its ground; each result is one SVG string,
+ * the desk drawing of the inline pair (640 wide, since 0.8.0), never the pair, the table twin and the alt text, with the caption and the size.
  *
  * Nothing is relaxed for the export. Every request is drawn by the chart itself, so it
  * passes every gate the chart runs (contrast, marks, colour vision, dashes, the manifest,
@@ -32,7 +32,7 @@ import { datedTimeline } from "../charts/datedTimeline.js";
 /** The charts a request may name, by the name each is exported under. */
 export const EXPORT_CHARTS = { zeroBar, line, waffle, statTile, scoreCard, billAnatomy, positionStrip, hemicycle, locatorMap, rankedBars, areaMap, datedTimeline };
 /** Options a request sets on its own fields, not inside options. */
-const RESERVED = ["set", "site", "ground", "mode", "template"];
+const RESERVED = ["set", "site", "ground", "mode", "template", "drawing"];
 /** Thrown with every failing request. The message names each request and each reason. */
 export class ExportError extends Error {
     failures;
@@ -75,7 +75,7 @@ function requestErrors(r) {
         errs.push("paint \"class\" is for css mode: leave theme out, since a hex render writes plain colours with no style attribute");
     for (const k of RESERVED)
         if (r.options && k in r.options)
-            errs.push(`options.${k} is not allowed: ${k === "template" ? "the export draws inline only" : `set it as the request's own field`}`);
+            errs.push(`options.${k} is not allowed: ${k === "template" ? "the export draws inline only" : k === "drawing" ? "the export draws the desk drawing only (640 wide)" : `set it as the request's own field`}`);
     return errs;
 }
 /** Draws one request. Throws with every reason it fails. */
@@ -86,7 +86,7 @@ export function renderRequest(r, shared = {}) {
     const set = defineFigures({ ...shared, ...(r.figures ?? {}) });
     const site = r.site, ground = (r.ground ?? "paper");
     const mode = r.theme ? { kind: "hex", theme: r.theme, site, ground } : r.paint === "class" ? { kind: "css", ground, paint: "class" } : { kind: "css", ground };
-    const out = EXPORT_CHARTS[r.chart]({ ...(r.options ?? {}), set, site, ground, mode, template: "inline" });
+    const out = EXPORT_CHARTS[r.chart]({ ...(r.options ?? {}), set, site, ground, mode, template: "inline", drawing: "desk" });
     const after = stringErrors(out, r.paint === "class");
     if (after.length)
         throw new Error(after.join("\n"));

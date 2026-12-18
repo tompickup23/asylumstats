@@ -37,5 +37,6 @@ export type AreaMapOptions = AreaMapBase & ({
     fixture?: boolean;
     values?: never;
 });
-export declare function areaMap(o: AreaMapOptions): ChartOutput;
+/** AreaMap, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export declare const areaMap: (o: AreaMapOptions) => ChartOutput;
 export {};

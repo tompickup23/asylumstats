@@ -31,7 +31,7 @@
 import { captionFor, sourceProblems, sourceText } from "../figures/figures.js";
 import { esc, n2, textWidth, wrap } from "./canvas.js";
 import { overlaps } from "./grammar/index.js";
-import { frame } from "./frame.js";
+import { frame, paired, isInline } from "./frame.js";
 import { tableTwin } from "./table.js";
 /** The words the key and the table twin use for each tense. */
 export const TENSE_WORDS = { past: "Past", today: "Today", ahead: "Ahead" };
@@ -86,8 +86,8 @@ export function timelineProblems(o) {
     });
     return errs;
 }
-export function datedTimeline(o) {
-    if (o.template && o.template !== "inline")
+function drawDatedTimeline(o) {
+    if (o.template && !isInline(o.template))
         throw new Error("DatedTimeline draws the inline template only");
     const errs = timelineProblems(o);
     if (errs.length)
@@ -176,8 +176,9 @@ export function datedTimeline(o) {
         const width = Math.min(room[side], cap);
         const parts = labels.map((l) => wrap(l, width, L));
         parts.forEach((p, k) => {
+            // Words wider than the space are broken by wrap() (0.9.1), so only the date can refuse.
             if (Math.max(dateW, ...p.map((l) => textWidth(l, L))) > room[side])
-                throw new Error(`DatedTimeline: "${labels[k]}" on ${shown} has a word too long for the space beside its mark`);
+                throw new Error(`DatedTimeline: "${labels[k]}" on ${shown} has no room for its date beside its mark`);
         });
         const w = Math.max(dateW, ...parts.flat().map((l) => textWidth(l, L)));
         const left = side === "right" ? x - r : x - r - gap - w;
@@ -266,3 +267,5 @@ export function datedTimeline(o) {
         canvas.obstacle(what, { x: x - r - 1.5, y: y - r - 1.5, w: (r + 1.5) * 2, h: (r + 1.5) * 2 });
     }
 }
+/** DatedTimeline, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export const datedTimeline = paired("DatedTimeline", drawDatedTimeline);

@@ -14,14 +14,14 @@
  * identity (clawd .claude/rules/dataviz.md: more than about five series, one accent plus
  * grey). A 2 unit surface gap separates the segments.
  */
-import { esc, n2, textWidth } from "./canvas.js";
-import { frame } from "./frame.js";
+import { esc, n2, textWidth, wrapLabel, labelLines } from "./canvas.js";
+import { frame, paired } from "./frame.js";
 import { tableTwin } from "./table.js";
 import { currentFigures, formatValue } from "../figures/figures.js";
 import { pence, reconcile } from "./money.js";
 import { checkNames } from "../qa/names.js";
 const SERIES = ["series-1", "series-2", "series-3", "series-4"];
-export function billAnatomy(o) {
+function drawBillAnatomy(o) {
     const set = currentFigures(o.set);
     const parts = o.parts.map((k) => set.value(k));
     const total = set.value(o.total);
@@ -75,20 +75,28 @@ export function billAnatomy(o) {
     const rowH = font.label * 1.6;
     const shareW = textWidth("100.0%", font.label, "sans", 600) + 8;
     const sw = font.label * 0.75;
+    // A name too long for its row wraps under itself (the phone drawing, 0.8.0); the amount
+    // and share stay on the first line, so the two number columns keep their edges.
+    const valueW = Math.max(...[...shown, set.show(o.total)].map((v) => textWidth(v, font.label, "sans", 600)));
+    const nameW = P.w - sw - 10 - shareW - valueW - 12;
+    const lineH = font.label * 1.25;
     let y = P.y + barH + 18;
     parts.forEach((_, i) => {
+        // Three lines at most, then cut with an ellipsis (0.9.1); the table keeps every word.
+        const lines = wrapLabel(names[i], nameW, font.label, "sans", 400, labelLines(tpl));
         canvas.add(`<rect x="${n2(P.x)}" y="${n2(y + (rowH - sw) / 2)}" width="${n2(sw)}" height="${n2(sw)}" rx="2" ${canvas.paint({ fill: colours[i] })}/>`);
         canvas.obstacle(`the key swatch for ${names[i]}`, { x: P.x, y: y + (rowH - sw) / 2, w: sw, h: sw });
-        canvas.text(P.x + sw + 10, y + rowH / 2, names[i], { size: font.label, fill: "text", bg, baseline: "middle" });
+        lines.forEach((l, j) => canvas.text(P.x + sw + 10, y + rowH / 2 + j * lineH, l, { size: font.label, fill: "text", bg, baseline: "middle", group: `bill-name-${i}` }));
         canvas.text(P.x + P.w - shareW, y + rowH / 2, shown[i], { size: font.label, weight: 600, fill: "text", bg, baseline: "middle", anchor: "end", tabular: true, role: "value" });
         canvas.text(P.x + P.w, y + rowH / 2, share[i], { size: font.label, fill: "text-muted", bg, baseline: "middle", anchor: "end", tabular: true, role: "value" });
-        y += rowH;
+        y += rowH + (lines.length - 1) * lineH;
     });
     canvas.line(P.x, y + 4, P.x + P.w, y + 4, "border-strong", 1);
     y += 8;
-    canvas.text(P.x + sw + 10, y + rowH / 2, total.name ?? total.label, { size: font.label, weight: 600, fill: "text", bg, baseline: "middle" });
+    const totalLines = wrapLabel(total.name ?? total.label, nameW, font.label, "sans", 600, labelLines(tpl));
+    totalLines.forEach((l, j) => canvas.text(P.x + sw + 10, y + rowH / 2 + j * lineH, l, { size: font.label, weight: 600, fill: "text", bg, baseline: "middle", group: "bill-total" }));
     canvas.text(P.x + P.w - shareW, y + rowH / 2, set.show(o.total), { size: font.label, weight: 600, fill: "text", bg, baseline: "middle", anchor: "end", tabular: true, role: "value" });
-    y += rowH;
+    y += rowH + (totalLines.length - 1) * lineH;
     fr.close(y);
     const alt = o.alt ?? `A bar from zero splitting ${(total.name ?? total.label).toLowerCase()}, ${set.show(o.total)}, into ${parts.length} parts: ${names.map((n, i) => `${n} ${shown[i]} (${share[i]})`).join(", ")}.${fr.title ? " " + fr.title : ""}`;
     const svg = canvas.finish(`BillAnatomy ${o.total} ${tpl.key}`, alt);
@@ -100,3 +108,5 @@ export function billAnatomy(o) {
     });
     return { ...fr.sourceOutput, svg, table, alt, caption, title: fr.title, width: canvas.W, height: canvas.H };
 }
+/** BillAnatomy, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export const billAnatomy = paired("BillAnatomy", drawBillAnatomy);

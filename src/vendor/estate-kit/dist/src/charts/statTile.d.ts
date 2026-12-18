@@ -21,7 +21,6 @@ export interface StatTileParts {
 }
 /** The checked strings of a tile. Throws if a money figure has no perspective and no stated reason. */
 export declare function statTileParts(o: StatTileOptions, set?: FigureSet, hasSlot?: boolean): StatTileParts;
-export declare function statTile(o: StatTileOptions): ChartOutput;
 /**
  * ScoreCard: the score card variant of the stat tile, for the UK Council Tax budget game's
  * summary and its share image. A label, the total in the display face with what it is out
@@ -44,4 +43,7 @@ export interface ScoreCardOptions extends ChartOptions {
     /** The top of every round's scale. Defaults to 100. */
     max?: number;
 }
-export declare function scoreCard(o: ScoreCardOptions): ChartOutput;
+/** StatTile, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export declare const statTile: (o: StatTileOptions) => ChartOutput;
+/** ScoreCard, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export declare const scoreCard: (o: ScoreCardOptions) => ChartOutput;
