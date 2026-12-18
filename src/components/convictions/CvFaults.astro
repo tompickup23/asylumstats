@@ -6,7 +6,9 @@
  */
 import "../../styles/convictions.css";
 import ZeroBar from "../../vendor/estate-kit/src/components/ZeroBar.astro";
-import { ICO, MISPLACED_ROW, fig, kitFigures, show } from "../../lib/convictions-figures";
+import { BOTH_BASES, ICO, MISPLACED_ROW, faultFigure, fig, kitFigures, range, show } from "../../lib/convictions-figures";
+
+["bench.all7.2020-2025", "benchAll.all7.2020-2025"].forEach(faultFigure);
 
 const set = kitFigures();
 const years = set.series("series.violence.pnc").points.map((p) => p.label);
@@ -20,6 +22,12 @@ const yearsAsked = thirdParty.find((f) => f.item === "years requested")?.text;
     From 2023 the police computer count of conviction occasions for violence against the person falls while the courts count of
     defendants convicted of the same group rises. Neither source explains it. Until the Ministry does, the police computer violence figures
     for 2023 to 2025 cannot be used for a trend, and nor can any total that includes them. Sexual offences show no such break.
+  </p>
+  <p>
+    The total for all seven published groups carries this break. Its ratio to the age and sex benchmark, 2020 to 2025, is
+    {" "}{range("bench.all7.2020-2025")} on the main model and {range("benchAll.all7.2020-2025")} across every sensitivity, on the {BOTH_BASES},
+    and it includes the police computer violence count for 2023 to 2025. That is why every other benchmark and trend in this section leads
+    with the six groups without violence.
   </p>
   <div class="cv-pair">
     <div data-fact>
@@ -75,14 +83,13 @@ const yearsAsked = thirdParty.find((f) => f.item === "years requested")?.text;
     10 or more, so a suppressed cell cannot simply be read as 1 to 9.
   </p>
 
-  <h3 id="cv-fault-threshold">4. Ordered against published</h3>
+  <h3 id="cv-fault-threshold">4. The Commissioner's decision and the release</h3>
   <p>
-    The Information Commissioner's decision notice {ICO.reference} ({ICO.date}) found that the personal information exemption the Ministry
-    of Justice relied on applies to counts below {show("ico.threshold")} but not to counts of {show("ico.threshold")} or more, and that the
-    Ministry had not shown the cost limit was engaged. The release suppresses every count below
-    {" "}{show("release.threshold")}. The Commissioner's page lists the case as under appeal at the Information Tribunal, reference
-    {" "}{ICO.tribunal}. The release and its information sheet do not mention the request, the notice or the appeal, and whether the appeal
-    was withdrawn or decided is not established.
+    The Information Commissioner's decision of {ICO.date} ({ICO.reference}) found that section 40(2), the personal information exemption,
+    applied only to numbers below {show("ico.threshold")}, and that the Ministry of Justice had not shown the cost limit was engaged. The
+    Commissioner's page lists that decision as under appeal ({ICO.tribunal}); whether the appeal is still live is not established. The
+    release suppresses every count below {show("release.threshold")}. The release and its information sheet do not mention the request, the
+    decision or the appeal.
     {yearsAsked && <> A copy of the notice published by a third party, not checked against the Commissioner's own document, gives the years requested as {yearsAsked}; the release covers 2020 to 2025.</>}
   </p>
 

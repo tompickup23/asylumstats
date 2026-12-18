@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import * as XLSX from "xlsx";
 import { convictionsMart } from "../src/lib/convictions-data";
-import { allFigures, fig, fmt, headline, kitFigures, nationalityRecords } from "../src/lib/convictions-figures";
+import { allFigures, faultFigure, fig, fmt, headline, kitFigures, nationalityRecords, ratioRange, ratioText } from "../src/lib/convictions-figures";
 import { CONVICTIONS_FINDINGS, CONVICTIONS_SOURCE_FILES } from "../src/lib/convictions-section";
 import { getExplainers } from "../src/lib/explainers";
 
@@ -134,9 +134,40 @@ describe("convictions figure record", () => {
   });
 
   it("keeps police computer violence after 2022 to the faults block", () => {
-    const late = allFigures().filter((f) => f.violenceAfter2022 && !/^(fault\.|share\.all7|count\.all7)/.test(f.key));
+    const late = allFigures().filter((f) => f.violenceAfter2022 && !/^(fault\.|share\.all7\.2025$|count\.all7\.2025\.)/.test(f.key));
     for (const f of late) expect(() => headline(f.key), f.key).toThrow();
     expect(allFigures().some((f) => f.key.startsWith("trend.violence"))).toBe(false);
+  });
+
+  it("lets the all-seven total lead only as the published 2025 share and counts", () => {
+    // Ruling of 18 December 2026: every all-seven benchmark, expected share, pooled share and trend
+    // carries the violence break and may appear only in the faults block.
+    for (const key of ["bench.all7.2020-2025", "benchAll.all7.2020-2025", "expected.all7.2020-2025.birth", "share.all7.2023-2025", "share.all7.2020-2025", "count.all7.2023-2025.foreign"]) {
+      expect(() => headline(key), key).toThrow(/violence break/);
+    }
+    expect(() => headline("share.all7.2025")).not.toThrow();
+    expect(() => headline("count.all7.2025.foreign")).not.toThrow();
+    expect(() => faultFigure("bench.all7.2020-2025")).not.toThrow();
+    expect(() => faultFigure("bench.six.2020-2025")).toThrow();
+    expect(allFigures().some((f) => f.key.startsWith("trend.all7"))).toBe(false);
+  });
+
+  it("never rounds a ratio bound onto or across 1", () => {
+    expect(ratioText(1.0046, 2)).toBe("1.005");
+    expect(ratioText(0.9996, 2)).toBe("0.9996");
+    expect(ratioText(0.9924, 2)).toBe("0.99");
+    expect(ratioText(1, 2)).toBe("1.00");
+    const crosses = (v: number, t: string) => v !== 1 && (Number(t) === 1 || Number(t) > 1 !== v > 1);
+    const bad: string[] = [];
+    for (const f of allFigures().filter((x) => x.unit === "ratio")) {
+      for (const v of [f.value, f.low, f.high]) if (v !== undefined && crosses(v, fmt(v, f.unit, f.dp))) bad.push(`${f.key}: ${v}`);
+    }
+    for (const n of nationalityRecords()) {
+      const [lo, hi] = ratioRange(n.range.min, n.range.max).split(" to ");
+      if (n.range.min < 10 && crosses(n.range.min, lo)) bad.push(`${n.nationality} ${n.offenceKey} low`);
+      if (n.range.max < 10 && crosses(n.range.max, hi)) bad.push(`${n.nationality} ${n.offenceKey} high`);
+    }
+    expect(bad).toEqual([]);
   });
 
   it("writes a fall as 'minus', never with a dash", () => {
@@ -257,7 +288,7 @@ describe("convictions copy rules", () => {
     }
     // Structural numbers: years, offence codes and table names, the threshold of 50 occasions, the ratio of 1,
     // the age floor of 10, and identifiers of the decision notice and the tribunal appeal.
-    const structural = /\b(?:19|20)\d\d\b|\b20A\.2\b|\b19C\b|\b[1-6][A-G]\b|IC-[\w-]+|FT\/EA\/\d+\/\d+|\baged (?:10|16)\b|\b16 or over\b|\b10 and over\b|\bat least 50\b|\b(?:to|above|below|from|equal|straddles) 1\b(?![.,]\d)|\b22 June\b|\b18 December\b|\b29 June\b|\b30 April\b|\bCensus 2021\b/g;
+    const structural = /\bsection 40\(2\)|\b(?:19|20)\d\d\b|\b20A\.2\b|\b19C\b|\b[1-6][A-G]\b|IC-[\w-]+|FT\/EA\/\d+\/\d+|\baged (?:10|16)\b|\b16 or over\b|\b10 and over\b|\bat least 50\b|\b(?:to|above|below|from|equal|straddles) 1\b(?![.,]\d)|\b22 June\b|\b18 December\b|\b29 June\b|\b30 April\b|\bCensus 2021\b/g;
     const missing: string[] = [];
     for (const f of CONVICTIONS_FINDINGS) {
       const raw = read(`src/content/findings/${f.slug}.md`);
@@ -293,5 +324,114 @@ describe("convictions copy rules", () => {
       problems.push(...copyProblems(rel, text));
     }
     expect(problems).toEqual([]);
+  });
+});
+
+/* ------------------------------------------------------------------------------------------ */
+/* Rulings of 18 December 2026 (fact check of the first draft)                                  */
+/* ------------------------------------------------------------------------------------------ */
+
+const CAVEAT = /not tested against people not usually resident/i;
+const SINGLE_CODE_ABOVE = (s: string) => /20A\.2|sexual assault on a female|sexual assault code/i.test(s) && /\babove\b/i.test(s) && !/\bnot above\b/i.test(s);
+
+/** Sentences naming sexual assault on a female as above, with no caveat in that sentence or the next. */
+function caveatProblems(name: string, list: string[]): string[] {
+  const out: string[] = [];
+  list.forEach((s, i) => {
+    if (SINGLE_CODE_ABOVE(s) && !CAVEAT.test(s) && !CAVEAT.test(list[i + 1] ?? "")) out.push(`${name}: ${s.slice(0, 160)}`);
+  });
+  return out;
+}
+
+const sectionText = (file: string) =>
+  read(file)
+    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ")
+    .replace(/\/\*[\s\S]*?\*\//g, " ")
+    .replace(file.endsWith(".astro") ? /^---[\s\S]*?\n---\n/ : /(?!)/, "")
+    .replace(/<[^>]+>/g, " ");
+
+describe("convictions rulings", () => {
+  it("caveat guard can fire", () => {
+    expect(caveatProblems("planted", ["Sexual assault on a female was above the benchmark.", "It is one code."]).length).toBe(1);
+    expect(caveatProblems("planted", ["Sexual assault on a female was above the benchmark.", "Not tested against people not usually resident."])).toEqual([]);
+  });
+
+  it("says 'not tested against people not usually resident' wherever sexual assault on a female is above", () => {
+    const problems: string[] = [];
+    for (const file of CONVICTIONS_SOURCE_FILES.filter((f) => !f.endsWith(".ts"))) problems.push(...caveatProblems(file, sentences(sectionText(file))));
+    for (const e of getExplainers().filter((x) => x.topic === "crime")) {
+      const parts = [e.seoDescription, e.answer, ...e.basis, ...e.questions.map((x) => x.answer), ...(e.keyFigures ?? []).map((k) => `${k.label}: ${k.value}; ${k.note ?? ""}.`)];
+      for (const part of parts) problems.push(...caveatProblems(e.slug, sentences(part)));
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it("gives no all-seven benchmark, expected share, pooled share or trend outside the faults block", () => {
+    const allSeven = /\b(?:bench|benchAll|expected|trend)\.all7\b|share\.all7\.20(?:20|23)-/;
+    const files = [...CONVICTIONS_SOURCE_FILES, "scripts/build/convictions-cards.mjs"].filter((f) => !FAULT_FILES.has(f));
+    const found = files.filter((f) => allSeven.test(read(f)));
+    expect(found).toEqual([]);
+    expect(read("src/components/convictions/CvFaults.astro")).toMatch(/bench\.all7\.2020-2025/);
+  });
+
+  it("words the published seven-group share as the seven published offence groups", () => {
+    expect(fig("share.all7.2025").label).toMatch(/seven published offence groups/);
+    expect(fig("share.all7.2025").source.table).toBe("Table 6A");
+    for (const e of getExplainers().filter((x) => x.topic === "crime")) {
+      for (const s of sentences([e.seoDescription, e.answer].join("\n\n"))) {
+        if (s.includes(fmt(fig("share.all7.2025").value!, "percent", 1))) expect(s, e.slug).toMatch(/seven published offence groups/);
+      }
+    }
+  });
+
+  it("has no sort control on the full table: alphabetical only", () => {
+    const page = read("src/pages/tables/convictions-by-nationality.astro");
+    const table = read("src/components/convictions/CvNationalityTable.astro");
+    for (const text of [page, table]) {
+      expect(text).not.toMatch(/data-cv-order|data-cv-sortable|data-occ=|<button|\.sort\(/);
+    }
+  });
+
+  it("keeps single codes (20A.2, 19C) out of the hub grid", () => {
+    expect(read("src/components/convictions/CvGrid.astro")).toMatch(/GRID_OFFENCES = NATIONALITY_OFFENCES\.filter\(\(k\) => k !== "20A\.2" && k !== "19C"\)/);
+  });
+
+  it("does not call the Commissioner's finding an order, or a limit on what could be withheld", () => {
+    const bad = /\bordered\b|only counts below \d+ could be withheld|could be withheld/i;
+    const problems: string[] = [];
+    for (const file of [...CONVICTIONS_SOURCE_FILES, "scripts/build/convictions-cards.mjs"]) {
+      for (const s of sentences(sectionText(file))) if (bad.test(s) && /Commissioner|withheld/i.test(s)) problems.push(`${file}: ${s.slice(0, 140)}`);
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it.skipIf(!existsSync(join(DIST, "convictions-by-nationality/index.html")))("renders the rulings in the built pages", () => {
+    const hub = readFileSync(join(DIST, "convictions-by-nationality/index.html"), "utf8");
+    const grid = /<div class="article-table-scroll cv-table cv-grid"[\s\S]*?<\/table>/.exec(hub)?.[0] ?? "";
+    expect(grid.length).toBeGreaterThan(0);
+    expect(grid).not.toMatch(/20A\.2|19C/);
+    const table = readFileSync(join(DIST, "tables/convictions-by-nationality/index.html"), "utf8");
+    const main = /<main[\s\S]*?<\/main>/.exec(table)?.[0] ?? table;
+    expect(main).not.toMatch(/<button|data-cv-order/);
+    const problems: string[] = [];
+    for (const rel of ["convictions-by-nationality/index.html", "tables/convictions-by-nationality/index.html", ...CONVICTIONS_FINDINGS.map((f) => `findings/${f.slug}/index.html`)]) {
+      const html = readFileSync(join(DIST, rel), "utf8");
+      const body = (/<main[\s\S]*?<\/main>/.exec(html)?.[0] ?? html)
+        .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, " ")
+        .replace(/<(p|li|h[1-6]|tr|caption|figcaption|div|summary)\b/g, "\n\n<$1")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/&nbsp;/g, " ")
+        .replace(/&amp;/g, "&");
+      problems.push(...caveatProblems(rel, sentences(body)));
+    }
+    expect(problems).toEqual([]);
+  });
+
+  // WAIT: the corrected nationality file (v2) replaces the nationality and grid sections. Until it
+  // lands the printed overall range still counts a passport basis the analysis calls unusable (for
+  // example Somalia robbery "1.24 to 274"), so this guard is written but not yet switched on.
+  it.skip("prints no nationality ratio range that includes an unusable passport basis (switch on with v2)", () => {
+    const bad = nationalityRecords().filter((n) => n.passport && !n.passport.usedInVerdict && (n.range.max > (n.birth?.range.max ?? 0) || n.range.min < (n.birth?.range.min ?? Infinity)));
+    expect(bad.map((n) => `${n.nationality} ${n.offenceKey}`)).toEqual([]);
   });
 });

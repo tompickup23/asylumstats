@@ -9,14 +9,15 @@ import "../../styles/convictions.css";
 import { benchmarkReading, fig, range, withRange, CHECKED_LABEL } from "../../lib/convictions-figures";
 import { offenceName } from "../../lib/convictions-data";
 
-const ROWS = ["all7", "six", "sexual", "20A.2", "19C", "robbery", "theft", "cda", "drugs", "weapons", "violence"];
+/** The all-seven total carries the violence break, so its benchmark sits in the faults block only. */
+const ROWS = ["six", "sexual", "20A.2", "19C", "robbery", "theft", "cda", "drugs", "weapons", "violence"];
 const periodOf = (k: string) => (k === "violence" ? "2020-2022" : "2020-2025");
 
 function result(k: string): { group: "above" | "below" | "mixed" | "nd"; text: string } {
   const r = benchmarkReading(k, periodOf(k));
   if (r.main === "above 1" && r.all === "above 1") return { group: "above", text: "Above on every population basis tested for usual residents; not tested against people not usually resident" };
   if (r.main === "below 1" && r.all === "below 1") return { group: "below", text: "Below on every construction tested" };
-  if (r.main === "below 1") return { group: "mixed", text: "Below on the main population model; not distinguishable once Census 2021 populations are held fixed" };
+  if (r.main === "below 1") return { group: "mixed", text: "Below on the main population model; not distinguishable across every sensitivity, which includes Census 2021 populations held fixed" };
   if (r.main === "above 1") return { group: "mixed", text: "Above on the main population model; not distinguishable in the sensitivities" };
   return { group: "nd", text: "Not distinguishable from the benchmark" };
 }
@@ -67,6 +68,6 @@ const mark = (key: string) => (fig(key).checked === "single_run" ? " †" : "");
 </div>
 <p class="tiny">
   A ratio above 1 means more foreign recorded conviction occasions than age and sex alone would give; below 1, fewer. It is a ratio of
-  recorded convictions to a benchmark, not a measure of offending. The all groups row includes violence against the person, whose police
-  computer count breaks from 2023. {CHECKED_LABEL.reproduced_twice} unless marked †.
+  recorded convictions to a benchmark, not a measure of offending. The total for all seven groups is left out here because it includes the
+  police computer violence count, which breaks from 2023; the faults block gives it. {CHECKED_LABEL.reproduced_twice} unless marked †.
 </p>

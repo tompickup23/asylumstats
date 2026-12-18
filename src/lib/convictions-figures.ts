@@ -155,7 +155,9 @@ for (const row of mart.shares) {
   const when = periodLabel(row.period);
   add({
     key: `share.${row.offenceKey}.${row.period}`,
-    label: `Share of conviction occasions for ${lc(name)} recorded under a foreign nationality, ${when}`,
+    label: row.offenceKey === "all7"
+      ? `Share of conviction occasions in the seven published offence groups recorded under a foreign nationality, ${when}`
+      : `Share of conviction occasions for ${lc(name)} recorded under a foreign nationality, ${when}`,
     unit: "percent",
     value: qValue(row.shareRecorded) * 100,
     low: qLow(row.shareLow) * 100,
@@ -169,12 +171,13 @@ for (const row of mart.shares) {
   });
   if (row.counts.foreignRecorded !== null && row.counts.unknown !== null) {
     const c = row.counts;
+    const subject = row.offenceKey === "all7" ? "in the seven published offence groups" : `for ${lc(name)}`;
     const counts: Array<[string, string, number]> = [
-      ["foreign", `Conviction occasions for ${lc(name)} recorded under a foreign nationality, ${when}`, c.foreignRecorded!],
-      ["known", `Conviction occasions for ${lc(name)} with a recorded nationality, ${when}`, c.total - c.unknown!],
-      ["total", `Conviction occasions for ${lc(name)}, ${when}`, c.total],
-      ["unknown", `Conviction occasions for ${lc(name)} with nationality recorded as Unknown, ${when}`, c.unknown!],
-      ["uk", `Conviction occasions for ${lc(name)} recorded as United Kingdom, ${when}`, c.uk]
+      ["foreign", `Conviction occasions ${subject} recorded under a foreign nationality, ${when}`, c.foreignRecorded!],
+      ["known", `Conviction occasions ${subject} with a recorded nationality, ${when}`, c.total - c.unknown!],
+      ["total", `Conviction occasions ${subject}, ${when}`, c.total],
+      ["unknown", `Conviction occasions ${subject} with nationality recorded as Unknown, ${when}`, c.unknown!],
+      ["uk", `Conviction occasions ${subject} recorded as United Kingdom, ${when}`, c.uk]
     ];
     for (const [part, label, value] of counts) {
       add({
@@ -199,6 +202,8 @@ export const BOTH_BASES = "country of birth and passport bases";
 for (const b of mart.benchmarks) {
   if (!BENCH_OFFENCES.includes(b.offence_key) || !BENCH_PERIODS.includes(b.period)) continue;
   const name = lc(offenceName(b.offence_key));
+  /** All seven groups include police computer violence, which breaks in 2023: faults block only. */
+  const carriesBreak = violenceAfter2022(b.offence_key, b.period) || (b.offence_key === "all7" && b.period !== "2020-2022");
   const when = periodLabel(b.period);
   const table = `ratio of the observed foreign recorded share to the share age and sex would give, ${when}`;
   add({
@@ -212,7 +217,8 @@ for (const b of mart.benchmarks) {
     checked: worst(b.ratio_main_model.min_with_poisson.checked, b.ratio_main_model.max_with_poisson.checked),
     source: benchmarkSource(table),
     population: BOTH_BASES,
-    note: "Range over the three share readings, both population bases, the low, central and high population estimates and the exact Poisson interval."
+    note: "Range over the three share readings, both population bases, the low, central and high population estimates and the exact Poisson interval.",
+    violenceAfter2022: carriesBreak
   });
   add({
     key: `benchAll.${b.offence_key}.${b.period}`,
@@ -225,7 +231,8 @@ for (const b of mart.benchmarks) {
     checked: worst(b.ratio_all_sensitivities.min_with_poisson.checked, b.ratio_all_sensitivities.max_with_poisson.checked),
     source: benchmarkSource(table),
     population: BOTH_BASES,
-    note: "Adds same-year conviction rates and Census 2021 populations held fixed."
+    note: "Adds same-year conviction rates and Census 2021 populations held fixed.",
+    violenceAfter2022: carriesBreak
   });
   for (const basis of ["birth", "passport"] as const) {
     add({
@@ -237,7 +244,8 @@ for (const b of mart.benchmarks) {
       basis: "derived",
       checked: b.expected_share[basis].central.checked,
       source: benchmarkSource(`expected share, ${basis === "birth" ? "country of birth" : "passport"} basis, central population`),
-      population: basis === "birth" ? "country of birth basis" : "passport basis"
+      population: basis === "birth" ? "country of birth basis" : "passport basis",
+      violenceAfter2022: carriesBreak
     });
   }
 }
@@ -356,7 +364,7 @@ for (const u of mart.faults.unknownShare) {
 }
 /** The misplaced row's nationality, as the workbook names it. */
 export const MISPLACED_ROW = mart.faults.table4C2023Row.row;
-add({ key: "ico.threshold", label: "Counts the Information Commissioner found could be withheld: those below this number", unit: "count", value: 5, dp: 0, basis: "official_document", checked: "reproduced_twice", source: icoSource, note: "Confirmed on the Commissioner's own summary page." });
+add({ key: "ico.threshold", label: "Numbers below which the Information Commissioner's decision found section 40(2), the personal information exemption, applied", unit: "count", value: 5, dp: 0, basis: "official_document", checked: "reproduced_twice", source: icoSource, note: "Confirmed on the Commissioner's own summary page." });
 add({ key: "release.threshold", label: "Counts the release suppresses: every count below this number", unit: "count", value: 10, dp: 0, basis: "official_document", checked: "reproduced_twice", source: informationSheet, note: "The information sheet: all counts below ten have been suppressed." });
 
 // The two constants above are the only values not read from the mart. Both are checked against
@@ -380,9 +388,24 @@ export function fig(key: string): ConvFigure {
 export function headline(key: string): ConvFigure {
   const f = fig(key);
   if (f.checked !== "reproduced_twice") throw new Error(`${key} is ${f.checked}; only reproduced_twice figures may lead`);
-  if (f.violenceAfter2022 && !key.startsWith("fault.") && !key.startsWith("share.all7") && !key.startsWith("count.all7")) {
-    throw new Error(`${key} is a police computer violence figure after 2022, allowed only in the faults block`);
+  // The one exception: the published 2025 share and counts for the seven groups, the figure in
+  // circulation, always worded "in the seven published offence groups" and cited to Table 6A. Every
+  // all-seven benchmark, expected share, pooled share and trend carries the violence break and may
+  // appear only in the faults block, flagged as carrying it (faultFigure()).
+  if (f.violenceAfter2022 && !key.startsWith("fault.") && key !== "share.all7.2025" && !key.startsWith("count.all7.2025.")) {
+    throw new Error(`${key} carries the police computer violence break after 2022, allowed only in the faults block`);
   }
+  return f;
+}
+
+/**
+ * A figure carrying the violence break, for the faults block alone: the all-seven benchmark appears
+ * there once, flagged. Refuses anything not reproduced twice, and anything that does not carry the break.
+ */
+export function faultFigure(key: string): ConvFigure {
+  const f = fig(key);
+  if (f.checked !== "reproduced_twice") throw new Error(`${key} is ${f.checked}; only reproduced_twice figures may lead`);
+  if (!f.violenceAfter2022) throw new Error(`${key} does not carry the violence break; use headline()`);
   return f;
 }
 
@@ -396,7 +419,19 @@ export function fmt(value: number, unit: Unit, dp: number): string {
     return value < 0 ? `minus ${n}%` : `+${n}%`;
   }
   if (unit === "percent") return `${nf(dp).format(value)}%`;
+  if (unit === "ratio") return ratioText(value, dp);
   return nf(dp).format(value);
+}
+
+/**
+ * A ratio at dp places, except that a bound is never rounded onto or across 1: 1.0046 reads 1.005,
+ * not 1.00, and 0.9996 reads 0.9996, so the text never hides which side of 1 a bound lies.
+ */
+export function ratioText(value: number, dp: number): string {
+  let d = dp;
+  let t = nf(d).format(value);
+  while (value !== 1 && d < 6 && (Number(t) === 1 || (Number(t) > 1) !== (value > 1))) t = nf(++d).format(value);
+  return t;
 }
 
 /** The central figure. */
@@ -509,7 +544,7 @@ export function nationalityRecord(nationality: string, offence: string): Nationa
 
 /** A ratio range as text: "0.59 to 0.94". Ratios of 10 or more lose their decimals. */
 export function ratioRange(min: number, max: number): string {
-  const r = (v: number) => (v >= 10 ? nf(0).format(v) : nf(2).format(v));
+  const r = (v: number) => (v >= 10 ? nf(0).format(v) : ratioText(v, 2));
   return `${r(min)} to ${r(max)}`;
 }
 

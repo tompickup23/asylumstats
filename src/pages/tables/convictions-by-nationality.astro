@@ -1,8 +1,8 @@
 ---
 /**
  * The full table of nationality results for the convictions by nationality section (justice_context).
- * Not part of the league table system: there is no rank, the default order is alphabetical, and the
- * one sort control reorders by conviction occasions only, never by a ratio.
+ * Not part of the league table system: there is no rank and no sort control. Rows are alphabetical only,
+ * because an order by conviction occasions is a ranking by volume, which mostly tracks population size.
  */
 import "../../styles/convictions.css";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -36,11 +36,6 @@ const description = "Conviction occasions 2020 to 2025 by recorded nationality a
         <li>† calculated once, not independently reproduced. The data hold no immigration status.</li>
       </ul>
     </div>
-    <div class="cv-sort" role="group" aria-label="Order the rows">
-      <span>Order:</span>
-      <button type="button" data-cv-order="name" aria-pressed="true">Alphabetical</button>
-      <button type="button" data-cv-order="occ" aria-pressed="false">By conviction occasions</button>
-    </div>
     {NATIONALITY_OFFENCES.map((k, i) => <CvNationalityTable offence={k} open={i === 0} />)}
     <p class="tiny">
       Source: {NATIONALITY_SOURCE_LINE}. Counts: Ministry of Justice, <a href={PNC_PAGE}>{PNC_TITLE}</a>, Tables 1A to 6A and 1C to 6C,
@@ -49,24 +44,6 @@ const description = "Conviction occasions 2020 to 2025 by recorded nationality a
   </article>
 </BaseLayout>
 
-<script>
-  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-cv-order]"));
-  const tables = Array.from(document.querySelectorAll<HTMLTableElement>("table[data-cv-sortable]"));
-  function order(by: string) {
-    for (const table of tables) {
-      const body = table.tBodies[0];
-      const rows = Array.from(body.rows);
-      rows.sort((a, b) =>
-        by === "occ"
-          ? Number(b.dataset.occ) - Number(a.dataset.occ) || (a.dataset.name ?? "").localeCompare(b.dataset.name ?? "", "en-GB")
-          : (a.dataset.name ?? "").localeCompare(b.dataset.name ?? "", "en-GB")
-      );
-      for (const row of rows) body.appendChild(row);
-    }
-    for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.cvOrder === by));
-  }
-  for (const b of buttons) b.addEventListener("click", () => order(b.dataset.cvOrder ?? "name"));
-</script>
 
 <style>
   .cv-full {

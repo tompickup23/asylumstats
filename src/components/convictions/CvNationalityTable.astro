@@ -21,18 +21,31 @@ const basisText = (b: BasisEntry | null, n: NationalityRecord, which: "birth" | 
   const r = `${ratioRange(b.range.min, b.range.max)}${b.range.checked === "single_run" ? " †" : ""}`;
   return b.usedInVerdict ? r : `${r} (unreliable: most people born there hold another passport)`;
 };
+/** Which side of 1 a basis's range lies: the words for the note on a basis judged unreliable. */
+const side = (b: BasisEntry | null) => (!b ? "not available" : b.range.min > 1 ? "above" : b.range.max < 1 ? "below" : "not distinguishable");
+const twoSided = (n: NationalityRecord) =>
+  `${VERDICT_LABEL[n.verdictUsableBasesOnly]} on the country of birth basis; ${side(n.passport)} on the passport basis, which is unreliable for this nationality`;
 const notes = (n: NationalityRecord) =>
   [
     n.flags.violence2020To2022Only ? "2020 to 2022 only" : "",
     n.observed.suppressedCellsInPool > 0 ? `${n.observed.suppressedCellsInPool} suppressed cells in the pool` : "",
-    n.verdict !== n.verdictUsableBasesOnly ? `${VERDICT_LABEL[n.verdictUsableBasesOnly]} on the reliable measures alone` : ""
+    n.verdict !== n.verdictUsableBasesOnly ? twoSided(n) : ""
   ].filter(Boolean).join("; ");
 const id = `cv-t-${offence.replace(/[^a-z0-9]/gi, "")}`;
+/** A single offence code: its results carry the non-resident caveat. */
+const singleCode = offence === "20A.2" || offence === "19C";
 ---
 <details class="cv-drawer" open={open}>
   <summary><h2 id={id}>{offenceName(offence)}</h2>{" "}<span class="tiny">{rows.length} recorded nationalities</span></summary>
+  {singleCode && (
+    <p class="tiny">
+      One detailed offence code, so each result rests on a small count: read it with its conviction occasions. Every ratio assumes the people
+      convicted are usually resident. A result of above is above for usual residents only; it was not tested against people not usually
+      resident, who can be convicted here but are in no population count.
+    </p>
+  )}
   <div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label={`${offenceName(offence)}: results by recorded nationality`}>
-    <table data-cv-sortable>
+    <table>
       <thead>
         <tr>
           <th scope="col">Recorded nationality</th>
@@ -46,7 +59,7 @@ const id = `cv-t-${offence.replace(/[^a-z0-9]/gi, "")}`;
       </thead>
       <tbody>
         {rows.map((n) => (
-          <tr data-name={n.nationality} data-occ={n.observed.lower.value}>
+          <tr>
             <th scope="row">{n.nationality}</th>
             <td class="num">{observedText(n)}</td>
             <td class="num">{basisText(n.birth, n, "birth")}</td>

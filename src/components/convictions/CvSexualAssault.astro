@@ -5,9 +5,11 @@
  * not usually resident", with the break-even shares beside it. Every figure reproduced twice.
  */
 import "../../styles/convictions.css";
-import { headline, range, show, withRange } from "../../lib/convictions-figures";
+import { headline, range, show, withRange, fig, fmt } from "../../lib/convictions-figures";
 
 ["share.20A.2.2025", "count.20A.2.2025.foreign", "count.20A.2.2025.known", "bench.20A.2.2020-2025", "benchAll.20A.2.2020-2025", "breakeven.lowestMain", "breakeven.passportCentral"].forEach(headline);
+/** The low end of the main-model range: the ratio the 12 per cent break-even belongs to. */
+const lowestMain = fmt(fig("bench.20A.2.2020-2025").low!, "ratio", 2);
 ---
 <div class="cv-notes" role="note" aria-labelledby="cv-20a2">
   <h3 id="cv-20a2">Sexual assault on a female</h3>
@@ -19,7 +21,7 @@ import { headline, range, show, withRange } from "../../lib/convictions-figures"
   </p>
   <p>
     That is above the age and sex benchmark on every basis tested for usual residents. It was not tested against people not usually
-    resident, who can be convicted here but are in no population count. The lowest ratio would fall to 1 if about
+    resident, who can be convicted here but are in no population count. The lowest end of the main-model range, {lowestMain}, would fall to 1 if about
     {" "}{show("breakeven.lowestMain")} of the foreign recorded occasions involved them; the central ratio on the passport basis would need about
     {" "}{show("breakeven.passportCentral")}. No source measures that share.
   </p>

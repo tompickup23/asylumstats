@@ -214,28 +214,6 @@
   }
 }
 
-.cv-sort {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-  margin: 0.5rem 0 0.75rem;
-  font-size: 0.9rem;
-}
-.cv-sort button {
-  min-height: 44px;
-  padding: 0.4rem 0.9rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--bg-card);
-  color: var(--text);
-  font: inherit;
-  cursor: pointer;
-}
-.cv-sort button[aria-pressed="true"] {
-  border-color: var(--accent);
-  font-weight: 600;
-}
 .cv-mark {
   font-size: 0.75rem;
   color: var(--text-muted);

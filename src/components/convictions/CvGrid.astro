@@ -9,9 +9,12 @@ import "../../styles/convictions.css";
 import { nationalityRecords, ratioRange, VERDICT_LABEL } from "../../lib/convictions-figures";
 import { NATIONALITY_OFFENCES, offenceShort } from "../../lib/convictions-data";
 
+/** Offence groups only: single codes (20A.2, 19C) appear in the full table alone, with their counts and caveat. */
+const GRID_OFFENCES = NATIONALITY_OFFENCES.filter((k) => k !== "20A.2" && k !== "19C");
+
 const all = nationalityRecords();
 const names = [...new Set(all.map((n) => n.nationality))]
-  .filter((name) => all.filter((n) => n.nationality === name && (NATIONALITY_OFFENCES as readonly string[]).includes(n.offenceKey)).length >= 3)
+  .filter((name) => all.filter((n) => n.nationality === name && (GRID_OFFENCES as readonly string[]).includes(n.offenceKey)).length >= 3)
   .sort((a, b) => a.localeCompare(b, "en-GB"));
 const cell = (name: string, k: string) => all.find((n) => n.nationality === name && n.offenceKey === k);
 ---
@@ -26,14 +29,14 @@ const cell = (name: string, k: string) => all.find((n) => n.nationality === name
     <thead>
       <tr>
         <th scope="col">Recorded nationality</th>
-        {NATIONALITY_OFFENCES.map((k) => <th scope="col">{offenceShort(k)}</th>)}
+        {GRID_OFFENCES.map((k) => <th scope="col">{offenceShort(k)}</th>)}
       </tr>
     </thead>
     <tbody>
       {names.map((name) => (
         <tr>
           <th scope="row">{name}</th>
-          {NATIONALITY_OFFENCES.map((k) => {
+          {GRID_OFFENCES.map((k) => {
             const n = cell(name, k);
             return n ? (
               <td>

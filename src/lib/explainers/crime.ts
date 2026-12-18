@@ -65,6 +65,14 @@ const SECTION_LINKS = [
 
 const RELEASE_DATE = PNC_PUBLISHED;
 
+/** Explainer 2's slug: conviction occasions, not people, are its subject. */
+export const BENCHMARK_SLUG = "conviction-occasions-under-a-foreign-nationality-against-age-and-sex";
+
+/** The Commissioner's decision, worded as ruled: what it found, that it is listed as under appeal, and the release's own threshold. */
+const ICO_SENTENCE =
+  `The Information Commissioner's decision of ${ICO.date} (${ICO.reference}) found that section 40(2), the personal information exemption, applied only to numbers below ${show("ico.threshold")}. ` +
+  `The Commissioner's page lists that decision as under appeal (${ICO.tribunal}). The release suppresses every count below ${show("release.threshold")}.`;
+
 /** The lowest and highest yearly share of sexual offence occasions with no recorded nationality. */
 const UNKNOWN_SEXUAL = (() => {
   const years = [2020, 2021, 2022, 2023, 2024, 2025].map((y) => ({ key: `fault.unknown.sexual.${y}`, v: headline(`fault.unknown.sexual.${y}`).value! }));
@@ -80,30 +88,30 @@ function shareOfConvictions(): Explainer {
     topic: "crime",
     question: "What share of convictions are recorded under a foreign nationality?",
     seoTitle: `Share of convictions under a foreign nationality: ${h("share.all7.2025")}`,
-    seoDescription: `${h("share.all7.2025")} of 2025 conviction occasions in England and Wales with a known nationality were recorded under a foreign one, police computer data show.`,
+    seoDescription: `${h("share.all7.2025")} of 2025 conviction occasions in the seven published offence groups with a known nationality were recorded under a foreign one.`,
     figure: h("share.all7.2025"),
-    figureLabel: "of 2025 conviction occasions with a recorded nationality, recorded under a foreign nationality",
+    figureLabel: "of 2025 conviction occasions in the seven published offence groups with a recorded nationality, recorded under a foreign nationality",
     answer:
-      `${share} of conviction occasions in England and Wales in 2025 with a recorded nationality were recorded under a foreign nationality, ` +
-      `${h("count.all7.2025.foreign")} of ${h("count.all7.2025.known")}, in Police National Computer data the Ministry of Justice published on 18 December 2026. ` +
-      `The range counts the ${h("count.all7.2025.unknown")} with no recorded nationality as all United Kingdom, then as all foreign.`,
+      `In the seven published offence groups, ${share} of 2025 conviction occasions in England and Wales with a recorded nationality were recorded under a foreign nationality: ` +
+      `${h("count.all7.2025.foreign")} of ${h("count.all7.2025.known")} (Ministry of Justice, Table 6A). ` +
+      `The range counts the ${h("count.all7.2025.unknown")} with no recorded nationality as all United Kingdom, then as all foreign. A share is not a rate.`,
     asAt: "2025-12-31",
     asAtLabel: "2025",
     published: RELEASE_DATE,
     sources: [PNC_SOURCE],
     keyFigures: [
-      { label: "Recorded under a foreign nationality, 2025", value: h("count.all7.2025.foreign"), note: "conviction occasions, not people" },
-      { label: "Recorded as United Kingdom, 2025", value: h("count.all7.2025.uk"), note: "conviction occasions" },
-      { label: "No nationality recorded, 2025", value: h("count.all7.2025.unknown"), note: "conviction occasions" },
+      { label: "Recorded under a foreign nationality, 2025", value: h("count.all7.2025.foreign"), note: "conviction occasions in the seven published offence groups, not people (Table 6A)" },
+      { label: "Recorded as United Kingdom, 2025", value: h("count.all7.2025.uk"), note: "conviction occasions in the seven published offence groups" },
+      { label: "No nationality recorded, 2025", value: h("count.all7.2025.unknown"), note: "conviction occasions in the seven published offence groups" },
       { label: "Sexual offences, 2025", value: hr("share.sexual.2025"), note: "share recorded under a foreign nationality" },
       { label: "Sexual assault on a female (code 20A.2), 2025", value: hr("share.20A.2.2025"), note: `${h("count.20A.2.2025.foreign")} of ${h("count.20A.2.2025.known")} conviction occasions` }
     ],
     table: {
       title: "Share recorded under a foreign nationality, pooled periods",
-      caption: "Recorded reading, with the low to high range in brackets. Low counts every Unknown as United Kingdom; high counts every Unknown as foreign.",
+      caption: "Recorded reading, with the low to high range in brackets. Low counts every Unknown as United Kingdom; high counts every Unknown as foreign. Violence is left out because the police computer count breaks in 2023.",
       columns: ["Offences", "2020 to 2022", "2023 to 2025"],
       rows: [
-        ["All seven offence groups", hr("share.all7.2020-2022"), hr("share.all7.2023-2025")],
+        ["Six groups, without violence", hr("share.six.2020-2022"), hr("share.six.2023-2025")],
         ["Sexual offences", hr("share.sexual.2020-2022"), hr("share.sexual.2023-2025")],
         ["Sexual assault on a female (code 20A.2)", hr("share.20A.2.2020-2022"), hr("share.20A.2.2023-2025")],
         ["Rape of a female aged 16 or over (code 19C)", hr("share.19C.2020-2022"), hr("share.19C.2023-2025")]
@@ -114,13 +122,14 @@ function shareOfConvictions(): Explainer {
     basis: [
       "The count is of conviction occasions on the Police National Computer for the seven offence groups the Ministry of Justice published, by the primary offence and the first nationality recorded. One person convicted twice is counted twice, and the data hold no age, sex, place or immigration status.",
       "The foreign recorded count is the total less United Kingdom less Unknown, so it includes the Ministry's row \"Other\". A share of all occasions with a recorded nationality is not a rate: it says nothing about how many people of any nationality live in England and Wales, or of what age.",
-      "The police computer count of violence against the person falls from 2023 while the courts count rises, so the seven-group share from 2023 is affected by that break. The section's faults block shows it year by year."
+      "The police computer count of violence against the person falls from 2023 while the courts count rises. The 2025 share for the seven published groups is the figure the Ministry published and carries that break; the pooled table leaves violence out. The section's faults block shows the break year by year."
     ],
     questions: [
       {
         question: "Does a higher share mean foreign nationals offend more?",
         answer:
-          "No. A share says nothing about population size or age. The population born abroad is younger and more male than the rest, and conviction rates are highest among young men, so the share has to be set against an age and sex benchmark before anything can be said."
+          `No. A share says nothing about population size or age. The population born abroad is younger and more male than the rest, and conviction rates are highest among young men, so the share has to be set against an age and sex benchmark before anything can be said. ` +
+          `Against it, the six groups without violence sit at ${hrange("bench.six.2020-2025")} on the main model, 2020 to 2025, and ${hrange("benchAll.six.2020-2025")} across every sensitivity, which straddles 1.`
       },
       {
         question: "Why is the range so wide for sexual offences?",
@@ -128,43 +137,42 @@ function shareOfConvictions(): Explainer {
       }
     ],
     relatedFindings: published(CONVICTIONS_FINDINGS[0].slug, CONVICTIONS_FINDINGS[1].slug),
-    relatedExplainers: ["are-foreign-nationals-convicted-more-than-their-numbers-predict", "why-nationality-crime-league-tables-are-unreliable"],
+    relatedExplainers: [BENCHMARK_SLUG, "why-nationality-crime-league-tables-are-unreliable"],
     relatedPages: SECTION_LINKS
   };
 }
 
 function againstBenchmark(): Explainer {
-  const all7 = benchmarkReading("all7");
-  if (all7.main !== "below 1" || benchmarkReading("20A.2").all !== "above 1" || benchmarkReading("theft").all !== "below 1") throw new Error("A benchmark verdict this explainer states has changed; rewrite it");
+  const six = benchmarkReading("six");
+  if (six.main !== "below 1" || six.all !== "straddles 1" || benchmarkReading("20A.2").all !== "above 1" || benchmarkReading("theft").all !== "below 1") throw new Error("A benchmark verdict this explainer states has changed; rewrite it");
   return {
-    slug: "are-foreign-nationals-convicted-more-than-their-numbers-predict",
+    slug: BENCHMARK_SLUG,
     topic: "crime",
-    question: "Are foreign nationals convicted more than their numbers predict?",
-    seoTitle: "Are foreign nationals convicted more than numbers predict?",
-    seoDescription: `Not overall: the ratio to the age and sex benchmark is ${hrange("bench.all7.2020-2025")} across seven offence groups, 2020 to 2025. One offence code is above.`,
-    figure: hrange("bench.all7.2020-2025"),
-    figureLabel: `ratio to the age and sex benchmark, all seven offence groups, 2020 to 2025, ${BOTH_BASES}`,
+    question: "Are conviction occasions recorded under a foreign nationality above what age and sex predict?",
+    seoTitle: "Foreign nationality conviction occasions, against age and sex",
+    seoDescription: `Not on the main model: in six offence groups without violence, 2020 to 2025, ${hrange("bench.six.2020-2025")} times the age and sex benchmark.`,
+    figure: hrange("bench.six.2020-2025"),
+    figureLabel: `ratio to the age and sex benchmark, six offence groups without violence, 2020 to 2025, main model, ${BOTH_BASES}`,
     answer:
-      `Not overall. Across all seven offence groups, 2020 to 2025, conviction occasions recorded under a foreign nationality ran at ${hrange("bench.all7.2020-2025")} times what age and sex predict on the main model, ` +
-      `on the ${BOTH_BASES}, and ${hrange("benchAll.all7.2020-2025")} across every sensitivity. ` +
-      `Sexual assault on a female was above on every basis tested for usual residents: ${hrange("bench.20A.2.2020-2025")}.`,
+      `Not on the main model. In six offence groups without violence, 2020 to 2025, foreign recorded conviction occasions ran at ${hrange("bench.six.2020-2025")} times what age and sex predict, ` +
+      `on the ${BOTH_BASES}; across every sensitivity, ${hrange("benchAll.six.2020-2025")}, which straddles 1. ` +
+      `Sexual assault on a female was above for usual residents, ${hrange("bench.20A.2.2020-2025")}; not tested against people not usually resident.`,
     asAt: "2025-12-31",
     asAtLabel: "2020 to 2025",
     published: RELEASE_DATE,
     sources: [PNC_SOURCE, COURTS_SOURCE, ONS_SOURCE],
     keyFigures: [
-      { label: "All seven offence groups, main model", value: hrange("bench.all7.2020-2025"), note: BOTH_BASES },
-      { label: "All seven offence groups, every sensitivity", value: hrange("benchAll.all7.2020-2025"), note: "straddles 1 if Census 2021 populations are held fixed" },
+      { label: "Six groups without violence, main model", value: hrange("bench.six.2020-2025"), note: BOTH_BASES },
+      { label: "Six groups without violence, every sensitivity", value: hrange("benchAll.six.2020-2025"), note: "straddles 1" },
       { label: "Theft, every sensitivity", value: hrange("benchAll.theft.2020-2025"), note: "below on every construction" },
       { label: "Sexual offences, every sensitivity", value: hrange("benchAll.sexual.2020-2025"), note: "not distinguishable from 1" },
-      { label: "Sexual assault on a female (20A.2), every sensitivity", value: hrange("benchAll.20A.2.2020-2025"), note: "above for usual residents; not tested for people not usually resident" }
+      { label: "Sexual assault on a female (20A.2), every sensitivity", value: hrange("benchAll.20A.2.2020-2025"), note: "above for usual residents; not tested against people not usually resident" }
     ],
     table: {
       title: "Ratio to the age and sex benchmark, 2020 to 2025",
       caption: `Low to high, on the ${BOTH_BASES}. 1 means the share recorded under a foreign nationality matches what age and sex predict. Violence is left out because the police computer count breaks in 2023.`,
       columns: ["Offences", "Main model", "Every sensitivity"],
       rows: [
-        ["All seven offence groups", hrange("bench.all7.2020-2025"), hrange("benchAll.all7.2020-2025")],
         ["Six groups, without violence", hrange("bench.six.2020-2025"), hrange("benchAll.six.2020-2025")],
         ["Theft", hrange("bench.theft.2020-2025"), hrange("benchAll.theft.2020-2025")],
         ["Robbery", hrange("bench.robbery.2020-2025"), hrange("benchAll.robbery.2020-2025")],
@@ -185,8 +193,8 @@ function againstBenchmark(): Explainer {
     ],
     questions: [
       {
-        question: "Is the seven-group result settled?",
-        answer: `Below 1 on the main model, which uses annual population estimates. Holding Census 2021 populations fixed instead, the range is ${hrange("benchAll.all7.2020-2025")}, which straddles 1.`
+        question: "Is the six-group result settled?",
+        answer: `No. It is below 1 on the main model, which uses annual population estimates. Across every sensitivity, including Census 2021 populations held fixed, the range is ${hrange("benchAll.six.2020-2025")}, which straddles 1.`
       },
       {
         question: "Can the data say anything about asylum?",
@@ -205,26 +213,26 @@ function leagueTables(): Explainer {
     topic: "crime",
     question: "Why are nationality league tables of crime unreliable?",
     seoTitle: "Why nationality league tables of crime are unreliable",
-    seoDescription: `The expected foreign share of conviction occasions is ${h("expected.all7.2020-2025.birth")} or ${h("expected.all7.2020-2025.passport")}, depending on which population is counted. A ranking hides that.`,
-    figure: `${h("expected.all7.2020-2025.birth")} or ${h("expected.all7.2020-2025.passport")}`,
-    figureLabel: "expected foreign share of conviction occasions, 2020 to 2025, on the country of birth and passport bases",
+    seoDescription: `The expected foreign share of conviction occasions is ${h("expected.six.2020-2025.birth")} or ${h("expected.six.2020-2025.passport")}, depending on which population is counted. A ranking hides that.`,
+    figure: `${h("expected.six.2020-2025.birth")} or ${h("expected.six.2020-2025.passport")}`,
+    figureLabel: "expected foreign share of conviction occasions, six offence groups without violence, 2020 to 2025, on the country of birth and passport bases",
     answer:
-      `Because the answer depends on which population is counted. On age and sex alone, the share of conviction occasions expected under a foreign nationality, 2020 to 2025, is ${h("expected.all7.2020-2025.birth")} counting people born abroad ` +
-      `or ${h("expected.all7.2020-2025.passport")} counting people without a UK passport. A single-number ranking picks one and hides the other, along with unknown nationality and suppressed counts.`,
+      `Because the answer depends on which population is counted. On age and sex alone, ${h("expected.six.2020-2025.birth")} of conviction occasions in six offence groups without violence, 2020 to 2025, would be expected under a foreign nationality counting people born abroad, ` +
+      `or ${h("expected.six.2020-2025.passport")} counting people without a UK passport. A single-number ranking picks one and hides the other, along with unknown nationality and suppressed counts.`,
     asAt: "2025-12-31",
     asAtLabel: "2020 to 2025",
     published: RELEASE_DATE,
     sources: [PNC_SOURCE, COURTS_SOURCE, ONS_SOURCE, { label: `${ICO.publisher}, decision notice ${ICO.reference}, ${ICO.date}`, url: ICO.url }],
     keyFigures: [
-      { label: "Expected share, country of birth basis", value: h("expected.all7.2020-2025.birth"), note: "all seven offence groups, 2020 to 2025" },
-      { label: "Expected share, passport basis", value: h("expected.all7.2020-2025.passport"), note: "all seven offence groups, 2020 to 2025" },
-      { label: "Recorded share, same period", value: hr("share.all7.2020-2025"), note: "conviction occasions with a recorded nationality" },
+      { label: "Expected share, country of birth basis", value: h("expected.six.2020-2025.birth"), note: "six offence groups without violence, 2020 to 2025" },
+      { label: "Expected share, passport basis", value: h("expected.six.2020-2025.passport"), note: "six offence groups without violence, 2020 to 2025" },
+      { label: "Recorded share, same groups and period", value: hr("share.six.2020-2025"), note: "conviction occasions with a recorded nationality" },
       { label: "Counts below this suppressed in the release", value: h("release.threshold"), note: "the Ministry's own threshold" }
     ],
     basis: [
-      `Four things move a nationality's position more than any real difference would. Which population is counted: born in the country, or holding its passport. How many conviction occasions have no recorded nationality, which for sexual offences runs from ${UNKNOWN_SEXUAL} a year. Suppression of every count below ${h("release.threshold")}. And the police computer's break in violence counts from 2023.`,
+      `Four things can move a nationality's position whatever the real difference. Which population is counted: born in the country, or holding its passport. How many conviction occasions have no recorded nationality, which for sexual offences runs from ${UNKNOWN_SEXUAL} a year. Suppression of every count below ${h("release.threshold")}. And the police computer's break in violence counts from 2023.`,
       `This section gives each nationality a verdict and a range on both bases, lists nationalities alphabetically, and publishes no single-number ranking. A nationality's verdict is above only if the lowest figure on every measure is above 1. The full table is at ${CONVICTIONS_TABLE_PATH}.`,
-      `The Information Commissioner (${ICO.reference}, ${ICO.date}) found that the exemption the Ministry relied on applies to counts below ${h("ico.threshold")}, not to counts of ${h("ico.threshold")} or above. The release suppresses below ${h("release.threshold")}. That decision is under appeal at the tribunal (${ICO.tribunal}).`
+      ICO_SENTENCE
     ],
     questions: [
       {
@@ -237,7 +245,7 @@ function leagueTables(): Explainer {
       }
     ],
     relatedFindings: published(CONVICTIONS_FINDINGS[3].slug, CONVICTIONS_FINDINGS[0].slug),
-    relatedExplainers: ["share-of-convictions-recorded-under-a-foreign-nationality", "are-foreign-nationals-convicted-more-than-their-numbers-predict"],
+    relatedExplainers: ["share-of-convictions-recorded-under-a-foreign-nationality", BENCHMARK_SLUG],
     relatedPages: SECTION_LINKS
   };
 }

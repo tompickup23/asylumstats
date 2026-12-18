@@ -3,7 +3,10 @@
  * Social cards for the convictions by nationality section, drawn with the same Satori, resvg and
  * font chain as the site's Open Graph cards (src/lib/og/endpoint.ts, not imported or edited here).
  *
- *   node scripts/build/convictions-cards.mjs <output folder>
+ *   node scripts/build/convictions-cards.mjs <output folder> [--include-waiting]
+ *
+ * Cards marked `wait` (01 and 06, which wait for the corrected nationality file) are described in
+ * cards.md but their images are left as they are unless --include-waiting is given.
  *
  * Writes each card at 1080x1350 (portrait) and 1200x675 (landscape), and cards.md beside them:
  * headline, every figure with what it counts and its source table, and post text. Every number is
@@ -311,17 +314,18 @@ const cards = [];
       "Verdicts are words, not figures. Each rests on the analysis's fixed rule applied to a range across every sensitivity, a range calculated once (single_run); the card prints no ratio."
     ],
     post: "Convictions by recorded nationality, 2020 to 2025, set against what age and sex predict. Most results are below or not distinguishable; nationalities alphabetical, ranges on two population bases. Conviction occasions, not people.",
-    caveat: "The grid's verdicts rest on ranges calculated once. The brief allows only figures reproduced twice on cards; the card prints no number from those ranges. Tom to confirm the verdicts may appear on a card."
+    caveat: "WAIT: not regenerated in batch one. The verdicts count a passport basis the analysis calls unusable and rest on ranges calculated once; this card is rebuilt from the corrected nationality file (v2), with solid colour only for results reproduced twice.",
+    wait: true
   });
 }
 
-// 2. Three shares in 2025.
+// 2. Three shares in 2025, with the benchmark beside them so the shares never travel alone.
 {
   const keys = ["all7", "sexual", "20A.2"];
-  const names = { all7: "All seven offence groups", sexual: "Sexual offences", "20A.2": "Sexual assault on a female (code 20A.2)" };
+  const names = { all7: "Seven published offence groups (Table 6A)", sexual: "Sexual offences", "20A.2": "Sexual assault on a female (code 20A.2)" };
   const body = (z, size) => {
     const width = size === "portrait" ? 950 : 1110;
-    return col({ gap: `${size === "portrait" ? 36 : 16}px` },
+    return col({ gap: `${size === "portrait" ? 32 : 12}px` },
       keys.map((k) => {
         const f = hv(`share.${k}.2025`);
         h(`count.${k}.2025.foreign`); h(`count.${k}.2025.known`);
@@ -331,7 +335,9 @@ const cards = [];
           rangeText: `${show(`count.${k}.2025.foreign`)} of ${show(`count.${k}.2025.known`)} occasions with a recorded nationality. Range ${range(`share.${k}.2025`)}.`
         });
       }),
-      para(z, { fontSize: `${z.small - 1}px`, color: C.muted, lineHeight: 1.3  }, "Bars from zero; scale to 40%. The line runs from counting every Unknown nationality as United Kingdom to counting every one as foreign.")
+      para(z, { fontSize: `${z.body - 2}px`, color: C.text, lineHeight: 1.35, borderLeft: `4px solid ${C.accent}`, paddingLeft: "14px", width: `${z.inner - 18}px` },
+        `A share ignores age and sex. Against an age and sex benchmark, 2020 to 2025: six groups without violence ${hrange("bench.six.2020-2025")} on the main model, ${hrange("benchAll.six.2020-2025")} across every sensitivity; sexual offences as a group ${hrange("bench.sexual.2020-2025")}, not distinguishable from 1.`),
+      para(z, { fontSize: `${z.small - 1}px`, color: C.muted, lineHeight: 1.3 }, "Bars from zero; scale to 40%. The line runs from counting every Unknown nationality as United Kingdom to counting every one as foreign.")
     );
   };
   cards.push({
@@ -339,64 +345,97 @@ const cards = [];
     kicker: "Convictions by nationality, 2025",
     title: "Share of conviction occasions recorded under a foreign nationality",
     body,
-    source: PNC_LINE("Tables 6A and 6C"),
-    figures: keys.flatMap((k) => [`share.${k}.2025`, `count.${k}.2025.foreign`, `count.${k}.2025.known`]),
-    post: `In 2025, ${show("share.all7.2025")} of conviction occasions with a recorded nationality were recorded under a foreign one; ${show("share.sexual.2025")} for sexual offences; ${show("share.20A.2.2025")} for one sexual assault code. Ranges on the card. Occasions, not people.`
+    source: ANALYSIS_LINE("Tables 6A and 6C, and Tables 1A to 6A"),
+    figures: [...keys.flatMap((k) => [`share.${k}.2025`, `count.${k}.2025.foreign`, `count.${k}.2025.known`]), "bench.six.2020-2025", "benchAll.six.2020-2025", "bench.sexual.2020-2025"],
+    post: `2025, seven published offence groups: ${show("share.all7.2025")} of conviction occasions with a recorded nationality were recorded under a foreign one. Against age and sex, six groups without violence sit at ${range("bench.six.2020-2025")} on the main model. Occasions, not people.`
   });
 }
 
 // 3. Sexual assault on a female.
 {
+  const lowestMain = () => fmt(hv("bench.20A.2.2020-2025").low, "ratio", 2);
+  const ROWS3 = [
+    ["20A.2", "Sexual assault on a female (20A.2)"],
+    ["19C", "Rape of a female 16 or over (19C)"],
+    ["sexual", "Sexual offences, all"],
+    ["six", "Six groups, without violence"]
+  ];
+  const colour3 = (k) => (hv(`benchAll.${k}.2020-2025`).low > 1 ? C.above : hv(`benchAll.${k}.2020-2025`).high < 1 ? C.below : C.neutral);
   const body = (z, size) =>
-    col({ gap: `${size === "portrait" ? 28 : 12}px` },
+    col({ gap: `${size === "portrait" ? 26 : 10}px` },
       row({ alignItems: "flex-end", gap: "24px" },
-        text({ fontFamily: "Source Serif 4", fontWeight: 600, fontSize: `${z.big}px`, color: C.above, lineHeight: 1 }, h("share.20A.2.2025")),
-        col({ gap: "4px", paddingBottom: "8px" },
-          text({ fontSize: `${z.body}px`, color: C.text }, `${h("count.20A.2.2025.foreign")} of ${h("count.20A.2.2025.known")} conviction occasions, 2025`),
+        text({ fontFamily: "Source Serif 4", fontWeight: 600, fontSize: `${size === "portrait" ? z.big : Math.round(z.big * 0.8)}px`, color: C.above, lineHeight: 1 }, h("share.20A.2.2025")),
+        col({ gap: "4px", paddingBottom: "8px", width: `${z.inner - (size === "portrait" ? 330 : 240)}px` },
+          para(z, { fontSize: `${z.body}px`, color: C.text, width: "100%" }, `${h("count.20A.2.2025.foreign")} of the ${h("count.20A.2.2025.known")} conviction occasions with a recorded nationality (${h("count.20A.2.2025.total")} in all)`),
           text({ fontSize: `${z.small}px`, color: C.muted }, `Range ${hrange("share.20A.2.2025")}, depending on Unknown nationality`)
         )
       ),
-      para(z, { fontSize: `${z.body}px`, color: C.text, lineHeight: 1.35  },
-        `Against an age and sex benchmark, 2020 to 2025: ${hrange("bench.20A.2.2020-2025")} on the main model, ${hrange("benchAll.20A.2.2020-2025")} across every sensitivity, on the ${BOTH_BASES}. Above on every basis tested for usual residents.`),
-      para(z, { fontSize: `${z.body}px`, color: C.text, lineHeight: 1.35  },
-        `Not tested against people not usually resident, who can be convicted but are in no population count. The lowest ratio would reach 1 if about ${h("breakeven.lowestMain")} of these occasions involved them.`),
-      para(z, { fontSize: `${z.small}px`, color: C.muted, lineHeight: 1.3  },
-        `One offence code. Sexual offences as a group: ${hrange("benchAll.sexual.2020-2025")}, not distinguishable from 1.`)
+      para(z, { fontSize: `${z.body}px`, color: C.text, lineHeight: 1.35 },
+        `Against an age and sex benchmark, 2020 to 2025, on the ${BOTH_BASES}: ${hrange("bench.20A.2.2020-2025")} on the main model, ${hrange("benchAll.20A.2.2020-2025")} across every sensitivity. Above for usual residents; not tested against people not usually resident.`),
+      para(z, { fontSize: `${z.body}px`, color: C.text, lineHeight: 1.35 },
+        `People not usually resident can be convicted but are in no population count. The lowest main-model ratio, ${lowestMain()}, would reach 1 if about ${h("breakeven.lowestMain")} of these occasions involved them. No source measures that share.`),
+      size === "portrait"
+        ? ratioRows(z, {
+            rows: ROWS3.map(([k, name]) => ({
+              name, colour: colour3(k),
+              main: [hv(`bench.${k}.2020-2025`).low, hv(`bench.${k}.2020-2025`).high],
+              all: [hv(`benchAll.${k}.2020-2025`).low, hv(`benchAll.${k}.2020-2025`).high],
+              text: range(`bench.${k}.2020-2025`)
+            })),
+            max: 3, width: 440, nameWidth: 330
+          })
+        : null,
+      para(z, { fontSize: `${z.small}px`, color: C.muted, lineHeight: 1.3 },
+        size === "portrait"
+          ? "One offence code. Solid: main model, range printed. Faint: every sensitivity. Line at 1: what age and sex predict."
+          : `One offence code. Sexual offences as a group: ${hrange("benchAll.sexual.2020-2025")} across every sensitivity, not distinguishable from 1.`)
     );
   cards.push({
     name: "03-one-offence-code",
     kicker: "Sexual assault on a female, code 20A.2",
-    title: `${show("share.20A.2.2025")} of 2025 conviction occasions for one offence code`,
+    title: `${show("share.20A.2.2025")} of 2025 conviction occasions for sexual assault on a female with a recorded nationality were recorded under a foreign nationality`,
     body,
     source: ANALYSIS_LINE("Table 6C and Tables 1C to 6C"),
-    figures: ["share.20A.2.2025", "count.20A.2.2025.foreign", "count.20A.2.2025.known", "bench.20A.2.2020-2025", "benchAll.20A.2.2020-2025", "breakeven.lowestMain", "benchAll.sexual.2020-2025"],
+    figures: ["share.20A.2.2025", "count.20A.2.2025.foreign", "count.20A.2.2025.known", "count.20A.2.2025.total", "bench.20A.2.2020-2025", "benchAll.20A.2.2020-2025", "breakeven.lowestMain", ...ROWS3.slice(1).flatMap(([k]) => [`bench.${k}.2020-2025`, `benchAll.${k}.2020-2025`])],
     post: `Sexual assault on a female, 2025: ${show("share.20A.2.2025")} of conviction occasions with a recorded nationality were recorded under a foreign one. Above the age and sex benchmark on every basis tested for usual residents; not tested against people not usually resident.`
   });
 }
 
-// 4. Overall: below what age and sex predict on the main model.
+// 4. Six groups without violence against the benchmark: below on the main model, straddling 1 across every sensitivity.
 {
+  const six = F.benchmarkReading("six");
+  if (six.main !== "below 1" || six.all !== "straddles 1") throw new Error("Card 04's verdict on the six groups has changed; rewrite it");
   const body = (z, size) =>
     col({ gap: `${size === "portrait" ? 30 : 12}px` },
-      row({ alignItems: "flex-end", gap: "24px" },
-        text({ fontFamily: "Source Serif 4", fontWeight: 600, fontSize: `${Math.round(z.big * 0.8)}px`, color: C.below, lineHeight: 1 }, hrange("bench.all7.2020-2025")),
-        text({ fontSize: `${z.body}px`, color: C.text, paddingBottom: "6px" }, "times the age and sex benchmark")
+      col({ gap: "6px" },
+        text({ fontSize: `${z.small}px`, color: C.muted }, "Main model"),
+        row({ alignItems: "flex-end", gap: "20px" },
+          text({ fontFamily: "Source Serif 4", fontWeight: 600, fontSize: `${Math.round(z.big * 0.7)}px`, color: C.text, lineHeight: 1 }, hrange("bench.six.2020-2025")),
+          text({ fontSize: `${z.body}px`, color: C.text, paddingBottom: "6px" }, "below 1")
+        )
       ),
-      para(z, { fontSize: `${z.body}px`, color: C.text, lineHeight: 1.35  },
-        `All seven offence groups, 2020 to 2025, main model, on the ${BOTH_BASES}. Across every sensitivity: ${hrange("benchAll.all7.2020-2025")}, which straddles 1 if Census 2021 populations are held fixed.`),
-      para(z, { fontSize: `${z.body}px`, color: C.text, lineHeight: 1.35  },
-        `Without violence, whose police computer count breaks in 2023: ${hrange("bench.six.2020-2025")} on the main model. Theft is below on every construction: ${hrange("benchAll.theft.2020-2025")}.`),
-      para(z, { fontSize: `${z.small}px`, color: C.muted, lineHeight: 1.3  },
+      col({ gap: "6px" },
+        text({ fontSize: `${z.small}px`, color: C.muted }, "Every sensitivity tested"),
+        row({ alignItems: "flex-end", gap: "20px" },
+          text({ fontFamily: "Source Serif 4", fontWeight: 600, fontSize: `${Math.round(z.big * 0.7)}px`, color: C.text, lineHeight: 1 }, hrange("benchAll.six.2020-2025")),
+          text({ fontSize: `${z.body}px`, color: C.text, paddingBottom: "6px" }, "crosses 1")
+        )
+      ),
+      para(z, { fontSize: `${z.body}px`, color: C.text, lineHeight: 1.35 },
+        `Six offence groups without violence, 2020 to 2025, on the ${BOTH_BASES}. Below what age and sex predict on the main model; across every sensitivity, including Census 2021 populations held fixed, the range crosses 1, so not distinguishable.`),
+      para(z, { fontSize: `${z.body}px`, color: C.text, lineHeight: 1.35 },
+        `Violence is left out: its police computer count breaks in 2023. Theft is below on every construction: ${hrange("benchAll.theft.2020-2025")}.`),
+      para(z, { fontSize: `${z.small}px`, color: C.muted, lineHeight: 1.3 },
         "1 would mean the share recorded under a foreign nationality matches what the non-UK population's age and sex predict. A ratio to a benchmark, not a rate of offending.")
     );
   cards.push({
-    name: "04-overall-below-benchmark",
+    name: "04-six-groups-against-benchmark",
     kicker: "Convictions by nationality, 2020 to 2025",
-    title: "Overall, below what age and sex predict on the main model",
+    title: "Six offence groups: below what age and sex predict on the main model, not on every measure",
     body,
     source: ANALYSIS_LINE("Tables 1A to 6A"),
-    figures: ["bench.all7.2020-2025", "benchAll.all7.2020-2025", "bench.six.2020-2025", "benchAll.theft.2020-2025"],
-    post: `Across seven offence groups, 2020 to 2025, conviction occasions recorded under a foreign nationality ran at ${range("bench.all7.2020-2025")} times what age and sex predict on the main model; ${range("benchAll.all7.2020-2025")} across every sensitivity.`
+    figures: ["bench.six.2020-2025", "benchAll.six.2020-2025", "benchAll.theft.2020-2025"],
+    post: `Six offence groups without violence, 2020 to 2025: conviction occasions recorded under a foreign nationality ran at ${range("bench.six.2020-2025")} times what age and sex predict on the main model, and ${range("benchAll.six.2020-2025")} across every sensitivity, which crosses 1.`
   });
 }
 
@@ -473,7 +512,8 @@ const cards = [];
       "Ranges printed are the main-model envelope on each basis, printed only where reproduced twice; others say the range is on the site."
     ],
     post: "Sexual offence convictions by recorded nationality, 2020 to 2025, against what age and sex predict: most nationalities not distinguishable from the benchmark; a few above, a few below. Ranges on two population bases. Occasions, not people.",
-    caveat: "Verdicts rest on the all-sensitivity range calculated once; the card prints only main-model ranges reproduced twice."
+    caveat: "WAIT: not regenerated in batch one. To be rebuilt from the corrected nationality file (v2): a range for every nationality named, the non-resident caveat for above, the population basis named, solid colour only for results reproduced twice.",
+    wait: true
   });
 }
 
@@ -488,20 +528,20 @@ const cards = [];
     ["robbery", "Robbery"],
     ["cda", "Criminal damage and arson"],
     ["six", "Six groups, without violence"],
-    ["all7", "All seven offence groups"],
     ["theft", "Theft"]
   ];
+  /** Coloured above or below only where every sensitivity agrees; a range that crosses 1 is grey. */
   const colourOf = (k) => {
     const lo = hv(`benchAll.${k}.2020-2025`).low, hi = hv(`benchAll.${k}.2020-2025`).high;
-    const mlo = hv(`bench.${k}.2020-2025`).low, mhi = hv(`bench.${k}.2020-2025`).high;
+    hv(`bench.${k}.2020-2025`);
     if (lo > 1) return C.above;
     if (hi < 1) return C.below;
-    if (mhi < 1) return C.below;
-    if (mlo > 1) return C.above;
     return C.neutral;
   };
   const body = (z, size) =>
     col({ gap: "14px" },
+      para(z, { fontSize: `${z.body - 2}px`, color: C.text, lineHeight: 1.3 },
+        "Sexual assault on a female (20A.2): above for usual residents; not tested against people not usually resident, who are in no population count."),
       ratioRows(z, {
         rows: ROWS.map(([k, name]) => ({
           name, colour: colourOf(k),
@@ -512,67 +552,16 @@ const cards = [];
         max: 3, width: size === "portrait" ? 520 : 640, nameWidth: size === "portrait" ? 290 : 280
       }),
       para(z, { fontSize: `${z.small - 1}px`, color: C.muted, lineHeight: 1.3  },
-        `Ratio to the age and sex benchmark, 2020 to 2025, on the ${BOTH_BASES}. Solid: main model, with its range printed. Faint: every sensitivity. Line at 1: what age and sex predict. Violence is left out: its police computer count breaks in 2023.`)
+        `Ratio to the age and sex benchmark, 2020 to 2025, on the ${BOTH_BASES}. Solid: main model, with its range printed. Faint: every sensitivity. Coloured only where every sensitivity agrees. Line at 1: what age and sex predict. Violence, and so the seven-group total, is left out: its police computer count breaks in 2023.`)
     );
   cards.push({
     name: "07-offence-groups-against-benchmark",
     kicker: "Convictions by nationality, 2020 to 2025",
-    title: "One offence code above, theft below, most not distinguishable",
+    title: "Theft below on every measure; one sexual assault code above for usual residents",
     body,
     source: ANALYSIS_LINE("Tables 1A to 6A and 1C to 6C"),
     figures: ROWS.flatMap(([k]) => [`bench.${k}.2020-2025`, `benchAll.${k}.2020-2025`]),
-    post: "Offence by offence, 2020 to 2025, conviction occasions recorded under a foreign nationality against what age and sex predict: theft below on every measure, one sexual assault code above, most groups not distinguishable from 1.",
-  });
-}
-
-// 8. Four single results, chosen by width of evidence.
-let chosen = [];
-{
-  const usable = (n) => [n.birth, n.passport].filter(Boolean).every((b) => b.envelope.checked === "reproduced_twice");
-  const pool = mart.nationalities
-    .filter((n) => (n.verdict === "above" || n.verdict === "below") && usable(n) && !["20A.2", "19C", "six"].includes(n.offenceKey) && !n.flags.violence2020To2022Only)
-    .sort((a, b) => b.observed.lower.value - a.observed.lower.value || a.nationality.localeCompare(b.nationality));
-  const seen = new Set();
-  for (const verdict of ["above", "below"]) {
-    let taken = 0;
-    for (const n of pool) {
-      if (taken === 2) break;
-      if (n.verdict !== verdict || seen.has(n.nationality)) continue;
-      chosen.push(n);
-      seen.add(n.nationality);
-      taken++;
-    }
-  }
-  chosen.sort((a, b) => a.nationality.localeCompare(b.nationality, "en-GB"));
-  const offName = (k) => D.offenceName(k);
-  const basisLine = (n) =>
-    [["birth", "Country of birth basis"], ["passport", "Passport basis"]]
-      .filter(([b]) => n[b])
-      .map(([b, label]) => `${label}: ${ratioRange(n[b].envelope.min, n[b].envelope.max)}`)
-      .concat(n.passport ? [] : ["No passport population estimate"]);
-  const body = (z, size) => {
-    const box = (n) =>
-      col({ boxSizing: "border-box", gap: "6px", padding: `${size === "portrait" ? 22 : 14}px`, background: C.panel, borderRadius: "6px", borderTop: `5px solid ${VERDICT_COLOUR[n.verdict]}`, width: size === "portrait" ? "456px" : "540px" },
-        text({ fontSize: `${z.body}px`, fontWeight: 600, color: C.text }, `${n.nationality}: ${D.offenceShort(n.offenceKey).toLowerCase()}`),
-        text({ fontSize: `${z.small}px`, fontWeight: 600, color: VERDICT_COLOUR[n.verdict] }, `${VERDICT_WORD[n.verdict]} on every measure`),
-        basisLine(n).map((l) => text({ fontSize: `${z.small}px`, color: C.muted }, l)),
-        text({ fontSize: `${z.small}px`, color: C.muted }, `${F.observedText(n)} occasions, 2020 to 2025`)
-      );
-    return col({ gap: `${size === "portrait" ? 22 : 12}px` },
-      row({ width: `${z.inner}px`, gap: "20px", flexWrap: "wrap" }, chosen.map(box)),
-      para(z, { fontSize: `${z.small - 1}px`, color: C.muted, lineHeight: 1.3  },
-        "Ratio to the age and sex benchmark, main model. Chosen by size: the two above and two below with the most occasions, one per nationality, among results reproduced twice. Alphabetical. Every nationality is in the table on the site.")
-    );
-  };
-  cards.push({
-    name: "08-four-single-results",
-    kicker: "By nationality and offence group, 2020 to 2025",
-    title: "Four results where every measure agrees",
-    body,
-    source: ANALYSIS_LINE("Tables 1A to 6A"),
-    figures: chosen.map((n) => `${n.nationality}, ${offName(n.offenceKey)}: ${n.verdict}; ${basisLine(n).join("; ")}; ${F.observedText(n)} conviction occasions 2020 to 2025 (main-model envelopes, reproduced twice; occasions count reproduced twice at its bounds)`),
-    post: "Four nationality results by offence group, 2020 to 2025, where every measure agrees: two above what age and sex predict and two below, chosen by the number of conviction occasions behind them. Every other result is in the table.",
-    caveat: "HOLD: do not post without Tom's decision. The presentation check (18 December 2026) found that a standalone share card naming four nationalities beside offence groups reads, once cropped, as linking a nationality to a crime, and that choosing by number of occasions is a ranking by volume. The brief asked for this card; the table carries the same results with every other nationality beside them. Selection rule: verdict above or below; both population bases' main-model ranges reproduced twice; single offence groups only (not the six-group total, not 2020 to 2022 violence, not detailed codes); most conviction occasions at the lower bound; two above and two below; one result per nationality."
+    post: "Conviction occasions under a foreign nationality against age and sex, 2020 to 2025: theft below on every measure; sexual assault on a female above for usual residents, not tested against people not usually resident; the rest not distinguishable from 1.",
   });
 }
 
@@ -606,24 +595,24 @@ let chosen = [];
     col({ gap: `${size === "portrait" ? 30 : 14}px` },
       row({ gap: `${size === "portrait" ? 40 : 60}px` },
         col({ gap: "4px" }, text({ fontFamily: "Source Serif 4", fontWeight: 600, fontSize: `${z.big}px`, color: C.accent, lineHeight: 1 }, h("ico.threshold")),
-          para(z, { fontSize: `${z.small}px`, color: C.muted, width: `${size === "portrait" ? 400 : 420}px`, lineHeight: 1.3  }, "Counts below this could be withheld, the Information Commissioner found")),
+          para(z, { fontSize: `${z.small}px`, color: C.muted, width: `${size === "portrait" ? 400 : 420}px`, lineHeight: 1.3  }, "Numbers below this: the personal information exemption applied, the Commissioner's decision found")),
         col({ gap: "4px" }, text({ fontFamily: "Source Serif 4", fontWeight: 600, fontSize: `${z.big}px`, color: C.above, lineHeight: 1 }, h("release.threshold")),
           para(z, { fontSize: `${z.small}px`, color: C.muted, width: `${size === "portrait" ? 400 : 420}px`, lineHeight: 1.3  }, "Counts below this are suppressed in the release"))
       ),
       para(z, { fontSize: `${z.body}px`, color: C.text, lineHeight: 1.35  },
-        `Decision notice ${ICO.reference} (${ICO.date}) found the personal information exemption applies to counts below ${show("ico.threshold")}, not to counts of ${show("ico.threshold")} or more. The Commissioner's page lists the case as under appeal at the Information Tribunal, ${ICO.tribunal}.`),
+        `The Information Commissioner's decision of ${ICO.date} (${ICO.reference}) found that section 40(2), the personal information exemption, applied only to numbers below ${show("ico.threshold")}. The Commissioner's page lists that decision as under appeal (${ICO.tribunal}).`),
       para(z, { fontSize: `${z.body}px`, color: C.text, lineHeight: 1.35  },
-        `In the workbook, ${h("fault.cells.suppressed")} of ${h("fault.cells.total")} cells are suppressed. The release does not mention the notice or the appeal.`)
+        `In the workbook, ${h("fault.cells.suppressed")} of ${h("fault.cells.total")} cells are suppressed. The release does not mention the decision or the appeal.`)
     );
   cards.push({
     name: "10-five-against-ten",
     kicker: "What was withheld",
-    title: `Only counts below ${show("ico.threshold")} could be withheld, the Commissioner found. The Ministry suppressed below ${show("release.threshold")}.`,
+    title: `The Commissioner found the personal information exemption covered numbers below ${show("ico.threshold")}. The release suppresses below ${show("release.threshold")}.`,
     body,
     source: `Source: Information Commissioner's Office, decision notice ${ICO.reference}, ${ICO.date}; Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025, information sheet and data tables, 18 December 2026.`,
     figures: ["ico.threshold", "release.threshold", "fault.cells.suppressed", "fault.cells.total", `Decision notice ${ICO.reference}, ${ICO.date}; tribunal reference ${ICO.tribunal} (from the Commissioner's own summary page)`],
-    post: `The Information Commissioner found only counts below ${show("ico.threshold")} could be withheld (${ICO.reference}). The Ministry of Justice's convictions by nationality release suppresses every count below ${show("release.threshold")}. The case is listed as under appeal.`,
-    caveat: "The title does not say the Commissioner ordered publication: the summary page confirms the finding on the exemption, and the step and its deadline come only from a third-party copy of the notice."
+    post: `The Information Commissioner's decision of ${ICO.date} found the personal information exemption applied only to numbers below ${show("ico.threshold")}; it is listed as under appeal. The Ministry of Justice's convictions by nationality release suppresses below ${show("release.threshold")}.`,
+    caveat: "Worded as the decision's finding on one exemption, never as an order or as what may be withheld: the summary page confirms the finding, and the step and its deadline come only from a third-party copy of the notice. The card does not say the release answers the decision."
   });
 }
 
@@ -658,12 +647,13 @@ md.push("# Convictions by nationality: social cards, 18 December 2026", "");
 md.push(`Generated by \`node scripts/build/convictions-cards.mjs\` from the figure record (src/lib/convictions-figures.ts). Every figure named below was reproduced twice by the analysis; the script refuses any other. Each card is written at 1080x1350 and 1200x675.`, "");
 md.push("Every card carries: the source line, \"Conviction occasions, not people.\", the site address, and no publisher name.", "");
 
+const RENDER_WAITING = process.argv.includes("--include-waiting");
 for (const card of cards) {
   used.clear();
   const files = [];
   for (const size of ["portrait", "landscape"]) {
     const tree = frame(size, card);
-    files.push(await render(card.name, size, tree));
+    files.push(card.wait && !RENDER_WAITING ? join(OUT, `${card.name}-${SIZES[size].w}x${SIZES[size].h}.png`) : await render(card.name, size, tree));
   }
   const post = card.post.replace(/\s+/g, " ").trim();
   if ([...post].length > 270) throw new Error(`${card.name}: post text is ${[...post].length} characters`);
@@ -687,12 +677,5 @@ for (const card of cards) {
   if (card.caveat) md.push(`**Note:** ${card.caveat}`, "");
 }
 
-md.push("## Choosing the four results on card 08", "");
-md.push(
-  "Width of evidence was read as the number of conviction occasions behind a result. Among nationality and offence group results whose verdict is above or below on every measure, and whose main-model range on each population basis was reproduced twice, the script takes the two above and the two below with the most occasions at the lower suppression bound, one result per nationality, excluding the six-group total, violence (2020 to 2022 only) and the detailed codes. Taking the four largest regardless of verdict would have given four results above from two nationalities, which would misstate the balance of the results. Chosen: " +
-    chosen.map((n) => `${n.nationality}, ${D.offenceName(n.offenceKey).toLowerCase()} (${n.verdict})`).join("; ") +
-    ".",
-  ""
-);
 writeFileSync(join(OUT, "cards.md"), md.join("\n") + "\n");
 console.log(`Wrote ${cards.length * 2} cards and cards.md to ${OUT}`);
