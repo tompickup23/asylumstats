@@ -1,25 +1,25 @@
 {
   "source": "Home Office, migrants detected crossing the English Channel in small boats",
-  "sourceFile": "11_December_2026_Small_boats_-_time_series.ods",
+  "sourceFile": "18_December_2026_Small_boats_-_time_series.ods",
   "landing": "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats",
   "cadence": "weekly (Fridays)",
   "coverageStart": "2018-01-01",
-  "coverageEnd": "2026-12-10",
-  "latestWeekEnding": "2026-12-06",
+  "coverageEnd": "2026-12-16",
+  "latestWeekEnding": "2026-12-13",
   "yearToDate": {
-    "asAt": "2026-12-10",
+    "asAt": "2026-12-16",
     "year": 2026,
     "arrivals": 25636,
     "priorYear": 2025,
-    "priorYearArrivals": 39292,
-    "changePct": -34.8
+    "priorYearArrivals": 40155,
+    "changePct": -36.2
   },
   "latestWeek": {
-    "weekEnding": "2026-12-06",
-    "arrivals": 1248,
-    "boats": 19,
-    "migrantsPrevented": 227,
-    "eventsPrevented": 18
+    "weekEnding": "2026-12-13",
+    "arrivals": 405,
+    "boats": 7,
+    "migrantsPrevented": 463,
+    "eventsPrevented": 19
   },
   "completeCalendarYears": {
     "2018": 299,
@@ -3293,6 +3293,13 @@
       "boats": 19,
       "migrantsPrevented": 227,
       "eventsPrevented": 18
+    },
+    {
+      "weekEnding": "2026-12-13",
+      "arrivals": 405,
+      "boats": 7,
+      "migrantsPrevented": 463,
+      "eventsPrevented": 19
     }
   ],
   "daily": [
@@ -19623,6 +19630,36 @@
     },
     {
       "date": "2026-12-10",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-11",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-12",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-13",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-14",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-15",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-16",
       "arrivals": 0,
       "boats": 0
     }

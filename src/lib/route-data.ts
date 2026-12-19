@@ -216,7 +216,8 @@ export interface LocalRouteAreaSummary {
   population: number;
   /**
    * Null where Reg_02 prints "*" (suppressed: fewer than 5 people, or secondary
-   * suppression, Homes for Ukraine note 9). The reason is in notPublished. Never 0 for that.
+   * suppression, the Homes for Ukraine note on disclosure control). The reason is in
+   * notPublished. Never 0 for that.
    */
   homesForUkraineArrivals: number | null;
   homesForUkraineRate: number | null;

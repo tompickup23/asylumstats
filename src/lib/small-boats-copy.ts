@@ -31,6 +31,15 @@ export function smallBoatsPeriodLabel(b: SmallBoatsYear): string {
   return `1 January to ${formatLongDate(b.asAt)}`;
 }
 
+/**
+ * "no one", "1 person in 1 boat", "1,234 people in 21 boats": who arrived in a span of
+ * days, for "..., <this> arrived". A span with no crossings is "no one", never "0 people".
+ */
+export function arrivalsInBoats(arrivals: number, boats: number): string {
+  if (arrivals === 0) return "no one";
+  return `${fmtInt(arrivals)} ${arrivals === 1 ? "person" : "people"} in ${fmtInt(boats)} ${boats === 1 ? "boat" : "boats"}`;
+}
+
 /** "No one crossed", "1 person crossed", "1,234 people crossed". */
 export function peopleCrossed(count: number): string {
   if (count === 0) return "No one crossed";

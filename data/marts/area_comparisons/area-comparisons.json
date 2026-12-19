@@ -12,7 +12,7 @@
     "councils": 361,
     "rule": "Every council in the Home Office Reg_02 table, across the UK. HMRC publishes median income for England, Scotland, Wales and Northern Ireland councils in the same table 3.14, so no nation is dropped; countryName is carried on each council so a consumer can narrow to one nation. Fifths and correlations are UK-wide.",
     "cautions": [
-      "Population is the mid-2025 estimate for every nation: ONS for England and Wales, NRS for Scotland and NISRA for Northern Ireland (Home Office workbook table notes 6 to 8, year ending September 2026 edition).",
+      "Population is the mid-2025 estimate for every nation: ONS for England and Wales, NRS for Scotland and NISRA for Northern Ireland (Home Office workbook table notes 6, 7 and 8, year ending September 2026 edition).",
       "The Home Office reports a known undercount of Homes for Ukraine arrivals into Northern Ireland via the Common Travel Area.",
       "Scottish and Welsh government super sponsor arrivals have no council and are not in any council figure.",
       "HMRC says sub-UK income estimates should be treated with particular caution, and table 3.14 does not fully capture people whose sole income is the state pension (table notes 1 and 4).",
@@ -29,7 +29,7 @@
       "dateMeaning": "Snapshot date the counts are as at (last day of the quarter).",
       "publishedAt": "2026-11-26",
       "sourceUrl": "https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-regional-and-local-authority-data",
-      "attachmentUrl": "https://assets.publishing.service.gov.uk/media/6b04824b992d28898996bcb4/regional-and-local-authority-dataset-sep-2026.ods",
+      "attachmentUrl": "https://assets.publishing.service.gov.uk/media/6b2280bae5a4867a05ed2778/regional-and-local-authority-dataset-sep-2026.ods",
       "rowNote": "Read by scripts/transform/transform-routes.mjs from the column positions given on each measure. The worksheet row of each council is not held."
     },
     "homeOfficeEngland": {
@@ -41,7 +41,7 @@
       "date": "2026-09-30",
       "publishedAt": "2026-11-26",
       "sourceUrl": "https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-regional-and-local-authority-data",
-      "attachmentUrl": "https://assets.publishing.service.gov.uk/media/6b04824b992d28898996bcb4/regional-and-local-authority-dataset-sep-2026.ods"
+      "attachmentUrl": "https://assets.publishing.service.gov.uk/media/6b2280bae5a4867a05ed2778/regional-and-local-authority-dataset-sep-2026.ods"
     },
     "hmrc": {
       "publisher": "HM Revenue & Customs",
@@ -111,7 +111,7 @@
         "column": "D",
         "counts": "Arrivals into the UK under the Homes for Ukraine sponsorship scheme, assigned to the council by the postcode of the sponsor's address (or the accommodation address if the applicant is not staying with the sponsor). A count of arrivals, not of people living in the council now: the Home Office says it is not necessarily where the person is and is not wholly comparable with the asylum and Afghan figures, which are stocks. Excludes the Scottish and Welsh government super sponsor routes and the Ukraine Family Scheme. May include some duplicate records. The workbook does not state the start date of the count in its notes.",
         "kind": "arrivals",
-        "definitionSource": "Home Office, Immigration system statistics: regional and local authority data, workbook Notes sheet, notes relating to Homes for Ukraine 1, 2, 4, 6 and 7, and the Reg_02 column D header; read from the year ending September 2026 edition (published 26 November 2026). Homes for Ukraine notes 1 to 9 are word for word the same in the year ending June 2026 edition.",
+        "definitionSource": "Home Office, Immigration system statistics: regional and local authority data, workbook Notes sheet, notes relating to Homes for Ukraine (notes 1, 2, 4, 6 and 7), and the Reg_02 column D header; read from the year ending September 2026 edition (published 26 November 2026). The Homes for Ukraine notes are word for word the same in the year ending June 2026 edition.",
         "inputField": "homesForUkraineArrivals",
         "date": "2026-09-30",
         "dateMeaning": "Arrivals recorded up to this date."
@@ -129,7 +129,7 @@
     "population": {
       "column": "P",
       "header": "Population",
-      "counts": "Residents, as published in Reg_02 beside the counts: ONS mid-2025 estimates for England and Wales (table MYE4), NRS mid-2025 estimates for Scotland, and NISRA mid-2025 estimates for Northern Ireland, per the workbook table notes 6 to 8 (year ending September 2026 edition). The denominator for every rate."
+      "counts": "Residents, as published in Reg_02 beside the counts: ONS mid-2025 estimates for England and Wales (table MYE4), NRS mid-2025 estimates for Scotland, and NISRA mid-2025 estimates for Northern Ireland, per the workbook table notes 6, 7 and 8 (year ending September 2026 edition). The denominator for every rate."
     },
     "medianIncome": {
       "label": "Median total income of income taxpayers",

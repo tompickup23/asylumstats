@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T04:47:04.740Z",
+  "generatedAt": "2026-12-19T16:15:45.173Z",
   "localSnapshotDate": "2026-09-30",
   "routeFamilies": [
     {
@@ -9749,7 +9749,7 @@
     {
       "source_id": "local_immigration_groups",
       "source_url": "https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-regional-and-local-authority-data",
-      "attachment_url": "https://assets.publishing.service.gov.uk/media/6b04824b992d28898996bcb4/regional-and-local-authority-dataset-sep-2026.ods",
+      "attachment_url": "https://assets.publishing.service.gov.uk/media/6b2280bae5a4867a05ed2778/regional-and-local-authority-dataset-sep-2026.ods",
       "methodology_url": "https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-regional-and-local-authority-data",
       "release_date": "2026-11-26",
       "period_label": "Year ending September 2026"

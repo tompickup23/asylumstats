@@ -6,6 +6,7 @@ import dashboard from "../data/live/route-dashboard.json";
 import { loadLocalRouteLatest, type LocalRouteAreaSummary } from "./route-data";
 import { projectionCode } from "./ethnic-projections";
 import { ASYLUM_DISPERSAL_GRANT, COST_PER_NIGHT, SUPPORT_RATES } from "./official-figures";
+import { regNotes } from "./reg-notes";
 import { PER_TAXPAYER_GBP, UK_TAXPAYERS, UK_TAXPAYERS_SOURCE, TRUE_COST_SOURCE } from "./true-cost";
 
 /**
@@ -25,7 +26,7 @@ const countSource = dashboard.sources.find(s => s.source_id === "local_immigrati
 if (!countSource) throw new Error("Area costs require the local Home Office source record.");
 
 export const AREA_COST_SOURCES = {
-  counts: { ...countSource, table: "Reg_02", accommodationNotes: "Note 24" },
+  counts: { ...countSource, table: "Reg_02", accommodationNotes: `Supported Asylum seekers ${regNotes("accommodationTypes")}` },
   taxpayers: taxpayers.sources.hmrc_spi,
   population: population.source,
   dwellings: { url: dwellings.sourceUrl, title: dwellings.source, updated: dwellings.lastUpdated },

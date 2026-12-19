@@ -92,11 +92,11 @@ export function leaders(list: LocalRouteAreaSummary[], value: (a: LocalRouteArea
 /**
  * Homes for Ukraine arrivals, or null where the Home Office did not print a number.
  *
- * Reg_02 suppresses counts under 5 with "*" (Homes for Ukraine note 9). Since R758 the
- * routes transform carries "*" as null with the reason in notPublished; before it, "*" was
- * read as 0. In the year ending September 2026 workbook, as in March and June 2026, the
- * only "*" cells in the column are City of London and the Isles of Scilly, which table
- * note 5 names as suppressed. A zero in a mart written before R758 is still shown as not
+ * Reg_02 suppresses counts under 5 with "*" (the Homes for Ukraine note on disclosure
+ * control). Since R758 the routes transform carries "*" as null with the reason in
+ * notPublished; before it, "*" was read as 0. In the year ending September 2026 workbook,
+ * as in March and June 2026, the only "*" cells in the column are City of London and the
+ * Isles of Scilly, which a table note names as suppressed. A zero in a mart written before R758 is still shown as not
  * published, because no council has a printed 0 in this column in any edition held.
  */
 export function ukraineArrivals(area: LocalRouteAreaSummary): number | null {

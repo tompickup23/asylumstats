@@ -285,6 +285,13 @@ jobs:
           git commit -m "data: refresh that failed the tests $(date -u +%Y-%m-%d)"
           git push origin "$branch"
           gh label create refresh-failed --color B60205 --description "Refreshed data failed the tests" --force
+          # One open issue at a time: a refresh that keeps failing comments on it rather than
+          # opening another each run (issues 237, 238 and 243 were the same failure).
+          open="$(gh issue list --label refresh-failed --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "Failed again in $RUN_URL. Data: branch \`$branch\`."
+            exit 0
+          fi
           gh issue create --label refresh-failed \
             --title "Data refresh failed the tests ($(date -u +%Y-%m-%d))" \
             --body "The refreshed data failed \`npm test\` or the headline check against the Home Office tables, and was not committed to main. The live site keeps the last data that passed.
