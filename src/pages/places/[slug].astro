@@ -30,7 +30,7 @@ import { buildAbsoluteUrl, buildPlaceStructuredData, getPublicPlaceAreas, placeB
 import { getUkPlacesRecord, ukPlacesUrl } from "../../lib/ukplaces-registry";
 import {
   getEthnicProjection, getEthnicCompositionTimeline,
-  getReligionData, getNativityData, getStochasticData,
+  getReligionData, getNativityData, getStochasticData, PROJECTION_MODEL_VERSION,
   getShiftShareData, getDiversityIndex, getEnglishProficiency,
   getMigrationProfile, getSocioeconomicData
 } from "../../lib/ethnic-projections";
@@ -197,9 +197,9 @@ const wbi2051 = publishableValue(
   ethnicProjection?.projections?.["2051"]?.white_british ?? null
 );
 const wbi2051Band = consistentBand(wbi2051, stochasticData?.[2051]?.wbi ?? null);
-// Only where the stochastic interval is withheld. 220 of 361 areas publish that one; the
-// remaining 141 printed a bare 24.6%-style figure at a thirty-year horizon with nothing on
-// it. This gives those an interval without ever putting two different kinds on one number.
+// Only where the stochastic interval is withheld. Model v8.1 publishes no stochastic
+// interval, so every area takes this one; under v8.0, 220 of 361 areas published the
+// stochastic one. Never two different kinds of interval on one number.
 const wbi2051Sensitivity = wbi2051Band ? null : whiteBritishShareRange(area.areaCode, 2051);
 
 const relChartLines = religionData ? (() => {
@@ -523,7 +523,9 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
         confidenceBand={ethConfidenceBand}
         nowYear={2021}
         yLabel="% of population"
-        caption="Each line shows one ethnic group's share of the local population. The shaded band is the 80% confidence range. Values after 2051 are illustrative only."
+        caption={ethConfidenceBand
+          ? "Each line shows one ethnic group's share of the local population. The shaded band is the 80% confidence range. Values after 2051 are illustrative only."
+          : "Each line shows one ethnic group's share of the local population. Values after 2051 are illustrative only."}
       />
       {publishableTimeline.length > 0 && (
         <div style="margin-top: 1.25rem;">
@@ -531,9 +533,9 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
         </div>
       )}
       <details class="method-note" style="margin-top: 0.5rem;">
-        <summary class="tiny" style="cursor: pointer; opacity: 0.6;">Model: Hamilton-Perry single-year CCRs, 1,000 Monte Carlo simulations, SNPP-constrained</summary>
+        <summary class="tiny" style="cursor: pointer; opacity: 0.6;">Model: Hamilton-Perry single-year CCRs, model v{PROJECTION_MODEL_VERSION}, held to control totals</summary>
         <p class="tiny" style="margin-top: 0.4rem; opacity: 0.5;">
-          Census 2011 to 2021 cohort change ratios. Shaded band = 80% confidence interval from stochastic perturbation. Not a forecast.
+          Census 2011 to 2021 cohort change ratios, held by age and sex to control totals built from ONS and Welsh Government estimates and projections.{ethConfidenceBand ? " Shaded band = 80% confidence interval from stochastic perturbation." : ""} Not a forecast.
         </p>
       </details>
 

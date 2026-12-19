@@ -28,6 +28,8 @@ interface CensusPoint {
   total_population: number;
   groups: Groups;
   groups_absolute?: Groups;
+  /** TS021 shares as published, beside the model base in `groups` (model v8.1 on). */
+  census_groups?: Groups;
 }
 interface Area {
   areaName: string;
@@ -49,6 +51,19 @@ const SHARE_TOLERANCE_PP = 0.05;
  * The defect this guards against moved shares by 0.26pp or more.
  */
 const MODEL_BASE_TOLERANCE_PP = 0.06;
+
+/**
+ * From model v8.1 some model bases are not observations: the custom dataset
+ * suppresses them, so their cells are fitted to RM032 and TS009, and their 2021
+ * shares in `groups` are the fitted base, not TS021. The file's own methodology
+ * names them with their codes, so they are read from it rather than typed here.
+ * The Isles of Scilly, about 2,000 people, is the one past 0.06pp under v8.1: two
+ * people either way.
+ */
+const methodology = (rawProjections as unknown as { methodology?: string }).methodology ?? "";
+const fittedSentence = methodology.match(/bases of \d+ authorities are estimates[^]*?They are ([^]*?)\. Census 2011/);
+const FITTED_BASES = new Set(fittedSentence ? [...fittedSentence[1].matchAll(/\(([EW]\d{8})\)/g)].map((m) => m[1]) : []);
+const FITTED_BASE_TOLERANCE_PP = 0.15;
 
 const MANIFEST_PATH = path.resolve("data/raw/manifests/census_ethnic_groups.json");
 
@@ -125,7 +140,8 @@ describe("Census fields agree with themselves", () => {
     const failures: string[] = [];
     for (const [code, field, p] of points()) {
       if (!p.groups_absolute || !(p.total_population > 0)) continue;
-      const tolerance = field === "current" && areas[code].projections_detail ? MODEL_BASE_TOLERANCE_PP : SHARE_TOLERANCE_PP;
+      const modelled = field === "current" && areas[code].projections_detail;
+      const tolerance = !modelled ? SHARE_TOLERANCE_PP : FITTED_BASES.has(code) ? FITTED_BASE_TOLERANCE_PP : MODEL_BASE_TOLERANCE_PP;
       for (const g of GROUP_KEYS) {
         const fromCounts = ((p.groups_absolute[g] ?? 0) / p.total_population) * 100;
         const diff = fromCounts - (p.groups[g] ?? 0);
@@ -137,6 +153,27 @@ describe("Census fields agree with themselves", () => {
       }
     }
     expect(failures.length, `${failures.length} disagreements, first: ${failures.slice(0, 8).join("; ")}`).toBe(0);
+  });
+
+  it("reads the fitted bases from the file's methodology when it names any", () => {
+    if (!/estimates, not observations/.test(methodology)) return;
+    expect(FITTED_BASES.size, "fitted bases named in the methodology").toBeGreaterThan(0);
+    for (const code of FITTED_BASES) expect(areas[code], code).toBeDefined();
+  });
+
+  it("publishes TS021 shares that agree with the counts beside them", () => {
+    const failures: string[] = [];
+    for (const [code, a] of Object.entries(areas)) {
+      const p = a.current;
+      if (!p.census_groups || !p.groups_absolute || !(p.total_population > 0)) continue;
+      for (const g of GROUP_KEYS) {
+        const fromCounts = ((p.groups_absolute[g] ?? 0) / p.total_population) * 100;
+        if (Math.abs(fromCounts - (p.census_groups[g] ?? 0)) > SHARE_TOLERANCE_PP) {
+          failures.push(`${code} ${a.areaName} ${g}: census_groups ${p.census_groups[g]}, counts ${fromCounts.toFixed(2)}`);
+        }
+      }
+    }
+    expect(failures.length, failures.slice(0, 8).join("; ")).toBe(0);
   });
 
   it("holds a positive total for every 2011 baseline", () => {
@@ -163,7 +200,15 @@ describe("Census fields agree with the Census extracts", () => {
     expect(manifest, `missing ${path.relative(process.cwd(), MANIFEST_PATH)}`).not.toBeNull();
     for (const [field, year] of [["current", 2021], ["baseline", 2011]] as const) {
       const file = nationalShares(field, year);
-      const census = manifest.national[String(year)];
+      // The manifest holds two 2011 totals: the 307 areas with unchanged codes, and
+      // England and Wales as a whole. From model v8.1 every authority carries a 2011
+      // baseline (the eleven formed since 2011 as the sum of their districts), so the
+      // file covers England and Wales; before, only the 307 did.
+      const withBaseline = distinctAreaCodes().filter((c) => areas[c][field].year === year).length;
+      const census =
+        year === 2011 && withBaseline === distinctAreaCodes().length
+          ? manifest.englandAndWales[String(year)]
+          : manifest.national[String(year)];
       expect(file.total, `${year} total`).toBe(census.total);
       for (const g of GROUP_KEYS) expect(file[g], `${year} ${g}`).toBe(census.groups[g]);
     }
