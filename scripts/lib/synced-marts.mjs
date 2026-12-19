@@ -10,6 +10,7 @@ export const SYNCED = {
   "uk_routes/local-route-latest.json": "local-route-latest.json",
   "uk_routes/local-route-releases.json": "local-route-releases.json",
   "uk_routes/regional-support-history.json": "regional-support-history.json",
+  "uk_routes/regional-la-notes.json": "regional-la-notes.json",
   // Renamed on the way through: the mart is national-route-dashboard, the site has
   // always imported it as route-dashboard.
   "uk_routes/national-route-dashboard.json": "route-dashboard.json",

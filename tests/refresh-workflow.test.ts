@@ -53,3 +53,13 @@ describe("refresh job: area comparisons", () => {
     );
   });
 });
+
+describe("refresh job: parked data", () => {
+  it("comments on an open refresh-failed issue rather than opening another", () => {
+    const park = step("Park refreshed data that failed the tests");
+    const list = park.indexOf("gh issue list --label refresh-failed --state open");
+    expect(list).toBeGreaterThan(-1);
+    expect(park.indexOf('gh issue comment "$open"')).toBeGreaterThan(list);
+    expect(park.indexOf("gh issue create --label refresh-failed")).toBeGreaterThan(park.indexOf('gh issue comment "$open"'));
+  });
+});
