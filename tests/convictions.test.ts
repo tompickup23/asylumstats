@@ -658,10 +658,10 @@ describe("convictions pre-launch check", () => {
     expect(answer).toMatch(/above the age and sex benchmark on every basis tested for usual residents/);
   });
 
-  it.skipIf(!existsSync(BUILT_HUB))("leads the built hub's benchmark table with the six groups without violence", () => {
+  it.skipIf(!existsSync(BUILT_HUB))("leads the built hub's benchmark results with the six groups without violence", () => {
     const html = readFileSync(BUILT_HUB, "utf8");
     const table = html.slice(html.indexOf('id="cv-bench"'), html.indexOf('id="cv-trends"'));
-    const firstRow = text(table.match(/<th scope="row"[^>]*>[\s\S]*?<\/th>/)![0]);
+    const firstRow = text(table.match(/<h4[^>]*>[\s\S]*?<\/h4>/)![0]);
     expect(firstRow).toMatch(/Six groups without violence/i);
   });
 

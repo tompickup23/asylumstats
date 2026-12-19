@@ -3,10 +3,14 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import { getLeagueTables, sourceLine, tablePath, TABLES_HUB } from "../../lib/league-tables";
 import { SITE_URL, buildAbsoluteUrl, breadcrumbListNode } from "../../lib/site";
+import { CONVICTIONS_TABLE_PATH } from "../../lib/convictions-section";
+import { nationalityRecords } from "../../lib/convictions-figures";
 
 const tables = getLeagueTables();
 const crumbs = [{ label: "League tables" }];
 const source = tables[0].source;
+/** The convictions table is listed here but is not a league table: alphabetical, never ranked. */
+const convictionsResults = nationalityRecords().length;
 ---
 
 <BaseLayout
@@ -39,6 +43,7 @@ const source = tables[0].source;
     </p>
     <p class="tables-source">Source: {sourceLine(source)}.</p>
     <p class="tables-source">The illegal working table is built from the Home Office's named penalty lists instead; its source is on the table.</p>
+    <p class="tables-source">The convictions by recorded nationality table is built from the Ministry of Justice release of 18 December 2026. It is alphabetical and ranks nothing.</p>
   </section>
 
   <section class="shell tables-grid" aria-label="League tables">
@@ -51,6 +56,13 @@ const source = tables[0].source;
         <span class="tables-card-cta">Open the table &rarr;</span>
       </a>
     ))}
+    <a class="tables-card" href={CONVICTIONS_TABLE_PATH}>
+      <span class="tables-card-title">Convictions by recorded nationality</span>
+      <span class="tables-card-figure">{convictionsResults}</span>
+      <span class="tables-card-label">results by recorded nationality and offence, alphabetical, not ranked</span>
+      <span class="tables-card-summary">Conviction occasions 2020 to 2025 on the Police National Computer, each set against what age and sex alone would give, with the range on every usable population measure.</span>
+      <span class="tables-card-cta">Open the table &rarr;</span>
+    </a>
   </section>
 
   <section class="shell tables-foot">

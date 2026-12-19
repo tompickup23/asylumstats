@@ -170,9 +170,7 @@
   --cv-below-light: #a9c4da;
   --cv-neutral: #8a939b;
 }
-.cv-swatch,
-.cv-grid .cv-verdict::before {
-  content: "";
+.cv-swatch {
   display: inline-block;
   width: 0.85em;
   height: 0.85em;
@@ -183,35 +181,29 @@
   border: 2px solid var(--cv-neutral);
   background: transparent;
 }
-.cv-swatch[data-v="above"],
-.cv-grid .cv-verdict[data-v="above"]::before {
+.cv-swatch[data-v="above"] {
   background: var(--cv-above);
   border-color: var(--cv-above);
 }
-.cv-swatch[data-v="above on the country of birth measure only"],
-.cv-grid .cv-verdict[data-v="above on the country of birth measure only"]::before {
+.cv-swatch[data-v="above on the country of birth measure only"] {
   background: var(--cv-above-light);
   border-color: var(--cv-above-light);
 }
 .cv-verdict[data-v="above on the country of birth measure only"] {
   white-space: normal;
 }
-.cv-swatch[data-v="below"],
-.cv-grid .cv-verdict[data-v="below"]::before {
+.cv-swatch[data-v="below"] {
   background: var(--cv-below);
   border-color: var(--cv-below);
 }
-.cv-swatch[data-v="below on the country of birth measure only"],
-.cv-grid .cv-verdict[data-v="below on the country of birth measure only"]::before {
+.cv-swatch[data-v="below on the country of birth measure only"] {
   background: var(--cv-below-light);
   border-color: var(--cv-below-light);
 }
-.cv-swatch[data-v="depends on the population measure"],
-.cv-grid .cv-verdict[data-v="depends on the population measure"]::before {
+.cv-swatch[data-v="depends on the population measure"] {
   background: repeating-linear-gradient(45deg, var(--cv-neutral) 0 2px, transparent 2px 4px);
 }
-.cv-swatch[data-checked="single_run"],
-.cv-grid .cv-verdict[data-checked="single_run"]::before {
+.cv-swatch[data-checked="single_run"] {
   border-style: dotted;
 }
 .cv-legend {
@@ -253,14 +245,32 @@
   top: 0;
   z-index: 2;
   background: var(--bg-card);
-  min-width: 7.5rem;
+  min-width: 4.75rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
 }
 .cv-grid thead th:first-child {
   left: 0;
   z-index: 3;
 }
 .cv-grid td {
-  min-width: 7.5rem;
+  min-width: 4.75rem;
+  padding: 0.45rem 0.5rem;
+}
+/* The full result stays in the cell for screen readers and search; sighted readers get the glyph swatch, its key and the range. */
+.cv-grid .cv-verdict {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.cv-grid .cv-swatch {
+  margin-bottom: 0.2rem;
+}
+.cv-grid .cv-range {
+  font-size: 0.74rem;
 }
 .cv-empty {
   color: var(--text-muted);
@@ -309,4 +319,94 @@
 /* Row labels such as "Sexual assault on a female (code 20A.2), 2020 to 2025" need room to read. */
 .cv-table th[scope="row"] {
   min-width: 11rem;
+}
+
+/* Benchmark results as cards: the result first, the figures under it, so nothing sits off-screen. */
+.cv-bench .cv-bench-title {
+  margin: 1.4rem 0 0.5rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+/* auto-fit, so a group with one result fills the row instead of leaving half of it empty. */
+.cv-bench-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 0.75rem;
+}
+.cv-bench-card {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+}
+.cv-bench-card h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+.cv-bench-result {
+  margin: 0 0 0.6rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.cv-bench-card dl {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  font-size: 0.88rem;
+}
+.cv-bench-card dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.3rem;
+}
+.cv-bench-card dt {
+  color: var(--text-muted);
+}
+.cv-bench-card dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* A swatch that carries a glyph: up for above, down for below, so the state never rests on colour alone. */
+.cv-bench-result .cv-swatch,
+.cv-grid .cv-swatch,
+.cv-legend .cv-swatch {
+  width: 1.15rem;
+  height: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: -0.2rem;
+  color: #fff;
+}
+.cv-swatch[data-v="above on the country of birth measure only"],
+.cv-swatch[data-v="below on the country of birth measure only"] {
+  color: #1b1b1b;
+}
+
+/* Full table: notes sit in their own row under each result, across the whole width. */
+.cv-table tr:has(+ tr.cv-note-row) > * {
+  border-bottom: 0;
+}
+.cv-table tr.cv-note-row td {
+  padding-top: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Tables that scroll sideways on a phone keep their row label in view. */
+.cv-table th[scope="row"] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg-card);
 }
