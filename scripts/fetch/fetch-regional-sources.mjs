@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { REFUSAL_MAX_AGE_DAYS, REFUSED_EXIT_CODE, refusalStatus, refusalVerdict } from "../lib/fetch-refusal.mjs";
+import { REFUSAL_MAX_AGE_DAYS, REFUSED_EXIT_CODE, botCheckTitle, refusalStatus, refusalVerdict } from "../lib/fetch-refusal.mjs";
 
 const rawDir = path.resolve("data/raw/regional_sources");
 const manifestDir = path.resolve("data/raw/manifests");
@@ -255,6 +255,13 @@ for (const page of pageDownloads) {
     }
     console.error(`FAIL: ${page.sourceUrl} could not be fetched: ${error.message}`);
     downloadFailures.push({ fileName: page.fileName, sourceUrl: page.sourceUrl });
+    continue;
+  }
+  // A 200 that carries a bot check page is the same refusal as a 403, and worse if kept:
+  // the transform would read it as the source. See scripts/lib/fetch-refusal.mjs.
+  const botCheck = botCheckTitle(readFileSync(path.join(rawDir, page.fileName), "utf8"));
+  if (botCheck) {
+    pageRefusals.push({ status: `bot check page ("${botCheck}")`, sourceUrl: page.sourceUrl });
   }
 }
 

@@ -29,6 +29,35 @@ export function refusalStatus(error) {
   return REFUSAL_STATUSES.has(status) ? status : null;
 }
 
+// A host can also turn a client away with a 200. On 19 December 2026 www.nemp.org.uk
+// answered the refresh runner with a bot check page titled "One moment, please..." where
+// its data page should have been. curl -f saw nothing wrong, the page was saved as the
+// source, and the partner list built from it fell from 12 assets to 8. So the saved page
+// is read as well as the status: a bot check page is a refusal, whatever status carried it.
+const BOT_CHECK_TITLES = [
+  /^one moment,? please/i,
+  /^just a moment/i,
+  /^checking your browser/i,
+  /^attention required/i,
+  /^access denied/i,
+  /^verifying you are human/i,
+  /^are you a robot/i
+];
+
+/**
+ * The title of a saved page when that page is a bot check and not the page asked for,
+ * else null. Only the title is read: a real page that mentions a bot check in its body
+ * is still the real page.
+ */
+export function botCheckTitle(html) {
+  const match = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(String(html ?? ""));
+  if (!match) {
+    return null;
+  }
+  const title = match[1].replace(/\s+/g, " ").trim();
+  return BOT_CHECK_TITLES.some((pattern) => pattern.test(title)) ? title : null;
+}
+
 /**
  * Decide what a refused fetch means, from the date of the last fetch that worked.
  * Returns { skip, ageDays }. No last fetch on record is never a skip: there is
