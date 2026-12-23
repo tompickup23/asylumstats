@@ -194,6 +194,14 @@ describe("the council figure, which is the most misreadable number on the site",
     expect(publishedIncludingRefugeeCouncilGbp / publishedGbp).toBeGreaterThan(1.5);
   });
 
+  it("keeps the asylum-coded part apart from payments to councils for any purpose", () => {
+    const { publishedGbp, publishedAsylumCodedGbp } = reconciliation.councilTest;
+    expect(publishedAsylumCodedGbp).toBeGreaterThanOrEqual(0);
+    // Most payments to councils are business rates, ceremony fees and refunds. A page
+    // that quotes the all-purpose total as asylum money is wrong.
+    expect(publishedAsylumCodedGbp).toBeLessThan(publishedGbp);
+  });
+
   it("says in the data what the difference is", () => {
     expect(reconciliation.councilTest.note).toMatch(/charity/i);
   });

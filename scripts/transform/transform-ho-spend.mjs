@@ -421,6 +421,9 @@ function buildReconciliation(allRows, taggedRows, fy) {
     // tagged subset: a grant to a council would not necessarily carry an asylum code,
     // so restricting to tagged rows would beg the question.
     councils: sum(allInYear.filter((r) => isCouncil(r.supplier))),
+    // Most of that total is not asylum money at all (business rates, citizenship
+    // ceremonies, car parking). This is the part that carries an asylum code.
+    councilsAsylumCoded: sum(taggedInYear.filter((r) => isCouncil(r.supplier))),
     councilsIncludingRefugeeCouncil: sum(allInYear.filter((r) => COUNCIL_RE.test(r.supplier) && !/CORPORATION UK|COMPUTER SCIENCES|ENTRUST|ORACLE|POLICE|FIRE AUTHORITY/i.test(r.supplier)))
   };
 
@@ -489,10 +492,13 @@ function buildReconciliation(allRows, taggedRows, fy) {
       estimatedGbp: 883000000,
       estimatedNote: "£247m dispersal grants plus £636m for unaccompanied children (NAO, 2024-25).",
       publishedGbp: visible.councils,
+      publishedAsylumCodedGbp: visible.councilsAsylumCoded,
       publishedIncludingRefugeeCouncilGbp: visible.councilsIncludingRefugeeCouncil,
       note:
         "Refugee Council is a charity, not a local authority. Counting it, as a naive name " +
-        "search would, roughly trebles the published figure and is wrong."
+        "search would, more than doubles the published figure and is wrong. The published " +
+        "figure is every payment to a council for any purpose; publishedAsylumCodedGbp is the " +
+        "part that carries an asylum expense area or expense type."
     },
     whatThisIsNot:
       "The difference between the two columns is NOT missing, wasted or hidden money. It is " +
