@@ -39,7 +39,7 @@ import { getAscForArea, getAscSpendPercentile, getAscSource, getAscCaveat } from
 import { computePressureScore } from "../../lib/pressure-index";
 import { ordinal } from "../../lib/ordinal";
 import { consistentBand, consistentBandSeries } from "../../lib/projection-consistency";
-import { whiteBritishShareRange } from "../../lib/ethnic-projections";
+import { projectionCode, whiteBritishShareRange } from "../../lib/ethnic-projections";
 import { plausibleThrough, isTruncated, publishableValue } from "../../lib/projection-plausibility";
 import { getMPsForArea } from "../../lib/mp-data";
 import schoolValidationData from "../../data/live/school-validation.json";
@@ -118,7 +118,9 @@ const maxPathwayValue = Math.max(...pathwayBreakdown.map((item) => item.value ??
 const areaTrend = getAreaTrendSummary(area.areaCode);
 // Change since the previous Home Office release, both counts from Reg_02 (R505).
 const sinceLastRelease = releaseChange(area.areaCode);
-const schoolValidation = (schoolValidationData as any).areas?.find((a: any) => a.areaCode === area.areaCode);
+// The model files key Barnsley and Sheffield under other codes than the Home Office does.
+const modelCode = projectionCode(area.areaCode);
+const schoolValidation = (schoolValidationData as any).areas?.find((a: any) => a.areaCode === modelCode);
 
 const regionalPrimeProviderCoverage = getAreaRegionalPrimeProviderCoverage(
   area, getEntityProfiles(), localRouteLatest.areas, hotelLedger.areas
@@ -543,11 +545,11 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
         </p>
       </details>
 
-      {(scenarioSummaries as any)?.areas?.[area.areaCode] && (
+      {(scenarioSummaries as any)?.areas?.[modelCode] && (
         <ScenarioSelector
           areaCode={area.areaCode}
           areaName={area.areaName}
-          scenarioData={(scenarioSummaries as any).areas[area.areaCode]}
+          scenarioData={(scenarioSummaries as any).areas[modelCode]}
           centralScenario={(scenarioSummaries as any).centralScenario}
         />
       )}
@@ -591,8 +593,8 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
           {migrationProfile.maturityLevel}: {migrationProfile.implication}
         </p>
       )}
-      {(migrationEthnicity as any)?.areas?.[area.areaCode] && (() => {
-        const mig = (migrationEthnicity as any).areas[area.areaCode];
+      {(migrationEthnicity as any)?.areas?.[modelCode] && (() => {
+        const mig = (migrationEthnicity as any).areas[modelCode];
         const groups = mig.groups || {};
         return (
           <details class="method-note" style="margin-top: 0.5rem;">
@@ -780,8 +782,8 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
               <p class="tiny" style="margin-top: 0.4rem; opacity: 0.7;">{schoolValidation.pipelineGap.signal}</p>
             </div>
           )}
-          {(schoolFertilityProxy as any)?.areas?.[area.areaCode] && (() => {
-            const sfp = (schoolFertilityProxy as any).areas[area.areaCode];
+          {(schoolFertilityProxy as any)?.areas?.[modelCode] && (() => {
+            const sfp = (schoolFertilityProxy as any).areas[modelCode];
             return sfp.annualWbiChangePp !== 0 ? (
               <div style="margin-top: 0.75rem; padding: 0.5rem 0.75rem; background: color-mix(in srgb, var(--accent) 4%, transparent); border-radius: 6px; border: 1px solid color-mix(in srgb, var(--accent) 10%, transparent);">
                 <p class="tiny" style="margin: 0;">

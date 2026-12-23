@@ -20,6 +20,7 @@ const { placeCount } = Astro.props;
         <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
         <path d="M20 20l-3.6-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
       </svg>
+      <label class="sr-only" for="place-search-input">Council name</label>
       <input
         type="search"
         id="place-search-input"
@@ -28,6 +29,7 @@ const { placeCount } = Astro.props;
         spellcheck="false"
       />
       <div class="lookup-results" id="place-search-results"></div>
+      <p class="sr-only" id="place-search-status" role="status" aria-live="polite"></p>
     </div>
     <div class="chip-row places-finder-links">
       <a href="/regional/" class="source-pill">Browse by region</a>
@@ -40,6 +42,10 @@ const { placeCount } = Astro.props;
   const searchInput = document.getElementById("place-search-input") as HTMLInputElement | null;
   const resultsContainer = document.getElementById("place-search-results");
 
+  // Said by a screen reader as the list filters; nothing on screen changes.
+  const statusLine = document.getElementById("place-search-status");
+  const announce = (message: string) => { if (statusLine) statusLine.textContent = message; };
+
   if (searchInput && resultsContainer) {
     let areas: Array<{ areaCode: string; areaName: string; regionName: string; supportedAsylum: number }> = [];
 
@@ -51,9 +57,17 @@ const { placeCount } = Astro.props;
     searchInput.addEventListener("input", () => {
       const query = searchInput.value.trim().toLowerCase();
       resultsContainer.innerHTML = "";
-      if (query.length < 2) { resultsContainer.hidden = true; return; }
+      if (query.length < 2) { resultsContainer.hidden = true; announce(""); return; }
 
-      const matches = areas.filter((a) => a.areaName.toLowerCase().includes(query)).slice(0, 8);
+      const found = areas.filter((a) => a.areaName.toLowerCase().includes(query));
+      const matches = found.slice(0, 8);
+      // Nothing is announced until the list of councils has loaded.
+      announce(
+        areas.length === 0 ? ""
+          : found.length === 0 ? "No matching councils"
+          : found.length > matches.length ? `Showing ${matches.length} of ${found.length} matching councils`
+          : `${found.length} matching ${found.length === 1 ? "council" : "councils"}`
+      );
       if (matches.length === 0) { resultsContainer.hidden = true; return; }
 
       resultsContainer.hidden = false;
@@ -67,7 +81,7 @@ const { placeCount } = Astro.props;
     });
 
     searchInput.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { resultsContainer.hidden = true; searchInput.value = ""; }
+      if (e.key === "Escape") { resultsContainer.hidden = true; searchInput.value = ""; announce(""); }
     });
   }
 </script>

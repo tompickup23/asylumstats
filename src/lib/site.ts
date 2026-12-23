@@ -311,7 +311,11 @@ export function placeBreadcrumbs(area: LocalRouteAreaSummary): BreadcrumbItem[] 
   return [
     { label: "Places", href: "/places/" },
     { label: area.regionName, href: buildPublicPlaceRegionPath(area.regionName) },
-    ...(countyName && countyHasOwnPage ? [{ label: countyName, href: buildCountyPath(countyName) }] : []),
+    // A county named like its region (West Midlands) or like the authority itself (Somerset)
+    // is a different page from either, so its step says which it is.
+    ...(countyName && countyHasOwnPage
+      ? [{ label: countyName === area.regionName || countyName === area.areaName ? `${countyName} (county)` : countyName, href: buildCountyPath(countyName) }]
+      : []),
     { label: area.areaName }
   ];
 }

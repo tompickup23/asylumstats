@@ -59,6 +59,10 @@ jobs:
         run: npx vitest run tests/figures-manifest.test.ts
       - name: Guards that need the built site
         run: npx vitest run tests/support-vs-accommodation.test.ts tests/rendered-text-runons.test.ts tests/rendered-text-dashes.test.ts tests/datasets.test.ts tests/internal-links.test.ts tests/legacy-redirects.test.ts tests/release-change.test.ts tests/rendered-rate-format.test.ts tests/structured-data.test.ts tests/svg-names.test.ts tests/og-card-footer.test.ts tests/illegal-working-unit.test.ts tests/convictions.test.ts tests/convictions-wiring.test.ts tests/no-aidoge.test.ts
+      - name: Coverage and accessibility guards
+        run: |
+          npm run audit:coverage:check
+          npx vitest run tests/accessibility-guards.test.ts
       - run: npx playwright install --with-deps chromium
       - run: npm run test:mobile
       - run: npm run test:desktop

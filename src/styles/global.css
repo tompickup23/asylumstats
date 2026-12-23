@@ -871,6 +871,7 @@ main {
 .guide-card h3,
 .freshness-card h3,
 .viz-card h3,
+.viz-card h2.viz-title,
 .benchmark-card h3 {
   margin: 0.45rem 0 0.55rem;
   font-family: var(--font-display);

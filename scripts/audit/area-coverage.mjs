@@ -33,6 +33,13 @@ const fromKeys = (obj) => new Set(Object.keys(obj ?? {}));
 const fromList = (list, field = "areaCode") =>
   new Set((list ?? []).map((row) => row?.[field]).filter(Boolean));
 
+// Barnsley and Sheffield are E08000016 and E08000019 in the model files and E08000038 and
+// E08000039 on the spine. The place template resolves the pair for these three datasets
+// (projectionCode), so they are counted under either code. The same file drives both.
+const { aliases } = JSON.parse(readFileSync(resolve(ROOT, "src/data/area-code-aliases.json"), "utf8"));
+const spineCodeFor = new Map(Object.entries(aliases).map(([spineCode, modelCode]) => [modelCode, spineCode]));
+const ALIASED = new Set(["ethnic-projections", "scenario-summaries", "school-validation"]);
+
 const baseline = read("local-route-latest");
 const spine = fromList(baseline.areas);
 const total = spine.size;
@@ -70,7 +77,10 @@ const results = DATASETS.map((dataset) => {
   let error = null;
   try {
     const codes = dataset.codes(read(dataset.id));
-    for (const code of codes) {
+    const onSpine = ALIASED.has(dataset.id)
+      ? new Set([...codes].map((code) => (spine.has(code) ? code : spineCodeFor.get(code) ?? code)))
+      : codes;
+    for (const code of onSpine) {
       if (spine.has(code)) covered += 1;
       else offSpine += 1;
     }
