@@ -2,6 +2,8 @@ import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { SITE_NAME, SITE_URL, DEFAULT_DESCRIPTION, buildAbsoluteUrl } from "../lib/site";
 import releases from "../data/site/releases.json";
+import { findingDisplayDate, findingModifiedDate } from "../lib/finding-dates";
+import { editorialDateTime } from "../lib/page-dates";
 
 export const prerender = true;
 
@@ -37,7 +39,12 @@ export const GET: APIRoute = async () => {
 
   const items = [
     ...findings.map((finding) => ({
-      date: finding.data.updated ?? finding.data.date,
+      date: findingDisplayDate(finding.data),
+      // A correction leaves pubDate, the guid and the order alone and is declared here.
+      corrected:
+        findingModifiedDate(finding.data) > findingDisplayDate(finding.data)
+          ? editorialDateTime(findingModifiedDate(finding.data))
+          : undefined,
       title: finding.data.headline,
       description: finding.data.summary,
       link: buildAbsoluteUrl(`/findings/${finding.id.replace(/\.md$/, "")}/`),
@@ -46,6 +53,7 @@ export const GET: APIRoute = async () => {
     })),
     ...releases.map((release) => ({
       date: release.date,
+      corrected: undefined,
       title: release.title,
       description: release.summary,
       link: buildAbsoluteUrl("/releases/"),
@@ -64,6 +72,7 @@ export const GET: APIRoute = async () => {
         `      <link>${escapeXml(item.link)}</link>\n` +
         `      <guid isPermaLink="false">${escapeXml(`${item.link}#${item.date}`)}</guid>\n` +
         `      <pubDate>${rfc822(item.date)}</pubDate>\n` +
+        (item.corrected ? `      <atom:updated>${item.corrected}</atom:updated>\n` : "") +
         `      <category>${escapeXml(item.category)}</category>\n` +
         `      <description>${escapeXml(item.description)}</description>\n` +
         `    </item>`

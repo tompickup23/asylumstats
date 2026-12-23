@@ -13,6 +13,14 @@ const findings = defineCollection({
      * use it in preference to `date`.
      */
     updated: z.string().optional(),
+    /**
+     * "YYYY-MM-DD" of a correction that must not move the piece. It reaches the machine
+     * dates (JSON-LD dateModified, the sitemap lastmod, the feed's atom:updated) and is
+     * shown beside the date on the article. It never affects the shown listing date, any
+     * sort order, "Latest", /news/ or the news sitemap. Use `updated` only for a revision
+     * that should bring the piece forward. Never earlier than `date`.
+     */
+    corrected: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
     category: z.enum(["spending", "routes", "demographics", "backlog", "accountability", "crime", "send", "social-care", "pressure-index"]),
     stat_value: z.string(),
     stat_label: z.string(),

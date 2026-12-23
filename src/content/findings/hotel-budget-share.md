@@ -2,6 +2,7 @@
 headline: "Hotels held 29% of people on asylum support at end 2025 and took 76% of contract cost in April to October 2024"
 date: "2026-04-14"
 updated: "2026-12-13"
+corrected: "2026-12-23"
 category: spending
 stat_value: "76%"
 stat_label: "Hotel share of accommodation contract cost, first seven months of 2024-25"

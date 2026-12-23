@@ -2,6 +2,7 @@
 headline: "Asylum hotels cost £5.77 million a day in 2024/25. The hotel population has since more than halved."
 date: "2026-04-10"
 updated: "2026-08-31"
+corrected: "2026-12-23"
 category: spending
 stat_value: "£5.77M"
 stat_label: "Daily asylum hotel cost, 2024/25"
