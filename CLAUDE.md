@@ -181,6 +181,41 @@ are National Audit Office copyright, non-commercial reuse with a prescribed
 acknowledgement. The licence travels on each row and must stay there. Do not reproduce
 NAO tables or substantial text; cite the figures and link the report.
 
+### Home Office grant lines (added 23 Dec 2026)
+
+Grant payment lines (expense type GRANT or GRANTS) from the same files, by scheme. Data only so
+far: no page reads it yet. Built by `transform-ho-spend.mjs` through `scripts/lib/ho-grant-lines.mjs`,
+so it rides on `npm run ingest:hospend` and the refresh job. Mart
+`data/marts/ho_spend/ho-grant-lines.json` (synced to `src/data/live/ho-grant-lines.json`, gitignored),
+line extract `data/canonical/ho_spend_grants/grant-lines.csv`, loader `src/lib/home-office-grants.ts`
+(`grantLinesForArea()`: own rows plus the county's with `viaCounty`; either Barnsley or Sheffield code).
+
+- **History.** Grant lines ran from April 2010 to November 2018 with only a directorate name, so
+  they cannot be split by scheme and are not built. None to a council appear from December 2018 to
+  July 2026. From August 2026 the transaction number reads
+  `<batch>-FY<yy-yy>_<date>_<reference>_<id>-<payee id>-<amount>-<month>-<year>`, and the three digit
+  reference is the number printed on the Home Office funding instruction.
+- **Reference table.** `data/manual/grant-references.csv`: one row per reference and financial year,
+  with the instruction's title, URL (GOV.UK, or the Internet Archive copy of the GOV.UK file, marked
+  `internet_archive_of_govuk`), where the number is printed, the printed words, and the rate and
+  incentive paragraphs. `inferred: true` with a reason where no instruction prints the number (the
+  regional partnership references). The children's and leaving care ranges (474 to 477, 478 to 481)
+  do not say which number is which nation: never publish a nation split by reference.
+- **Adding a scheme.** The transform refuses to write this mart (and exits 1, writing the other
+  Home Office marts as usual) if a grant line under an asylum, immigration, citizenship, resettlement
+  or refugee expense area has a transaction number it cannot parse, or a reference that is neither
+  in the table nor in `grant-references-out-of-scope.csv` with a reason. Find and read the funding
+  instruction (GOV.UK content API first), add a row, run `npm run transform:hospend`, `npm test`.
+- **Basis `published_transaction`** (in `src/lib/council-money-basis.ts`). Never added to awarded,
+  council outturn or audited figures.
+- **Under £25,000 rule.** Payments under £25,000 are not published, a month may not be out, a council
+  may be paid on another cycle: a missing line is not a missing payment. The loader returns an empty
+  list, never zero, with `notPublishedCaution`.
+- **No implied counts.** The files do not give the claim period. Never turn an amount into a number of
+  children, nights, weeks or people, in data, copy, tests or console output for readers. The rate-fit
+  report stores counts of lines only (exact multiple of the rate, fits an incentive, fits neither).
+- **Regional partnership** references are never placed on a council, including a host council.
+
 ## Explainers and the research page (added 27 Sep 2026)
 
 `/explained/<slug>/` pages answer one searched-for question each. They are built from
@@ -314,6 +349,132 @@ say the release answers it.
 in the full table only; any police computer violence figure after 2022, or total, benchmark or trend
 including it, outside the faults block. 20A.2 is always "above the age and sex benchmark on every basis
 tested for usual residents; not tested against people not usually resident", beside the break-even shares.
+
+## Grants register (added 23 Dec 2026)
+
+What central government awarded each council under asylum, refugee and Homes for Ukraine schemes,
+from the Cabinet Office "Government grants register" (one ODS a year on GOV.UK, sheet `#Awards`).
+Data only so far: no page reads it yet.
+
+- **Run by hand, once a year; not in `refresh-data.yml`.** `npm run ingest:grantsregister` =
+  `fetch:grantsregister` (attachment URL from the GOV.UK content API, magic-byte sniff, refuses a
+  non-ODS or bot check page, prints each sha256 against the hash checked on 23 Dec 2026) then
+  `transform:grantsregister` (streams `content.xml` through `scripts/lib/ods-stream.mjs`; the files
+  are too big to load whole). Raw ODS gitignored; `data/raw/grants_register/_manifest.json`,
+  `data/canonical/grants_register/` (in-scope awards and `SOURCE.md`) and
+  `data/marts/grants_register/council-grants.json` are committed. Loader `src/lib/council-grants.ts`
+  (`grantsForArea()` adds the county's rows to a district, labelled `viaCounty`; either Barnsley or
+  Sheffield code works).
+- **Scope is a hand list.** `data/manual/grant-schemes.csv` has one row per (edition, code, title),
+  in scope or out with a reason. A scheme not listed never reaches the mart, and the transform
+  refuses to write if an award's title, or its scheme's description, matches the keyword list and
+  is not listed: a renamed scheme stops the run until a person decides.
+- **Names.** `scripts/lib/council-names.mjs` (shared with the Home Office payment files): checked
+  alias rows in `data/manual/council-name-aliases.csv` first, then a plain normaliser. Councils
+  abolished with no single successor (Cumbria, Northamptonshire, the old North Yorkshire and Somerset
+  districts) and names that cannot be placed are listed as `unmatched` with a reason; charities,
+  health bodies, the International Organisation for Migration and partnership hosts are `nonCouncil`.
+  Strategic Migration Partnership grants are always `nonCouncil`, never added to the host council.
+- **Awarded, never paid or received.** The field note says value "as per the funding agreement" and
+  the Home Office calls its figures budgeted. Every figure carries `basis: "awarded"` and its
+  register, sheet and URL; never add one to a published transaction or a council return.
+- **To add an edition:** add it to `EDITIONS` in the fetch script, run the ingest, add the new
+  keyword-matched schemes the transform names to `grant-schemes.csv`, alias the unmatched names it
+  prints after checking each, then `npm test`.
+- **Known gaps.** The main unaccompanied children and leaving care schemes are in 2021-22 and
+  2022-23 only; 2023-24 and 2024-25 hold a Kent scheme alone. "Move On Grant Funding" (2024-25) is
+  one award with the International Organisation for Migration as recipient, though it was for named
+  councils. Homes for Ukraine has negative awards (24 in 2023-24, 38 in 2024-25), kept and counted
+  apart. The transform refuses unless council + unmatched + not a council equals each scheme's
+  file total to the penny.
+
+## Council returns (added 23 Dec 2026)
+
+What councils in England told central government about asylum money, and the unaccompanied children
+they look after. Data only so far: no page reads it yet. Loader `src/lib/council-returns.ts`
+(`returnsForArea()` adds the county's rows to a district with `viaCounty`; either Barnsley or Sheffield
+code works). Mart `data/marts/council_returns/council-returns.json`, synced to
+`src/data/live/council-returns.json` (gitignored). Extract and `SOURCE.md` in
+`data/canonical/council_returns/`; `data/raw/council_returns/_manifest.json` tracked, raw files not.
+
+| Series | Basis | Source | Unit |
+|---|---|---|---|
+| `outturn_spending`: RO3 lines 18, 26, 49, total expenditure, total income, net current expenditure | `council_outturn` | MHCLG Revenue Outturn multi-year CSV, 2017-18 on (line 18 from 2022-23) | £ thousand |
+| `grants_reported`: RG line 839 "Asylum Seekers", line 541 "Homes for Ukraine" | `council_outturn` | RG detailed grants ODS per year from 2022-23; line 541 from the multi-year CSV (2025-26 on) | £ thousand |
+| `budget`: RA lines 326 and 349 | `council_budget` | MHCLG Revenue Account budget 2026-27 part 1 | £ thousand |
+| `children_looked_after`: unaccompanied asylum-seeking children on 31 March | `published_count` | Department for Education, CLA on 31 March by characteristics, by local authority | children |
+
+The bases are listed once in `src/lib/council-money-basis.ts` (shared with the grants register);
+`combinable()` throws on two bases or two series. Figures sit side by side, never summed.
+
+- **The floor rule.** Fostering and residential placements for unaccompanied children are recorded on
+  RO3 lines 16 and 17 with every other child's, so lines 18, 26 and 49 understate what councils spend
+  on asylum. Never call them the cost of asylum to a council.
+- **The no-shortfall rule.** Line 839 is "Home Office asylum grants as the council reported them": the
+  guidance says children's and leaving care grants, yet shire districts report on it and some put their
+  dispersal grant there. No shortfall, gap, deficit or "underfunded" may be computed, stated or implied
+  from these returns, in copy, tables, cards or keys. Tests ban the words in the mart and loader.
+- **Units.** Money is £ thousand as published (some RG cells have two decimals); the transform refuses
+  a file that does not say so. Counts keep the Department for Education's markers (`c` suppressed,
+  `z` not applicable) with a null count; never fill one.
+- **Not submitted.** A council that had not sent its return is kept with status `not submitted` and
+  null figures, never zero. England rows are MHCLG's, grossed up for those councils: use them, never a
+  sum of councils.
+- **Reconciliation rule** (the transform refuses otherwise): England equals the class total rows within
+  one £ thousand per class; each class total equals its councils within five, unless that year's files
+  say the class was grossed up for a missing return or uplifted (RO3 2022-23 note 3 uplifted lines 16 to
+  19 for London Boroughs and Shire Counties). No England row exists for line 839.
+- **Two rows, one name.** Some councils typed a grant with the pre-filled name, so their sheet has two
+  "Asylum Seekers" rows. The file cannot say which is line 839: the figure is null and both rows are
+  kept in `rowsAsPublished`. Write-in grant names are listed in `rg-write-ins.csv`, never in the mart.
+- **Codes.** Abolished councils come from the Revenue Outturn metadata workbook
+  (`abolished-councils.csv`) and keep the code the file used that year; nothing is back-cast.
+- **Run by hand, not in `refresh-data.yml`.** The RG and RA files change name every year, the
+  multi-year CSV is revised twice a year, and the plan holds every council money mart off the refresh
+  job until it has run clean twice by hand. `npm run ingest:councilreturns` = `fetch:councilreturns`
+  (URLs from the GOV.UK content API and the explore-education-statistics API, magic-byte sniff, bot check
+  pages refused, each sha256 printed against the 23 Dec 2026 hash) then `transform:councilreturns`.
+- **To add a year.** Outturn and RG: the fetch finds the next year's page on its own once GOV.UK
+  publishes it; run the ingest and read the reconciliation. Budget: add the new RA page to the fetch
+  script (the transform reads lines by number, so check 326 and 349 still mean the same). DfE: the
+  latest release is found by title. Then `npm test`.
+
+## Council money section (added 23 Dec 2026)
+
+Reader-facing surfaces for the three council money data layers above. No hub and no menu entry:
+four tables under `/tables/` (so the tables hub, sitemap, search index, llms.txt, CSVs and OG cards
+pick them up from `getLeagueTables()`), a block on every place page, a `/methodology/` block
+(`MoneyMethod.astro`) and the source rows in `source-scope.json`. Scope `local_route_relevant`.
+
+| Table | Builder in `src/lib/league-tables/` | Reads |
+|---|---|---|
+| `/tables/asylum-dispersal-grant-by-council/` | `dispersal-grant.ts` | register, two latest editions with dispersal; Reg_02 support count as dated context |
+| `/tables/council-asylum-spending-and-grants/` | `council-returns-table.ts` | RO3 lines 26, 49, 18 (net), RG line 839, RA lines 326 and 349, England |
+| `/tables/refugee-scheme-grants-by-council/` | `refugee-schemes-grants.ts` | register: Homes for Ukraine, Afghan, resettlement; earlier editions CSV only |
+| `/tables/unaccompanied-asylum-seeking-children-grants-by-council/` | `children-grants.ts` | DfE count, Home Office lines by claim year, register 2021-22 and 2022-23 |
+
+- **Table plumbing.** Column kind `currency` (whole pounds; £ thousand is converted once in the
+  builder and the column's `published` names the unit, also in the CSV header). `LeagueRow.href` is
+  null for a county council row (`rowKind: "county"`, drawn unlinked with "county council");
+  `LeagueRow.reasons` says why a cell is empty ("Not submitted", "Suppressed", "Not in the
+  register", "See county council row", "No line published") and is written to a CSV `notes` column.
+  `csvOnly` columns are in the CSV, not drawn. `cautions` sit directly under the table.
+- **Place block.** `PlaceMoney.astro` reads `placeMoney()` (`place-money.ts`), which reads the built
+  table rows, never the marts, in a fixed order: awarded, reported received, reported spent,
+  budgeted, Home Office lines. District pages show the county council's figures, labelled. Outside
+  England only register awards and Home Office lines exist, and the block says the returns are
+  England only. A council with nothing gets one sentence.
+- **Copy rules** (`tests/council-money-surfaces.test.ts`, over the builders, the components and
+  `dist/`): no shortfall, underfunded, gap, loss, subsidy or out of pocket about a council; no grant
+  minus spending, no ratio of money to money or money to children; every figure in the block carries
+  a basis word and a year in its own row; a missing figure is never drawn as £0; no dashes; no AI DOGE.
+- **`/cost/` `actualGrant` stays null.** The register award is for an earlier year under that year's
+  instruction and rates, and `grantEquivalent` applies the current rate to the current count, so side
+  by side they read as one grant measured twice. `AREA_COST_NOTES.grant` says so and points to the
+  place page block.
+- **New edition or year.** Nothing here is typed: a new register edition, outturn year, DfE count or
+  Home Office month moves titles, columns, answers and the block once its mart is rebuilt. Check the
+  new table titles still fit the pixel budget (`tests/league-tables.test.ts`).
 
 ## Cross-repo integration
 

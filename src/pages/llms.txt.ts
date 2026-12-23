@@ -49,7 +49,7 @@ function buildLlmsTxt(): string {
     "",
     "## League tables",
     "",
-    link("League tables", "/tables/", "every UK council in the Home Office local authority table, one list per measure."),
+    link("League tables", "/tables/", "every UK council in the Home Office local authority table, one list per measure, and four council money tables from the grants register, council returns and Home Office payment files."),
     ...tables.map((t) => link(t.title, tablePath(t.slug), t.seoDescription)),
     "",
     "## Illegal working penalties by region and nation",
