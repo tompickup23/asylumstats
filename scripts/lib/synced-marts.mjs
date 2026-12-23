@@ -31,5 +31,8 @@ export const SYNCED = {
   "home_office_rio/rio-employment.json": "rio-employment.json",
   "home_office_enforcement/illegal-working-enforcement.json": "illegal-working-enforcement.json",
   // Built by hand from the Cabinet Office grants registers (npm run ingest:grantsregister).
-  "grants_register/council-grants.json": "council-grants.json"
+  "grants_register/council-grants.json": "council-grants.json",
+  // Built by hand from MHCLG council returns and the DfE looked after children release
+  // (npm run ingest:councilreturns).
+  "council_returns/council-returns.json": "council-returns.json"
 };

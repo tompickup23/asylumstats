@@ -1,6 +1,7 @@
 import rawGrants from "../data/live/council-grants.json";
 import areaCodeAliases from "../data/area-code-aliases.json";
 import { getParentUtla } from "./area-hierarchy";
+import type { CouncilMoneyBasis } from "./council-money-basis";
 
 /**
  * Grants awarded to councils for asylum and refugee schemes, from the Cabinet Office
@@ -43,7 +44,7 @@ export interface GrantSource {
 }
 
 interface AwardedFigure {
-  basis: "awarded";
+  basis: Extract<CouncilMoneyBasis, "awarded">;
   source: GrantSource;
 }
 

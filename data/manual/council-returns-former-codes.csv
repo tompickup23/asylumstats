@@ -1,0 +1,49 @@
+area_code,name,ended,successor_codes,note
+E06000028,Bournemouth,2019-04-01,E06000058,Merged into Bournemouth Christchurch and Poole on 1 April 2019
+E06000029,Poole,2019-04-01,E06000058,Merged into Bournemouth Christchurch and Poole on 1 April 2019
+E07000048,Christchurch,2019-04-01,E06000058,Merged into Bournemouth Christchurch and Poole on 1 April 2019
+E07000049,East Dorset,2019-04-01,E06000059,Merged into Dorset Council on 1 April 2019
+E07000050,North Dorset,2019-04-01,E06000059,Merged into Dorset Council on 1 April 2019
+E07000051,Purbeck,2019-04-01,E06000059,Merged into Dorset Council on 1 April 2019
+E07000052,West Dorset,2019-04-01,E06000059,Merged into Dorset Council on 1 April 2019
+E07000053,Weymouth and Portland,2019-04-01,E06000059,Merged into Dorset Council on 1 April 2019
+E10000009,Dorset County Council,2019-04-01,E06000059,Merged into Dorset Council on 1 April 2019
+E07000190,Taunton Deane,2019-04-01,E07000246,Merged into Somerset West and Taunton on 1 April 2019
+E07000191,West Somerset,2019-04-01,E07000246,Merged into Somerset West and Taunton on 1 April 2019
+E07000201,Forest Heath,2019-04-01,E07000245,Merged into West Suffolk on 1 April 2019
+E07000204,St Edmundsbury,2019-04-01,E07000245,Merged into West Suffolk on 1 April 2019
+E07000205,Suffolk Coastal,2019-04-01,E07000244,Merged into East Suffolk on 1 April 2019
+E07000206,Waveney,2019-04-01,E07000244,Merged into East Suffolk on 1 April 2019
+E07000004,Aylesbury Vale,2020-04-01,E06000060,Merged into Buckinghamshire Council on 1 April 2020
+E07000005,Chiltern,2020-04-01,E06000060,Merged into Buckinghamshire Council on 1 April 2020
+E07000006,South Buckinghamshire,2020-04-01,E06000060,Merged into Buckinghamshire Council on 1 April 2020
+E07000007,Wycombe,2020-04-01,E06000060,Merged into Buckinghamshire Council on 1 April 2020
+E10000002,Buckinghamshire County Council,2020-04-01,E06000060,Merged into Buckinghamshire Council on 1 April 2020
+E07000150,Corby,2021-04-01,E06000061,Merged into North Northamptonshire on 1 April 2021
+E07000152,East Northamptonshire,2021-04-01,E06000061,Merged into North Northamptonshire on 1 April 2021
+E07000153,Kettering,2021-04-01,E06000061,Merged into North Northamptonshire on 1 April 2021
+E07000156,Wellingborough,2021-04-01,E06000061,Merged into North Northamptonshire on 1 April 2021
+E07000151,Daventry,2021-04-01,E06000062,Merged into West Northamptonshire on 1 April 2021
+E07000154,Northampton,2021-04-01,E06000062,Merged into West Northamptonshire on 1 April 2021
+E07000155,South Northamptonshire,2021-04-01,E06000062,Merged into West Northamptonshire on 1 April 2021
+E10000021,Northamptonshire County Council,2021-04-01,E06000061 E06000062,Split between North and West Northamptonshire on 1 April 2021; no single successor
+E07000026,Allerdale,2023-04-01,E06000063,Merged into Cumberland on 1 April 2023
+E07000028,Carlisle,2023-04-01,E06000063,Merged into Cumberland on 1 April 2023
+E07000029,Copeland,2023-04-01,E06000063,Merged into Cumberland on 1 April 2023
+E07000027,Barrow-in-Furness,2023-04-01,E06000064,Merged into Westmorland and Furness on 1 April 2023
+E07000030,Eden,2023-04-01,E06000064,Merged into Westmorland and Furness on 1 April 2023
+E07000031,South Lakeland,2023-04-01,E06000064,Merged into Westmorland and Furness on 1 April 2023
+E10000006,Cumbria County Council,2023-04-01,E06000063 E06000064,Split between Cumberland and Westmorland and Furness on 1 April 2023; no single successor
+E07000163,Craven,2023-04-01,E06000065,Merged into North Yorkshire Council on 1 April 2023
+E07000164,Hambleton,2023-04-01,E06000065,Merged into North Yorkshire Council on 1 April 2023
+E07000165,Harrogate,2023-04-01,E06000065,Merged into North Yorkshire Council on 1 April 2023
+E07000166,Richmondshire,2023-04-01,E06000065,Merged into North Yorkshire Council on 1 April 2023
+E07000167,Ryedale,2023-04-01,E06000065,Merged into North Yorkshire Council on 1 April 2023
+E07000168,Scarborough,2023-04-01,E06000065,Merged into North Yorkshire Council on 1 April 2023
+E07000169,Selby,2023-04-01,E06000065,Merged into North Yorkshire Council on 1 April 2023
+E10000023,North Yorkshire County Council,2023-04-01,E06000065,Became North Yorkshire Council (a unitary under a new code) on 1 April 2023
+E07000187,Mendip,2023-04-01,E06000066,Merged into Somerset Council on 1 April 2023
+E07000188,Sedgemoor,2023-04-01,E06000066,Merged into Somerset Council on 1 April 2023
+E07000189,South Somerset,2023-04-01,E06000066,Merged into Somerset Council on 1 April 2023
+E07000246,Somerset West and Taunton,2023-04-01,E06000066,Merged into Somerset Council on 1 April 2023
+E10000027,Somerset County Council,2023-04-01,E06000066,Became Somerset Council (a unitary under a new code) on 1 April 2023

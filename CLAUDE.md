@@ -353,6 +353,53 @@ Data only so far: no page reads it yet.
   apart. The transform refuses unless council + unmatched + not a council equals each scheme's
   file total to the penny.
 
+## Council returns (added 23 Dec 2026)
+
+What English councils say about asylum and refugee money and children in their own statutory
+returns. Data only so far: no page reads it yet. `npm run ingest:councilreturns` =
+`fetch:councilreturns` (URLs from the GOV.UK content API and the explore education statistics
+API, magic-byte sniff, refuses a bot check or HTML page, prints each sha256 against the two
+hashes checked on 23 Dec 2026) then `transform:councilreturns`. Raw files gitignored;
+`data/raw/council_returns/_manifest.json`, `data/canonical/council_returns/` (extracts and
+`SOURCE.md`) and `data/marts/council_returns/council-returns.json` are committed. Loader
+`src/lib/council-returns.ts` (`returnsForArea()` adds the county's entry to a district,
+labelled `viaCounty`; either Barnsley or Sheffield code works; `seriesForArea()` returns one series).
+
+- **Four series, each its own basis** (`src/lib/council-money-basis.ts`, shared with the grants
+  register; `assertSameBasis()` throws on a mix): `outturn_spending` (`council_outturn`, MHCLG
+  Revenue Outturn RO3 lines 18, 26, 49: total expenditure, total income, net current
+  expenditure), `grants_reported` (`council_outturn`, the RG pre-filled "Asylum Seekers" line
+  from 2022-23 and "Homes for Ukraine" from 2025-26), `budget` (`council_budget`, RA 2026-27
+  lines 326 and 349), `children_looked_after` (`published_count`, Department for Education,
+  unaccompanied asylum-seeking children at 31 March). England rows sit apart from council rows.
+- **Units.** Money is £ thousand as published, decimals kept; never converted or rounded.
+- **Floor rule.** The spending lines leave out foster and residential placements for
+  unaccompanied children, which sit in general lines. They are a floor, never the cost.
+- **No comparison of spending and grant.** No figure, sentence or chart may set the spending
+  lines against the grant line in either direction. The grant line is "Home Office asylum grants
+  as the council reported them": the guidance defines it as the children's and leaving care
+  grants, yet districts report dispersal money on it. A budget is not outturn.
+- **As published.** A not submitted return is `not_submitted` with null values, never zero; DfE
+  `c` and `z` and RA `x` are kept as markers with a null count; a grant name a council shows on
+  two lines gives no single amount (`lines` lists both). No England row is published for the RG
+  "Asylum Seekers" line, so none is held; a sum of council rows is not one.
+- **Reconciliation.** The transform refuses unless each England row equals the sum of the class
+  total rows (the file has class rows; never sum councils to get England) and each class row
+  equals its councils within rounding (`roundingTolerance()`), except where councils did not
+  submit (MHCLG's estimate is in the class row) or the difference is in
+  `data/manual/council-returns-known-differences.csv` with its source (2022-23 line 18, London
+  and shire counties: MHCLG uplifted lines 16 to 19 at class level, RO3 note 3).
+- **Geography.** Abolished councils stay under the code the file used that year, never
+  back-cast; each is in `data/manual/council-returns-former-codes.csv` with its successors.
+- **To add a year:** run the ingest after the December outturn release (the fetch finds new RG
+  years and the newest multi-year CSV itself; for a new budget year change `BUDGET_YEAR`). Read
+  the printed reconciliation, add a known difference only with the publisher's own note, list any
+  new former council, check the write-in names in `data/raw/council_returns/rg-write-ins.json`,
+  then `npm test`.
+- **Run by hand, not in `refresh-data.yml`.** Every file is yearly, a new year can need a person
+  (a new known difference, a renamed pre-filled line, a council reorganisation), and the plan holds
+  the layer out of the refresh job until it has run clean twice by hand.
+
 ## Cross-repo integration
 
 **Consumed by another repo (10 Aug 2026):**

@@ -1,0 +1,786 @@
+time_period,geographic_level,country_code,la_name,new_la_code,old_la_code,children_count
+2026,National,E92000001,,,,6000
+2026,Local authority,E92000001,Hartlepool,E06000001,805,13
+2026,Local authority,E92000001,Middlesbrough,E06000002,806,17
+2026,Local authority,E92000001,Redcar and Cleveland,E06000003,807,19
+2026,Local authority,E92000001,Stockton-on-Tees,E06000004,808,18
+2026,Local authority,E92000001,Darlington,E06000005,841,16
+2026,Local authority,E92000001,County Durham,E06000047,840,27
+2026,Local authority,E92000001,Northumberland,E06000057,929,27
+2026,Local authority,E92000001,Newcastle upon Tyne,E08000021,391,38
+2026,Local authority,E92000001,North Tyneside,E08000022,392,12
+2026,Local authority,E92000001,South Tyneside,E08000023,393,15
+2026,Local authority,E92000001,Sunderland,E08000024,394,25
+2026,Local authority,E92000001,Gateshead,E08000037,390,13
+2026,Local authority,E92000001,Halton,E06000006,876,9
+2026,Local authority,E92000001,Warrington,E06000007,877,24
+2026,Local authority,E92000001,Blackburn with Darwen,E06000008,889,10
+2026,Local authority,E92000001,Blackpool,E06000009,890,14
+2026,Local authority,E92000001,Cheshire East,E06000049,895,26
+2026,Local authority,E92000001,Cheshire West and Chester,E06000050,896,28
+2026,Local authority,E92000001,Cumberland,E06000063,942,11
+2026,Local authority,E92000001,Westmorland and Furness,E06000064,943,13
+2026,Local authority,E92000001,Bolton,E08000001,350,20
+2026,Local authority,E92000001,Bury,E08000002,351,15
+2026,Local authority,E92000001,Manchester,E08000003,352,167
+2026,Local authority,E92000001,Oldham,E08000004,353,25
+2026,Local authority,E92000001,Rochdale,E08000005,354,12
+2026,Local authority,E92000001,Salford,E08000006,355,21
+2026,Local authority,E92000001,Stockport,E08000007,356,21
+2026,Local authority,E92000001,Tameside,E08000008,357,15
+2026,Local authority,E92000001,Trafford,E08000009,358,53
+2026,Local authority,E92000001,Wigan,E08000010,359,17
+2026,Local authority,E92000001,Knowsley,E08000011,340,10
+2026,Local authority,E92000001,Liverpool,E08000012,341,108
+2026,Local authority,E92000001,St. Helens,E08000013,342,11
+2026,Local authority,E92000001,Sefton,E08000014,343,16
+2026,Local authority,E92000001,Wirral,E08000015,344,20
+2026,Local authority,E92000001,Cumbria,E10000006,909,z
+2026,Local authority,E92000001,Lancashire,E10000017,888,30
+2026,Local authority,E92000001,"Kingston upon Hull, City of",E06000010,810,29
+2026,Local authority,E92000001,East Riding of Yorkshire,E06000011,811,20
+2026,Local authority,E92000001,North East Lincolnshire,E06000012,812,13
+2026,Local authority,E92000001,North Lincolnshire,E06000013,813,14
+2026,Local authority,E92000001,York,E06000014,816,16
+2026,Local authority,E92000001,North Yorkshire,E06000065,815,41
+2026,Local authority,E92000001,Barnsley,E08000016,370,z
+2026,Local authority,E92000001,Doncaster,E08000017,371,30
+2026,Local authority,E92000001,Rotherham,E08000018,372,16
+2026,Local authority,E92000001,Sheffield,E08000019,373,z
+2026,Local authority,E92000001,Bradford,E08000032,380,41
+2026,Local authority,E92000001,Calderdale,E08000033,381,26
+2026,Local authority,E92000001,Kirklees,E08000034,382,28
+2026,Local authority,E92000001,Leeds,E08000035,383,92
+2026,Local authority,E92000001,Wakefield,E08000036,384,30
+2026,Local authority,E92000001,Barnsley,E08000038,370,14
+2026,Local authority,E92000001,Sheffield,E08000039,373,54
+2026,Local authority,E92000001,Derby,E06000015,831,39
+2026,Local authority,E92000001,Leicester,E06000016,856,41
+2026,Local authority,E92000001,Rutland,E06000017,857,8
+2026,Local authority,E92000001,Nottingham,E06000018,892,32
+2026,Local authority,E92000001,North Northamptonshire,E06000061,940,32
+2026,Local authority,E92000001,West Northamptonshire,E06000062,941,48
+2026,Local authority,E92000001,Derbyshire,E10000007,830,67
+2026,Local authority,E92000001,Leicestershire,E10000018,855,112
+2026,Local authority,E92000001,Lincolnshire,E10000019,925,74
+2026,Local authority,E92000001,Nottinghamshire,E10000024,891,57
+2026,Local authority,E92000001,"Herefordshire, County of",E06000019,884,25
+2026,Local authority,E92000001,Telford and Wrekin,E06000020,894,31
+2026,Local authority,E92000001,Stoke-on-Trent,E06000021,861,20
+2026,Local authority,E92000001,Shropshire,E06000051,893,24
+2026,Local authority,E92000001,Birmingham,E08000025,330,140
+2026,Local authority,E92000001,Coventry,E08000026,331,57
+2026,Local authority,E92000001,Dudley,E08000027,332,21
+2026,Local authority,E92000001,Sandwell,E08000028,333,31
+2026,Local authority,E92000001,Solihull,E08000029,334,45
+2026,Local authority,E92000001,Walsall,E08000030,335,13
+2026,Local authority,E92000001,Wolverhampton,E08000031,336,41
+2026,Local authority,E92000001,Staffordshire,E10000028,860,44
+2026,Local authority,E92000001,Warwickshire,E10000031,937,75
+2026,Local authority,E92000001,Worcestershire,E10000034,885,34
+2026,Local authority,E92000001,Peterborough,E06000031,874,38
+2026,Local authority,E92000001,Luton,E06000032,821,27
+2026,Local authority,E92000001,Southend-on-Sea,E06000033,882,21
+2026,Local authority,E92000001,Thurrock,E06000034,883,28
+2026,Local authority,E92000001,Bedford,E06000055,822,30
+2026,Local authority,E92000001,Central Bedfordshire,E06000056,823,40
+2026,Local authority,E92000001,Cambridgeshire,E10000003,873,82
+2026,Local authority,E92000001,Essex,E10000012,881,94
+2026,Local authority,E92000001,Hertfordshire,E10000015,919,118
+2026,Local authority,E92000001,Norfolk,E10000020,926,111
+2026,Local authority,E92000001,Suffolk,E10000029,935,80
+2026,Local authority,E92000001,Medway,E06000035,887,33
+2026,Local authority,E92000001,Bracknell Forest,E06000036,867,19
+2026,Local authority,E92000001,West Berkshire,E06000037,869,23
+2026,Local authority,E92000001,Reading,E06000038,870,31
+2026,Local authority,E92000001,Slough,E06000039,871,31
+2026,Local authority,E92000001,Windsor and Maidenhead,E06000040,868,16
+2026,Local authority,E92000001,Wokingham,E06000041,872,21
+2026,Local authority,E92000001,Milton Keynes,E06000042,826,29
+2026,Local authority,E92000001,Brighton and Hove,E06000043,846,42
+2026,Local authority,E92000001,Portsmouth,E06000044,851,29
+2026,Local authority,E92000001,Southampton,E06000045,852,30
+2026,Local authority,E92000001,Isle of Wight,E06000046,921,16
+2026,Local authority,E92000001,Buckinghamshire,E06000060,825,63
+2026,Local authority,E92000001,East Sussex,E10000011,845,57
+2026,Local authority,E92000001,Hampshire,E10000014,850,121
+2026,Local authority,E92000001,Kent,E10000016,886,432
+2026,Local authority,E92000001,Oxfordshire,E10000025,931,57
+2026,Local authority,E92000001,Surrey,E10000030,936,93
+2026,Local authority,E92000001,West Sussex,E10000032,938,130
+2026,Local authority,E92000001,Bath and North East Somerset,E06000022,800,26
+2026,Local authority,E92000001,"Bristol, City of",E06000023,801,72
+2026,Local authority,E92000001,North Somerset,E06000024,802,24
+2026,Local authority,E92000001,South Gloucestershire,E06000025,803,29
+2026,Local authority,E92000001,Plymouth,E06000026,879,22
+2026,Local authority,E92000001,Torbay,E06000027,880,7
+2026,Local authority,E92000001,Swindon,E06000030,866,34
+2026,Local authority,E92000001,Cornwall,E06000052,908,43
+2026,Local authority,E92000001,Isles of Scilly,E06000053,420,z
+2026,Local authority,E92000001,Wiltshire,E06000054,865,48
+2026,Local authority,E92000001,"Bournemouth, Christchurch and Poole",E06000058,839,41
+2026,Local authority,E92000001,Dorset,E06000059,838,43
+2026,Local authority,E92000001,Somerset,E06000066,933,36
+2026,Local authority,E92000001,Devon,E10000008,878,50
+2026,Local authority,E92000001,Gloucestershire,E10000013,916,64
+2026,Local authority,E92000001,City of London,E09000001,201,c
+2026,Local authority,E92000001,Camden,E09000007,202,38
+2026,Local authority,E92000001,Hackney,E09000012,204,25
+2026,Local authority,E92000001,Hammersmith and Fulham,E09000013,205,31
+2026,Local authority,E92000001,Haringey,E09000014,309,15
+2026,Local authority,E92000001,Islington,E09000019,206,38
+2026,Local authority,E92000001,Kensington and Chelsea,E09000020,207,20
+2026,Local authority,E92000001,Lambeth,E09000022,208,50
+2026,Local authority,E92000001,Lewisham,E09000023,209,27
+2026,Local authority,E92000001,Newham,E09000025,316,29
+2026,Local authority,E92000001,Southwark,E09000028,210,44
+2026,Local authority,E92000001,Tower Hamlets,E09000030,211,20
+2026,Local authority,E92000001,Wandsworth,E09000032,212,15
+2026,Local authority,E92000001,Westminster,E09000033,213,33
+2026,Local authority,E92000001,Barking and Dagenham,E09000002,301,19
+2026,Local authority,E92000001,Barnet,E09000003,302,47
+2026,Local authority,E92000001,Bexley,E09000004,303,15
+2026,Local authority,E92000001,Brent,E09000005,304,30
+2026,Local authority,E92000001,Bromley,E09000006,305,14
+2026,Local authority,E92000001,Croydon,E09000008,306,94
+2026,Local authority,E92000001,Ealing,E09000009,307,13
+2026,Local authority,E92000001,Enfield,E09000010,308,26
+2026,Local authority,E92000001,Greenwich,E09000011,203,20
+2026,Local authority,E92000001,Harrow,E09000015,310,19
+2026,Local authority,E92000001,Havering,E09000016,311,30
+2026,Local authority,E92000001,Hillingdon,E09000017,312,73
+2026,Local authority,E92000001,Hounslow,E09000018,313,49
+2026,Local authority,E92000001,Kingston upon Thames,E09000021,314,12
+2026,Local authority,E92000001,Merton,E09000024,315,16
+2026,Local authority,E92000001,Redbridge,E09000026,317,75
+2026,Local authority,E92000001,Richmond upon Thames,E09000027,318,10
+2026,Local authority,E92000001,Sutton,E09000029,319,22
+2026,Local authority,E92000001,Waltham Forest,E09000031,320,33
+2025,National,E92000001,,,,6570
+2025,Local authority,E92000001,Hartlepool,E06000001,805,17
+2025,Local authority,E92000001,Middlesbrough,E06000002,806,16
+2025,Local authority,E92000001,Redcar and Cleveland,E06000003,807,23
+2025,Local authority,E92000001,Stockton-on-Tees,E06000004,808,25
+2025,Local authority,E92000001,Darlington,E06000005,841,22
+2025,Local authority,E92000001,County Durham,E06000047,840,50
+2025,Local authority,E92000001,Northumberland,E06000057,929,14
+2025,Local authority,E92000001,Newcastle upon Tyne,E08000021,391,38
+2025,Local authority,E92000001,North Tyneside,E08000022,392,18
+2025,Local authority,E92000001,South Tyneside,E08000023,393,14
+2025,Local authority,E92000001,Sunderland,E08000024,394,35
+2025,Local authority,E92000001,Gateshead,E08000037,390,21
+2025,Local authority,E92000001,Halton,E06000006,876,19
+2025,Local authority,E92000001,Warrington,E06000007,877,24
+2025,Local authority,E92000001,Blackburn with Darwen,E06000008,889,13
+2025,Local authority,E92000001,Blackpool,E06000009,890,8
+2025,Local authority,E92000001,Cheshire East,E06000049,895,29
+2025,Local authority,E92000001,Cheshire West and Chester,E06000050,896,39
+2025,Local authority,E92000001,Cumberland,E06000063,942,15
+2025,Local authority,E92000001,Westmorland and Furness,E06000064,943,14
+2025,Local authority,E92000001,Bolton,E08000001,350,17
+2025,Local authority,E92000001,Bury,E08000002,351,12
+2025,Local authority,E92000001,Manchester,E08000003,352,167
+2025,Local authority,E92000001,Oldham,E08000004,353,27
+2025,Local authority,E92000001,Rochdale,E08000005,354,10
+2025,Local authority,E92000001,Salford,E08000006,355,29
+2025,Local authority,E92000001,Stockport,E08000007,356,30
+2025,Local authority,E92000001,Tameside,E08000008,357,18
+2025,Local authority,E92000001,Trafford,E08000009,358,37
+2025,Local authority,E92000001,Wigan,E08000010,359,24
+2025,Local authority,E92000001,Knowsley,E08000011,340,8
+2025,Local authority,E92000001,Liverpool,E08000012,341,124
+2025,Local authority,E92000001,St. Helens,E08000013,342,14
+2025,Local authority,E92000001,Sefton,E08000014,343,19
+2025,Local authority,E92000001,Wirral,E08000015,344,17
+2025,Local authority,E92000001,Cumbria,E10000006,909,z
+2025,Local authority,E92000001,Lancashire,E10000017,888,38
+2025,Local authority,E92000001,"Kingston upon Hull, City of",E06000010,810,25
+2025,Local authority,E92000001,East Riding of Yorkshire,E06000011,811,17
+2025,Local authority,E92000001,North East Lincolnshire,E06000012,812,13
+2025,Local authority,E92000001,North Lincolnshire,E06000013,813,16
+2025,Local authority,E92000001,York,E06000014,816,15
+2025,Local authority,E92000001,North Yorkshire,E06000065,815,41
+2025,Local authority,E92000001,Barnsley,E08000016,370,16
+2025,Local authority,E92000001,Doncaster,E08000017,371,26
+2025,Local authority,E92000001,Rotherham,E08000018,372,27
+2025,Local authority,E92000001,Sheffield,E08000019,373,55
+2025,Local authority,E92000001,Bradford,E08000032,380,69
+2025,Local authority,E92000001,Calderdale,E08000033,381,19
+2025,Local authority,E92000001,Kirklees,E08000034,382,32
+2025,Local authority,E92000001,Leeds,E08000035,383,100
+2025,Local authority,E92000001,Wakefield,E08000036,384,36
+2025,Local authority,E92000001,Barnsley,E08000038,370,z
+2025,Local authority,E92000001,Sheffield,E08000039,373,z
+2025,Local authority,E92000001,Derby,E06000015,831,51
+2025,Local authority,E92000001,Leicester,E06000016,856,37
+2025,Local authority,E92000001,Rutland,E06000017,857,7
+2025,Local authority,E92000001,Nottingham,E06000018,892,37
+2025,Local authority,E92000001,North Northamptonshire,E06000061,940,35
+2025,Local authority,E92000001,West Northamptonshire,E06000062,941,49
+2025,Local authority,E92000001,Derbyshire,E10000007,830,73
+2025,Local authority,E92000001,Leicestershire,E10000018,855,75
+2025,Local authority,E92000001,Lincolnshire,E10000019,925,83
+2025,Local authority,E92000001,Nottinghamshire,E10000024,891,72
+2025,Local authority,E92000001,"Herefordshire, County of",E06000019,884,14
+2025,Local authority,E92000001,Telford and Wrekin,E06000020,894,52
+2025,Local authority,E92000001,Stoke-on-Trent,E06000021,861,20
+2025,Local authority,E92000001,Shropshire,E06000051,893,26
+2025,Local authority,E92000001,Birmingham,E08000025,330,177
+2025,Local authority,E92000001,Coventry,E08000026,331,71
+2025,Local authority,E92000001,Dudley,E08000027,332,15
+2025,Local authority,E92000001,Sandwell,E08000028,333,44
+2025,Local authority,E92000001,Solihull,E08000029,334,42
+2025,Local authority,E92000001,Walsall,E08000030,335,16
+2025,Local authority,E92000001,Wolverhampton,E08000031,336,51
+2025,Local authority,E92000001,Staffordshire,E10000028,860,54
+2025,Local authority,E92000001,Warwickshire,E10000031,937,89
+2025,Local authority,E92000001,Worcestershire,E10000034,885,42
+2025,Local authority,E92000001,Peterborough,E06000031,874,41
+2025,Local authority,E92000001,Luton,E06000032,821,34
+2025,Local authority,E92000001,Southend-on-Sea,E06000033,882,23
+2025,Local authority,E92000001,Thurrock,E06000034,883,32
+2025,Local authority,E92000001,Bedford,E06000055,822,28
+2025,Local authority,E92000001,Central Bedfordshire,E06000056,823,44
+2025,Local authority,E92000001,Cambridgeshire,E10000003,873,101
+2025,Local authority,E92000001,Essex,E10000012,881,91
+2025,Local authority,E92000001,Hertfordshire,E10000015,919,120
+2025,Local authority,E92000001,Norfolk,E10000020,926,120
+2025,Local authority,E92000001,Suffolk,E10000029,935,104
+2025,Local authority,E92000001,Medway,E06000035,887,42
+2025,Local authority,E92000001,Bracknell Forest,E06000036,867,21
+2025,Local authority,E92000001,West Berkshire,E06000037,869,22
+2025,Local authority,E92000001,Reading,E06000038,870,25
+2025,Local authority,E92000001,Slough,E06000039,871,28
+2025,Local authority,E92000001,Windsor and Maidenhead,E06000040,868,23
+2025,Local authority,E92000001,Wokingham,E06000041,872,37
+2025,Local authority,E92000001,Milton Keynes,E06000042,826,50
+2025,Local authority,E92000001,Brighton and Hove,E06000043,846,44
+2025,Local authority,E92000001,Portsmouth,E06000044,851,40
+2025,Local authority,E92000001,Southampton,E06000045,852,36
+2025,Local authority,E92000001,Isle of Wight,E06000046,921,15
+2025,Local authority,E92000001,Buckinghamshire,E06000060,825,81
+2025,Local authority,E92000001,East Sussex,E10000011,845,72
+2025,Local authority,E92000001,Hampshire,E10000014,850,184
+2025,Local authority,E92000001,Kent,E10000016,886,451
+2025,Local authority,E92000001,Oxfordshire,E10000025,931,78
+2025,Local authority,E92000001,Surrey,E10000030,936,113
+2025,Local authority,E92000001,West Sussex,E10000032,938,84
+2025,Local authority,E92000001,Bath and North East Somerset,E06000022,800,19
+2025,Local authority,E92000001,"Bristol, City of",E06000023,801,65
+2025,Local authority,E92000001,North Somerset,E06000024,802,22
+2025,Local authority,E92000001,South Gloucestershire,E06000025,803,30
+2025,Local authority,E92000001,Plymouth,E06000026,879,18
+2025,Local authority,E92000001,Torbay,E06000027,880,9
+2025,Local authority,E92000001,Swindon,E06000030,866,28
+2025,Local authority,E92000001,Cornwall,E06000052,908,47
+2025,Local authority,E92000001,Isles of Scilly,E06000053,420,z
+2025,Local authority,E92000001,Wiltshire,E06000054,865,47
+2025,Local authority,E92000001,"Bournemouth, Christchurch and Poole",E06000058,839,42
+2025,Local authority,E92000001,Dorset,E06000059,838,41
+2025,Local authority,E92000001,Somerset,E06000066,933,37
+2025,Local authority,E92000001,Devon,E10000008,878,63
+2025,Local authority,E92000001,Gloucestershire,E10000013,916,61
+2025,Local authority,E92000001,City of London,E09000001,201,c
+2025,Local authority,E92000001,Camden,E09000007,202,35
+2025,Local authority,E92000001,Hackney,E09000012,204,24
+2025,Local authority,E92000001,Hammersmith and Fulham,E09000013,205,31
+2025,Local authority,E92000001,Haringey,E09000014,309,20
+2025,Local authority,E92000001,Islington,E09000019,206,42
+2025,Local authority,E92000001,Kensington and Chelsea,E09000020,207,25
+2025,Local authority,E92000001,Lambeth,E09000022,208,45
+2025,Local authority,E92000001,Lewisham,E09000023,209,44
+2025,Local authority,E92000001,Newham,E09000025,316,26
+2025,Local authority,E92000001,Southwark,E09000028,210,54
+2025,Local authority,E92000001,Tower Hamlets,E09000030,211,37
+2025,Local authority,E92000001,Wandsworth,E09000032,212,18
+2025,Local authority,E92000001,Westminster,E09000033,213,31
+2025,Local authority,E92000001,Barking and Dagenham,E09000002,301,24
+2025,Local authority,E92000001,Barnet,E09000003,302,46
+2025,Local authority,E92000001,Bexley,E09000004,303,16
+2025,Local authority,E92000001,Brent,E09000005,304,31
+2025,Local authority,E92000001,Bromley,E09000006,305,17
+2025,Local authority,E92000001,Croydon,E09000008,306,100
+2025,Local authority,E92000001,Ealing,E09000009,307,20
+2025,Local authority,E92000001,Enfield,E09000010,308,27
+2025,Local authority,E92000001,Greenwich,E09000011,203,19
+2025,Local authority,E92000001,Harrow,E09000015,310,20
+2025,Local authority,E92000001,Havering,E09000016,311,17
+2025,Local authority,E92000001,Hillingdon,E09000017,312,65
+2025,Local authority,E92000001,Hounslow,E09000018,313,55
+2025,Local authority,E92000001,Kingston upon Thames,E09000021,314,14
+2025,Local authority,E92000001,Merton,E09000024,315,19
+2025,Local authority,E92000001,Redbridge,E09000026,317,81
+2025,Local authority,E92000001,Richmond upon Thames,E09000027,318,17
+2025,Local authority,E92000001,Sutton,E09000029,319,26
+2025,Local authority,E92000001,Waltham Forest,E09000031,320,29
+2024,National,E92000001,,,,7440
+2024,Local authority,E92000001,Hartlepool,E06000001,805,8
+2024,Local authority,E92000001,Middlesbrough,E06000002,806,14
+2024,Local authority,E92000001,Redcar and Cleveland,E06000003,807,24
+2024,Local authority,E92000001,Stockton-on-Tees,E06000004,808,28
+2024,Local authority,E92000001,Darlington,E06000005,841,19
+2024,Local authority,E92000001,County Durham,E06000047,840,83
+2024,Local authority,E92000001,Northumberland,E06000057,929,12
+2024,Local authority,E92000001,Newcastle upon Tyne,E08000021,391,22
+2024,Local authority,E92000001,North Tyneside,E08000022,392,15
+2024,Local authority,E92000001,South Tyneside,E08000023,393,14
+2024,Local authority,E92000001,Sunderland,E08000024,394,38
+2024,Local authority,E92000001,Gateshead,E08000037,390,30
+2024,Local authority,E92000001,Halton,E06000006,876,22
+2024,Local authority,E92000001,Warrington,E06000007,877,27
+2024,Local authority,E92000001,Blackburn with Darwen,E06000008,889,20
+2024,Local authority,E92000001,Blackpool,E06000009,890,13
+2024,Local authority,E92000001,Cheshire East,E06000049,895,48
+2024,Local authority,E92000001,Cheshire West and Chester,E06000050,896,24
+2024,Local authority,E92000001,Cumberland,E06000063,942,36
+2024,Local authority,E92000001,Westmorland and Furness,E06000064,943,19
+2024,Local authority,E92000001,Bolton,E08000001,350,15
+2024,Local authority,E92000001,Bury,E08000002,351,13
+2024,Local authority,E92000001,Manchester,E08000003,352,149
+2024,Local authority,E92000001,Oldham,E08000004,353,25
+2024,Local authority,E92000001,Rochdale,E08000005,354,14
+2024,Local authority,E92000001,Salford,E08000006,355,25
+2024,Local authority,E92000001,Stockport,E08000007,356,32
+2024,Local authority,E92000001,Tameside,E08000008,357,18
+2024,Local authority,E92000001,Trafford,E08000009,358,25
+2024,Local authority,E92000001,Wigan,E08000010,359,63
+2024,Local authority,E92000001,Knowsley,E08000011,340,17
+2024,Local authority,E92000001,Liverpool,E08000012,341,72
+2024,Local authority,E92000001,St. Helens,E08000013,342,26
+2024,Local authority,E92000001,Sefton,E08000014,343,15
+2024,Local authority,E92000001,Wirral,E08000015,344,16
+2024,Local authority,E92000001,Cumbria,E10000006,909,z
+2024,Local authority,E92000001,Lancashire,E10000017,888,60
+2024,Local authority,E92000001,"Kingston upon Hull, City of",E06000010,810,31
+2024,Local authority,E92000001,East Riding of Yorkshire,E06000011,811,26
+2024,Local authority,E92000001,North East Lincolnshire,E06000012,812,13
+2024,Local authority,E92000001,North Lincolnshire,E06000013,813,20
+2024,Local authority,E92000001,York,E06000014,816,19
+2024,Local authority,E92000001,North Yorkshire,E06000065,815,53
+2024,Local authority,E92000001,Barnsley,E08000016,370,25
+2024,Local authority,E92000001,Doncaster,E08000017,371,43
+2024,Local authority,E92000001,Rotherham,E08000018,372,40
+2024,Local authority,E92000001,Sheffield,E08000019,373,64
+2024,Local authority,E92000001,Bradford,E08000032,380,79
+2024,Local authority,E92000001,Calderdale,E08000033,381,24
+2024,Local authority,E92000001,Kirklees,E08000034,382,38
+2024,Local authority,E92000001,Leeds,E08000035,383,99
+2024,Local authority,E92000001,Wakefield,E08000036,384,39
+2024,Local authority,E92000001,Barnsley,E08000038,370,z
+2024,Local authority,E92000001,Sheffield,E08000039,373,z
+2024,Local authority,E92000001,Derby,E06000015,831,48
+2024,Local authority,E92000001,Leicester,E06000016,856,28
+2024,Local authority,E92000001,Rutland,E06000017,857,6
+2024,Local authority,E92000001,Nottingham,E06000018,892,49
+2024,Local authority,E92000001,North Northamptonshire,E06000061,940,39
+2024,Local authority,E92000001,West Northamptonshire,E06000062,941,62
+2024,Local authority,E92000001,Derbyshire,E10000007,830,93
+2024,Local authority,E92000001,Leicestershire,E10000018,855,111
+2024,Local authority,E92000001,Lincolnshire,E10000019,925,88
+2024,Local authority,E92000001,Nottinghamshire,E10000024,891,79
+2024,Local authority,E92000001,"Herefordshire, County of",E06000019,884,38
+2024,Local authority,E92000001,Telford and Wrekin,E06000020,894,39
+2024,Local authority,E92000001,Stoke-on-Trent,E06000021,861,28
+2024,Local authority,E92000001,Shropshire,E06000051,893,45
+2024,Local authority,E92000001,Birmingham,E08000025,330,189
+2024,Local authority,E92000001,Coventry,E08000026,331,65
+2024,Local authority,E92000001,Dudley,E08000027,332,14
+2024,Local authority,E92000001,Sandwell,E08000028,333,44
+2024,Local authority,E92000001,Solihull,E08000029,334,40
+2024,Local authority,E92000001,Walsall,E08000030,335,20
+2024,Local authority,E92000001,Wolverhampton,E08000031,336,36
+2024,Local authority,E92000001,Staffordshire,E10000028,860,88
+2024,Local authority,E92000001,Warwickshire,E10000031,937,115
+2024,Local authority,E92000001,Worcestershire,E10000034,885,67
+2024,Local authority,E92000001,Peterborough,E06000031,874,42
+2024,Local authority,E92000001,Luton,E06000032,821,46
+2024,Local authority,E92000001,Southend-on-Sea,E06000033,882,24
+2024,Local authority,E92000001,Thurrock,E06000034,883,41
+2024,Local authority,E92000001,Bedford,E06000055,822,33
+2024,Local authority,E92000001,Central Bedfordshire,E06000056,823,64
+2024,Local authority,E92000001,Cambridgeshire,E10000003,873,101
+2024,Local authority,E92000001,Essex,E10000012,881,145
+2024,Local authority,E92000001,Hertfordshire,E10000015,919,158
+2024,Local authority,E92000001,Norfolk,E10000020,926,167
+2024,Local authority,E92000001,Suffolk,E10000029,935,104
+2024,Local authority,E92000001,Medway,E06000035,887,23
+2024,Local authority,E92000001,Bracknell Forest,E06000036,867,22
+2024,Local authority,E92000001,West Berkshire,E06000037,869,25
+2024,Local authority,E92000001,Reading,E06000038,870,29
+2024,Local authority,E92000001,Slough,E06000039,871,26
+2024,Local authority,E92000001,Windsor and Maidenhead,E06000040,868,23
+2024,Local authority,E92000001,Wokingham,E06000041,872,36
+2024,Local authority,E92000001,Milton Keynes,E06000042,826,47
+2024,Local authority,E92000001,Brighton and Hove,E06000043,846,51
+2024,Local authority,E92000001,Portsmouth,E06000044,851,39
+2024,Local authority,E92000001,Southampton,E06000045,852,41
+2024,Local authority,E92000001,Isle of Wight,E06000046,921,21
+2024,Local authority,E92000001,Buckinghamshire,E06000060,825,65
+2024,Local authority,E92000001,East Sussex,E10000011,845,75
+2024,Local authority,E92000001,Hampshire,E10000014,850,307
+2024,Local authority,E92000001,Kent,E10000016,886,494
+2024,Local authority,E92000001,Oxfordshire,E10000025,931,95
+2024,Local authority,E92000001,Surrey,E10000030,936,102
+2024,Local authority,E92000001,West Sussex,E10000032,938,85
+2024,Local authority,E92000001,Bath and North East Somerset,E06000022,800,22
+2024,Local authority,E92000001,"Bristol, City of",E06000023,801,83
+2024,Local authority,E92000001,North Somerset,E06000024,802,19
+2024,Local authority,E92000001,South Gloucestershire,E06000025,803,27
+2024,Local authority,E92000001,Plymouth,E06000026,879,14
+2024,Local authority,E92000001,Torbay,E06000027,880,10
+2024,Local authority,E92000001,Swindon,E06000030,866,29
+2024,Local authority,E92000001,Cornwall,E06000052,908,40
+2024,Local authority,E92000001,Isles of Scilly,E06000053,420,z
+2024,Local authority,E92000001,Wiltshire,E06000054,865,38
+2024,Local authority,E92000001,"Bournemouth, Christchurch and Poole",E06000058,839,46
+2024,Local authority,E92000001,Dorset,E06000059,838,54
+2024,Local authority,E92000001,Somerset,E06000066,933,45
+2024,Local authority,E92000001,Devon,E10000008,878,73
+2024,Local authority,E92000001,Gloucestershire,E10000013,916,60
+2024,Local authority,E92000001,City of London,E09000001,201,c
+2024,Local authority,E92000001,Camden,E09000007,202,38
+2024,Local authority,E92000001,Hackney,E09000012,204,16
+2024,Local authority,E92000001,Hammersmith and Fulham,E09000013,205,32
+2024,Local authority,E92000001,Haringey,E09000014,309,28
+2024,Local authority,E92000001,Islington,E09000019,206,45
+2024,Local authority,E92000001,Kensington and Chelsea,E09000020,207,35
+2024,Local authority,E92000001,Lambeth,E09000022,208,72
+2024,Local authority,E92000001,Lewisham,E09000023,209,46
+2024,Local authority,E92000001,Newham,E09000025,316,30
+2024,Local authority,E92000001,Southwark,E09000028,210,53
+2024,Local authority,E92000001,Tower Hamlets,E09000030,211,30
+2024,Local authority,E92000001,Wandsworth,E09000032,212,20
+2024,Local authority,E92000001,Westminster,E09000033,213,30
+2024,Local authority,E92000001,Barking and Dagenham,E09000002,301,20
+2024,Local authority,E92000001,Barnet,E09000003,302,62
+2024,Local authority,E92000001,Bexley,E09000004,303,22
+2024,Local authority,E92000001,Brent,E09000005,304,28
+2024,Local authority,E92000001,Bromley,E09000006,305,24
+2024,Local authority,E92000001,Croydon,E09000008,306,95
+2024,Local authority,E92000001,Ealing,E09000009,307,32
+2024,Local authority,E92000001,Enfield,E09000010,308,44
+2024,Local authority,E92000001,Greenwich,E09000011,203,24
+2024,Local authority,E92000001,Harrow,E09000015,310,27
+2024,Local authority,E92000001,Havering,E09000016,311,14
+2024,Local authority,E92000001,Hillingdon,E09000017,312,81
+2024,Local authority,E92000001,Hounslow,E09000018,313,55
+2024,Local authority,E92000001,Kingston upon Thames,E09000021,314,17
+2024,Local authority,E92000001,Merton,E09000024,315,26
+2024,Local authority,E92000001,Redbridge,E09000026,317,80
+2024,Local authority,E92000001,Richmond upon Thames,E09000027,318,20
+2024,Local authority,E92000001,Sutton,E09000029,319,27
+2024,Local authority,E92000001,Waltham Forest,E09000031,320,29
+2023,National,E92000001,,,,7410
+2023,Local authority,E92000001,Hartlepool,E06000001,805,c
+2023,Local authority,E92000001,Middlesbrough,E06000002,806,8
+2023,Local authority,E92000001,Redcar and Cleveland,E06000003,807,20
+2023,Local authority,E92000001,Stockton-on-Tees,E06000004,808,29
+2023,Local authority,E92000001,Darlington,E06000005,841,16
+2023,Local authority,E92000001,County Durham,E06000047,840,59
+2023,Local authority,E92000001,Northumberland,E06000057,929,10
+2023,Local authority,E92000001,Newcastle upon Tyne,E08000021,391,25
+2023,Local authority,E92000001,North Tyneside,E08000022,392,27
+2023,Local authority,E92000001,South Tyneside,E08000023,393,18
+2023,Local authority,E92000001,Sunderland,E08000024,394,23
+2023,Local authority,E92000001,Gateshead,E08000037,390,21
+2023,Local authority,E92000001,Halton,E06000006,876,19
+2023,Local authority,E92000001,Warrington,E06000007,877,20
+2023,Local authority,E92000001,Blackburn with Darwen,E06000008,889,19
+2023,Local authority,E92000001,Blackpool,E06000009,890,12
+2023,Local authority,E92000001,Cheshire East,E06000049,895,57
+2023,Local authority,E92000001,Cheshire West and Chester,E06000050,896,22
+2023,Local authority,E92000001,Cumberland,E06000063,942,z
+2023,Local authority,E92000001,Westmorland and Furness,E06000064,943,z
+2023,Local authority,E92000001,Bolton,E08000001,350,15
+2023,Local authority,E92000001,Bury,E08000002,351,13
+2023,Local authority,E92000001,Manchester,E08000003,352,173
+2023,Local authority,E92000001,Oldham,E08000004,353,20
+2023,Local authority,E92000001,Rochdale,E08000005,354,13
+2023,Local authority,E92000001,Salford,E08000006,355,27
+2023,Local authority,E92000001,Stockport,E08000007,356,22
+2023,Local authority,E92000001,Tameside,E08000008,357,16
+2023,Local authority,E92000001,Trafford,E08000009,358,19
+2023,Local authority,E92000001,Wigan,E08000010,359,37
+2023,Local authority,E92000001,Knowsley,E08000011,340,25
+2023,Local authority,E92000001,Liverpool,E08000012,341,68
+2023,Local authority,E92000001,St. Helens,E08000013,342,12
+2023,Local authority,E92000001,Sefton,E08000014,343,13
+2023,Local authority,E92000001,Wirral,E08000015,344,19
+2023,Local authority,E92000001,Cumbria,E10000006,909,42
+2023,Local authority,E92000001,Lancashire,E10000017,888,53
+2023,Local authority,E92000001,"Kingston upon Hull, City of",E06000010,810,24
+2023,Local authority,E92000001,East Riding of Yorkshire,E06000011,811,37
+2023,Local authority,E92000001,North East Lincolnshire,E06000012,812,26
+2023,Local authority,E92000001,North Lincolnshire,E06000013,813,10
+2023,Local authority,E92000001,York,E06000014,816,14
+2023,Local authority,E92000001,North Yorkshire,E06000065,815,45
+2023,Local authority,E92000001,Barnsley,E08000016,370,17
+2023,Local authority,E92000001,Doncaster,E08000017,371,35
+2023,Local authority,E92000001,Rotherham,E08000018,372,36
+2023,Local authority,E92000001,Sheffield,E08000019,373,68
+2023,Local authority,E92000001,Bradford,E08000032,380,52
+2023,Local authority,E92000001,Calderdale,E08000033,381,21
+2023,Local authority,E92000001,Kirklees,E08000034,382,43
+2023,Local authority,E92000001,Leeds,E08000035,383,76
+2023,Local authority,E92000001,Wakefield,E08000036,384,22
+2023,Local authority,E92000001,Barnsley,E08000038,370,z
+2023,Local authority,E92000001,Sheffield,E08000039,373,z
+2023,Local authority,E92000001,Derby,E06000015,831,35
+2023,Local authority,E92000001,Leicester,E06000016,856,34
+2023,Local authority,E92000001,Rutland,E06000017,857,7
+2023,Local authority,E92000001,Nottingham,E06000018,892,45
+2023,Local authority,E92000001,North Northamptonshire,E06000061,940,29
+2023,Local authority,E92000001,West Northamptonshire,E06000062,941,77
+2023,Local authority,E92000001,Derbyshire,E10000007,830,82
+2023,Local authority,E92000001,Leicestershire,E10000018,855,83
+2023,Local authority,E92000001,Lincolnshire,E10000019,925,64
+2023,Local authority,E92000001,Nottinghamshire,E10000024,891,70
+2023,Local authority,E92000001,"Herefordshire, County of",E06000019,884,42
+2023,Local authority,E92000001,Telford and Wrekin,E06000020,894,27
+2023,Local authority,E92000001,Stoke-on-Trent,E06000021,861,22
+2023,Local authority,E92000001,Shropshire,E06000051,893,45
+2023,Local authority,E92000001,Birmingham,E08000025,330,163
+2023,Local authority,E92000001,Coventry,E08000026,331,73
+2023,Local authority,E92000001,Dudley,E08000027,332,16
+2023,Local authority,E92000001,Sandwell,E08000028,333,21
+2023,Local authority,E92000001,Solihull,E08000029,334,40
+2023,Local authority,E92000001,Walsall,E08000030,335,26
+2023,Local authority,E92000001,Wolverhampton,E08000031,336,33
+2023,Local authority,E92000001,Staffordshire,E10000028,860,109
+2023,Local authority,E92000001,Warwickshire,E10000031,937,99
+2023,Local authority,E92000001,Worcestershire,E10000034,885,88
+2023,Local authority,E92000001,Peterborough,E06000031,874,48
+2023,Local authority,E92000001,Luton,E06000032,821,79
+2023,Local authority,E92000001,Southend-on-Sea,E06000033,882,25
+2023,Local authority,E92000001,Thurrock,E06000034,883,45
+2023,Local authority,E92000001,Bedford,E06000055,822,31
+2023,Local authority,E92000001,Central Bedfordshire,E06000056,823,56
+2023,Local authority,E92000001,Cambridgeshire,E10000003,873,106
+2023,Local authority,E92000001,Essex,E10000012,881,170
+2023,Local authority,E92000001,Hertfordshire,E10000015,919,138
+2023,Local authority,E92000001,Norfolk,E10000020,926,169
+2023,Local authority,E92000001,Suffolk,E10000029,935,114
+2023,Local authority,E92000001,Medway,E06000035,887,c
+2023,Local authority,E92000001,Bracknell Forest,E06000036,867,32
+2023,Local authority,E92000001,West Berkshire,E06000037,869,25
+2023,Local authority,E92000001,Reading,E06000038,870,34
+2023,Local authority,E92000001,Slough,E06000039,871,39
+2023,Local authority,E92000001,Windsor and Maidenhead,E06000040,868,30
+2023,Local authority,E92000001,Wokingham,E06000041,872,40
+2023,Local authority,E92000001,Milton Keynes,E06000042,826,31
+2023,Local authority,E92000001,Brighton and Hove,E06000043,846,53
+2023,Local authority,E92000001,Portsmouth,E06000044,851,39
+2023,Local authority,E92000001,Southampton,E06000045,852,40
+2023,Local authority,E92000001,Isle of Wight,E06000046,921,24
+2023,Local authority,E92000001,Buckinghamshire,E06000060,825,71
+2023,Local authority,E92000001,East Sussex,E10000011,845,71
+2023,Local authority,E92000001,Hampshire,E10000014,850,245
+2023,Local authority,E92000001,Kent,E10000016,886,449
+2023,Local authority,E92000001,Oxfordshire,E10000025,931,103
+2023,Local authority,E92000001,Surrey,E10000030,936,143
+2023,Local authority,E92000001,West Sussex,E10000032,938,88
+2023,Local authority,E92000001,Bath and North East Somerset,E06000022,800,35
+2023,Local authority,E92000001,"Bristol, City of",E06000023,801,96
+2023,Local authority,E92000001,North Somerset,E06000024,802,31
+2023,Local authority,E92000001,South Gloucestershire,E06000025,803,53
+2023,Local authority,E92000001,Plymouth,E06000026,879,9
+2023,Local authority,E92000001,Torbay,E06000027,880,23
+2023,Local authority,E92000001,Swindon,E06000030,866,39
+2023,Local authority,E92000001,Cornwall,E06000052,908,39
+2023,Local authority,E92000001,Isles of Scilly,E06000053,420,z
+2023,Local authority,E92000001,Wiltshire,E06000054,865,37
+2023,Local authority,E92000001,"Bournemouth, Christchurch and Poole",E06000058,839,62
+2023,Local authority,E92000001,Dorset,E06000059,838,32
+2023,Local authority,E92000001,Somerset,E06000066,933,46
+2023,Local authority,E92000001,Devon,E10000008,878,70
+2023,Local authority,E92000001,Gloucestershire,E10000013,916,55
+2023,Local authority,E92000001,City of London,E09000001,201,c
+2023,Local authority,E92000001,Camden,E09000007,202,47
+2023,Local authority,E92000001,Hackney,E09000012,204,25
+2023,Local authority,E92000001,Hammersmith and Fulham,E09000013,205,29
+2023,Local authority,E92000001,Haringey,E09000014,309,32
+2023,Local authority,E92000001,Islington,E09000019,206,36
+2023,Local authority,E92000001,Kensington and Chelsea,E09000020,207,34
+2023,Local authority,E92000001,Lambeth,E09000022,208,43
+2023,Local authority,E92000001,Lewisham,E09000023,209,46
+2023,Local authority,E92000001,Newham,E09000025,316,45
+2023,Local authority,E92000001,Southwark,E09000028,210,59
+2023,Local authority,E92000001,Tower Hamlets,E09000030,211,37
+2023,Local authority,E92000001,Wandsworth,E09000032,212,26
+2023,Local authority,E92000001,Westminster,E09000033,213,48
+2023,Local authority,E92000001,Barking and Dagenham,E09000002,301,27
+2023,Local authority,E92000001,Barnet,E09000003,302,58
+2023,Local authority,E92000001,Bexley,E09000004,303,26
+2023,Local authority,E92000001,Brent,E09000005,304,45
+2023,Local authority,E92000001,Bromley,E09000006,305,17
+2023,Local authority,E92000001,Croydon,E09000008,306,103
+2023,Local authority,E92000001,Ealing,E09000009,307,36
+2023,Local authority,E92000001,Enfield,E09000010,308,52
+2023,Local authority,E92000001,Greenwich,E09000011,203,19
+2023,Local authority,E92000001,Harrow,E09000015,310,30
+2023,Local authority,E92000001,Havering,E09000016,311,19
+2023,Local authority,E92000001,Hillingdon,E09000017,312,94
+2023,Local authority,E92000001,Hounslow,E09000018,313,109
+2023,Local authority,E92000001,Kingston upon Thames,E09000021,314,30
+2023,Local authority,E92000001,Merton,E09000024,315,26
+2023,Local authority,E92000001,Redbridge,E09000026,317,63
+2023,Local authority,E92000001,Richmond upon Thames,E09000027,318,23
+2023,Local authority,E92000001,Sutton,E09000029,319,36
+2023,Local authority,E92000001,Waltham Forest,E09000031,320,64
+2022,National,E92000001,,,,5670
+2022,Local authority,E92000001,Hartlepool,E06000001,805,6
+2022,Local authority,E92000001,Middlesbrough,E06000002,806,c
+2022,Local authority,E92000001,Redcar and Cleveland,E06000003,807,24
+2022,Local authority,E92000001,Stockton-on-Tees,E06000004,808,9
+2022,Local authority,E92000001,Darlington,E06000005,841,c
+2022,Local authority,E92000001,County Durham,E06000047,840,19
+2022,Local authority,E92000001,Northumberland,E06000057,929,8
+2022,Local authority,E92000001,Newcastle upon Tyne,E08000021,391,22
+2022,Local authority,E92000001,North Tyneside,E08000022,392,10
+2022,Local authority,E92000001,South Tyneside,E08000023,393,c
+2022,Local authority,E92000001,Sunderland,E08000024,394,8
+2022,Local authority,E92000001,Gateshead,E08000037,390,7
+2022,Local authority,E92000001,Halton,E06000006,876,36
+2022,Local authority,E92000001,Warrington,E06000007,877,20
+2022,Local authority,E92000001,Blackburn with Darwen,E06000008,889,7
+2022,Local authority,E92000001,Blackpool,E06000009,890,c
+2022,Local authority,E92000001,Cheshire East,E06000049,895,22
+2022,Local authority,E92000001,Cheshire West and Chester,E06000050,896,14
+2022,Local authority,E92000001,Cumberland,E06000063,942,z
+2022,Local authority,E92000001,Westmorland and Furness,E06000064,943,z
+2022,Local authority,E92000001,Bolton,E08000001,350,8
+2022,Local authority,E92000001,Bury,E08000002,351,8
+2022,Local authority,E92000001,Manchester,E08000003,352,139
+2022,Local authority,E92000001,Oldham,E08000004,353,12
+2022,Local authority,E92000001,Rochdale,E08000005,354,12
+2022,Local authority,E92000001,Salford,E08000006,355,23
+2022,Local authority,E92000001,Stockport,E08000007,356,14
+2022,Local authority,E92000001,Tameside,E08000008,357,11
+2022,Local authority,E92000001,Trafford,E08000009,358,8
+2022,Local authority,E92000001,Wigan,E08000010,359,12
+2022,Local authority,E92000001,Knowsley,E08000011,340,9
+2022,Local authority,E92000001,Liverpool,E08000012,341,113
+2022,Local authority,E92000001,St. Helens,E08000013,342,7
+2022,Local authority,E92000001,Sefton,E08000014,343,c
+2022,Local authority,E92000001,Wirral,E08000015,344,12
+2022,Local authority,E92000001,Cumbria,E10000006,909,25
+2022,Local authority,E92000001,Lancashire,E10000017,888,34
+2022,Local authority,E92000001,"Kingston upon Hull, City of",E06000010,810,33
+2022,Local authority,E92000001,East Riding of Yorkshire,E06000011,811,11
+2022,Local authority,E92000001,North East Lincolnshire,E06000012,812,20
+2022,Local authority,E92000001,North Lincolnshire,E06000013,813,6
+2022,Local authority,E92000001,York,E06000014,816,8
+2022,Local authority,E92000001,North Yorkshire,E06000065,815,23
+2022,Local authority,E92000001,Barnsley,E08000016,370,11
+2022,Local authority,E92000001,Doncaster,E08000017,371,19
+2022,Local authority,E92000001,Rotherham,E08000018,372,14
+2022,Local authority,E92000001,Sheffield,E08000019,373,36
+2022,Local authority,E92000001,Bradford,E08000032,380,44
+2022,Local authority,E92000001,Calderdale,E08000033,381,10
+2022,Local authority,E92000001,Kirklees,E08000034,382,24
+2022,Local authority,E92000001,Leeds,E08000035,383,79
+2022,Local authority,E92000001,Wakefield,E08000036,384,23
+2022,Local authority,E92000001,Barnsley,E08000038,370,z
+2022,Local authority,E92000001,Sheffield,E08000039,373,z
+2022,Local authority,E92000001,Derby,E06000015,831,29
+2022,Local authority,E92000001,Leicester,E06000016,856,16
+2022,Local authority,E92000001,Rutland,E06000017,857,7
+2022,Local authority,E92000001,Nottingham,E06000018,892,38
+2022,Local authority,E92000001,North Northamptonshire,E06000061,940,13
+2022,Local authority,E92000001,West Northamptonshire,E06000062,941,57
+2022,Local authority,E92000001,Derbyshire,E10000007,830,37
+2022,Local authority,E92000001,Leicestershire,E10000018,855,54
+2022,Local authority,E92000001,Lincolnshire,E10000019,925,37
+2022,Local authority,E92000001,Nottinghamshire,E10000024,891,32
+2022,Local authority,E92000001,"Herefordshire, County of",E06000019,884,14
+2022,Local authority,E92000001,Telford and Wrekin,E06000020,894,15
+2022,Local authority,E92000001,Stoke-on-Trent,E06000021,861,15
+2022,Local authority,E92000001,Shropshire,E06000051,893,30
+2022,Local authority,E92000001,Birmingham,E08000025,330,105
+2022,Local authority,E92000001,Coventry,E08000026,331,41
+2022,Local authority,E92000001,Dudley,E08000027,332,16
+2022,Local authority,E92000001,Sandwell,E08000028,333,14
+2022,Local authority,E92000001,Solihull,E08000029,334,50
+2022,Local authority,E92000001,Walsall,E08000030,335,13
+2022,Local authority,E92000001,Wolverhampton,E08000031,336,24
+2022,Local authority,E92000001,Staffordshire,E10000028,860,52
+2022,Local authority,E92000001,Warwickshire,E10000031,937,94
+2022,Local authority,E92000001,Worcestershire,E10000034,885,31
+2022,Local authority,E92000001,Peterborough,E06000031,874,27
+2022,Local authority,E92000001,Luton,E06000032,821,41
+2022,Local authority,E92000001,Southend-on-Sea,E06000033,882,26
+2022,Local authority,E92000001,Thurrock,E06000034,883,28
+2022,Local authority,E92000001,Bedford,E06000055,822,29
+2022,Local authority,E92000001,Central Bedfordshire,E06000056,823,32
+2022,Local authority,E92000001,Cambridgeshire,E10000003,873,49
+2022,Local authority,E92000001,Essex,E10000012,881,136
+2022,Local authority,E92000001,Hertfordshire,E10000015,919,116
+2022,Local authority,E92000001,Norfolk,E10000020,926,82
+2022,Local authority,E92000001,Suffolk,E10000029,935,103
+2022,Local authority,E92000001,Medway,E06000035,887,c
+2022,Local authority,E92000001,Bracknell Forest,E06000036,867,11
+2022,Local authority,E92000001,West Berkshire,E06000037,869,27
+2022,Local authority,E92000001,Reading,E06000038,870,24
+2022,Local authority,E92000001,Slough,E06000039,871,28
+2022,Local authority,E92000001,Windsor and Maidenhead,E06000040,868,12
+2022,Local authority,E92000001,Wokingham,E06000041,872,26
+2022,Local authority,E92000001,Milton Keynes,E06000042,826,28
+2022,Local authority,E92000001,Brighton and Hove,E06000043,846,42
+2022,Local authority,E92000001,Portsmouth,E06000044,851,40
+2022,Local authority,E92000001,Southampton,E06000045,852,26
+2022,Local authority,E92000001,Isle of Wight,E06000046,921,17
+2022,Local authority,E92000001,Buckinghamshire,E06000060,825,28
+2022,Local authority,E92000001,East Sussex,E10000011,845,59
+2022,Local authority,E92000001,Hampshire,E10000014,850,111
+2022,Local authority,E92000001,Kent,E10000016,886,369
+2022,Local authority,E92000001,Oxfordshire,E10000025,931,58
+2022,Local authority,E92000001,Surrey,E10000030,936,144
+2022,Local authority,E92000001,West Sussex,E10000032,938,107
+2022,Local authority,E92000001,Bath and North East Somerset,E06000022,800,12
+2022,Local authority,E92000001,"Bristol, City of",E06000023,801,79
+2022,Local authority,E92000001,North Somerset,E06000024,802,19
+2022,Local authority,E92000001,South Gloucestershire,E06000025,803,53
+2022,Local authority,E92000001,Plymouth,E06000026,879,12
+2022,Local authority,E92000001,Torbay,E06000027,880,6
+2022,Local authority,E92000001,Swindon,E06000030,866,33
+2022,Local authority,E92000001,Cornwall,E06000052,908,13
+2022,Local authority,E92000001,Isles of Scilly,E06000053,420,z
+2022,Local authority,E92000001,Wiltshire,E06000054,865,25
+2022,Local authority,E92000001,"Bournemouth, Christchurch and Poole",E06000058,839,65
+2022,Local authority,E92000001,Dorset,E06000059,838,23
+2022,Local authority,E92000001,Somerset,E06000066,933,10
+2022,Local authority,E92000001,Devon,E10000008,878,15
+2022,Local authority,E92000001,Gloucestershire,E10000013,916,30
+2022,Local authority,E92000001,City of London,E09000001,201,c
+2022,Local authority,E92000001,Camden,E09000007,202,59
+2022,Local authority,E92000001,Hackney,E09000012,204,29
+2022,Local authority,E92000001,Hammersmith and Fulham,E09000013,205,37
+2022,Local authority,E92000001,Haringey,E09000014,309,28
+2022,Local authority,E92000001,Islington,E09000019,206,66
+2022,Local authority,E92000001,Kensington and Chelsea,E09000020,207,39
+2022,Local authority,E92000001,Lambeth,E09000022,208,46
+2022,Local authority,E92000001,Lewisham,E09000023,209,49
+2022,Local authority,E92000001,Newham,E09000025,316,82
+2022,Local authority,E92000001,Southwark,E09000028,210,71
+2022,Local authority,E92000001,Tower Hamlets,E09000030,211,70
+2022,Local authority,E92000001,Wandsworth,E09000032,212,26
+2022,Local authority,E92000001,Westminster,E09000033,213,50
+2022,Local authority,E92000001,Barking and Dagenham,E09000002,301,29
+2022,Local authority,E92000001,Barnet,E09000003,302,66
+2022,Local authority,E92000001,Bexley,E09000004,303,22
+2022,Local authority,E92000001,Brent,E09000005,304,74
+2022,Local authority,E92000001,Bromley,E09000006,305,10
+2022,Local authority,E92000001,Croydon,E09000008,306,107
+2022,Local authority,E92000001,Ealing,E09000009,307,49
+2022,Local authority,E92000001,Enfield,E09000010,308,39
+2022,Local authority,E92000001,Greenwich,E09000011,203,32
+2022,Local authority,E92000001,Harrow,E09000015,310,30
+2022,Local authority,E92000001,Havering,E09000016,311,22
+2022,Local authority,E92000001,Hillingdon,E09000017,312,131
+2022,Local authority,E92000001,Hounslow,E09000018,313,87
+2022,Local authority,E92000001,Kingston upon Thames,E09000021,314,26
+2022,Local authority,E92000001,Merton,E09000024,315,21
+2022,Local authority,E92000001,Redbridge,E09000026,317,61
+2022,Local authority,E92000001,Richmond upon Thames,E09000027,318,26
+2022,Local authority,E92000001,Sutton,E09000029,319,29
+2022,Local authority,E92000001,Waltham Forest,E09000031,320,51

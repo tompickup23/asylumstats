@@ -214,5 +214,23 @@
     "publiclyIncluded": "no",
     "use": "Amounts awarded to each council under named asylum, refugee and Homes for Ukraine schemes, from the Cabinet Office register of government grants. Awarded as per the funding agreement, not amounts paid; a scheme is used only when it is named in the register and checked by hand.",
     "sourceUrl": "https://www.gov.uk/government/statistics/government-grants-statistics-2024-to-2025"
+  },
+  {
+    "name": "Local authority revenue expenditure and financing: outturn and budget returns (2017-18 to 2026-27)",
+    "type": "official local",
+    "coverage": "English council and financial year, for the named asylum lines only",
+    "scope": "local_route_relevant",
+    "publiclyIncluded": "no",
+    "use": "What each council reported spending on the three Revenue Outturn asylum lines (RO3 lines 18, 26 and 49), the Home Office asylum grant and Homes for Ukraine lines it reported receiving (RG), and its 2026-27 budget lines 326 and 349. Spending lines are a floor, because foster and residential placements sit in general lines; never set against the grant line.",
+    "sourceUrl": "https://www.gov.uk/government/collections/local-authority-revenue-expenditure-and-financing"
+  },
+  {
+    "name": "Children looked after in England including adoptions: unaccompanied asylum-seeking children by council",
+    "type": "official local",
+    "coverage": "English council, at 31 March, 2022 to 2026",
+    "scope": "local_route_relevant",
+    "publiclyIncluded": "no",
+    "use": "Department for Education count of unaccompanied asylum-seeking children each council looked after on 31 March, with the publisher's suppression kept.",
+    "sourceUrl": "https://explore-education-statistics.service.gov.uk/find-statistics/children-looked-after-in-england-including-adoptions"
   }
 ]
