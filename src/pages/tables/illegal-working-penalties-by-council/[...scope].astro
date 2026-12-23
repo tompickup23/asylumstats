@@ -3,7 +3,8 @@
  * The illegal working league's scope pages, from the Estate Kit league part (0.9.1): one per
  * region and nation, and one per ranked council with the councils either side of it. Ranks
  * on a region page are within the region; on an "either side" page they are the UK ranks.
- * Every word of the title and description is written by the kit from the measure and scope.
+ * The h1 and the description are written by the kit from the measure and scope; the `<title>`
+ * is the site's shorter one (iwScopeSearchTitle), so that it fits a search result.
  *
  * The page opens with the table (decided 18 December 2026, one band per screen): the league
  * head sits directly under the header band and joins it (underBand, data-ek-under-band), its
@@ -19,7 +20,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import KitLeague from "../../../components/KitLeague.astro";
 import { leaguePageHtml, type LeaguePage } from "../../../vendor/estate-kit/dist/src/league/index.js";
-import { iwLeaguePages } from "../../../lib/league-tables/kit-illegal-working";
+import { iwLeaguePages, iwScopeSearchTitle } from "../../../lib/league-tables/kit-illegal-working";
 import { getLeagueTable, tablePath } from "../../../lib/league-tables";
 import { PENALTY_TABLE_SLUG } from "../../../lib/illegal-working-data";
 import { buildAbsoluteUrl, breadcrumbListNode } from "../../../lib/site";
@@ -49,7 +50,7 @@ const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
 const og = process.env.BUILD_OG === "1" && page.og ? page.og.href : `/og/tables/${PENALTY_TABLE_SLUG}.png`;
 ---
 
-<BaseLayout mainClass="main-under-band" title={page.title} brandTitle={false} description={page.description} image={og} structuredData={[breadcrumbListNode(crumbs, pageUrl)]}>
+<BaseLayout mainClass="main-under-band" title={iwScopeSearchTitle(page.scope)} brandTitle={false} description={page.description} image={og} structuredData={[breadcrumbListNode(crumbs, pageUrl)]}>
   <article class="league shell">
     <KitLeague html={leaguePageHtml({ ...data, limits: undefined }, page, { brand: false, underBand: true, level: 1 as unknown as 2 })}>
       <Breadcrumbs slot="start" items={crumbs} />

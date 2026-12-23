@@ -1,4 +1,4 @@
-import { formatRatePer10k } from "./rate-format";
+import { formatRatePer10k } from "./rate-format.ts";
 /**
  * How wide a title or description actually renders in a Google result.
  *
@@ -160,16 +160,18 @@ export interface PlaceTitleInput {
  * was 776px, 176px past the cut. The rank still ships in the meta description, where the
  * budget is 920px and it already appears.
  *
- * Degrading drops the question frame before the count: an area whose name is long enough
- * to break the frame still gets its number, because the number is what the page is for.
+ * Degrading drops the change clause before the question frame (the question is the query as
+ * typed, the change is not), and the question frame before the count: an area whose name is
+ * long enough to break the frame still gets its number, because the number is what the page
+ * is for. A colon title is used only where no question form fits.
  */
 export function buildPlaceTitle({ areaName: statutoryName, supportedAsylum, change = null, period = null }: PlaceTitleInput): string {
   const areaName = commonAreaName(statutoryName);
   const count = supportedAsylum.toLocaleString("en-GB");
   const figure = supportedAsylum === 1 ? "1 person on support" : `${count} on support`;
 
-  // The change since the last release leads, as the regional press frames each quarter.
-  // It is dropped before the count is: every frame below it still carries the number.
+  // The change since the last release is kept where the question form has room for it.
+  // It is dropped before the question or the count is: every frame below still has a number.
   // The data date goes in brackets after the count, as the explainers do ("93,293 (Jun
   // 2026)"). The date and the full change clause do not fit together on any of the 361
   // areas (Burnley's would be 668px of 600), so beside a date the clause loses its
@@ -191,16 +193,26 @@ export function buildPlaceTitle({ areaName: statutoryName, supportedAsylum, chan
   const withChange = change
     ? [
         `How many asylum seekers in ${areaName}? ${figure}, ${change}`,
-        `How many asylum seekers in ${areaName}? ${count}, ${change}`,
-        `${areaName}: ${count} on asylum support, ${change}`,
-        `${areaName}: ${figure}, ${change}`
+        `How many asylum seekers in ${areaName}? ${count}, ${change}`
       ]
+    : [];
+
+  // The question without the change clause, tried before any colon form.
+  const questions = [
+    ...(change && period ? [`How many asylum seekers in ${areaName}? ${count} (${period})`] : []),
+    `How many asylum seekers in ${areaName}? ${figure}`,
+    `How many asylum seekers in ${areaName}? ${count}`
+  ];
+
+  const colonWithChange = change
+    ? [`${areaName}: ${count} on asylum support, ${change}`, `${areaName}: ${figure}, ${change}`]
     : [];
 
   return firstThatFits([
     ...dated,
     ...withChange,
-    `How many asylum seekers in ${areaName}? ${figure}`,
+    ...questions,
+    ...colonWithChange,
     `Asylum seekers in ${areaName}: ${figure}`,
     // Two areas are named too long for either frame. Leading with the place still spends
     // fewer pixels than "Asylum seekers in " does, which is enough to keep the count, and

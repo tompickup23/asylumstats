@@ -6,6 +6,7 @@ import { parseCorrections } from "../lib/corrections-parse";
 import releases from "../data/site/releases.json";
 import { explainerPath, getExplainers } from "../lib/explainers";
 import { getLeagueTables, tablePath } from "../lib/league-tables";
+import { placeLastmod, tableLastmod } from "../lib/page-lastmod";
 import { iwScopePages } from "../lib/league-tables/kit-illegal-working";
 import { PENALTY_TABLE_SLUG } from "../lib/illegal-working-data";
 import { areaCostDateModified } from "../lib/area-cost-dataset";
@@ -37,8 +38,8 @@ export const GET: APIRoute = async () => {
   // with today's date teaches a crawler that the dates mean nothing, which is worse than
   // having none: the point of lastmod is to tell it which of 471 pages is worth refetching,
   // and the trust decision is made once for the whole domain. Every date below is either
-  // the publication date of the government release the page renders or the date the piece
-  // itself was written or revised. No build times. See src/lib/data-releases.ts.
+  // the publication date of a release the page renders or the date the piece itself was
+  // written or revised. No build times. See src/lib/data-releases.ts.
   //
   // Each date carries a time and the UK offset for that day (src/lib/page-dates.ts): 09:30
   // for an official statistics release, the start of the day where only the day is known.
@@ -60,9 +61,7 @@ export const GET: APIRoute = async () => {
       "/places/", "/places/counties/", "/national/", "/regional/", "/compare/", "/routes/"
     ];
     for (const path of routeDriven) lastmod.set(path, routesChanged);
-    // The league tables are the same Reg_02 table, so they changed on the same day.
-    for (const path of tablePaths) lastmod.set(path, routesChanged);
-    for (const area of getPublicPlaceAreas()) lastmod.set(buildPlacePath(area), routesChanged);
+    lastmod.set("/tables/", routesChanged);
     for (const path of paths) {
       if (path.startsWith("/places/counties/") || path.startsWith("/places/regions/")) {
         lastmod.set(path, routesChanged);
@@ -70,12 +69,15 @@ export const GET: APIRoute = async () => {
     }
   }
 
-  // A table read from its own source (the illegal working lists) changed when that source
-  // was last published, which its Dataset carries as dateModified, not on the Reg_02 day.
+  // A league table or a place page changed when the newest of the sources it prints was
+  // published: see src/lib/page-lastmod.ts.
   for (const table of getLeagueTables()) {
-    if (table.source.datasetNode && table.source.published) {
-      lastmod.set(tablePath(table.slug), ukDateTime(table.source.published, "00:00"));
-    }
+    const changed = tableLastmod(table);
+    if (changed) lastmod.set(tablePath(table.slug), changed);
+  }
+  for (const area of getPublicPlaceAreas()) {
+    const changed = placeLastmod(area);
+    if (changed) lastmod.set(buildPlacePath(area), changed);
   }
 
   // The illegal working table's 373 scope pages (12 regions and nations, 361 "either side"

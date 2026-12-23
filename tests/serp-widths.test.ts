@@ -62,6 +62,22 @@ describe("place titles", () => {
     expect(asking.length / areas.length).toBeGreaterThan(0.85);
   });
 
+  it("uses a colon title only where no question form fits", () => {
+    const data = loadLocalRouteLatest();
+    const period = shortPeriod(data.snapshotDate ?? "2026-06-30");
+    const problems: string[] = [];
+    for (const change of ["up 16 since March", "down 1,204 since December", "unchanged since September", null]) {
+      for (const dated of [period, null]) {
+        for (const a of areas) {
+          const title = buildPlaceTitle({ areaName: a.areaName, supportedAsylum: a.supportedAsylum, change, period: dated });
+          const question = `How many asylum seekers in ${commonAreaName(a.areaName)}? ${a.supportedAsylum.toLocaleString("en-GB")}`;
+          if (!title.startsWith("How many") && titleWidth(question) <= TITLE_LIMIT_PX) problems.push(title);
+        }
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
   it("says 'person' rather than 'people' for a single supported person", () => {
     expect(buildPlaceTitle({ areaName: "West Devon", supportedAsylum: 1 })).toContain("1 person on support");
   });
