@@ -2715,6 +2715,14 @@ button.region-map-shortlist-link {
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* Two maps sit side by side in cards too narrow for the map and its summary side by side. */
+@container viz (max-width: 640px) {
+  .region-map-stage,
+  .region-map-stage.is-compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .region-map-canvas {
   position: relative;
   min-height: 0;
