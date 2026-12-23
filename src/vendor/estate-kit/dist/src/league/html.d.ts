@@ -11,8 +11,11 @@ export interface LeagueHtmlOptions {
     scope?: Scope;
     /** Links to the other leagues from the same figures, drawn as a row of tabs under the title. */
     scopeLinks?: ScopeLink[];
-    /** The heading level of the title. Default 2. */
-    level?: 2 | 3;
+    /**
+     * The heading level of the title. Default 2. 1 (0.10.0) when the league is the page itself,
+     * its title the page's one H1, as on UK Council Tax's ranked pages under the band.
+     */
+    level?: 1 | 2 | 3;
     /** The measure shown first. Default the league's rankBy. */
     measure?: string;
     /** Where the cut line falls, the "first n" share images' n. Default 10; 0 for none. */

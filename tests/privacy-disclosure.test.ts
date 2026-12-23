@@ -47,6 +47,28 @@ describe("the privacy policy describes the scripts the layout loads", () => {
     expect(layout).not.toMatch(/No personal data collected/);
   });
 
+  it("describes browser storage whenever the vendored kit uses it", () => {
+    // The page said "does not use localStorage, sessionStorage, or any other browser
+    // storage technology" while the kit's header stored the theme and its league table
+    // a picked council. Found on 23 December 2026 when the map began storing one too.
+    const kit = ["header.client.ts", "place.ts"]
+      .map((f) => read(`src/vendor/estate-kit/src/components/${f}`))
+      .join("\n");
+    if (!/localStorage/.test(kit)) return;
+    expect(privacy).not.toMatch(/This site does not use\s+localStorage/);
+    expect(privacy).not.toMatch(/any other browser\s+storage technology/);
+    expect(privacy).toMatch(/local storage/);
+    expect(privacy).toMatch(/colour theme/);
+    expect(privacy).toMatch(/council/);
+  });
+
+  it("names Parliament whenever place pages request an MP photo from its API", () => {
+    const card = read("src/components/MpCard.astro");
+    const directory = read("src/data/live/mp-directory.json");
+    if (!/<img src=\{photoUrl\}/.test(card) || !/members-api\.parliament\.uk/.test(directory)) return;
+    expect(privacy).toMatch(/members-api\.parliament\.uk/);
+  });
+
   it("states a retention position", () => {
     expect(privacy).toMatch(/<h2>Retention<\/h2>/);
   });

@@ -3,6 +3,7 @@ export * from "./figures/figures.js";
 export { tokens, palette, partyColour, partyKey, partyName, SITE_KEYS, VERSION } from "../generated/tokens.js";
 export { printSheet, PRINT_KEYS } from "../generated/tokens.js";
 export { skin, skinPalette, deskPalette, SKIN_KEYS, DESK_KEYS } from "../generated/tokens.js";
+export { mapRamp, MAP_RAMPS } from "../generated/tokens.js";
 export { gatePalettes, hexPalette } from "./charts/canvas.js";
 export { zeroBar } from "./charts/zeroBar.js";
 export { line } from "./charts/line.js";
@@ -27,8 +28,13 @@ export { checkSources, sourceErrors } from "./qa/sources.js";
 export { checkNames, nameErrors } from "./qa/names.js";
 export { summaryRowTiles, summaryRowHtml } from "./charts/summaryRow.js";
 export { linear, zeroDomain, zeroScale, bands, barPath, openBar, polylineObstacles, overlaps, firstClear, stackRows, spread, annotate, measure, zeroLine } from "./charts/grammar/index.js";
+// The maps grammar (0.10.0): British National Grid, TopoJSON from the boundary registry, natural breaks.
+export { topoFeatures, isGrid, bbox, shift, fisherBreaks, readableBreaks, classify, rampSteps } from "./charts/grammar/geo.js";
 export { rankedBars } from "./charts/rankedBars.js";
-export { areaMap } from "./charts/areaMap.js";
+export { areaMap, SHETLAND } from "./charts/areaMap.js";
+// The hex cartogram (0.10.0): Open Innovations layouts, values or a forecast with a too close to call class.
+export { hexMap } from "./charts/hexMap.js";
+export { hexCentres, relativePath } from "./charts/grammar/geo.js";
 export { datedTimeline, timelineProblems, isoDay, longDate, TENSE_WORDS } from "./charts/datedTimeline.js";
 export { defineMapIndicators, mapClass, colourFor } from "./charts/mapIndicators.js";
 export { thumb } from "./charts/thumbs.js";

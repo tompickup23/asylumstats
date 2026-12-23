@@ -1,5 +1,5 @@
 // Generated from tokens/tokens.json by scripts/build-tokens.mjs. Do not hand edit: run npm run tokens.
-export const VERSION = "0.9.2";
+export const VERSION = "0.10.1";
 export const tokens = {
     "color": {
         "light": {
@@ -832,6 +832,20 @@ export const tokens = {
         "ink": "#f4f6f7",
         "muted": "#98a3ac"
     },
+    "map": {
+        "about": "Map ramps on the page surface (0.10.0; Tom's decision 2 of 17 December 2026, docs/maps/STANDARD.md section 6): maps sit on the page in light mode, not on the estate ground. Each site's ramp is built in OKLCH on the hue of its accent deep (scripts/map-ramp.mjs), seven steps, chroma 0.03 + 0.085 sin(pi(0.15 + 0.7t)); light lightness runs from 0.76 to 0.31 (more is darker on paper), dark from 0.42 to 0.91 (more is brighter on the dark page). Missing data is one quiet fill per scheme with a counted key chip, never a stripe (section 5, rule 7). Written as --map-1 to --map-7 and --map-na in every token and skin block, so one SVG follows the page; a share image keeps the estate ground and the ramp above. tests/map-ramps.test.ts validates every ramp in both schemes.",
+        "steps": 7,
+        "light": {
+            "from": 0.76,
+            "to": 0.31,
+            "na": "#e9ecef"
+        },
+        "dark": {
+            "from": 0.42,
+            "to": 0.91,
+            "na": "#262d34"
+        }
+    },
     "party": {
         "default": "#475467",
         "colours": {
@@ -1212,6 +1226,356 @@ export const tokens = {
     }
 };
 export const SITE_KEYS = Object.keys(tokens.sites);
+/** Each site's map ramp on the page surface (0.10.0), the values of --map-1 to --map-7 and --map-na. */
+export const MAP_RAMPS = {
+    "ukdemographics": {
+        "light": {
+            "steps": [
+                "#a6aedd",
+                "#8b95d3",
+                "#737cc4",
+                "#5d65af",
+                "#4a5094",
+                "#383d74",
+                "#282c52"
+            ],
+            "na": "#e9ecef"
+        },
+        "dark": {
+            "steps": [
+                "#444972",
+                "#565e98",
+                "#6b74bb",
+                "#828cda",
+                "#9ba6f2",
+                "#b7c2ff",
+                "#d5deff"
+            ],
+            "na": "#262d34"
+        }
+    },
+    "ukelections": {
+        "light": {
+            "steps": [
+                "#ccab81",
+                "#bd9156",
+                "#ab782d",
+                "#956100",
+                "#7c4c00",
+                "#613a00",
+                "#452a00"
+            ],
+            "na": "#e9ecef"
+        },
+        "dark": {
+            "steps": [
+                "#64471e",
+                "#845a1c",
+                "#a27024",
+                "#be8839",
+                "#d7a25a",
+                "#ecbe82",
+                "#fedbaf"
+            ],
+            "na": "#262d34"
+        }
+    },
+    "ukfoodhygiene": {
+        "light": {
+            "steps": [
+                "#85c0aa",
+                "#58ad91",
+                "#279879",
+                "#008263",
+                "#006b4e",
+                "#00533c",
+                "#003b2b"
+            ],
+            "na": "#e9ecef"
+        },
+        "dark": {
+            "steps": [
+                "#1d5947",
+                "#15745b",
+                "#199071",
+                "#35aa89",
+                "#5bc3a2",
+                "#86dbbe",
+                "#b4f1da"
+            ],
+            "na": "#262d34"
+        }
+    },
+    "ukschoolholidaydates": {
+        "light": {
+            "steps": [
+                "#cdaa81",
+                "#be9057",
+                "#ac772f",
+                "#966001",
+                "#7d4b00",
+                "#623900",
+                "#462900"
+            ],
+            "na": "#e9ecef"
+        },
+        "dark": {
+            "steps": [
+                "#65461f",
+                "#855a1e",
+                "#a46f25",
+                "#c0873b",
+                "#d8a15b",
+                "#edbd83",
+                "#ffdab0"
+            ],
+            "na": "#262d34"
+        }
+    },
+    "asylumstats": {
+        "light": {
+            "steps": [
+                "#8ab7d9",
+                "#62a1ce",
+                "#3d8bbe",
+                "#1a74a9",
+                "#005e8f",
+                "#004870",
+                "#04344f"
+            ],
+            "na": "#e9ecef"
+        },
+        "dark": {
+            "steps": [
+                "#27526f",
+                "#2a6a94",
+                "#3483b6",
+                "#4a9cd3",
+                "#69b6ec",
+                "#8fcffe",
+                "#b9e8ff"
+            ],
+            "na": "#262d34"
+        }
+    },
+    "aidoge": {
+        "light": {
+            "steps": [
+                "#81bbd3",
+                "#53a6c6",
+                "#1e90b5",
+                "#0079a0",
+                "#006386",
+                "#004c69",
+                "#00374b"
+            ],
+            "na": "#e9ecef"
+        },
+        "dark": {
+            "steps": [
+                "#19546a",
+                "#0b6e8c",
+                "#0c88ad",
+                "#2ca2c9",
+                "#55bbe2",
+                "#81d4f5",
+                "#b1ecff"
+            ],
+            "na": "#262d34"
+        }
+    },
+    "ukcounciltax": {
+        "light": {
+            "steps": [
+                "#88bfa5",
+                "#5eac8a",
+                "#349871",
+                "#00815b",
+                "#006a47",
+                "#005336",
+                "#003b27"
+            ],
+            "na": "#e9ecef"
+        },
+        "dark": {
+            "steps": [
+                "#235943",
+                "#217455",
+                "#2a8f6a",
+                "#41aa81",
+                "#63c39a",
+                "#8cdab7",
+                "#b8f0d5"
+            ],
+            "na": "#262d34"
+        }
+    },
+    "councilintel": {
+        "light": {
+            "steps": [
+                "#7dbdcd",
+                "#4ba8bf",
+                "#0093ad",
+                "#007c97",
+                "#00667f",
+                "#004f63",
+                "#003846"
+            ],
+            "na": "#e9ecef"
+        },
+        "dark": {
+            "steps": [
+                "#115665",
+                "#007085",
+                "#008ba4",
+                "#14a5c0",
+                "#4abed9",
+                "#7bd6ed",
+                "#adedff"
+            ],
+            "na": "#262d34"
+        }
+    },
+    "careatlas": {
+        "light": {
+            "steps": [
+                "#9bb1de",
+                "#7c99d4",
+                "#6182c5",
+                "#4a6bb0",
+                "#385595",
+                "#2a4175",
+                "#1e2f53"
+            ],
+            "na": "#e9ecef"
+        },
+        "dark": {
+            "steps": [
+                "#3a4c73",
+                "#486299",
+                "#5a79bc",
+                "#6f92da",
+                "#8aacf3",
+                "#a8c7ff",
+                "#cae2ff"
+            ],
+            "na": "#262d34"
+        }
+    },
+    "ukcouncils": {
+        "light": {
+            "steps": [
+                "#8db6db",
+                "#68a0d0",
+                "#4689c1",
+                "#2872ab",
+                "#125c91",
+                "#094772",
+                "#0c3351"
+            ],
+            "na": "#e9ecef"
+        },
+        "dark": {
+            "steps": [
+                "#2b5070",
+                "#316896",
+                "#3d81b8",
+                "#529ad6",
+                "#70b4ee",
+                "#94cdff",
+                "#bde7ff"
+            ],
+            "na": "#262d34"
+        }
+    },
+    "ukai": {
+        "light": {
+            "steps": [
+                "#85c0aa",
+                "#58ad91",
+                "#279879",
+                "#008263",
+                "#006b4e",
+                "#00533c",
+                "#003b2b"
+            ],
+            "na": "#e9ecef"
+        },
+        "dark": {
+            "steps": [
+                "#1d5947",
+                "#15745b",
+                "#199071",
+                "#35aa89",
+                "#5bc3a2",
+                "#86dbbe",
+                "#b4f1da"
+            ],
+            "na": "#262d34"
+        }
+    },
+    "lancashireai": {
+        "light": {
+            "steps": [
+                "#d9a0a1",
+                "#cd8284",
+                "#bc666a",
+                "#a54e54",
+                "#8b3b40",
+                "#6d2b30",
+                "#4d2023"
+            ],
+            "na": "#e9ecef"
+        },
+        "dark": {
+            "steps": [
+                "#6e3d3f",
+                "#914c4f",
+                "#b35e62",
+                "#d17579",
+                "#ea9093",
+                "#feaeb0",
+                "#ffd0d0"
+            ],
+            "na": "#262d34"
+        }
+    },
+    "tourdefrancelancashire": {
+        "light": {
+            "steps": [
+                "#daa09e",
+                "#cd8280",
+                "#bc6765",
+                "#a64f4e",
+                "#8b3b3b",
+                "#6d2c2c",
+                "#4d2020"
+            ],
+            "na": "#e9ecef"
+        },
+        "dark": {
+            "steps": [
+                "#6e3d3c",
+                "#914c4b",
+                "#b35f5d",
+                "#d17673",
+                "#ea908e",
+                "#feafac",
+                "#ffd0cd"
+            ],
+            "na": "#262d34"
+        }
+    }
+};
+/** One scheme's map ramp for a site or accented skin, as plain hex; the default site's for none. */
+export function mapRamp(theme, key) {
+    return MAP_RAMPS[key ?? "ukdemographics"]?.[theme] ?? MAP_RAMPS["ukdemographics"][theme];
+}
+/** A map ramp under its token names, map-1 to map-7 and map-na, for a palette. */
+function mapNames(theme, key) {
+    const r = mapRamp(theme, key);
+    return { ...Object.fromEntries(r.steps.map((v, i) => [`map-${i + 1}`, v])), "map-na": r.na };
+}
 /** The canonical party key for a name as the data holds it: an alias resolves, anything else is kept. */
 export function partyKey(name) {
     return tokens.party.aliases[name] ?? name;
@@ -1230,7 +1594,7 @@ export function palette(theme, site = "ukdemographics") {
     const accent = theme === "light"
         ? { accent: s.deep, "accent-bright": s.bright, "accent-wash": s.wash }
         : { accent: s.bright, "accent-bright": s.bright, "accent-wash": s.darkWash };
-    return { ...tokens.color[theme], ...accent };
+    return { ...tokens.color[theme], ...accent, ...mapNames(theme, site) };
 }
 export const SKIN_KEYS = Object.keys(tokens.skins.sites);
 export const PRINT_KEYS = Object.keys(tokens.print.sheets);
@@ -1247,7 +1611,7 @@ export function skin(key) {
 /** Every colour for one theme and skin, as plain hex: the kit's colours with the skin's paper as bg, bg-subtle and border, and the skin's accent where it has one. */
 export function skinPalette(theme, key) {
     const s = skin(key);
-    const base = key in tokens.sites ? palette(theme, key) : { ...tokens.color[theme] };
+    const base = key in tokens.sites ? palette(theme, key) : { ...tokens.color[theme], ...mapNames(theme, key) };
     const p = s.paper[theme];
     const out = { ...base, bg: p.paper, "bg-subtle": p.warm, border: p.line, paper: p.paper, "paper-warm": p.warm, "paper-line": p.line };
     if (s.accent) {
@@ -1275,5 +1639,6 @@ export function deskPalette(theme, key) {
             : ref.startsWith("kit:") ? base[ref.slice(4)]
                 : d[ref];
     }
-    return out;
+    // A map on a desk takes the dark scheme's ramp: the desk is dark in both themes.
+    return { ...out, ...mapNames("dark", key) };
 }

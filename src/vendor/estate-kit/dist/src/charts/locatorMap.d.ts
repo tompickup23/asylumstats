@@ -13,10 +13,24 @@ export interface LocatorMapOptions extends ChartOptions {
      * code; LocatorMap.astro passes its own id.
      */
     id?: string;
-    /** Area code to a value figure key. Areas without a key are hatched as having no figure. */
-    values: Record<string, string>;
-    /** Class breaks, ascending: 3 to 6 of them, giving 4 to 7 classes. */
-    breaks: number[];
+    /**
+     * Area code to a value figure key. An area without a key takes the quiet fill of no figure.
+     * Optional (0.10.1): with no values the map is a plain locator, "where is this": no classes,
+     * no key of ranges, no figure set needed; the place in a strong step of the site's ramp, its
+     * neighbours in the lightest, each named on a plate, and a table of the areas' names.
+     */
+    values?: Record<string, string>;
+    /** Class breaks, ascending: 3 to 6 of them, giving 4 to 7 classes. Required with values. */
+    breaks?: number[];
+    /**
+     * Areas drawn around the map so the panel is filled to its edges (0.10.1): the neighbours a
+     * site's own list leaves out, which would otherwise leave a jagged gap at the panel's edge.
+     * Each is a quiet fill with no name, no value, no plate and no link; none is in the table,
+     * the key, the alt text or the reading order, and the map keeps its one tab stop rule. Only
+     * those that reach the panel are drawn, so a site may pass a whole tier; an area also in
+     * `areas` is left out. The same coordinates as `areas` (grid metres, or longitude and latitude).
+     */
+    context?: AreaFeature[];
     /** The boundary licence line, printed with the source. Required. */
     boundaryCredit: string;
     /**
@@ -47,5 +61,11 @@ export declare function rampSite(ramp: MapRamp | undefined, site: SiteKey | unde
  * the steps come from that ramp; with any other site, or none, from the estate ramp.
  */
 export declare function rampFor(classes: number, site?: SkinKey): string[];
+/**
+ * A path at whole units, thinned for quiet fill: within each ring a point closer than `step`
+ * units (by the larger of its two moves) to the last point kept is dropped, and a ring left
+ * with under three points is dropped whole.
+ */
+export declare function wholeUnits(d: string, step?: number): string;
 /** LocatorMap, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
 export declare const locatorMap: (o: LocatorMapOptions) => ChartOutput;

@@ -1,4 +1,4 @@
-export declare const VERSION = "0.9.2";
+export declare const VERSION = "0.10.1";
 export declare const tokens: {
     readonly color: {
         readonly light: {
@@ -731,6 +731,20 @@ export declare const tokens: {
         readonly ink: "#f4f6f7";
         readonly muted: "#98a3ac";
     };
+    readonly map: {
+        readonly about: "Map ramps on the page surface (0.10.0; Tom's decision 2 of 17 December 2026, docs/maps/STANDARD.md section 6): maps sit on the page in light mode, not on the estate ground. Each site's ramp is built in OKLCH on the hue of its accent deep (scripts/map-ramp.mjs), seven steps, chroma 0.03 + 0.085 sin(pi(0.15 + 0.7t)); light lightness runs from 0.76 to 0.31 (more is darker on paper), dark from 0.42 to 0.91 (more is brighter on the dark page). Missing data is one quiet fill per scheme with a counted key chip, never a stripe (section 5, rule 7). Written as --map-1 to --map-7 and --map-na in every token and skin block, so one SVG follows the page; a share image keeps the estate ground and the ramp above. tests/map-ramps.test.ts validates every ramp in both schemes.";
+        readonly steps: 7;
+        readonly light: {
+            readonly from: 0.76;
+            readonly to: 0.31;
+            readonly na: "#e9ecef";
+        };
+        readonly dark: {
+            readonly from: 0.42;
+            readonly to: 0.91;
+            readonly na: "#262d34";
+        };
+    };
     readonly party: {
         readonly default: "#475467";
         readonly colours: {
@@ -973,6 +987,145 @@ export type Theme = "light" | "dark";
 export type SiteKey = keyof typeof tokens.sites;
 export type ColourToken = keyof typeof tokens.color.light;
 export declare const SITE_KEYS: SiteKey[];
+/** Each site's map ramp on the page surface (0.10.0), the values of --map-1 to --map-7 and --map-na. */
+export declare const MAP_RAMPS: {
+    readonly ukdemographics: {
+        readonly light: {
+            readonly steps: readonly ["#a6aedd", "#8b95d3", "#737cc4", "#5d65af", "#4a5094", "#383d74", "#282c52"];
+            readonly na: "#e9ecef";
+        };
+        readonly dark: {
+            readonly steps: readonly ["#444972", "#565e98", "#6b74bb", "#828cda", "#9ba6f2", "#b7c2ff", "#d5deff"];
+            readonly na: "#262d34";
+        };
+    };
+    readonly ukelections: {
+        readonly light: {
+            readonly steps: readonly ["#ccab81", "#bd9156", "#ab782d", "#956100", "#7c4c00", "#613a00", "#452a00"];
+            readonly na: "#e9ecef";
+        };
+        readonly dark: {
+            readonly steps: readonly ["#64471e", "#845a1c", "#a27024", "#be8839", "#d7a25a", "#ecbe82", "#fedbaf"];
+            readonly na: "#262d34";
+        };
+    };
+    readonly ukfoodhygiene: {
+        readonly light: {
+            readonly steps: readonly ["#85c0aa", "#58ad91", "#279879", "#008263", "#006b4e", "#00533c", "#003b2b"];
+            readonly na: "#e9ecef";
+        };
+        readonly dark: {
+            readonly steps: readonly ["#1d5947", "#15745b", "#199071", "#35aa89", "#5bc3a2", "#86dbbe", "#b4f1da"];
+            readonly na: "#262d34";
+        };
+    };
+    readonly ukschoolholidaydates: {
+        readonly light: {
+            readonly steps: readonly ["#cdaa81", "#be9057", "#ac772f", "#966001", "#7d4b00", "#623900", "#462900"];
+            readonly na: "#e9ecef";
+        };
+        readonly dark: {
+            readonly steps: readonly ["#65461f", "#855a1e", "#a46f25", "#c0873b", "#d8a15b", "#edbd83", "#ffdab0"];
+            readonly na: "#262d34";
+        };
+    };
+    readonly asylumstats: {
+        readonly light: {
+            readonly steps: readonly ["#8ab7d9", "#62a1ce", "#3d8bbe", "#1a74a9", "#005e8f", "#004870", "#04344f"];
+            readonly na: "#e9ecef";
+        };
+        readonly dark: {
+            readonly steps: readonly ["#27526f", "#2a6a94", "#3483b6", "#4a9cd3", "#69b6ec", "#8fcffe", "#b9e8ff"];
+            readonly na: "#262d34";
+        };
+    };
+    readonly aidoge: {
+        readonly light: {
+            readonly steps: readonly ["#81bbd3", "#53a6c6", "#1e90b5", "#0079a0", "#006386", "#004c69", "#00374b"];
+            readonly na: "#e9ecef";
+        };
+        readonly dark: {
+            readonly steps: readonly ["#19546a", "#0b6e8c", "#0c88ad", "#2ca2c9", "#55bbe2", "#81d4f5", "#b1ecff"];
+            readonly na: "#262d34";
+        };
+    };
+    readonly ukcounciltax: {
+        readonly light: {
+            readonly steps: readonly ["#88bfa5", "#5eac8a", "#349871", "#00815b", "#006a47", "#005336", "#003b27"];
+            readonly na: "#e9ecef";
+        };
+        readonly dark: {
+            readonly steps: readonly ["#235943", "#217455", "#2a8f6a", "#41aa81", "#63c39a", "#8cdab7", "#b8f0d5"];
+            readonly na: "#262d34";
+        };
+    };
+    readonly councilintel: {
+        readonly light: {
+            readonly steps: readonly ["#7dbdcd", "#4ba8bf", "#0093ad", "#007c97", "#00667f", "#004f63", "#003846"];
+            readonly na: "#e9ecef";
+        };
+        readonly dark: {
+            readonly steps: readonly ["#115665", "#007085", "#008ba4", "#14a5c0", "#4abed9", "#7bd6ed", "#adedff"];
+            readonly na: "#262d34";
+        };
+    };
+    readonly careatlas: {
+        readonly light: {
+            readonly steps: readonly ["#9bb1de", "#7c99d4", "#6182c5", "#4a6bb0", "#385595", "#2a4175", "#1e2f53"];
+            readonly na: "#e9ecef";
+        };
+        readonly dark: {
+            readonly steps: readonly ["#3a4c73", "#486299", "#5a79bc", "#6f92da", "#8aacf3", "#a8c7ff", "#cae2ff"];
+            readonly na: "#262d34";
+        };
+    };
+    readonly ukcouncils: {
+        readonly light: {
+            readonly steps: readonly ["#8db6db", "#68a0d0", "#4689c1", "#2872ab", "#125c91", "#094772", "#0c3351"];
+            readonly na: "#e9ecef";
+        };
+        readonly dark: {
+            readonly steps: readonly ["#2b5070", "#316896", "#3d81b8", "#529ad6", "#70b4ee", "#94cdff", "#bde7ff"];
+            readonly na: "#262d34";
+        };
+    };
+    readonly ukai: {
+        readonly light: {
+            readonly steps: readonly ["#85c0aa", "#58ad91", "#279879", "#008263", "#006b4e", "#00533c", "#003b2b"];
+            readonly na: "#e9ecef";
+        };
+        readonly dark: {
+            readonly steps: readonly ["#1d5947", "#15745b", "#199071", "#35aa89", "#5bc3a2", "#86dbbe", "#b4f1da"];
+            readonly na: "#262d34";
+        };
+    };
+    readonly lancashireai: {
+        readonly light: {
+            readonly steps: readonly ["#d9a0a1", "#cd8284", "#bc666a", "#a54e54", "#8b3b40", "#6d2b30", "#4d2023"];
+            readonly na: "#e9ecef";
+        };
+        readonly dark: {
+            readonly steps: readonly ["#6e3d3f", "#914c4f", "#b35e62", "#d17579", "#ea9093", "#feaeb0", "#ffd0d0"];
+            readonly na: "#262d34";
+        };
+    };
+    readonly tourdefrancelancashire: {
+        readonly light: {
+            readonly steps: readonly ["#daa09e", "#cd8280", "#bc6765", "#a64f4e", "#8b3b3b", "#6d2c2c", "#4d2020"];
+            readonly na: "#e9ecef";
+        };
+        readonly dark: {
+            readonly steps: readonly ["#6e3d3c", "#914c4b", "#b35f5d", "#d17673", "#ea908e", "#feafac", "#ffd0cd"];
+            readonly na: "#262d34";
+        };
+    };
+};
+export type MapRampKey = keyof typeof MAP_RAMPS;
+/** One scheme's map ramp for a site or accented skin, as plain hex; the default site's for none. */
+export declare function mapRamp(theme: Theme, key?: string): {
+    steps: readonly string[];
+    na: string;
+};
 /** The canonical party key for a name as the data holds it: an alias resolves, anything else is kept. */
 export declare function partyKey(name: string): string;
 /** The one party colour lookup. Aliases resolve to their canonical name first. */
