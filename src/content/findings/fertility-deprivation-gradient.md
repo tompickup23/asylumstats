@@ -44,7 +44,7 @@ That gap is not a technicality. IMD deciles are deciles of small areas, not of w
 
 The confounding argument, which was always the point of the page.
 
-Pakistani TFR: 2.52. White British TFR: 1.31. Those are rates, computed against Census 2021 women aged 15-44, and that gap is real.
+Pakistani TFR: about 2.52. White British TFR: about 1.31. Those are this site's rough estimates, not ONS rates: live births in England in 2024 (ONS, linked births, Table 5) over women aged 15-44 at Census 2021, times 30. The estimates are crude, but the gap between them is wide.
 
 But Pakistani and Bangladeshi populations are heavily concentrated in the most deprived deciles. Burnley, Blackburn, Bradford. The areas with the fastest ethnic change are also the most deprived areas. Two gradients sit on top of each other, and the published tables give ethnicity, IMD and age only as separate marginals, never crossed.
 

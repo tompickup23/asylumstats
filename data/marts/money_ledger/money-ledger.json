@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T17:45:36.248Z",
+  "generatedAt": "2026-12-23T23:15:05.523Z",
   "summary": {
     "totalRecords": 11,
     "primeContractRows": 3,
@@ -149,15 +149,15 @@
       "status": "active",
       "noticeType": "nao_scrutiny",
       "awardDate": null,
-      "publishedDate": "2024-11-08",
-      "periodLabel": "10-year forecast as at 2024-11-08",
+      "publishedDate": "2025-05-07",
+      "periodLabel": "10-year forecast, estimate last updated summer 2024",
       "valueGbp": 15300000000,
       "valueKind": "forecast_total",
       "geographyScope": "UK",
       "siteIds": [],
       "linkedSites": [],
-      "sourceTitle": "Investigation into asylum accommodation",
-      "sourceUrl": "https://www.nao.org.uk/reports/investigation-into-asylum-accommodation/",
+      "sourceTitle": "The Home Office's asylum accommodation contracts",
+      "sourceUrl": "https://www.nao.org.uk/reports/the-home-offices-asylum-accommodation-contracts/",
       "confidence": "high",
       "notes": "NAO said the 10-year accommodation contract forecast rose from GBP 4.5 billion to GBP 15.3 billion."
     },

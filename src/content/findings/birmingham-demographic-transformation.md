@@ -13,6 +13,13 @@ seo_title: "Birmingham: 43% White British, projected 16% by 2051"
 seo_description: "Birmingham's White British share fell from 53% in 2011 to 43% in 2021. Hamilton-Perry model v8.1 projects 15.7% by 2051."
 ---
 
+> **Correction, 23 December 2026.** The piece said "First major English city" of
+> Birmingham's projected Muslim majority. That is withdrawn: in the same projection
+> Barking and Dagenham, Luton and Redbridge pass half first, by 2041. It also gave
+> total fertility rates of 1.31 for White British and 2.52 for Pakistani women, the
+> first as an ONS figure. Both were this site's own rough estimates, not ONS rates,
+> and the model does not use them, so they are removed.
+
 > **Correction, 19 December 2026.** The headline said Birmingham was projected
 > under 15% White British by 2051. Model v8.1, which replaces model v8.0 and
 > projects every council in England and Wales from one run, projects 15.7%, so the
@@ -70,7 +77,7 @@ The numbers going forward:
 
 Four things drive this.
 
-**Fertility.** White British TFR nationally: 1.31 children per woman (ONS 2024 births data). Pakistani TFR: 2.52. Birmingham's Pakistani population is 17.0%. The model does not use these rates. It uses child-woman ratios from the two censuses, which capture the fertility gap as observed in Birmingham along with the age structure and migration behind it. Every cohort so far has been less White British than the last.
+**Fertility.** Birmingham's Pakistani population is 17.0%. The model does not use fertility rates. It uses child-woman ratios from the two censuses, which capture the fertility gap as observed in Birmingham along with the age structure and migration behind it. Every cohort so far has been less White British than the last.
 
 **Age structure.** Birmingham's White British population skews older. The younger cohorts are already majority non-White-British. White British pupils are 24.7% of the city's school roll in 2024/25, against 42.9% of the population. The demographic wave is already in the system.
 
@@ -80,7 +87,7 @@ Four things drive this.
 
 **The models agree on direction.** The Hamilton-Perry model projects 15.7% White British by 2051. It was revised up from 10.7% when the model was recalibrated on 13 August 2026, because the settings it used before were projecting change too fast, and to 15.7% from 14.9% when model v8.1 replaced model v8.0 in December 2026. The cohort-component model, which assumes ethnic fertility rates converge partway to the national mean, projects a higher share still. Agreement between two models narrows nothing: both can carry the same bias, and until the August recalibration both did. Both agree Birmingham passed majority non-White-British years ago; the question is how fast it continues.
 
-**Religion.** Birmingham's Muslim population: 31.8% in 2021. Christian: 36.2%. Both are Census 2021 TS030 shares of the residents who answered the religion question. The projection puts Muslim at 47.5% in 2041 and 53.5% in 2051, so the crossing falls in the middle of the 2040s. First major English city.
+**Religion.** Birmingham's Muslim population: 31.8% in 2021. Christian: 36.2%. Both are Census 2021 TS030 shares of the residents who answered the religion question. The projection puts Muslim at 47.5% in 2041 and 53.5% in 2051, so it passes half in the middle of the 2040s. Barking and Dagenham, Luton and Redbridge pass half before it, by 2041.
 
 Birmingham is not the exception. It is the preview. Leicester, Luton, Slough: similar trajectories. Blackburn: projected minority White British by the late 2020s. The dynamics are national. Birmingham just gets there first.
 

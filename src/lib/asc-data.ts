@@ -1,5 +1,6 @@
 import rawAsc from "../data/live/asc-dashboard.json";
 import { getParentUtla } from "./area-hierarchy";
+import { lookupArea } from "./area-codes";
 
 /**
  * Adult social care, DHSC finance and activity reports,
@@ -51,7 +52,7 @@ interface AscDashboard {
 const data = rawAsc as unknown as AscDashboard;
 
 export function getAscProfile(areaCode: string): AreaAscProfile | null {
-  return data.areas[areaCode] ?? null;
+  return lookupArea(data.areas, areaCode);
 }
 
 export function getAscSource(): string {
@@ -68,7 +69,7 @@ export function getAscMeasure(key: keyof AscDashboard["measures"]): AscMeasure {
 
 /** Share of councils with lower spend per adult, as a whole percentage; null when there is no figure. */
 export function getAscSpendPercentile(areaCode: string): number | null {
-  const own = data.areas[areaCode]?.grossSpendPerCapita;
+  const own = getAscProfile(areaCode)?.grossSpendPerCapita;
   if (own == null) return null;
   const spends = Object.values(data.areas)
     .map((a) => a.grossSpendPerCapita)

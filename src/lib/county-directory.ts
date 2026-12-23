@@ -37,6 +37,7 @@ import {
   normaliseCountyName,
   countySlug
 } from "./ceremonial-counties";
+import { publisherAreaCode } from "./area-codes";
 import ladToCounty from "../data/live/lad-to-county.json";
 
 export interface CountyArea {
@@ -96,15 +97,12 @@ const ONS_LOOKUP = (ladToCounty as { lookup: Record<string, string> }).lookup;
  *
  * Left unmapped, both authorities fall out of every county total. That cost South
  * Yorkshire 5,525 people on asylum support, and the county page said nothing was wrong.
+ * The pairs are in area-codes.ts.
  */
-const AREA_CODE_ALIASES: Readonly<Record<string, string>> = {
-  E08000038: "E08000016", // Barnsley
-  E08000039: "E08000019"  // Sheffield
-};
 
 /** The ceremonial county an English authority belongs to, or null if not England. */
 export function countyForAreaCode(areaCode: string): string | null {
-  const code = AREA_CODE_ALIASES[areaCode] ?? areaCode;
+  const code = publisherAreaCode(areaCode);
   const fromOns = ONS_LOOKUP[code];
   if (fromOns) return normaliseCountyName(fromOns);
   const fromUnitary = UNITARY_TO_CEREMONIAL_COUNTY[code];

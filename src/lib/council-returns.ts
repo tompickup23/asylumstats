@@ -1,5 +1,5 @@
 import rawReturns from "../data/live/council-returns.json";
-import areaCodeAliases from "../data/area-code-aliases.json";
+import { siteAreaCode } from "./area-codes";
 import { getParentUtla } from "./area-hierarchy";
 import type { CouncilMoneyBasis } from "./council-money-basis";
 
@@ -132,12 +132,8 @@ export function returnsSource(id: string): ReturnsSource {
  * E08000019 in older MHCLG and Department for Education rows. The mart holds the site's
  * codes; this accepts either.
  */
-const SITE_CODE: Readonly<Record<string, string>> = Object.fromEntries(
-  Object.entries(areaCodeAliases.aliases).map(([siteCode, otherCode]) => [otherCode, siteCode])
-);
-
 export function returnsAreaCode(areaCode: string): string {
-  return SITE_CODE[areaCode] ?? areaCode;
+  return siteAreaCode(areaCode);
 }
 
 type ViaCounty = { countyCode: string; countyName: string } | null;

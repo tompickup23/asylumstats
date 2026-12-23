@@ -1,5 +1,5 @@
 import rawGrants from "../data/live/council-grants.json";
-import areaCodeAliases from "../data/area-code-aliases.json";
+import { siteAreaCode } from "./area-codes";
 import { getParentUtla } from "./area-hierarchy";
 import type { CouncilMoneyBasis } from "./council-money-basis";
 
@@ -140,12 +140,8 @@ export function loadCouncilGrants(): CouncilGrantsMart {
  * areas come from, and E08000016 and E08000019 in ONS and MHCLG files. The mart holds the
  * site's codes; this accepts either.
  */
-const SITE_CODE: Readonly<Record<string, string>> = Object.fromEntries(
-  Object.entries(areaCodeAliases.aliases).map(([siteCode, otherCode]) => [otherCode, siteCode])
-);
-
 export function grantAreaCode(areaCode: string): string {
-  return SITE_CODE[areaCode] ?? areaCode;
+  return siteAreaCode(areaCode);
 }
 
 export interface AreaGrantRow extends CouncilGrantRow {

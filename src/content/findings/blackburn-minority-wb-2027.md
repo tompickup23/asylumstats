@@ -55,7 +55,7 @@ Blackburn is not alone in Lancashire.
 
 **Preston.** 66.1% White British (2021). Projected below 50% in 2037, on a range of 2035 to 2039. University city. International migration pipeline. 429 on asylum support at 31 December 2025, 407 at 30 June 2026. White British projected 36.3% by 2051.
 
-**Burnley.** 77.9% White British (2021). Projected below 50% in 2052, on a range of 2050 to 2055. The projection for 2051 is 51.2%, just above half. 461 on asylum support at 31 December 2025, 471 at 30 June 2026. The Daneshouse and Stoneyholme ward is already majority South Asian.
+**Burnley.** 77.9% White British (2021). Projected below 50% in 2052, on a range of 2050 to 2055. The projection for 2051 is 51.2%, just above half. 461 on asylum support at 31 December 2025, 471 at 30 June 2026. In the Daneshouse with Stoneyholme ward, 76.3% of residents identified as Pakistani, Bangladeshi or Indian in Census 2021 (6,022 of 7,890; ONS, Census 2021, ethnic group in 20 categories, ward E05005155).
 
 Four Lancashire mill towns. Same industry. Same deprivation. Same trajectory. Different timelines.
 

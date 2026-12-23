@@ -34,11 +34,11 @@ const fromList = (list, field = "areaCode") =>
   new Set((list ?? []).map((row) => row?.[field]).filter(Boolean));
 
 // Barnsley and Sheffield are E08000016 and E08000019 in the model files and E08000038 and
-// E08000039 on the spine. The place template resolves the pair for these three datasets
-// (projectionCode), so they are counted under either code. The same file drives both.
+// E08000039 on the spine. The site resolves the pair for these five datasets
+// (src/lib/area-codes.ts), so they are counted under either code. The same file drives both.
 const { aliases } = JSON.parse(readFileSync(resolve(ROOT, "src/data/area-code-aliases.json"), "utf8"));
 const spineCodeFor = new Map(Object.entries(aliases).map(([spineCode, modelCode]) => [modelCode, spineCode]));
-const ALIASED = new Set(["ethnic-projections", "scenario-summaries", "school-validation"]);
+const ALIASED = new Set(["ethnic-projections", "scenario-summaries", "school-validation", "send-dashboard", "asc-dashboard"]);
 
 const baseline = read("local-route-latest");
 const spine = fromList(baseline.areas);

@@ -160,7 +160,7 @@
       "detail": "Home Office stated average daily hotel cost.",
       "scope": "route_specific",
       "routeId": "asylum_support",
-      "sourceUrl": "https://migrationobservatory.ox.ac.uk/resources/briefings/asylum-accommodation-in-the-uk/"
+      "sourceUrl": "https://www.gov.uk/government/publications/home-office-annual-report-and-accounts-2024-to-2025"
     },
     {
       "label": "Hotel cost share",
@@ -169,7 +169,7 @@
       "detail": "Hotels housed 35% of those in asylum accommodation but drove most accommodation cost.",
       "scope": "route_specific",
       "routeId": "asylum_support",
-      "sourceUrl": "https://www.nao.org.uk/reports/investigation-into-asylum-accommodation/"
+      "sourceUrl": "https://www.nao.org.uk/reports/the-home-offices-asylum-accommodation-contracts/"
     }
   ],
   "providers": [
