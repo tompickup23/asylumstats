@@ -1,0 +1,10 @@
+---
+/** Dated marks against today, each with a label and a source; see src/charts/datedTimeline.ts. */
+import ChartFigure, { type Props as ChartFigureProps } from "./ChartFigure.astro";
+import { datedTimeline, type DatedTimelineOptions } from "../../dist/src/index.js";
+// Script free, as RankedBars and AreaMap: the drawing and the table need no script.
+type Props = DatedTimelineOptions & { csv?: ChartFigureProps["csv"]; tableOpen?: boolean; class?: string; id?: string };
+const { tableOpen, class: className, id, csv, ...opts } = Astro.props;
+const out = datedTimeline(opts);
+---
+<ChartFigure csv={csv} out={out} keys={["timeline", opts.today]} tableOpen={tableOpen} class={className} id={id} />

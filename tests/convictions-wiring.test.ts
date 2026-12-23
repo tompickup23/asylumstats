@@ -1,0 +1,90 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import frame from "../src/data/site-frame.json";
+import sourceScope from "../src/data/live/source-scope.json";
+import { getIndexableSitePaths } from "../src/lib/site";
+import { getPublicSearchEntries } from "../src/lib/site-search";
+import { CONVICTIONS_FINDINGS, CONVICTIONS_HUB_PATH, CONVICTIONS_TABLE_PATH } from "../src/lib/convictions-section";
+
+/**
+ * How the convictions by nationality section is wired into the site, the way the illegal working
+ * section is: the header menu, the sitemap, the search index, llms.txt and /sources/. The hub and
+ * the table are public; the four findings stay out of every listing while they carry draft: true,
+ * and the hub lists a finding only once its flag is off (the rule ExplainerRelated applies).
+ * The section's copy rules themselves are in tests/convictions.test.ts.
+ */
+const ROOT = resolve(import.meta.dirname ?? __dirname, "..");
+const DIST = join(ROOT, "dist");
+const isDraft = (slug: string) => /^draft:\s*true\s*$/m.test(readFileSync(join(ROOT, "src/content/findings", `${slug}.md`), "utf8"));
+const DRAFTS = CONVICTIONS_FINDINGS.filter((f) => isDraft(f.slug)).map((f) => `/findings/${f.slug}/`);
+
+/** Words the section never uses of a count (CLAUDE.md, the section's copy rules). */
+const BANNED = /\b(offenders?|criminals?|migrants?|foreigners?|crime rates?|propensity|worst|highest|lowest|ranked|ranking|league)\b|\basylum\b/i;
+
+describe("convictions section: header menu", () => {
+  const research = frame.header.sections.find((s) => s.id === "research")!;
+
+  it("lists the hub in the Research menu, after illegal working", () => {
+    const hrefs = research.links.map((l) => l.href);
+    expect(hrefs).toContain(CONVICTIONS_HUB_PATH);
+    expect(hrefs.indexOf(CONVICTIONS_HUB_PATH)).toBe(hrefs.indexOf("/illegal-working/") + 1);
+  });
+
+  it("records the link in the frame's link map, and its words keep the copy rules", () => {
+    expect(frame.linkMap.some((l) => l.href === CONVICTIONS_HUB_PATH && l.goes === "sections.research")).toBe(true);
+    const link = research.links.find((l) => l.href === CONVICTIONS_HUB_PATH)!;
+    expect(`${link.label} ${link.description}`).not.toMatch(BANNED);
+    expect(link.description).not.toMatch(/\d/);
+  });
+});
+
+describe("convictions section: sitemap, search and sources", () => {
+  it("offers the hub and the table for indexing, and no draft finding", () => {
+    const paths = getIndexableSitePaths();
+    expect(paths).toContain(CONVICTIONS_HUB_PATH);
+    expect(paths).toContain(CONVICTIONS_TABLE_PATH);
+    for (const d of DRAFTS) expect(paths).not.toContain(d);
+  });
+
+  it("puts the hub and the table in the search index, in words that keep the copy rules", () => {
+    const entries = getPublicSearchEntries().filter((e) => e.href === CONVICTIONS_HUB_PATH || e.href === CONVICTIONS_TABLE_PATH);
+    expect(entries.map((e) => e.href).sort()).toEqual([CONVICTIONS_HUB_PATH, CONVICTIONS_TABLE_PATH].sort());
+    for (const e of entries) expect(`${e.title} ${e.kicker} ${e.description} ${e.searchText}`, e.href).not.toMatch(BANNED);
+  });
+
+  it("carries the section's source as one justice_context row in source-scope.json", () => {
+    const rows = sourceScope.filter((s) => s.scope === "justice_context");
+    expect(rows).toHaveLength(1);
+    expect(rows[0].sourceUrl).toBe("https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025");
+  });
+});
+
+describe.skipIf(!existsSync(join(DIST, "sitemap.xml")))("convictions section: built listings", () => {
+  const built = (rel: string) => readFileSync(join(DIST, rel), "utf8");
+
+  it("lists the hub and the table in the sitemap, search index and llms.txt", () => {
+    for (const rel of ["sitemap.xml", "search-index.json", "llms.txt"]) {
+      const text = built(rel);
+      expect(text, rel).toContain(CONVICTIONS_HUB_PATH);
+      expect(text, rel).toContain(CONVICTIONS_TABLE_PATH);
+    }
+  });
+
+  it("keeps every draft finding out of the sitemap, search index, llms.txt, feed and /findings/", () => {
+    const listings = ["sitemap.xml", "search-index.json", "llms.txt", "findings/index.html", "news/index.html"];
+    if (existsSync(join(DIST, "feed.xml"))) listings.push("feed.xml");
+    for (const rel of listings) {
+      const text = built(rel);
+      for (const d of DRAFTS) expect(text.includes(d), `${d} in ${rel}`).toBe(false);
+    }
+  });
+
+  it("links no draft finding from the hub, the table or the header menu on any section page", () => {
+    for (const rel of ["convictions-by-nationality/index.html", "tables/convictions-by-nationality/index.html"]) {
+      const html = built(rel);
+      for (const d of DRAFTS) expect(html.includes(`href="${d}"`), `${d} linked from ${rel}`).toBe(false);
+      expect(html, `${rel}: header menu link`).toContain(`href="${CONVICTIONS_HUB_PATH}"`);
+    }
+  });
+});

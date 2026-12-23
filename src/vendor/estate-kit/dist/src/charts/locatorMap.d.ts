@@ -7,6 +7,12 @@ export interface LocatorMapOptions extends ChartOptions {
     areas: AreaFeature[];
     /** The code of the place the map is about. */
     focus: string;
+    /**
+     * Names the map's ids (its shapes, stripe and clip), so two locator maps of the same focus
+     * can share a page (0.9.1). Letters, digits, underscores and hyphens. Defaults to the focus
+     * code; LocatorMap.astro passes its own id.
+     */
+    id?: string;
     /** Area code to a value figure key. Areas without a key are hatched as having no figure. */
     values: Record<string, string>;
     /** Class breaks, ascending: 3 to 6 of them, giving 4 to 7 classes. */
@@ -41,4 +47,5 @@ export declare function rampSite(ramp: MapRamp | undefined, site: SiteKey | unde
  * the steps come from that ramp; with any other site, or none, from the estate ramp.
  */
 export declare function rampFor(classes: number, site?: SkinKey): string[];
-export declare function locatorMap(o: LocatorMapOptions): ChartOutput;
+/** LocatorMap, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export declare const locatorMap: (o: LocatorMapOptions) => ChartOutput;

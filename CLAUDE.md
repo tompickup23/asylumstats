@@ -38,7 +38,7 @@ src/data/mock/      → editorial content  → overview.json (official KPIs), re
 - `scripts/lib/csv-parser.mjs` — RFC 4180 CSV parser, `readCsv()`, `fileSha256()`, `hashId()`. Used by both transform scripts.
 - `scripts/sync/sync-from-ukd.mjs`: `src/data/live/ethnic-projections.json` is a byte-for-byte copy of UK Demographics' file at a named commit (`npm run sync:ukd -- --commit <sha>`), recorded with its sha256 in `data/sync/ukd-ethnic-projections.json`. Never edit it here or run the model scripts in `scripts/model/` against it: fix it in UKD and sync. `npm run sync:ukd:check`, `scripts/audit/projection-integrity.mjs` (check 0) and `tests/ukd-sync.test.ts` check identity. Barnsley and Sheffield are keyed E08000016 and E08000019 in that file and E08000038 and E08000039 in the Home Office data; `projectionCode()` in `src/lib/ethnic-projections.ts` resolves either.
 - `scripts/lib/nomis-guard.mjs`: `refuseNomisDatasetApi()`. Nomis's robots.txt disallows `nomisweb.co.uk/api/` for all agents, so since 12 Oct 2026 the four scripts that called it (`fetch-census-ethnicity`, `fetch-census-2011-ethnicity-age`, `fetch-census-2011-migration`, `fetch-economic-data`) stop there before any request and print the raw files already held and the ONS download for the same table, where one is identified. `tests/nomis-guard.test.ts` fails if any other file under `scripts/` mentions the dataset API.
-- `src/vendor/estate-kit/`: the Estate Kit at tag v0.6.5 (charts and tokens), guarded by `npm run verify:vendor` in pretest, prebuild and deploy. New charts use kit forms; no new chart component of the site's own. Never edit the copy. Refresh steps and what is not yet applied: `src/vendor/README.md`.
+- `src/vendor/estate-kit/`: the Estate Kit at tag v0.7.0 (charts and tokens), guarded by `npm run verify:vendor` in pretest, prebuild and deploy. New charts use kit forms; no new chart component of the site's own. Never edit the copy. Refresh steps and what is not yet applied: `src/vendor/README.md`.
 
 ## Key File Locations
 
@@ -69,7 +69,7 @@ src/data/mock/      → editorial content  → overview.json (official KPIs), re
 | File | Purpose |
 |------|---------|
 | `KpiCard.astro` | Reusable KPI card with label, value, context, source link |
-| `SiteHeader.astro` | Navigation header (8 nav items) |
+| `SiteHeader.astro` | Navigation header: four groups built from `NAV_GROUPS`, which feeds both the desktop menu and the phone drawer |
 | `BaseLayout.astro` | Base HTML layout with fonts, prototype banner |
 
 ### Styles
@@ -115,6 +115,7 @@ Data refresh: `.github/workflows/refresh-data.yml` (Monday 08:00, Thursday 12:00
 
 1. **Scope discipline is law**: Only `route_specific` and `local_route_relevant` content on public pages. Generic council spending stays as `context_only` background infrastructure.
    `enforcement_context` (labels in `src/lib/scope-labels.ts`) is allowed for the illegal working section only: Home Office named penalty lists, by council. **Worker status rule:** the lists do not publish the workers' immigration status, so no sentence may link those counts to asylum seekers, and every count is "penalties on the Home Office's named lists" (an employer penalised more than once is counted each time), never "penalties issued" and never a number of employers.
+   `justice_context` (same file) is allowed for the convictions by nationality section only: Ministry of Justice conviction occasions on the Police National Computer by recorded nationality. **Status rule:** the data hold no immigration status, so no sentence may link a count or ratio there to asylum seekers or any immigration status, and every count is "conviction occasions", never people (see "Convictions by nationality section").
 2. **Source provenance on every claim**: Every KPI, chart, and data point must have a `sourceUrl` linking to the original official publication.
 3. **Do NOT reference AI DOGE or ECA CRM**: These are internal research tools. All published content must be self-standing. Tests enforce this.
 4. **Do NOT publish Lancashire council spending as asylum data**: The LCC layer is context infrastructure only.
@@ -179,6 +180,41 @@ v3.0. The NAO figures in `data/manual/asylum-cost-components.csv` are **not** OG
 are National Audit Office copyright, non-commercial reuse with a prescribed
 acknowledgement. The licence travels on each row and must stay there. Do not reproduce
 NAO tables or substantial text; cite the figures and link the report.
+
+### Home Office grant lines (added 23 Dec 2026)
+
+Grant payment lines (expense type GRANT or GRANTS) from the same files, by scheme. Data only so
+far: no page reads it yet. Built by `transform-ho-spend.mjs` through `scripts/lib/ho-grant-lines.mjs`,
+so it rides on `npm run ingest:hospend` and the refresh job. Mart
+`data/marts/ho_spend/ho-grant-lines.json` (synced to `src/data/live/ho-grant-lines.json`, gitignored),
+line extract `data/canonical/ho_spend_grants/grant-lines.csv`, loader `src/lib/home-office-grants.ts`
+(`grantLinesForArea()`: own rows plus the county's with `viaCounty`; either Barnsley or Sheffield code).
+
+- **History.** Grant lines ran from April 2010 to November 2018 with only a directorate name, so
+  they cannot be split by scheme and are not built. None to a council appear from December 2018 to
+  July 2026. From August 2026 the transaction number reads
+  `<batch>-FY<yy-yy>_<date>_<reference>_<id>-<payee id>-<amount>-<month>-<year>`, and the three digit
+  reference is the number printed on the Home Office funding instruction.
+- **Reference table.** `data/manual/grant-references.csv`: one row per reference and financial year,
+  with the instruction's title, URL (GOV.UK, or the Internet Archive copy of the GOV.UK file, marked
+  `internet_archive_of_govuk`), where the number is printed, the printed words, and the rate and
+  incentive paragraphs. `inferred: true` with a reason where no instruction prints the number (the
+  regional partnership references). The children's and leaving care ranges (474 to 477, 478 to 481)
+  do not say which number is which nation: never publish a nation split by reference.
+- **Adding a scheme.** The transform refuses to write this mart (and exits 1, writing the other
+  Home Office marts as usual) if a grant line under an asylum, immigration, citizenship, resettlement
+  or refugee expense area has a transaction number it cannot parse, or a reference that is neither
+  in the table nor in `grant-references-out-of-scope.csv` with a reason. Find and read the funding
+  instruction (GOV.UK content API first), add a row, run `npm run transform:hospend`, `npm test`.
+- **Basis `published_transaction`** (in `src/lib/council-money-basis.ts`). Never added to awarded,
+  council outturn or audited figures.
+- **Under £25,000 rule.** Payments under £25,000 are not published, a month may not be out, a council
+  may be paid on another cycle: a missing line is not a missing payment. The loader returns an empty
+  list, never zero, with `notPublishedCaution`.
+- **No implied counts.** The files do not give the claim period. Never turn an amount into a number of
+  children, nights, weeks or people, in data, copy, tests or console output for readers. The rate-fit
+  report stores counts of lines only (exact multiple of the rate, fits an incentive, fits neither).
+- **Regional partnership** references are never placed on a council, including a host council.
 
 ## Explainers and the research page (added 27 Sep 2026)
 
@@ -266,6 +302,182 @@ no list has no point, and the notes beside the chart name it.
   card, never carries the publisher's name: its author and publisher are the site.
   The name lives in `src/lib/publisher.ts` with the declared interest, and only the
   footer and `/about/` read it (`tests/anonymity.test.ts` allowlists that one file).
+
+## Convictions by nationality section (added 18 Dec 2026)
+
+Hub `/convictions-by-nationality/`, table `/tables/convictions-by-nationality/`, four findings (slugs in
+`src/lib/convictions-section.ts`, `draft: true` until Tom publishes them), three explainers
+(`src/lib/explainers/crime.ts`), a `/methodology/` block. Scope label `justice_context` (Critical Rule 1). Tom
+set the house rule against nationality and crime aside for this section on 18 December 2026, on condition
+that it stays academically defensible; the rules below are that condition.
+
+**Data.** `src/data/live/convictions-nationality.json` (committed) from `npm run ingest:convictions`: the
+Ministry of Justice workbook plus two analysis files in `data/canonical/moj_pnc_nationality/` (checksums in
+SOURCE.md), `convictions-nationality-export.json` for counts, shares, benchmarks, trends and faults, and
+`nationality_public.json` for nationality results. The transform refuses to write if a recomputed count or
+share disagrees, and prints the stress and symmetry moves and the count by state. Ad hoc release, so not in
+the refresh job. Figure record `src/lib/convictions-figures.ts`: `headline()` lets only figures reproduced
+twice lead. Cards: `node scripts/build/convictions-cards.mjs <folder>`.
+
+**Wiring.** `src/data/site-frame.json` (menu), `src/lib/site.ts`, `src/lib/site-search.ts`,
+`src/pages/llms.txt.ts`, the sitemap, and a row in `src/data/live/source-scope.json`. A finding appears on the
+hub or any listing only once its draft flag is off. `tests/convictions-wiring.test.ts` holds this.
+
+**Copy rules** (`tests/convictions.test.ts`, over the section's files, the card script and the built pages).
+Counts are "conviction occasions", never people, offenders or crimes; "recorded under a foreign nationality",
+never migrants or foreigners; a "ratio to the age and sex benchmark", never a crime rate. Nothing sets asylum
+or any immigration status beside a count or ratio. Nationalities alphabetical, never ranked or sortable.
+Benchmarks and trends lead with the six groups without violence; trends pool 2020 to 2022 against 2023 to
+2025, each raw change beside the change per head. The 2025 seven-group share is always "in the seven
+published offence groups" (Table 6A), in titles, questions and cards too.
+
+**Nationality results.** Six states (`VERDICT_LABEL`): above; above on the country of birth measure only;
+below; below on the country of birth measure only; depends on the population measure; not distinguishable.
+A passport measure counts only where its Census 2021 count is at least 35 per cent of the birth count; an
+unusable one enters no range, and only its side of 1 is kept, in words. The stress step: a range that
+sensitivities (iii) and (iv) take across 1 is not distinguishable, shown widened and marked calculated once.
+The symmetry step: above or below with no usable passport measure is "on the country of birth measure only".
+Birth measure wording is `BIRTH_MEASURE_NOTE` (both directions; never "can only understate"); range wording
+is `RANGE_DESCRIPTION`. Every above carries "for usual residents; not tested against people not usually
+resident". Counts by state are computed (`gridSummary()`), never typed.
+
+**The Commissioner's decision** of 22 June 2026 found section 40(2) applied only to numbers below five; the
+Commissioner's page lists it as under appeal (FT/EA/2026/0269). Never call the appeal settled or the decision an order, or
+say the release answers it.
+
+**Not published.** The ethnicity strand; nationality results for single offence codes, except 20A.2 and 19C
+in the full table only; any police computer violence figure after 2022, or total, benchmark or trend
+including it, outside the faults block. 20A.2 is always "above the age and sex benchmark on every basis
+tested for usual residents; not tested against people not usually resident", beside the break-even shares.
+
+## Grants register (added 23 Dec 2026)
+
+What central government awarded each council under asylum, refugee and Homes for Ukraine schemes,
+from the Cabinet Office "Government grants register" (one ODS a year on GOV.UK, sheet `#Awards`).
+Data only so far: no page reads it yet.
+
+- **Run by hand, once a year; not in `refresh-data.yml`.** `npm run ingest:grantsregister` =
+  `fetch:grantsregister` (attachment URL from the GOV.UK content API, magic-byte sniff, refuses a
+  non-ODS or bot check page, prints each sha256 against the hash checked on 23 Dec 2026) then
+  `transform:grantsregister` (streams `content.xml` through `scripts/lib/ods-stream.mjs`; the files
+  are too big to load whole). Raw ODS gitignored; `data/raw/grants_register/_manifest.json`,
+  `data/canonical/grants_register/` (in-scope awards and `SOURCE.md`) and
+  `data/marts/grants_register/council-grants.json` are committed. Loader `src/lib/council-grants.ts`
+  (`grantsForArea()` adds the county's rows to a district, labelled `viaCounty`; either Barnsley or
+  Sheffield code works).
+- **Scope is a hand list.** `data/manual/grant-schemes.csv` has one row per (edition, code, title),
+  in scope or out with a reason. A scheme not listed never reaches the mart, and the transform
+  refuses to write if an award's title, or its scheme's description, matches the keyword list and
+  is not listed: a renamed scheme stops the run until a person decides.
+- **Names.** `scripts/lib/council-names.mjs` (shared with the Home Office payment files): checked
+  alias rows in `data/manual/council-name-aliases.csv` first, then a plain normaliser. Councils
+  abolished with no single successor (Cumbria, Northamptonshire, the old North Yorkshire and Somerset
+  districts) and names that cannot be placed are listed as `unmatched` with a reason; charities,
+  health bodies, the International Organisation for Migration and partnership hosts are `nonCouncil`.
+  Strategic Migration Partnership grants are always `nonCouncil`, never added to the host council.
+- **Awarded, never paid or received.** The field note says value "as per the funding agreement" and
+  the Home Office calls its figures budgeted. Every figure carries `basis: "awarded"` and its
+  register, sheet and URL; never add one to a published transaction or a council return.
+- **To add an edition:** add it to `EDITIONS` in the fetch script, run the ingest, add the new
+  keyword-matched schemes the transform names to `grant-schemes.csv`, alias the unmatched names it
+  prints after checking each, then `npm test`.
+- **Known gaps.** The main unaccompanied children and leaving care schemes are in 2021-22 and
+  2022-23 only; 2023-24 and 2024-25 hold a Kent scheme alone. "Move On Grant Funding" (2024-25) is
+  one award with the International Organisation for Migration as recipient, though it was for named
+  councils. Homes for Ukraine has negative awards (24 in 2023-24, 38 in 2024-25), kept and counted
+  apart. The transform refuses unless council + unmatched + not a council equals each scheme's
+  file total to the penny.
+
+## Council returns (added 23 Dec 2026)
+
+What councils in England told central government about asylum money, and the unaccompanied children
+they look after. Data only so far: no page reads it yet. Loader `src/lib/council-returns.ts`
+(`returnsForArea()` adds the county's rows to a district with `viaCounty`; either Barnsley or Sheffield
+code works). Mart `data/marts/council_returns/council-returns.json`, synced to
+`src/data/live/council-returns.json` (gitignored). Extract and `SOURCE.md` in
+`data/canonical/council_returns/`; `data/raw/council_returns/_manifest.json` tracked, raw files not.
+
+| Series | Basis | Source | Unit |
+|---|---|---|---|
+| `outturn_spending`: RO3 lines 18, 26, 49, total expenditure, total income, net current expenditure | `council_outturn` | MHCLG Revenue Outturn multi-year CSV, 2017-18 on (line 18 from 2022-23) | £ thousand |
+| `grants_reported`: RG line 839 "Asylum Seekers", line 541 "Homes for Ukraine" | `council_outturn` | RG detailed grants ODS per year from 2022-23; line 541 from the multi-year CSV (2025-26 on) | £ thousand |
+| `budget`: RA lines 326 and 349 | `council_budget` | MHCLG Revenue Account budget 2026-27 part 1 | £ thousand |
+| `children_looked_after`: unaccompanied asylum-seeking children on 31 March | `published_count` | Department for Education, CLA on 31 March by characteristics, by local authority | children |
+
+The bases are listed once in `src/lib/council-money-basis.ts` (shared with the grants register);
+`combinable()` throws on two bases or two series. Figures sit side by side, never summed.
+
+- **The floor rule.** Fostering and residential placements for unaccompanied children are recorded on
+  RO3 lines 16 and 17 with every other child's, so lines 18, 26 and 49 understate what councils spend
+  on asylum. Never call them the cost of asylum to a council.
+- **The no-shortfall rule.** Line 839 is "Home Office asylum grants as the council reported them": the
+  guidance says children's and leaving care grants, yet shire districts report on it and some put their
+  dispersal grant there. No shortfall, gap, deficit or "underfunded" may be computed, stated or implied
+  from these returns, in copy, tables, cards or keys. Tests ban the words in the mart and loader.
+- **Units.** Money is £ thousand as published (some RG cells have two decimals); the transform refuses
+  a file that does not say so. Counts keep the Department for Education's markers (`c` suppressed,
+  `z` not applicable) with a null count; never fill one.
+- **Not submitted.** A council that had not sent its return is kept with status `not submitted` and
+  null figures, never zero. England rows are MHCLG's, grossed up for those councils: use them, never a
+  sum of councils.
+- **Reconciliation rule** (the transform refuses otherwise): England equals the class total rows within
+  one £ thousand per class; each class total equals its councils within five, unless that year's files
+  say the class was grossed up for a missing return or uplifted (RO3 2022-23 note 3 uplifted lines 16 to
+  19 for London Boroughs and Shire Counties). No England row exists for line 839.
+- **Two rows, one name.** Some councils typed a grant with the pre-filled name, so their sheet has two
+  "Asylum Seekers" rows. The file cannot say which is line 839: the figure is null and both rows are
+  kept in `rowsAsPublished`. Write-in grant names are listed in `rg-write-ins.csv`, never in the mart.
+- **Codes.** Abolished councils come from the Revenue Outturn metadata workbook
+  (`abolished-councils.csv`) and keep the code the file used that year; nothing is back-cast.
+- **Run by hand, not in `refresh-data.yml`.** The RG and RA files change name every year, the
+  multi-year CSV is revised twice a year, and the plan holds every council money mart off the refresh
+  job until it has run clean twice by hand. `npm run ingest:councilreturns` = `fetch:councilreturns`
+  (URLs from the GOV.UK content API and the explore-education-statistics API, magic-byte sniff, bot check
+  pages refused, each sha256 printed against the 23 Dec 2026 hash) then `transform:councilreturns`.
+- **To add a year.** Outturn and RG: the fetch finds the next year's page on its own once GOV.UK
+  publishes it; run the ingest and read the reconciliation. Budget: add the new RA page to the fetch
+  script (the transform reads lines by number, so check 326 and 349 still mean the same). DfE: the
+  latest release is found by title. Then `npm test`.
+
+## Council money section (added 23 Dec 2026)
+
+Reader-facing surfaces for the three council money data layers above. No hub and no menu entry:
+four tables under `/tables/` (so the tables hub, sitemap, search index, llms.txt and OG cards
+pick them up from `getLeagueTables()`), a block on every place page, a `/methodology/` block
+(`MoneyMethod.astro`) and the source rows in `source-scope.json`. Scope `local_route_relevant`.
+
+| Table | Builder in `src/lib/league-tables/` | Reads |
+|---|---|---|
+| `/tables/asylum-dispersal-grant-by-council/` | `dispersal-grant.ts` | register, two latest editions with dispersal; Reg_02 support count as dated context |
+| `/tables/council-asylum-spending-and-grants/` | `council-returns-table.ts` | RO3 lines 26, 49, 18 (net), RG line 839, RA lines 326 and 349, England |
+| `/tables/refugee-scheme-grants-by-council/` | `refugee-schemes-grants.ts` | register: Homes for Ukraine, Afghan, resettlement; latest edition only |
+| `/tables/unaccompanied-asylum-seeking-children-grants-by-council/` | `children-grants.ts` | DfE count, Home Office lines by claim year, register 2021-22 and 2022-23 |
+
+- **Table plumbing.** Column kind `currency` (whole pounds; £ thousand is converted once in the
+  builder and the column's `published` names the unit). `LeagueRow.href` is
+  null for a county council row (`rowKind: "county"`, drawn unlinked with "county council");
+  `LeagueRow.reasons` says why a cell is empty ("Not submitted", "Suppressed", "Not in the
+  register", "See county council row", "No line published") and, on a table with a download, is written to a CSV `notes` column.
+  `csvOnly` columns are not drawn. `cautions` sit directly under the table.
+- **No CSV download** (Tom, 23 Dec 2026). The four money tables set `csvPath: null`: no download
+  button, no link, no file under `/data/tables/`, no `distribution` in the Dataset, no line in
+  llms.txt. The other tables keep theirs. `tests/council-money-surfaces.test.ts` holds this.
+- **Place block.** `PlaceMoney.astro` reads `placeMoney()` (`place-money.ts`), which reads the built
+  table rows, never the marts, in a fixed order: awarded, reported received, reported spent,
+  budgeted, Home Office lines. District pages show the county council's figures, labelled. Outside
+  England only register awards and Home Office lines exist, and the block says the returns are
+  England only. A council with nothing gets one sentence.
+- **Copy rules** (`tests/council-money-surfaces.test.ts`, over the builders, the components and
+  `dist/`): no shortfall, underfunded, gap, loss, subsidy or out of pocket about a council; no grant
+  minus spending, no ratio of money to money or money to children; every figure in the block carries
+  a basis word and a year in its own row; a missing figure is never drawn as £0; no dashes; no AI DOGE.
+- **`/cost/` `actualGrant` stays null.** The register award is for an earlier year under that year's
+  instruction and rates, and `grantEquivalent` applies the current rate to the current count, so side
+  by side they read as one grant measured twice. `AREA_COST_NOTES.grant` says so and points to the
+  place page block.
+- **New edition or year.** Nothing here is typed: a new register edition, outturn year, DfE count or
+  Home Office month moves titles, columns, answers and the block once its mart is rebuilt. Check the
+  new table titles still fit the pixel budget (`tests/league-tables.test.ts`).
 
 ## Cross-repo integration
 

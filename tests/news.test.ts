@@ -40,6 +40,8 @@ const pieces: Piece[] = readdirSync(DIR)
     };
   });
 const news = pieces.filter((piece) => piece.contentType === "news");
+/** A draft is built but not published: it is left off /news/ and declares a plain Article. */
+const publishedNews = news.filter((piece) => !/^draft:\s*true\s*$/m.test(readFileSync(join(DIR, `${piece.slug}.md`), "utf8")));
 
 describe("news pieces", () => {
   it("exist, so the checks below can fail", () => {
@@ -93,11 +95,11 @@ describe.skipIf(!existsSync(join(DIST, "news/index.html")))("news in the built s
 
   it("lists every news piece on /news/", () => {
     const index = readFileSync(join(DIST, "news/index.html"), "utf8");
-    for (const piece of news) expect(index, piece.slug).toContain(`/findings/${piece.slug}/`);
+    for (const piece of publishedNews) expect(index, piece.slug).toContain(`/findings/${piece.slug}/`);
   });
 
   it("marks each news piece as a NewsArticle from the site, never a person", () => {
-    for (const piece of news) {
+    for (const piece of publishedNews) {
       const html = readFileSync(join(DIST, "findings", piece.slug, "index.html"), "utf8");
       const article = ld(html).find((node) => node["@type"] === "NewsArticle");
       expect(article, piece.slug).toBeDefined();

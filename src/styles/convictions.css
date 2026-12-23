@@ -1,0 +1,412 @@
+/*
+ * The convictions by nationality section (scope label justice_context). Charts and tiles are
+ * Estate Kit forms (src/vendor/README.md); kit.css reads --space-* and --text-* tokens the site
+ * does not define yet, so they are set on the section's own containers only.
+ */
+@import "../vendor/estate-kit/src/components/kit.css";
+
+.cv-kit {
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+}
+.cv-kit .ek-caption {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.cv-kit .ek-source {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.cv-tiles {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  margin: 1rem 0 0.5rem;
+}
+@media (min-width: 760px) {
+  .cv-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.cv-tile {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+}
+.cv-tile .ek-stat {
+  flex: 1;
+}
+.cv-basis {
+  margin: 0.35rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cv-notes {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.cv-notes h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.cv-notes ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+.cv-notes li + li {
+  margin-top: 0.3rem;
+}
+
+.cv-table {
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.cv-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.cv-table caption {
+  caption-side: bottom;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.8rem;
+  text-align: left;
+  color: var(--text-muted);
+}
+.cv-table th,
+.cv-table td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.cv-table thead th {
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.cv-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.cv-table .num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.cv-table .group th {
+  background: var(--bg-subtle);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+@media (max-width: 480px) {
+  .cv-table th,
+  .cv-table td {
+    padding: 0.5rem;
+  }
+  .cv-table table {
+    font-size: 0.86rem;
+  }
+}
+
+/* Verdict cells: a word first, colour second, so the meaning never rests on colour alone. */
+.cv-verdict {
+  display: inline-block;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cv-verdict[data-v="not distinguishable"],
+.cv-verdict[data-v="depends on the population measure"] {
+  color: var(--text-muted);
+}
+.cv-verdict[data-v="below on the country of birth measure only"] {
+  white-space: normal;
+}
+
+/*
+ * State swatches. Above and below solid; below on the country of birth measure only a lighter tint of
+ * below; depends a hatched neutral grey (never the amber of above); not distinguishable an empty outline.
+ * A result calculated once has a dotted edge.
+ */
+.cv-hub,
+.cv-full {
+  --cv-above: #c98a1e;
+  --cv-above-light: #ecd3a6;
+  --cv-below: #3d6d93;
+  --cv-below-light: #a9c4da;
+  --cv-neutral: #8a939b;
+}
+.cv-swatch {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.35em;
+  vertical-align: -0.08em;
+  border-radius: 2px;
+  box-sizing: border-box;
+  border: 2px solid var(--cv-neutral);
+  background: transparent;
+}
+.cv-swatch[data-v="above"] {
+  background: var(--cv-above);
+  border-color: var(--cv-above);
+}
+.cv-swatch[data-v="above on the country of birth measure only"] {
+  background: var(--cv-above-light);
+  border-color: var(--cv-above-light);
+}
+.cv-verdict[data-v="above on the country of birth measure only"] {
+  white-space: normal;
+}
+.cv-swatch[data-v="below"] {
+  background: var(--cv-below);
+  border-color: var(--cv-below);
+}
+.cv-swatch[data-v="below on the country of birth measure only"] {
+  background: var(--cv-below-light);
+  border-color: var(--cv-below-light);
+}
+.cv-swatch[data-v="depends on the population measure"] {
+  background: repeating-linear-gradient(45deg, var(--cv-neutral) 0 2px, transparent 2px 4px);
+}
+.cv-swatch[data-checked="single_run"] {
+  border-style: dotted;
+}
+.cv-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.cv-grid-summary {
+  font-weight: 600;
+}
+.cv-range {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.cv-grid {
+  max-height: 80vh;
+}
+.cv-grid table {
+  font-size: 0.84rem;
+}
+.cv-grid th[scope="row"] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg-card);
+  white-space: nowrap;
+}
+.cv-grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg-card);
+  min-width: 4.75rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+}
+.cv-grid thead th:first-child {
+  left: 0;
+  z-index: 3;
+}
+.cv-grid td {
+  min-width: 4.75rem;
+  padding: 0.45rem 0.5rem;
+}
+/* The full result stays in the cell for screen readers and search; sighted readers get the glyph swatch, its key and the range. */
+.cv-grid .cv-verdict {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.cv-grid .cv-swatch {
+  margin-bottom: 0.2rem;
+}
+.cv-grid .cv-range {
+  font-size: 0.74rem;
+}
+.cv-empty {
+  color: var(--text-muted);
+}
+
+.cv-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 760px) {
+  .cv-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cv-mark {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.cv-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Offence drawers on the nationality table page. */
+.cv-drawer {
+  border-top: 1px solid var(--border);
+  padding: 0.25rem 0;
+}
+.cv-drawer > summary {
+  padding: 0.5rem 0;
+  min-height: 44px;
+  cursor: pointer;
+}
+.cv-drawer > summary h2 {
+  display: inline;
+  margin: 0 0.75rem 0 0;
+  font-size: 1.25rem;
+}
+
+/* Row labels such as "Sexual assault on a female (code 20A.2), 2020 to 2025" need room to read. */
+.cv-table th[scope="row"] {
+  min-width: 11rem;
+}
+
+/* Benchmark results as cards: the result first, the figures under it, so nothing sits off-screen. */
+.cv-bench .cv-bench-title {
+  margin: 1.4rem 0 0.5rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+/* auto-fit, so a group with one result fills the row instead of leaving half of it empty. */
+.cv-bench-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 0.75rem;
+}
+.cv-bench-card {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+}
+.cv-bench-card h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+.cv-bench-result {
+  margin: 0 0 0.6rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.cv-bench-card dl {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  font-size: 0.88rem;
+}
+.cv-bench-card dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.3rem;
+}
+.cv-bench-card dt {
+  color: var(--text-muted);
+}
+.cv-bench-card dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* A swatch that carries a glyph: up for above, down for below, so the state never rests on colour alone. */
+.cv-bench-result .cv-swatch,
+.cv-grid .cv-swatch,
+.cv-legend .cv-swatch {
+  width: 1.15rem;
+  height: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: -0.2rem;
+  color: #fff;
+}
+.cv-swatch[data-v="above on the country of birth measure only"],
+.cv-swatch[data-v="below on the country of birth measure only"] {
+  color: #1b1b1b;
+}
+
+/* Full table: notes sit in their own row under each result, across the whole width. */
+.cv-table tr:has(+ tr.cv-note-row) > * {
+  border-bottom: 0;
+}
+.cv-table tr.cv-note-row td {
+  padding-top: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Tables that scroll sideways on a phone keep their row label in view. */
+.cv-table th[scope="row"] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg-card);
+}

@@ -9,7 +9,7 @@
  */
 import type { QuotedItem } from "../official-figures";
 
-export type ExplainerTopic = "numbers" | "accommodation" | "arrivals" | "decisions" | "afterGrant" | "work";
+export type ExplainerTopic = "numbers" | "accommodation" | "arrivals" | "decisions" | "afterGrant" | "work" | "crime";
 
 export const TOPIC_LABELS: Record<ExplainerTopic, string> = {
   numbers: "How many",
@@ -17,11 +17,12 @@ export const TOPIC_LABELS: Record<ExplainerTopic, string> = {
   arrivals: "Arrivals",
   decisions: "Decisions and appeals",
   afterGrant: "After a grant",
-  work: "Work and illegal working"
+  work: "Work and illegal working",
+  crime: "Convictions and nationality"
 };
 
 /** Topic order on the hubs: the questions with the most search interest first. */
-export const TOPIC_ORDER: ExplainerTopic[] = ["numbers", "accommodation", "arrivals", "decisions", "afterGrant", "work"];
+export const TOPIC_ORDER: ExplainerTopic[] = ["numbers", "accommodation", "arrivals", "decisions", "afterGrant", "work", "crime"];
 
 export interface ExplainerSource {
   label: string;

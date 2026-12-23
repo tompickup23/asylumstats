@@ -59,6 +59,22 @@ describe("publication attribution", () => {
    */
   const DISCLOSURE_FILES = new Set(["src/lib/publisher.ts"]);
 
+  /**
+   * The Estate Kit's family part, vendored on purpose since 0.9.0 (17 Dec 2026), holds the
+   * register of the publisher's sites, and the register names him. These exact vendored
+   * files may carry the name; every other vendored file may not, the league and header
+   * parts included, so a kit release that spread the name further would fail here. The
+   * site renders the family block with sign "none", so the name a reader sees is still
+   * the one in the footer's own declaration (third test below). Exact paths, not a
+   * prefix, for the same reason as DISCLOSURE_FILES. verify:vendor refuses a hand edit,
+   * so a failure here is fixed in the kit, not in the copy.
+   */
+  const VENDORED_FAMILY_FILES = new Set([
+    "src/vendor/estate-kit/dist/src/family/family.d.ts",
+    "src/vendor/estate-kit/dist/src/family/registry.d.ts",
+    "src/vendor/estate-kit/dist/src/family/registry.js"
+  ]);
+
   // Personal-name attribution, not the account handle. Built from parts so this file
   // does not itself contain the string it searches for. Both orders, because
   // "<first> <last>" and "<last>, <first>" read the same to a reader.
@@ -87,7 +103,7 @@ describe("publication attribution", () => {
     const offenders: string[] = [];
 
     for (const file of trackedFiles) {
-      if (DISCLOSURE_FILES.has(file)) continue;
+      if (DISCLOSURE_FILES.has(file) || VENDORED_FAMILY_FILES.has(file)) continue;
       const contents = readTracked(file);
       if (contents === null) continue;
       if (NAME_PATTERNS.some((pattern) => pattern.test(contents))) {
@@ -101,6 +117,15 @@ describe("publication attribution", () => {
         "published disclosure, add the path to DISCLOSURE_FILES; if it is a working note " +
         "or a stray Owner: line, take the name out.\n" + offenders.join("\n")
     ).toEqual([]);
+  });
+
+  it("keeps the vendored allowance to files that exist and name him", () => {
+    // An entry whose file is gone, or no longer names anyone, is a hole: remove it.
+    for (const file of VENDORED_FAMILY_FILES) {
+      expect(trackedFiles, `${file} is allowed but not tracked`).toContain(file);
+      const contents = readTracked(file);
+      expect(contents !== null && NAME_PATTERNS.some((pattern) => pattern.test(contents)), `${file} no longer names anyone`).toBe(true);
+    }
   });
 
   it("keeps the declared interest attached to the name", () => {

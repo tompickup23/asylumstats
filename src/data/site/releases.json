@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-23",
+    "title": "Council and refugee money: four tables and a block on every place page",
+    "summary": "Four new tables list what councils were awarded, reported and were paid for asylum and refugee work. The Asylum Dispersal grant table gives each council's award in the Cabinet Office grants register for 2024 to 2025 and 2023 to 2024: £119.1 million to 304 councils in 2024 to 2025. The council returns table gives what every council in England reported on the asylum lines of its 2025 to 2026 Revenue Outturn return, the Home Office grant it recorded, and its 2026 to 2027 budget; those spending lines leave out foster and residential placements for unaccompanied children, so they are a floor, not the cost of asylum to a council. A third table gives Homes for Ukraine, Afghan and resettlement awards by council, and a fourth gives the Department for Education's count of unaccompanied asylum-seeking children looked after on 31 March 2026 beside the Home Office's grant lines for them since August 2026. Every place page now has a council money block that shows each figure with what kind of figure it is and its year, and in two-tier areas the county council's figures, labelled as the county's. No figure is added to or set against another.",
+    "sourceUrl": "https://www.gov.uk/government/statistics/government-grants-statistics-2024-to-2025"
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Adult social care spend for 2025-26 and Council Taxbase 2026",
+    "summary": "Place pages and the pressure index now use the Department of Health and Social Care's adult social care finance report for 2025 to 2026, published on 22 October 2026, in place of the 2024 to 2025 report. Gross spend per adult in England is £675, against £627 a year earlier. The pressure index is recomputed: Manchester, Liverpool, Middlesbrough and Pendle keep the first four places, and Walsall and Leicester are now fifth and sixth. Blackpool's social care spend is £926 per adult, 6th of 153 councils. The single adult council tax discount figures move to MHCLG's Council Taxbase 2026, a snapshot of 5 October 2026 published on 18 November 2026. Both findings carry a dated note of the figures they replaced.",
+    "sourceUrl": "https://www.gov.uk/government/statistics/adult-social-care-finance-report-england-2025-to-2026"
+  },
+  {
     "date": "2026-12-02",
     "title": "Place pages answer the questions people ask, and two new explainers",
     "summary": "Place, county and region pages now open with the questions people ask about an area, each answered in one sentence from the Home Office figures: how many people are on asylum support, how many are in contingency accommodation, where they are housed, their share of the population, and the Afghan and Homes for Ukraine programmes. The Home Office publishes no list or number of hotels by council, so the hotels answer gives the count of people in contingency accommodation and says so; council pages no longer name hotel sites. Each council's own figures can be downloaded as a CSV from its page. Two explainers are new: how many people are returned from the UK, and which council has the most people on asylum support. The returns explainer leads with asylum-related returns and keeps port returns separate, because the Home Office does not publish the two as one total.",

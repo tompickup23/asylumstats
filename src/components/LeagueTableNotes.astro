@@ -33,6 +33,7 @@ const unpublished = table.columns.some((c) => !c.nullLabel && table.rows.some((r
         <dt>{column.label}</dt>
         <dd>
           {column.counts}
+          {column.published && <span> Published in {column.published}; shown here in whole pounds.</span>}
           {column.basis?.basis === "published" && <span class="lt-basis"> Published figure.</span>}
           {column.basis?.basis === "derived" && <span class="lt-basis"> Derived by this site from {column.basis.from}.</span>}
         </dd>
@@ -47,10 +48,10 @@ const unpublished = table.columns.some((c) => !c.nullLabel && table.rows.some((r
 
   {notes.length > 0 && (
     <>
-      <h2>{ranked ? "Ranks, ties and gaps" : "Order, rounding and gaps"}</h2>
+      <h2>{ranked ? "Ranks, ties and missing figures" : "Order, rounding and missing figures"}</h2>
       <ul>
         {notes.map((note) => <li>{note}</li>)}
-        {(ranked || unpublished) && <li>"Not published" means the Home Office printed no number for that council, which is not the same as zero.</li>}
+        {(ranked || unpublished) && <li>{table.nullMeaning ?? `"Not published" means the Home Office printed no number for that council, which is not the same as zero.`}</li>}
       </ul>
     </>
   )}
@@ -77,10 +78,11 @@ const unpublished = table.columns.some((c) => !c.nullLabel && table.rows.some((r
     </p>
   ))}
   {next && <p>{next}</p>}
-  <p>
-    <a href={table.csvPath} download>Download the whole table (CSV)</a>: every council, raw numbers, blank where the
-    Home Office printed none, with the source on each row.
-  </p>
+  {table.csvPath && (
+    <p>
+      <a href={table.csvPath} download>Download the whole table (CSV)</a>: every council, raw numbers, {table.csvBlank ?? "blank where the Home Office printed none"}, with the source on each row.
+    </p>
+  )}
 </section>
 
 <PlaceCite

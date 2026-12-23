@@ -1,0 +1,25 @@
+{
+  "publisher": "Ministry of Justice",
+  "title": "PNC conviction data by Nationality Adhoc 2020-2025",
+  "page": "https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025",
+  "publicUpdatedAt": "2026-12-18T09:30:00+00:00",
+  "licence": "Information sheet: © Crown copyright. GOV.UK page: all content is available under the Open Government Licence v3.0, except where otherwise stated. Workbook: no licence statement.",
+  "files": [
+    {
+      "file": "PNC-Convictions-by-Nationality-Information-Sheet.pdf",
+      "title": "Police National Computer conviction data by Nationality Adhoc 2020-2025",
+      "url": "https://assets.publishing.service.gov.uk/media/6b240f801be320b21c29106e/PNC-Convictions-by-Nationality-Information-Sheet.pdf",
+      "contentType": "application/pdf",
+      "bytes": 108816,
+      "sha256": "3ada5dbf1c466e8803578553007a8aee95c1ad4caddae95d2b4dccd4793596dc"
+    },
+    {
+      "file": "PNC-Convictions-by-Nationality-Data-2020-2025.ods",
+      "title": "Police National Computer conviction data by Nationality Adhoc 2020-2025 - data tables",
+      "url": "https://assets.publishing.service.gov.uk/media/6b240f9dfb80a545f42910ae/PNC-Convictions-by-Nationality-Data-2020-2025.ods",
+      "contentType": "application/vnd.oasis.opendocument.spreadsheet",
+      "bytes": 395559,
+      "sha256": "6ee6a41a0d9c2e43cb5a30b1b90187422e6a81dae63d224014d70f8c6f6bab41"
+    }
+  ]
+}

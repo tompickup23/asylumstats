@@ -1,0 +1,17 @@
+---
+/**
+ * The site header: skip link, the bar with its section menus and phone menu, and the door
+ * dialog. Whole with no script; header.client.ts adds the rest. `config` is the site's data
+ * (HeaderConfig, src/header/types.ts), `current` the page's path (default: this page's).
+ * Styles: @tompickup23/estate-kit/header.css. How a site takes it: docs/SITE-HEADER.md.
+ * Experimental, opt in when vendoring (--parts site-header).
+ */
+import { doorDialogHtml, headerHtml, type HeaderConfig } from "../../dist/src/header/index.js";
+type Props = { config: HeaderConfig; current?: string; main?: string };
+const { config, current = Astro.url.pathname, main } = Astro.props;
+---
+<Fragment set:html={headerHtml(config, { current, main }) + doorDialogHtml(config)} />
+<script>
+  import { enhanceHeader } from "./header.client.ts";
+  enhanceHeader(document);
+</script>

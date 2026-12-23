@@ -1,0 +1,29 @@
+---
+/**
+ * Sexual assault on a female (code 20A.2): the one offence above the age and sex benchmark on every
+ * basis tested for usual residents. Worded as decided on 18 December 2026: "not tested against people
+ * not usually resident", with the break-even shares beside it. Every figure reproduced twice.
+ */
+import "../../styles/convictions.css";
+import { headline, range, show, withRange, fig, fmt } from "../../lib/convictions-figures";
+
+["share.20A.2.2025", "count.20A.2.2025.foreign", "count.20A.2.2025.known", "bench.20A.2.2020-2025", "benchAll.20A.2.2020-2025", "breakeven.lowestMain", "breakeven.passportCentral"].forEach(headline);
+/** The low end of the main-model range: the ratio the 12 per cent break-even belongs to. */
+const lowestMain = fmt(fig("bench.20A.2.2020-2025").low!, "ratio", 2);
+---
+<div class="cv-notes" role="note" aria-labelledby="cv-20a2">
+  <h3 id="cv-20a2">Sexual assault on a female</h3>
+  <p>
+    In 2025, {withRange("share.20A.2.2025")} of conviction occasions for sexual assault on a female (code 20A.2) with a recorded nationality
+    were recorded under a foreign nationality: {show("count.20A.2.2025.foreign")} of {show("count.20A.2.2025.known")}. Pooled over 2020 to 2025
+    and set against the age and sex benchmark, the ratio is {range("bench.20A.2.2020-2025")} on the main population model and
+    {" "}{range("benchAll.20A.2.2020-2025")} across every sensitivity, on the country of birth and passport bases.
+  </p>
+  <p>
+    That is above the age and sex benchmark on every basis tested for usual residents. It was not tested against people not usually
+    resident, who can be convicted here but are in no population count. The lowest end of the main-model range, {lowestMain}, would fall to 1 if about
+    {" "}{show("breakeven.lowestMain")} of the foreign recorded occasions involved them; the central ratio on the passport basis would need about
+    {" "}{show("breakeven.passportCentral")}. No source measures that share.
+  </p>
+  <p>Code 20A.2 is one offence code. Sexual offences as a group, and rape of a female aged 16 or over, are not distinguishable from the benchmark.</p>
+</div>

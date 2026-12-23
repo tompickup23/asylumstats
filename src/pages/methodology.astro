@@ -1,6 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageContents from "../components/PageContents.astro";
+import CvMethod from "../components/convictions/CvMethod.astro";
+import MoneyMethod from "../components/MoneyMethod.astro";
+import { CONVICTIONS_HUB_PATH } from "../lib/convictions-section";
 import asylumFinance from "../data/live/asylum-finance.json";
 import { asylumSystemReadingRules, supportedAsylumReadingRules } from "../lib/asylum-support-logic";
 
@@ -47,7 +50,9 @@ const methodSections = [
   { id: "method-route-families", label: "Route split" },
   { id: "publication-rules", label: "Publish rules" },
   { id: "method-demographics", label: "Demographics" },
-  { id: "method-cross-domain", label: "Cross-domain" }
+  { id: "method-cross-domain", label: "Cross-domain" },
+  { id: "method-council-money", label: "Council money" },
+  { id: "method-convictions", label: "Convictions" }
 ];
 ---
 
@@ -444,5 +449,28 @@ const methodSections = [
         This site presents correlations between local authority characteristics. Correlation does not establish causation. Areas with high asylum dispersal rates also tend to have higher deprivation, lower property values and different age profiles, all of which independently affect SEND demand and social care costs. The data is presented to inform public accountability, not to attribute causes.
       </p>
     </article>
+  </section>
+
+  <section id="method-council-money" class="section section-anchor">
+    <div class="section-head">
+      <div>
+        <h2>Council and refugee money</h2>
+        <p class="lede">How the council money tables and the place page block read the grants register, the council returns and the Home Office's payment lines.</p>
+      </div>
+    </div>
+    <MoneyMethod />
+  </section>
+
+  <section id="method-convictions" class="section section-anchor">
+    <div class="section-head">
+      <div>
+        <h2>Convictions by nationality</h2>
+        <p class="lede">
+          How the <a href={CONVICTIONS_HUB_PATH}>convictions by nationality</a> section reads the Ministry of Justice's release of 18 December 2026.
+          The data hold no immigration status, so nothing in the section is tied to asylum seekers or any immigration route.
+        </p>
+      </div>
+    </div>
+    <CvMethod />
   </section>
 </BaseLayout>

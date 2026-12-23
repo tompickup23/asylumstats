@@ -18,6 +18,7 @@
 import { defineFigures, type FigureSet } from "../vendor/estate-kit/dist/src/index.js";
 import penaltyMart from "../data/live/illegal-working-penalties.json";
 import businessSites from "../../data/canonical/ons_business/local-units-by-council.json";
+import regionalHistory from "../data/live/regional-support-history.json";
 import { loadEnforcement, quarterLabel } from "./illegal-working";
 import { PENALTY_DEBT_COLLECTED, TRUST_STATEMENT_CIVIL_PENALTIES_2025_26 as TRUST } from "./official-figures";
 import { formatFindingDate } from "./finding-dates";
@@ -81,6 +82,41 @@ const ACTIVITY = {
   url: activity.source.url,
   publicationDate: activity.source.published
 };
+const breakdown = (kind: "region" | "sector") => {
+  const src = (kind === "region" ? enforcement.regionYears : enforcement.sectorYears).source;
+  return {
+    publisher: src.publisher,
+    title: src.title,
+    table: kind === "region" ? "visits and arrests by region and nation, by calendar year" : "visits and arrests by sector, by calendar year",
+    edition: `published ${formatFindingDate(src.published)}${src.updated ? `, updated ${formatFindingDate(src.updated)}` : ""}`,
+    url: src.url,
+    publicationDate: src.published
+  };
+};
+const REGION = breakdown("region");
+const SECTOR = breakdown("sector");
+
+/**
+ * Residents by region and nation: the latest edition of the Home Office's regional and local
+ * authority data (table Reg_01), whose notes name the ONS, NRS and NISRA mid-2025
+ * estimates. Each region's figure is checked against the sum of its councils' populations in
+ * local-route-latest.json by tests/illegal-working-figures.test.ts.
+ */
+const populationEdition = regionalHistory.editions[regionalHistory.editions.length - 1];
+const regionPopulation = (name: string): number => {
+  const area = (populationEdition.areas as Record<string, { population: number | null }>)[name];
+  if (!area || typeof area.population !== "number") throw new Error(`No Reg_01 population for ${name}`);
+  return area.population;
+};
+const VISITS_PER_HEAD = {
+  publisher: "Home Office",
+  title: `${REGION.title}; ${regionalHistory.dataset}`,
+  table: `${REGION.table}; table ${populationEdition.table}, mid-2025 population estimates`,
+  edition: `${REGION.edition}; edition to ${formatFindingDate(populationEdition.snapshotDate)}`,
+  url: REGION.url,
+  publicationDate: REGION.publicationDate
+};
+
 const UIN = {
   publisher: "UK Parliament",
   title: "Written question UIN 48370, Home Office answer",
@@ -114,7 +150,7 @@ const RATE = {
  * Used for its sitemap lastmod and its Dataset's dateModified; never a build stamp.
  */
 export function hubChangedOn(): string {
-  const dates = [LISTS, CP02, ACTIVITY, UIN, RATE].map((s) => s.publicationDate)
+  const dates = [LISTS, CP02, ACTIVITY, REGION, SECTOR, UIN, RATE].map((s) => s.publicationDate)
     .concat(TRUST.published)
     .filter((d): d is string => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d));
   return dates.sort().at(-1)!;
@@ -130,6 +166,32 @@ function cp02Quarter(quarter: string) {
 }
 
 const latestCp02 = cp02.quarters[cp02.quarters.length - 1];
+const regionYears = enforcement.regionYears;
+const sectorYears = enforcement.sectorYears;
+/** The latest calendar year both breakdowns publish. */
+export const BREAKDOWN_YEAR = regionYears.years[regionYears.years.length - 1];
+if (sectorYears.years[sectorYears.years.length - 1] !== BREAKDOWN_YEAR) throw new Error("The region and sector notes end in different years");
+const yearIndex = regionYears.years.indexOf(BREAKDOWN_YEAR);
+const sectorIndex = sectorYears.years.indexOf(BREAKDOWN_YEAR);
+/** The English regions and the three other nations, in the note's order: never England or the UK row. */
+export const BREAKDOWN_REGIONS = regionYears.visits.filter((r) => r.level === "region" || (r.level === "country" && r.name !== "England"));
+const ukRow = (rows: typeof regionYears.visits, level: string) => {
+  const row = rows.find((r) => r.level === level);
+  if (!row) throw new Error(`No ${level} total row`);
+  return row;
+};
+const visitsAt = (row: { values: Array<number | null> }, index: number): number => {
+  const v = row.values[index];
+  if (typeof v !== "number") throw new Error("A breakdown value is missing for the latest year");
+  return v;
+};
+/** Visits per 100,000 residents in a region or nation, the latest year: derived from two sources. */
+export function visitsPer100k(name: string): number {
+  const row = BREAKDOWN_REGIONS.find((r) => r.name === name);
+  if (!row) throw new Error(`No region ${name}`);
+  return Math.round((visitsAt(row, yearIndex) / regionPopulation(name)) * 1_000_000) / 10;
+}
+export const breakdownPopulation = regionPopulation;
 const latestHalf = activity.halfYears[activity.halfYears.length - 1];
 const unitsFor = (code: string): number => {
   const value = (businessSites.units as Record<string, number>)[code];
@@ -199,6 +261,29 @@ function buildRecords(): Record<string, unknown> {
       kind: "series", axis: "category", label: "Illegal working arrests, by half-year", name: "Arrests", unit: "count",
       points: activity.halfYears.map((h) => ({ label: h.period, value: h.arrests })), source: ACTIVITY
     },
+    visitsByYear: {
+      kind: "series", axis: "category", label: "Illegal working visits, UK, by calendar year, as the regional note gives them", name: "Visits", unit: "count",
+      points: regionYears.years.map((year, i) => ({ label: String(year), value: visitsAt(ukRow(regionYears.visits, "uk"), i) })), source: REGION
+    },
+    arrestsByYear: {
+      kind: "series", axis: "category", label: "Illegal working arrests, UK, by calendar year, as the regional note gives them", name: "Arrests", unit: "count",
+      points: regionYears.years.map((year, i) => ({ label: String(year), value: visitsAt(ukRow(regionYears.arrests, "uk"), i) })), source: REGION
+    },
+    visitsByRegionLatest: {
+      kind: "series", axis: "category", label: `Illegal working visits by region and nation, ${BREAKDOWN_YEAR}`, name: "Visits", unit: "count",
+      points: BREAKDOWN_REGIONS.map((r) => ({ label: r.name, value: visitsAt(r, yearIndex) })), source: REGION
+    },
+    visitsPer100kByRegionLatest: {
+      kind: "series", axis: "category", label: `Illegal working visits per 100,000 residents, by region and nation, ${BREAKDOWN_YEAR}`, name: "Visits per 100,000 residents", unit: "rate", dp: 1,
+      points: BREAKDOWN_REGIONS.map((r) => ({ label: r.name, value: visitsPer100k(r.name) })), source: VISITS_PER_HEAD,
+      note: `Derived: the region's or nation's visits in ${BREAKDOWN_YEAR} from the Home Office's regional note, divided by its residents in table ${populationEdition.table} of the Home Office's regional and local authority data (ONS, NRS and NISRA mid-2025 estimates), times 100,000.`
+    },
+    visitsBySectorLatest: {
+      kind: "series", axis: "category", label: `Illegal working visits by sector, ${BREAKDOWN_YEAR}`, name: "Visits", unit: "count",
+      points: sectorYears.visits.filter((r) => r.level === "sector").map((r) => ({ label: r.name, value: visitsAt(r, sectorIndex) })), source: SECTOR
+    },
+    visitsRegionTotalLatest: { kind: "value", label: `Illegal working visits, UK, ${BREAKDOWN_YEAR}, the total of the regional note`, unit: "count", value: visitsAt(ukRow(regionYears.visits, "uk"), yearIndex), source: REGION },
+    visitsSectorTotalLatest: { kind: "value", label: `Illegal working visits, UK, ${BREAKDOWN_YEAR}, the total of the sector note`, unit: "count", value: visitsAt(ukRow(sectorYears.visits, "uk"), sectorIndex), source: SECTOR },
     trustIllegalWorkersRevenue: {
       kind: "value", label: `Revenue from illegal workers' civil penalties, ${TRUST.year}, net of prompt payment discounts`, unit: "gbp",
       value: thousands(TRUST.illegalWorkersRevenueGbpThousand), display: money(thousands(TRUST.illegalWorkersRevenueGbpThousand)), source: trust("2.2", TRUST.illegalWorkersRevenuePage)
@@ -257,6 +342,13 @@ export const FIGURE_BASIS: Record<string, Basis> = {
   visitsLatestHalf: "published_statistic",
   arrestsLatestHalf: "published_statistic",
   arrestsByHalfYear: "published_statistic",
+  visitsByYear: "published_statistic",
+  arrestsByYear: "published_statistic",
+  visitsByRegionLatest: "published_statistic",
+  visitsPer100kByRegionLatest: "derived",
+  visitsBySectorLatest: "published_statistic",
+  visitsRegionTotalLatest: "published_statistic",
+  visitsSectorTotalLatest: "published_statistic",
   trustIllegalWorkersRevenue: "audited_account",
   trustReceivables: "audited_account",
   trustImpairment: "audited_account",

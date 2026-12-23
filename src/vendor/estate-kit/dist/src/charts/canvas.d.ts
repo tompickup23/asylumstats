@@ -15,15 +15,29 @@ import { type Checks, type Colour, type TextRole } from "../qa/gates.js";
  * (tokens.json skins.desk), where the kit's names take the desk's values.
  */
 export type Ground = "paper" | "desk";
+/**
+ * How css mode carries its paint. "style" (the default) writes style="fill:var(--x)" on each
+ * element. "class" writes class="ek-fill-x" instead, read by the published sheet
+ * src/components/paint.css (`paintCss()`), so a page that serves style-src 'self' and so
+ * refuses inline style attributes still paints every token, in both themes and on a desk.
+ */
+export type CssPaint = "style" | "class";
 export type Mode = {
     kind: "css";
     ground?: Ground;
+    paint?: CssPaint;
 } | {
     kind: "hex";
     theme: Theme;
     site: SiteKey;
     ground?: Ground;
 };
+/** True when a render carries its paint in classes for the published paint sheet. */
+export declare const classPaint: (mode: Mode) => boolean;
+/** The class that paints a property from a token: ek-fill-accent, ek-stroke-text-muted. */
+export declare const paintClass: (prop: string, token: string) => string;
+/** Merges repeated class attributes on one element, so a chart's own class and its paint classes meet. */
+export declare function mergeClasses(svg: string): string;
 /** True when a render draws on a desk. */
 export declare const onDesk: (mode: Mode) => boolean;
 export declare const esc: (s: string) => string;
@@ -38,8 +52,51 @@ export declare function faceFor(family: Family, weight: number): FaceKey;
  * which only ever makes the measure a little wider than the drawing.
  */
 export declare function textWidth(s: string, size: number, family?: Family, weight?: number): number;
-/** Greedy word wrap to a width. */
+/**
+ * Who sets the text of the drawing being laid out. A browser (css mode, the page chart) may set
+ * it wider than the advances, so the rule applies; a hex render (a PNG, a card) is set by resvg
+ * from the same TTF advances the estimate reads, so it needs none and is drawn as before 0.9.1.
+ * frame() sets this for every drawing from its paint mode; outside a drawing it is true.
+ */
+export declare const measure: {
+    browser: boolean;
+};
+/** True when a drawing in this mode and template is set by a browser. */
+export declare const setByBrowser: (mode: Mode | undefined, card?: boolean) => boolean;
+/**
+ * The safety rule on every estimated text width (0.9.1): the font's own advances times
+ * TEXT_SAFETY, plus TEXT_ALLOWANCE of an em per string. A browser may set a line wider than
+ * the advances say. Chromium on Linux, which the CI runner uses, places each glyph on a whole
+ * pixel: measured against this estimate, short labels ran up to 7.8% wide (Source Sans 3
+ * SemiBold "Area A" at 13 px, 35.3 estimated, 38 drawn) and long lines up to 3.4%; macOS ran
+ * at most 0.4% wide. 1.03 and 0.2 em cover every one of 3,927 measures on each platform
+ * (three faces, eleven sizes, 119 strings), the stress strings included, at about 7 px on a
+ * 150 px label. Every layout decision reads textWidth(), so every one carries the rule; the
+ * measures are in tests/catalogue/text-width.spec.ts and docs/CHARTS-TWO-DRAWINGS.md.
+ */
+export declare const TEXT_SAFETY = 1.03;
+/** The per string part of the safety rule, in ems (0.9.1). */
+export declare const TEXT_ALLOWANCE = 0.2;
+/** The width from the font's own advances, with no safety factor: for measuring the measure. */
+export declare function rawTextWidth(s: string, size: number, family?: Family, weight?: number): number;
+/**
+ * Greedy word wrap to a width. A word wider than the line on its own is broken between
+ * characters (0.9.1), so no word runs past the edge it was wrapped to.
+ */
 export declare function wrap(s: string, maxW: number, size: number, family?: Family, weight?: number): string[];
+/** The most lines a category label takes before it is cut (0.9.1). */
+export declare const LABEL_LINES = 3;
+/** Lines for a label in a template: three in a drawing, one on a card, whose height is fixed. */
+export declare const labelLines: (tpl: {
+    card: boolean;
+}) => 1 | 3;
+/**
+ * A category label wrapped to a width in at most `maxLines` lines (0.9.1). Past that the last
+ * line is cut and ends with an ellipsis; the caller keeps the full text in the mark's title
+ * and in the table twin, so a cut label never loses a word for a reader. No form refuses a
+ * chart for the length of a label.
+ */
+export declare function wrapLabel(s: string, maxW: number, size: number, family?: Family, weight?: number, maxLines?: number): string[];
 export interface TextOpts {
     size: number;
     weight?: number;
@@ -60,6 +117,10 @@ export interface TextOpts {
     /** Texts sharing a group may touch (the lines of one wrapped block); all others may not. */
     group?: string;
 }
+/** The values the last finished drawing printed, read by paired() to hold both drawings to the same figures. */
+export declare const drawn: {
+    values: string[];
+};
 export declare class Canvas {
     parts: string[];
     checks: Checks;
@@ -82,6 +143,7 @@ export declare class Canvas {
     /** Wrapped text from a top line; returns the y below the last line. */
     para(x: number, y: number, content: string, maxW: number, o: TextOpts & {
         lineHeight?: number;
+        maxLines?: number;
     }): number;
     /**
      * Registers display forms the chart took from its figures (or computed from them and

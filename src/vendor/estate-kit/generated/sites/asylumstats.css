@@ -1,6 +1,6 @@
 /* estate-tokens:start
    Generated from tokens/tokens.json by scripts/build-tokens.mjs. Do not hand edit: run npm run tokens.
-   Default site: asylumstats. Version 0.6.5. */
+   Default site: asylumstats. Version 0.9.2. */
 
 :root, [data-theme="light"] {
   color-scheme: light dark;
@@ -30,6 +30,11 @@
   --accent: #2f5773;
   --accent-bright: #82abcb;
   --accent-wash: #eef3f7;
+  --ek-band-rule: #82abcb;
+  --ek-band-ground: #0f1317;
+  --ek-band-ink: #f4f6f7;
+  --ek-band-muted: #98a3ac;
+  --ek-band-hairline: #34373b;
   --radius: 10px;
   --radius-sm: 6px;
   --shadow-soft: 0 1px 2px rgba(23, 27, 31, 0.05);
@@ -80,6 +85,11 @@
   --accent: #82abcb;
   --accent-bright: #82abcb;
   --accent-wash: #122430;
+  --ek-band-rule: #82abcb;
+  --ek-band-ground: #262d34;
+  --ek-band-ink: #f4f6f7;
+  --ek-band-muted: #98a3ac;
+  --ek-band-hairline: #474d53;
   --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.32);
 }
@@ -112,6 +122,11 @@
     --accent: #82abcb;
     --accent-bright: #82abcb;
     --accent-wash: #122430;
+    --ek-band-rule: #82abcb;
+    --ek-band-ground: #262d34;
+    --ek-band-ink: #f4f6f7;
+    --ek-band-muted: #98a3ac;
+    --ek-band-hairline: #474d53;
     --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.32);
   }

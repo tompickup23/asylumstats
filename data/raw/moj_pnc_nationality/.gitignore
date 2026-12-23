@@ -1,0 +1,4 @@
+# Workbook and information sheet: fetched by scripts/fetch/fetch-pnc-nationality.mjs.
+# _manifest.json is tracked: it is the provenance chain from the live mart to the file.
+*.ods
+*.pdf

@@ -3,9 +3,9 @@
   "document": "Immigration system statistics: regional and local authority data",
   "edition": "Year ending September 2026",
   "releaseDate": "2026-11-26",
-  "sourceUrl": "https://assets.publishing.service.gov.uk/media/6b04824b992d28898996bcb4/regional-and-local-authority-dataset-sep-2026.ods",
+  "sourceUrl": "https://assets.publishing.service.gov.uk/media/6b2280bae5a4867a05ed2778/regional-and-local-authority-dataset-sep-2026.ods",
   "fileName": "regional-and-local-authority-dataset-sep-2026.ods",
-  "sha256": "2654fac76d5ad823eb89d798f88e9466d3946b5563a0fe145d824601083d7036",
+  "sha256": "d3af3124d2978f8d71b2a9c0a1050d34e56a79076485dceb52028e9a23af38f4",
   "sheet": "Notes",
   "licence": "Crown copyright, Open Government Licence v3.0",
   "tableNotes": [
@@ -129,79 +129,79 @@
       "tables": "Reg_01, Reg_02"
     },
     {
-      "number": 13,
+      "number": 14,
       "text": "'Transitional' accommodation refers to a small cohort of families who have been pre-matched into settled accommodation but are awaiting their move to settled accommodation.",
       "group": "Afghan Resettlement Programme",
       "tables": "Reg_01, Reg_02"
     },
     {
-      "number": 14,
+      "number": 15,
       "text": "Location of individuals is based on the accomodation address recorded on the date data were extracted.",
       "group": "Afghan Resettlement Programme",
       "tables": "Reg_01, Reg_02"
     },
     {
-      "number": 15,
+      "number": 16,
       "text": "'Settled' accommodation refers to individuals who are no longer supported by Home Office. They are in settled (permanent) housing, supported by LAs (or in some cases self-funded). A small number of these may be supported by LAs in temporary accommodation, under local authority homelessness duties, of time before moving to permanent accommodation.",
       "group": "Afghan Resettlement Programme",
       "tables": "Reg_01, Reg_02"
     },
     {
-      "number": 16,
+      "number": 17,
       "text": "Figures for those 'settled in LA housing' relate to individuals in settled accommodation provided by local authorities. Figures for those 'settled in PRS housing' relate to individuals in settled accommodation within the private rented sector (some of which receive LA funding, some of which do not).",
       "group": "Afghan Resettlement Programme",
       "tables": "Reg_01, Reg_02"
     },
     {
-      "number": 17,
+      "number": 18,
       "text": "There are some individuals with unknown accommodation or location – this includes individuals who arranged their own accommodation immediately upon arrival (e.g. with family) or left hotels without providing a forwarding address.",
       "group": "Afghan Resettlement Programme",
       "tables": "Reg_01, Reg_02"
     },
     {
-      "number": 18,
+      "number": 19,
       "text": "The sum of the cases with 'Unknown' LAs in transitional and settled accommodation is less than the total number of Afghan cases with 'Unknown' LA's because there are a number of cases where type of accommodation is not recorded accurately so they cannot be divided into transitional or settled categories.",
       "group": "Afghan Resettlement Programme",
       "tables": "Reg_01, Reg_02"
     },
     {
-      "number": 19,
+      "number": 20,
       "text": "The number of individuals in accommodation is lower than the total number of individuals evacuated from Afghanistan as not all evacuated individuals required relocation / support in the UK (e.g. evacuated British citizens).",
       "group": "Afghan Resettlement Programme",
       "tables": "Reg_01, Reg_02"
     },
     {
-      "number": 20,
+      "number": 21,
       "text": "In some cases the responsibility for integration support and resettlement sits with another body (e.g. the local county council, rather than the local authority itself, or a geographically different authority altogether).",
       "group": "Afghan Resettlement Programme",
       "tables": "Reg_01, Reg_02"
     },
     {
-      "number": 21,
+      "number": 22,
       "text": "Data on accommodation type for Afghan Resettlement Programme cases is subject to revisions as individuals move from temporary to permanent accommodation. However, due to the transition between caseworking systems, revising previous quarters data on accommodation is not currently possible. This means that totals for temporary (transitional) accommodation are likely to be an overcount, and totals for permanent (settled) accommodation are likely to be an un-dercount, as the older data has not been revised to reflect movements into permanent accommodation.",
       "group": "Afghan Resettlement Programme",
       "tables": "Reg_01, Reg_02"
     },
     {
-      "number": 22,
+      "number": 23,
       "text": "Figures refers to individuals (including dependants) in receipt of Home Office support, provided under the 1999 Immigration and Asylum Act (under statutory support provisions Section 98, Section 95 and Section 4). The number of people in receipt of support changes daily. Figures reflect the number of people in receipt of support as at the end of the period, rather than the total supported throughout the period.",
       "group": "Supported Asylum seekers",
       "tables": "Reg_01, Reg_02"
     },
     {
-      "number": 23,
+      "number": 24,
       "text": "Location of an individual on Home Office support is based on the address for their subsistence payments or accommodation.",
       "group": "Supported Asylum seekers",
       "tables": "Reg_01, Reg_02"
     },
     {
-      "number": 24,
+      "number": 25,
       "text": "Accommodation type:\n- Initial accommodation: This is provided to asylum seekers who have indicated that they are unable to support themselves or their families and are therefore at risk of destitution. It is made available in order to provide shelter while a request for Asylum Support is being assessed. Occupants of Initial Accommodation who receive a positive outcome to their support request generally move to Dispersal (longer term) accommodation when suitable property becomes available. \n- Dispersal accommodation is provided to Asylum Seekers whose claim for Asylum Support has been agreed. Occupants of Dispersal Accommodation are permitted to stay there whilst they remain eligible for Asylum Support.\n- Contingency accommodation: This is temporary accommodation (including hotels) used when there is insufficient Initial or Dispersal accommodation available. People housed in contingency accommodation generally move to Dispersal Accommodation when suitable property becomes available.\n- Other accommodation: Alternative sites including Bibby Stockholm, Wethersfield and Crowborough plus a small number of people for whom the accommodation type could not be determined.\n- Subsistence only: Individuals who receive subsistence (cash) support but not accommodation.",
       "group": "Supported Asylum seekers",
       "tables": "Reg_01, Reg_02"
     },
     {
-      "number": 25,
+      "number": 26,
       "text": "Figures do not include unaccompanied asylum seeking children (UASC) or those leaving care. Data on UASC in England, by local authority, is published by the Department for Education.",
       "group": "Supported Asylum seekers",
       "tables": "Reg_01, Reg_02"

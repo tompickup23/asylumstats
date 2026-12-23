@@ -1,0 +1,15 @@
+---
+/**
+ * A league table: every row ranked on each measure, sortable, filterable and searchable in
+ * the address, with "your place" pinned. Whole without script; league.client.ts adds the
+ * controls. Styles: @tompickup23/estate-kit/league.css. Spec: docs/LEAGUE-TABLE.md.
+ */
+import { leagueHtml, type LeagueHtmlOptions, type LeagueTableData } from "../../dist/src/league/index.js";
+type Props = LeagueHtmlOptions & { data: LeagueTableData };
+const { data, ...options } = Astro.props;
+---
+<Fragment set:html={leagueHtml(data, options)} />
+<script>
+  import { enhanceLeagues } from "./league.client.ts";
+  enhanceLeagues(document);
+</script>

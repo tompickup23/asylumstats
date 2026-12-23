@@ -1,0 +1,10 @@
+---
+/**
+ * The publisher's other sites at the foot of a page, and the line that names the publisher.
+ * `host` is the site showing the block. Styles: @tompickup23/estate-kit/family.css.
+ */
+import { familyFooterHtml, type FamilyHost, type FamilyOptions } from "../../dist/src/family/family.js";
+type Props = FamilyOptions & { host: FamilyHost };
+const { host, ...options } = Astro.props;
+---
+<Fragment set:html={familyFooterHtml(host, options)} />

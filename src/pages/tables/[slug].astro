@@ -1,10 +1,15 @@
 ---
 import LeagueTablePage from "../../components/LeagueTablePage.astro";
-import { getLeagueTable, getLeagueTables, tablePath, type LeagueTable as Table } from "../../lib/league-tables";
-import { viewsOf } from "../../lib/league-tables/views";
+import LeagueTable from "../../components/LeagueTable.astro";
+import { PENALTY_TABLE_SLUG } from "../../lib/illegal-working-data";
+import { getLeagueTables, type LeagueTable as Table } from "../../lib/league-tables";
 
+// The illegal working table has its own route (illegal-working-penalties-by-council/index.astro),
+// drawn by the Estate Kit league part; the other tables use the site's own LeagueTable.
 export function getStaticPaths() {
-  return getLeagueTables().map((table) => ({ params: { slug: table.slug }, props: { table } }));
+  return getLeagueTables()
+    .filter((table) => table.slug !== PENALTY_TABLE_SLUG)
+    .map((table) => ({ params: { slug: table.slug }, props: { table } }));
 }
 
 interface Props {
@@ -12,13 +17,53 @@ interface Props {
 }
 
 const { table } = Astro.props;
-const crumbs = [{ label: "League tables", href: "/tables/" }, { label: table.title }];
-const related = [
-  ...(table.hub ? [{ href: table.hub.href, label: table.hub.label, text: table.hub.text }] : []),
-  ...table.related.map((slug) => getLeagueTable(slug)).filter((t) => t !== undefined)
-    .map((other) => ({ href: tablePath(other.slug), label: other.title, text: other.summary }))
-];
-const views = viewsOf(table.slug).map((view) => ({ href: tablePath(view.slug), label: view.view.area.name }));
 ---
 
-<LeagueTablePage table={table} crumbs={crumbs} image={`/og/tables/${table.slug}.png`} related={related} views={views} />
+<LeagueTablePage table={table}>
+  <LeagueTable
+    id={`table-${table.slug}`}
+    title={table.title}
+    columns={table.columns}
+    rows={table.rows}
+    source={table.source}
+    defaultSort={table.defaultSort}
+    csvName={table.csvPath ? table.slug : null}
+    columnSources={table.columnSources}
+  />
+  {table.cautions && (
+    <aside class="league-cautions" aria-label="Read before using these figures">
+      {table.cautions.map((caution) => (
+        <p>
+          {caution.text}
+          {caution.quote && <> The guidance says: “{caution.quote}”</>}
+          {" "}<a href={caution.url}>{caution.cite}</a>.
+        </p>
+      ))}
+    </aside>
+  )}
+  <p class="league-hint">
+    {table.csvPath
+      ? <>Each council links to its own page. On a phone some columns are left out of each card; the <a href={table.csvPath} download>full CSV</a> has them all.</>
+      : <>Each council links to its own page. On a phone some columns are left out of each card; a wider screen shows them all.</>}
+  </p>
+</LeagueTablePage>
+
+<style>
+  .league-cautions {
+    max-width: 70ch;
+    margin: 0.9rem 0 0;
+    padding: 0.8rem 1rem;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-wash);
+  }
+  .league-cautions p {
+    margin: 0 0 0.5rem;
+    line-height: 1.55;
+  }
+  .league-cautions p:last-child {
+    margin-bottom: 0;
+  }
+  .league-cautions a {
+    color: var(--accent);
+  }
+</style>

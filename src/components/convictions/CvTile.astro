@@ -1,0 +1,22 @@
+---
+/**
+ * One Estate Kit StatTile from the convictions figure record, with the figure's basis and its
+ * checked flag under it. kitFigures() registers only reproduced_twice figures, so a tile cannot
+ * lead with a figure no one else has worked out.
+ */
+import "../../styles/convictions.css";
+import StatTile from "../../vendor/estate-kit/src/components/StatTile.astro";
+import { BASIS_LABEL, CHECKED_LABEL, headline, kitFigures } from "../../lib/convictions-figures";
+
+interface Props {
+  figure: string;
+  perspective?: string;
+}
+
+const { figure, perspective } = Astro.props;
+const f = headline(figure);
+---
+<div class="cv-tile">
+  <StatTile set={kitFigures()} figure={figure} perspective={perspective} site="asylumstats" />
+  <p class="cv-basis">{BASIS_LABEL[f.basis]}. {CHECKED_LABEL[f.checked]}</p>
+</div>

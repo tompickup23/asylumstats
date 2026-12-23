@@ -11,6 +11,21 @@ import { deskPalette, palette, skinPalette, DESK_KEYS, SITE_KEYS, SKIN_KEYS } fr
 import { tokens } from "../../generated/tokens.js";
 import { METRICS } from "../../generated/metrics.js";
 import { assertGates, emptyChecks } from "../qa/gates.js";
+/** True when a render carries its paint in classes for the published paint sheet. */
+export const classPaint = (mode) => mode.kind === "css" && mode.paint === "class";
+/** The class that paints a property from a token: ek-fill-accent, ek-stroke-text-muted. */
+export const paintClass = (prop, token) => `ek-${prop}-${token}`;
+/** Merges repeated class attributes on one element, so a chart's own class and its paint classes meet. */
+export function mergeClasses(svg) {
+    return svg.replace(/<[a-zA-Z][^<>]*>/g, (tag) => {
+        const found = [...tag.matchAll(/ class="([^"]*)"/g)];
+        if (found.length < 2)
+            return tag;
+        const merged = found.map((m) => m[1]).join(" ");
+        let first = true;
+        return tag.replace(/ class="[^"]*"/g, () => (first ? ((first = false), ` class="${merged}"`) : ""));
+    });
+}
 /** True when a render draws on a desk. */
 export const onDesk = (mode) => mode.ground === "desk";
 export const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -43,6 +58,34 @@ function advances(face) {
  * which only ever makes the measure a little wider than the drawing.
  */
 export function textWidth(s, size, family = "sans", weight = 400) {
+    const raw = rawTextWidth(s, size, family, weight);
+    return raw && measure.browser ? raw * TEXT_SAFETY + size * TEXT_ALLOWANCE : raw;
+}
+/**
+ * Who sets the text of the drawing being laid out. A browser (css mode, the page chart) may set
+ * it wider than the advances, so the rule applies; a hex render (a PNG, a card) is set by resvg
+ * from the same TTF advances the estimate reads, so it needs none and is drawn as before 0.9.1.
+ * frame() sets this for every drawing from its paint mode; outside a drawing it is true.
+ */
+export const measure = { browser: true };
+/** True when a drawing in this mode and template is set by a browser. */
+export const setByBrowser = (mode, card = false) => !card && (mode?.kind ?? "css") === "css";
+/**
+ * The safety rule on every estimated text width (0.9.1): the font's own advances times
+ * TEXT_SAFETY, plus TEXT_ALLOWANCE of an em per string. A browser may set a line wider than
+ * the advances say. Chromium on Linux, which the CI runner uses, places each glyph on a whole
+ * pixel: measured against this estimate, short labels ran up to 7.8% wide (Source Sans 3
+ * SemiBold "Area A" at 13 px, 35.3 estimated, 38 drawn) and long lines up to 3.4%; macOS ran
+ * at most 0.4% wide. 1.03 and 0.2 em cover every one of 3,927 measures on each platform
+ * (three faces, eleven sizes, 119 strings), the stress strings included, at about 7 px on a
+ * 150 px label. Every layout decision reads textWidth(), so every one carries the rule; the
+ * measures are in tests/catalogue/text-width.spec.ts and docs/CHARTS-TWO-DRAWINGS.md.
+ */
+export const TEXT_SAFETY = 1.03;
+/** The per string part of the safety rule, in ems (0.9.1). */
+export const TEXT_ALLOWANCE = 0.2;
+/** The width from the font's own advances, with no safety factor: for measuring the measure. */
+export function rawTextWidth(s, size, family = "sans", weight = 400) {
     const face = faceFor(family, weight);
     const t = advances(face);
     const m = METRICS[face];
@@ -51,9 +94,12 @@ export function textWidth(s, size, family = "sans", weight = 400) {
         units += t.get(ch.codePointAt(0)) ?? m.notdef;
     return (units / m.unitsPerEm) * size;
 }
-/** Greedy word wrap to a width. */
+/**
+ * Greedy word wrap to a width. A word wider than the line on its own is broken between
+ * characters (0.9.1), so no word runs past the edge it was wrapped to.
+ */
 export function wrap(s, maxW, size, family = "sans", weight = 400) {
-    const words = s.split(/\s+/).filter(Boolean);
+    const words = s.split(/\s+/).filter(Boolean).flatMap((w) => breakWord(w, maxW, size, family, weight));
     const lines = [];
     let line = "";
     for (const w of words) {
@@ -69,6 +115,47 @@ export function wrap(s, maxW, size, family = "sans", weight = 400) {
         lines.push(line);
     return lines;
 }
+/** A word in pieces no wider than maxW, at least one character each. */
+function breakWord(w, maxW, size, family, weight) {
+    if (textWidth(w, size, family, weight) <= maxW)
+        return [w];
+    const out = [];
+    let piece = "";
+    for (const ch of w) {
+        if (piece && textWidth(piece + ch, size, family, weight) > maxW) {
+            out.push(piece);
+            piece = ch;
+        }
+        else
+            piece += ch;
+    }
+    if (piece)
+        out.push(piece);
+    return out;
+}
+/** The most lines a category label takes before it is cut (0.9.1). */
+export const LABEL_LINES = 3;
+/** Lines for a label in a template: three in a drawing, one on a card, whose height is fixed. */
+export const labelLines = (tpl) => (tpl.card ? 1 : LABEL_LINES);
+/**
+ * A category label wrapped to a width in at most `maxLines` lines (0.9.1). Past that the last
+ * line is cut and ends with an ellipsis; the caller keeps the full text in the mark's title
+ * and in the table twin, so a cut label never loses a word for a reader. No form refuses a
+ * chart for the length of a label.
+ */
+export function wrapLabel(s, maxW, size, family = "sans", weight = 400, maxLines = LABEL_LINES) {
+    const lines = wrap(s, maxW, size, family, weight);
+    if (lines.length <= maxLines)
+        return lines;
+    const kept = lines.slice(0, maxLines);
+    let last = [...lines.slice(maxLines - 1).join(" ")];
+    while (last.length && textWidth(`${last.join("").trimEnd()}…`, size, family, weight) > maxW)
+        last.pop();
+    kept[maxLines - 1] = `${last.join("").trimEnd().replace(/[\s,;:(]+$/, "")}…`;
+    return kept;
+}
+/** The values the last finished drawing printed, read by paired() to hold both drawings to the same figures. */
+export const drawn = { values: [] };
 export class Canvas {
     parts = [];
     checks = emptyChecks();
@@ -89,11 +176,14 @@ export class Canvas {
     paint(p) {
         const out = [];
         const style = [];
+        const classes = [];
         for (const [prop, c] of Object.entries(p)) {
             if (!c)
                 continue;
             if (c === "none" || c.startsWith("#"))
                 out.push(`${prop}="${c}"`);
+            else if (classPaint(this.mode))
+                classes.push(paintClass(prop, c));
             else if (this.mode.kind === "css")
                 style.push(`${prop}:var(--${c})`);
             else
@@ -101,6 +191,8 @@ export class Canvas {
         }
         if (style.length)
             out.push(`style="${style.join(";")}"`);
+        if (classes.length)
+            out.push(`class="${classes.join(" ")}"`);
         return out.join(" ");
     }
     add(svg) { this.parts.push(svg); }
@@ -134,7 +226,7 @@ export class Canvas {
     /** Wrapped text from a top line; returns the y below the last line. */
     para(x, y, content, maxW, o) {
         const lh = o.size * (o.lineHeight ?? 1.3);
-        const lines = wrap(content, maxW, o.size, o.family, o.weight);
+        const lines = o.maxLines ? wrapLabel(content, maxW, o.size, o.family, o.weight, o.maxLines) : wrap(content, maxW, o.size, o.family, o.weight);
         const group = o.group ?? `para${++this.paras}`;
         lines.forEach((l, i) => this.text(x, y + o.size + i * lh, l, { ...o, group }));
         return y + o.size + (lines.length - 1) * lh + (lh - o.size);
@@ -169,19 +261,24 @@ export class Canvas {
     finish(what, label, extraAttrs = "", role = "img") {
         if (this.silent) {
             assertGates(this.checks, gatePalettes(this.mode), what);
-            const body = this.parts.join("").replace(/<title>[^<]*<\/title>/g, "");
+            const body = (classPaint(this.mode) ? mergeClasses(this.parts.join("")) : this.parts.join("")).replace(/<title>[^<]*<\/title>/g, "");
             if (/<text[\s>]/.test(body))
                 throw new Error(`${what}: a thumb draws no text`);
             const desk = onDesk(this.mode) ? ' data-ground="desk"' : "";
             return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n2(this.W)} ${n2(this.H)}" width="${n2(this.W)}" height="${n2(this.H)}" aria-hidden="true" focusable="false" class="ek-chart ek-thumb"${desk}${extraAttrs ? " " + extraAttrs : ""}>${body}</svg>`;
         }
         this.checks.alt = label;
+        // Every drawing refuses text past its own edges (0.8.0): PR 47 found a first axis label
+        // clipped in a prototype, and the phone drawing found a Waffle note past the right edge.
+        this.assertTextBounds();
+        drawn.values = this.checks.texts.filter((t) => t.role === "value").map((t) => t.content);
         assertGates(this.checks, gatePalettes(this.mode), what);
         const H = this.H;
+        const body = classPaint(this.mode) ? mergeClasses(this.parts.join("")) : this.parts.join("");
         // On a desk the SVG carries the marker itself, so the skin's [data-ground="desk"] rule
         // points its names at the desk wherever the string is inserted.
         const desk = onDesk(this.mode) ? ' data-ground="desk"' : "";
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n2(this.W)} ${n2(H)}" width="${n2(this.W)}" height="${n2(H)}" role="${role}" aria-label="${esc(label)}" class="ek-chart"${desk}${extraAttrs ? " " + extraAttrs : ""}>${this.parts.join("")}</svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n2(this.W)} ${n2(H)}" width="${n2(this.W)}" height="${n2(H)}" role="${role}" aria-label="${esc(label)}" class="ek-chart"${desk}${extraAttrs ? " " + extraAttrs : ""}>${body}</svg>`;
     }
 }
 function fail(token) {

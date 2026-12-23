@@ -11,10 +11,12 @@ export { positionStrip, percentile, stripStats, SCALE_LABELS, MIN_CLASS, type Po
 export { hemicycle, type HemicycleOptions } from "./charts/hemicycle.js";
 export { locatorMap, rampFor, rampSite, type LocatorMapOptions, type AreaFeature, type MapRamp } from "./charts/locatorMap.js";
 export { statTile, statTileParts, scoreCard, type StatTileOptions, type StatTileParts, type ScoreCardOptions, type ScoreCardRow } from "./charts/statTile.js";
-export { fillSlots, type ChartOptions, type ChartOutput } from "./charts/frame.js";
-export { TEMPLATES, TEMPLATE_KEYS, CARD_KEYS, type TemplateKey } from "./output/templates.js";
+export { fillSlots, paired, tableCsv, isInline, type ChartOptions, type ChartOutput, type Drawing } from "./charts/frame.js";
+export { csvLinkHtml, csvDataUri, csvName, chartCsvFile, CSV_INLINE_LIMIT, type CsvLinkOptions } from "./output/csv.js";
+export { TEMPLATES, TEMPLATE_KEYS, CARD_KEYS, DRAWING_KEYS, type TemplateKey, type DrawingKey } from "./output/templates.js";
 export { hasMark, markSvg } from "./output/marks.js";
 export { chartActionsHtml, chartPngNames, type ChartActionsOptions } from "./output/actions.js";
+export { PLACE_KEY, PLACE_EVENT, VIEW_EVENT, recallPlace, rememberPlace, type PlaceDetail, type ViewDetail } from "./components/place.js";
 export { assertGates, gateErrors, DASHES } from "./qa/gates.js";
 export { contrast, seenDistance, VISIONS } from "./qa/colour.js";
 export { linkedSource, shortSourceText, shortSourceHtml, sourceEntryHtml, sourceLinesHtml, type LinkedSource } from "./figures/sources.js";
@@ -24,5 +26,8 @@ export { summaryRowTiles, summaryRowHtml, type SummaryFact, type SummaryRowOptio
 export { linear, zeroDomain, zeroScale, bands, barPath, openBar, polylineObstacles, overlaps, firstClear, stackRows, spread, annotate, measure, zeroLine, type BarSpec, type Candidate, type Annotation, type Piece } from "./charts/grammar/index.js";
 export { rankedBars, type RankedBarsOptions, type RankedBarRow } from "./charts/rankedBars.js";
 export { areaMap, type AreaMapOptions } from "./charts/areaMap.js";
+export { datedTimeline, timelineProblems, isoDay, longDate, TENSE_WORDS, type DatedTimelineOptions, type DatedEvent, type Tense } from "./charts/datedTimeline.js";
 export { defineMapIndicators, mapClass, colourFor, type MapIndicator, type MapIndicatorRegistry, type FixedMapIndicator, type CategoricalMapIndicator } from "./charts/mapIndicators.js";
 export { thumb, type ThumbKind, type ThumbOptions, type SetThumbOptions, type MapThumbOptions } from "./charts/thumbs.js";
+export { paintCss, paintTokens, PAINT_PROPS } from "./output/paint.js";
+export { classPaint, paintClass, mergeClasses, type CssPaint } from "./charts/canvas.js";

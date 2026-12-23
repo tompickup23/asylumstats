@@ -29,12 +29,19 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { regNoteCitation } from "../lib/reg-notes.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (path) => JSON.parse(readFileSync(resolve(ROOT, path), "utf8"));
 
 const routes = read("data/marts/uk_routes/local-route-latest.json");
 const dashboard = read("data/marts/uk_routes/national-route-dashboard.json");
+// The workbook's Notes sheet, for citations: note numbers move between editions, so they
+// are read by subject (REG_NOTE_SUBJECTS in scripts/lib/reg-notes.mjs), never typed.
+const regNotes = read("data/marts/uk_routes/regional-la-notes.json");
+const cite = (...subjects) => regNoteCitation(regNotes, ...subjects);
+const regEdition = `${regNotes.edition.charAt(0).toLowerCase()}${regNotes.edition.slice(1)} edition`;
+const POPULATION_NOTES = cite("populationEnglandWales", "populationScotland", "populationNorthernIreland");
 const income = read("src/data/live/income-taxpayers-la.json");
 const aliasFile = read("src/data/area-code-aliases.json");
 const iod = read("data/canonical/mhclg_iod/iod2025-lad-imd.json");
@@ -59,7 +66,7 @@ const INCOME_EXCEPTIONS = [
 
 /**
  * Cells the Home Office suppresses in Reg_02 (shown as *: fewer than 5 people, or secondary
- * suppression, Homes for Ukraine note 9). Since R758 transform-routes carries them as null
+ * suppression, the Homes for Ukraine note on disclosure control). Since R758 transform-routes carries them as null
  * with the reason in the area's notPublished record, so they are read from there rather
  * than listed here. In the year ending September 2026 edition they are City of London and
  * the Isles of Scilly, Homes for Ukraine column, as in March and June 2026.
@@ -173,7 +180,7 @@ const MEASURES = {
       "Arrivals into the UK under the Homes for Ukraine sponsorship scheme, assigned to the council by the postcode of the sponsor's address (or the accommodation address if the applicant is not staying with the sponsor). A count of arrivals, not of people living in the council now: the Home Office says it is not necessarily where the person is and is not wholly comparable with the asylum and Afghan figures, which are stocks. Excludes the Scottish and Welsh government super sponsor routes and the Ukraine Family Scheme. May include some duplicate records. The workbook does not state the start date of the count in its notes.",
     kind: "arrivals",
     definitionSource:
-      "Home Office, Immigration system statistics: regional and local authority data, workbook Notes sheet, notes relating to Homes for Ukraine 1, 2, 4, 6 and 7, and the Reg_02 column D header; read from the year ending September 2026 edition (published 26 November 2026). Homes for Ukraine notes 1 to 9 are word for word the same in the year ending June 2026 edition."
+      `Home Office, Immigration system statistics: regional and local authority data, workbook Notes sheet, notes relating to Homes for Ukraine (${cite("ukrainePostcode", "ukraineDuplicates", "ukraineFamilyScheme", "ukraineSuperSponsor", "ukraineSuperSponsorReg02")}), and the Reg_02 column D header; read from the ${regEdition} (published ${new Date(`${regNotes.releaseDate}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}). The Homes for Ukraine notes are word for word the same in the year ending June 2026 edition.`
   },
   afghan: {
     field: "afghanProgrammePopulation",
@@ -197,7 +204,7 @@ const POPULATION = {
   column: "P",
   header: "Population",
   counts:
-    "Residents, as published in Reg_02 beside the counts: ONS mid-2025 estimates for England and Wales (table MYE4), NRS mid-2025 estimates for Scotland, and NISRA mid-2025 estimates for Northern Ireland, per the workbook table notes 6 to 8 (year ending September 2026 edition). The denominator for every rate."
+    `Residents, as published in Reg_02 beside the counts: ONS mid-2025 estimates for England and Wales (table MYE4), NRS mid-2025 estimates for Scotland, and NISRA mid-2025 estimates for Northern Ireland, per the workbook table ${POPULATION_NOTES} (${regEdition}). The denominator for every rate.`
 };
 
 const RATE_DP = 4;
@@ -527,7 +534,7 @@ const mart = {
     rule:
       "Every council in the Home Office Reg_02 table, across the UK. HMRC publishes median income for England, Scotland, Wales and Northern Ireland councils in the same table 3.14, so no nation is dropped; countryName is carried on each council so a consumer can narrow to one nation. Fifths and correlations are UK-wide.",
     cautions: [
-      "Population is the mid-2025 estimate for every nation: ONS for England and Wales, NRS for Scotland and NISRA for Northern Ireland (Home Office workbook table notes 6 to 8, year ending September 2026 edition).",
+      `Population is the mid-2025 estimate for every nation: ONS for England and Wales, NRS for Scotland and NISRA for Northern Ireland (Home Office workbook table ${POPULATION_NOTES}, ${regEdition}).`,
       "The Home Office reports a known undercount of Homes for Ukraine arrivals into Northern Ireland via the Common Travel Area.",
       "Scottish and Welsh government super sponsor arrivals have no council and are not in any council figure.",
       "HMRC says sub-UK income estimates should be treated with particular caution, and table 3.14 does not fully capture people whose sole income is the state pension (table notes 1 and 4).",

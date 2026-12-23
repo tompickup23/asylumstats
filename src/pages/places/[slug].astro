@@ -60,6 +60,7 @@ import { placeCsvDistribution, placeCsvPath } from "../../lib/datasets";
 import PlaceQuestions from "../../components/PlaceQuestions.astro";
 import PlaceCite from "../../components/PlaceCite.astro";
 import IllegalWorkingRow from "../../components/IllegalWorkingRow.astro";
+import PlaceMoney from "../../components/PlaceMoney.astro";
 import { figureAttrs } from "../../lib/figure-manifest";
 const localRouteLatest = loadLocalRouteLatest();
 const freshness = placeFreshness(ukRoutesManifest, localRouteLatest.snapshotDate, await loadPlaceAnnouncement(ukRoutesManifest));
@@ -295,6 +296,7 @@ const placeSections = [
   { id: "cite", label: "Cite" },
   { id: "place-comparison", label: "Comparison" },
   { id: "place-summary", label: "Cost" },
+  { id: "council-money", label: "Council money" },
   { id: "housing-pressure", label: "Housing" },
   ...(areaTrend ? [{ id: "recent-trend", label: "Trend" }] : []),
   { id: "local-numbers", label: "Local numbers" },
@@ -368,7 +370,7 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
   </section>
 
   <div class="place-sections">
-    <PageContents title="Sections" sections={placeSections} />
+    <PageContents title="On this page" sections={placeSections} />
   </div>
 
   <PlaceQuestions
@@ -410,6 +412,8 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
     />
     <CostCalculator areaCode={area.areaCode} />
   </section>
+
+  <PlaceMoney areaCode={area.areaCode} place={placeName} countryName={area.countryName} />
 
   <HousingPressure areaCode={area.areaCode} areaName={area.areaName} countryName={area.countryName} />
 

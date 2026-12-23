@@ -76,7 +76,8 @@ export declare function cardErrors(svg: string, format: CardFormat, site?: SiteK
  */
 export declare function card<O extends ChartOptions>(chart: (o: O) => ChartOutput, o: O, format?: CardFormat, extras?: CardExtras): Card;
 /**
- * One chart as a PNG per theme, for ChartActions: the inline template in hex mode, on its
+ * One chart as a PNG per theme, for ChartActions: the desk drawing of the inline pair (640
+ * wide; pass drawing: "phone" for the 343 wide one) in hex mode, on its
  * own ground, the source line inside the drawing, palette quantised with the licence
  * metadata. Render these in the build pass and link to them; nothing is drawn in the
  * browser. Write each under chartPngNames(name) from the actions module.

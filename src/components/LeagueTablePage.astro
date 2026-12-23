@@ -1,16 +1,21 @@
 ---
 /**
- * A /tables/ page: the whole UK table or an area view of it (src/lib/league-tables/views.ts).
- * Both routes pass the table object and their own related links; everything drawn here is
- * read from that object, so a view page cannot carry a figure its parent table does not.
+ * The page around a league table: title, answer, limits, the table (the slot), notes and
+ * related tables. The table itself comes from the route. Since kit 0.9.1 the kit's league
+ * classes are ek-lt-*, so they no longer clash with the site's .lt; the illegal working table
+ * keeps its own route so the five site tables do not carry the kit's league CSS and script.
+ *
+ * An area view of a table (src/lib/league-tables/views.ts) uses the same page: its route
+ * passes its own breadcrumb, link preview and related links. Everything drawn here is read
+ * from the table object, so a view page cannot carry a figure its parent table does not.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "./Breadcrumbs.astro";
-import LeagueTable from "./LeagueTable.astro";
 import LeagueTableNotes from "./LeagueTableNotes.astro";
 import LeagueTableFigures from "./LeagueTableFigures.astro";
-import type { LeagueTable as Table } from "../lib/league-tables";
+import { getLeagueTable, tablePath, type LeagueTable as Table } from "../lib/league-tables";
 import { leagueStructuredData } from "../lib/league-tables/page";
+import { viewsOf } from "../lib/league-tables/views";
 import { buildAbsoluteUrl, breadcrumbListNode } from "../lib/site";
 
 export interface RelatedLink {
@@ -21,16 +26,25 @@ export interface RelatedLink {
 
 interface Props {
   table: Table;
-  crumbs: { label: string; href?: string }[];
-  /** The 1200 by 630 link preview. */
-  image: string;
-  related: RelatedLink[];
-  /** The areas this table is cut into, linked down from the full table. */
-  views?: RelatedLink[];
+  /** An area view's own trail; a whole table gets "League tables" and its title. */
+  crumbs?: { label: string; href?: string }[];
+  /** The 1200 by 630 link preview; a whole table's own card by default. */
+  image?: string;
+  /** An area view's own related links; a whole table lists its hub and related tables. */
+  related?: RelatedLink[];
 }
 
-const { table, crumbs, image, related, views = [] } = Astro.props;
+const { table } = Astro.props;
 const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
+const crumbs = Astro.props.crumbs ?? [{ label: "League tables", href: "/tables/" }, { label: table.title }];
+const image = Astro.props.image ?? `/og/tables/${table.slug}.png`;
+const related: RelatedLink[] = Astro.props.related ?? [
+  ...(table.hub ? [{ href: table.hub.href, label: table.hub.label, text: table.hub.text }] : []),
+  ...table.related.map((slug) => getLeagueTable(slug)).filter((t) => t !== undefined)
+    .map((other) => ({ href: tablePath(other.slug), label: other.title, text: other.summary }))
+];
+// The areas a whole table is cut into, linked down from it; none on a view or a table without views.
+const views = table.view ? [] : viewsOf(table.slug).map((view) => ({ href: tablePath(view.slug), label: view.view.area.name }));
 ---
 
 <BaseLayout
@@ -42,31 +56,23 @@ const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
 >
   <Breadcrumbs items={crumbs} />
   <article class="league shell">
-    <p class="league-kicker">League table</p>
-    <h1 class="league-title">{table.title}</h1>
-    <p class="league-answer">{table.answer}</p>
-    {table.limits && (
-      <section class="league-limits" aria-labelledby="league-limits-title">
-        <h2 id="league-limits-title">What this table is not</h2>
-        <ul>{table.limits.map((limit) => <li>{limit}</li>)}</ul>
-      </section>
-    )}
+    <div class:list={["league-open", { "league-open-limits": table.limits }]}>
+      <div class="league-lead">
+        <p class="league-kicker">League table</p>
+        <h1 class="league-title">{table.title}</h1>
+        <p class="league-answer">{table.answer}</p>
+      </div>
+      {table.limits && (
+        <details class="league-limits" data-league-limits>
+          <summary><h2 id="league-limits-title">What this table is not</h2></summary>
+          <ul>{table.limits.map((limit) => <li>{limit}</li>)}</ul>
+        </details>
+      )}
+    </div>
+
     <LeagueTableFigures table={table} />
 
-    <LeagueTable
-      id={`table-${table.slug.replace("/", "-")}`}
-      title={table.title}
-      columns={table.columns}
-      rows={table.rows}
-      source={table.source}
-      defaultSort={table.defaultSort}
-      csvName={table.slug.replace("/", "-")}
-      columnSources={table.columnSources}
-    />
-    <p class="league-hint">
-      Each council links to its own page. On a phone some columns are left out of each card; the{" "}
-      <a href={table.csvPath} download>full CSV</a> has them all.
-    </p>
+    <slot />
 
     <LeagueTableNotes table={table} canonicalUrl={pageUrl} />
 
@@ -90,6 +96,21 @@ const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
     </nav>
   </article>
 </BaseLayout>
+
+<script>
+  // From 1100px "What this table is not" sits open beside the opening; on a phone it starts
+  // closed. Script off, it is a closed <details> at every width that a reader can open.
+  const wide = window.matchMedia("(min-width: 1100px)");
+  const sync = () => {
+    for (const el of document.querySelectorAll<HTMLDetailsElement>("details[data-league-limits]")) {
+      el.open = wide.matches;
+      // Beside the opening the summary is a heading, not a control: out of the tab order.
+      el.querySelector("summary")?.setAttribute("tabindex", wide.matches ? "-1" : "0");
+    }
+  };
+  sync();
+  wide.addEventListener("change", sync);
+</script>
 
 <style>
   .league {
@@ -124,10 +145,50 @@ const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
     border-left: 3px solid var(--accent);
     background: var(--accent-wash);
   }
+  /* On a wide screen the limits sit beside the opening rather than under it, so the opening
+     fills the page's width and the table starts about 330px higher at 1440px. */
+  @media (min-width: 1100px) {
+    .league-open-limits {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 28rem);
+      column-gap: 3rem;
+      align-items: start;
+    }
+    .league-open-limits .league-limits {
+      margin-top: 0;
+      max-width: none;
+    }
+  }
   .league-limits h2 {
+    display: inline;
     font-family: var(--font-display);
     font-size: 1.05rem;
+    margin: 0;
+  }
+  /* On a phone the limits are a closed <details>, so the table starts higher; a tap, or Enter,
+     opens them, with or without script. From 1100px they sit open beside the opening: the
+     page's script opens the element, and where ::details-content is supported the CSS shows the
+     list before any script runs, so nothing moves on load. */
+  .league-limits summary {
+    cursor: pointer;
+  }
+  .league-limits[open] summary {
     margin: 0 0 0.4rem;
+  }
+  @media (min-width: 1100px) {
+    .league-limits summary {
+      list-style: none;
+      cursor: auto;
+      pointer-events: none;
+      margin: 0 0 0.4rem;
+    }
+    .league-limits summary::-webkit-details-marker {
+      display: none;
+    }
+    .league-limits::details-content {
+      content-visibility: visible;
+      display: block;
+    }
   }
   .league-limits ul {
     margin: 0;
@@ -137,12 +198,12 @@ const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
     line-height: 1.55;
     margin: 0 0 0.3rem;
   }
-  .league-hint {
+  .league :global(.league-hint) {
     font-size: 0.85rem;
     color: var(--text-muted);
     margin: 0.5rem 0 0;
   }
-  .league-hint a,
+  .league :global(.league-hint a),
   .league-related a {
     color: var(--accent);
   }

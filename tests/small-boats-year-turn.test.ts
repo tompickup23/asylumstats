@@ -148,6 +148,20 @@ describe("small boats at the change of year (synthetic data)", () => {
     expect(explainer.seoTitle).toMatch(/none so far$/);
   });
 
+  it("says no one arrived when the last seven days record no crossings", async () => {
+    const { explainer } = await render("lastSevenDaysNoCrossings");
+    expect(explainer.answer).toMatch(/, no one arrived\./);
+    expect(explainer.leadQuestions![0].answer.startsWith("No one crossed the Channel in the seven days from ")).toBe(true);
+    expect(JSON.stringify(explainer)).not.toMatch(/\b0 (people|person|boats?)\b/);
+  });
+
+  it("says 1 person in 1 boat when the last seven days record one crossing", async () => {
+    const { explainer } = await render("lastSevenDaysOnePerson");
+    expect(explainer.answer).toMatch(/, 1 person in 1 boat arrived\./);
+    expect(explainer.leadQuestions![0].answer.startsWith("1 person in 1 boat crossed the Channel in the seven days from ")).toBe(true);
+    expect(explainer.answer).not.toMatch(/\b1 (people|boats)\b/);
+  });
+
   it("calls a series ending on 31 December the whole year", async () => {
     const { explainer, card, mart } = await render("wholeYear");
     expect(Object.keys(mart.completeCalendarYears)).toContain("2026");

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { CONVICTIONS_FINDINGS } from "../src/lib/convictions-section";
 
 /**
  * House rule: no claim or juxtaposition linking nationality, migration status or
@@ -28,6 +29,17 @@ const ALLOWED: Array<{ file: string; contains: string; reason: string }> = [
   }
 ];
 
+/**
+ * The convictions by nationality section (added 18 December 2026). Tom decided on that day to
+ * set this rule aside for the section, on condition that it is academically defensible: counts
+ * are conviction occasions, every ratio is set against an age and sex benchmark with its range on
+ * two population bases, and nationalities are never ranked. tests/convictions.test.ts holds those
+ * findings to the section's copy rules instead. One part of this rule still binds them: no
+ * paragraph may set asylum beside a crime or conviction term, because the data hold no
+ * immigration status (scope label justice_context).
+ */
+const CONVICTIONS_FILES = new Set<string>(CONVICTIONS_FINDINGS.map((f) => `${f.slug}.md`));
+
 const paragraphs = (text: string) =>
   text
     .replace(/^---[\s\S]*?\n---\n/, "")
@@ -40,6 +52,7 @@ describe("no nationality-to-crime prose in findings", () => {
     for (const file of readdirSync(FINDINGS).filter((f) => f.endsWith(".md"))) {
       for (const p of paragraphs(readFileSync(join(FINDINGS, file), "utf8"))) {
         if (!CRIME.test(p) || !NATIONALITY.test(p)) continue;
+        if (CONVICTIONS_FILES.has(file) && !/\basylum\b(?! stats)/i.test(p)) continue;
         if (ALLOWED.some((a) => a.file === file && p.includes(a.contains))) continue;
         hits.push(`${file}: ${p.slice(0, 120).replace(/\s+/g, " ")}`);
       }

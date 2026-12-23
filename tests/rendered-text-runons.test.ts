@@ -40,8 +40,12 @@ const built = existsSync(DIST);
  *
  * Both halves fire on the four sentences that were actually broken, and neither fires
  * anywhere on the site as it stands.
+ *
+ * A letter that itself follows a digit is skipped too (18 December 2026): Home Office
+ * offence codes such as "20A.2", sexual assault on a female, are written that way in the
+ * Ministry of Justice's tables, and no sentence ends in a digit and a letter.
  */
-const RUN_ON = /[a-zA-Z)\]][.,][0-9£$€]|[a-z][.,][A-Z]/g;
+const RUN_ON = /(?<!\d)[a-zA-Z)\]][.,][0-9£$€]|[a-z][.,][A-Z]/g;
 
 function htmlFiles(dir: string): string[] {
   const out: string[] = [];
@@ -102,5 +106,8 @@ describe.skipIf(!built)("built pages have no sentence run-ons", () => {
         "So we built a model that does. 318 local authorities across England and Wales.</p>"
     );
     expect([...corrected.matchAll(RUN_ON)].length).toBe(0);
+
+    const offenceCode = visibleText("<p>Sexual assault on a female (code 20A.2) and rape (code 19C).</p>");
+    expect([...offenceCode.matchAll(RUN_ON)].length).toBe(0);
   });
 });

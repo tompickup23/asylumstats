@@ -4,10 +4,12 @@
  *
  * The three columns count different things and are never added together:
  * asylum support and the Afghan Resettlement Programme are stocks, people in the council
- * on the last day of the quarter (notes 11 and 22). Homes for Ukraine is cumulative
+ * on the last day of the quarter (the Afghan note on stock population and the supported
+ * asylum note on sections 98, 95 and 4, whose numbers src/lib/reg-notes.ts reads). Homes for Ukraine is cumulative
  * arrivals since the scheme opened, assigned by the sponsor's or the
  * accommodation postcode, excluding super sponsor arrivals and the Ukraine Family Scheme
- * (Homes for Ukraine notes 1, 4 and 7). The Home Office says itself that it "is not wholly
+ * (the Homes for Ukraine notes on the sponsor's postcode, the Ukraine Family Scheme and
+ * super sponsor arrivals). The Home Office says itself that it "is not wholly
  * comparable" with the other two. The "All 3 pathways" total in the source adds them and
  * is left out here, as it is everywhere on the site.
  */

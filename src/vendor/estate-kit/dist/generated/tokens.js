@@ -1,5 +1,5 @@
 // Generated from tokens/tokens.json by scripts/build-tokens.mjs. Do not hand edit: run npm run tokens.
-export const VERSION = "0.6.5";
+export const VERSION = "0.9.2";
 export const tokens = {
     "color": {
         "light": {
@@ -51,6 +51,21 @@ export const tokens = {
             "series-neutral-soft": "#7b838c",
             "tooltip-bg": "#e6edf3",
             "tooltip-fg": "#0d1117"
+        }
+    },
+    "band": {
+        "about": "The one band per screen (decided by Tom on 17 December 2026): the site header, and a league head or landing opening joined beneath it, sit on one ground, set as --ek-band-ground, --ek-band-ink, --ek-band-muted and --ek-band-hairline, the same on every site; a skin leaves them alone. Light: the estate's dark social ground (color.light.ground). Dark: the same ground lifted one step, so the band stands off a dark page at 1.25 to 1 or better on every family and editorial skin, with ink and muted text at 4.5 to 1 or better on it. The hairline is the ink at 16% over the ground, written solid. The site shows through --ek-band-rule, its bright accent in both schemes, which each site block sets from sites (an editorial skin from its accent). tests/band.test.ts holds the contrasts.",
+        "light": {
+            "ground": "#0f1317",
+            "ink": "#f4f6f7",
+            "muted": "#98a3ac",
+            "hairline": "#34373b"
+        },
+        "dark": {
+            "ground": "#262d34",
+            "ink": "#f4f6f7",
+            "muted": "#98a3ac",
+            "hairline": "#474d53"
         }
     },
     "sites": {
@@ -1017,6 +1032,62 @@ export const tokens = {
                 "to": "#888888"
             }
         ]
+    },
+    "compact": {
+        "about": "A compact block for a site with no build step and a byte budget, written by the token build as generated/compact/<site>.css (0.7.0). It holds the values of the site's token block and skin block resolved to plain values: one :root rule for light, one prefers-color-scheme rule holding only the names whose dark value differs, and the [data-ground=\"desk\"] rule where the skin has a desk. Only the names the site lists are written, and every listed name must be one its skin palette, its desk or the kit's non colour tokens set, or the build stops. There are no data-theme selectors: a compact site follows the system scheme and has no theme switch. The values are the skin palette's, so the gates that hold the skin hold this block too.",
+        "sites": {
+            "councilintel": {
+                "about": "The names Council Intel's viewer reads once its own names are moved onto the kit's (clawd apps/councilintel/web/app/app.css at origin/main 010933ece, read 20 November 2026). Its three state washes and its cohort map fills are not kit tokens and stay in the viewer's own stylesheet below the block.",
+                "names": [
+                    "bg",
+                    "bg-subtle",
+                    "bg-card",
+                    "border",
+                    "border-strong",
+                    "text",
+                    "text-muted",
+                    "text-faint",
+                    "accent",
+                    "accent-bright",
+                    "accent-wash",
+                    "positive",
+                    "warning",
+                    "critical",
+                    "ground",
+                    "ground-ink",
+                    "ground-muted",
+                    "ground-rule",
+                    "ground-positive",
+                    "ground-warning",
+                    "ground-critical",
+                    "ground-positive-ink",
+                    "ground-positive-bg",
+                    "ground-warning-ink",
+                    "ground-warning-bg",
+                    "ground-critical-ink",
+                    "ground-critical-bg",
+                    "radius",
+                    "radius-sm",
+                    "shadow",
+                    "font-display",
+                    "font-sans"
+                ],
+                "desk": [
+                    "bg",
+                    "bg-subtle",
+                    "bg-card",
+                    "text",
+                    "text-muted",
+                    "text-faint",
+                    "border",
+                    "border-strong",
+                    "positive",
+                    "warning",
+                    "critical",
+                    "accent"
+                ]
+            }
+        }
     },
     "print": {
         "about": "Print sheets: the page box, faces, type sizes in points, leading and colours of a printed surface. A sheet is not a site and has no dark theme. It is generated as generated/print/<sheet>.css (an @page rule and a block of --print-* custom properties between estate-print markers) and read in Python with print_tokens(). The values are the surface's own, quoted in $meta.sources.print, so taking the sheet changes nothing on the page.",

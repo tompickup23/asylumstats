@@ -6,6 +6,8 @@ import dashboard from "../data/live/route-dashboard.json";
 import { loadLocalRouteLatest, type LocalRouteAreaSummary } from "./route-data";
 import { projectionCode } from "./ethnic-projections";
 import { ASYLUM_DISPERSAL_GRANT, COST_PER_NIGHT, SUPPORT_RATES } from "./official-figures";
+import { regNotes } from "./reg-notes";
+import { loadCouncilGrants } from "./council-grants";
 import { PER_TAXPAYER_GBP, UK_TAXPAYERS, UK_TAXPAYERS_SOURCE, TRUE_COST_SOURCE } from "./true-cost";
 
 /**
@@ -15,6 +17,13 @@ import { PER_TAXPAYER_GBP, UK_TAXPAYERS, UK_TAXPAYERS_SOURCE, TRUE_COST_SOURCE }
  * Meal coverage is also unknown: full board receives the catered rate instead.
  */
 export const ACCOMMODATED_ALLOWANCE_BASIS = "unverified" as const;
+/**
+ * The latest register edition with Asylum Dispersal awards. Not used as actualGrant (which
+ * stays null): the award is for an earlier year under that year's instruction and rates, and
+ * the modelled grantEquivalent applies the current rate to the current count, so the two side
+ * by side would read as one grant measured twice. The award is on the place page instead.
+ */
+const LATEST_DISPERSAL_EDITION = loadCouncilGrants().councils.filter(r => r.group === "dispersal").map(r => r.edition).sort().at(-1) ?? "";
 const DAYS = 365;
 const WEEKS = 52;
 const taxAreas: Partial<Record<string, (typeof taxpayers.areas)[keyof typeof taxpayers.areas]>> = taxpayers.areas;
@@ -25,7 +34,7 @@ const countSource = dashboard.sources.find(s => s.source_id === "local_immigrati
 if (!countSource) throw new Error("Area costs require the local Home Office source record.");
 
 export const AREA_COST_SOURCES = {
-  counts: { ...countSource, table: "Reg_02", accommodationNotes: "Note 24" },
+  counts: { ...countSource, table: "Reg_02", accommodationNotes: `Supported Asylum seekers ${regNotes("accommodationTypes")}` },
   taxpayers: taxpayers.sources.hmrc_spi,
   population: population.source,
   dwellings: { url: dwellings.sourceUrl, title: dwellings.source, updated: dwellings.lastUpdated },
@@ -66,7 +75,7 @@ export const AREA_COST_NOTES = {
   basis: "Annualised priced subtotal, paid by the Home Office. This uses 365 nights and 52 weekly payments at a constant count; it is not expenditure recorded for this area.",
   contingency: "Contingency accommodation is priced at the published hotel rate as a scenario. The source category includes hotels and may include other temporary accommodation.",
   allowance: "Accommodated cash allowances are excluded pending verification of what the nightly rates include. Meal coverage is unknown. The standard and catered allowances differ.",
-  grant: "Actual grant payments are unavailable. The annual grant uses the March baseline, excludes Large Sites CA and covers England, Scotland and Wales. Monthly growth payments and local eligibility cannot be calculated from this snapshot.",
+  grant: `Actual grant payments for this year are not published by council. The Cabinet Office grants register lists each council's Asylum Dispersal award for ${LATEST_DISPERSAL_EDITION.replace("-", " to 20")}, an earlier year set under that year's instruction and rates, so it is not set beside this figure; it is in the council money section of each place page. The annual grant uses the March baseline, excludes Large Sites CA and covers England, Scotland and Wales. Monthly growth payments and local eligibility cannot be calculated from this snapshot.`,
   burden: "The UK figure divides everyone on support by the sum of HMRC's local income taxpayer counts, two of which are unpublished. It is a relative comparison, not a target for how many people an area should support.",
   interval: "The interval reverses the HMRC 95% taxpayer bounds, holding the cost subtotal fixed. It is not a confidence interval for costs and excludes uncertainty in rates, allowances and grants.",
   hypothetical: "Local equivalents show what the priced subtotal would be if divided locally. They are not bills charged to local taxpayers or households."

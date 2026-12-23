@@ -1,0 +1,97 @@
+---
+/**
+ * Immigration Enforcement visits and arrests by year, region and sector, on the hub, as
+ * Estate Kit ZeroBars reading the figure record (src/lib/illegal-working-figures.ts). Years
+ * are bars from zero, never a line, and no per cent change is given. The regional and sector
+ * notes print different UK totals for the same year: both are shown, each with its own source,
+ * and neither is adjusted to match the other. Visits per 100,000 residents is the one derived
+ * figure here and is labelled so. Nothing here describes the people arrested or mentions asylum.
+ */
+import "../../styles/illegal-working.css";
+import ZeroBar from "../../vendor/estate-kit/src/components/ZeroBar.astro";
+import IwStatTile from "./IwStatTile.astro";
+import { BASIS_LABEL, BREAKDOWN_YEAR, FIGURE_BASIS, illegalWorkingFigures } from "../../lib/illegal-working-figures";
+
+const set = illegalWorkingFigures();
+const years = set.series("visitsByYear").points;
+const span = `${years[0].label} to ${years[years.length - 1].label}`;
+const panel = (figure: string) => `Basis: ${BASIS_LABEL[FIGURE_BASIS[figure]]}`;
+---
+<div class="iw-kit">
+  <p>
+    Immigration Enforcement visits to businesses suspected of employing people without the right to work, and the arrests made on them.
+    A visit is not an arrest, and not a finding that anyone was working illegally. An arrest is not a charge or a conviction.
+  </p>
+
+  <h3 class="iw-sub">By year, {span}</h3>
+  <div class="iw-panels">
+    <section class="iw-panel" data-fact aria-label="Visits by year">
+      <p class="iw-basis">{panel("visitsByYear")}</p>
+      <ZeroBar set={set} figure="visitsByYear" orientation="horizontal" title="Illegal working visits, UK, by year" site="asylumstats" titlePlacement="html" sourcePlacement="html" id="iw-visits-year" />
+    </section>
+    <section class="iw-panel" data-fact aria-label="Arrests by year">
+      <p class="iw-basis">{panel("arrestsByYear")}</p>
+      <ZeroBar set={set} figure="arrestsByYear" orientation="horizontal" title="Illegal working arrests, UK, by year" site="asylumstats" titlePlacement="html" sourcePlacement="html" id="iw-arrests-year" />
+    </section>
+  </div>
+  <p class="tiny iw-panels-note">Calendar years as the regional note gives them. Each panel has its own scale. Provisional figures from live operational systems.</p>
+
+  <h3 class="iw-sub">By region and nation, {BREAKDOWN_YEAR}</h3>
+  <div class="iw-panels">
+    <section class="iw-panel" data-fact aria-label="Visits by region and nation">
+      <p class="iw-basis">{panel("visitsByRegionLatest")}</p>
+      <ZeroBar set={set} figure="visitsByRegionLatest" orientation="horizontal" title={`Illegal working visits by region and nation, ${BREAKDOWN_YEAR}`} site="asylumstats" titlePlacement="html" sourcePlacement="html" id="iw-visits-region" />
+    </section>
+    <section class="iw-panel" data-fact aria-label="Visits per 100,000 residents">
+      <p class="iw-basis">{panel("visitsPer100kByRegionLatest")}</p>
+      <ZeroBar set={set} figure="visitsPer100kByRegionLatest" orientation="horizontal" title={`Visits per 100,000 residents, ${BREAKDOWN_YEAR}`} site="asylumstats" titlePlacement="html" sourcePlacement="html" id="iw-visits-per-head" />
+      <p class="tiny">{set.series("visitsPer100kByRegionLatest").note}</p>
+    </section>
+  </div>
+  <p class="tiny iw-panels-note">
+    Visits are set against residents here, not business sites as on the council map, because the Home Office publishes visits by region
+    and nation only, and the same Home Office data set gives residents for exactly those areas. It is a scale for comparing areas of
+    different sizes, not a rate of illegal working.
+  </p>
+
+  <h3 class="iw-sub">By sector, {BREAKDOWN_YEAR}</h3>
+  <div class="iw-panel iw-panel-wide" data-fact>
+    <p class="iw-basis">{panel("visitsBySectorLatest")}</p>
+    <ZeroBar set={set} figure="visitsBySectorLatest" orientation="horizontal" title={`Illegal working visits by sector, ${BREAKDOWN_YEAR}`} site="asylumstats" titlePlacement="html" sourcePlacement="html" id="iw-visits-sector" />
+  </div>
+  <p class="tiny iw-panels-note">The sector groups are the Home Office's own, as its sector note prints them.</p>
+
+  <h3 class="iw-sub">Two totals for {BREAKDOWN_YEAR}</h3>
+  <p>The regional note and the sector note give different UK totals for visits in the same year. Each chart above uses its own note's figures; neither total is adjusted to match the other.</p>
+  <div class="iw-panels">
+    <IwStatTile figure="visitsRegionTotalLatest" perspectiveWaived="One of two published totals for the year, shown beside the other and not adjusted to match it" />
+    <IwStatTile figure="visitsSectorTotalLatest" perspectiveWaived="One of two published totals for the year, shown beside the other and not adjusted to match it" />
+  </div>
+</div>
+
+<style>
+  .iw-sub {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .iw-panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1.25rem;
+    margin: 0.75rem 0 0.5rem;
+  }
+  .iw-panel {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    min-width: 0;
+  }
+  .iw-panel-wide {
+    max-width: 40rem;
+  }
+  .iw-panels-note {
+    color: var(--text-muted);
+  }
+</style>

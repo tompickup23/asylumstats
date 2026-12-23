@@ -22,12 +22,17 @@ const areas = loadLocalRouteLatest().areas;
 const byCode = new Map(areas.map((a) => [a.areaCode, a]));
 const table = (slug: string) => tables.find((t) => t.slug === slug)!;
 const DASH = /[–—]|\s-\s|&mdash;|&ndash;/;
+const MONEY_SLUGS = [
+  "asylum-dispersal-grant-by-council", "council-asylum-spending-and-grants", "refugee-scheme-grants-by-council",
+  "unaccompanied-asylum-seeking-children-grants-by-council"
+];
 
 describe("league tables registry", () => {
-  it("has the six tables, with unique slugs", () => {
+  it("has the ten tables, with unique slugs", () => {
     expect(tables.map((t) => t.slug).sort()).toEqual([
-      "asylum-hotels-by-council", "asylum-seekers-by-council", "asylum-support-share-by-council",
-      "asylum-ukraine-afghan-by-council", "councils-with-no-asylum-seekers", "illegal-working-penalties-by-council"
+      "asylum-dispersal-grant-by-council", "asylum-hotels-by-council", "asylum-seekers-by-council", "asylum-support-share-by-council",
+      "asylum-ukraine-afghan-by-council", "council-asylum-spending-and-grants", "councils-with-no-asylum-seekers",
+      "illegal-working-penalties-by-council", "refugee-scheme-grants-by-council", "unaccompanied-asylum-seeking-children-grants-by-council"
     ]);
   });
 
@@ -49,10 +54,18 @@ describe("league tables registry", () => {
         expect(text).not.toMatch(/undefined|NaN|null%|\[object/);
       });
 
-      it("puts every council in the table once, each linked to a place page that exists for it", () => {
+      it("puts every council in the table once, each linked to a place page that exists for it, or marked as a county council", () => {
         const codes = t.rows.map((r) => r.areaCode);
         expect(new Set(codes).size).toBe(codes.length);
         for (const row of t.rows) {
+          if (row.rowKind === "county") {
+            // No county pages: the row is unlinked, English, and its region is one of its districts'.
+            expect(row.href).toBeNull();
+            expect(row.areaCode).toMatch(/^E10/);
+            expect(row.countryName).toBe("England");
+            expect(areas.some((a) => a.regionName === row.regionName)).toBe(true);
+            continue;
+          }
           const area = byCode.get(row.areaCode);
           expect(area, row.areaCode).toBeDefined();
           expect(row.href).toBe(buildPlacePath(area!));
@@ -62,18 +75,25 @@ describe("league tables registry", () => {
       });
 
       it("dates and sources the table", () => {
-        expect(t.source.publisher).toBe("Home Office");
         expect(t.source.url).toMatch(/^https:\/\//);
-        if (t.slug === "illegal-working-penalties-by-council") {
+        if (MONEY_SLUGS.includes(t.slug)) {
+          // Read from their own publications: each names its line and Dataset, never Reg_02.
+          expect(t.source.line).toBeTruthy();
+          expect(t.source.datasetNode).toBeTruthy();
+          expect(t.source.asAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        } else if (t.slug === "illegal-working-penalties-by-council") {
+          expect(t.source.publisher).toBe("Home Office");
           // The named employer lists, not Reg_02: dated by the latest list's period.
           expect(t.source.line).toMatch(/Illegal working civil penalties for UK employers/);
           expect(t.source.asAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
         } else {
+          expect(t.source.publisher).toBe("Home Office");
           expect(t.source.table).toMatch(/^Reg_02/);
           expect(t.source.asAt).toBe(loadLocalRouteLatest().snapshotDate);
         }
         expect(t.answer).toMatch(/\d/);
-        expect(t.csvPath).toBe(tableCsvPath(t.slug));
+        // The council money tables offer no download; every other table has its file.
+        expect(t.csvPath).toBe(MONEY_SLUGS.includes(t.slug) ? null : tableCsvPath(t.slug));
       });
 
       it("is in its default order, nulls last", () => {
@@ -353,12 +373,23 @@ describe.skipIf(!existsSync(join(DIST, "tables", "index.html")))("league tables 
   it("builds every table page and CSV, and every council link on them resolves", () => {
     for (const t of tables) {
       const html = readFileSync(join(DIST, "tables", t.slug, "index.html"), "utf8");
-      expect(existsSync(join(DIST, "data", "tables", `${t.slug}.csv`))).toBe(true);
+      expect(existsSync(join(DIST, "data", "tables", `${t.slug}.csv`))).toBe(t.csvPath !== null);
       for (const row of t.rows) {
+        if (!row.href) continue;
         expect(html).toContain(`href="${row.href}"`);
         expect(existsSync(join(DIST, row.href, "index.html")), row.href).toBe(true);
       }
       // Drawn in the default order without any script.
+      if (html.includes('<section class="ek-lt"')) {
+        // The Estate Kit league (illegal working, since 0.9.0; class ek-lt since 0.9.1): the same rows, and the same
+        // rank at every position. Inside a shared rank the kit orders councils A to Z by its
+        // own name rule, which can differ from the site's.
+        const ids = [...html.matchAll(/<tr id="[^"]+" data-id="([^"]+)" data-place=/g)].map((m) => m[1]);
+        expect([...ids].sort()).toEqual(t.rows.map((r) => r.areaCode).sort());
+        const rankOf = new Map(t.rows.map((r) => [r.areaCode, r.cells.rank]));
+        expect(ids.map((id) => rankOf.get(id))).toEqual(t.rows.map((r) => r.cells.rank));
+        continue;
+      }
       const order = [...html.matchAll(/<tr data-region="[^"]*" data-code="([^"]+)"/g)].map((m) => m[1]);
       expect(order).toEqual(t.rows.map((r) => r.areaCode));
     }

@@ -17,6 +17,26 @@ function filled(v) {
 function isoDate(v) {
     return /^\d{4}-\d{2}-\d{2}/.test(v) && !Number.isNaN(Date.parse(v.slice(0, 10)));
 }
+/**
+ * Problems with one source, as plain sentences: the rules every figure record's source
+ * meets, for a chart that carries sources of its own (DatedTimeline's dated events).
+ */
+export function sourceProblems(key, s) {
+    const errs = [];
+    if (!s)
+        return [`${key}: source is required`];
+    for (const field of ["publisher", "title", "edition"]) {
+        if (!filled(s[field]))
+            errs.push(`${key}: source.${field} is required`);
+    }
+    if (!filled(s.table) && !filled(s.page))
+        errs.push(`${key}: source.table or source.page is required`);
+    for (const field of ["table", "page", "url", "accessed"]) {
+        if (s[field] !== undefined && !filled(s[field]))
+            errs.push(`${key}: source.${field} is blank; leave it out or fill it`);
+    }
+    return errs;
+}
 /** Problems with one record, as plain sentences. Empty when the record is sound. */
 export function validateFigure(key, f) {
     const errs = [];
@@ -29,21 +49,7 @@ export function validateFigure(key, f) {
         errs.push(`${key}: label is required (what the figure is a count of)`);
     if (!r.unit || !UNITS.includes(r.unit))
         errs.push(`${key}: unit must be one of ${UNITS.join(", ")}`);
-    const s = r.source;
-    if (!s)
-        errs.push(`${key}: source is required`);
-    else {
-        for (const field of ["publisher", "title", "edition"]) {
-            if (!filled(s[field]))
-                errs.push(`${key}: source.${field} is required`);
-        }
-        if (!filled(s.table) && !filled(s.page))
-            errs.push(`${key}: source.table or source.page is required`);
-        for (const field of ["table", "page", "url", "accessed"]) {
-            if (s[field] !== undefined && !filled(s[field]))
-                errs.push(`${key}: source.${field} is blank; leave it out or fill it`);
-        }
-    }
+    errs.push(...sourceProblems(key, r.source));
     if (r.kind === "value" && r.value !== null && (typeof r.value !== "number" || !Number.isFinite(r.value))) {
         errs.push(`${key}: value must be a finite number or null`);
     }

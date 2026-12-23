@@ -13,8 +13,8 @@
 import { contrast } from "../qa/colour.js";
 import { MIN_MARK_CONTRAST, resolve } from "../qa/gates.js";
 import { partyColour, partyKey, partyName } from "../../generated/tokens.js";
-import { esc, gatePalettes, n2 } from "./canvas.js";
-import { frame } from "./frame.js";
+import { esc, gatePalettes, n2, textWidth, wrapLabel, labelLines } from "./canvas.js";
+import { frame, paired } from "./frame.js";
 import { tableTwin } from "./table.js";
 import { currentFigures } from "../figures/figures.js";
 // The UK Elections left to right order (CommonsHorseshoe.astro). The TUV name is the
@@ -26,7 +26,7 @@ const LEFT_TO_RIGHT = [
     "Traditional Unionist Voice \u002d TUV", "DUP", "Reform UK", "Restore Britain"
 ];
 const SERIES = ["series-1", "series-2", "series-3", "series-4"];
-export function hemicycle(o) {
+function drawHemicycle(o) {
     const set = currentFigures(o.set);
     const figs = o.parties.map((k) => set.value(k));
     const total = set.value(o.total);
@@ -70,9 +70,17 @@ export function hemicycle(o) {
     // The chamber is half as tall as it is wide, plus the majority line under it. On a wide
     // card the key sits beside it; on a portrait card the key goes below and the chamber is
     // centred over it.
-    const keyN = figs.filter((f) => f.value > 0).length + (empty > 0 ? 1 : 0);
     const below = tpl.card && !tpl.keyBeside;
-    const under = font.axis + 30 + (below ? 14 + keyN * font.label * 1.55 : 0);
+    // A key name longer than its row wraps under itself, clear of the count at the row's end
+    // (a residents' association's full name runs past a phone width), and the row grows a line.
+    const rowH = font.label * 1.55;
+    const lineH = font.label * 1.25;
+    const sw = font.label * 0.75;
+    const emptyName = o.emptyLabel ?? "Vacant";
+    const keyLines = (kw, name, count) => wrapLabel(name, Math.max(font.label * 4, kw - sw - 10 - textWidth(count, font.label, "sans", 600) - 12), font.label, "sans", 400, labelLines(tpl));
+    const keyHeight = (kw) => idx.reduce((h, i) => h + rowH + (keyLines(kw, names[i], set.show(o.parties[i])).length - 1) * lineH, 0)
+        + (empty > 0 ? rowH + (keyLines(kw, emptyName, String(empty)).length - 1) * lineH : 0);
+    const under = font.axis + 30 + (below ? 14 + keyHeight(fr.plot.w) : 0);
     const side = tpl.card ? Math.min(fr.plot.w * (below ? 1 : 0.56), (fr.plot.h - under) * 2) : fr.plot.w;
     const x0 = below ? fr.plot.x + (fr.plot.w - side) / 2 : fr.plot.x;
     const outer = side / 2 - 8;
@@ -99,7 +107,7 @@ export function hemicycle(o) {
     let cursor = 0;
     canvas.add(`<g class="ek-hemicycle" data-ek-seats="${N}" data-ek-held="${held}">`);
     for (const i of idx) {
-        canvas.add(`<g class="ek-party"><title>${esc(`${names[i]}: ${set.show(o.parties[i])} seats`)}</title>`);
+        canvas.add(`<g class="ek-party"><title>${esc(`${names[i]}: ${set.show(o.parties[i])} ${figs[i].value === 1 ? "seat" : "seats"}`)}</title>`);
         for (let s = 0; s < figs[i].value; s++) {
             const { x, y } = xy(positions[cursor++]);
             const ring = ringed[i] ? ` ${canvas.paint({ stroke: "text" })} stroke-width="${n2(Math.max(0.75, dotR * 0.18))}"` : "";
@@ -126,25 +134,28 @@ export function hemicycle(o) {
     let bottom = cy + 8 + font.axis + 6;
     // Key: largest first, then the empty seats.
     const keyRows = [...idx].sort((a, b) => figs[b].value - figs[a].value);
-    const rowH = font.label * 1.55;
     const beside = tpl.card && tpl.keyBeside;
     const kx = beside ? fr.plot.x + side + 40 : fr.plot.x;
     const kw = beside ? fr.plot.w - side - 40 : fr.plot.w;
     let ky = beside ? fr.plot.y : bottom + 14;
-    const sw = font.label * 0.75;
+    const nameAt = (name, count, fill, group) => {
+        const lines = keyLines(kw, name, count);
+        lines.forEach((l, n) => canvas.text(kx + sw + 10, ky + rowH / 2 + n * lineH, l, { size: font.label, fill, bg, baseline: "middle", ...(lines.length > 1 ? { group } : {}) }));
+        return (lines.length - 1) * lineH;
+    };
     for (const i of keyRows) {
         const ring = ringed[i] ? ` ${canvas.paint({ stroke: "text" })} stroke-width="1"` : "";
         canvas.add(`<circle cx="${n2(kx + sw / 2)}" cy="${n2(ky + rowH / 2)}" r="${n2(sw / 2)}" ${canvas.paint({ fill: colourOf[i] })}${ring}/>`);
         canvas.obstacle(`the key dot for ${names[i]}`, { x: kx, y: ky + rowH / 2 - sw / 2, w: sw, h: sw });
-        canvas.text(kx + sw + 10, ky + rowH / 2, names[i], { size: font.label, fill: "text", bg, baseline: "middle" });
+        const more = nameAt(names[i], set.show(o.parties[i]), "text", `key${i}`);
         canvas.text(kx + kw, ky + rowH / 2, set.show(o.parties[i]), { size: font.label, weight: 600, fill: "text", bg, baseline: "middle", anchor: "end", tabular: true });
-        ky += rowH;
+        ky += rowH + more;
     }
     if (empty > 0) {
         canvas.add(`<circle cx="${n2(kx + sw / 2)}" cy="${n2(ky + rowH / 2)}" r="${n2(sw / 2 - 1)}" fill="none" ${canvas.paint({ stroke: "text-muted" })} stroke-width="1.5"/>`);
-        canvas.text(kx + sw + 10, ky + rowH / 2, o.emptyLabel ?? "Vacant", { size: font.label, fill: "text-muted", bg, baseline: "middle" });
+        const more = nameAt(emptyName, String(empty), "text-muted", "keyEmpty");
         canvas.text(kx + kw, ky + rowH / 2, String(empty), { size: font.label, weight: 600, fill: "text-muted", bg, baseline: "middle", anchor: "end", tabular: true });
-        ky += rowH;
+        ky += rowH + more;
     }
     bottom = Math.max(bottom, ky);
     fr.close(bottom);
@@ -159,3 +170,5 @@ export function hemicycle(o) {
     });
     return { ...fr.sourceOutput, svg, table, alt, caption, title: fr.title, width: canvas.W, height: canvas.H };
 }
+/** Hemicycle, drawn as the inline pair unless a card, a thumb or one drawing is asked for. */
+export const hemicycle = paired("Hemicycle", drawHemicycle);

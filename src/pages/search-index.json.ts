@@ -3,7 +3,9 @@ import { getPublicSearchEntries } from "../lib/site-search";
 import { getCollection } from "astro:content";
 import { explainerPath, getExplainers } from "../lib/explainers";
 import { getLeagueTables, tablePath } from "../lib/league-tables";
+import { iwScopePages } from "../lib/league-tables/kit-illegal-working";
 import { getLeagueTableViews } from "../lib/league-tables/views";
+import { PENALTY_TABLE_SLUG } from "../lib/illegal-working-data";
 
 export const prerender = true;
 
@@ -45,14 +47,17 @@ export const GET: APIRoute = async () => {
     searchText: `${t.title} ${t.seoTitle} ${t.summary} league table ranking councils`.toLowerCase()
   }));
 
-  // Area views of the tables, below the UK tables: "asylum seekers in Lancashire" finds the view.
-  const viewEntries = getLeagueTableViews().map((v) => ({
+  // Area views of the two asylum tables: "asylum seekers in Lancashire" finds the view. They
+  // rank below the place and region pages, like the region league pages below, so a search for
+  // Derby lands on Derby and not on the Derbyshire view. The penalty table's views are left
+  // out: its 12 region and nation league pages are that table's only scope pages in the index.
+  const viewEntries = getLeagueTableViews().filter((v) => v.view.parentSlug !== PENALTY_TABLE_SLUG).map((v) => ({
     href: tablePath(v.slug),
     title: v.title,
     kind: "page" as const,
     kicker: "League table",
     description: v.answer,
-    priority: 90,
+    priority: 60,
     searchText: `${v.title} ${v.seoTitle} ${v.view.area.name} league table councils`.toLowerCase()
   }));
   const chartsEntry = {
@@ -65,7 +70,20 @@ export const GET: APIRoute = async () => {
     searchText: "charts download images share league table cards"
   };
 
-  return new Response(JSON.stringify([...entries, ...explainerEntries, ...tableEntries, ...viewEntries, chartsEntry, ...findingEntries]), {
+  // The illegal working table's 12 region and nation pages. Their words name the region, not
+  // its councils, and they rank below the place and region pages, so a search for a place
+  // lands on its place page. The 361 "either side" pages are left out for the same reason.
+  const regionLeagueEntries = iwScopePages("group").map((p) => ({
+    href: p.path,
+    title: p.title,
+    kind: "page" as const,
+    kicker: "League table",
+    description: p.description,
+    priority: 60,
+    searchText: `${p.title} ${p.name} illegal working penalties league table ranking councils region`.toLowerCase()
+  }));
+
+  return new Response(JSON.stringify([...entries, ...explainerEntries, ...tableEntries, ...viewEntries, ...regionLeagueEntries, chartsEntry, ...findingEntries]), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "public, max-age=3600"

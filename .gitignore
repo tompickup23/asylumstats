@@ -13,6 +13,12 @@ data/raw/ho_spend/*.csv
 data/raw/ho_spend/*.ods
 data/raw/ho_spend/*.xlsx
 data/raw/ho_spend/*.xls
+# Cabinet Office grants registers, 26 to 33 MB each: npm run fetch:grantsregister. _manifest.json is tracked.
+data/raw/grants_register/*.ods
+data/raw/grants_register/*.part
+# Council returns (Revenue Outturn, RG, RA, DfE children looked after): npm run fetch:councilreturns. _manifest.json is tracked.
+data/raw/council_returns/*
+!data/raw/council_returns/_manifest.json
 data/raw/uk_routes/*.xlsx
 data/raw/uk_routes/*.ods
 data/raw/moj_tribunals/*.ods
@@ -97,6 +103,10 @@ data/raw/border_security/
 # Local Playwright captures for PR descriptions; attach them to the PR, not the repo.
 output/
 src/data/live/regional-support-history.json
+src/data/live/regional-la-notes.json
+src/data/live/council-grants.json
+src/data/live/council-returns.json
+src/data/live/ho-grant-lines.json
 
 # The vendored Estate Kit is tracked whole: verify-vendor.mjs hashes every file listed in
 # src/vendor/estate-kit/VERSION, and CI has no other copy. The bare "dist" and "output/" rules
@@ -110,3 +120,6 @@ data/raw/ons_business/*.xlsx
 
 # Release-day news drafts (scripts/news/draft-release-news.mjs). Never committed or built.
 data/drafts/
+
+# Full set of league share images for social posts (npm run league:images:social)
+social/

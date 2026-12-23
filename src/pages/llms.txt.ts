@@ -13,6 +13,7 @@ import type { APIRoute } from "astro";
 import { SITE_NAME, SITE_URL, buildAbsoluteUrl } from "../lib/site";
 import { explainerPath, getExplainers } from "../lib/explainers";
 import { getLeagueTables, tableCsvPath, tablePath } from "../lib/league-tables";
+import { iwScopePages } from "../lib/league-tables/kit-illegal-working";
 import { getLeagueTableViews } from "../lib/league-tables/views";
 
 export const prerender = true;
@@ -40,6 +41,8 @@ function buildLlmsTxt(): string {
     link("Cost by area", "/cost/", "each area's asylum support priced at published Home Office rates."),
     link("What the Home Office publishes", "/what-the-home-office-publishes/", "Home Office spending over £25,000 on asylum, set against the audited total."),
     link("Illegal working penalties", "/illegal-working/", "illegal working penalties the Home Office named, by council, beside penalties issued and collected, each with its source."),
+    link("Convictions by nationality", "/convictions-by-nationality/", "conviction occasions on the Police National Computer by recorded nationality, 2020 to 2025, from the Ministry of Justice release of 18 December 2026: shares with ranges, an age and sex benchmark and the faults in the release. Occasions, not people; the data hold no immigration status."),
+    link("Convictions by recorded nationality: the full table", "/tables/convictions-by-nationality/", "every recorded nationality, listed alphabetically, with its ratio to the age and sex benchmark on the usable population measures."),
     "",
     "## Questions answered",
     "",
@@ -47,13 +50,21 @@ function buildLlmsTxt(): string {
     "",
     "## League tables",
     "",
-    link("League tables", "/tables/", "every UK council in the Home Office local authority table, one list per measure."),
+    link("League tables", "/tables/", "every UK council in the Home Office local authority table, one list per measure, and four council money tables from the grants register, council returns and Home Office payment files."),
     ...tables.map((t) => link(t.title, tablePath(t.slug), t.seoDescription)),
     link("Charts", "/charts/", "every league table chart as a 1080 by 1350 image, grouped by table, each with its source."),
     "",
     "### By region, nation and county",
     "",
     ...getLeagueTableViews().map((v) => link(v.title, tablePath(v.slug), v.summary)),
+    "",
+    "## Illegal working penalties by region and nation",
+    "",
+    ...iwScopePages("group").map((p) => link(p.title, p.path, p.description)),
+    "",
+    "## Illegal working penalties: each council and the councils either side of it",
+    "",
+    ...iwScopePages("near").map((p) => link(p.title, p.path, p.description)),
     "",
     "## Method and sources",
     "",
@@ -67,7 +78,7 @@ function buildLlmsTxt(): string {
     "",
     link("figures.json", "/figures.json", "figures printed on the site, each with its page, value, basis and source."),
     link("local-authority-asylum-support.csv", "/data/local-authority-asylum-support.csv", "people on asylum support in each local authority by accommodation type, from the Home Office release, with rates per 10,000 people."),
-    ...tables.map((t) => link(`${t.slug}.csv`, tableCsvPath(t.slug), `the ${t.title.toLowerCase()} table as a file, in its default order.`)),
+    ...tables.filter((t) => t.csvPath).map((t) => link(`${t.slug}.csv`, tableCsvPath(t.slug), `the ${t.title.toLowerCase()} table as a file, in its default order.`)),
     link("area-cost.csv", "/data/area-cost.csv", "the cost model behind /cost/, one row per area."),
     link("area-cost-metadata.json", "/data/area-cost-metadata.json", "sources, notes and UK totals for area-cost.csv."),
     link("ho-asylum-entities.json", "/data/ho-asylum-entities.json", "organisations paid against an asylum classification in Home Office spending over £25,000."),

@@ -1,0 +1,4377 @@
+{
+ "generatedAt": "2026-12-23T13:36:00.544Z",
+ "dataset": "ho-grant-lines",
+ "basis": "published_transaction",
+ "licence": "Open Government Licence v3.0 (Crown copyright)",
+ "description": "Home Office grant payment lines to councils and regional bodies, from its spending over £25,000 files from August 2026, by the scheme reference in each transaction number.",
+ "coverage": {
+  "firstMonth": "2026-08",
+  "lastMonth": "2026-09",
+  "monthsWithLines": [
+   "2026-08",
+   "2026-09"
+  ],
+  "filesFrom": "2026-08",
+  "filesTo": "2026-09",
+  "monthsWithoutLines": [],
+  "threshold": "Payments under £25,000 are not published in these files.",
+  "history": "Grant lines ran in these files from April 2010 to November 2018 with only a directorate name and no scheme reference, and are not built here. No grant line to a council appears from December 2018 to July 2026. They return in the August 2026 file with a scheme reference in the transaction number."
+ },
+ "cautions": [
+  "Each figure is a payment line as the Home Office published it in its spending over £25,000 files. Payments under £25,000 are not published, so a council with no line may still have been paid.",
+  "A missing line is not a missing payment: a month may not be published yet, and a council may be paid on another cycle.",
+  "The files do not give the period a payment covers. The financial year tag in the transaction number says which year's claim it belongs to, not when the support was given.",
+  "Scheme names come from matching the reference in the transaction number to the number printed on a Home Office funding instruction. Where no instruction prints the number, the scheme is marked inferred.",
+  "These are published transactions. They are never added to amounts awarded in the grants register, to what councils reported in their returns, or to audited accounts.",
+  "Regional partnership grants are paid to regional bodies, some of them hosted by a council. They are never placed on the host council.",
+  "The children's and leaving care references are printed as ranges covering the UK. Which number in a range is which nation is not printed, so no split by nation is published."
+ ],
+ "notPublishedCaution": "Not published is not unpaid: payments under £25,000 do not appear in these files, so no line here does not mean no payment.",
+ "groups": [
+  "unaccompanied_children",
+  "leaving_care",
+  "afghan_schemes",
+  "resettlement",
+  "dispersal",
+  "regional_partnership"
+ ],
+ "sources": {
+  "ho-spend-2026-08": {
+   "publisher": "Home Office",
+   "title": "Home Office: August 2026",
+   "publication": "home-office-spending-over-25000-2026",
+   "url": "https://assets.publishing.service.gov.uk/media/6b16d9d1b9dd7b976712406b/Home_Office_Spending_Over_25000_August_2026.csv"
+  },
+  "ho-spend-2026-09": {
+   "publisher": "Home Office",
+   "title": "Home Office: September 2026",
+   "publication": "home-office-spending-over-25000-2026",
+   "url": "https://assets.publishing.service.gov.uk/media/6b16d9e1b9dd7b976712406c/Home_Office_Spending_Over_25000_September_2026.csv"
+  }
+ },
+ "instructions": {
+  "474-2026-27": {
+   "reference": "474",
+   "financialYear": "2026-27",
+   "title": "UASC funding instructions to local authorities 2026 to 2027",
+   "issued": "01/04/2026",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/unaccompanied-asylum-seeking-children-uasc-grant-instructions",
+   "url": "https://assets.publishing.service.gov.uk/media/6a85c1fd8d785493a9c89810/UASC_Funding_Instructions_to_Local_Authorities_2026_to_2027_V1.0__2_.pdf",
+   "urlKind": "govuk",
+   "printedWhere": "cover page, line under the heading",
+   "printedNumber": "474-477",
+   "rateParagraph": "3.1",
+   "incentiveParagraph": "4.2"
+  },
+  "474-2025-26": {
+   "reference": "474",
+   "financialYear": "2025-26",
+   "title": "UASC funding instructions to local authorities 2025 to 2026",
+   "issued": "01/04/2025",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/unaccompanied-asylum-seeking-children-uasc-grant-instructions",
+   "url": "https://web.archive.org/web/20260110034529id_/https://assets.publishing.service.gov.uk/media/69258a0f33d088f6d5da2c95/UASC+Funding+Instructions+to+Local+Authorities+2025+to+2026+V1.0.pdf",
+   "urlKind": "internet_archive_of_govuk",
+   "printedWhere": "cover page, line under the heading",
+   "printedNumber": "474-477",
+   "rateParagraph": "3.1",
+   "incentiveParagraph": "4.2"
+  },
+  "475-2026-27": {
+   "reference": "475",
+   "financialYear": "2026-27",
+   "title": "UASC funding instructions to local authorities 2026 to 2027",
+   "issued": "01/04/2026",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/unaccompanied-asylum-seeking-children-uasc-grant-instructions",
+   "url": "https://assets.publishing.service.gov.uk/media/6a85c1fd8d785493a9c89810/UASC_Funding_Instructions_to_Local_Authorities_2026_to_2027_V1.0__2_.pdf",
+   "urlKind": "govuk",
+   "printedWhere": "cover page, line under the heading",
+   "printedNumber": "474-477",
+   "rateParagraph": "3.1",
+   "incentiveParagraph": "4.2"
+  },
+  "475-2025-26": {
+   "reference": "475",
+   "financialYear": "2025-26",
+   "title": "UASC funding instructions to local authorities 2025 to 2026",
+   "issued": "01/04/2025",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/unaccompanied-asylum-seeking-children-uasc-grant-instructions",
+   "url": "https://web.archive.org/web/20260110034529id_/https://assets.publishing.service.gov.uk/media/69258a0f33d088f6d5da2c95/UASC+Funding+Instructions+to+Local+Authorities+2025+to+2026+V1.0.pdf",
+   "urlKind": "internet_archive_of_govuk",
+   "printedWhere": "cover page, line under the heading",
+   "printedNumber": "474-477",
+   "rateParagraph": "3.1",
+   "incentiveParagraph": "4.2"
+  },
+  "476-2026-27": {
+   "reference": "476",
+   "financialYear": "2026-27",
+   "title": "UASC funding instructions to local authorities 2026 to 2027",
+   "issued": "01/04/2026",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/unaccompanied-asylum-seeking-children-uasc-grant-instructions",
+   "url": "https://assets.publishing.service.gov.uk/media/6a85c1fd8d785493a9c89810/UASC_Funding_Instructions_to_Local_Authorities_2026_to_2027_V1.0__2_.pdf",
+   "urlKind": "govuk",
+   "printedWhere": "cover page, line under the heading",
+   "printedNumber": "474-477",
+   "rateParagraph": "3.1",
+   "incentiveParagraph": "4.2"
+  },
+  "476-2025-26": {
+   "reference": "476",
+   "financialYear": "2025-26",
+   "title": "UASC funding instructions to local authorities 2025 to 2026",
+   "issued": "01/04/2025",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/unaccompanied-asylum-seeking-children-uasc-grant-instructions",
+   "url": "https://web.archive.org/web/20260110034529id_/https://assets.publishing.service.gov.uk/media/69258a0f33d088f6d5da2c95/UASC+Funding+Instructions+to+Local+Authorities+2025+to+2026+V1.0.pdf",
+   "urlKind": "internet_archive_of_govuk",
+   "printedWhere": "cover page, line under the heading",
+   "printedNumber": "474-477",
+   "rateParagraph": "3.1",
+   "incentiveParagraph": "4.2"
+  },
+  "477-2026-27": {
+   "reference": "477",
+   "financialYear": "2026-27",
+   "title": "UASC funding instructions to local authorities 2026 to 2027",
+   "issued": "01/04/2026",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/unaccompanied-asylum-seeking-children-uasc-grant-instructions",
+   "url": "https://assets.publishing.service.gov.uk/media/6a85c1fd8d785493a9c89810/UASC_Funding_Instructions_to_Local_Authorities_2026_to_2027_V1.0__2_.pdf",
+   "urlKind": "govuk",
+   "printedWhere": "cover page, line under the heading",
+   "printedNumber": "474-477",
+   "rateParagraph": "3.1",
+   "incentiveParagraph": "4.2"
+  },
+  "477-2025-26": {
+   "reference": "477",
+   "financialYear": "2025-26",
+   "title": "UASC funding instructions to local authorities 2025 to 2026",
+   "issued": "01/04/2025",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/unaccompanied-asylum-seeking-children-uasc-grant-instructions",
+   "url": "https://web.archive.org/web/20260110034529id_/https://assets.publishing.service.gov.uk/media/69258a0f33d088f6d5da2c95/UASC+Funding+Instructions+to+Local+Authorities+2025+to+2026+V1.0.pdf",
+   "urlKind": "internet_archive_of_govuk",
+   "printedWhere": "cover page, line under the heading",
+   "printedNumber": "474-477",
+   "rateParagraph": "3.1",
+   "incentiveParagraph": "4.2"
+  },
+  "478-2026-27": {
+   "reference": "478",
+   "financialYear": "2026-27",
+   "title": "Leaving care funding instructions to local authorities 2026 to 2027",
+   "issued": "01/04/2026",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/unaccompanied-asylum-seeking-children-uasc-grant-instructions",
+   "url": "https://assets.publishing.service.gov.uk/media/6a8590368d785493a9c897e4/Leaving_Care_Funding_Instructions_to_Local_Authorities_2026_to_2027_V1.0__1___1_.pdf",
+   "urlKind": "govuk",
+   "printedWhere": "cover page, end of the heading",
+   "printedNumber": "478-481",
+   "rateParagraph": "2.1",
+   "incentiveParagraph": null
+  },
+  "478-2025-26": {
+   "reference": "478",
+   "financialYear": "2025-26",
+   "title": "Leaving care funding instructions to local authorities 2025 to 2026",
+   "issued": "01/04/2025",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/unaccompanied-asylum-seeking-children-uasc-grant-instructions",
+   "url": "https://web.archive.org/web/20260110034356id_/https://assets.publishing.service.gov.uk/media/69258a2022424e25e6bc3106/Leaving+Care+Funding+Instructions+to+Local+Authorities+2025+to+2026+V1.0.pdf",
+   "urlKind": "internet_archive_of_govuk",
+   "printedWhere": "cover page, end of the heading",
+   "printedNumber": "478-481",
+   "rateParagraph": "2.1",
+   "incentiveParagraph": null
+  },
+  "479-2026-27": {
+   "reference": "479",
+   "financialYear": "2026-27",
+   "title": "Leaving care funding instructions to local authorities 2026 to 2027",
+   "issued": "01/04/2026",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/unaccompanied-asylum-seeking-children-uasc-grant-instructions",
+   "url": "https://assets.publishing.service.gov.uk/media/6a8590368d785493a9c897e4/Leaving_Care_Funding_Instructions_to_Local_Authorities_2026_to_2027_V1.0__1___1_.pdf",
+   "urlKind": "govuk",
+   "printedWhere": "cover page, end of the heading",
+   "printedNumber": "478-481",
+   "rateParagraph": "2.1",
+   "incentiveParagraph": null
+  },
+  "479-2025-26": {
+   "reference": "479",
+   "financialYear": "2025-26",
+   "title": "Leaving care funding instructions to local authorities 2025 to 2026",
+   "issued": "01/04/2025",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/unaccompanied-asylum-seeking-children-uasc-grant-instructions",
+   "url": "https://web.archive.org/web/20260110034356id_/https://assets.publishing.service.gov.uk/media/69258a2022424e25e6bc3106/Leaving+Care+Funding+Instructions+to+Local+Authorities+2025+to+2026+V1.0.pdf",
+   "urlKind": "internet_archive_of_govuk",
+   "printedWhere": "cover page, end of the heading",
+   "printedNumber": "478-481",
+   "rateParagraph": "2.1",
+   "incentiveParagraph": null
+  },
+  "480-2026-27": {
+   "reference": "480",
+   "financialYear": "2026-27",
+   "title": "Leaving care funding instructions to local authorities 2026 to 2027",
+   "issued": "01/04/2026",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/unaccompanied-asylum-seeking-children-uasc-grant-instructions",
+   "url": "https://assets.publishing.service.gov.uk/media/6a8590368d785493a9c897e4/Leaving_Care_Funding_Instructions_to_Local_Authorities_2026_to_2027_V1.0__1___1_.pdf",
+   "urlKind": "govuk",
+   "printedWhere": "cover page, end of the heading",
+   "printedNumber": "478-481",
+   "rateParagraph": "2.1",
+   "incentiveParagraph": null
+  },
+  "480-2025-26": {
+   "reference": "480",
+   "financialYear": "2025-26",
+   "title": "Leaving care funding instructions to local authorities 2025 to 2026",
+   "issued": "01/04/2025",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/unaccompanied-asylum-seeking-children-uasc-grant-instructions",
+   "url": "https://web.archive.org/web/20260110034356id_/https://assets.publishing.service.gov.uk/media/69258a2022424e25e6bc3106/Leaving+Care+Funding+Instructions+to+Local+Authorities+2025+to+2026+V1.0.pdf",
+   "urlKind": "internet_archive_of_govuk",
+   "printedWhere": "cover page, end of the heading",
+   "printedNumber": "478-481",
+   "rateParagraph": "2.1",
+   "incentiveParagraph": null
+  },
+  "481-2026-27": {
+   "reference": "481",
+   "financialYear": "2026-27",
+   "title": "Leaving care funding instructions to local authorities 2026 to 2027",
+   "issued": "01/04/2026",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/unaccompanied-asylum-seeking-children-uasc-grant-instructions",
+   "url": "https://assets.publishing.service.gov.uk/media/6a8590368d785493a9c897e4/Leaving_Care_Funding_Instructions_to_Local_Authorities_2026_to_2027_V1.0__1___1_.pdf",
+   "urlKind": "govuk",
+   "printedWhere": "cover page, end of the heading",
+   "printedNumber": "478-481",
+   "rateParagraph": "2.1",
+   "incentiveParagraph": null
+  },
+  "481-2025-26": {
+   "reference": "481",
+   "financialYear": "2025-26",
+   "title": "Leaving care funding instructions to local authorities 2025 to 2026",
+   "issued": "01/04/2025",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/unaccompanied-asylum-seeking-children-uasc-grant-instructions",
+   "url": "https://web.archive.org/web/20260110034356id_/https://assets.publishing.service.gov.uk/media/69258a2022424e25e6bc3106/Leaving+Care+Funding+Instructions+to+Local+Authorities+2025+to+2026+V1.0.pdf",
+   "urlKind": "internet_archive_of_govuk",
+   "printedWhere": "cover page, end of the heading",
+   "printedNumber": "478-481",
+   "rateParagraph": "2.1",
+   "incentiveParagraph": null
+  },
+  "551-2026-27": {
+   "reference": "551",
+   "financialYear": "2026-27",
+   "title": "Funding instruction for local authorities in the support of the Afghan resettlement programme: integration support",
+   "issued": "June 2026",
+   "version": "1.1",
+   "pageUrl": "https://www.gov.uk/government/publications/afghan-schemes-funding-instructions-2026-to-2027",
+   "url": "https://assets.publishing.service.gov.uk/media/6a466624e50f952c9b89e3b6/FY2026-27_ARP_FI_-_Final_v.1.0_230626.pdf",
+   "urlKind": "govuk",
+   "printedWhere": "cover page, line under the heading",
+   "printedNumber": "551",
+   "rateParagraph": null,
+   "incentiveParagraph": null
+  },
+  "392-2026-27": {
+   "reference": "392",
+   "financialYear": "2026-27",
+   "title": "Funding instruction for local authorities in the support of the Afghan Citizens Resettlement Scheme and Afghan Relocation and Assistance Policy",
+   "issued": "26 May 2026",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/afghan-schemes-funding-instructions-2026-to-2027",
+   "url": "https://assets.publishing.service.gov.uk/media/6a1708b959fb7a60f827f3e1/392_ACRS_-_ARAP_Integration_Funding_FY_2026-27_v1_260526__1_.pdf",
+   "urlKind": "govuk",
+   "printedWhere": "cover page, line under the heading",
+   "printedNumber": "392",
+   "rateParagraph": null,
+   "incentiveParagraph": null
+  },
+  "447-2026-27": {
+   "reference": "447",
+   "financialYear": "2026-27",
+   "title": "Funding instruction for local authorities in the support of the United Kingdom’s resettlement schemes: 2026 to 2027",
+   "issued": "26 May 2026",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/uk-resettlement-programmes-funding-instruction-2026-to-2027",
+   "url": "https://assets.publishing.service.gov.uk/media/6a184e31916cd732dcdaac90/447_UKRS_LA_Funding_Instruction_26-27_v1.0_260526.pdf",
+   "urlKind": "govuk",
+   "printedWhere": "cover page, below the address",
+   "printedNumber": "447",
+   "rateParagraph": null,
+   "incentiveParagraph": null
+  },
+  "447-2025-26": {
+   "reference": "447",
+   "financialYear": "2025-26",
+   "title": "Funding instruction for local authorities in the support of the United Kingdom’s resettlement schemes: 2025 to 2026",
+   "issued": "4th July 2025",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/uk-resettlement-programmes-funding-instruction-2025-to-2026",
+   "url": "https://assets.publishing.service.gov.uk/media/686f9a65a08d3a3ca3b679e3/447+UKRS+LA+Funding+Instruction+25-26+Final+4.7.25_.pdf",
+   "urlKind": "govuk",
+   "printedWhere": "cover page, below the address",
+   "printedNumber": "447",
+   "rateParagraph": null,
+   "incentiveParagraph": null
+  },
+  "395-2026-27": {
+   "reference": "395",
+   "financialYear": "2026-27",
+   "title": "Funding instruction for local authorities: Asylum Dispersal Grant 2026-2027",
+   "issued": "31 March 2026",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/asylum-dispersal-grant-funding-instruction",
+   "url": "https://assets.publishing.service.gov.uk/media/69c6b06a471d520038d0f7dc/LA_Funding_Instruction_Asylum_Grant_2026-27_PDF__1_.pdf",
+   "urlKind": "govuk",
+   "printedWhere": "cover page, line under the financial year",
+   "printedNumber": "395",
+   "rateParagraph": null,
+   "incentiveParagraph": null
+  },
+  "395-2025-26": {
+   "reference": "395",
+   "financialYear": "2025-26",
+   "title": "Funding instruction for local authorities: Asylum Dispersal Grant 2025-2026",
+   "issued": "31 March 2025",
+   "version": "1.0",
+   "pageUrl": "https://www.gov.uk/government/publications/asylum-dispersal-grant-funding-instruction",
+   "url": "https://assets.publishing.service.gov.uk/media/68961248e7be62b4f06431d2/LA_Funding_Instruction_Asylum_Grant2025-26.pdf",
+   "urlKind": "govuk",
+   "printedWhere": "cover page, line under the financial year",
+   "printedNumber": "395",
+   "rateParagraph": null,
+   "incentiveParagraph": null
+  }
+ },
+ "schemes": [
+  {
+   "key": "372",
+   "reference": "372",
+   "group": "regional_partnership",
+   "name": "Regional migration partnership grant",
+   "inferred": true,
+   "inferredReason": "No funding instruction found that prints this number (GOV.UK search, 23 December 2026). Read as a regional partnership grant because every line under it in August and September 2026 is paid to one regional body: EAST OF ENGLAND LOCAL GOVERNMENT ASSOCIATION (G).",
+   "instructions": []
+  },
+  {
+   "key": "373",
+   "reference": "373",
+   "group": "regional_partnership",
+   "name": "Regional migration partnership grant",
+   "inferred": true,
+   "inferredReason": "No funding instruction found that prints this number (GOV.UK search, 23 December 2026). Read as a regional partnership grant because every line under it in August and September 2026 is paid to one regional body: EAST MIDLANDS COUNCIL(G).",
+   "instructions": []
+  },
+  {
+   "key": "375",
+   "reference": "375",
+   "group": "regional_partnership",
+   "name": "Regional migration partnership grant",
+   "inferred": true,
+   "inferredReason": "No funding instruction found that prints this number (GOV.UK search, 23 December 2026). Read as a regional partnership grant because every line under it in August and September 2026 is paid to one regional body: MIDDLESBROUGH BOROUGH COUNCIL 1 (G).",
+   "instructions": []
+  },
+  {
+   "key": "377",
+   "reference": "377",
+   "group": "regional_partnership",
+   "name": "Regional migration partnership grant",
+   "inferred": true,
+   "inferredReason": "No funding instruction found that prints this number (GOV.UK search, 23 December 2026). Read as a regional partnership grant because every line under it in August and September 2026 is paid to one regional body: DEPARTMENT OF HEALTH SPPG (G).",
+   "instructions": []
+  },
+  {
+   "key": "379",
+   "reference": "379",
+   "group": "regional_partnership",
+   "name": "Regional migration partnership grant",
+   "inferred": true,
+   "inferredReason": "No funding instruction found that prints this number (GOV.UK search, 23 December 2026). Read as a regional partnership grant because every line under it in August and September 2026 is paid to one regional body: SOUTH EAST ENGLAND COUNCILS (G).",
+   "instructions": []
+  },
+  {
+   "key": "392",
+   "reference": "392",
+   "group": "afghan_schemes",
+   "name": "Afghan Citizens Resettlement Scheme and Afghan Relocations and Assistance Policy integration support",
+   "inferred": false,
+   "inferredReason": null,
+   "instructions": [
+    "392-2026-27"
+   ]
+  },
+  {
+   "key": "395",
+   "reference": "395",
+   "group": "dispersal",
+   "name": "Asylum Grant (dispersal)",
+   "inferred": false,
+   "inferredReason": null,
+   "instructions": [
+    "395-2026-27",
+    "395-2025-26"
+   ]
+  },
+  {
+   "key": "447",
+   "reference": "447",
+   "group": "resettlement",
+   "name": "UK Resettlement Scheme",
+   "inferred": false,
+   "inferredReason": null,
+   "instructions": [
+    "447-2026-27",
+    "447-2025-26"
+   ]
+  },
+  {
+   "key": "474",
+   "reference": "474",
+   "group": "unaccompanied_children",
+   "name": "Unaccompanied asylum-seeking children",
+   "inferred": false,
+   "inferredReason": null,
+   "instructions": [
+    "474-2026-27",
+    "474-2025-26"
+   ]
+  },
+  {
+   "key": "475",
+   "reference": "475",
+   "group": "unaccompanied_children",
+   "name": "Unaccompanied asylum-seeking children",
+   "inferred": false,
+   "inferredReason": null,
+   "instructions": [
+    "475-2026-27",
+    "475-2025-26"
+   ]
+  },
+  {
+   "key": "476",
+   "reference": "476",
+   "group": "unaccompanied_children",
+   "name": "Unaccompanied asylum-seeking children",
+   "inferred": false,
+   "inferredReason": null,
+   "instructions": [
+    "476-2026-27",
+    "476-2025-26"
+   ]
+  },
+  {
+   "key": "477",
+   "reference": "477",
+   "group": "unaccompanied_children",
+   "name": "Unaccompanied asylum-seeking children",
+   "inferred": false,
+   "inferredReason": null,
+   "instructions": [
+    "477-2026-27",
+    "477-2025-26"
+   ]
+  },
+  {
+   "key": "478",
+   "reference": "478",
+   "group": "leaving_care",
+   "name": "Former unaccompanied asylum-seeking children leaving care",
+   "inferred": false,
+   "inferredReason": null,
+   "instructions": [
+    "478-2026-27",
+    "478-2025-26"
+   ]
+  },
+  {
+   "key": "479",
+   "reference": "479",
+   "group": "leaving_care",
+   "name": "Former unaccompanied asylum-seeking children leaving care",
+   "inferred": false,
+   "inferredReason": null,
+   "instructions": [
+    "479-2026-27",
+    "479-2025-26"
+   ]
+  },
+  {
+   "key": "480",
+   "reference": "480",
+   "group": "leaving_care",
+   "name": "Former unaccompanied asylum-seeking children leaving care",
+   "inferred": false,
+   "inferredReason": null,
+   "instructions": [
+    "480-2026-27",
+    "480-2025-26"
+   ]
+  },
+  {
+   "key": "481",
+   "reference": "481",
+   "group": "leaving_care",
+   "name": "Former unaccompanied asylum-seeking children leaving care",
+   "inferred": false,
+   "inferredReason": null,
+   "instructions": [
+    "481-2026-27",
+    "481-2025-26"
+   ]
+  },
+  {
+   "key": "551",
+   "reference": "551",
+   "group": "afghan_schemes",
+   "name": "Afghan Resettlement Programme integration support",
+   "inferred": false,
+   "inferredReason": null,
+   "instructions": [
+    "551-2026-27"
+   ]
+  }
+ ],
+ "national": {
+  "byReference": [
+   {
+    "key": "372",
+    "reference": "372",
+    "group": "regional_partnership",
+    "lines": 2,
+    "amountGbp": 83192,
+    "basis": "published_transaction",
+    "sources": [
+     "ho-spend-2026-09"
+    ],
+    "yearTags": {
+     "2026-27": {
+      "lines": 2,
+      "amountGbp": 83192
+     }
+    },
+    "council": {
+     "lines": 0,
+     "amountGbp": 0
+    },
+    "nonCouncil": {
+     "lines": 2,
+     "amountGbp": 83192
+    },
+    "unmatched": {
+     "lines": 0,
+     "amountGbp": 0
+    }
+   },
+   {
+    "key": "373",
+    "reference": "373",
+    "group": "regional_partnership",
+    "lines": 3,
+    "amountGbp": 133500,
+    "basis": "published_transaction",
+    "sources": [
+     "ho-spend-2026-08"
+    ],
+    "yearTags": {
+     "2026-27": {
+      "lines": 3,
+      "amountGbp": 133500
+     }
+    },
+    "council": {
+     "lines": 0,
+     "amountGbp": 0
+    },
+    "nonCouncil": {
+     "lines": 3,
+     "amountGbp": 133500
+    },
+    "unmatched": {
+     "lines": 0,
+     "amountGbp": 0
+    }
+   },
+   {
+    "key": "375",
+    "reference": "375",
+    "group": "regional_partnership",
+    "lines": 3,
+    "amountGbp": 135600,
+    "basis": "published_transaction",
+    "sources": [
+     "ho-spend-2026-08"
+    ],
+    "yearTags": {
+     "2026-27": {
+      "lines": 3,
+      "amountGbp": 135600
+     }
+    },
+    "council": {
+     "lines": 0,
+     "amountGbp": 0
+    },
+    "nonCouncil": {
+     "lines": 3,
+     "amountGbp": 135600
+    },
+    "unmatched": {
+     "lines": 0,
+     "amountGbp": 0
+    }
+   },
+   {
+    "key": "377",
+    "reference": "377",
+    "group": "regional_partnership",
+    "lines": 1,
+    "amountGbp": 31260,
+    "basis": "published_transaction",
+    "sources": [
+     "ho-spend-2026-08"
+    ],
+    "yearTags": {
+     "2025-26": {
+      "lines": 1,
+      "amountGbp": 31260
+     }
+    },
+    "council": {
+     "lines": 0,
+     "amountGbp": 0
+    },
+    "nonCouncil": {
+     "lines": 1,
+     "amountGbp": 31260
+    },
+    "unmatched": {
+     "lines": 0,
+     "amountGbp": 0
+    }
+   },
+   {
+    "key": "379",
+    "reference": "379",
+    "group": "regional_partnership",
+    "lines": 2,
+    "amountGbp": 97750,
+    "basis": "published_transaction",
+    "sources": [
+     "ho-spend-2026-09"
+    ],
+    "yearTags": {
+     "2026-27": {
+      "lines": 2,
+      "amountGbp": 97750
+     }
+    },
+    "council": {
+     "lines": 0,
+     "amountGbp": 0
+    },
+    "nonCouncil": {
+     "lines": 2,
+     "amountGbp": 97750
+    },
+    "unmatched": {
+     "lines": 0,
+     "amountGbp": 0
+    }
+   },
+   {
+    "key": "392",
+    "reference": "392",
+    "group": "afghan_schemes",
+    "lines": 6,
+    "amountGbp": 242850,
+    "basis": "published_transaction",
+    "sources": [
+     "ho-spend-2026-08"
+    ],
+    "yearTags": {
+     "2021-22": {
+      "lines": 1,
+      "amountGbp": 25200
+     },
+     "2023-24": {
+      "lines": 3,
+      "amountGbp": 109800
+     },
+     "2024-25": {
+      "lines": 1,
+      "amountGbp": 59850
+     },
+     "2025-26": {
+      "lines": 1,
+      "amountGbp": 48000
+     }
+    },
+    "council": {
+     "lines": 6,
+     "amountGbp": 242850
+    },
+    "nonCouncil": {
+     "lines": 0,
+     "amountGbp": 0
+    },
+    "unmatched": {
+     "lines": 0,
+     "amountGbp": 0
+    }
+   },
+   {
+    "key": "447",
+    "reference": "447",
+    "group": "resettlement",
+    "lines": 3,
+    "amountGbp": 80088,
+    "basis": "published_transaction",
+    "sources": [
+     "ho-spend-2026-08"
+    ],
+    "yearTags": {
+     "2024-25": {
+      "lines": 1,
+      "amountGbp": 27264
+     },
+     "2025-26": {
+      "lines": 1,
+      "amountGbp": 25560
+     },
+     "2026-27": {
+      "lines": 1,
+      "amountGbp": 27264
+     }
+    },
+    "council": {
+     "lines": 3,
+     "amountGbp": 80088
+    },
+    "nonCouncil": {
+     "lines": 0,
+     "amountGbp": 0
+    },
+    "unmatched": {
+     "lines": 0,
+     "amountGbp": 0
+    }
+   },
+   {
+    "key": "474",
+    "reference": "474",
+    "group": "unaccompanied_children",
+    "lines": 80,
+    "amountGbp": 58608292,
+    "basis": "published_transaction",
+    "sources": [
+     "ho-spend-2026-08",
+     "ho-spend-2026-09"
+    ],
+    "yearTags": {
+     "2025-26": {
+      "lines": 49,
+      "amountGbp": 43207527
+     },
+     "2026-27": {
+      "lines": 31,
+      "amountGbp": 15400765
+     }
+    },
+    "council": {
+     "lines": 80,
+     "amountGbp": 58608292
+    },
+    "nonCouncil": {
+     "lines": 0,
+     "amountGbp": 0
+    },
+    "unmatched": {
+     "lines": 0,
+     "amountGbp": 0
+    }
+   },
+   {
+    "key": "476",
+    "reference": "476",
+    "group": "unaccompanied_children",
+    "lines": 13,
+    "amountGbp": 3710135,
+    "basis": "published_transaction",
+    "sources": [
+     "ho-spend-2026-08",
+     "ho-spend-2026-09"
+    ],
+    "yearTags": {
+     "2025-26": {
+      "lines": 7,
+      "amountGbp": 2676960
+     },
+     "2026-27": {
+      "lines": 6,
+      "amountGbp": 1033175
+     }
+    },
+    "council": {
+     "lines": 13,
+     "amountGbp": 3710135
+    },
+    "nonCouncil": {
+     "lines": 0,
+     "amountGbp": 0
+    },
+    "unmatched": {
+     "lines": 0,
+     "amountGbp": 0
+    }
+   },
+   {
+    "key": "477",
+    "reference": "477",
+    "group": "unaccompanied_children",
+    "lines": 11,
+    "amountGbp": 2643466,
+    "basis": "published_transaction",
+    "sources": [
+     "ho-spend-2026-08",
+     "ho-spend-2026-09"
+    ],
+    "yearTags": {
+     "2025-26": {
+      "lines": 7,
+      "amountGbp": 2189616
+     },
+     "2026-27": {
+      "lines": 4,
+      "amountGbp": 453850
+     }
+    },
+    "council": {
+     "lines": 11,
+     "amountGbp": 2643466
+    },
+    "nonCouncil": {
+     "lines": 0,
+     "amountGbp": 0
+    },
+    "unmatched": {
+     "lines": 0,
+     "amountGbp": 0
+    }
+   },
+   {
+    "key": "478",
+    "reference": "478",
+    "group": "leaving_care",
+    "lines": 74,
+    "amountGbp": 29808809.9,
+    "basis": "published_transaction",
+    "sources": [
+     "ho-spend-2026-08",
+     "ho-spend-2026-09"
+    ],
+    "yearTags": {
+     "2025-26": {
+      "lines": 45,
+      "amountGbp": 21037165.62
+     },
+     "2026-27": {
+      "lines": 29,
+      "amountGbp": 8771644.28
+     }
+    },
+    "council": {
+     "lines": 74,
+     "amountGbp": 29808809.9
+    },
+    "nonCouncil": {
+     "lines": 0,
+     "amountGbp": 0
+    },
+    "unmatched": {
+     "lines": 0,
+     "amountGbp": 0
+    }
+   },
+   {
+    "key": "480",
+    "reference": "480",
+    "group": "leaving_care",
+    "lines": 11,
+    "amountGbp": 1559828.58,
+    "basis": "published_transaction",
+    "sources": [
+     "ho-spend-2026-08",
+     "ho-spend-2026-09"
+    ],
+    "yearTags": {
+     "2025-26": {
+      "lines": 6,
+      "amountGbp": 1167750.01
+     },
+     "2026-27": {
+      "lines": 5,
+      "amountGbp": 392078.57
+     }
+    },
+    "council": {
+     "lines": 11,
+     "amountGbp": 1559828.58
+    },
+    "nonCouncil": {
+     "lines": 0,
+     "amountGbp": 0
+    },
+    "unmatched": {
+     "lines": 0,
+     "amountGbp": 0
+    }
+   },
+   {
+    "key": "481",
+    "reference": "481",
+    "group": "leaving_care",
+    "lines": 9,
+    "amountGbp": 1663778.56,
+    "basis": "published_transaction",
+    "sources": [
+     "ho-spend-2026-08",
+     "ho-spend-2026-09"
+    ],
+    "yearTags": {
+     "2025-26": {
+      "lines": 7,
+      "amountGbp": 1512038.56
+     },
+     "2026-27": {
+      "lines": 2,
+      "amountGbp": 151740
+     }
+    },
+    "council": {
+     "lines": 9,
+     "amountGbp": 1663778.56
+    },
+    "nonCouncil": {
+     "lines": 0,
+     "amountGbp": 0
+    },
+    "unmatched": {
+     "lines": 0,
+     "amountGbp": 0
+    }
+   },
+   {
+    "key": "551",
+    "reference": "551",
+    "group": "afghan_schemes",
+    "lines": 31,
+    "amountGbp": 2357255.75,
+    "basis": "published_transaction",
+    "sources": [
+     "ho-spend-2026-08"
+    ],
+    "yearTags": {
+     "2024-25": {
+      "lines": 10,
+      "amountGbp": 374200
+     },
+     "2025-26": {
+      "lines": 20,
+      "amountGbp": 1902055.75
+     },
+     "2026-27": {
+      "lines": 1,
+      "amountGbp": 81000
+     }
+    },
+    "council": {
+     "lines": 30,
+     "amountGbp": 2266655.75
+    },
+    "nonCouncil": {
+     "lines": 1,
+     "amountGbp": 90600
+    },
+    "unmatched": {
+     "lines": 0,
+     "amountGbp": 0
+    }
+   }
+  ],
+  "byMonth": [
+   {
+    "key": "2026-08",
+    "month": "2026-08",
+    "lines": 127,
+    "amountGbp": 48471093.03,
+    "basis": "published_transaction",
+    "sources": [
+     "ho-spend-2026-08"
+    ]
+   },
+   {
+    "key": "2026-09",
+    "month": "2026-09",
+    "lines": 122,
+    "amountGbp": 52684712.76,
+    "basis": "published_transaction",
+    "sources": [
+     "ho-spend-2026-09"
+    ]
+   }
+  ]
+ },
+ "councils": [
+  {
+   "key": "E06000001|leaving_care|2026-27",
+   "areaCode": "E06000001",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 52225.71,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000001|unaccompanied_children|2026-27",
+   "areaCode": "E06000001",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 146575,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000004|leaving_care|2026-27",
+   "areaCode": "E06000004",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 168132.86,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000004|unaccompanied_children|2026-27",
+   "areaCode": "E06000004",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 188188,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000007|unaccompanied_children|2025-26",
+   "areaCode": "E06000007",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 602173,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000008|leaving_care|2026-27",
+   "areaCode": "E06000008",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 80730,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000011|leaving_care|2025-26",
+   "areaCode": "E06000011",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 301821.42,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000014|leaving_care|2025-26",
+   "areaCode": "E06000014",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 124662.86,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000014|leaving_care|2026-27",
+   "areaCode": "E06000014",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 95040,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000014|unaccompanied_children|2025-26",
+   "areaCode": "E06000014",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 321178,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000014|unaccompanied_children|2026-27",
+   "areaCode": "E06000014",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 180466,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000019|leaving_care|2026-27",
+   "areaCode": "E06000019",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 136272.86,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000019|unaccompanied_children|2026-27",
+   "areaCode": "E06000019",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 321607,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000021|unaccompanied_children|2025-26",
+   "areaCode": "E06000021",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 456742,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000022|leaving_care|2026-27",
+   "areaCode": "E06000022",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 152858.57,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000022|unaccompanied_children|2026-27",
+   "areaCode": "E06000022",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 362505,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000024|leaving_care|2025-26",
+   "areaCode": "E06000024",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 217504.29,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000024|unaccompanied_children|2025-26",
+   "areaCode": "E06000024",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 631202,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000026|leaving_care|2025-26",
+   "areaCode": "E06000026",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 222518.57,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000026|unaccompanied_children|2025-26",
+   "areaCode": "E06000026",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 467181,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000031|leaving_care|2025-26",
+   "areaCode": "E06000031",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 391577.14,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000031|unaccompanied_children|2025-26",
+   "areaCode": "E06000031",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 1101100,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000032|leaving_care|2025-26",
+   "areaCode": "E06000032",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 631992.86,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000032|unaccompanied_children|2025-26",
+   "areaCode": "E06000032",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 814385,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000035|leaving_care|2025-26",
+   "areaCode": "E06000035",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 134267.15,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000035|unaccompanied_children|2025-26",
+   "areaCode": "E06000035",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 653510,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000036|afghan_schemes|2026-27",
+   "areaCode": "E06000036",
+   "group": "afghan_schemes",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 81000,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "551"
+   ]
+  },
+  {
+   "key": "E06000043|leaving_care|2025-26",
+   "areaCode": "E06000043",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 432347.14,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000043|leaving_care|2026-27",
+   "areaCode": "E06000043",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 326777.14,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000043|unaccompanied_children|2025-26",
+   "areaCode": "E06000043",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 717574,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000047|leaving_care|2026-27",
+   "areaCode": "E06000047",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 454217.14,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000047|unaccompanied_children|2026-27",
+   "areaCode": "E06000047",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 242099,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000049|unaccompanied_children|2025-26",
+   "areaCode": "E06000049",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 526240,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000052|leaving_care|2025-26",
+   "areaCode": "E06000052",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 294222.86,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000054|leaving_care|2025-26",
+   "areaCode": "E06000054",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 326237.15,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000054|unaccompanied_children|2025-26",
+   "areaCode": "E06000054",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 882310,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000057|leaving_care|2025-26",
+   "areaCode": "E06000057",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 120960,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000057|unaccompanied_children|2025-26",
+   "areaCode": "E06000057",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 476190,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000058|afghan_schemes|2024-25",
+   "areaCode": "E06000058",
+   "group": "afghan_schemes",
+   "yearTag": "2024-25",
+   "lines": 1,
+   "amountGbp": 64800,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "551"
+   ]
+  },
+  {
+   "key": "E06000059|leaving_care|2025-26",
+   "areaCode": "E06000059",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 360488.57,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000059|leaving_care|2026-27",
+   "areaCode": "E06000059",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 265448.57,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000059|unaccompanied_children|2026-27",
+   "areaCode": "E06000059",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 542113,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000060|leaving_care|2026-27",
+   "areaCode": "E06000060",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 354317.14,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000060|unaccompanied_children|2026-27",
+   "areaCode": "E06000060",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 738881,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000061|leaving_care|2026-27",
+   "areaCode": "E06000061",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 206781.43,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000061|unaccompanied_children|2026-27",
+   "areaCode": "E06000061",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 348491,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000062|leaving_care|2026-27",
+   "areaCode": "E06000062",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 432578.57,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000062|unaccompanied_children|2026-27",
+   "areaCode": "E06000062",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 574860,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000063|leaving_care|2025-26",
+   "areaCode": "E06000063",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 417227.14,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000064|afghan_schemes|2024-25",
+   "areaCode": "E06000064",
+   "group": "afghan_schemes",
+   "yearTag": "2024-25",
+   "lines": 1,
+   "amountGbp": 36000,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "551"
+   ]
+  },
+  {
+   "key": "E06000064|leaving_care|2026-27",
+   "areaCode": "E06000064",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 112628.57,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000064|unaccompanied_children|2026-27",
+   "areaCode": "E06000064",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 128128,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000065|leaving_care|2026-27",
+   "areaCode": "E06000065",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 429222.86,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000065|unaccompanied_children|2026-27",
+   "areaCode": "E06000065",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 433862,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E06000066|leaving_care|2025-26",
+   "areaCode": "E06000066",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 343902.86,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E06000066|unaccompanied_children|2025-26",
+   "areaCode": "E06000066",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 711997,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E07000105|afghan_schemes|2024-25",
+   "areaCode": "E07000105",
+   "group": "afghan_schemes",
+   "yearTag": "2024-25",
+   "lines": 1,
+   "amountGbp": 32400,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "551"
+   ]
+  },
+  {
+   "key": "E07000106|afghan_schemes|2024-25",
+   "areaCode": "E07000106",
+   "group": "afghan_schemes",
+   "yearTag": "2024-25",
+   "lines": 1,
+   "amountGbp": 32400,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "551"
+   ]
+  },
+  {
+   "key": "E07000139|afghan_schemes|2024-25",
+   "areaCode": "E07000139",
+   "group": "afghan_schemes",
+   "yearTag": "2024-25",
+   "lines": 1,
+   "amountGbp": 43200,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "551"
+   ]
+  },
+  {
+   "key": "E08000001|leaving_care|2025-26",
+   "areaCode": "E08000001",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 169830,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000001|leaving_care|2026-27",
+   "areaCode": "E08000001",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 128982.86,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000001|unaccompanied_children|2026-27",
+   "areaCode": "E08000001",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 171028,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000002|leaving_care|2026-27",
+   "areaCode": "E08000002",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 104605.71,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000002|unaccompanied_children|2026-27",
+   "areaCode": "E08000002",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 166309,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000003|afghan_schemes|2023-24",
+   "areaCode": "E08000003",
+   "group": "afghan_schemes",
+   "yearTag": "2023-24",
+   "lines": 2,
+   "amountGbp": 55200,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "392"
+   ]
+  },
+  {
+   "key": "E08000003|afghan_schemes|2025-26",
+   "areaCode": "E08000003",
+   "group": "afghan_schemes",
+   "yearTag": "2025-26",
+   "lines": 2,
+   "amountGbp": 80400,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "392",
+    "551"
+   ]
+  },
+  {
+   "key": "E08000003|unaccompanied_children|2026-27",
+   "areaCode": "E08000003",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 1860144,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000004|leaving_care|2025-26",
+   "areaCode": "E08000004",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 275592.86,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000004|unaccompanied_children|2025-26",
+   "areaCode": "E08000004",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 639210,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000005|leaving_care|2025-26",
+   "areaCode": "E08000005",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 141364.29,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000005|unaccompanied_children|2025-26",
+   "areaCode": "E08000005",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 294294,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000006|leaving_care|2026-27",
+   "areaCode": "E08000006",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 157795.71,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000006|unaccompanied_children|2026-27",
+   "areaCode": "E08000006",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 250679,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000009|leaving_care|2025-26",
+   "areaCode": "E08000009",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 229268.57,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000009|unaccompanied_children|2025-26",
+   "areaCode": "E08000009",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 1019733,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000011|leaving_care|2026-27",
+   "areaCode": "E08000011",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 119610,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000012|leaving_care|2025-26",
+   "areaCode": "E08000012",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 1195868.57,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000012|unaccompanied_children|2025-26",
+   "areaCode": "E08000012",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 2936791,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000012|unaccompanied_children|2026-27",
+   "areaCode": "E08000012",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 1049334,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000017|leaving_care|2025-26",
+   "areaCode": "E08000017",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 355705.72,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000017|unaccompanied_children|2025-26",
+   "areaCode": "E08000017",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 649363,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000018|leaving_care|2025-26",
+   "areaCode": "E08000018",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 373525.72,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000018|unaccompanied_children|2025-26",
+   "areaCode": "E08000018",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 320749,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000021|leaving_care|2025-26",
+   "areaCode": "E08000021",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 315475.72,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000021|unaccompanied_children|2025-26",
+   "areaCode": "E08000021",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 2,
+   "amountGbp": 663520,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000022|leaving_care|2025-26",
+   "areaCode": "E08000022",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 200802.86,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000022|unaccompanied_children|2025-26",
+   "areaCode": "E08000022",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 346346,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000023|leaving_care|2025-26",
+   "areaCode": "E08000023",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 236905.71,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000023|unaccompanied_children|2025-26",
+   "areaCode": "E08000023",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 363363,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000025|unaccompanied_children|2025-26",
+   "areaCode": "E08000025",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 3755180,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000026|leaving_care|2025-26",
+   "areaCode": "E08000026",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 814435.71,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000026|unaccompanied_children|2025-26",
+   "areaCode": "E08000026",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 1343914,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000028|leaving_care|2025-26",
+   "areaCode": "E08000028",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 259701.43,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000028|unaccompanied_children|2025-26",
+   "areaCode": "E08000028",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 799084,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000029|afghan_schemes|2024-25",
+   "areaCode": "E08000029",
+   "group": "afghan_schemes",
+   "yearTag": "2024-25",
+   "lines": 1,
+   "amountGbp": 39600,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "551"
+   ]
+  },
+  {
+   "key": "E08000029|unaccompanied_children|2025-26",
+   "areaCode": "E08000029",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 934219,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000030|afghan_schemes|2024-25",
+   "areaCode": "E08000030",
+   "group": "afghan_schemes",
+   "yearTag": "2024-25",
+   "lines": 2,
+   "amountGbp": 56080,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "551"
+   ]
+  },
+  {
+   "key": "E08000030|unaccompanied_children|2025-26",
+   "areaCode": "E08000030",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 212784,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000032|leaving_care|2025-26",
+   "areaCode": "E08000032",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 746434.19,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000032|resettlement|2026-27",
+   "areaCode": "E08000032",
+   "group": "resettlement",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 27264,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "447"
+   ]
+  },
+  {
+   "key": "E08000033|leaving_care|2025-26",
+   "areaCode": "E08000033",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 245352.85,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000033|leaving_care|2026-27",
+   "areaCode": "E08000033",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 197138.57,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000033|unaccompanied_children|2025-26",
+   "areaCode": "E08000033",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 2,
+   "amountGbp": 469040,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000033|unaccompanied_children|2026-27",
+   "areaCode": "E08000033",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 296153,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000035|leaving_care|2025-26",
+   "areaCode": "E08000035",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 1161385.72,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000035|unaccompanied_children|2025-26",
+   "areaCode": "E08000035",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 2053766,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000037|afghan_schemes|2021-22",
+   "areaCode": "E08000037",
+   "group": "afghan_schemes",
+   "yearTag": "2021-22",
+   "lines": 1,
+   "amountGbp": 25200,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "392"
+   ]
+  },
+  {
+   "key": "E08000037|leaving_care|2025-26",
+   "areaCode": "E08000037",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 225565.71,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000037|unaccompanied_children|2025-26",
+   "areaCode": "E08000037",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 247390,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E08000039|leaving_care|2026-27",
+   "areaCode": "E08000039",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 387874.29,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E08000039|unaccompanied_children|2026-27",
+   "areaCode": "E08000039",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 477906,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E09000001|leaving_care|2026-27",
+   "areaCode": "E09000001",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 28080,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E09000003|leaving_care|2025-26",
+   "areaCode": "E09000003",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 533905.71,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E09000005|leaving_care|2025-26",
+   "areaCode": "E09000005",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 374721.42,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E09000005|unaccompanied_children|2025-26",
+   "areaCode": "E09000005",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 625053,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E09000008|afghan_schemes|2023-24",
+   "areaCode": "E09000008",
+   "group": "afghan_schemes",
+   "yearTag": "2023-24",
+   "lines": 1,
+   "amountGbp": 54600,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "392"
+   ]
+  },
+  {
+   "key": "E09000008|leaving_care|2026-27",
+   "areaCode": "E09000008",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 558398.57,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E09000008|unaccompanied_children|2025-26",
+   "areaCode": "E09000008",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 77500,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E09000008|unaccompanied_children|2026-27",
+   "areaCode": "E09000008",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 1030315,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E09000010|leaving_care|2026-27",
+   "areaCode": "E09000010",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 228574.29,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E09000010|unaccompanied_children|2026-27",
+   "areaCode": "E09000010",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 308737,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E09000013|afghan_schemes|2025-26",
+   "areaCode": "E09000013",
+   "group": "afghan_schemes",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 32400,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "551"
+   ]
+  },
+  {
+   "key": "E09000013|leaving_care|2026-27",
+   "areaCode": "E09000013",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 296652.86,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E09000013|unaccompanied_children|2026-27",
+   "areaCode": "E09000013",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 328042,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E09000014|leaving_care|2026-27",
+   "areaCode": "E09000014",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 243771.43,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E09000014|unaccompanied_children|2026-27",
+   "areaCode": "E09000014",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 206492,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E09000015|leaving_care|2026-27",
+   "areaCode": "E09000015",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 179742.86,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E09000017|leaving_care|2026-27",
+   "areaCode": "E09000017",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 857018.57,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E09000017|unaccompanied_children|2026-27",
+   "areaCode": "E09000017",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 2,
+   "amountGbp": 876137,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E09000019|leaving_care|2025-26",
+   "areaCode": "E09000019",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 606728.57,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E09000019|unaccompanied_children|2025-26",
+   "areaCode": "E09000019",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 815958,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E09000025|unaccompanied_children|2025-26",
+   "areaCode": "E09000025",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 623623,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E09000027|leaving_care|2025-26",
+   "areaCode": "E09000027",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 180630,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E09000028|leaving_care|2025-26",
+   "areaCode": "E09000028",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 615021.43,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E09000028|unaccompanied_children|2025-26",
+   "areaCode": "E09000028",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 1332045,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E09000029|leaving_care|2025-26",
+   "areaCode": "E09000029",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 262131.43,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E09000029|unaccompanied_children|2025-26",
+   "areaCode": "E09000029",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 423709,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E10000003|leaving_care|2025-26",
+   "areaCode": "E10000003",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 758738.57,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E10000003|unaccompanied_children|2025-26",
+   "areaCode": "E10000003",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 1739309,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E10000007|leaving_care|2025-26",
+   "areaCode": "E10000007",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 870788.57,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E10000007|unaccompanied_children|2025-26",
+   "areaCode": "E10000007",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 2,
+   "amountGbp": 1510908,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E10000008|leaving_care|2025-26",
+   "areaCode": "E10000008",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 32130,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E10000013|leaving_care|2025-26",
+   "areaCode": "E10000013",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 626708.57,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E10000013|unaccompanied_children|2025-26",
+   "areaCode": "E10000013",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 1297010,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E10000014|leaving_care|2026-27",
+   "areaCode": "E10000014",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 1128870,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E10000014|unaccompanied_children|2026-27",
+   "areaCode": "E10000014",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 2,
+   "amountGbp": 1668015,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E10000015|leaving_care|2025-26",
+   "areaCode": "E10000015",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 1332912.85,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E10000015|unaccompanied_children|2025-26",
+   "areaCode": "E10000015",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 2465034,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E10000017|afghan_schemes|2024-25",
+   "areaCode": "E10000017",
+   "group": "afghan_schemes",
+   "yearTag": "2024-25",
+   "lines": 2,
+   "amountGbp": 88650,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "392",
+    "551"
+   ]
+  },
+  {
+   "key": "E10000017|afghan_schemes|2025-26",
+   "areaCode": "E10000017",
+   "group": "afghan_schemes",
+   "yearTag": "2025-26",
+   "lines": 2,
+   "amountGbp": 99090,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "551"
+   ]
+  },
+  {
+   "key": "E10000017|leaving_care|2025-26",
+   "areaCode": "E10000017",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 518322.86,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E10000017|unaccompanied_children|2025-26",
+   "areaCode": "E10000017",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 2,
+   "amountGbp": 967794,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E10000018|unaccompanied_children|2026-27",
+   "areaCode": "E10000018",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 3,
+   "amountGbp": 1484395,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E10000020|afghan_schemes|2024-25",
+   "areaCode": "E10000020",
+   "group": "afghan_schemes",
+   "yearTag": "2024-25",
+   "lines": 1,
+   "amountGbp": 40920,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "551"
+   ]
+  },
+  {
+   "key": "E10000020|resettlement|2025-26",
+   "areaCode": "E10000020",
+   "group": "resettlement",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 25560,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "447"
+   ]
+  },
+  {
+   "key": "E10000025|unaccompanied_children|2025-26",
+   "areaCode": "E10000025",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 1071499,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E10000028|leaving_care|2025-26",
+   "areaCode": "E10000028",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 1258932.86,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E10000028|unaccompanied_children|2025-26",
+   "areaCode": "E10000028",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 949377,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E10000029|afghan_schemes|2025-26",
+   "areaCode": "E10000029",
+   "group": "afghan_schemes",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 32400,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "551"
+   ]
+  },
+  {
+   "key": "E10000030|leaving_care|2026-27",
+   "areaCode": "E10000030",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 887297.14,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E10000030|unaccompanied_children|2026-27",
+   "areaCode": "E10000030",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 1019304,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E10000032|afghan_schemes|2025-26",
+   "areaCode": "E10000032",
+   "group": "afghan_schemes",
+   "yearTag": "2025-26",
+   "lines": 9,
+   "amountGbp": 1082565.55,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "551"
+   ]
+  },
+  {
+   "key": "E10000032|leaving_care|2025-26",
+   "areaCode": "E10000032",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 1178627.14,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E10000032|unaccompanied_children|2025-26",
+   "areaCode": "E10000032",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 3059056,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "E10000034|leaving_care|2025-26",
+   "areaCode": "E10000034",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 619920,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "478"
+   ]
+  },
+  {
+   "key": "E10000034|unaccompanied_children|2025-26",
+   "areaCode": "E10000034",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 839124,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "474"
+   ]
+  },
+  {
+   "key": "S12000010|leaving_care|2025-26",
+   "areaCode": "S12000010",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 79225.72,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "480"
+   ]
+  },
+  {
+   "key": "S12000010|unaccompanied_children|2025-26",
+   "areaCode": "S12000010",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 237237,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "476"
+   ]
+  },
+  {
+   "key": "S12000011|leaving_care|2025-26",
+   "areaCode": "S12000011",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 98935.71,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "480"
+   ]
+  },
+  {
+   "key": "S12000011|unaccompanied_children|2025-26",
+   "areaCode": "S12000011",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 250679,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "476"
+   ]
+  },
+  {
+   "key": "S12000014|leaving_care|2026-27",
+   "areaCode": "S12000014",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 49140,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "480"
+   ]
+  },
+  {
+   "key": "S12000014|unaccompanied_children|2026-27",
+   "areaCode": "S12000014",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 111826,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "476"
+   ]
+  },
+  {
+   "key": "S12000030|leaving_care|2026-27",
+   "areaCode": "S12000030",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 57548.57,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "480"
+   ]
+  },
+  {
+   "key": "S12000030|unaccompanied_children|2026-27",
+   "areaCode": "S12000030",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 147004,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "476"
+   ]
+  },
+  {
+   "key": "S12000033|afghan_schemes|2025-26",
+   "areaCode": "S12000033",
+   "group": "afghan_schemes",
+   "yearTag": "2025-26",
+   "lines": 2,
+   "amountGbp": 293295.4,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "551"
+   ]
+  },
+  {
+   "key": "S12000033|leaving_care|2025-26",
+   "areaCode": "S12000033",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 188460,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "480"
+   ]
+  },
+  {
+   "key": "S12000033|leaving_care|2026-27",
+   "areaCode": "S12000033",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 151470,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "480"
+   ]
+  },
+  {
+   "key": "S12000033|resettlement|2024-25",
+   "areaCode": "S12000033",
+   "group": "resettlement",
+   "yearTag": "2024-25",
+   "lines": 1,
+   "amountGbp": 27264,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "447"
+   ]
+  },
+  {
+   "key": "S12000033|unaccompanied_children|2026-27",
+   "areaCode": "S12000033",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 141713,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "476"
+   ]
+  },
+  {
+   "key": "S12000035|leaving_care|2026-27",
+   "areaCode": "S12000035",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 66690,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "480"
+   ]
+  },
+  {
+   "key": "S12000035|unaccompanied_children|2026-27",
+   "areaCode": "S12000035",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 88231,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "476"
+   ]
+  },
+  {
+   "key": "S12000036|leaving_care|2025-26",
+   "areaCode": "S12000036",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 455027.14,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "480"
+   ]
+  },
+  {
+   "key": "S12000036|unaccompanied_children|2025-26",
+   "areaCode": "S12000036",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 1131130,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "476"
+   ]
+  },
+  {
+   "key": "S12000039|unaccompanied_children|2025-26",
+   "areaCode": "S12000039",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 128700,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "476"
+   ]
+  },
+  {
+   "key": "S12000040|leaving_care|2025-26",
+   "areaCode": "S12000040",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 164237.15,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "480"
+   ]
+  },
+  {
+   "key": "S12000040|unaccompanied_children|2025-26",
+   "areaCode": "S12000040",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 141427,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "476"
+   ]
+  },
+  {
+   "key": "S12000041|leaving_care|2026-27",
+   "areaCode": "S12000041",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 67230,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "480"
+   ]
+  },
+  {
+   "key": "S12000041|unaccompanied_children|2026-27",
+   "areaCode": "S12000041",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 117117,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "476"
+   ]
+  },
+  {
+   "key": "S12000045|unaccompanied_children|2025-26",
+   "areaCode": "S12000045",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 386386,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "476"
+   ]
+  },
+  {
+   "key": "S12000047|afghan_schemes|2025-26",
+   "areaCode": "S12000047",
+   "group": "afghan_schemes",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 28800,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "551"
+   ]
+  },
+  {
+   "key": "S12000047|leaving_care|2025-26",
+   "areaCode": "S12000047",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 181864.29,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "480"
+   ]
+  },
+  {
+   "key": "S12000047|unaccompanied_children|2025-26",
+   "areaCode": "S12000047",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 401401,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "476"
+   ]
+  },
+  {
+   "key": "S12000049|unaccompanied_children|2026-27",
+   "areaCode": "S12000049",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 427284,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "476"
+   ]
+  },
+  {
+   "key": "W06000002|leaving_care|2026-27",
+   "areaCode": "W06000002",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 80730,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "481"
+   ]
+  },
+  {
+   "key": "W06000002|unaccompanied_children|2026-27",
+   "areaCode": "W06000002",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 39039,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "477"
+   ]
+  },
+  {
+   "key": "W06000003|leaving_care|2025-26",
+   "areaCode": "W06000003",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 160534.29,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "481"
+   ]
+  },
+  {
+   "key": "W06000003|unaccompanied_children|2025-26",
+   "areaCode": "W06000003",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 269555,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "477"
+   ]
+  },
+  {
+   "key": "W06000005|leaving_care|2025-26",
+   "areaCode": "W06000005",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 147921.43,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "481"
+   ]
+  },
+  {
+   "key": "W06000005|unaccompanied_children|2025-26",
+   "areaCode": "W06000005",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 189475,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "477"
+   ]
+  },
+  {
+   "key": "W06000010|leaving_care|2025-26",
+   "areaCode": "W06000010",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 286971.42,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "481"
+   ]
+  },
+  {
+   "key": "W06000010|unaccompanied_children|2025-26",
+   "areaCode": "W06000010",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 373802,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "477"
+   ]
+  },
+  {
+   "key": "W06000014|afghan_schemes|2025-26",
+   "areaCode": "W06000014",
+   "group": "afghan_schemes",
+   "yearTag": "2025-26",
+   "lines": 2,
+   "amountGbp": 210504.8,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "551"
+   ]
+  },
+  {
+   "key": "W06000014|unaccompanied_children|2026-27",
+   "areaCode": "W06000014",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 183755,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "477"
+   ]
+  },
+  {
+   "key": "W06000015|leaving_care|2025-26",
+   "areaCode": "W06000015",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 431614.29,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "481"
+   ]
+  },
+  {
+   "key": "W06000018|leaving_care|2025-26",
+   "areaCode": "W06000018",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 39227.14,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "481"
+   ]
+  },
+  {
+   "key": "W06000018|unaccompanied_children|2025-26",
+   "areaCode": "W06000018",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 478049,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "477"
+   ]
+  },
+  {
+   "key": "W06000022|leaving_care|2025-26",
+   "areaCode": "W06000022",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 351578.57,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "481"
+   ]
+  },
+  {
+   "key": "W06000022|unaccompanied_children|2025-26",
+   "areaCode": "W06000022",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 445159,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "477"
+   ]
+  },
+  {
+   "key": "W06000023|leaving_care|2025-26",
+   "areaCode": "W06000023",
+   "group": "leaving_care",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 94191.42,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "481"
+   ]
+  },
+  {
+   "key": "W06000023|leaving_care|2026-27",
+   "areaCode": "W06000023",
+   "group": "leaving_care",
+   "yearTag": "2026-27",
+   "lines": 1,
+   "amountGbp": 71010,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "481"
+   ]
+  },
+  {
+   "key": "W06000023|unaccompanied_children|2025-26",
+   "areaCode": "W06000023",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 355069,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "477"
+   ]
+  },
+  {
+   "key": "W06000023|unaccompanied_children|2026-27",
+   "areaCode": "W06000023",
+   "group": "unaccompanied_children",
+   "yearTag": "2026-27",
+   "lines": 2,
+   "amountGbp": 231056,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ],
+   "references": [
+    "477"
+   ]
+  },
+  {
+   "key": "W06000024|unaccompanied_children|2025-26",
+   "areaCode": "W06000024",
+   "group": "unaccompanied_children",
+   "yearTag": "2025-26",
+   "lines": 1,
+   "amountGbp": 78507,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ],
+   "references": [
+    "477"
+   ]
+  }
+ ],
+ "nonCouncil": [
+  {
+   "key": "DEPARTMENT OF HEALTH SPPG (G)|377",
+   "payee": "DEPARTMENT OF HEALTH SPPG (G)",
+   "recipientType": "health_body",
+   "reference": "377",
+   "group": "regional_partnership",
+   "lines": 1,
+   "amountGbp": 31260,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ]
+  },
+  {
+   "key": "EAST MIDLANDS COUNCIL(G)|373",
+   "payee": "EAST MIDLANDS COUNCIL(G)",
+   "recipientType": "council_association",
+   "reference": "373",
+   "group": "regional_partnership",
+   "lines": 3,
+   "amountGbp": 133500,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ]
+  },
+  {
+   "key": "EAST OF ENGLAND LOCAL GOVERNMENT ASSOCIATION (G)|372",
+   "payee": "EAST OF ENGLAND LOCAL GOVERNMENT ASSOCIATION (G)",
+   "recipientType": "council_association",
+   "reference": "372",
+   "group": "regional_partnership",
+   "lines": 2,
+   "amountGbp": 83192,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ]
+  },
+  {
+   "key": "MIDDLESBROUGH BOROUGH COUNCIL 1 (G)|375",
+   "payee": "MIDDLESBROUGH BOROUGH COUNCIL 1 (G)",
+   "recipientType": "strategic_migration_partnership",
+   "reference": "375",
+   "group": "regional_partnership",
+   "lines": 3,
+   "amountGbp": 135600,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ]
+  },
+  {
+   "key": "NHS LANCASHIRE & SOUTH CUMBRIA ICB (G)|551",
+   "payee": "NHS LANCASHIRE & SOUTH CUMBRIA ICB (G)",
+   "recipientType": "health_body",
+   "reference": "551",
+   "group": "afghan_schemes",
+   "lines": 1,
+   "amountGbp": 90600,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-08"
+   ]
+  },
+  {
+   "key": "SOUTH EAST ENGLAND COUNCILS (G)|379",
+   "payee": "SOUTH EAST ENGLAND COUNCILS (G)",
+   "recipientType": "council_association",
+   "reference": "379",
+   "group": "regional_partnership",
+   "lines": 2,
+   "amountGbp": 97750,
+   "basis": "published_transaction",
+   "sources": [
+    "ho-spend-2026-09"
+   ]
+  }
+ ],
+ "unmatched": [],
+ "rateFit": [
+  {
+   "key": "leaving_care|2025-26",
+   "group": "leaving_care",
+   "financialYear": "2025-26",
+   "test": "A whole multiple of the published weekly rate divided by seven, to within £1.",
+   "incentiveTest": null,
+   "lines": 58,
+   "exactMultiple": 58,
+   "incentive": 0,
+   "neither": 0
+  },
+  {
+   "key": "leaving_care|2026-27",
+   "group": "leaving_care",
+   "financialYear": "2026-27",
+   "test": "A whole multiple of the published weekly rate divided by seven, to within £1.",
+   "incentiveTest": null,
+   "lines": 36,
+   "exactMultiple": 36,
+   "incentive": 0,
+   "neither": 0
+  },
+  {
+   "key": "unaccompanied_children|2025-26",
+   "group": "unaccompanied_children",
+   "financialYear": "2025-26",
+   "test": "A whole multiple of the published nightly rate.",
+   "incentiveTest": "A whole multiple of the smaller published transfer incentive amount.",
+   "lines": 63,
+   "exactMultiple": 60,
+   "incentive": 2,
+   "neither": 1
+  },
+  {
+   "key": "unaccompanied_children|2026-27",
+   "group": "unaccompanied_children",
+   "financialYear": "2026-27",
+   "test": "A whole multiple of the published nightly rate.",
+   "incentiveTest": "A whole multiple of the smaller published transfer incentive amount.",
+   "lines": 41,
+   "exactMultiple": 36,
+   "incentive": 4,
+   "neither": 1
+  }
+ ],
+ "outOfScope": [
+  {
+   "kind": "expense_area",
+   "value": "UKIE - Immigration Enforcement",
+   "reason": "Immigration Enforcement grant lines are not asylum or refugee support. The one such line in August 2026 is paid to a company, and its transaction number has a different form with no scheme reference.",
+   "lines": 1,
+   "amountGbp": 36178.55,
+   "basis": "published_transaction"
+  }
+ ]
+}

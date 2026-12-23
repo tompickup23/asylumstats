@@ -5,6 +5,7 @@
  * area on the other tables, and to the site's page for the area.
  */
 import LeagueTablePage from "../../../components/LeagueTablePage.astro";
+import LeagueTable from "../../../components/LeagueTable.astro";
 import { tablePath } from "../../../lib/league-tables";
 import { getLeagueTableViews, siblingViews, type LeagueTableView } from "../../../lib/league-tables/views";
 
@@ -34,4 +35,21 @@ const related = [
 ];
 ---
 
-<LeagueTablePage table={view} crumbs={crumbs} image={`/og/tables/${parentSlug}.png`} related={related} />
+<LeagueTablePage table={view} crumbs={crumbs} image={`/og/tables/${parentSlug}.png`} related={related}>
+  <LeagueTable
+    id={`table-${view.slug.replace("/", "-")}`}
+    title={view.title}
+    columns={view.columns}
+    rows={view.rows}
+    source={view.source}
+    defaultSort={view.defaultSort}
+    csvName={view.csvPath ? view.slug.replace("/", "-") : null}
+    columnSources={view.columnSources}
+  />
+  {view.csvPath && (
+    <p class="league-hint">
+      Each council links to its own page. On a phone some columns are left out of each card; the{" "}
+      <a href={view.csvPath} download>full CSV</a> has them all.
+    </p>
+  )}
+</LeagueTablePage>
