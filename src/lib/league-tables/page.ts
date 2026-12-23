@@ -60,8 +60,8 @@ export function leagueStructuredData(table: LeagueTable) {
       itemListElement: table.rows.slice(0, table.topCount).map((row, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        name: row.displayName,
-        url: `${SITE_URL}${row.href}`
+        name: row.rowKind === "county" ? `${row.displayName} County Council` : row.displayName,
+        ...(row.href ? { url: `${SITE_URL}${row.href}` } : {})
       }))
     }
   ];

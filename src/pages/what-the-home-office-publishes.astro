@@ -207,7 +207,12 @@ const structuredData = [
         <strong>{formatGbpShort(recon.councilTest.estimatedGbp)}</strong> in {recon.fy}: money for
         housing people, and for looking after children who arrive alone. Searching every
         supplier name in the published file for that year finds{" "}
-        <strong>{formatGbpFull(recon.councilTest.publishedGbp)}</strong>.
+        <strong>{formatGbpFull(recon.councilTest.publishedGbp)}</strong> paid to councils for any
+        purpose: business rates, citizenship ceremonies, refunds, salary costs. The part that
+        carries an asylum code is{" "}
+        <strong>{formatGbpFull(recon.councilTest.publishedAsylumCodedGbp)}</strong>, and it is
+        not recorded as a grant. The files listed grants to councils until November 2018,
+        carried none from December 2018 to July 2026, and list them again from August 2026.
       </p>
       <p class="note">
         Refugee Council is a charity, not a local authority. A search that counted it would

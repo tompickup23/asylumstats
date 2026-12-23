@@ -2213,6 +2213,13 @@
  },
  {
   "publication": "home-office-spending-over-25000-2026",
+  "title": "Home Office: August 2026",
+  "url": "https://assets.publishing.service.gov.uk/media/6b16d9d1b9dd7b976712406b/Home_Office_Spending_Over_25000_August_2026.csv",
+  "file": "home-office-spending-over-25000-2026__Home_Office_August_2026.csv",
+  "bytes": 319362
+ },
+ {
+  "publication": "home-office-spending-over-25000-2026",
   "title": "Home Office: February 2026",
   "url": "https://assets.publishing.service.gov.uk/media/6a06f3b9da82768016cb4013/Home_Office_Spending_Over_25000_Feb_2026.csv",
   "file": "home-office-spending-over-25000-2026__Home_Office_February_2026.csv",
@@ -2255,10 +2262,24 @@
  },
  {
   "publication": "home-office-spending-over-25000-2026",
+  "title": "Home Office: September 2026",
+  "url": "https://assets.publishing.service.gov.uk/media/6b16d9e1b9dd7b976712406c/Home_Office_Spending_Over_25000_September_2026.csv",
+  "file": "home-office-spending-over-25000-2026__Home_Office_September_2026.csv",
+  "bytes": 300345
+ },
+ {
+  "publication": "home-office-spending-over-25000-2026",
   "title": "Independent Office for Police Conduct: April 2026",
   "url": "https://assets.publishing.service.gov.uk/media/6aa02583c5796a7a179c6467/Independent_Office_for_Police_Conduct_2026_-_April.csv",
   "file": "home-office-spending-over-25000-2026__Independent_Office_for_Police_Conduct_April_2026.csv",
   "bytes": 7211
+ },
+ {
+  "publication": "home-office-spending-over-25000-2026",
+  "title": "Independent Office for Police Conduct: August 2026",
+  "url": "https://assets.publishing.service.gov.uk/media/6abbcd343fe1a15db6aff296/Independent_Office_for_Police_Conduct_-_August_2026.csv",
+  "file": "home-office-spending-over-25000-2026__Independent_Office_for_Police_Conduct_August_2026.csv",
+  "bytes": 13200
  },
  {
   "publication": "home-office-spending-over-25000-2026",
@@ -2301,6 +2322,27 @@
   "url": "https://assets.publishing.service.gov.uk/media/6aa0255762ec7fe7bedf5185/Independent_Office_for_Police_Conduct_2026_-_May.csv",
   "file": "home-office-spending-over-25000-2026__Independent_Office_for_Police_Conduct_May_2026.csv",
   "bytes": 9499
+ },
+ {
+  "publication": "home-office-spending-over-25000-2026",
+  "title": "Independent Office for Police Conduct: November 2026",
+  "url": "https://assets.publishing.service.gov.uk/media/6b2021d9b13e8be19e32d1f2/Independent_Office_for_Police_Conduct_2026_P8_-_Submission.csv",
+  "file": "home-office-spending-over-25000-2026__Independent_Office_for_Police_Conduct_November_2026.csv",
+  "bytes": 16949
+ },
+ {
+  "publication": "home-office-spending-over-25000-2026",
+  "title": "Independent Office for Police Conduct: October 2026",
+  "url": "https://assets.publishing.service.gov.uk/media/6b2021c906c5a490a9c730bb/Independent_Office_for_Police_Conduct_2026_P7_-_Submission.csv",
+  "file": "home-office-spending-over-25000-2026__Independent_Office_for_Police_Conduct_October_2026.csv",
+  "bytes": 16192
+ },
+ {
+  "publication": "home-office-spending-over-25000-2026",
+  "title": "Independent Office for Police Conduct: September 2026",
+  "url": "https://assets.publishing.service.gov.uk/media/6ae9c7164bd624c77e5d6846/Independent_Office_for_Police_Conduct_2026_P6_-_Submission.csv",
+  "file": "home-office-spending-over-25000-2026__Independent_Office_for_Police_Conduct_September_2026.csv",
+  "bytes": 15141
  },
  {
   "publication": "transparency-spend-over-25-000",
