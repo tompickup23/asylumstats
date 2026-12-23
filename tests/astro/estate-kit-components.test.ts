@@ -2,7 +2,8 @@
 // API, in the "astro" vitest project), so the import paths and props a page will use are
 // proved without putting a chart on a public page. Fixture figures only, from
 // tests/helpers/estate-kit-fixtures.ts. Each chart must arrive with its source line and its
-// table twin, and with no client script: the kit's wrappers ship none unless `actions` is set.
+// table twin, and with no client script: the kit's wrappers ship none unless `actions` is set,
+// except AreaMap, which since kit 0.10.0 loads one module, the map enhancer.
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
 import AreaMap from "../../src/vendor/estate-kit/src/components/AreaMap.astro";
@@ -81,7 +82,9 @@ describe("estate kit components render in this site's Astro", () => {
         boundaryCredit: "Fixture boundaries.", notDrawn: "nothing outside the two fixture areas."
       }
     });
-    expectChart(html, "Table 5");
+    const script = /<script type="module" src="[^"]*AreaMap\.astro[^"]*"><\/script>/g;
+    expect(html.match(script)).toHaveLength(1);
+    expectChart(html.replace(script, ""), "Table 5");
     // AreaMap opens its table by default.
     expect(html).toMatch(/<details class="ek-twin"[^>]* open/);
   });

@@ -160,9 +160,12 @@ export function headerHtml(c: HeaderConfig, o: HeaderOptions): string {
   const note = `<span class="sh-vh">, current section</span>`;
   const item = (l: MenuLink) => `<li><a class="sh-link" href="${esc(l.href)}"${cur(l.href)}><b>${esc(l.label)}</b><span>${esc(l.description)}</span></a></li>`;
   const list = (s: MenuSection) => `<ul class="sh-links">${s.links.map(item).join("")}</ul>`;
+  // The foot line (mark, domain, tagline and the browse link) is printed once, at the end of
+  // the phone sheet. Until 0.10.0 every open panel ended with it too, so a five section menu
+  // linked the browse page ten times from each page's header (UKD audit, Part D item 2).
   const foot = `<div class="sh-foot"><span class="sh-addr">${look === "band" ? headerMark(c, "") : ""}${esc(c.domain)}</span>${c.tagline ? `<span class="sh-tag">${esc(c.tagline)}</span>` : ""}<a class="sh-end" href="${esc(c.door.browse.href)}">${esc(c.door.browse.label)}</a></div>`;
   const disclosure = (label: string, current: boolean, body: string) =>
-    `<li class="sh-item"><details class="sh-sec" name="sh-sec"${current ? " data-current" : ""}><summary>${esc(label)}${current ? note : ""}${ICON.caret}</summary><div class="sh-panel"><div class="sh-panel-in${c.more ? " sh-cols" : ""}">${body}${foot}</div></div></details></li>`;
+    `<li class="sh-item"><details class="sh-sec" name="sh-sec"${current ? " data-current" : ""}><summary>${esc(label)}${current ? note : ""}${ICON.caret}</summary><div class="sh-panel"><div class="sh-panel-in${c.more ? " sh-cols" : ""}">${body}</div></div></details></li>`;
   const direct = c.links.map((l) => `<li class="sh-item"><a href="${esc(l.href)}"${cur(l.href)}>${esc(l.label)}</a></li>`).join("");
   const secs = c.more
     ? disclosure(c.more.label, c.sections.some(inSec), c.sections.map((s) => `<div class="sh-col"><p class="sh-h">${esc(s.label)}</p><p class="sh-d">${esc(s.description)}</p>${list(s)}</div>`).join(""))

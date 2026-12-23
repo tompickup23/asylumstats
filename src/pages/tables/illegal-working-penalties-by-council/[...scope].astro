@@ -10,10 +10,6 @@
  * scope title is the page's one h1, and the breadcrumb and the line pointing to the full table
  * go inside the head through KitLeague's slots. The head's counts sentence ends "Named
  * penalties are not all penalties.", which these pages need, since the limits are not here.
- *
- * The kit types `level` as 2 or 3 (0.9.2) but writes `h${level}`, so 1 gives an h1. The cast is
- * the smallest change that gives one h1; tests/kit-league.test.ts fails if the kit stops
- * honouring it. The kit option wanted: `level?: 1 | 2 | 3`, for a table that opens its page.
  */
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
@@ -51,7 +47,7 @@ const og = process.env.BUILD_OG === "1" && page.og ? page.og.href : `/og/tables/
 
 <BaseLayout mainClass="main-under-band" title={page.title} brandTitle={false} description={page.description} image={og} structuredData={[breadcrumbListNode(crumbs, pageUrl)]}>
   <article class="league shell">
-    <KitLeague html={leaguePageHtml({ ...data, limits: undefined }, page, { brand: false, underBand: true, level: 1 as unknown as 2 })}>
+    <KitLeague html={leaguePageHtml({ ...data, limits: undefined }, page, { brand: false, underBand: true, level: 1 })}>
       <Breadcrumbs slot="start" items={crumbs} />
       <p slot="lead" class="league-pointer">
         <a href={tablePath(PENALTY_TABLE_SLUG)}>Every council</a> has the notes, the sources and what this table is not.

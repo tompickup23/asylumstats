@@ -1,0 +1,20 @@
+---
+/**
+ * A hex cartogram (0.10.0): one hex per area from an Open Innovations layout, beside a true map
+ * or a table, never alone. Whole without script; map.client.ts adds the one tab stop, arrow
+ * keys, the pin and find. Styles: @tompickup23/estate-kit/map.css.
+ */
+import ChartFigure, { type Props as ChartFigureProps } from "./ChartFigure.astro";
+// The enhancer's marks (the current area, the pin, the card): loaded with the component, so a
+// keyboard reader always sees where they are.
+import "./map.css";
+import { hexMap, type HexMapOptions } from "../../dist/src/index.js";
+type Props = HexMapOptions & { csv?: ChartFigureProps["csv"]; tableOpen?: boolean; class?: string };
+const { tableOpen = true, class: className, csv, ...opts } = Astro.props;
+const out = hexMap(opts as HexMapOptions);
+---
+<ChartFigure csv={csv} out={out} keys={opts.kind === "fixed" ? Object.values(opts.values) : []} tableOpen={tableOpen} class={className} id={`${opts.id}-table`} />
+<script>
+  import { enhanceMaps } from "./map.client.ts";
+  enhanceMaps(document);
+</script>
