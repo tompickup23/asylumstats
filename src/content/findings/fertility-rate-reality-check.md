@@ -14,7 +14,7 @@ seo_description: "ONS 2024 births give White British an empirical TFR near 1.31,
 
 **Every ethnic demographic model in use today overestimates White British fertility.**
 
-ONS Linked Births 2024. 567,460 births with ethnicity recorded. gives us the first opportunity to compute empirical fertility rates by ethnic group from recent official data. The results challenge the assumptions baked into every published projection.
+ONS linked births for 2024 (Table 5: 567,460 live births in England, by ethnic group) gives us the first opportunity to compute empirical fertility rates by ethnic group from recent official data. The results challenge the assumptions baked into every published projection.
 
 **White British TFR: 1.31.** Academic models use 1.55 (Coleman and Dubuc, 2010; Rees et al., 2012). Census 2021 child-woman ratios imply 1.71. The actual rate in 2024 is 1.31. below replacement (2.1) and below any assumption currently in use. 304,244 births to White British mothers from a female population aged 15-44 of approximately 6.97 million.
 
@@ -28,5 +28,7 @@ ONS Linked Births 2024. 567,460 births with ethnicity recorded. gives us the fir
 - Black Caribbean to White British: 0.86× (lower than WBI)
 
 **The model implication.** The HP model uses Census 2021 child-woman ratios, based on 2016-2021 births (children aged 0-4 in 2021). ONS 2024 data shows fertility has fallen further since, particularly for White British, so WBI births are falling faster than the model's CWR-based fertility implies. That is an argument about an input that has moved since the base year, and it points one way. It is not a measured property of the model: on the out-of-sample test the White British bias is +0.05pp, close to unbiased, and the settings replaced in August 2026 ran the other way from the claim once made here, projecting change too fast rather than too slow.
+
+**What the 1.31 is.** It is this site's estimate, not an ONS figure. The ONS workbook gives births by ethnic group and no fertility rate for any group. The estimate divides by 6.97 million White British women aged 15-44, from a custom Census dataset. ONS's Census 2021 count for England is 7,105,249, which would make the estimate about 1.28.
 
 **Methodology:** Empirical TFR ≈ (annual births by ethnicity) / (female population aged 15-44 by ethnicity) × 30. Female population denominators from Census 2021 custom dataset. This is a simplified computation. precise TFRs require age-specific rates. ONS births data includes age of mother, enabling precise ASFR computation in future model updates.

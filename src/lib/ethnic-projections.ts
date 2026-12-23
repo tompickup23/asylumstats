@@ -2,9 +2,7 @@ import rawProjections from "../data/live/ethnic-projections.json";
 import validation from "../data/live/out-of-sample-validation.json";
 import censusManifest from "../../data/raw/manifests/census_ethnic_groups.json";
 import { plausibleThrough } from "./projection-plausibility";
-// Barnsley (E08000038 to E08000016) and Sheffield (E08000039 to E08000019); the one copy
-// the area comparisons transform also reads.
-import areaCodeAliases from "../data/area-code-aliases.json";
+import { AREA_CODE_ALIASES, publisherAreaCode } from "./area-codes";
 
 export interface EthnicGroup {
   white_british: number;
@@ -227,11 +225,11 @@ export function getEthnicCompositionTimeline(areaCode: string): Array<{
  * pair for county totals. Every per-area lookup below goes through projectionCode,
  * so a page keyed on either code finds the one record.
  */
-export const PROJECTION_CODE_ALIASES: Readonly<Record<string, string>> = areaCodeAliases.aliases;
+export const PROJECTION_CODE_ALIASES: Readonly<Record<string, string>> = AREA_CODE_ALIASES;
 
 /** The code the projection file holds for an authority given under either code. */
 export function projectionCode(areaCode: string): string {
-  return PROJECTION_CODE_ALIASES[areaCode] ?? areaCode;
+  return publisherAreaCode(areaCode);
 }
 
 function areaRecord(areaCode: string): AreaEthnicProjection | undefined {

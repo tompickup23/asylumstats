@@ -81,13 +81,13 @@
     "sourceUrl": "https://www.gov.uk/guidance/role-of-sponsors-voluntary-and-community-sector-councils-and-where-to-focus-tariff-funding-homes-for-ukraine"
   },
   {
-    "name": "National Audit Office asylum accommodation investigation",
+    "name": "National Audit Office asylum accommodation contracts report (HC 874)",
     "type": "official scrutiny",
     "coverage": "UK",
     "scope": "route_specific",
     "publiclyIncluded": "yes",
     "use": "Hotel cost share, daily-cost context, and contract forecast drift for the asylum accommodation system.",
-    "sourceUrl": "https://www.nao.org.uk/reports/investigation-into-asylum-accommodation/"
+    "sourceUrl": "https://www.nao.org.uk/reports/the-home-offices-asylum-accommodation-contracts/"
   },
   {
     "name": "Home Affairs Committee asylum accommodation report",

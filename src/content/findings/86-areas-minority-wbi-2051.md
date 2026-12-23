@@ -14,6 +14,11 @@ seo_title: "87 councils projected minority White British by 2051"
 seo_description: "87 local authorities in England and Wales are projected below a 50% White British share by 2051. 58 of them have a White British majority today."
 ---
 
+> **Correction, 23 December 2026.** The piece gave a White British total fertility rate of
+> 1.31 as a driver of the projection. That was this site's own rough estimate, not
+> an ONS rate, and the model does not use it, so it is removed. No projected figure
+> changes.
+
 > **Correction, 19 December 2026.** Model v8.1 replaces model v8.0 and projects
 > all 318 councils in England and Wales from one run; until now 49 of them carried
 > projections from an earlier run. The count is now **87**, not 86, and **58** of
@@ -122,7 +127,8 @@ piece previously said they agreed to within half a point and called that a check
 on the recalibration; that agreement came from a cohort-component run with an
 error in it, and it does not hold on the corrected run.
 
-Three things drive it. Fertility: White British TFR 1.31, below replacement. Age
+Three things drive it. Births: the model carries forward the number of young
+children per woman that each group had in the Census. Age
 structure: the White British population is older, dying faster than it replaces
 itself. Migration: selective out-migration of White British to surrounding areas,
 combined with international in-migration to cities.

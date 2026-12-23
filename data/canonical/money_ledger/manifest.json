@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-21T17:45:36.248Z",
+  "generated_at": "2026-12-23T23:15:05.523Z",
   "dataset_id": "money_ledger",
   "source_files": [
     {
       "name": "contractLedger",
       "path": "data/manual/asylum-contract-ledger.csv",
-      "sha256": "ac7b5c7a21b5ffd8968999d688e5caa8b1611ce36aa1832feef696b49ea35575"
+      "sha256": "4a9f6c22bb1bc2956b10876205854cb70061ac81b041cd2aa67da8308e6f620a"
     },
     {
       "name": "hotelEntityLedger",
       "path": "data/marts/hotel_entities/hotel-entity-ledger.json",
-      "sha256": "1fa8418273eddd54038e640faea4b311425832972eb74ad8fc7f863c56540c87"
+      "sha256": "301e209797466edfbcd3012bd2b7972a3ddaf012eadd1d4ed432aca4443669d9"
     },
     {
       "name": "followMoney",

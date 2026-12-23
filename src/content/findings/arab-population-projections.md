@@ -3,15 +3,27 @@ headline: "Arab share projected to at least triple in 65 of 311 councils by 2051
 date: "2026-04-14"
 corrected: "2026-12-19"
 category: demographics
-stat_value: "319K"
+stat_value: "332K"
 stat_label: "Arab population (Census 2021)"
 verdict: info
 source_url: "https://www.ons.gov.uk/datasets/create"
 source_label: "ONS Census 2021 Custom Dataset"
-summary: "Our model is the first to project the Arab ethnic group separately. Census 2021 counts 319,452 people identifying as Arab. previously hidden inside 'Other ethnic group'. In areas like Brent (5.3% to 12.9%) and Westminster (7.6% to 9.5%), the Arab population is projected to grow faster than most other groups."
+summary: "Our model is the first to project the Arab ethnic group separately. Census 2021 counts 331,856 people identifying as Arab in England and Wales, previously hidden inside 'Other ethnic group'. In areas like Brent (5.3% to 12.9%) and Westminster (7.6% to 9.5%), the Arab population is projected to grow faster than most other groups."
 seo_title: "Arab share projected to at least triple in 65 councils by 2051"
-seo_description: "The first projection to separate the Arab ethnic group from 'Other'. Census 2021 counts 319,452 people; Brent goes from 5.3% to 12.9%."
+seo_description: "The first projection to separate the Arab ethnic group from 'Other'. Census 2021 counts 331,856 people; Brent goes from 5.3% to 12.9%."
 ---
+
+> **Correction, 23 December 2026.** This page gave the Census 2021 Arab population as
+> **319,452**, 0.58% of England's population. That count matches neither England
+> (320,215), nor England and Wales, nor the projection model's own base. It is
+> **331,856** in England and Wales, 0.56% of usual residents (ONS, Census 2021,
+> TS021, version 3; the same count is in GOV.UK's Ethnicity facts and figures).
+> The page also said asylum seekers from Iraq, Syria, Yemen and Libya all had grant
+> rates above 80%, would mostly identify as Arab, and that the model made the link
+> to Arab population growth quantifiable. The Home Office puts the initial grant
+> rate for Syrians at 10% in the year ending September 2026, the mapping rested on
+> an estimate made by hand, and the model holds no immigration status. All three
+> claims are withdrawn.
 
 > **Correction, 19 December 2026.** The headline said the Arab population was
 > projected to triple in **20** councils by 2051. That count was never brought up
@@ -33,7 +45,7 @@ seo_description: "The first projection to separate the Arab ethnic group from 'O
 
 Census 2021 introduced a standalone "Arab" ethnic category. Previous projections, including NEWETHPOP and our own earlier model, lumped Arab with "Other ethnic group", making it invisible in demographic analysis. Our v8.1 model, built on the ONS Census 2021 custom dataset with 20 ethnic groups, projects the Arab group for every council in England and Wales except the Isles of Scilly, whose Census base is fitted and carries no Arab group. The model was recalibrated on 13 August 2026 against an out-of-sample test, because the previous settings projected minority growth too fast.
 
-**There are 319,452 people who identified as Arab in Census 2021. 0.58% of England's population.** By 2051 the projection takes the Arab share to **1.2%**, weighted by 2021 population across the 311 councils where 2051 is publishable and the model projects the Arab group, with far higher concentrations in specific areas. The 2051 share is at least three times the 2021 share in 65 of those 311 councils, on the shares the projection file holds to two decimal places; most start from a base under half a percent.
+**331,856 people in England and Wales identified as Arab in Census 2021, 0.56% of usual residents** (ONS, TS021). By 2051 the projection takes the Arab share to **1.2%**, weighted by 2021 population across the 311 councils where 2051 is publishable and the model projects the Arab group, with far higher concentrations in specific areas. The 2051 share is at least three times the 2021 share in 65 of those 311 councils, on the shares the projection file holds to two decimal places; most start from a base under half a percent.
 
 **Arab share of the population, 2021 and 2051:**
 - Brent: 5.3% to 12.9%
@@ -45,6 +57,6 @@ Census 2021 introduced a standalone "Arab" ethnic category. Previous projections
 - Birmingham: 1.7% to 4.6%
 - Kingston upon Thames: 2.1% to 4.1%
 
-**The asylum link:** The nationality-to-ethnicity mapping shows that asylum seekers from Iraq, Syria, Yemen, and Libya (all with 80%+ grant rates) will primarily identify as Arab in Census terms. Arab population growth is therefore partly driven by successful asylum claims and subsequent family reunion. This is the first model to make that link quantifiable.
+**What this does not show.** The Census does not record immigration status and the model does not use it, so nothing here says how much of the projected growth comes from asylum.
 
 **Methodology:** Hamilton-Perry v8.1 with 20 ethnic groups (UK Demographics, published 14 December 2026). Census 2021 direct observations for 302 councils; for the 16 the custom dataset suppresses, bases fitted to Census tables RM032 and TS009. Arab group separated from "Other" for the first time. CWR-implied TFR for Arab population: approximately 2.02 (above White British 1.71). Held by age and sex to control totals built from ONS and Welsh Government estimates and projections. These are demographic projections assuming 2011-2021 patterns persist, not forecasts.
