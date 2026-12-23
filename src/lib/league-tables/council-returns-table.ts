@@ -17,7 +17,7 @@ import { combinable } from "../council-money-basis";
 import { englandReturns, loadCouncilReturns, returnsSource } from "../council-returns";
 import { DESCRIPTION_FONT_PX, DESCRIPTION_LIMIT_PX, firstThatFits } from "../serp";
 import { MONEY_HUB, countyCouncils, countyRow, isCountyCode, listWords, moneyOrder, placeRow, poundsWords, returnsLeagueSource, returnsLine, rowName, yearWords } from "./council-money";
-import { areas, competitionRanks, n, tableCsvPath } from "./shared";
+import { areas, competitionRanks, n } from "./shared";
 import type { ColumnSource, LeagueColumn, LeagueRow, LeagueTable } from "./types";
 
 export const RETURNS_TABLE_SLUG = "council-asylum-spending-and-grants";
@@ -250,7 +250,7 @@ export function councilAsylumSpendingAndGrants(): LeagueTable {
     hub: MONEY_HUB,
     counts: [
       `Every council in England on MHCLG's Revenue Outturn time series for ${words}: the councils the site has a page for, and the ${rows.filter((r) => r.rowKind === "county").length} county councils of the two-tier areas, which run children's and adult social care for their districts. County rows are marked and not linked, because the site has no county pages.`,
-      `Money is published in £ thousand and shown here in whole pounds; the CSV says so in each heading. Net current expenditure is spending less the income the council booked against the line, so it can be below zero.`,
+      `Money is published in £ thousand and shown here in whole pounds. Net current expenditure is spending less the income the council booked against the line, so it can be below zero.`,
       `England figures in the answer are MHCLG's published England rows, which are grossed up for returns not received; they are not sums of the rows below.`
     ],
     excludes: [
@@ -269,10 +269,9 @@ export function councilAsylumSpendingAndGrants(): LeagueTable {
       "A zero is a zero the council reported. Most district councils report nothing on the children's lines because the county runs those services."
     ],
     nullMeaning: `"Not submitted" means the council had not sent that return when MHCLG published the file; "Two rows of that name in the return" means the file cannot say which row is line 839. Neither is a zero.`,
-    csvBlank: "blank where no figure was published, with the reason in the notes column",
     nextRelease: "MHCLG revises the outturn file twice a year. The table moves to a new year when it is added to the council returns data.",
     topCount: 10,
     related: [ "asylum-dispersal-grant-by-council", "unaccompanied-asylum-seeking-children-grants-by-council" ],
-    csvPath: tableCsvPath(RETURNS_TABLE_SLUG)
+    csvPath: null
   };
 }

@@ -72,7 +72,7 @@ function buildLlmsTxt(): string {
     "",
     link("figures.json", "/figures.json", "figures printed on the site, each with its page, value, basis and source."),
     link("local-authority-asylum-support.csv", "/data/local-authority-asylum-support.csv", "people on asylum support in each local authority by accommodation type, from the Home Office release, with rates per 10,000 people."),
-    ...tables.map((t) => link(`${t.slug}.csv`, tableCsvPath(t.slug), `the ${t.title.toLowerCase()} table as a file, in its default order.`)),
+    ...tables.filter((t) => t.csvPath).map((t) => link(`${t.slug}.csv`, tableCsvPath(t.slug), `the ${t.title.toLowerCase()} table as a file, in its default order.`)),
     link("area-cost.csv", "/data/area-cost.csv", "the cost model behind /cost/, one row per area."),
     link("area-cost-metadata.json", "/data/area-cost-metadata.json", "sources, notes and UK totals for area-cost.csv."),
     link("ho-asylum-entities.json", "/data/ho-asylum-entities.json", "organisations paid against an asylum classification in Home Office spending over £25,000."),

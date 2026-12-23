@@ -27,7 +27,7 @@ const { table } = Astro.props;
     rows={table.rows}
     source={table.source}
     defaultSort={table.defaultSort}
-    csvName={table.slug}
+    csvName={table.csvPath ? table.slug : null}
     columnSources={table.columnSources}
   />
   {table.cautions && (
@@ -42,8 +42,9 @@ const { table } = Astro.props;
     </aside>
   )}
   <p class="league-hint">
-    Each council links to its own page. On a phone some columns are left out of each card; the{" "}
-    <a href={table.csvPath} download>full CSV</a> has them all.
+    {table.csvPath
+      ? <>Each council links to its own page. On a phone some columns are left out of each card; the <a href={table.csvPath} download>full CSV</a> has them all.</>
+      : <>Each council links to its own page. On a phone some columns are left out of each card; a wider screen shows them all.</>}
   </p>
 </LeagueTablePage>
 

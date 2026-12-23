@@ -2,7 +2,7 @@
  * Refugee scheme money the Cabinet Office grants register lists as awarded to each council:
  * Homes for Ukraine, the Afghan schemes and refugee resettlement (scope label
  * local_route_relevant: named schemes for the routes the site covers). The latest edition is
- * drawn; every earlier edition is in the CSV, one column per scheme group and year, never
+ * drawn; earlier editions are built as columns but not shown (the table offers no download), never
  * added across years or across groups.
  *
  * Homes for Ukraine money goes to upper-tier councils, so in two-tier areas the county
@@ -16,7 +16,7 @@ import {
   AWARDED_NOTE, MONEY_HUB, awardFor, schemeList, countyCouncils, countyRow, listWords, moneyOrder, placeRow, poundsWords,
   registerEditions, registerLeagueSource, rowName, yearWords
 } from "./council-money";
-import { areas, n, tableCsvPath } from "./shared";
+import { areas, n } from "./shared";
 import type { LeagueColumn, LeagueRow, LeagueTable } from "./types";
 
 export const REFUGEE_TABLE_SLUG = "refugee-scheme-grants-by-council";
@@ -114,7 +114,7 @@ export function refugeeSchemeGrantsByCouncil(): LeagueTable {
   const answer =
     `In ${latestWords} the Cabinet Office grants register lists ${ukraine}. ` +
     `It lists ${afghan}, and ${resettlement}. ` +
-    `Every figure is an amount awarded under the funding agreement, not a payment, and the earlier editions are in the CSV.`;
+    `Every figure is an amount awarded under the funding agreement, not a payment.`;
 
   return {
     slug: REFUGEE_TABLE_SLUG,
@@ -134,7 +134,7 @@ export function refugeeSchemeGrantsByCouncil(): LeagueTable {
     answer,
     figure: poundsWords(total(lead.group, latest).amount),
     figureLabel: `Homes for Ukraine awarded to councils, ${latestWords}, grants register`,
-    summary: `Every UK council by Homes for Ukraine, Afghan and resettlement grants awarded in ${latestWords}, earlier years in the CSV.`,
+    summary: `Every UK council by Homes for Ukraine, Afghan and resettlement grants awarded in ${latestWords}.`,
     limits: [
       AWARDED_NOTE,
       "Three schemes side by side. Each column is one scheme group and one year; they are never added together.",
@@ -146,7 +146,7 @@ export function refugeeSchemeGrantsByCouncil(): LeagueTable {
     source: registerLeagueSource(latest, editions[0]),
     hub: MONEY_HUB,
     counts: [
-      `Every award the Cabinet Office government grants register lists under Homes for Ukraine, the Afghan resettlement and relocation schemes and refugee resettlement, placed on a council by the recipient name the register prints. The page shows the ${latest} edition; the CSV has every edition held (${editions.join(", ")}), one column per scheme group and year.`,
+      `Every award the Cabinet Office government grants register lists under Homes for Ukraine, the Afghan resettlement and relocation schemes and refugee resettlement, placed on a council by the recipient name the register prints. The page shows the ${latest} edition, the latest of those held (${editions.join(", ")}).`,
       `County councils have rows of their own, marked and not linked, because the site has no county pages. A district whose county holds the award reads "See county council row".`
     ],
     excludes: [
@@ -161,10 +161,9 @@ export function refugeeSchemeGrantsByCouncil(): LeagueTable {
       `"Not in the register" means the register lists no award to that council under the scheme in that edition. It is not a finding that nothing was paid.`
     ],
     nullMeaning: `"Not in the register" means the grants register lists no award to that council under that scheme in that edition, which is not the same as nothing paid. "See county council row" means the award went to the county council.`,
-    csvBlank: "blank where the register lists no award",
     nextRelease: "The Cabinet Office publishes the register once a year. The table moves to the next edition when it is added to the register data.",
     topCount: 10,
     related: ["asylum-ukraine-afghan-by-council", "asylum-dispersal-grant-by-council"],
-    csvPath: tableCsvPath(REFUGEE_TABLE_SLUG)
+    csvPath: null
   };
 }

@@ -117,7 +117,7 @@ export function registerEdition(edition: string) {
 /**
  * The register's title without its own " - " ("Government grants register 2024 to 2025 -
  * scheme and award data" reads "Government grants register 2024 to 2025: scheme and award
- * data"). The verbatim title is in the CSV and the file name.
+ * data"). The verbatim title stays in the data.
  */
 export const registerTitle = (edition: string) => registerEdition(edition).title.replace(/\s+-\s+/g, ": ");
 

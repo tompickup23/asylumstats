@@ -19,7 +19,8 @@ interface Props {
   rows: LeagueRow[];
   source: LeagueSource;
   defaultSort: { key: string; direction: "ascending" | "descending" };
-  csvName: string;
+  /** File name for the download of the current view; null draws no download button. */
+  csvName: string | null;
   columnSources?: ColumnSource[];
 }
 
@@ -47,7 +48,7 @@ const short = (column: LeagueColumn) => column.short ?? column.label;
 const count = rows.length.toLocaleString("en-GB");
 ---
 
-<div class="lt" id={id} data-league-table data-csv-name={csvName} data-source={sourceLine(source)}>
+<div class="lt" id={id} data-league-table data-csv-name={csvName ?? undefined} data-source={sourceLine(source)}>
   <div class="lt-controls" data-lt-controls hidden>
     <label class="lt-field lt-field-search">
       <span>Find a council</span>
@@ -66,7 +67,7 @@ const count = rows.length.toLocaleString("en-GB");
     </label>
     <div class="lt-actions">
       <button type="button" class="lt-button lt-reset" data-lt-reset hidden>Reset</button>
-      <button type="button" class="lt-button" data-lt-csv>Download this view (CSV)</button>
+      {csvName && <button type="button" class="lt-button" data-lt-csv>Download this view (CSV)</button>}
     </div>
     <p class="lt-count" data-lt-count aria-live="polite">Showing {count} of {count} councils</p>
   </div>

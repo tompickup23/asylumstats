@@ -78,9 +78,11 @@ const unpublished = table.columns.some((c) => !c.nullLabel && table.rows.some((r
     </p>
   ))}
   {next && <p>{next}</p>}
-  <p>
-    <a href={table.csvPath} download>Download the whole table (CSV)</a>: every council, raw numbers, {table.csvBlank ?? "blank where the Home Office printed none"}, with the source on each row.
-  </p>
+  {table.csvPath && (
+    <p>
+      <a href={table.csvPath} download>Download the whole table (CSV)</a>: every council, raw numbers, {table.csvBlank ?? "blank where the Home Office printed none"}, with the source on each row.
+    </p>
+  )}
 </section>
 
 <PlaceCite
