@@ -1,0 +1,22 @@
+---
+/**
+ * The strip under a finding, an explainer and the convictions by nationality pages. Set after the
+ * article, never inside it. On pages kept apart (see src/lib/onward-links.ts) it is site navigation
+ * in neutral words: no topic, no headline, no figure.
+ */
+import { getCollection } from "astro:content";
+import OnwardLinks from "./OnwardLinks.astro";
+import { siteLinks } from "../lib/onward-links";
+
+interface Props {
+  keptApart: boolean;
+  /** The finding this strip is under, so it never links to itself. */
+  currentSlug?: string;
+  maxWidth: number;
+}
+
+const { keptApart, currentSlug, maxWidth } = Astro.props;
+const links = siteLinks(await getCollection("findings"), { keptApart, currentSlug });
+---
+
+<OnwardLinks heading="More from this site" links={links} maxWidth={maxWidth} />

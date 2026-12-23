@@ -7,6 +7,8 @@ import ShareButton from "../../components/ShareButton.astro";
 import TrueCostAnswer from "../../components/TrueCostAnswer.astro";
 import FindingBody from "../../components/FindingBody.astro";
 import RelatedFindings from "../../components/RelatedFindings.astro";
+import MoreFromSite from "../../components/MoreFromSite.astro";
+import { findingKeptApart } from "../../lib/onward-links";
 import { getCollection } from "astro:content";
 import { articleAttribution, buildAbsoluteUrl, breadcrumbListNode } from "../../lib/site";
 import { FINDING_VIDEOS, videoObjectNode } from "../../lib/finding-videos";
@@ -200,6 +202,7 @@ const verdictLabel: Record<string, string> = {
 
     <RelatedFindings findings={relatedFindings} verdictColor={verdictColor} />
   </article>
+  <MoreFromSite keptApart={findingKeptApart(findingSlug)} currentSlug={findingSlug} maxWidth={720} />
 </BaseLayout>
 
 <style>
@@ -229,6 +232,7 @@ const verdictLabel: Record<string, string> = {
   .finding-detail-meta {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 1rem;
     margin-bottom: 1rem;
   }

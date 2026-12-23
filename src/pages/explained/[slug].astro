@@ -10,6 +10,8 @@ import ExplainerTable from "../../components/ExplainerTable.astro";
 import AskedAndAnswered from "../../components/AskedAndAnswered.astro";
 import TrendChart from "../../components/TrendChart.astro";
 import ShareButton from "../../components/ShareButton.astro";
+import MoreFromSite from "../../components/MoreFromSite.astro";
+import { explainerKeptApart } from "../../lib/onward-links";
 import { getExplainers, TOPIC_LABELS, type Explainer } from "../../lib/explainers";
 import { SITE_URL, articleAttribution, buildAbsoluteUrl, breadcrumbListNode } from "../../lib/site";
 
@@ -96,6 +98,7 @@ const charts = [explainer.answerChart, explainer.chart, ...(explainer.moreCharts
 
     <ExplainerRelated explainer={explainer} />
   </article>
+  <MoreFromSite keptApart={explainerKeptApart(explainer)} maxWidth={760} />
 </BaseLayout>
 
 <style>

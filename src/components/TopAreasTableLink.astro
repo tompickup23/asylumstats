@@ -1,0 +1,23 @@
+---
+/** Under the homepage's top areas: the same measure for every council, in one table. */
+import { tableLink } from "../lib/onward-links";
+
+const { href } = tableLink("asylum-seekers-by-council");
+---
+
+<p class="table-link"><a href={href}>Compare every council in one table &rarr;</a></p>
+
+<style>
+  .table-link {
+    margin: 0.75rem 0 0;
+  }
+  .table-link a {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .table-link a:hover {
+    text-decoration: underline;
+  }
+</style>
