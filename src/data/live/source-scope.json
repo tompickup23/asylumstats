@@ -214,5 +214,32 @@
     "publiclyIncluded": "no",
     "use": "Amounts awarded to each council under named asylum, refugee and Homes for Ukraine schemes, from the Cabinet Office register of government grants. Awarded as per the funding agreement, not amounts paid; a scheme is used only when it is named in the register and checked by hand.",
     "sourceUrl": "https://www.gov.uk/government/statistics/government-grants-statistics-2024-to-2025"
+  },
+  {
+    "name": "Revenue Outturn multi-year data set and RG detailed grants (2017-18 to 2025-26)",
+    "type": "official local",
+    "coverage": "Council and financial year, England",
+    "scope": "local_route_relevant",
+    "publiclyIncluded": "no",
+    "use": "What each council reported spending on the three asylum lines of its RO3 return (lines 18, 26 and 49), and the Home Office asylum grants (RG line 839) and Homes for Ukraine grant (line 541) it recorded, in £ thousand from MHCLG. The spending lines are a floor, because fostering and residential placements for unaccompanied children are recorded on general lines, and the grant line mixes schemes, so the two are never set against each other.",
+    "sourceUrl": "https://www.gov.uk/government/statistics/local-authority-revenue-expenditure-and-financing-england-revenue-outturn-multi-year-data-set"
+  },
+  {
+    "name": "Revenue Account budget 2026-27 (RA), lines 326 and 349",
+    "type": "official local",
+    "coverage": "Council, England, 2026-27",
+    "scope": "local_route_relevant",
+    "publiclyIncluded": "no",
+    "use": "What each council planned to spend on children's social care for asylum seekers and on asylum seeker support in 2026-27, in £ thousand from MHCLG. A budget, so never added to or set against outturn.",
+    "sourceUrl": "https://www.gov.uk/government/statistics/local-authority-revenue-expenditure-and-financing-england-2026-to-2027-budget-individual-local-authority-data"
+  },
+  {
+    "name": "Children looked after in England: unaccompanied asylum-seeking children by council",
+    "type": "official local",
+    "coverage": "Council with children's services, England, 31 March 2022 to 2026",
+    "scope": "local_route_relevant",
+    "publiclyIncluded": "no",
+    "use": "The number of unaccompanied asylum-seeking children each council looked after on 31 March, from the Department for Education, with its suppressed cells kept as published.",
+    "sourceUrl": "https://explore-education-statistics.service.gov.uk/find-statistics/children-looked-after-in-england-including-adoptions"
   }
 ]

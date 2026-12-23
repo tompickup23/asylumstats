@@ -353,6 +353,57 @@ Data only so far: no page reads it yet.
   apart. The transform refuses unless council + unmatched + not a council equals each scheme's
   file total to the penny.
 
+## Council returns (added 23 Dec 2026)
+
+What councils in England told central government about asylum money, and the unaccompanied children
+they look after. Data only so far: no page reads it yet. Loader `src/lib/council-returns.ts`
+(`returnsForArea()` adds the county's rows to a district with `viaCounty`; either Barnsley or Sheffield
+code works). Mart `data/marts/council_returns/council-returns.json`, synced to
+`src/data/live/council-returns.json` (gitignored). Extract and `SOURCE.md` in
+`data/canonical/council_returns/`; `data/raw/council_returns/_manifest.json` tracked, raw files not.
+
+| Series | Basis | Source | Unit |
+|---|---|---|---|
+| `outturn_spending`: RO3 lines 18, 26, 49, total expenditure, total income, net current expenditure | `council_outturn` | MHCLG Revenue Outturn multi-year CSV, 2017-18 on (line 18 from 2022-23) | £ thousand |
+| `grants_reported`: RG line 839 "Asylum Seekers", line 541 "Homes for Ukraine" | `council_outturn` | RG detailed grants ODS per year from 2022-23; line 541 from the multi-year CSV (2025-26 on) | £ thousand |
+| `budget`: RA lines 326 and 349 | `council_budget` | MHCLG Revenue Account budget 2026-27 part 1 | £ thousand |
+| `children_looked_after`: unaccompanied asylum-seeking children on 31 March | `published_count` | Department for Education, CLA on 31 March by characteristics, by local authority | children |
+
+The bases are listed once in `src/lib/council-money-basis.ts` (shared with the grants register);
+`combinable()` throws on two bases or two series. Figures sit side by side, never summed.
+
+- **The floor rule.** Fostering and residential placements for unaccompanied children are recorded on
+  RO3 lines 16 and 17 with every other child's, so lines 18, 26 and 49 understate what councils spend
+  on asylum. Never call them the cost of asylum to a council.
+- **The no-shortfall rule.** Line 839 is "Home Office asylum grants as the council reported them": the
+  guidance says children's and leaving care grants, yet shire districts report on it and some put their
+  dispersal grant there. No shortfall, gap, deficit or "underfunded" may be computed, stated or implied
+  from these returns, in copy, tables, cards or keys. Tests ban the words in the mart and loader.
+- **Units.** Money is £ thousand as published (some RG cells have two decimals); the transform refuses
+  a file that does not say so. Counts keep the Department for Education's markers (`c` suppressed,
+  `z` not applicable) with a null count; never fill one.
+- **Not submitted.** A council that had not sent its return is kept with status `not submitted` and
+  null figures, never zero. England rows are MHCLG's, grossed up for those councils: use them, never a
+  sum of councils.
+- **Reconciliation rule** (the transform refuses otherwise): England equals the class total rows within
+  one £ thousand per class; each class total equals its councils within five, unless that year's files
+  say the class was grossed up for a missing return or uplifted (RO3 2022-23 note 3 uplifted lines 16 to
+  19 for London Boroughs and Shire Counties). No England row exists for line 839.
+- **Two rows, one name.** Some councils typed a grant with the pre-filled name, so their sheet has two
+  "Asylum Seekers" rows. The file cannot say which is line 839: the figure is null and both rows are
+  kept in `rowsAsPublished`. Write-in grant names are listed in `rg-write-ins.csv`, never in the mart.
+- **Codes.** Abolished councils come from the Revenue Outturn metadata workbook
+  (`abolished-councils.csv`) and keep the code the file used that year; nothing is back-cast.
+- **Run by hand, not in `refresh-data.yml`.** The RG and RA files change name every year, the
+  multi-year CSV is revised twice a year, and the plan holds every council money mart off the refresh
+  job until it has run clean twice by hand. `npm run ingest:councilreturns` = `fetch:councilreturns`
+  (URLs from the GOV.UK content API and the explore-education-statistics API, magic-byte sniff, bot check
+  pages refused, each sha256 printed against the 23 Dec 2026 hash) then `transform:councilreturns`.
+- **To add a year.** Outturn and RG: the fetch finds the next year's page on its own once GOV.UK
+  publishes it; run the ingest and read the reconciliation. Budget: add the new RA page to the fetch
+  script (the transform reads lines by number, so check 326 and 349 still mean the same). DfE: the
+  latest release is found by title. Then `npm test`.
+
 ## Cross-repo integration
 
 **Consumed by another repo (10 Aug 2026):**
