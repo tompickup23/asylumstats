@@ -16,7 +16,7 @@ seo_description: "Supplier profit on the asylum accommodation contracts has aver
 
 **Five of the seven contracts have exceeded their profit-share thresholds.** Those thresholds differ between contracts, and passing one means a share of profit is returned to the department. The Home Office commissioned a third party in 2024 to audit how suppliers report performance and declared profit, and expected to agree the amount to be returned once that finished.
 
-**Hotels may be the more profitable form.** Data reported by suppliers suggests hotel accommodation is more profitable than other forms, and hotels accounted for 76% of contract cost. The Home Office has worked to raise occupancy from 75% to 80%, which it estimates avoided £109 million of hotel spending.
+**Hotels may be the more profitable form.** Data reported by suppliers suggests hotel accommodation is more profitable than other forms, and people in hotels accounted for 76% of the cost of the contracts in the first seven months of 2024-25 (paragraph 1.18, page 18, as corrected 1 July 2025). The Home Office has worked to raise occupancy from 75% to 80%, which it estimates avoided £109 million of hotel spending.
 
 These are the suppliers' own reported figures, audited by the department rather than by us.
 

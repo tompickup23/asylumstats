@@ -1,5 +1,5 @@
 import rawGrantLines from "../data/live/ho-grant-lines.json";
-import areaCodeAliases from "../data/area-code-aliases.json";
+import { siteAreaCode } from "./area-codes";
 import { getParentUtla } from "./area-hierarchy";
 import { combinable } from "./council-money-basis";
 
@@ -132,12 +132,8 @@ export function grantLineSource(id: string): GrantSource {
 }
 
 /** Barnsley and Sheffield: either code works, the mart holds the site's. */
-const SITE_CODE: Readonly<Record<string, string>> = Object.fromEntries(
-  Object.entries(areaCodeAliases.aliases).map(([siteCode, otherCode]) => [otherCode, siteCode])
-);
-
 export function grantLinesAreaCode(areaCode: string): string {
-  return SITE_CODE[areaCode] ?? areaCode;
+  return siteAreaCode(areaCode);
 }
 
 type ViaCounty = { countyCode: string; countyName: string } | null;

@@ -1,5 +1,6 @@
 import rawSend from "../data/live/send-dashboard.json";
 import { getParentUtla } from "./area-hierarchy";
+import { lookupArea } from "./area-codes";
 
 /**
  * Pupils with an EHC plan, DfE Special educational needs in England,
@@ -46,7 +47,7 @@ interface SendDashboard {
 const data = rawSend as unknown as SendDashboard;
 
 export function getSendProfile(areaCode: string): AreaSendProfile | null {
-  return data.areas[areaCode] ?? null;
+  return lookupArea(data.areas, areaCode);
 }
 
 export function getSendSource(): string {
@@ -58,7 +59,7 @@ export function getSendCaveat(): string {
 }
 
 export function getSendGrowthPercentile(areaCode: string): number | null {
-  const area = data.areas[areaCode];
+  const area = getSendProfile(areaCode);
   if (!area || area.fiveYearGrowthPct == null) return null;
   const growth = area.fiveYearGrowthPct;
   const rates = Object.values(data.areas)

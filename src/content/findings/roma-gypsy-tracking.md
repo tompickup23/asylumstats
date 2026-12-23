@@ -2,15 +2,22 @@
 headline: "Roma and Gypsy/Traveller populations now separately tracked. concentrated in specific boroughs"
 date: "2026-04-14"
 category: demographics
-stat_value: "162K"
+stat_value: "169K"
 stat_label: "Roma + Gypsy/Traveller combined"
 verdict: info
 source_url: "https://www.ons.gov.uk/datasets/create"
 source_label: "ONS Census 2021 Custom Dataset"
-summary: "Our model separates Roma (98,785) and Gypsy/Irish Traveller (63,348) from the White Other category for the first time. Roma are concentrated in London boroughs (Hammersmith 0.81%, Haringey 0.76%). Gypsy/Travellers are concentrated in rural LAs (Swale 0.61%, Maidstone 0.58%). These populations were previously invisible in demographic projections."
+summary: "Our model separates Roma (100,964 in England and Wales) and Gypsy/Irish Traveller (67,757) from the White Other category for the first time. Roma are concentrated in London boroughs (Hammersmith 0.81%, Haringey 0.76%). Gypsy/Travellers are concentrated in rural LAs (Swale 0.61%, Maidstone 0.58%). These populations were previously invisible in demographic projections."
 seo_title: "Roma and Gypsy/Traveller populations tracked separately"
-seo_description: "The model separates Roma (98,785) and Gypsy/Irish Traveller (63,348) from White Other for the first time. Roma concentrate in London."
+seo_description: "The model separates Roma (100,964) and Gypsy/Irish Traveller (67,757) from White Other for the first time. Roma concentrate in London."
 ---
+
+> **Correction, 23 December 2026.** This page gave the Census 2021 counts as **98,785**
+> Roma and **63,348** Gypsy or Irish Traveller people, 162,000 together. Those
+> counts match neither England (99,122 and 64,205), nor England and Wales, nor the
+> projection model's own base. The England and Wales counts are **100,964** and
+> **67,757**, 168,721 together (ONS, Census 2021, TS021, version 3; the same counts
+> are in GOV.UK's Ethnicity facts and figures). No council's share changes.
 
 > **Correction, 19 December 2026.** The list of councils with the highest
 > Gypsy or Irish Traveller shares did not match the Census 2021 shares in the
@@ -24,7 +31,7 @@ seo_description: "The model separates Roma (98,785) and Gypsy/Irish Traveller (6
 
 **Two populations that have never been separately projected: Roma and Gypsy/Irish Traveller.**
 
-Census 2021 distinguishes White: Roma (98,785 people, 0.18%) from White: Gypsy or Irish Traveller (63,348 people, 0.11%). Previous demographic models, including NEWETHPOP and our own earlier versions, merged both into White Other, making them invisible.
+Census 2021 distinguishes White: Roma (100,964 people, 0.17% of usual residents in England and Wales) from White: Gypsy or Irish Traveller (67,757 people, 0.11%) (ONS, TS021). Previous demographic models, including NEWETHPOP and our own earlier versions, merged both into White Other, making them invisible.
 
 **Roma are concentrated in urban London boroughs:**
 - Hammersmith and Fulham: 0.81%

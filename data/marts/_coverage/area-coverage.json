@@ -16,19 +16,19 @@
       "id": "economic-profile",
       "tier": "broad",
       "scope": "UK",
-      "covered": 359,
-      "missing": 2,
-      "pct": 99.4,
-      "offSpine": 2
+      "covered": 361,
+      "missing": 0,
+      "pct": 100,
+      "offSpine": 0
     },
     {
       "id": "area-series",
       "tier": "broad",
       "scope": "UK time series",
-      "covered": 352,
-      "missing": 9,
-      "pct": 97.5,
-      "offSpine": 2
+      "covered": 355,
+      "missing": 6,
+      "pct": 98.3,
+      "offSpine": 0
     },
     {
       "id": "ethnic-projections",
@@ -37,7 +37,7 @@
       "covered": 318,
       "missing": 43,
       "pct": 88.1,
-      "offSpine": 2
+      "offSpine": 0
     },
     {
       "id": "scenario-summaries",
@@ -58,31 +58,22 @@
       "offSpine": 0
     },
     {
-      "id": "crime-dashboard",
-      "tier": "local",
-      "scope": "Lancashire plus comparators",
-      "covered": 18,
-      "missing": 343,
-      "pct": 5,
-      "offSpine": 7
-    },
-    {
       "id": "send-dashboard",
-      "tier": "local",
-      "scope": "Lancashire plus comparators",
-      "covered": 18,
-      "missing": 343,
-      "pct": 5,
-      "offSpine": 7
+      "tier": "national",
+      "scope": "England, upper-tier councils; districts read their county (synced from UK Demographics)",
+      "covered": 132,
+      "missing": 229,
+      "pct": 36.6,
+      "offSpine": 21
     },
     {
       "id": "asc-dashboard",
-      "tier": "local",
-      "scope": "Lancashire plus comparators",
-      "covered": 18,
-      "missing": 343,
-      "pct": 5,
-      "offSpine": 7
+      "tier": "national",
+      "scope": "England, upper-tier councils; districts read their county (synced from UK Demographics)",
+      "covered": 132,
+      "missing": 229,
+      "pct": 36.6,
+      "offSpine": 21
     }
   ]
 }
