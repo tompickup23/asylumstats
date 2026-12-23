@@ -2,6 +2,7 @@
 headline: "Recomputed on published data: Manchester, Liverpool and Sheffield carry the highest combined pressure"
 date: "2026-04-10"
 updated: "2026-12-16"
+corrected: "2026-12-23"
 category: pressure-index
 stat_value: "89.5"
 stat_label: "Manchester, top composite pressure score of 287 English authorities, asylum figures at 30 September 2026"
