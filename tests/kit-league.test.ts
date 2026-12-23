@@ -41,8 +41,10 @@ describe("illegal working league from the kit", () => {
     for (const p of pages) {
       expect(titleWidth(p.title), p.title).toBeLessThanOrEqual(TITLE_LIMIT_PX);
       expect(p.title).toContain(p.name.split(" and ")[0]);
-      expect(p.title).toMatch(/named/i);
-      expect(p.title).toMatch(/penalties/);
+      expect(p.title).toMatch(/illegal working penalties/i);
+      // "Named" may go only where the shortest title that keeps it is over the limit.
+      const shortest = `${p.name.replace(/ and /g, " & ")}: named illegal working penalties`;
+      if (titleWidth(shortest) <= TITLE_LIMIT_PX) expect(p.title).toMatch(/named/i);
       expect(p.title).not.toMatch(/issued|employer|asylum|per ?cent|%/i);
     }
     expect(new Set(pages.map((p) => p.title)).size).toBe(pages.length);

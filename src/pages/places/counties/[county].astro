@@ -3,6 +3,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import AskedAndAnswered from "../../../components/AskedAndAnswered.astro";
 import DataFreshness from "../../../components/DataFreshness.astro";
+import ShareButton from "../../../components/ShareButton.astro";
 import PlainEnglish from "../../../components/PlainEnglish.astro";
 import PlaceGroupAnswers from "../../../components/PlaceGroupAnswers.astro";
 import PlaceGroupOnward from "../../../components/PlaceGroupOnward.astro";
@@ -149,12 +150,20 @@ const pageStructuredData = [
       <span class="kicker">County</span>
       <h1>Asylum seekers in {county.countyName}</h1>
       <p class="place-answer">{answerSentence}</p>
-      <DataFreshness
-        updated={localRouteLatest.snapshotDate ?? "2026-06-30"}
-        published={ROUTES_RELEASE_DATE ?? undefined}
-        source="Home Office"
-        sourceUrl="https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-regional-and-local-authority-data"
-      />
+      <div class="page-head-meta">
+        <DataFreshness
+          updated={localRouteLatest.snapshotDate ?? "2026-06-30"}
+          published={ROUTES_RELEASE_DATE ?? undefined}
+          source="Home Office"
+          sourceUrl="https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-regional-and-local-authority-data"
+        />
+        <ShareButton
+          url={buildAbsoluteUrl(Astro.url.pathname)}
+          title={`${county.countyName} | asylumstats`}
+          text={`${county.countyName}: ${county.supportedAsylum.toLocaleString()} people on asylum support at ${formatFindingDate(snapshotDate)}. See the full data.`}
+          compact
+        />
+      </div>
     </section>
     <aside class="page-rail">
       <article class="panel panel-pad">

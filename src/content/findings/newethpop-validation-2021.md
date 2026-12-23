@@ -1,7 +1,6 @@
 ---
 headline: "Academic ethnic projections over-predicted White British share in 95% of areas"
 date: "2026-04-11"
-updated: "2026-12-19"
 category: demographics
 stat_value: "3.95pp"
 stat_label: "NEWETHPOP MAE vs Census 2021 actuals (296 areas)"

@@ -1,7 +1,7 @@
 ---
 headline: "87 local authorities projected minority White British by 2051"
 date: "2026-04-14"
-updated: "2026-12-19"
+updated: "2026-10-12"
 category: demographics
 stat_value: "87"
 stat_label: "Areas WBI <50% by 2051"

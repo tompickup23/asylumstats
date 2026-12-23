@@ -1,7 +1,7 @@
 ---
 headline: "Blackburn projected minority White British by 2027. Three more Lancashire towns follow by 2052."
 date: "2026-04-14"
-updated: "2026-12-19"
+updated: "2026-10-12"
 category: demographics
 stat_value: "2027-2028"
 stat_label: "Blackburn WBI <50% year"

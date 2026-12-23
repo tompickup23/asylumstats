@@ -96,7 +96,7 @@ describe.skipIf(!existsSync(join(DIST, "index.html")))("onward links in the buil
     const place = html("/places/birmingham/");
     expect(place).toMatch(/aria-label="Share on Facebook"/);
     expect(place).toMatch(/aria-label="Share on WhatsApp"/);
-    for (const path of ["/", ...pages("findings"), ...pages("explained")]) {
+    for (const path of ["/", ...pages("findings"), ...pages("explained"), ...pages("places/counties"), ...pages("places/regions")]) {
       const page = html(path);
       const count = (re: RegExp) => [...page.matchAll(re)].length;
       const x = count(/href="https:\/\/twitter\.com\/intent\/tweet\?/g);

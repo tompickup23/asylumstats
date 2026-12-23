@@ -129,7 +129,8 @@ export function iwNearPath(areaCode: string): string | undefined {
 /**
  * The `<title>` of a scope page, inside the 600px Google shows. The kit's own title stays as
  * the page's h1; its wording runs past the cut in a search result. Longest form first, the
- * council or region at the front. Counts on these pages are named penalties, never "issued".
+ * council or region at the front. Only the longest names drop "named" to fit; the page itself
+ * says the counts are named penalties. A title never says "issued" or "employers".
  */
 export function iwScopeSearchTitle(scope: Pick<Scope, "kind" | "name">): string {
   const { name } = scope;
@@ -140,12 +141,12 @@ export function iwScopeSearchTitle(scope: Pick<Scope, "kind" | "name">): string 
           `${name}: named illegal working penalties, nearby ranks`,
           `${name}: named illegal working penalties`,
           `${short}: named illegal working penalties`,
-          `${short}: named illegal work penalties`
+          `${short}: illegal working penalties`
         ]
       : [
           `Named illegal working penalties: ${name} councils`,
           `Named illegal working penalties: ${name}`,
-          `${short}: named illegal work penalties`
+          `${short}: illegal working penalties`
         ],
     TITLE_LIMIT_PX
   );

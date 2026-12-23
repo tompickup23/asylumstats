@@ -1,7 +1,6 @@
 ---
 headline: "Roma and Gypsy/Traveller populations now separately tracked. concentrated in specific boroughs"
 date: "2026-04-14"
-updated: "2026-12-19"
 category: demographics
 stat_value: "162K"
 stat_label: "Roma + Gypsy/Traveller combined"
