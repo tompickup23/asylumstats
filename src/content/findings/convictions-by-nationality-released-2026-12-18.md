@@ -10,7 +10,7 @@ source_url: "https://www.gov.uk/government/publications/pnc-conviction-data-by-n
 source_label: "Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025, Table 6A, 18 December 2026"
 summary: "The Ministry of Justice has published Police National Computer conviction occasions by recorded nationality for 2020 to 2025. In 2025, in the seven published offence groups, 13.2% of occasions with a recorded nationality were recorded under a foreign one. Set against an age and sex benchmark, the six groups without violence sit below it on the main model and are not distinguishable from it across every sensitivity."
 seo_title: "Convictions by nationality: Ministry of Justice figures, 2020 to 2025"
-seo_description: "In the seven published offence groups, 13.2% of 2025 conviction occasions with a recorded nationality were recorded under a foreign one. What the release shows, and what it cannot."
+seo_description: "In the seven published offence groups, 13.2% of 2025 conviction occasions with a recorded nationality were recorded under a foreign one."
 ---
 
 The Ministry of Justice published conviction occasions on the Police National Computer by first recorded nationality on 18 December 2026, for England and Wales, 2020 to 2025. It covers seven offence groups, not every conviction. The counts are conviction occasions, not people: someone convicted twice is counted twice. The data hold no immigration status.

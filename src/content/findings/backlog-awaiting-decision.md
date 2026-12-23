@@ -9,6 +9,7 @@ verdict: alert
 source_url: "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026/how-many-people-are-in-the-uk-asylum-system"
 source_label: "Home Office immigration system statistics, year ending September 2026"
 summary: "40,887 people were waiting for an initial decision on an asylum claim at 30 September 2026, up from 40,168 three months earlier. It is the first rise after seven quarterly falls, from a peak of 175,457 in June 2023. Claims outran decisions in the quarter: 18,000 new claims against 17,558 initial decisions."
+seo_title: "40,887 asylum seekers await an initial decision"
 seo_description: "40,887 people were awaiting an initial asylum decision at 30 September 2026, up from 40,168 in June. The first rise after seven quarters of falls."
 ---
 

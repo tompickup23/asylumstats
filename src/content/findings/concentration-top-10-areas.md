@@ -10,7 +10,7 @@ source_url: "https://www.gov.uk/government/statistical-data-sets/immigration-sys
 source_label: "Home Office, regional and local authority dataset, table Reg_02, 30 September 2026"
 summary: "18,950 of the 93,453 people on asylum support at 30 September 2026 were in ten local authorities, 20.3% of the UK total. Glasgow City has 4,114, nearly twice the next council. Fourteen councils have nobody. The supported population has fallen by a quarter since its September 2023 peak, and the ten largest councils' share has moved by one point."
 seo_title: "One in five asylum seekers is in just ten councils"
-seo_description: "18,950 of the 93,453 people on asylum support at 30 September 2026 were in ten local authorities, 20.3% of the total. Glasgow City alone has 4,114."
+seo_description: "18,950 of the 93,453 people on asylum support at 30 September 2026 were in ten local authorities, 20.3% of the total. Glasgow City has 4,114."
 ---
 
 **18,950 of the 93,453 people on asylum support** at 30 September 2026 were in ten local authorities. That is **20.3%** of the UK total in ten places out of 361.

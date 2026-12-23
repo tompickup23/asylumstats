@@ -8,7 +8,7 @@
  * budgets in src/lib/serp.ts, and lists what would be truncated.
  *
  *   node scripts/audit/serp-widths.mjs           report everything over budget
- *   node scripts/audit/serp-widths.mjs --check   exit 1 if anything is over budget
+ *   node scripts/audit/serp-widths.mjs --check   exit 1 if anything the site writes is over budget
  *   node scripts/audit/serp-widths.mjs --all     report every page, not just failures
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -19,6 +19,21 @@ import {
 
 const DIST = "dist";
 const args = new Set(process.argv.slice(2));
+
+/**
+ * Long descriptions written by the vendored Estate Kit, which is never edited here. Each entry
+ * names the kit file, the pages and the sentence it writes. A match is reported and does not
+ * fail --check. Titles are never exempt, and nor is a description of any other shape on the
+ * same pages. Remove an entry once a kit release fits the budget.
+ */
+const KIT_DESCRIPTIONS = [
+  {
+    kit: "src/vendor/estate-kit/dist/src/league/words.js, leagueDescription (either side pages)",
+    page: /^\/tables\/illegal-working-penalties-by-council\/near\/[^/]+\/$/,
+    text: /^Councils either side of /
+  }
+];
+const writtenByKit = (row) => KIT_DESCRIPTIONS.find((k) => k.page.test(row.page) && k.text.test(row.description));
 
 function htmlFiles(dir) {
   const out = [];
@@ -66,6 +81,8 @@ for (const file of files) {
 const longTitles = rows.filter((r) => r.titlePx > TITLE_LIMIT_PX);
 const longDescriptions = rows.filter((r) => r.descriptionPx > DESCRIPTION_LIMIT_PX);
 const missing = rows.filter((r) => !r.title || !r.description);
+const kitDescriptions = longDescriptions.filter((r) => writtenByKit(r));
+const siteDescriptions = longDescriptions.filter((r) => !writtenByKit(r));
 
 const report = args.has("--all") ? rows : [...new Set([...longTitles, ...longDescriptions])];
 for (const row of report.sort((a, b) => b.titlePx - a.titlePx)) {
@@ -79,7 +96,9 @@ console.log(
   `\n${rows.length} pages: ${longTitles.length} title over ${TITLE_LIMIT_PX}px, ` +
   `${longDescriptions.length} description over ${DESCRIPTION_LIMIT_PX}px, ${missing.length} missing one or the other.`
 );
+console.log(`Of the long descriptions, ${siteDescriptions.length} are written by this site and ${kitDescriptions.length} by the Estate Kit:`);
+for (const k of KIT_DESCRIPTIONS) console.log(`  ${kitDescriptions.filter((r) => writtenByKit(r) === k).length}  ${k.kit}`);
 
-if (args.has("--check") && (longTitles.length || longDescriptions.length || missing.length)) {
+if (args.has("--check") && (longTitles.length || siteDescriptions.length || missing.length)) {
   process.exit(1);
 }

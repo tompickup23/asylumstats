@@ -11,7 +11,7 @@ source_url: "https://www.nao.org.uk/wp-content/uploads/2025/12/an-analysis-of-th
 source_label: "National Audit Office, An analysis of the asylum system, December 2025"
 summary: "The Home Office paid councils about £883 million in 2024/25 for dispersal accommodation and for children who arrive alone. Its published spending file for that year shows one council payment with an asylum code: £44,073."
 seo_title: "£883m went to councils for asylum. £44,073 is in the file"
-seo_description: "The Home Office paid councils about £883 million in 2024/25 for dispersal and for lone children. Its payment files for that year show one asylum-coded council payment: £44,073."
+seo_description: "About £883 million went to councils in 2024/25 for dispersal and lone children. Home Office files show one asylum-coded council payment: £44,073."
 ---
 
 **The National Audit Office puts it at around £883 million** in 2024-25 (paragraph 1.12): around £247m in grants to councils for dispersal accommodation, and around £636m in grants and incentive payments for unaccompanied asylum-seeking children and for care leavers who arrived as unaccompanied children (Figure 5, notes 2 and 3).

@@ -10,7 +10,7 @@ source_url: "https://questions-statements.parliament.uk/written-questions/detail
 source_label: "UK Parliament, written question UIN 48370, Home Office answer, 4 December 2026"
 summary: "The Home Office publishes the gross value of illegal working penalties it issues each quarter, and told Parliament how much penalty debt it collected each quarter. The two are different measures, shown here side by side with their sources and never divided one by the other."
 seo_title: "Illegal working fines: issued and collected, by quarter"
-seo_description: "The gross value of illegal working penalties the Home Office issued each quarter, beside the penalty debt it told Parliament it collected. Two measures, two sources."
+seo_description: "Gross value of illegal working penalties issued each quarter, beside the penalty debt the Home Office told Parliament it collected. Two measures."
 ---
 
 Two Home Office figures describe the money in illegal working penalties, and they measure different things. One is the gross value of the penalties issued in a quarter, from its quarterly statistics. The other is the cash it received in a quarter, from a written answer to Parliament. They are shown here over the quarters both cover, each with its own source, and are not added, subtracted or turned into a rate.

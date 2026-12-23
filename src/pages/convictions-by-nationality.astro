@@ -25,9 +25,9 @@ import { CONVICTIONS_FINDINGS, CONVICTIONS_TABLE_PATH } from "../lib/convictions
 
 const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
 const crumbs = [{ label: "Convictions by nationality" }];
-const title = "Convictions by nationality: what the Ministry of Justice released";
+const title = "Convictions by nationality: the Ministry of Justice data";
 const description =
-  "Conviction occasions on the Police National Computer by recorded nationality, 2020 to 2025: shares with ranges, an age and sex benchmark, per head trends and the faults in the release.";
+  "Conviction occasions by recorded nationality, 2020 to 2025: shares with ranges, an age and sex benchmark, trends and faults in the release.";
 const explainers = getExplainers().filter((e) => e.topic === "crime");
 // The rule ExplainerRelated applies: a public page lists a finding only once its draft flag is off,
 // so the links appear on the build after Tom publishes each one.

@@ -10,7 +10,7 @@ source_url: "https://www.gov.uk/government/publications/pnc-conviction-data-by-n
 source_label: "Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025, data tables and information sheet, 18 December 2026"
 summary: "The Ministry of Justice's convictions by nationality release suppresses every count below 10. The Information Commissioner's decision of 22 June 2026 found the personal information exemption applied only to numbers below 5; that decision is listed as under appeal. Its police computer count of violence breaks in 2023 against the courts data, unknown nationality is far higher for sexual offences, and one 2023 row sits in the wrong table."
 seo_title: "Convictions by nationality: what was withheld, and what is wrong"
-seo_description: "Counts below 10 suppressed; a Commissioner's decision, listed as under appeal, applied the exemption only below 5. A violence count that breaks in 2023."
+seo_description: "Counts below 10 suppressed; a Commissioner's decision, listed as under appeal, applied the exemption only below 5. A count breaks in 2023."
 ---
 
 The Ministry of Justice's release of conviction occasions by recorded nationality, published on 18 December 2026, has five faults that change what can be read from it. The release does not mention the violence break, the misplaced row, how far secondary suppression reaches, or the Commissioner's decision. Each is set out below with the figures behind it.
