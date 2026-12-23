@@ -50,6 +50,7 @@ const groupNote: Record<string, string | undefined> = { reported_received: MIXED
         <summary class="pm-summary"><h3 class="pm-heading">{group.heading}</h3> <span class="pm-count tiny">{group.figures.length === 1 ? "1 figure" : `${group.figures.length} figures`}</span></summary>
         <p class="pm-basis tiny">{group.basisSentence}{groupNote[group.kind] ? ` ${groupNote[group.kind]}` : ""}</p>
         <table class="pm-table">
+          <caption class="sr-only">{group.heading}: {money.countyName && group.figures.some((f) => f.viaCounty) ? (group.figures.some((f) => !f.viaCounty) ? `${place} and ${money.countyName}` : money.countyName) : place}</caption>
           <thead>
             <tr><th scope="col">Council</th><th scope="col">Figure</th><th scope="col">Kind and year</th><th scope="col" class="pm-num">Amount</th><th scope="col">Links</th></tr>
           </thead>

@@ -9,7 +9,7 @@ const reasons = mart.unplaced.filter((u) => u.count > 0);
 const total = reasons.reduce((sum, u) => sum + u.count, 0);
 ---
 <div class="iw-notes">
-  <h4>Not placed in any council: {n(total)} of {n(mart.totals.named)} named</h4>
+  <h3 class="as-h4">Not placed in any council: {n(total)} of {n(mart.totals.named)} named</h3>
   <ul>
     {reasons.map((u) => <li><strong>{n(u.count)}.</strong> {u.label}.</li>)}
   </ul>

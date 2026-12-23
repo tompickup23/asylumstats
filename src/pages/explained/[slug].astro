@@ -64,6 +64,7 @@ const charts = [explainer.answerChart, explainer.chart, ...(explainer.moreCharts
 
     {charts.map((chart) => (
       <TrendChart
+        headingLevel={2}
         points={chart.points}
         title={chart.title}
         description={chart.description}

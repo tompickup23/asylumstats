@@ -37,12 +37,15 @@ interface Props {
    * picture drawn across a full width card put its labels on screen at twice body size.
    */
   wide?: boolean;
+  /** 2 where the chart sits straight under the page h1, so no heading level is skipped. */
+  headingLevel?: 2 | 3;
 }
 
 const {
   points, title, description, tone = "accent", valueSuffix = "", annotations = [], source, sourceUrl,
-  comparison, seriesLabel = "This series", markers = "all", showPeak = true, wide = false
+  comparison, seriesLabel = "This series", markers = "all", showPeak = true, wide = false, headingLevel = 3
 } = Astro.props;
+const Heading = `h${headingLevel}` as "h2" | "h3";
 if (comparison && comparison.points.length !== points.length) {
   throw new Error(`TrendChart "${title}": the comparison needs one point for each point of the main series.`);
 }
@@ -148,7 +151,7 @@ const colors =
 <figure class={`viz-card tone-${tone}`}>
   <div class="viz-head">
     <div>
-      <h3>{title}</h3>
+      <Heading class="viz-title">{title}</Heading>
       {description && <p class="tiny">{description}</p>}
       {comparison && (
         <p class="tiny trend-legend">
@@ -251,6 +254,7 @@ const colors =
     <summary>Exact values</summary>
     <div class="trend-table-scroll">
       <table class="trend-table">
+        <caption class="sr-only">Exact values: {title}{comparison ? `, ${seriesLabel} and ${comparison.label}` : ""}</caption>
         <thead>
           <tr>
             <th scope="col">Period</th><th scope="col" class="num">{comparison ? seriesLabel : "Value"}</th>
