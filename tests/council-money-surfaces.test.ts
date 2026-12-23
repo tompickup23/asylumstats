@@ -328,9 +328,11 @@ describe.skipIf(!built)("the council money surfaces in the built site", () => {
       const html = readFileSync(join(DIST, "tables", slug, "index.html"), "utf8");
       expect(strip(html)).not.toMatch(FORBIDDEN);
       for (const [cell] of html.matchAll(/<td class="[^"]*lt-null[^"]*"[\s\S]*?<\/td>/g)) expect(strip(cell), slug).not.toMatch(/£|\b0\b/);
-      const csv = readFileSync(join(DIST, "data", "tables", `${slug}.csv`), "utf8");
-      expect(csv).not.toMatch(/[–—]/);
-      expect(csv).not.toMatch(/aidoge|ai doge/i);
+      // No download on the money tables: no file, no button, no link, no mention.
+      expect(existsSync(join(DIST, "data", "tables", `${slug}.csv`)), slug).toBe(false);
+      // A link to a publisher's own source file is a citation and stays.
+      expect(html, slug).not.toMatch(/<button[^>]*data-lt-csv|\/data\/tables\/|DataDownload/);
+      expect(strip(html), slug).not.toMatch(/Download[^.]*CSV|full CSV|in the CSV/);
     }
   });
 });

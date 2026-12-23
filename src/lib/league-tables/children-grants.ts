@@ -23,7 +23,7 @@ import {
   AWARDED_NOTE, LINES_CAUTION, MONEY_HUB, awardFor, schemeList, countyCouncils, countyRow, listWords, moneyOrder, placeRow, poundsWords,
   registerLine, rowName, yearWords
 } from "./council-money";
-import { areas, competitionRanks, n, tableCsvPath } from "./shared";
+import { areas, competitionRanks, n } from "./shared";
 import type { ColumnSource, LeagueColumn, LeagueRow, LeagueTable } from "./types";
 
 export const CHILDREN_TABLE_SLUG = "unaccompanied-asylum-seeking-children-grants-by-council";
@@ -253,8 +253,7 @@ export function unaccompaniedChildrenGrantsByCouncil(): LeagueTable {
     hub: MONEY_HUB,
     counts: [
       `Every council that runs children's services: unitary, metropolitan and London councils, the ${counties.size} county councils of the two-tier areas (marked and not linked, because the site has no county pages), and councils in ${listWords([...new Set(inScope.filter((a) => a.countryName !== "England").map((a) => a.countryName))].sort())} where a grant line or award reaches them.`,
-      `The Home Office lines are read by the scheme reference in each transaction number, which the funding instructions print; the claim year comes from the same number. ${lines.coverage.history}`,
-      `The CSV adds the earlier register edition${editions.length > 2 ? "s" : ""} and any older claim years.`
+      `The Home Office lines are read by the scheme reference in each transaction number, which the funding instructions print; the claim year comes from the same number. ${lines.coverage.history}`
     ],
     excludes: [
       "District councils in two-tier areas, which run no children's services: their county council's row holds the figures.",
@@ -267,11 +266,10 @@ export function unaccompaniedChildrenGrantsByCouncil(): LeagueTable {
       `"No line published" means no grant line to that council under the scheme appears in the Home Office files for ${span}. Payments under £25,000 are not published.`
     ],
     nullMeaning: `"Suppressed", "Not applicable", "No line published" and "Not in the register" each say why a cell is empty; none is a zero.`,
-    csvBlank: "blank where nothing was published, with the reason in the notes column",
     nextRelease: "The Home Office lines move each month its spending file is published and the data is refreshed; the Department for Education count moves each November.",
     topCount: 10,
     related: ["council-asylum-spending-and-grants", "refugee-scheme-grants-by-council"],
-    csvPath: tableCsvPath(CHILDREN_TABLE_SLUG)
+    csvPath: null
   };
 }
 

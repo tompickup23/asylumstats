@@ -442,7 +442,7 @@ The bases are listed once in `src/lib/council-money-basis.ts` (shared with the g
 ## Council money section (added 23 Dec 2026)
 
 Reader-facing surfaces for the three council money data layers above. No hub and no menu entry:
-four tables under `/tables/` (so the tables hub, sitemap, search index, llms.txt, CSVs and OG cards
+four tables under `/tables/` (so the tables hub, sitemap, search index, llms.txt and OG cards
 pick them up from `getLeagueTables()`), a block on every place page, a `/methodology/` block
 (`MoneyMethod.astro`) and the source rows in `source-scope.json`. Scope `local_route_relevant`.
 
@@ -450,15 +450,18 @@ pick them up from `getLeagueTables()`), a block on every place page, a `/methodo
 |---|---|---|
 | `/tables/asylum-dispersal-grant-by-council/` | `dispersal-grant.ts` | register, two latest editions with dispersal; Reg_02 support count as dated context |
 | `/tables/council-asylum-spending-and-grants/` | `council-returns-table.ts` | RO3 lines 26, 49, 18 (net), RG line 839, RA lines 326 and 349, England |
-| `/tables/refugee-scheme-grants-by-council/` | `refugee-schemes-grants.ts` | register: Homes for Ukraine, Afghan, resettlement; earlier editions CSV only |
+| `/tables/refugee-scheme-grants-by-council/` | `refugee-schemes-grants.ts` | register: Homes for Ukraine, Afghan, resettlement; latest edition only |
 | `/tables/unaccompanied-asylum-seeking-children-grants-by-council/` | `children-grants.ts` | DfE count, Home Office lines by claim year, register 2021-22 and 2022-23 |
 
 - **Table plumbing.** Column kind `currency` (whole pounds; £ thousand is converted once in the
-  builder and the column's `published` names the unit, also in the CSV header). `LeagueRow.href` is
+  builder and the column's `published` names the unit). `LeagueRow.href` is
   null for a county council row (`rowKind: "county"`, drawn unlinked with "county council");
   `LeagueRow.reasons` says why a cell is empty ("Not submitted", "Suppressed", "Not in the
-  register", "See county council row", "No line published") and is written to a CSV `notes` column.
-  `csvOnly` columns are in the CSV, not drawn. `cautions` sit directly under the table.
+  register", "See county council row", "No line published") and, on a table with a download, is written to a CSV `notes` column.
+  `csvOnly` columns are not drawn. `cautions` sit directly under the table.
+- **No CSV download** (Tom, 23 Dec 2026). The four money tables set `csvPath: null`: no download
+  button, no link, no file under `/data/tables/`, no `distribution` in the Dataset, no line in
+  llms.txt. The other tables keep theirs. `tests/council-money-surfaces.test.ts` holds this.
 - **Place block.** `PlaceMoney.astro` reads `placeMoney()` (`place-money.ts`), which reads the built
   table rows, never the marts, in a fixed order: awarded, reported received, reported spent,
   budgeted, Home Office lines. District pages show the county council's figures, labelled. Outside

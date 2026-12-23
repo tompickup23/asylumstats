@@ -189,5 +189,6 @@ export interface LeagueTable {
   /** The number of rows the ItemList in structured data names. */
   topCount: number;
   related: string[];
-  csvPath: string;
+  /** The table as a file, or null where the table offers no download (the council money tables). */
+  csvPath: string | null;
 }

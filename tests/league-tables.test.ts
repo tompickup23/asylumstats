@@ -89,7 +89,8 @@ describe("league tables registry", () => {
           expect(t.source.asAt).toBe(loadLocalRouteLatest().snapshotDate);
         }
         expect(t.answer).toMatch(/\d/);
-        expect(t.csvPath).toBe(tableCsvPath(t.slug));
+        // The council money tables offer no download; every other table has its file.
+        expect(t.csvPath).toBe(MONEY_SLUGS.includes(t.slug) ? null : tableCsvPath(t.slug));
       });
 
       it("is in its default order, nulls last", () => {
@@ -221,7 +222,7 @@ describe.skipIf(!existsSync(join(DIST, "tables", "index.html")))("league tables 
   it("builds every table page and CSV, and every council link on them resolves", () => {
     for (const t of tables) {
       const html = readFileSync(join(DIST, "tables", t.slug, "index.html"), "utf8");
-      expect(existsSync(join(DIST, "data", "tables", `${t.slug}.csv`))).toBe(true);
+      expect(existsSync(join(DIST, "data", "tables", `${t.slug}.csv`))).toBe(t.csvPath !== null);
       for (const row of t.rows) {
         if (!row.href) continue;
         expect(html).toContain(`href="${row.href}"`);

@@ -4,10 +4,10 @@ import { buildLeagueCsv, getLeagueTable, getLeagueTables } from "../../../lib/le
 export const prerender = true;
 
 // Each league table as a file, in its default order: the distribution of the Dataset on
-// /tables/<slug>/. Blank cells are values the Home Office did not print. See
+// /tables/<slug>/. A table with no csvPath (the council money tables) gets no file. Blank cells are values the Home Office did not print. See
 // src/lib/league-tables/shared.ts for the columns.
 export function getStaticPaths() {
-  return getLeagueTables().map((table) => ({ params: { slug: table.slug } }));
+  return getLeagueTables().filter((table) => table.csvPath).map((table) => ({ params: { slug: table.slug } }));
 }
 
 export const GET: APIRoute = ({ params }) => {

@@ -16,7 +16,7 @@ import {
   AWARDED_NOTE, MONEY_HUB, awardFor, schemeList, countyCouncils, countyRow, listWords, moneyOrder, placeRow, poundsWords,
   registerEditions, registerLeagueSource, registerLine, rowName, yearWords
 } from "./council-money";
-import { areas, competitionRanks, leagueSource, n, sourceLine, tableCsvPath } from "./shared";
+import { areas, competitionRanks, leagueSource, n, sourceLine } from "./shared";
 import type { ColumnSource, LeagueColumn, LeagueRow, LeagueTable } from "./types";
 
 export const DISPERSAL_TABLE_SLUG = "asylum-dispersal-grant-by-council";
@@ -201,10 +201,9 @@ export function asylumDispersalGrantByCouncil(): LeagueTable {
       "Amounts are as the register prints them, summed in pence and shown to the pound. No figure here is set against a council's own return or the Home Office's payment lines."
     ],
     nullMeaning: `"${noAward}" means the grants register lists no award to that council under this scheme in that edition; it is not a finding that nothing was paid. "Counted in its districts" marks a county council's support count, which the Home Office gives for each district.`,
-    csvBlank: "blank where the register lists no award or no count applies",
     nextRelease: "The Cabinet Office publishes the register once a year. The table moves to the next edition when it is added to the register data.",
     topCount: 10,
     related: ["council-asylum-spending-and-grants", "asylum-seekers-by-council"],
-    csvPath: tableCsvPath(DISPERSAL_TABLE_SLUG)
+    csvPath: null
   };
 }

@@ -84,7 +84,7 @@ export function iwLeague(table: LeagueTable = illegalWorkingPenaltiesByCouncil()
       }
     ],
     limits: table.limits,
-    csvUrl: table.csvPath
+    csvUrl: table.csvPath ?? undefined
   };
   // The check: the kit's ranks on the default measure equal the site's, row by row.
   const kit = placings(data, data.rows, "latest");
