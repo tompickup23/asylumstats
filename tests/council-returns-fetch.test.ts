@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { CHECKED_SHA256, FIRST_RG_YEAR, sniff } from "../scripts/fetch/fetch-council-returns.mjs";
+import { CHECKED_SHA256, FIRST_RG_YEAR, safeFileName, safeUrl, sniff } from "../scripts/fetch/fetch-council-returns.mjs";
 import { guidanceSection, roundingTolerance } from "../scripts/transform/transform-council-returns.mjs";
 
 const manifest = JSON.parse(readFileSync(new URL("../data/raw/council_returns/_manifest.json", import.meta.url), "utf8"));
@@ -38,6 +38,22 @@ describe("fetch-council-returns sniff", () => {
 
   it("every hand-checked hash is a sha256", () => {
     for (const hash of Object.values(CHECKED_SHA256)) expect(hash).toMatch(/^[0-9a-f]{64}$/);
+  });
+});
+
+describe("fetch-council-returns refuses what an API answer should never contain", () => {
+  it("accepts https on the publisher hosts only", () => {
+    expect(safeUrl("https://assets.publishing.service.gov.uk/media/x/RG.ods")).toBe("https://assets.publishing.service.gov.uk/media/x/RG.ods");
+    for (const bad of ["http://www.gov.uk/x", "file:///etc/passwd", "https://evil.example/x.csv", "https://www.gov.uk.evil.example/x", "-o/tmp/x", "https://user:pw@www.gov.uk/x", "https://www.gov.uk:8443/x"]) {
+      expect(() => safeUrl(bad), bad).toThrow();
+    }
+  });
+
+  it("accepts a plain data file name and nothing that leaves the raw folder", () => {
+    expect(safeFileName("RG_2022-23_Other_Grants_July.ods")).toBe("RG_2022-23_Other_Grants_July.ods");
+    for (const bad of ["../package.json", "..%2Fx.csv", "/etc/passwd", "a/b.csv", ".hidden.csv", "x.sh", "", "x..csv"]) {
+      expect(() => safeFileName(bad), bad).toThrow();
+    }
   });
 });
 

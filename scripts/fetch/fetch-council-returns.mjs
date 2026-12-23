@@ -57,7 +57,35 @@ export const BUDGET_YEAR = "2026-27";
 
 const CURL_LIMITS = ["--connect-timeout", "15", "--max-time", "600", "--retry", "2", "--retry-delay", "3", "-f"];
 
-function curl(args) {
+/** Hosts a URL read from an API may point at. Anything else is refused before curl sees it. */
+export const ALLOWED_HOSTS = new Set(["www.gov.uk", "assets.publishing.service.gov.uk", "content.explore-education-statistics.service.gov.uk"]);
+
+/** The URL, normalised, if it is https on an allowed host; otherwise throws. */
+export function safeUrl(raw) {
+  let url;
+  try {
+    url = new URL(String(raw));
+  } catch {
+    throw new Error(`Not a URL: ${JSON.stringify(raw)}`);
+  }
+  if (url.protocol !== "https:" || !ALLOWED_HOSTS.has(url.hostname) || url.username || url.password || url.port) {
+    throw new Error(`Refusing URL outside the allowed publisher hosts: ${url.href}`);
+  }
+  return url.href;
+}
+
+/** A plain file name that stays inside the raw folder; otherwise throws. */
+export function safeFileName(name) {
+  if (!/^[A-Za-z0-9][\w.-]*\.(csv|ods|json)$/.test(String(name ?? "")) || name.includes("..")) {
+    throw new Error(`Refusing file name ${JSON.stringify(name)}`);
+  }
+  const target = path.resolve(RAW_DIR, name);
+  if (path.dirname(target) !== RAW_DIR) throw new Error(`Refusing file name ${JSON.stringify(name)}`);
+  return name;
+}
+
+function curl(url, outFile) {
+  const args = ["--proto", "=https", "--proto-redir", "=https", "--globoff", ...(outFile ? ["-o", outFile] : []), "--url", safeUrl(url)];
   try {
     return execFileSync("curl", ["-sS", "-L", ...CURL_LIMITS, "-A", "Mozilla/5.0", ...args], {
       encoding: "utf8",
@@ -66,7 +94,7 @@ function curl(args) {
     });
   } catch (error) {
     const status = refusalStatus(error);
-    if (status) refuse(`${args[0]} answered ${status}`);
+    if (status) refuse(`${url} answered ${status}`);
     if (error.stderr) process.stderr.write(error.stderr);
     throw error;
   }
@@ -78,7 +106,7 @@ function refuse(reason) {
 }
 
 const json = (url) => {
-  const text = curl([url]);
+  const text = curl(url);
   if (sniff(Buffer.from(text.slice(0, 4096))) !== "json") {
     refuse(`${url} did not answer with JSON${botCheckTitle(text) ? ` (bot check page "${botCheckTitle(text)}")` : ""}`);
   }
@@ -221,9 +249,9 @@ export function discover() {
 }
 
 function fileNameFor(item) {
-  if (item.file) return item.file;
-  if (item.attachment.fileName) return item.attachment.fileName;
-  return decodeURIComponent(item.attachment.url.split("/").pop());
+  if (item.file) return safeFileName(item.file);
+  if (item.attachment.fileName) return safeFileName(item.attachment.fileName);
+  return safeFileName(decodeURIComponent(new URL(safeUrl(item.attachment.url)).pathname.split("/").pop()));
 }
 
 function main() {
@@ -241,7 +269,7 @@ function main() {
     if (!reuse) {
       const part = `${target}.part`;
       rmSync(part, { force: true });
-      curl([item.attachment.url, "-o", part]);
+      curl(item.attachment.url, part);
       const kind = sniff(readFileSync(part).subarray(0, 4096));
       if (kind !== item.kind) {
         const title = kind === "html" ? botCheckTitle(readFileSync(part, "utf8")) : null;
