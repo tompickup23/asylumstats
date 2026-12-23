@@ -17,6 +17,7 @@ import CvGrid from "../components/convictions/CvGrid.astro";
 import CvFaults from "../components/convictions/CvFaults.astro";
 import CvCannotTell from "../components/convictions/CvCannotTell.astro";
 import CvMethod from "../components/convictions/CvMethod.astro";
+import MoreFromSite from "../components/MoreFromSite.astro";
 import { buildAbsoluteUrl, breadcrumbListNode } from "../lib/site";
 import { PNC_PAGE, PNC_TITLE } from "../lib/convictions-figures";
 import { getExplainers } from "../lib/explainers";
@@ -110,6 +111,7 @@ const findings = CONVICTIONS_FINDINGS.filter((f) => published.has(f.slug));
       </ul>
     </section>
   </article>
+  <MoreFromSite keptApart maxWidth={960} />
 </BaseLayout>
 
 <style>

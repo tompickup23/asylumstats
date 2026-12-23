@@ -7,7 +7,7 @@ const { cost } = Astro.props;
 const card = areaCostCard(cost);
 ---
 <div class="cost-share">
-  <ShareButton url={`${SITE_URL}${buildPlacePath(cost)}#cost-calc-title`} title={`${cost.areaName}: asylum support costs`} text={`${card.stat} annualised priced subtotal. ${cost.m2.status}. Not recorded expenditure.`} />
+  <ShareButton url={`${SITE_URL}${buildPlacePath(cost)}#cost-calc-title`} title={`${cost.areaName}: asylum support costs`} text={`${card.stat} annualised priced subtotal. ${cost.m2.status}. Not recorded expenditure.`} xOnly />
   <a class="cta-btn cta-btn--secondary" href={`/og/cost/${slugifyAreaName(cost.areaName)}.png`} download>Download cost card</a>
   <a href="/cost/">Compare all areas and download the data</a>
 </div>

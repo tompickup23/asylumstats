@@ -5,6 +5,7 @@ import AskedAndAnswered from "../../../components/AskedAndAnswered.astro";
 import DataFreshness from "../../../components/DataFreshness.astro";
 import PlainEnglish from "../../../components/PlainEnglish.astro";
 import PlaceGroupAnswers from "../../../components/PlaceGroupAnswers.astro";
+import PlaceGroupOnward from "../../../components/PlaceGroupOnward.astro";
 import PlaceCite from "../../../components/PlaceCite.astro";
 import { citeSource, placeAnswerSentence, ukraineSuppressedNote } from "../../../lib/place-landing";
 import { heldReleases } from "../../../lib/release-change";
@@ -232,6 +233,8 @@ const pageStructuredData = [
       the position as at {snapshotLabel}.
     </p>
   </section>
+
+  <PlaceGroupOnward />
 </BaseLayout>
 
 <style>

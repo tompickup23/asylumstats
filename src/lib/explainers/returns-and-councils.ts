@@ -7,6 +7,7 @@
 import { loadRouteDashboard, loadLocalRouteLatest, type RouteSeriesPoint } from "../route-data";
 import { formatRatePer10k } from "../rate-format";
 import { buildPlacePath } from "../site";
+import { tablePath } from "../league-tables/shared";
 import { fmtInt, formatLongDate, routesRelease } from "../headline-figures";
 import { ASYLUM_RELATED_RETURNS } from "../official-figures";
 import { calendarYearTotals, latestFourQuarters, peakOf } from "./series";
@@ -268,6 +269,7 @@ function whichCouncilExplainer(): Explainer {
     relatedFindings: ["concentration-top-10-areas", "north-west-one-in-five"],
     relatedExplainers: ["how-many-asylum-seekers-are-in-the-uk", "how-many-asylum-hotels-are-there"],
     relatedPages: [
+      { href: tablePath("asylum-seekers-by-council"), label: "Every council in one table" },
       { href: "/places/", label: "Every council, with its own page" },
       { href: buildPlacePath(topCount), label: topCount.areaName },
       ...(sameCouncil ? [] : [{ href: buildPlacePath(topRate), label: topRate.areaName }])
