@@ -15,7 +15,7 @@ seo_description: "Hotels housed 29% of people on asylum support at 31 December 2
 
 **The arithmetic of asylum hotels is simple. And damning.**
 
-| Accommodation type | People, 31 December 2025 | Share of contract cost, first seven months of 2024-25 | Cost per person |
+| Accommodation type | People, 31 Dec 2025 | Contract cost, Apr to Oct 2024 | Cost per person |
 |-------------------|--------|-------------|-----------------|
 | Hotels (contingency) | ~31,000 (29%) | 76% | £199/night (April 2026) |
 | Everyone else on support, mostly in dispersal housing | ~76,000 (71%) | 24% | £25/night for dispersal housing (April 2026) |
