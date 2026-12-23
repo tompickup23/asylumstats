@@ -310,8 +310,8 @@ describe("council returns loader", () => {
 });
 
 describe("council money bases", () => {
-  it("lists the four bases with a sentence each", () => {
-    expect(Object.keys(COUNCIL_MONEY_BASES).sort()).toEqual(["awarded", "council_budget", "council_outturn", "published_count"]);
+  it("lists the five bases with a sentence each", () => {
+    expect(Object.keys(COUNCIL_MONEY_BASES).sort()).toEqual(["awarded", "council_budget", "council_outturn", "published_count", "published_transaction"]);
     for (const text of Object.values(COUNCIL_MONEY_BASES)) expect(text.length).toBeGreaterThan(40);
   });
 
@@ -319,7 +319,9 @@ describe("council money bases", () => {
     expect(combinable([{ basis: "awarded" }, { basis: "awarded" }])).toBe("awarded");
     expect(() => combinable([{ basis: "awarded" }, { basis: "council_outturn" }])).toThrow(/different bases/);
     expect(() => combinable([{ basis: "council_outturn", series: "outturn_spending" }, { basis: "council_outturn", series: "grants_reported" }])).toThrow(/different series/);
-    expect(() => combinable([{ basis: "published_transaction" }])).toThrow(/unknown basis/);
+    expect(() => combinable([{ basis: "awarded" }, { basis: "published_transaction" }])).toThrow(/different bases/);
+    expect(() => combinable([{ basis: "published_transaction" }, { basis: "council_outturn" }])).toThrow(/different bases/);
+    expect(() => combinable([{ basis: "audited_account" }])).toThrow(/unknown basis/);
     expect(() => combinable([])).toThrow();
   });
 });

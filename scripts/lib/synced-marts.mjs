@@ -25,6 +25,8 @@ export const SYNCED = {
   "ho_spend/ho-asylum-entities.json": "ho-asylum-entities.json",
   "ho_spend/ho-asylum-by-year.json": "ho-asylum-by-year.json",
   "ho_spend/asylum-cost-reconciliation.json": "asylum-cost-reconciliation.json",
+  // Home Office grant lines by scheme reference, built by the same transform (ingest:hospend).
+  "ho_spend/ho-grant-lines.json": "ho-grant-lines.json",
   // Built by transform-area-comparisons.mjs after routes. Its own directory, because
   // transform-routes empties data/marts/uk_routes/ on every run.
   "area_comparisons/area-comparisons.json": "area-comparisons.json",

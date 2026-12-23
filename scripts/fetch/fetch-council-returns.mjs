@@ -27,6 +27,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { botCheckTitle, refusalStatus } from "../lib/fetch-refusal.mjs";
+import { curlTarget, safeFileName } from "../lib/safe-fetch.mjs";
 
 const RAW_DIR = path.resolve("data/raw/council_returns");
 const MANIFEST = path.join(RAW_DIR, "_manifest.json");
@@ -67,7 +68,9 @@ export const EXPECTED_SHA256 = {
 
 const CURL_LIMITS = ["--connect-timeout", "15", "--max-time", "600", "--retry", "2", "--retry-delay", "3", "-f"];
 
-function curl(args) {
+/** URLs and file names come from API answers, so both pass the guards in scripts/lib/safe-fetch.mjs. */
+function curl(url, outFile) {
+  const args = curlTarget(url, outFile);
   try {
     return execFileSync("curl", ["-sS", "-L", ...CURL_LIMITS, "-A", "Mozilla/5.0", ...args], {
       encoding: "utf8",
@@ -76,7 +79,7 @@ function curl(args) {
     });
   } catch (error) {
     const status = refusalStatus(error);
-    if (status) refuse(`${args[0]} answered ${status}`);
+    if (status) refuse(`${url} answered ${status}`);
     if (error.stderr) process.stderr.write(error.stderr);
     throw error;
   }
@@ -97,7 +100,7 @@ function getJson(url) {
   try {
     out = execFileSync(
       "curl",
-      ["-sS", "-L", "--connect-timeout", "15", "--max-time", "120", "-A", "Mozilla/5.0", "-w", "\n%{http_code}", url],
+      ["-sS", "-L", "--connect-timeout", "15", "--max-time", "120", "-A", "Mozilla/5.0", "-w", "\n%{http_code}", ...curlTarget(url)],
       { encoding: "utf8", maxBuffer: 1024 * 1024 * 64, stdio: ["ignore", "pipe", "pipe"] }
     );
   } catch (error) {
@@ -315,14 +318,14 @@ function main() {
   const today = new Date().toISOString().slice(0, 10);
 
   for (const entry of plan()) {
-    const target = path.join(RAW_DIR, entry.file);
+    const target = path.join(RAW_DIR, safeFileName(entry.file, RAW_DIR));
     const previous = held.get(entry.id);
     // JSON pages are small and carry no stable file id in their URL, so they are always fetched again.
     const reuse = !force && entry.kind !== "json" && previous?.url === entry.url && existsSync(target);
     if (!reuse) {
       const part = `${target}.part`;
       rmSync(part, { force: true });
-      curl([entry.url, "-o", part]);
+      curl(entry.url, part);
       const kind = sniff(readFileSync(part).subarray(0, 4096));
       if (kind !== entry.kind) {
         const title = kind === "html" ? botCheckTitle(readFileSync(part, "utf8")) : null;

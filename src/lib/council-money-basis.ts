@@ -1,6 +1,7 @@
 /**
  * The bases a council money figure can carry, in one place for the grants register
- * (src/lib/council-grants.ts) and the council returns (src/lib/council-returns.ts).
+ * (src/lib/council-grants.ts), the council returns (src/lib/council-returns.ts) and the Home
+ * Office grant lines (src/lib/home-office-grants.ts).
  *
  * Figures on two different bases may sit side by side, each named. They are never added,
  * subtracted or drawn as one series (CLAUDE.md, "Home Office asylum spend" and "Council
@@ -15,7 +16,9 @@ export const COUNCIL_MONEY_BASES = {
   council_budget:
     "What a council planned before the year began, on its Revenue Account budget return to MHCLG.",
   published_count:
-    "A count of people published by a government department, with the publisher's own rounding and suppression kept."
+    "A count of people published by a government department, with the publisher's own rounding and suppression kept.",
+  published_transaction:
+    "A payment line the Home Office published in its spending over £25,000 files: what it paid on one date, with payments under £25,000 left out."
 } as const;
 
 export type CouncilMoneyBasis = keyof typeof COUNCIL_MONEY_BASES;

@@ -241,5 +241,14 @@
     "publiclyIncluded": "no",
     "use": "The number of unaccompanied asylum-seeking children each council looked after on 31 March, from the Department for Education, with its suppressed cells kept as published.",
     "sourceUrl": "https://explore-education-statistics.service.gov.uk/find-statistics/children-looked-after-in-england-including-adoptions"
+  },
+  {
+    "name": "Home Office spending over £25,000: grant lines by scheme reference",
+    "type": "official local",
+    "coverage": "Council and regional body, UK, payment files from August 2026",
+    "scope": "local_route_relevant",
+    "publiclyIncluded": "no",
+    "use": "Grant payment lines the Home Office published for unaccompanied children, leaving care, Afghan, resettlement and regional partnership schemes, matched to a scheme by the reference in each transaction number and to a council by name. Published transactions, never added to amounts awarded, council returns or audited accounts. Payments under £25,000 are not published.",
+    "sourceUrl": "https://www.gov.uk/government/collections/home-office-spending"
   }
 ]

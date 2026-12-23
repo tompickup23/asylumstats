@@ -181,6 +181,41 @@ are National Audit Office copyright, non-commercial reuse with a prescribed
 acknowledgement. The licence travels on each row and must stay there. Do not reproduce
 NAO tables or substantial text; cite the figures and link the report.
 
+### Home Office grant lines (added 23 Dec 2026)
+
+Grant payment lines (expense type GRANT or GRANTS) from the same files, by scheme. Data only so
+far: no page reads it yet. Built by `transform-ho-spend.mjs` through `scripts/lib/ho-grant-lines.mjs`,
+so it rides on `npm run ingest:hospend` and the refresh job. Mart
+`data/marts/ho_spend/ho-grant-lines.json` (synced to `src/data/live/ho-grant-lines.json`, gitignored),
+line extract `data/canonical/ho_spend_grants/grant-lines.csv`, loader `src/lib/home-office-grants.ts`
+(`grantLinesForArea()`: own rows plus the county's with `viaCounty`; either Barnsley or Sheffield code).
+
+- **History.** Grant lines ran from April 2010 to November 2018 with only a directorate name, so
+  they cannot be split by scheme and are not built. None to a council appear from December 2018 to
+  July 2026. From August 2026 the transaction number reads
+  `<batch>-FY<yy-yy>_<date>_<reference>_<id>-<payee id>-<amount>-<month>-<year>`, and the three digit
+  reference is the number printed on the Home Office funding instruction.
+- **Reference table.** `data/manual/grant-references.csv`: one row per reference and financial year,
+  with the instruction's title, URL (GOV.UK, or the Internet Archive copy of the GOV.UK file, marked
+  `internet_archive_of_govuk`), where the number is printed, the printed words, and the rate and
+  incentive paragraphs. `inferred: true` with a reason where no instruction prints the number (the
+  regional partnership references). The children's and leaving care ranges (474 to 477, 478 to 481)
+  do not say which number is which nation: never publish a nation split by reference.
+- **Adding a scheme.** The transform refuses to write this mart (and exits 1, writing the other
+  Home Office marts as usual) if a grant line under an asylum, immigration, citizenship, resettlement
+  or refugee expense area has a transaction number it cannot parse, or a reference that is neither
+  in the table nor in `grant-references-out-of-scope.csv` with a reason. Find and read the funding
+  instruction (GOV.UK content API first), add a row, run `npm run transform:hospend`, `npm test`.
+- **Basis `published_transaction`** (in `src/lib/council-money-basis.ts`). Never added to awarded,
+  council outturn or audited figures.
+- **Under £25,000 rule.** Payments under £25,000 are not published, a month may not be out, a council
+  may be paid on another cycle: a missing line is not a missing payment. The loader returns an empty
+  list, never zero, with `notPublishedCaution`.
+- **No implied counts.** The files do not give the claim period. Never turn an amount into a number of
+  children, nights, weeks or people, in data, copy, tests or console output for readers. The rate-fit
+  report stores counts of lines only (exact multiple of the rate, fits an incentive, fits neither).
+- **Regional partnership** references are never placed on a council, including a host council.
+
 ## Explainers and the research page (added 27 Sep 2026)
 
 `/explained/<slug>/` pages answer one searched-for question each. They are built from

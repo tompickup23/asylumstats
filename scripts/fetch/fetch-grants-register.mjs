@@ -22,6 +22,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { botCheckTitle, refusalStatus } from "../lib/fetch-refusal.mjs";
+import { curlTarget, safeFileName } from "../lib/safe-fetch.mjs";
 
 const RAW_DIR = path.resolve("data/raw/grants_register");
 const MANIFEST = path.join(RAW_DIR, "_manifest.json");
@@ -58,17 +59,19 @@ export const EDITIONS = [
 const CURL_LIMITS = ["--connect-timeout", "15", "--max-time", "600", "--retry", "2", "--retry-delay", "3", "-f"];
 const ODS_MIME = "application/vnd.oasis.opendocument.spreadsheet";
 
-function curl(args, options = {}) {
+/** The attachment URL comes from an API answer, so it passes the guards in scripts/lib/safe-fetch.mjs. */
+function curl(url, outFile) {
+  const args = curlTarget(url, outFile);
   try {
     return execFileSync("curl", ["-sS", "-L", ...CURL_LIMITS, "-A", "Mozilla/5.0", ...args], {
-      encoding: options.encoding ?? "utf8",
+      encoding: "utf8",
       maxBuffer: 1024 * 1024 * 64,
       stdio: ["ignore", "pipe", "pipe"]
     });
   } catch (error) {
     const status = refusalStatus(error);
     if (status) {
-      refuse(`${args[0]} answered ${status}`);
+      refuse(`${url} answered ${status}`);
     }
     if (error.stderr) process.stderr.write(error.stderr);
     throw error;
@@ -110,14 +113,14 @@ function main() {
 
   for (const { edition, slug, expectedSha256 } of EDITIONS) {
     const pageUrl = `https://www.gov.uk/government/statistics/${slug}`;
-    const page = JSON.parse(curl([`${CONTENT_API}${slug}`]));
+    const page = JSON.parse(curl(`${CONTENT_API}${slug}`));
     const attachment = (page.details?.attachments ?? []).find(
       (item) => /grants register/i.test(item.title ?? "") && item.content_type === ODS_MIME
     );
     if (!attachment) {
       throw new Error(`${pageUrl}: no "Government grants register" ODS attachment in the content API answer`);
     }
-    const file = `grants-register-${edition}.ods`;
+    const file = safeFileName(`grants-register-${edition}.ods`, RAW_DIR);
     const target = path.join(RAW_DIR, file);
     const previous = held.get(edition);
     const reuse = !force && previous?.url === attachment.url && existsSync(target);
@@ -125,7 +128,7 @@ function main() {
     if (!reuse) {
       const part = `${target}.part`;
       rmSync(part, { force: true });
-      curl([attachment.url, "-o", part]);
+      curl(attachment.url, part);
       const kind = sniff(readFileSync(part).subarray(0, 4096));
       if (kind !== "ods") {
         const title = kind === "html" ? botCheckTitle(readFileSync(part, "utf8")) : null;
