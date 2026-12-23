@@ -96,7 +96,8 @@ export function refugeeSchemeGrantsByCouncil(): LeagueTable {
     const t = total(group, latest);
     const key = groupKey(group, latest);
     const ranked = top(group);
-    const value = (r: (typeof rows)[number]) => r.cells[key] as number;
+    // Compared at the whole pounds drawn: the register has the same award a penny apart.
+    const value = (r: (typeof rows)[number]) => Math.round(r.cells[key] as number);
     const [first, second] = ranked;
     // Awards set at a flat or tiered rate tie: name the shared amount, never a tie-break order.
     const tied = first ? ranked.filter((r) => value(r) === value(first)).length : 0;

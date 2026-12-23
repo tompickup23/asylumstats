@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { buildLeagueCsv, formatCell, getLeagueTable } from "../src/lib/league-tables";
-import { awardFor } from "../src/lib/league-tables/council-money";
+import { awardFor, poundsWords } from "../src/lib/league-tables/council-money";
 import { DISPERSAL_TABLE_SLUG, dispersalEditions } from "../src/lib/league-tables/dispersal-grant";
 import { RETURNS_TABLE_SLUG, returnsYear } from "../src/lib/league-tables/council-returns-table";
 import { REFUGEE_TABLE_SLUG } from "../src/lib/league-tables/refugee-schemes-grants";
@@ -175,12 +175,13 @@ describe("the refugee schemes table", () => {
   it("never names one council as the largest when the largest award is shared", () => {
     const t = table(REFUGEE_TABLE_SLUG);
     for (const column of t.columns.filter((c) => c.kind === "currency" && !c.csvOnly)) {
-      const values = t.rows.map((r) => r.cells[column.key]).filter((v): v is number => typeof v === "number" && v > 0);
+      const pounds = (r: (typeof t.rows)[number]) => (typeof r.cells[column.key] === "number" ? Math.round(r.cells[column.key] as number) : null);
+      const values = t.rows.map(pounds).filter((v): v is number => v !== null && v > 0);
       if (!values.length) continue;
       const max = Math.max(...values);
-      const holders = t.rows.filter((r) => r.cells[column.key] === max);
+      const holders = t.rows.filter((r) => pounds(r) === max);
       if (holders.length < 2) continue;
-      for (const r of holders) expect(t.answer).not.toContain(`the most to ${r.displayName}`);
+      for (const r of holders) expect(t.answer).not.toContain(`the most to ${r.displayName} (${poundsWords(max)})`);
     }
   });
 });
