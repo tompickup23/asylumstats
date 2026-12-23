@@ -15,8 +15,8 @@ import { hubChangedOn } from "../lib/illegal-working-figures";
 import { SECTION_CHANGED_ON as CONVICTIONS_CHANGED_ON } from "../lib/convictions-figures";
 import { CONVICTIONS_HUB_PATH, CONVICTIONS_TABLE_PATH } from "../lib/convictions-section";
 import { arrangeNews } from "../lib/research-sections";
-import {
 import { findingModifiedDate } from "../lib/finding-dates";
+import {
   editorialDateTime, explainerDateTime, newestDateTime, routesReleaseDateTime, ukDateTime,
   OFFICIAL_RELEASE_TIME
 } from "../lib/page-dates";
