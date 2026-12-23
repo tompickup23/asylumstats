@@ -20,7 +20,7 @@ data/manual/        → hand-curated CSVs  → contract ledger, hotel evidence, 
 data/canonical/     → scripts/transform/ → normalised intermediate data
 data/marts/         → scripts/transform/ → aggregated analysis-ready marts
 src/data/live/      → used at build time → Astro pages read these via TypeScript loaders
-src/data/mock/      → editorial content  → overview.json (official KPIs), releases.json (diary)
+src/data/site/      → editorial content  → releases.json (diary), citations.json (cited-by record)
 ```
 
 ### 4 Data Pipelines
@@ -38,7 +38,7 @@ src/data/mock/      → editorial content  → overview.json (official KPIs), re
 - `scripts/lib/csv-parser.mjs` — RFC 4180 CSV parser, `readCsv()`, `fileSha256()`, `hashId()`. Used by both transform scripts.
 - `scripts/sync/sync-from-ukd.mjs`: `src/data/live/ethnic-projections.json` is a byte-for-byte copy of UK Demographics' file at a named commit (`npm run sync:ukd -- --commit <sha>`), recorded with its sha256 in `data/sync/ukd-ethnic-projections.json`. Never edit it here or run the model scripts in `scripts/model/` against it: fix it in UKD and sync. `npm run sync:ukd:check`, `scripts/audit/projection-integrity.mjs` (check 0) and `tests/ukd-sync.test.ts` check identity. Barnsley and Sheffield are keyed E08000016 and E08000019 in that file and E08000038 and E08000039 in the Home Office data; `projectionCode()` in `src/lib/ethnic-projections.ts` resolves either.
 - `scripts/lib/nomis-guard.mjs`: `refuseNomisDatasetApi()`. Nomis's robots.txt disallows `nomisweb.co.uk/api/` for all agents, so since 12 Oct 2026 the four scripts that called it (`fetch-census-ethnicity`, `fetch-census-2011-ethnicity-age`, `fetch-census-2011-migration`, `fetch-economic-data`) stop there before any request and print the raw files already held and the ONS download for the same table, where one is identified. `tests/nomis-guard.test.ts` fails if any other file under `scripts/` mentions the dataset API.
-- `src/vendor/estate-kit/`: the Estate Kit at tag v0.7.0 (charts and tokens), guarded by `npm run verify:vendor` in pretest, prebuild and deploy. New charts use kit forms; no new chart component of the site's own. Never edit the copy. Refresh steps and what is not yet applied: `src/vendor/README.md`.
+- `src/vendor/estate-kit/`: the Estate Kit at tag v0.10.1 (charts, tokens, family, league and site-header), guarded by `npm run verify:vendor` in pretest, prebuild and deploy. New charts use kit forms; no new chart component of the site's own. Never edit the copy. Refresh steps and what is not yet applied: `src/vendor/README.md`.
 
 ## Key File Locations
 
@@ -50,7 +50,7 @@ src/data/mock/      → editorial content  → overview.json (official KPIs), re
 | `hotels.astro` | Hotel tracker: entity resolution, named sites, secrecy gap analysis |
 | `spending.astro` | Money ledger: contract records, supplier profiles, integrity techniques |
 | `compare.astro` | Area comparison: side-by-side local authority metrics |
-| `places/[code].astro` | Per-area pages (147 areas from live data, ≥200 supported asylum) |
+| `places/[slug].astro` | Per-area pages, one for each area in the live data (see "Current counts") |
 | `councils/[body].astro` | Council detail (LCC only, context infrastructure) |
 | `councils/index.astro` | Council catalog |
 | `sources.astro` | Source ledger with scope labels |
@@ -60,7 +60,7 @@ src/data/mock/      → editorial content  → overview.json (official KPIs), re
 ### Data Loaders (src/lib/)
 | File | Purpose |
 |------|---------|
-| `route-data.ts` | `loadRouteDashboard()`, `loadLocalRouteLatest()` — typed interfaces for 361 areas |
+| `route-data.ts` | `loadRouteDashboard()`, `loadLocalRouteLatest()` — typed interfaces for every area |
 | `hotel-data.ts` | `loadHotelEntityLedger()` — sites, areas, entity links, integrity signals |
 | `money-data.ts` | `loadMoneyLedger()` — records, supplier profiles, investigative leads |
 | `council-data.ts` | `getCouncilSnapshots()` — LCC spending/budget analysis |
@@ -81,7 +81,7 @@ src/data/mock/      → editorial content  → overview.json (official KPIs), re
 # Dev server
 npm run dev
 
-# Production build (about 500 pages)
+# Production build
 npm run build
 
 # Unit and data tests (vitest; guards that need dist skip until a build exists)
@@ -102,7 +102,7 @@ npm run ingest:lancashirecc # Fetch + transform LCC data
 - **Framework:** Vitest v4
 - **Config:** `vitest.config.ts`
 - **Location:** `tests/`
-- **Current:** about 60 vitest files and 14 Playwright specs. Built-site guards (`support-vs-accommodation`, `rendered-text-runons`, `rendered-text-dashes`, `datasets`, `internal-links`) read `dist/` and run after the build in CI
+- **Current:** vitest files are `tests/*.test.ts` and Playwright specs are `tests/*.spec.ts` (count them; the numbers written here went stale). Built-site guards (`support-vs-accommodation`, `rendered-text-runons`, `rendered-text-dashes`, `datasets`, `internal-links`) read `dist/` and run after the build in CI
 - **Run:** `npm test` or `npx vitest run`
 
 ## Deployment
@@ -119,7 +119,7 @@ Data refresh: `.github/workflows/refresh-data.yml` (Monday 08:00, Thursday 12:00
 2. **Source provenance on every claim**: Every KPI, chart, and data point must have a `sourceUrl` linking to the original official publication.
 3. **Do NOT reference AI DOGE or ECA CRM**: These are internal research tools. All published content must be self-standing. Tests enforce this.
 4. **Do NOT publish Lancashire council spending as asylum data**: The LCC layer is context infrastructure only.
-5. **Mock data is editorial content**: `overview.json` contains real official statistics hand-curated with source URLs. `releases.json` is a manually curated diary. Both are fine to keep and update.
+5. **Hand-curated data is editorial content**: `src/data/site/releases.json` is a manually curated diary and `src/data/site/citations.json` the cited-by record. Official figures that arrive as prose are in `src/lib/official-figures.ts`, each with its date and source. All are fine to keep and update. There is no `src/data/mock/` folder any more.
 6. **Large data files are gitignored**: LCC spending chunks (~760MB) are excluded. Run `npm run ingest:lancashirecc` to regenerate.
 7. **CSV parser is shared**: Use `scripts/lib/csv-parser.mjs` — do not duplicate.
 8. **Test before push**: `npm run build && npm test` should both pass.
@@ -306,7 +306,7 @@ no list has no point, and the notes beside the chart name it.
 ## Convictions by nationality section (added 18 Dec 2026)
 
 Hub `/convictions-by-nationality/`, table `/tables/convictions-by-nationality/`, four findings (slugs in
-`src/lib/convictions-section.ts`, `draft: true` until Tom publishes them), three explainers
+`src/lib/convictions-section.ts`, all four published), three explainers
 (`src/lib/explainers/crime.ts`), a `/methodology/` block. Scope label `justice_context` (Critical Rule 1). Tom
 set the house rule against nationality and crime aside for this section on 18 December 2026, on condition
 that it stays academically defensible; the rules below are that condition.

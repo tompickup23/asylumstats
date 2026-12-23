@@ -88,7 +88,9 @@ The original forecast was £4.5 billion. It has more than tripled.
 - Dispersal accommodation: approximately £500 million. 68,538 people were in dispersal accommodation at the end of December 2025. The Home Office puts dispersal housing at **£25 per person per night** in April 2026 and £23.25 at the end of June 2025 (same letters). On the department's own figures a hotel place cost about eight times as much as dispersal housing in April 2026, and about six times as much in June 2025.
 - Initial and contingency accommodation: approximately £100 million.
 
-Hotels house 29% of the asylum population and took **76% of the cost of the accommodation contracts** in the first seven months of 2024-25, £1.3 billion of an estimated £1.7 billion (NAO HC 874, as corrected on 1 July 2025).
+<span id="hotels-latest"></span>
+
+Hotels housed 29% of people on asylum support at 31 December 2025, and took **76% of the cost of the accommodation contracts** in the first seven months of 2024-25, £1.3 billion of an estimated £1.7 billion (NAO HC 874, as corrected on 1 July 2025).
 
 Performance deductions from contractors since 2019: just **£4 million**. The total contract value is £15.3 billion.
 

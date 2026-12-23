@@ -99,7 +99,10 @@ export function leagueHtml(data, o = {}) {
     const ordered = inOrder(data, rows, key, "best", p);
     const cut = o.cut ?? 10;
     const id = esc(data.id);
-    const H = `h${o.level ?? 2}`;
+    const level = o.level ?? 2;
+    if (level !== 1 && level !== 2 && level !== 3)
+        throw new Error(`league: level is 1, 2 or 3, not ${level}`);
+    const H = `h${level}`;
     const site = tokens.sites[data.site];
     const title = leagueTitle(data, scope, key);
     const unit = unitIn(data, scope);

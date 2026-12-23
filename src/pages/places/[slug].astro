@@ -30,7 +30,7 @@ import { buildAbsoluteUrl, buildPlaceStructuredData, getPublicPlaceAreas, placeB
 import { getUkPlacesRecord, ukPlacesUrl } from "../../lib/ukplaces-registry";
 import {
   getEthnicProjection, getEthnicCompositionTimeline,
-  getReligionData, getNativityData, getStochasticData,
+  getReligionData, getNativityData, getStochasticData, PROJECTION_MODEL_VERSION,
   getShiftShareData, getDiversityIndex, getEnglishProficiency,
   getMigrationProfile, getSocioeconomicData
 } from "../../lib/ethnic-projections";
@@ -39,7 +39,7 @@ import { getAscForArea, getAscSpendPercentile, getAscSource, getAscCaveat } from
 import { computePressureScore } from "../../lib/pressure-index";
 import { ordinal } from "../../lib/ordinal";
 import { consistentBand, consistentBandSeries } from "../../lib/projection-consistency";
-import { whiteBritishShareRange } from "../../lib/ethnic-projections";
+import { projectionCode, whiteBritishShareRange } from "../../lib/ethnic-projections";
 import { plausibleThrough, isTruncated, publishableValue } from "../../lib/projection-plausibility";
 import { getMPsForArea } from "../../lib/mp-data";
 import schoolValidationData from "../../data/live/school-validation.json";
@@ -62,6 +62,7 @@ import PlaceCite from "../../components/PlaceCite.astro";
 import IllegalWorkingRow from "../../components/IllegalWorkingRow.astro";
 import PlaceMoney from "../../components/PlaceMoney.astro";
 import { figureAttrs } from "../../lib/figure-manifest";
+import { placeLastmod } from "../../lib/page-lastmod";
 const localRouteLatest = loadLocalRouteLatest();
 const freshness = placeFreshness(ukRoutesManifest, localRouteLatest.snapshotDate, await loadPlaceAnnouncement(ukRoutesManifest));
 const hotelLedger = loadHotelEntityLedger();
@@ -118,7 +119,9 @@ const maxPathwayValue = Math.max(...pathwayBreakdown.map((item) => item.value ??
 const areaTrend = getAreaTrendSummary(area.areaCode);
 // Change since the previous Home Office release, both counts from Reg_02 (R505).
 const sinceLastRelease = releaseChange(area.areaCode);
-const schoolValidation = (schoolValidationData as any).areas?.find((a: any) => a.areaCode === area.areaCode);
+// The model files key Barnsley and Sheffield under other codes than the Home Office does.
+const modelCode = projectionCode(area.areaCode);
+const schoolValidation = (schoolValidationData as any).areas?.find((a: any) => a.areaCode === modelCode);
 
 const regionalPrimeProviderCoverage = getAreaRegionalPrimeProviderCoverage(
   area, getEntityProfiles(), localRouteLatest.areas, hotelLedger.areas
@@ -198,9 +201,9 @@ const wbi2051 = publishableValue(
   ethnicProjection?.projections?.["2051"]?.white_british ?? null
 );
 const wbi2051Band = consistentBand(wbi2051, stochasticData?.[2051]?.wbi ?? null);
-// Only where the stochastic interval is withheld. 220 of 361 areas publish that one; the
-// remaining 141 printed a bare 24.6%-style figure at a thirty-year horizon with nothing on
-// it. This gives those an interval without ever putting two different kinds on one number.
+// Only where the stochastic interval is withheld. Model v8.1 publishes no stochastic
+// interval, so every area takes this one; under v8.0, 220 of 361 areas published the
+// stochastic one. Never two different kinds of interval on one number.
 const wbi2051Sensitivity = wbi2051Band ? null : whiteBritishShareRange(area.areaCode, 2051);
 
 const relChartLines = religionData ? (() => {
@@ -284,7 +287,8 @@ const pageStructuredData = buildPlaceStructuredData(area, {
   areaRank,
   contingencyRank,
   namedSiteCount,
-  unnamedSiteCount
+  unnamedSiteCount,
+  dateModified: placeLastmod(area)?.slice(0, 10)
 });
 // The page's own figures as a download, declared on its Dataset node as the area-cost
 // dataset declares its CSV.
@@ -527,7 +531,9 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
         confidenceBand={ethConfidenceBand}
         nowYear={2021}
         yLabel="% of population"
-        caption="Each line shows one ethnic group's share of the local population. The shaded band is the 80% confidence range. Values after 2051 are illustrative only."
+        caption={ethConfidenceBand
+          ? "Each line shows one ethnic group's share of the local population. The shaded band is the 80% confidence range. Values after 2051 are illustrative only."
+          : "Each line shows one ethnic group's share of the local population. Values after 2051 are illustrative only."}
       />
       {publishableTimeline.length > 0 && (
         <div style="margin-top: 1.25rem;">
@@ -535,17 +541,17 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
         </div>
       )}
       <details class="method-note" style="margin-top: 0.5rem;">
-        <summary class="tiny" style="cursor: pointer; opacity: 0.6;">Model: Hamilton-Perry single-year CCRs, 1,000 Monte Carlo simulations, SNPP-constrained</summary>
+        <summary class="tiny" style="cursor: pointer; opacity: 0.6;">Model: Hamilton-Perry single-year CCRs, model v{PROJECTION_MODEL_VERSION}, held to control totals</summary>
         <p class="tiny" style="margin-top: 0.4rem; opacity: 0.5;">
-          Census 2011 to 2021 cohort change ratios. Shaded band = 80% confidence interval from stochastic perturbation. Not a forecast.
+          Census 2011 to 2021 cohort change ratios, held by age and sex to control totals built from ONS and Welsh Government estimates and projections.{ethConfidenceBand ? " Shaded band = 80% confidence interval from stochastic perturbation." : ""} Not a forecast.
         </p>
       </details>
 
-      {(scenarioSummaries as any)?.areas?.[area.areaCode] && (
+      {(scenarioSummaries as any)?.areas?.[modelCode] && (
         <ScenarioSelector
           areaCode={area.areaCode}
           areaName={area.areaName}
-          scenarioData={(scenarioSummaries as any).areas[area.areaCode]}
+          scenarioData={(scenarioSummaries as any).areas[modelCode]}
           centralScenario={(scenarioSummaries as any).centralScenario}
         />
       )}
@@ -589,8 +595,8 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
           {migrationProfile.maturityLevel}: {migrationProfile.implication}
         </p>
       )}
-      {(migrationEthnicity as any)?.areas?.[area.areaCode] && (() => {
-        const mig = (migrationEthnicity as any).areas[area.areaCode];
+      {(migrationEthnicity as any)?.areas?.[modelCode] && (() => {
+        const mig = (migrationEthnicity as any).areas[modelCode];
         const groups = mig.groups || {};
         return (
           <details class="method-note" style="margin-top: 0.5rem;">
@@ -778,8 +784,8 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
               <p class="tiny" style="margin-top: 0.4rem; opacity: 0.7;">{schoolValidation.pipelineGap.signal}</p>
             </div>
           )}
-          {(schoolFertilityProxy as any)?.areas?.[area.areaCode] && (() => {
-            const sfp = (schoolFertilityProxy as any).areas[area.areaCode];
+          {(schoolFertilityProxy as any)?.areas?.[modelCode] && (() => {
+            const sfp = (schoolFertilityProxy as any).areas[modelCode];
             return sfp.annualWbiChangePp !== 0 ? (
               <div style="margin-top: 0.75rem; padding: 0.5rem 0.75rem; background: color-mix(in srgb, var(--accent) 4%, transparent); border-radius: 6px; border: 1px solid color-mix(in srgb, var(--accent) 10%, transparent);">
                 <p class="tiny" style="margin: 0;">

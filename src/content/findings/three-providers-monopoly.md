@@ -37,6 +37,8 @@ Much of the work is subcontracted. The contracts were designed for the "prime" p
 - **76%** of the cost of the contracts went on people in hotels in the first seven months of 2024-25, £1.3 billion of an estimated £1.7 billion (HC 874 as corrected 1 July 2025, paragraph 1.18, page 18).
 - **£15.3 billion** is the Home Office's latest estimate, made in summer 2024, of what the seven contracts will cost over their ten years from 2019 to 2029. Its original estimate was £4.5 billion (HC 874, paragraph 4, page 4, and Figure 2 and its note 1, pages 13 and 14; the Home Affairs Committee gives the same figures, HC 580, paragraph 22, page 16).
 
+<span id="hotels-latest"></span>
+
 **Profits.** The suppliers reported £383 million of profit between September 2019 and August 2024, an average margin of 7%, and their data suggest hotels may be more profitable than other accommodation. The contracts share profit above a set mark-up with the Home Office: five contracts went over their thresholds in individual years, and the Home Office was waiting on an audit before agreeing what would be returned (HC 874, paragraphs 1.18, 2.12 and 2.15, pages 18, 32 and 33; HC 580, paragraphs 66 and 67, pages 35 and 36).
 
 **Councils.** Councils are not party to the contracts. The contracts require the suppliers to consult the local authority on where accommodation goes (HC 874, paragraph 1.7, page 11). Councils can object to particular properties but cannot veto them, and where a supplier and a council disagree the Home Office decides (HC 580, paragraph 149, page 75). Some councils have gone to court over hotel use on planning grounds, and interim injunctions have been granted or refused case by case (HC 580, paragraph 150, page 75).

@@ -1,0 +1,47 @@
+---
+/**
+ * The hotel population by quarter for the daily hotel cost finding: the peak, then every
+ * quarter end from the start of 2024/25, the year the finding's cost covers. Drawn from the
+ * same quarterly series the hotel explainers chart, so it cannot stop at an old release.
+ * It shows people only. The daily cost is a 2024/25 figure and none is computed here.
+ */
+import { fmtInt, formatLongDate, hotelPopulationSeries } from "../../lib/headline-figures";
+import { asylumSupportReleaseUrl } from "../../lib/explainers/cost";
+
+const COST_YEAR_START = "2024-03-31";
+const COST_YEAR_END = "2025-03-31";
+
+const series = hotelPopulationSeries();
+const last = series.at(-1)!;
+const peak = series.reduce((max, point) => (point.hotel > max.hotel ? point : max));
+const rows = series.filter((point) => point === peak || point.periodEnd >= COST_YEAR_START);
+const costYearEnd = series.find((point) => point.periodEnd === COST_YEAR_END);
+if (!costYearEnd) throw new Error(`HotelPopulationTable: no hotel population for ${COST_YEAR_END}`);
+
+const change = Math.round((Math.abs(last.hotel - costYearEnd.hotel) / costYearEnd.hotel) * 100);
+const direction = last.hotel < costYearEnd.hotel ? "fewer" : "more";
+const yearEnding = formatLongDate(last.periodEnd).replace(/^\d+ /, "");
+---
+
+<div class="article-table-scroll" role="region" tabindex="0" aria-label="People in asylum hotels by quarter, scrolls sideways on narrow screens">
+  <table>
+    <thead>
+      <tr><th scope="col">As at</th><th scope="col" class="num">People in hotels</th><th scope="col" class="num">Share of everyone on asylum support</th></tr>
+    </thead>
+    <tbody>
+      {rows.map((point) => (
+        <tr>
+          <td>{formatLongDate(point.periodEnd)}{point === peak ? " (the peak)" : ""}</td>
+          <td class="num">{fmtInt(point.hotel)}</td>
+          <td class="num">{point.sharePct.toFixed(1)}%</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p>
+  Source: Home Office, <a href={asylumSupportReleaseUrl(last.periodEnd)}>Immigration system statistics, year ending {yearEnding}</a>, table Asy_D09.
+  At {formatLongDate(last.periodEnd)} there were {fmtInt(last.hotel)} people in hotels, {change}% {direction} than
+  the {fmtInt(costYearEnd.hotel)} at {formatLongDate(COST_YEAR_END)}, the end of the year the £5.77 million a day covers.
+  This page shows the later population and does not work out a newer daily cost from it.
+</p>

@@ -13,6 +13,7 @@ import {
 import { loadLocalRouteLatest, loadRouteDashboard } from "../lib/route-data";
 import { getRegionPressureSummaries, getSeriesDelta } from "../lib/route-analytics";
 import { loadBorderSecurity, signedPct } from "../lib/border-security";
+import { UK_FRANCE } from "../lib/official-figures";
 
 const routeDashboard = loadRouteDashboard();
 const localRouteLatest = loadLocalRouteLatest();
@@ -767,7 +768,7 @@ function formatCardValue(value: number, suffix?: string): string {
         <p class="lede">
           Recorded disruptions of organised immigration crime reached {oicTotal.latest.toLocaleString()} in
           {" "}{oicSummary.latestPeriodShort}, {signedPct(oicTotal.changePct)} on the
-          year before, while returns to France under the UK-France agreement ran close to transfers in. Both series come
+          year before, while returns to France under the UK-France agreement{UK_FRANCE.ended ? ", which has since ended," : ""} ran close to transfers in. Both series come
           from the Border Security Commander's annual report rather than the quarterly statistics, and neither is a
           designated official statistic.
         </p>
@@ -797,12 +798,19 @@ function formatCardValue(value: number, suffix?: string): string {
       <TrendChart
         points={ukFrance.monthly.map((row) => ({ label: row.period, value: row.transferredIn }))}
         title="Transferred into the UK under the UK-France agreement"
-        description={`${ukFrance.totals.transferredIn.toLocaleString()} in and ${ukFrance.totals.returnedOut.toLocaleString()} out over ${ukFrance.coverage.toLowerCase()}.`}
+        description={`${ukFrance.totals.transferredIn.toLocaleString()} in and ${ukFrance.totals.returnedOut.toLocaleString()} out, ${ukFrance.coverage}.${UK_FRANCE.ended ? " The agreement has since ended." : ""}`}
         tone="teal"
         source="Border Security Command, UK-France agreement transfers, released July 2026"
         sourceUrl={ukFrance.sourceUrl}
       />
     </div>
+    {UK_FRANCE.ended && (
+      <p class="lede" style="margin-top: 1rem;">
+        The UK-France agreement has ended. Its <a href={UK_FRANCE.extensionUrl}>extension</a> ran until{" "}
+        {UK_FRANCE.extensionEnds}, and the Home Office has since told Parliament that the treaty has ended and there
+        are no current plans for the scheme to resume (<a href={UK_FRANCE.endedUrl}>{UK_FRANCE.endedSource}</a>).
+      </p>
+    )}
 
     <div class="split section" style="margin-top: 1rem;">
       <div class="panel panel-pad">

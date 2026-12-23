@@ -192,6 +192,45 @@
 }
 /* estate-tokens:end */
 
+/* Estate Kit map ramp (0.10.1), copied from src/vendor/estate-kit/generated/sites/
+   asylumstats.css. Kit maps draw with these names, and draw black without them.
+   tests/estate-kit-forms.test.ts holds this copy to the vendored one. */
+/* The map ramp, at no specificity: a site's own --map-* rule wins in both schemes. */
+:where(:root, [data-theme="light"]) {
+  --map-1: #8ab7d9;
+  --map-2: #62a1ce;
+  --map-3: #3d8bbe;
+  --map-4: #1a74a9;
+  --map-5: #005e8f;
+  --map-6: #004870;
+  --map-7: #04344f;
+  --map-na: #e9ecef;
+}
+
+:where(:root[data-theme="dark"], [data-theme="dark"]) {
+  --map-1: #27526f;
+  --map-2: #2a6a94;
+  --map-3: #3483b6;
+  --map-4: #4a9cd3;
+  --map-5: #69b6ec;
+  --map-6: #8fcffe;
+  --map-7: #b9e8ff;
+  --map-na: #262d34;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"])) {
+    --map-1: #27526f;
+    --map-2: #2a6a94;
+    --map-3: #3483b6;
+    --map-4: #4a9cd3;
+    --map-5: #69b6ec;
+    --map-6: #8fcffe;
+    --map-7: #b9e8ff;
+    --map-na: #262d34;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -832,6 +871,7 @@ main {
 .guide-card h3,
 .freshness-card h3,
 .viz-card h3,
+.viz-card h2.viz-title,
 .benchmark-card h3 {
   margin: 0.45rem 0 0.55rem;
   font-family: var(--font-display);

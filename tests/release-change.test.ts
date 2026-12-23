@@ -10,7 +10,7 @@ import {
   releaseChange,
   type HeldRelease
 } from "../src/lib/release-change";
-import { buildPlaceTitle, titleFits } from "../src/lib/serp";
+import { buildPlaceTitle, titleFits, commonAreaName } from "../src/lib/serp";
 import localRouteLatest from "../data/marts/uk_routes/local-route-latest.json";
 
 /**
@@ -127,18 +127,21 @@ describe("the title carries the change", () => {
     );
   });
 
-  it("keeps the count in every real area's title, and the change in most", () => {
-    let withChange = 0;
+  it("keeps the count in every real area's title, and the change wherever the question has room for it", () => {
     let comparable = 0;
+    const dropped: string[] = [];
     for (const area of localRouteLatest.areas) {
       const clause = changeTitleClause(releaseChange(area.areaCode));
       const title = buildPlaceTitle({ areaName: area.areaName, supportedAsylum: area.supportedAsylum, change: clause });
       expect(titleFits(title) || !title.includes(area.supportedAsylum.toLocaleString("en-GB"))).toBe(true);
-      if (clause) comparable += 1;
-      if (clause && title.includes(clause)) withChange += 1;
+      if (!clause) continue;
+      comparable += 1;
+      // The question is the query as typed, so the change clause is what gives way.
+      const full = `How many asylum seekers in ${commonAreaName(area.areaName)}? ${area.supportedAsylum.toLocaleString("en-GB")}, ${clause}`;
+      if (titleFits(full) && !title.includes(clause)) dropped.push(title);
     }
     expect(comparable).toBeGreaterThan(0);
-    expect(withChange / comparable).toBeGreaterThan(0.9);
+    expect(dropped).toEqual([]);
   });
 });
 

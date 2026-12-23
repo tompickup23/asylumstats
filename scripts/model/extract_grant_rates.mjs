@@ -7,7 +7,7 @@
  * 2. Top claiming nationalities with volumes
  * 3. Time series for major nationalities
  *
- * Source: asylum-claims-datasets-dec-2025.xlsx, sheet Data_Asy_D02
+ * Source: asylum-claims-datasets-mar-2026.xlsx, sheet Data_Asy_D02
  * Columns: Year, Quarter, Nationality, Region, Case outcome group,
  *          Case outcome, Age, Sex, Applicant type, UASC, Decisions
  *
@@ -32,11 +32,15 @@ function safeInt(v) {
 }
 
 // Aggregate by nationality: grants, refusals, total decisions
-// Use recent data only (2020-2025) for current grant rates
+// Use recent data only (2020 to the last quarter in the file) for current grant rates
 // Use full history for volume rankings
 const byNationality = {};  // nationality → { grants, refusals, withdrawn, admin, total, region }
-const byNationalityRecent = {};  // Same but 2020-2025 only
+const byNationalityRecent = {};  // Same but 2020 onwards
 const byNationalityYear = {};  // nationality → year → { grants, refusals, total }
+// "2026 Q1" and so on: the last quarter in the file, which sets the end of the recent period.
+const lastQuarter = rows.map((row) => String(row.Quarter || "").trim()).filter((q) => /^\d{4} Q[1-4]$/.test(q)).sort().at(-1);
+if (!lastQuarter) throw new Error("Asy_D02: no readable quarter");
+const RECENT_PERIOD = `January 2020 to ${["March", "June", "September", "December"][Number(lastQuarter.at(-1)) - 1]} ${lastQuarter.slice(0, 4)}`;
 const byYearAll = {};  // year → { grants, refusals, total }
 
 for (const row of rows) {
@@ -79,7 +83,7 @@ for (const row of rows) {
   if (isWithdrawn) nat.withdrawn += decisions;
   if (isAdmin) nat.admin += decisions;
 
-  // Recent (2020-2025)
+  // Recent: 2020 to the last quarter in the file
   if (year >= 2020) {
     if (!byNationalityRecent[nationality]) {
       byNationalityRecent[nationality] = { grants: 0, refusals: 0, withdrawn: 0, admin: 0, total: 0, region };
@@ -191,11 +195,12 @@ const likelyEconomic = leagueTable.filter(d => d.grantRatePct < 25);
 const output = {
   generatedAt: new Date().toISOString(),
   source: "Home Office Immigration Statistics: Asylum initial decisions (Asy_D02), year ending March 2026 release (21 May 2026)",
-  methodology: "Grant rate = (grants of protection + grants of other leave) / (grants + refusals) × 100. Excludes withdrawn cases and administrative outcomes from denominator (substantive decisions only). Recent period = 2020-2025. Minimum 50 substantive decisions for league table inclusion. 'Refugee' and 'Stateless person' status entries excluded as they are not nationalities.",
+  recentPeriod: RECENT_PERIOD,
+  methodology: `Grant rate = (grants of protection + grants of other leave) / (grants + refusals) × 100. Excludes withdrawn cases and administrative outcomes from denominator (substantive decisions only). Recent period = decisions made from ${RECENT_PERIOD}. Minimum 50 substantive decisions for league table inclusion. 'Refugee' and 'Stateless person' status entries excluded as they are not nationalities.`,
   caveats: [
-    "These are INITIAL decision grant rates only. Many refusals are overturned on appeal — the true grant rate (after appeals) is significantly higher for some nationalities. For example, Iranian initial grant rate ~72% rises to ~85% after successful appeals.",
+    "These are INITIAL decision grant rates only. Many refusals are overturned on appeal, the true grant rate (after appeals) is significantly higher for some nationalities.",
     "Grant rate measures what proportion of substantive decisions are positive. It does not account for withdrawn cases or administrative outcomes, which can represent a large share of total decisions for some nationalities.",
-    "Post-2009 data is fully disaggregated by age, sex, applicant type, and UASC status. All rows are summed to produce totals — there are no subtotal rows in the source data.",
+    "Post-2009 data is fully disaggregated by age, sex, applicant type, and UASC status. All rows are summed to produce totals, there are no subtotal rows in the source data.",
     "Dependant applicants are included alongside main applicants. Dependants generally receive the same outcome as the main applicant."
   ],
   summary: {
@@ -320,10 +325,20 @@ try {
   output.outcomeAnalysis = {
     source: "Home Office Immigration Statistics: Outcome analysis (Asy_D04), year ending March 2026 release (21 May 2026)",
     claimYears: "2015-2023",
-    methodology: "True grant rate = (latest grants of protection + other leave) / (latest grants + latest refusals) × 100. 'Latest' outcome includes appeal results and all subsequent decisions. Claim years 2015-2023 used so most cases have settled outcomes.",
+    methodology: "True grant rate = (latest grants of protection + other leave) / (latest grants + latest refusals) × 100. 'Latest' outcome includes appeal results and all subsequent decisions. Main applicants only. Claim years 2015-2023 used so most cases have settled outcomes.",
     nationalitiesWithTrueRate: Object.keys(trueGrantRates).length,
     trueGrantRates
   };
+
+  // The two tables give different initial rates for one nationality. Say why, with Iran as the
+  // example, from the figures just computed, so the note cannot drift from the data.
+  const iranD02 = output.leagueTable.find((entry) => entry.nationality === "Iran");
+  const iranD04 = trueGrantRates["Iran"];
+  if (iranD02 && iranD04) {
+    output.caveats.splice(1, 0,
+      `Rates after appeals come from a different Home Office table, Asy_D04, which follows main applicants who claimed asylum from 2015 to 2023, so they are compared with that table's own initial rate. For Iran, the initial grant rate was ${iranD02.grantRatePct.toFixed(1)}% on decisions made from ${RECENT_PERIOD}, main applicants and dependants together (Asy_D02). Among main applicants who claimed from 2015 to 2023 it was ${iranD04.initialGrantRatePct.toFixed(1)}% at initial decision and ${iranD04.trueGrantRatePct.toFixed(1)}% at latest outcome (Asy_D04).`
+    );
+  }
 
   // Print biggest appeal uplifts
   const bigUplift = Object.entries(trueGrantRates)
@@ -354,7 +369,7 @@ try {
 writeFileSync(OUTPUT, JSON.stringify(output, null, 2), "utf8");
 
 // Print summary
-console.log(`\nGrant Rate League Table (2020-2025)`);
+console.log(`\nGrant Rate League Table (${RECENT_PERIOD})`);
 console.log(`====================================`);
 console.log(`Nationalities with 50+ decisions: ${leagueTable.length}`);
 console.log(`\nHighest grant rates (genuine refugees):`);

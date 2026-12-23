@@ -1,13 +1,13 @@
 {
-  "description": "Provenance of src/data/live/ethnic-projections.json: a byte-for-byte copy of the UK Demographics file at the commit below. Written by scripts/sync/sync-from-ukd.mjs; checked by its --check mode, scripts/audit/projection-integrity.mjs and tests/ukd-sync.test.ts.",
+  "description": "Provenance of src/data/live/ethnic-projections.json: a byte-for-byte copy of the UK Demographics file at the commit below. Written by scripts/sync/sync-from-ukd.mjs; checked by its --check mode and tests/ukd-sync.test.ts.",
   "source": {
     "repository": "tompickup23/ukdemographics",
-    "commit": "5429e9be9606afd9f454181096548a29447b3050",
-    "committedAt": "2026-10-12T12:08:09+01:00",
+    "commit": "391aadd472d2b7718de60abc887e656bd8754a60",
+    "committedAt": "2026-12-14T11:54:31Z",
     "path": "src/data/live/ethnic-projections.json"
   },
-  "sha256": "f38b29a07948e8b8ed009a16f839b673c09f995533cc404899a3e346421a5e25",
-  "bytes": 4573969,
+  "sha256": "d9903ac4c74177ce48564f984019e328f65e82ff4deb45fe3d4548e5932fef55",
+  "bytes": 4922823,
   "areas": 318,
-  "syncedAt": "2026-10-12"
+  "syncedAt": "2026-12-19"
 }

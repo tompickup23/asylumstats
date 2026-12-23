@@ -2,6 +2,7 @@
 // vendored copy (src/vendor/estate-kit, see src/vendor/README.md), from small fixture
 // figures, with a source line and a table twin, and with nothing the site's CSP would block.
 // The fixture figures are in tests/helpers/estate-kit-fixtures.ts.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   areaMap,
@@ -99,7 +100,7 @@ describe("estate kit forms render from the vendored copy", () => {
     expect(out.svg).toContain("6.5");
   });
 
-  it("areaMap draws lon/lat areas with native links, Unknown kept apart and a full table", () => {
+  it("areaMap draws lon/lat areas with native links, an area with no figure kept apart and a full table", () => {
     const registry = defineMapIndicators({
       visitRate: { kind: "fixed", label: "Visits per 100,000 residents", unit: "rate", breaks: [2, 5, 10, 20] }
     });
@@ -114,9 +115,16 @@ describe("estate kit forms render from the vendored copy", () => {
     });
     expectSourcedWithTwin(out, "Table 5");
     expect(out.svg).toContain('href="/places/b/"');
-    expect(out.table).toContain("Unknown");
+    expect(out.table).toContain("No figure");
     expect(out.caption).toContain("Not drawn:");
     // A count cannot be a fixed map class: the kit wants a rate, percent, index or money.
     expect(() => defineMapIndicators({ bad: { kind: "fixed", label: "Visits", unit: "count" as never, breaks: [1, 2, 3] } })).toThrow();
+  });
+
+  it("global.css carries the kit's map ramp as vendored, in light and dark: without it a map draws black", () => {
+    const names = (file: string) => readFileSync(new URL(file, import.meta.url), "utf8").match(/--map-(?:[1-7]|na): [^;]+;/g);
+    const site = names("../src/styles/global.css");
+    expect(site).toHaveLength(24);
+    expect(site).toEqual(names("../src/vendor/estate-kit/generated/sites/asylumstats.css"));
   });
 });

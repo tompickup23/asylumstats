@@ -46,6 +46,11 @@ export interface MoneyFigure {
   year: string;
   source: string;
   sourceUrl: string;
+  /**
+   * The day the source was published or last updated, for the sitemap. Null for the Home
+   * Office payment lines, whose files carry no publication date.
+   */
+  published: string | null;
   href: string;
   tableTitle: string;
 }
@@ -82,9 +87,11 @@ function yearOf(column: LeagueColumn): string {
   return span ? `${span[1]}-${span[2].slice(2)}` : "";
 }
 
-function sourceFor(t: LeagueTable, key: string): { line: string; url: string } {
+function sourceFor(t: LeagueTable, key: string): { line: string; url: string; published: string | null } {
   const extra = (t.columnSources ?? []).find((s: ColumnSource) => s.columns.includes(key));
-  return extra ? { line: extra.line, url: extra.url } : { line: sourceLine(t.source), url: t.source.url };
+  return extra
+    ? { line: extra.line, url: extra.url, published: extra.published }
+    : { line: sourceLine(t.source), url: t.source.url, published: t.source.published };
 }
 
 interface Pick {
@@ -133,6 +140,7 @@ export function placeMoney(areaCode: string, countryName: string): PlaceMoney {
           year: yearOf(column),
           source: source.line,
           sourceUrl: source.url,
+          published: pick.kind === "paid_lines" ? null : source.published,
           href: `${tablePath(t.slug)}#${councilRowId(row.areaCode)}`,
           tableTitle: t.title
         });

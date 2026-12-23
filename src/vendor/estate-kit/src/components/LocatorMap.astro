@@ -9,4 +9,4 @@ const { tableOpen, class: className, id, actions, csv, ...opts } = Astro.props;
 // The id names the twin and the map's own ids, so two maps of one focus can share a page.
 const out = locatorMap(id === undefined ? opts : { ...opts, id });
 ---
-<ChartFigure csv={csv} out={out} keys={Object.values(opts.values)} tableOpen={tableOpen} class={className} id={id} actions={actions} />
+<ChartFigure csv={csv} out={out} keys={Object.values(opts.values ?? {})} tableOpen={tableOpen} class={className} id={id} actions={actions} />

@@ -27,15 +27,16 @@ export function iwRateMap() {
   const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
   const floorWord = WORDS[RATE_FLOOR] ?? String(RATE_FLOOR);
   const tableHref = tablePath(PENALTY_TABLE_SLUG);
-  // The kit names its no-figure class "Unknown (striped)" and offers no override. These
-  // councils are known, just under the floor, so this sentence (from the same RATE_FLOOR the
+  // The kit calls an area with no figure "No figure" unless told otherwise. These councils
+  // are known, just under the floor, so the key says no rate is shown and this sentence (from the same RATE_FLOOR the
   // rate uses) sits under the map, opens the table twin and is in the alt text.
-  const striped = `Striped councils had fewer than ${floorWord} penalties on the last four lists, so no rate is shown; their counts are in the council table.`;
+  const noRate = "No rate shown";
+  const floorNote = `Councils marked "${noRate}" had fewer than ${floorWord} penalties on the last four lists, where one penalty moves the rate too far; their counts are in the council table.`;
   const out = areaMap({
     set: illegalWorkingFigures(),
     id: "iw-rate-map",
     title: "Named illegal working penalties per 10,000 business sites, last four lists",
-    description: `Illegal working penalties the Home Office named in its four lists from ${period.windowFrom} to ${period.windowTo}, per 10,000 business sites in the council. ${striped}`,
+    description: `Illegal working penalties the Home Office named in its four lists from ${period.windowFrom} to ${period.windowTo}, per 10,000 business sites in the council. ${floorNote}`,
     areas,
     links,
     registry,
@@ -44,11 +45,12 @@ export function iwRateMap() {
     values,
     boundaryCredit: `Boundaries: ${boundaries.source.publisher}, ${boundaries.source.title}. ${boundaries.source.credit}`,
     notDrawn: `a rate for councils with fewer than ${RATE_FLOOR} named penalties in the four lists, where one penalty moves the figure too far; named penalties whose postcode could not be placed. Derived: named penalties divided by ONS local units, times 10,000. It compares councils; it does not measure how much illegal working there is.`,
+    missingLabel: noRate,
     plates: false,
     site: "asylumstats",
     titlePlacement: "html",
     sourcePlacement: "html"
   } as AreaMapOptions);
-  const stripedHtml = striped.replace("the council table", `the <a href="${tableHref}">council table</a>`);
-  return { out, values, stripedHtml };
+  const floorHtml = floorNote.replace("the council table", `the <a href="${tableHref}">council table</a>`);
+  return { out, values, floorHtml };
 }

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import DataFreshness from "../components/DataFreshness.astro";
+import PlaceGroupOnward from "../components/PlaceGroupOnward.astro";
 import { ROUTES_RELEASE_DATE, ROUTES_RELEASE_PAGE } from "../lib/data-releases";
 import { meanWhiteBritishShare } from "../lib/ethnic-projections";
 import { getPlaceDirectory } from "../lib/place-directory";
@@ -137,6 +138,8 @@ const totalAsylum = localRouteLatest.areas.reduce((sum, a) => sum + a.supportedA
       })}
     </div>
   </section>
+
+  <PlaceGroupOnward />
 </BaseLayout>
 
 <style>

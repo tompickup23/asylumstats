@@ -1,0 +1,23 @@
+/* Estate Kit map styles (0.10.0): the enhancer's pin, focus, card, find field and dimming, the
+   forced colours and print rules of docs/maps/STANDARD.md sections 8, 11 and 12. The map itself
+   needs none of this: its fills come from the token and skin blocks (--map-1 to --map-7). */
+.ek-map-find { margin: 0 0 0.5rem; }
+.ek-map-find label { font-weight: 600; }
+.ek-map-find input { font: inherit; padding: 0.25rem 0.4rem; min-width: 12rem; background: var(--bg-card); color: var(--text); border: 1px solid var(--border-strong); border-radius: 4px; }
+.ek-map-pinline { margin: 0 0 0.5rem; }
+svg[data-ek-map]:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+svg[data-ek-map] [data-ek-current] { stroke: var(--text) !important; stroke-width: 2px !important; }
+svg[data-ek-map] [data-ek-pinned] { stroke: var(--text) !important; stroke-width: 3px !important; paint-order: stroke; }
+svg[data-ek-map] .ek-map-dim { opacity: 0.25; }
+.ek-figure:has(svg[data-ek-map]) { position: relative; }
+.ek-map-card { position: absolute; z-index: 2; max-width: 18rem; padding: 0.35rem 0.5rem; background: var(--bg-card); color: var(--text); border: 1px solid var(--border-strong); border-radius: 4px; font-size: 0.875rem; pointer-events: none; }
+.ek-map-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { svg[data-ek-map] .ek-map-dim { transition: opacity 0.2s; } }
+@media (forced-colors: active) {
+  svg[data-ek-map] [data-place] { stroke: CanvasText; }
+  svg[data-ek-map] [data-ek-pinned], svg[data-ek-map] [data-ek-current] { stroke: Highlight !important; }
+}
+@media print {
+  .ek-map-find, .ek-map-card, .ek-map-pinline { display: none; }
+  svg[data-ek-map] [data-place] { stroke-width: 0.5pt; }
+}

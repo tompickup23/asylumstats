@@ -296,6 +296,11 @@ interface PlaceStructuredDataOptions {
   contingencyRank: number;
   namedSiteCount: number;
   unnamedSiteCount: number;
+  /**
+   * The newest publication day among the sources the page prints (placeLastmod), so the
+   * Dataset and the sitemap give one date. Left out, the routes release date.
+   */
+  dateModified?: string | null;
 }
 
 /**
@@ -311,7 +316,11 @@ export function placeBreadcrumbs(area: LocalRouteAreaSummary): BreadcrumbItem[] 
   return [
     { label: "Places", href: "/places/" },
     { label: area.regionName, href: buildPublicPlaceRegionPath(area.regionName) },
-    ...(countyName && countyHasOwnPage ? [{ label: countyName, href: buildCountyPath(countyName) }] : []),
+    // A county named like its region (West Midlands) or like the authority itself (Somerset)
+    // is a different page from either, so its step says which it is.
+    ...(countyName && countyHasOwnPage
+      ? [{ label: countyName === area.regionName || countyName === area.areaName ? `${countyName} (county)` : countyName, href: buildCountyPath(countyName) }]
+      : []),
     { label: area.areaName }
   ];
 }
@@ -360,9 +369,9 @@ export function buildPlaceStructuredData(
       image: options.socialImageUrl,
       isAccessibleForFree: true,
       license: OGL_V3,
-      // The day the Home Office published the figures, not the date they describe; that
-      // is temporalCoverage.
-      ...(ROUTES_RELEASE_DATE ? { dateModified: ROUTES_RELEASE_DATE } : {}),
+      // The day the newest source on the page was published, not the date the figures
+      // describe; that is temporalCoverage.
+      ...(options.dateModified ?? ROUTES_RELEASE_DATE ? { dateModified: options.dateModified ?? ROUTES_RELEASE_DATE } : {}),
       temporalCoverage: options.snapshotDate,
       spatialCoverage: {
         "@id": areaId

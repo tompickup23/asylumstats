@@ -4,10 +4,16 @@ interface Props {
   title: string;
   text: string;
   compact?: boolean;
+  /** Leaves out the Facebook and WhatsApp links, where a second full row would lengthen a phone page. */
+  xOnly?: boolean;
 }
 
-const { url, title, text, compact = false } = Astro.props;
+const { url, title, text, compact = false, xOnly = false } = Astro.props;
 const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+// Plain links to each service's own share page: no script, no SDK, nothing loaded until a reader follows one.
+const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+// Some callers already end their text with the address; WhatsApp takes one string, so it goes in once.
+const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text.includes(url) ? text : `${text} ${url}`)}`;
 // Every icon here is decoration: each button and link is named by its aria-label or its
 // text, so the icons are hidden from assistive technology rather than read as "image".
 ---
@@ -20,17 +26,33 @@ const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&
     <a href={xUrl} target="_blank" rel="noopener" class="share-icon-btn" aria-label="Share on X">
       <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
     </a>
+    <a href={facebookUrl} target="_blank" rel="noopener" class="share-icon-btn" aria-label="Share on Facebook">
+      <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.19 2.24.19v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg>
+    </a>
+    <a href={whatsappUrl} target="_blank" rel="noopener" class="share-icon-btn" aria-label="Share on WhatsApp">
+      <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-.9.8a4 4 0 0 1-1.8-1.8l.8-.9-1-2z"/></svg>
+    </a>
   </div>
 ) : (
   <div class="share-group">
-    <button type="button" data-share data-url={url} data-title={title} data-text={text} class="cta-btn cta-btn--secondary">
+    <button type="button" data-share data-url={url} data-title={title} data-text={text} class="cta-btn cta-btn--secondary share-link">
       <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
       <span data-share-label>Share</span>
     </button>
-    <a href={xUrl} target="_blank" rel="noopener" class="cta-btn cta-btn--secondary">
+    <a href={xUrl} target="_blank" rel="noopener" class="cta-btn cta-btn--secondary share-link">
       <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       Share on X
     </a>
+    {!xOnly && <Fragment>
+    <a href={facebookUrl} target="_blank" rel="noopener" class="cta-btn cta-btn--secondary share-link">
+      <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.19 2.24.19v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg>
+      Share on Facebook
+    </a>
+    <a href={whatsappUrl} target="_blank" rel="noopener" class="cta-btn cta-btn--secondary share-link">
+      <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-.9.8a4 4 0 0 1-1.8-1.8l.8-.9-1-2z"/></svg>
+      Share on WhatsApp
+    </a>
+    </Fragment>}
   </div>
 )}
 
@@ -61,6 +83,12 @@ const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&
     display: flex;
     gap: 0.5rem;
     flex-wrap: wrap;
+  }
+  .share-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 24px;
   }
   .share-compact {
     display: flex;

@@ -73,6 +73,27 @@ function markColumns(tableHtml: string, columns: Set<number>): string {
   });
 }
 
+/**
+ * The article sits under the page's h1, so a body written from `###` would skip a level.
+ * Lift each such heading to one below the heading above it, and leave class "as-h3" or
+ * "as-h4" (the level as written) for the styles. Words and ids are untouched, and a body
+ * that skips nothing comes back unchanged.
+ */
+export function liftSkippedHeadings(html: string): string {
+  const open: Array<{ written: number; shown: number }> = [];
+  return html.replace(/<h([2-6])\b([^>]*)>([\s\S]*?)<\/h\1>/g, (heading, level: string, attrs: string, content: string) => {
+    const written = Number(level);
+    while (open.length && open[open.length - 1]!.written >= written) open.pop();
+    const shown = Math.min(written, (open[open.length - 1]?.shown ?? 1) + 1);
+    open.push({ written, shown });
+    if (shown === written) return heading;
+    const marked = /\bclass="/.test(attrs)
+      ? attrs.replace(/\bclass="/, `class="as-h${written} `)
+      : `${attrs} class="as-h${written}"`;
+    return `<h${shown}${marked}>${content}</h${shown}>`;
+  });
+}
+
 /** Wrap each table in a scroll region and mark its numeric columns. */
 export function enhanceArticleTables(html: string): string {
   let count = 0;

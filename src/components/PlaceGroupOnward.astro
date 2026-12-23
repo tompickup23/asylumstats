@@ -1,0 +1,10 @@
+---
+/** Where to go next from a county page, a region page or /regional/. */
+import { getCollection } from "astro:content";
+import OnwardLinks from "./OnwardLinks.astro";
+import { placeGroupLinks } from "../lib/onward-links";
+
+const links = placeGroupLinks(await getCollection("findings"));
+---
+
+<OnwardLinks heading="The national picture" links={links} />

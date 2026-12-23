@@ -79,9 +79,9 @@ export interface HeaderConfig {
   site: string;
   /** The site's name as its wordmark: "Asylum Stats". */
   name: string;
-  /** Printed after the lockup in print, and in the open menu's foot line. */
+  /** Printed after the lockup in print, and in the phone menu's foot line. */
   domain: string;
-  /** Shown in the open menu's foot line, never in the bar. */
+  /** Shown in the phone menu's foot line, never in the bar. Since 0.10.1 the foot line is printed once, at the end of the phone sheet, not in every open panel. */
   tagline?: string;
   /** `plain` only: the site's own mark, an SVG element, decorative. */
   mark?: string;

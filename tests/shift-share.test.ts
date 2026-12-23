@@ -14,6 +14,7 @@ interface Point {
   total_population: number;
   groups: Record<string, number>;
   groups_absolute?: Record<string, number>;
+  census_groups?: Record<string, number>;
 }
 interface Area {
   areaName: string;
@@ -63,7 +64,8 @@ describe("shift-share decomposition", () => {
     const wrong = compared
       .filter(([, a]) => a.shiftShare)
       .filter(([, a]) => {
-        const change = a.current.groups.white_british - a.baseline.groups.white_british;
+        // The page's 2021 point is TS021 as published (census_groups) where the file has it.
+        const change = (a.current.census_groups ?? a.current.groups).white_british - a.baseline.groups.white_british;
         return Math.abs(a.shiftShare!.totalChangePp - change) > 0.051;
       })
       .map(([c, a]) => `${c} ${a.areaName}: ${a.shiftShare!.totalChangePp}`);

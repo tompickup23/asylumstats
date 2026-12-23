@@ -1,8 +1,21 @@
 ---
+/**
+ * A whole extent map (from 0.10.0 on the National Grid and the page surface). Whole without
+ * script: every area links to its row in the table. map.client.ts adds the one tab stop, arrow
+ * keys, the pin, find and the league link. Styles:
+ * @tompickup23/estate-kit/map.css.
+ */
 import ChartFigure, { type Props as ChartFigureProps } from "./ChartFigure.astro";
+// The enhancer's marks (the current area, the pin, the card): loaded with the component, so a
+// keyboard reader always sees where they are.
+import "./map.css";
 import { areaMap, type AreaMapOptions } from "../../dist/src/index.js";
 type Props = AreaMapOptions & { csv?: ChartFigureProps["csv"]; tableOpen?: boolean; class?: string };
 const { tableOpen = true, class: className, csv, ...opts } = Astro.props;
-const out = areaMap(opts);
+const out = areaMap(opts as AreaMapOptions);
 ---
 <ChartFigure csv={csv} out={out} keys={opts.modeData === "fixed" ? Object.values(opts.values) : []} tableOpen={tableOpen} class={className} id={`${opts.id}-table`} />
+<script>
+  import { enhanceMaps } from "./map.client.ts";
+  enhanceMaps(document);
+</script>

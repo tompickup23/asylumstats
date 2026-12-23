@@ -32,6 +32,7 @@ export interface ResearchItem {
     content_type: "finding" | "article" | "news";
     superseded_by?: string;
     draft?: boolean;
+    withdrawn?: boolean;
   };
 }
 
@@ -77,6 +78,10 @@ export function arrangeResearch<T extends ResearchItem>(items: T[]) {
  * collection entry type-checks whether or not its schema declares the flag.
  */
 export const isDraft = (data: object): boolean => (data as { draft?: unknown }).draft === true;
+
+/** Every published finding, newest shown date first: no draft, superseded or withdrawn piece. */
+export const newestFirst = <T extends ResearchItem>(items: T[]): T[] =>
+  items.filter((item) => !item.data.superseded_by && !item.data.draft && !item.data.withdrawn).sort(byDisplayDate);
 
 /**
  * Every published news piece, newest shown date first: the /news/ index, the news sitemap and

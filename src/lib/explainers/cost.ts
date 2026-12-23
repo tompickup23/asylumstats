@@ -5,6 +5,7 @@
  */
 import { loadRouteDashboard, loadLocalRouteLatest } from "../route-data";
 import { buildPlacePath } from "../site";
+import { tablePath } from "../league-tables/shared";
 import { fmtInt, formatLongDate } from "../headline-figures";
 import {
   COST_PER_NIGHT,
@@ -239,7 +240,10 @@ function hotelsInUse(): Explainer {
     },
     relatedFindings: ["hotel-budget-share", "daily-hotel-cost", "three-providers-monopoly"],
     relatedExplainers: ["asylum-hotel-cost-per-night", "how-many-asylum-seekers-are-in-the-uk"],
-    relatedPages: [{ href: "/places/", label: "Every local authority" }]
+    relatedPages: [
+      { href: tablePath("asylum-hotels-by-council"), label: "People in hotels and other contingency accommodation, by council" },
+      { href: "/places/", label: "Every local authority" }
+    ]
   };
 }
 

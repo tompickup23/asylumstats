@@ -8,7 +8,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 >
   <article class="legal-page shell">
     <h1>Privacy Policy</h1>
-    <p class="legal-updated">Last updated: 7 September 2026</p>
+    <p class="legal-updated">Last updated: 23 December 2026</p>
 
     <p class="legal-intro">
       asylumstats.co.uk is an independent research project.
@@ -74,8 +74,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         which was not true while the Cloudflare beacon was in place.
       </p>
       <p>
-        This site does not use localStorage, sessionStorage, or any other browser
-        storage technology.
+        This site keeps up to two small settings in your browser's local storage, on
+        your own device, so that they hold from one page to the next. The first is
+        the colour theme, if you choose light or dark. The second is the code of one
+        council, if you pick a council in a table, on a map or in the header, or open
+        a link that names one. Neither holds anything about who you are. Both stay in
+        your browser, I cannot read them, and clearing this site's data in your
+        browser removes them. A correction to this page was made on 23 December 2026:
+        earlier versions said the site used no browser storage, which was not true
+        once those two settings were in place.
       </p>
     </section>
 
@@ -94,6 +101,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         youtube-nocookie.com domain). YouTube may set its own cookies and collect
         data when you choose to play embedded content. Each embed is clearly marked.
         I have no control over YouTube's data processing.
+      </p>
+      <p>
+        Most council pages show a photograph of a local MP. Your browser fetches that
+        image directly from the UK Parliament's Members API
+        (members-api.parliament.uk) when it comes into view. As with any web request,
+        Parliament's servers then receive your IP address, your browser details and
+        the fact that the request came from asylumstats.co.uk, though not which page.
+        No script from Parliament is loaded. This paragraph was added on
+        23 December 2026; the photographs were on those pages before it.
       </p>
     </section>
 

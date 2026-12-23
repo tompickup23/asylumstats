@@ -5,7 +5,7 @@
 Tom's private design kit, copied in at one tag because CI cannot reach a private repository.
 `estate-kit/VERSION` names the tag, the commit and a sha256 for every file.
 
-- **Tag:** v0.9.2 (commit 58ed2fc, 18 December 2026), parts `charts,tokens,family,league,site-header`, site key `asylumstats`. The `base`
+- **Tag:** v0.10.1 (commit 914a335, 19 December 2026), parts `charts,tokens,family,league,site-header`, site key `asylumstats`. The `base`
   layer is left out on purpose: its type and motion rules risk the layout shift fixed in
   November 2026.
 - **Guard:** `npm run verify:vendor` runs `estate-kit/verify-vendor.mjs`. It also runs in the
@@ -15,7 +15,7 @@ Tom's private design kit, copied in at one tag because CI cannot reach a private
   commit, so vendor from a clean clone at the tag:
 
   ```bash
-  git clone ~/estate-kit /tmp/ek && cd /tmp/ek && git checkout v0.9.2 && npm ci
+  git clone ~/estate-kit /tmp/ek && cd /tmp/ek && git checkout v0.10.1 && npm ci
   npm run vendor -- <this repo>/src/vendor/estate-kit --parts charts,tokens,family,league,site-header --site asylumstats
   ```
 
@@ -32,7 +32,9 @@ Tom's private design kit, copied in at one tag because CI cannot reach a private
   until they are added.
 - **Not yet applied:** the token block in `src/styles/global.css` is the August 2026 block, not
   v0.7.0's (the kit's four series colours differ, and its `--space-*` and `--text-*` names, which
-  `kit.css` uses, are missing). The kit's figure check (`scripts/check-figures.mjs`) is not in the
+  `kit.css` uses, are missing). The map ramp (`--map-1` to `--map-7`, `--map-na`) is
+  copied in below that block, and `tests/estate-kit-forms.test.ts` holds it to the vendored
+  file, so copy it again if a new tag changes it. The kit's figure check (`scripts/check-figures.mjs`) is not in the
   build. See the PR that added this folder for both.
 - **Proof:** `tests/estate-kit-forms.test.ts` (string functions) and
   `tests/astro/estate-kit-components.test.ts` (the Astro wrappers, in the `astro` vitest project).
@@ -41,6 +43,14 @@ Tom's private design kit, copied in at one tag because CI cannot reach a private
   (`dist/src/links/`) and the family footer (`FamilyFooter.astro`, marked experimental in the kit).
   The kit's link rules treat Asylum Stats as an isolated tier: neither linked to nor linked from
   other sites' page content, with the family footer as the one exception.
+
+### Adopting 0.10.1 (23 December 2026)
+
+- The rate map on `/illegal-working/` draws on the British National Grid and the page surface.
+  `IwRateMap.astro` uses `ChartFigure`, so it loads `map.css` and `map.client.ts` itself: the map
+  is one tab stop with arrow keys, and a click pins a council and shows a link to its page.
+- Not used here yet: the `boundaries` part, HexMap, the London `inset`, natural breaks, plain
+  locator maps on place pages, and `scripts/snapshot.mjs` (what a crawler reads, before and after).
 
 ### Found adopting 0.9.0, fixed in 0.9.1
 
