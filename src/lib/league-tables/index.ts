@@ -8,10 +8,14 @@ import { asylumHotelsByCouncil, asylumSeekersByCouncil } from "./support";
 import { councilsWithNoAsylumSeekers, schemesByCouncil } from "./schemes";
 import { asylumSupportShareByCouncil } from "./fair-share";
 import { illegalWorkingPenaltiesByCouncil } from "./illegal-working";
+import { asylumDispersalGrantByCouncil } from "./dispersal-grant";
+import { councilAsylumSpendingAndGrants } from "./council-returns-table";
+import { refugeeSchemeGrantsByCouncil } from "./refugee-schemes-grants";
+import { unaccompaniedChildrenGrantsByCouncil } from "./children-grants";
 import type { LeagueTable } from "./types";
 
 export type { LeagueColumn, LeagueRow, LeagueSource, LeagueTable, CellValue, RateRank, ColumnSource, ColumnBasis } from "./types";
-export { POPULATION_FLOOR, buildLeagueCsv, formatCell, sourceLine, tableCsvPath, tablePath, competitionRanks } from "./shared";
+export { POPULATION_FLOOR, buildLeagueCsv, formatCell, formatPounds, sourceLine, tableCsvPath, tablePath, competitionRanks } from "./shared";
 export { LOW_SUPPORT_THRESHOLD } from "./schemes";
 
 let cache: LeagueTable[] | null = null;
@@ -19,7 +23,8 @@ let cache: LeagueTable[] | null = null;
 export function getLeagueTables(): LeagueTable[] {
   cache ??= [
     asylumSeekersByCouncil(), asylumHotelsByCouncil(), asylumSupportShareByCouncil(), schemesByCouncil(), councilsWithNoAsylumSeekers(),
-    illegalWorkingPenaltiesByCouncil()
+    illegalWorkingPenaltiesByCouncil(),
+    asylumDispersalGrantByCouncil(), councilAsylumSpendingAndGrants(), refugeeSchemeGrantsByCouncil(), unaccompaniedChildrenGrantsByCouncil()
   ];
   return cache;
 }
@@ -34,5 +39,5 @@ export const TABLES_HUB = {
   title: "Council asylum league tables, from Home Office data",
   heading: "Council league tables",
   description:
-    "Every UK council ranked on Home Office figures: asylum support, hotels and other contingency accommodation, Ukraine and Afghan schemes."
+    "Every UK council ranked on official figures: asylum support, hotels, Ukraine and Afghan schemes, and the asylum grants and spending of councils."
 };

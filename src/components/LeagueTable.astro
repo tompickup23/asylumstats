@@ -19,32 +19,36 @@ interface Props {
   rows: LeagueRow[];
   source: LeagueSource;
   defaultSort: { key: string; direction: "ascending" | "descending" };
-  csvName: string;
+  /** File name for the download of the current view; null draws no download button. */
+  csvName: string | null;
   columnSources?: ColumnSource[];
 }
 
 const { id, title, columns, rows, source, defaultSort, csvName, columnSources = [] } = Astro.props;
+// Columns kept for the CSV alone (earlier editions) are not drawn.
+const drawn = columns.filter((column) => !column.csvOnly);
 // Columns from another publication name it in the caption by their own headings.
 const columnCaption = (s: ColumnSource) =>
   ` ${columns.filter((c) => s.columns.includes(c.key)).map((c) => c.label).join(" and ")}: ${s.line}.`;
 const caption = `${title}. Source: ${sourceLine(source)}.${columnSources.map(columnCaption).join("")}`;
 const regions = [...new Set(rows.map((row) => row.regionName))].sort((a, b) => a.localeCompare(b));
 // Bar length is the value over the column's largest value: a drawing scale, not a filter.
-const barColumn = columns.find((column) => column.bar);
+// Bars start at zero, so a negative value (net income on a spending line) draws no bar.
+const barColumn = drawn.find((column) => column.bar);
 const barMax = barColumn ? Math.max(0, ...rows.map((row) => Number(row.cells[barColumn.key] ?? 0))) : 0;
 const barWidth = (value: unknown) =>
-  typeof value === "number" && barMax > 0 ? (value / barMax).toFixed(4) : "0";
+  typeof value === "number" && value > 0 && barMax > 0 ? (value / barMax).toFixed(4) : "0";
 // The overall rank leads the row, then the council; every other column follows in
 // registry order, and the region last. Country stays in the CSV but is not drawn: the
 // region already names the nation outside England.
-const firstRank = columns.find((column) => column.key === "rank");
-const rest = columns.filter((column) => column !== firstRank);
+const firstRank = drawn.find((column) => column.key === "rank");
+const rest = drawn.filter((column) => column !== firstRank);
 const ariaSort = (key: string) => (key === defaultSort.key ? defaultSort.direction : "none");
 const short = (column: LeagueColumn) => column.short ?? column.label;
 const count = rows.length.toLocaleString("en-GB");
 ---
 
-<div class="lt" id={id} data-league-table data-csv-name={csvName} data-source={sourceLine(source)}>
+<div class="lt" id={id} data-league-table data-csv-name={csvName ?? undefined} data-source={sourceLine(source)}>
   <div class="lt-controls" data-lt-controls hidden>
     <label class="lt-field lt-field-search">
       <span>Find a council</span>
@@ -63,7 +67,7 @@ const count = rows.length.toLocaleString("en-GB");
     </label>
     <div class="lt-actions">
       <button type="button" class="lt-button lt-reset" data-lt-reset hidden>Reset</button>
-      <button type="button" class="lt-button" data-lt-csv>Download this view (CSV)</button>
+      {csvName && <button type="button" class="lt-button" data-lt-csv>Download this view (CSV)</button>}
     </div>
     <p class="lt-count" data-lt-count aria-live="polite">Showing {count} of {count} councils</p>
   </div>
@@ -93,24 +97,28 @@ const count = rows.length.toLocaleString("en-GB");
       </thead>
       <tbody>
         {rows.map((row) => (
-            <tr data-region={row.regionName} data-code={row.areaCode} data-search={`${row.displayName} ${row.areaName}`.toLowerCase()} id={councilRowId(row.areaCode)}>
+            <tr data-region={row.regionName} data-code={row.areaCode} data-search={`${row.displayName} ${row.areaName}${row.rowKind === "county" ? " county council" : ""}`.toLowerCase()} id={councilRowId(row.areaCode)}>
               {firstRank && (
                 <td class="lt-num lt-rank" data-label={short(firstRank)} data-value={row.cells[firstRank.key] ?? ""}>
                   {formatCell(firstRank, row.cells[firstRank.key])}
                 </td>
               )}
-              <th scope="row" class="lt-council"><a href={row.href}>{row.displayName}</a></th>
+              <th scope="row" class="lt-council">
+                {row.href ? <a href={row.href}>{row.displayName}</a> : <span class="lt-unlinked">{row.displayName}</span>}
+                {row.rowKind === "county" && <span class="lt-kind">county council</span>}
+              </th>
               {rest.map((column) => {
                 const value = row.cells[column.key];
+                const reason = row.reasons?.[column.key];
                 return (
                   <td class:list={["lt-num", { "lt-secondary": column.secondary, "lt-null": value === null, "lt-main": column.bar }]} data-label={short(column)} data-value={value ?? ""}>
                     {column.bar ? (
                       <span class="lt-barcell">
                         <span class="lt-track" aria-hidden="true"><span class="lt-bar" style={`--lt-w: ${barWidth(value)}`}></span></span>
-                        <span class="lt-val">{formatCell(column, value)}</span>
+                        <span class="lt-val">{formatCell(column, value, reason)}</span>
                       </span>
                     ) : (
-                      <span class="lt-val">{formatCell(column, value)}</span>
+                      <span class="lt-val">{formatCell(column, value, reason)}</span>
                     )}
                   </td>
                 );

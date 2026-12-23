@@ -6,6 +6,7 @@ import { fmtInt, grantRateSeries } from "../src/lib/headline-figures";
 import { SUPPORT_RATES, gbp } from "../src/lib/official-figures";
 import { loadLocalRouteLatest, loadRouteDashboard, type RouteSeriesPoint } from "../src/lib/route-data";
 import smallBoatsData from "../src/data/live/small-boats.json";
+import { arrivalsInBoats } from "../src/lib/small-boats-copy";
 
 /**
  * The search-led explainers and the typed variants on the older ones. Shape and agreement
@@ -177,7 +178,16 @@ describe("small boats in the last seven days", () => {
     const week = smallBoatsLastSevenDays();
     expect(week.to).toBe(smallBoatsData.coverageEnd);
     const explainer = must(getExplainer("how-many-small-boats-have-crossed-this-year"), "small boats explainer");
-    expect(explainer.answer).toContain(`${fmtInt(week.arrivals)} ${week.arrivals === 1 ? "person" : "people"}`);
+    // Whatever the week held: "no one arrived", "1 person in 1 boat arrived", "N people in M boats arrived".
+    expect(explainer.answer).toContain(`, ${arrivalsInBoats(week.arrivals, week.boats)} arrived.`);
+    expect(explainer.answer).not.toMatch(/\b0 (people|person|boats?)\b/);
+  });
+
+  it("words no one, one person and many people as a reader would", () => {
+    expect(arrivalsInBoats(0, 0)).toBe("no one");
+    expect(arrivalsInBoats(1, 1)).toBe("1 person in 1 boat");
+    expect(arrivalsInBoats(2, 1)).toBe("2 people in 1 boat");
+    expect(arrivalsInBoats(1234, 21)).toBe("1,234 people in 21 boats");
   });
 });
 

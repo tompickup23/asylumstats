@@ -129,7 +129,10 @@ export interface AsylumCostReconciliation {
   councilTest: {
     estimatedGbp: number;
     estimatedNote: string;
+    /** Every payment to a council in the year, for any purpose. */
     publishedGbp: number;
+    /** The part of publishedGbp that carries an asylum expense area or type. */
+    publishedAsylumCodedGbp: number;
     publishedIncludingRefugeeCouncilGbp: number;
     note: string;
   };

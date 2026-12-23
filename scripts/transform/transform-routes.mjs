@@ -5,7 +5,7 @@ import xlsx from "../lib/xlsx.mjs";
 import { buildAppealsBlock, readTribunalAppeals } from "../lib/tribunal-appeals.mjs";
 import { readRoutesManifest, releasePageUrl, releaseSectionUrl, resolveSource } from "../lib/route-release.mjs";
 import { advanceHeldReleases, heldReleaseFromReg02 } from "../lib/held-releases.mjs";
-import { readRegCell, readRegNotes } from "../lib/reg-notes.mjs";
+import { readRegCell, readRegNotes, regSymbols } from "../lib/reg-notes.mjs";
 
 const rawDir = path.resolve("data/raw/uk_routes");
 const canonicalDir = path.resolve("data/canonical/uk_routes");
@@ -499,6 +499,8 @@ const returnsHash = fileSha256(sourceFiles.returns);
 
 const localImmigrationRows = readSheetRows(sourceFiles.localImmigration, "Reg_02");
 const localImmigrationRegionalRows = readSheetRows(sourceFiles.localImmigration, "Reg_01");
+const localImmigrationNotes = readRegNotes(readSheetRows(sourceFiles.localImmigration, "Notes"));
+const regCellSymbols = regSymbols(localImmigrationNotes);
 
 const localSnapshotDate = parseSnapshotDateFromTitle(localImmigrationRows, "Reg_02");
 const localSnapshotDateLong = formatSnapshotDateLong(localSnapshotDate);
@@ -566,7 +568,7 @@ const localAreas = localImmigrationRows
     // null downstream; a symbol in any other count column stops the transform here, by name,
     // rather than reaching a page as 0.
     for (let column = 4; column <= 14; column += 1) {
-      const cell = readRegCell(row[column]);
+      const cell = readRegCell(row[column], regCellSymbols);
       if (cell.value === null) {
         throw new Error(
           `Reg_02 prints "${cell.symbol}" for ${String(row[0]).trim()} in column ${column + 1} ` +
@@ -575,7 +577,7 @@ const localAreas = localImmigrationRows
         );
       }
     }
-    const homesForUkraine = readRegCell(row[3]);
+    const homesForUkraine = readRegCell(row[3], regCellSymbols);
     const area = {
       areaCode: String(row[2]).trim(),
       areaName: String(row[0]).trim(),
@@ -599,7 +601,8 @@ const localAreas = localImmigrationRows
     };
     if (homesForUkraine.reason) {
       // The Home Office's own totals for the council (columns O and Q) leave the suppressed
-      // cell out (table note 5), so they are carried as printed and never presented alone.
+      // cell out (the table note on City of London and the Isles of Scilly), so they are
+      // carried as printed and never presented alone.
       area.notPublished = { homesForUkraineArrivals: homesForUkraine.reason };
     }
 
@@ -2437,9 +2440,9 @@ writeJson(path.join(martsDir, "national-route-dashboard.json"), routeDashboard);
 writeJson(path.join(martsDir, "local-route-latest.json"), localRouteLatest);
 writeJson(path.join(martsDir, "area-route-summaries.json"), localAreaSummaries);
 
-// The workbook's Notes sheet, word for word, with the file it came from. Pages cite these
-// notes by number and the numbers move between editions; tests/reg-notes.test.ts checks
-// every citation against this file.
+// The workbook's Notes sheet, word for word, with the file it came from. The numbers move
+// between editions, so pages never type one: src/lib/reg-notes.ts reads each cited note's
+// number from this file by subject (REG_NOTE_SUBJECTS in scripts/lib/reg-notes.mjs).
 writeJson(path.join(martsDir, "regional-la-notes.json"), {
   publisher: "Home Office",
   document: "Immigration system statistics: regional and local authority data",
@@ -2450,7 +2453,7 @@ writeJson(path.join(martsDir, "regional-la-notes.json"), {
   sha256: localImmigrationHash,
   sheet: "Notes",
   licence: "Crown copyright, Open Government Licence v3.0",
-  ...readRegNotes(readSheetRows(sourceFiles.localImmigration, "Notes"))
+  ...localImmigrationNotes
 });
 
 // The release now on the site and the one before it, for "change since the last release"

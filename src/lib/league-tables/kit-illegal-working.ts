@@ -65,7 +65,7 @@ export function iwLeague(table: LeagueTable = illegalWorkingPenaltiesByCouncil()
     rows: table.rows.map((r) => ({
       id: r.areaCode,
       name: r.displayName,
-      href: r.href,
+      href: r.href ?? undefined,
       groups: { region: r.regionName },
       alias: r.areaName !== r.displayName ? [r.areaName] : undefined,
       cells: { latest: r.cells.latest, rate: r.cells.rate, named: r.cells.named, value: r.cells.value },
@@ -84,7 +84,7 @@ export function iwLeague(table: LeagueTable = illegalWorkingPenaltiesByCouncil()
       }
     ],
     limits: table.limits,
-    csvUrl: table.csvPath
+    csvUrl: table.csvPath ?? undefined
   };
   // The check: the kit's ranks on the default measure equal the site's, row by row.
   const kit = placings(data, data.rows, "latest");

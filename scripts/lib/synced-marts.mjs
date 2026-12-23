@@ -10,6 +10,7 @@ export const SYNCED = {
   "uk_routes/local-route-latest.json": "local-route-latest.json",
   "uk_routes/local-route-releases.json": "local-route-releases.json",
   "uk_routes/regional-support-history.json": "regional-support-history.json",
+  "uk_routes/regional-la-notes.json": "regional-la-notes.json",
   // Renamed on the way through: the mart is national-route-dashboard, the site has
   // always imported it as route-dashboard.
   "uk_routes/national-route-dashboard.json": "route-dashboard.json",
@@ -24,9 +25,15 @@ export const SYNCED = {
   "ho_spend/ho-asylum-entities.json": "ho-asylum-entities.json",
   "ho_spend/ho-asylum-by-year.json": "ho-asylum-by-year.json",
   "ho_spend/asylum-cost-reconciliation.json": "asylum-cost-reconciliation.json",
+  // Home Office grant lines by scheme reference, built by the same transform (ingest:hospend).
+  "ho_spend/ho-grant-lines.json": "ho-grant-lines.json",
   // Built by transform-area-comparisons.mjs after routes. Its own directory, because
   // transform-routes empties data/marts/uk_routes/ on every run.
   "area_comparisons/area-comparisons.json": "area-comparisons.json",
   "home_office_rio/rio-employment.json": "rio-employment.json",
-  "home_office_enforcement/illegal-working-enforcement.json": "illegal-working-enforcement.json"
+  "home_office_enforcement/illegal-working-enforcement.json": "illegal-working-enforcement.json",
+  // Built by hand from the Cabinet Office grants registers (npm run ingest:grantsregister).
+  "grants_register/council-grants.json": "council-grants.json",
+  // Built by hand from MHCLG and Department for Education returns (npm run ingest:councilreturns).
+  "council_returns/council-returns.json": "council-returns.json"
 };

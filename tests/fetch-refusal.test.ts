@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   REFUSAL_MAX_AGE_DAYS,
   REFUSED_EXIT_CODE,
+  botCheckTitle,
   refusalStatus,
   refusalVerdict
 } from "../scripts/lib/fetch-refusal.mjs";
@@ -52,5 +53,48 @@ describe("fetch refusal rule", () => {
   it("the fetch script parses", () => {
     const result = spawnSync(process.execPath, ["--check", "scripts/fetch/fetch-regional-sources.mjs"]);
     expect(result.status).toBe(0);
+  });
+
+  it("reads a bot check page as a refusal, whatever status carried it", () => {
+    // The page www.nemp.org.uk served the refresh runner on 19 December 2026, with a 200.
+    expect(botCheckTitle("<html><head><title>One moment, please...</title></head><body></body></html>")).toBe(
+      "One moment, please..."
+    );
+    expect(botCheckTitle("<title>\n  Just a moment...\n</title>")).toBe("Just a moment...");
+    expect(botCheckTitle('<TITLE lang="en">Attention Required! | Cloudflare</TITLE>')).toContain("Attention Required");
+  });
+
+  it("does not read a real page as a bot check", () => {
+    expect(botCheckTitle("<title>Data - North East Migration Partnership</title>")).toBeNull();
+    // Only the title counts: a real page may mention a bot check in its body.
+    expect(botCheckTitle("<title>Statistics</title><p>One moment, please...</p>")).toBeNull();
+    expect(botCheckTitle("<p>no title at all</p>")).toBeNull();
+    expect(botCheckTitle(undefined)).toBeNull();
+  });
+
+  it("the fetch checks each saved page before the manifest is written", () => {
+    const source = fs.readFileSync("scripts/fetch/fetch-regional-sources.mjs", "utf8");
+    const check = source.indexOf("botCheckTitle(readFileSync(");
+    expect(check).toBeGreaterThan(-1);
+    expect(check).toBeLessThan(source.indexOf("stopRefused(pageRefusals)"));
+    expect(source.indexOf("stopRefused(pageRefusals)")).toBeLessThan(source.indexOf("const manifest = {"));
+  });
+});
+
+/**
+ * The transform refuses a partner list shorter than the one held. That refusal has to
+ * come before any write: on 19 December 2026 it came after, and the canonical list was
+ * left at 8 assets while the live file the site reads kept 12.
+ */
+describe("regional partner list", () => {
+  it("is refused before anything is written", () => {
+    const source = fs.readFileSync("scripts/transform/transform-regional-sources.mjs", "utf8");
+    const guard = source.indexOf("REFUSING to write a shorter partner list");
+    const writes = [...source.matchAll(/^write(?:Json|Ndjson)\(/gm)].map((match) => match.index ?? -1);
+    expect(guard).toBeGreaterThan(-1);
+    expect(writes.length).toBeGreaterThan(5);
+    expect(Math.min(...writes)).toBeGreaterThan(guard);
+    // The held files are cleared only once the transform is past every refusal.
+    expect(source.indexOf("\nensureCleanDir(canonicalDir);")).toBeGreaterThan(guard);
   });
 });

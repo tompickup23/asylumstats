@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageContents from "../components/PageContents.astro";
 import CvMethod from "../components/convictions/CvMethod.astro";
+import MoneyMethod from "../components/MoneyMethod.astro";
 import { CONVICTIONS_HUB_PATH } from "../lib/convictions-section";
 import { PROJECTION_MODEL_VERSION } from "../lib/ethnic-projections";
 import asylumFinance from "../data/live/asylum-finance.json";
@@ -51,6 +52,7 @@ const methodSections = [
   { id: "publication-rules", label: "Publish rules" },
   { id: "method-demographics", label: "Demographics" },
   { id: "method-cross-domain", label: "Cross-domain" },
+  { id: "method-council-money", label: "Council money" },
   { id: "method-convictions", label: "Convictions" }
 ];
 ---
@@ -448,6 +450,16 @@ const methodSections = [
         This site presents correlations between local authority characteristics. Correlation does not establish causation. Areas with high asylum dispersal rates also tend to have higher deprivation, lower property values and different age profiles, all of which independently affect SEND demand and social care costs. The data is presented to inform public accountability, not to attribute causes.
       </p>
     </article>
+  </section>
+
+  <section id="method-council-money" class="section section-anchor">
+    <div class="section-head">
+      <div>
+        <h2>Council and refugee money</h2>
+        <p class="lede">How the council money tables and the place page block read the grants register, the council returns and the Home Office's payment lines.</p>
+      </div>
+    </div>
+    <MoneyMethod />
   </section>
 
   <section id="method-convictions" class="section section-anchor">

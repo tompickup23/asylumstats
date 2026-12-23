@@ -2,115 +2,51 @@
  * Citations of the Home Office regional and local authority workbook's numbered notes, and
  * the symbols it prints in place of numbers (R758).
  *
- * The notes are renumbered between editions. In December 2026 the site cited Reg_02 notes
- * 26, 28 and 29 for contingency accommodation, subsistence only and unaccompanied children,
- * the June 2026 numbering, while the year ending September 2026 edition it was publishing
- * had moved all three subjects to notes 24 and 25. This test reads the notes from
- * data/marts/uk_routes/regional-la-notes.json, which transform-routes writes from the
- * workbook's own Notes sheet each quarter, and fails when a cited number no longer holds
- * the subject the code says it does, or when a quoted definition is not the workbook's
- * words. It checks subjects and wording, never a figure.
+ * The notes are renumbered between editions, and once within one. In December 2026 the
+ * site cited Reg_02 notes 26, 28 and 29, the June 2026 numbering, while the September 2026
+ * edition it was publishing had moved those subjects to notes 24 and 25. Then, between 15
+ * and 17 December 2026, the Home Office republished the September 2026 file with group
+ * notes 13 to 25 moved up to 14 to 26, word for word otherwise, leaving no note 13. Four
+ * scheduled refreshes failed on the typed numbers.
+ *
+ * So no page types a note number. Copy names a subject from REG_NOTE_SUBJECTS
+ * (scripts/lib/reg-notes.mjs) and reads its number from data/marts/uk_routes/
+ * regional-la-notes.json, which transform-routes writes from the workbook's own Notes
+ * sheet. This test checks that every subject resolves to exactly one note, that rendered
+ * copy carries that note's number, that quoted definitions are the workbook's words, and
+ * that no file citing the workbook types a note number. It checks subjects and wording,
+ * never a figure and never a particular number.
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { readRegCell, readRegNotes, REG_SYMBOLS } from "../scripts/lib/reg-notes.mjs";
+import {
+  readRegCell, readRegNotes, regNoteCitation, regNoteNumber, regSymbols, REG_NOTE_SUBJECTS
+} from "../scripts/lib/reg-notes.mjs";
+import { asylumHotelsByCouncil, asylumSeekersByCouncil } from "../src/lib/league-tables/support";
+import { asylumSupportShareByCouncil } from "../src/lib/league-tables/fair-share";
+import { AREA_COST_SOURCES } from "../src/lib/area-cost";
 
 const read = (file: string) => readFileSync(path.resolve(file), "utf8");
 const notes = JSON.parse(read("data/marts/uk_routes/regional-la-notes.json"));
 const manifest = JSON.parse(read("data/raw/manifests/uk_routes.json"));
 const routes = JSON.parse(read("data/marts/uk_routes/local-route-latest.json"));
+const comparisons = JSON.parse(read("data/marts/area_comparisons/area-comparisons.json"));
 
-type List = "table" | "group" | "other";
-interface Citation {
-  file: string;
-  /** Text in the file, after comment markers and line breaks are collapsed to spaces. */
-  needle: string;
-  list: List;
-  /** Each cited note number and a pattern its text must match. */
-  notes?: Array<[number, RegExp]>;
-  /** Words the file quotes from the workbook, which must be in the first cited note. */
-  quote?: string;
-  /** For list "group": the immigration group every cited note must belong to. */
-  group?: string;
-}
-
+type Subject = keyof typeof REG_NOTE_SUBJECTS;
+const SUBJECTS = Object.keys(REG_NOTE_SUBJECTS) as Subject[];
 const SUPPORT = "Supported Asylum seekers";
 const UKRAINE = "Homes for Ukraine";
 const AFGHAN = "Afghan Resettlement Programme";
-const CONTINGENCY: [number, RegExp] = [24, /Contingency accommodation: This is temporary accommodation \(including hotels\)/];
-const SUBSISTENCE: [number, RegExp] = [24, /Subsistence only: Individuals who receive subsistence \(cash\) support but not accommodation/];
-const UASC: [number, RegExp] = [25, /do not include unaccompanied asylum seeking children/];
-const SECTIONS: [number, RegExp] = [22, /Section 98, Section 95 and Section 4/];
-const LOCATION: [number, RegExp] = [23, /address for their subsistence payments or accommodation/];
-const STOCK: [number, RegExp] = [11, /measure of stock population/];
-const UKR_POSTCODE: [number, RegExp] = [1, /postcode of the sponsor/];
-const UKR_DUPLICATES: [number, RegExp] = [2, /duplicate records/];
-const UKR_FAMILY: [number, RegExp] = [4, /Ukraine Family Scheme/];
-const UKR_SUPER_SPONSOR: [number, RegExp] = [6, /super-sponsor/];
-const UKR_SUPER_REG02: [number, RegExp] = [7, /Super sponsor arrivals/];
-const UKR_SUPPRESSED: [number, RegExp] = [9, /fewer than 5 people .* suppressed .* represented with \*/];
-const NOTE5: [number, RegExp] = [5, /City of London and Isles of Scilly do not include Homes for Ukraine arrivals, due to suppression/];
-const POPULATION: Array<[number, RegExp]> = [[6, /England and Wales/], [7, /Scotland/], [8, /Northern Ireland/]];
+const num = (subject: Subject) => regNoteNumber(notes, subject);
+const cite = (...subjects: Subject[]) => regNoteCitation(notes, ...subjects);
+const noteOn = (subject: Subject) => {
+  const spec = REG_NOTE_SUBJECTS[subject];
+  return (spec.list === "table" ? notes.tableNotes : notes.groupNotes).find((x: { number: number }) => x.number === num(subject));
+};
 
-const CITATIONS: Citation[] = [
-  { file: "src/lib/league-tables/support.ts", needle: "(Reg_02 notes sheet, note 24 in the year ending September 2026 edition)", list: "group", group: SUPPORT, notes: [CONTINGENCY] },
-  { file: "src/lib/league-tables/support.ts", needle: "(Reg_02 notes 22 and 23)", list: "group", group: SUPPORT, notes: [SECTIONS, LOCATION] },
-  { file: "src/lib/league-tables/support.ts", needle: "Department for Education (note 25)", list: "group", group: SUPPORT, notes: [UASC] },
-  { file: "src/lib/league-tables/support.ts", needle: "no accommodation (note 24)", list: "group", group: SUPPORT, notes: [SUBSISTENCE] },
-  { file: "src/lib/league-tables/support.ts", needle: "dispersal accommodation (Reg_02 note 24)", list: "group", group: SUPPORT, notes: [CONTINGENCY] },
-  {
-    file: "src/lib/place-landing.ts",
-    needle: "(note 24, \"Supported Asylum seekers\", year ending September 2026 edition)",
-    list: "group", group: SUPPORT, notes: [CONTINGENCY],
-    quote: "Contingency accommodation: This is temporary accommodation (including hotels) used when there is insufficient Initial or Dispersal accommodation available."
-  },
-  { file: "src/lib/league-tables/fair-share.ts", needle: "(Reg_02, notes 22 and 23)", list: "group", group: SUPPORT, notes: [SECTIONS, LOCATION] },
-  {
-    file: "src/lib/league-tables/fair-share.ts",
-    needle: "ONS for England and Wales (note 6), National Records of Scotland for Scotland (note 7) and NISRA for Northern Ireland (note 8)",
-    list: "table", notes: POPULATION
-  },
-  { file: "src/lib/league-tables/fair-share.ts", needle: "Department for Education (note 25)", list: "group", group: SUPPORT, notes: [UASC] },
-  { file: "src/lib/league-tables/fair-share.ts", needle: "no accommodation (note 24)", list: "group", group: SUPPORT, notes: [SUBSISTENCE] },
-  { file: "src/lib/place-landing.ts", needle: "last day of the quarter (note 11)", list: "group", group: AFGHAN, notes: [STOCK] },
-  { file: "src/lib/place-landing.ts", needle: "Ukraine Family Scheme (notes 1, 4 and 7)", list: "group", group: UKRAINE, notes: [UKR_POSTCODE, UKR_FAMILY, UKR_SUPER_REG02] },
-  { file: "src/lib/place-landing.ts", needle: "counts under 5 are suppressed (note 9)", list: "group", group: UKRAINE, notes: [UKR_SUPPRESSED] },
-  { file: "src/lib/league-tables/shared.ts", needle: "(Homes for Ukraine note 9)", list: "group", group: UKRAINE, notes: [UKR_SUPPRESSED] },
-  { file: "src/lib/league-tables/shared.ts", needle: "table note 5 names as suppressed", list: "table", notes: [NOTE5] },
-  { file: "src/lib/league-tables/schemes.ts", needle: "(notes 11 and 22)", list: "group", notes: [STOCK, [22, /as at the end of the period/]] },
-  {
-    file: "src/lib/league-tables/schemes.ts", needle: "(Homes for Ukraine notes 1, 4 and 7)", list: "group", group: UKRAINE,
-    notes: [UKR_POSTCODE, UKR_FAMILY, UKR_SUPER_REG02]
-  },
-  { file: "src/lib/league-tables/schemes.ts", needle: "The Home Office says itself that it \"is not wholly comparable\"", list: "group", group: UKRAINE, notes: [UKR_POSTCODE], quote: "is not wholly comparable" },
-  { file: "src/lib/route-data.ts", needle: "Homes for Ukraine note 9", list: "group", group: UKRAINE, notes: [UKR_SUPPRESSED] },
-  { file: "src/lib/area-cost.ts", needle: "accommodationNotes: \"Note 24\"", list: "group", group: SUPPORT, notes: [CONTINGENCY, SUBSISTENCE] },
-  { file: "scripts/lib/reg-notes.mjs", needle: "(Homes for Ukraine note 9, \"suppressed for disclosure control purposes and are represented with *. Secondary suppression has also been implemented where needed\")", list: "group", group: UKRAINE, notes: [UKR_SUPPRESSED], quote: "suppressed for disclosure control purposes and are represented with *. Secondary suppression has also been implemented where needed" },
-  { file: "scripts/lib/reg-notes.mjs", needle: "(Reg_02, Homes for Ukraine note 9)", list: "group", group: UKRAINE, notes: [UKR_SUPPRESSED] },
-  { file: "scripts/lib/reg-notes.mjs", needle: "moved those subjects to notes 24 and 25", list: "group", group: SUPPORT, notes: [CONTINGENCY, UASC] },
-  { file: "scripts/transform/transform-routes.mjs", needle: "(table note 5)", list: "table", notes: [NOTE5] },
-  { file: "scripts/transform/transform-area-comparisons.mjs", needle: "suppression, Homes for Ukraine note 9)", list: "group", group: UKRAINE, notes: [UKR_SUPPRESSED] },
-  {
-    file: "scripts/transform/transform-area-comparisons.mjs",
-    needle: "notes relating to Homes for Ukraine 1, 2, 4, 6 and 7",
-    list: "group", group: UKRAINE, notes: [UKR_POSTCODE, UKR_DUPLICATES, UKR_FAMILY, UKR_SUPER_SPONSOR, UKR_SUPER_REG02]
-  },
-  {
-    file: "scripts/transform/transform-area-comparisons.mjs",
-    needle: "Homes for Ukraine notes 1 to 9 are word for word",
-    list: "group", group: UKRAINE, notes: [UKR_POSTCODE, UKR_DUPLICATES, UKR_FAMILY, UKR_SUPPRESSED]
-  },
-  { file: "scripts/transform/transform-area-comparisons.mjs", needle: "per the workbook table notes 6 to 8", list: "table", notes: POPULATION },
-  { file: "scripts/transform/transform-area-comparisons.mjs", needle: "(Home Office workbook table notes 6 to 8,", list: "table", notes: POPULATION },
-  // HMRC Survey of Personal Incomes table 3.14, not the Home Office workbook.
-  { file: "scripts/transform/transform-area-comparisons.mjs", needle: "the state pension (table notes 1 and 4)", list: "other" }
-];
-
-/** File text with comment markers and line breaks collapsed, so a needle can span lines. */
+/** File text with comment markers and line breaks collapsed, so a phrase can span lines. */
 const flat = (file: string) => read(file).replace(/\n\s*(\*|\/\/)?\s*/g, " ").replace(/\s+/g, " ");
-const noteText = (list: List, n: number) =>
-  (list === "table" ? notes.tableNotes : notes.groupNotes).find((x: { number: number }) => x.number === n);
 
 describe("the committed extract of the Notes sheet", () => {
   it("names its publisher, document, edition, file and sha256", () => {
@@ -127,18 +63,35 @@ describe("the committed extract of the Notes sheet", () => {
     const file = manifest.files.find((f: { sourceId: string }) => f.sourceId === "local_immigration_groups");
     expect(notes.fileName).toBe(file.fileName);
     expect(notes.sha256).toBe(file.fileSha256);
+    expect(notes.sourceUrl).toBe(file.sourceUrl);
     expect(notes.edition).toBe(file.periodLabel);
   });
 
-  it("numbers both note tables from 1 without gaps, each with text", () => {
+  it("numbers both note tables upwards from 1 with no repeats, each with text", () => {
+    // Gaps are allowed because the source has them: the year ending September 2026 file as
+    // republished in December 2026 runs its group notes 12, 14, 15 with no note 13. The
+    // check against the raw file below proves that any gap is the sheet's own, not a row
+    // the extractor dropped.
     for (const list of [notes.tableNotes, notes.groupNotes]) {
       expect(list.length).toBeGreaterThan(0);
+      expect(list[0].number).toBe(1);
       list.forEach((note: { number: number; text: string }, i: number) => {
-        expect(note.number).toBe(i + 1);
+        expect(Number.isInteger(note.number)).toBe(true);
+        if (i > 0) expect(note.number).toBeGreaterThan(list[i - 1].number);
         expect(note.text.length).toBeGreaterThan(20);
       });
     }
     for (const note of notes.groupNotes) expect([SUPPORT, UKRAINE, AFGHAN]).toContain(note.group);
+  });
+
+  it("keeps a numbering gap as printed rather than closing it or stopping at it", () => {
+    const rows = [
+      ["Note number", "Note text", "Table"], [1, "A table note long enough to count.", "Reg_01"], [""],
+      ["Note number", "Note text", "Immigration Group", "Table"],
+      [12, "A group note before the gap, long enough.", AFGHAN, "Reg_02"],
+      [14, "A group note after the gap, long enough.", SUPPORT, "Reg_02"]
+    ];
+    expect(readRegNotes(rows).groupNotes.map((n: { number: number }) => n.number)).toEqual([12, 14]);
   });
 
   it("matches the raw workbook's Notes sheet when the raw file is on disk (a refresh run)", async () => {
@@ -154,28 +107,103 @@ describe("the committed extract of the Notes sheet", () => {
   });
 });
 
-describe("every citation of a numbered note holds the subject it is cited for", () => {
-  for (const c of CITATIONS) {
-    it(`${c.file}: ${c.needle}`, () => {
-      expect(flat(c.file), `the citation is no longer in ${c.file}`).toContain(c.needle);
-      if (c.list === "other") return;
-      for (const [n, subject] of c.notes ?? []) {
-        const note = noteText(c.list, n);
-        expect(note, `${c.list} note ${n} does not exist in the ${notes.edition} edition`).toBeDefined();
-        expect(note.text, `${c.list} note ${n} (${notes.edition}) is not about ${subject}`).toMatch(subject);
-        if (c.group) expect(note.group, `note ${n}`).toBe(c.group);
-      }
-      if (c.quote) {
-        const first = noteText(c.list, c.notes![0][0]);
-        expect(first.text.replace(/\s+/g, " "), "the quoted words are not the workbook's own").toContain(c.quote);
-        expect(flat(c.file)).toContain(c.quote);
-      }
+describe("every cited subject resolves to exactly one note", () => {
+  for (const subject of SUBJECTS) {
+    it(subject, () => {
+      const spec = REG_NOTE_SUBJECTS[subject];
+      const list = spec.list === "table" ? notes.tableNotes : notes.groupNotes;
+      const matches = list.filter((n: { group?: string; text: string }) => (!spec.group || n.group === spec.group) && spec.pattern.test(n.text));
+      expect(matches.map((n: { number: number }) => n.number), `${subject} in ${notes.edition}`).toHaveLength(1);
+      expect(num(subject)).toBe(matches[0].number);
     });
   }
 
-  it("leaves no note number uncited-for in any file that cites this workbook", () => {
-    // Any "note N" in a file that mentions the workbook must sit inside a listed citation,
-    // so a new citation cannot be added without saying which note and subject it means.
+  it("throws on an unknown subject, and on a subject that matches no note or more than one", () => {
+    expect(() => regNoteNumber(notes, "noSuchSubject" as Subject)).toThrow(/Unknown Reg notes subject/);
+    const none = { ...notes, groupNotes: notes.groupNotes.filter((n: { number: number }) => n.number !== num("unaccompaniedChildren")) };
+    expect(() => regNoteNumber(none, "unaccompaniedChildren")).toThrow(/matches 0 group notes/);
+    const twice = { ...notes, groupNotes: [...notes.groupNotes, { ...noteOn("unaccompaniedChildren"), number: 99 }] };
+    expect(() => regNoteNumber(twice, "unaccompaniedChildren")).toThrow(/matches 2 group notes/);
+  });
+
+  it("writes one note as 'note N' and several as 'notes N, M and P', in the order given", () => {
+    expect(cite("unaccompaniedChildren")).toBe(`note ${num("unaccompaniedChildren")}`);
+    expect(cite("supportSections", "supportLocation")).toBe(`notes ${num("supportSections")} and ${num("supportLocation")}`);
+    expect(cite("ukrainePostcode", "ukraineFamilyScheme", "ukraineSuperSponsorReg02"))
+      .toBe(`notes ${num("ukrainePostcode")}, ${num("ukraineFamilyScheme")} and ${num("ukraineSuperSponsorReg02")}`);
+  });
+});
+
+describe("rendered copy carries the number the cited note has in the edition shown", () => {
+  const text = (value: unknown) => JSON.stringify(value);
+
+  it("the asylum support table", () => {
+    const t = text(asylumSeekersByCouncil());
+    expect(t).toContain(`(Reg_02 ${cite("supportSections", "supportLocation")})`);
+    expect(t).toContain(`Department for Education (${cite("unaccompaniedChildren")})`);
+    expect(t).toContain(`no accommodation (${cite("accommodationTypes")})`);
+  });
+
+  it("the contingency accommodation table", () => {
+    expect(text(asylumHotelsByCouncil())).toContain(`dispersal accommodation (Reg_02 ${cite("accommodationTypes")})`);
+  });
+
+  it("the share against population table", () => {
+    const t = text(asylumSupportShareByCouncil());
+    expect(t).toContain(`(Reg_02, ${cite("supportSections", "supportLocation")})`);
+    expect(t).toContain(`England and Wales (table ${cite("populationEnglandWales")})`);
+    expect(t).toContain(`Scotland for Scotland (table ${cite("populationScotland")})`);
+    expect(t).toContain(`Northern Ireland (table ${cite("populationNorthernIreland")})`);
+    expect(t).toContain(`Department for Education (${cite("unaccompaniedChildren")})`);
+    expect(t).toContain(`no accommodation (${cite("accommodationTypes")})`);
+  });
+
+  it("the area cost data drawer", () => {
+    expect(AREA_COST_SOURCES.counts.accommodationNotes).toBe(`Supported Asylum seekers ${cite("accommodationTypes")}`);
+  });
+
+  it("the comparisons mart", () => {
+    const t = text(comparisons);
+    const population = cite("populationEnglandWales", "populationScotland", "populationNorthernIreland");
+    expect(t).toContain(`per the workbook table ${population}`);
+    expect(t).toContain(`Home Office workbook table ${population}`);
+    expect(t).toContain(`notes relating to Homes for Ukraine (${cite("ukrainePostcode", "ukraineDuplicates", "ukraineFamilyScheme", "ukraineSuperSponsor", "ukraineSuperSponsorReg02")})`);
+  });
+
+  it("the reason a suppressed Homes for Ukraine count is not published", () => {
+    const reasons = routes.areas.map((a: { notPublished?: { homesForUkraineArrivals?: string } }) => a.notPublished?.homesForUkraineArrivals).filter(Boolean);
+    expect(reasons.length).toBeGreaterThan(0);
+    for (const reason of reasons) expect(reason).toBe(regSymbols(notes)["*"]);
+    expect(regSymbols(notes)["*"]).toContain(`(Reg_02, Homes for Ukraine ${cite("ukraineSuppressed")})`);
+  });
+});
+
+describe("quoted definitions are the workbook's own words", () => {
+  const QUOTES: Array<{ file: string; subject: Subject; quote: string }> = [
+    {
+      file: "src/lib/place-landing.ts", subject: "accommodationTypes",
+      quote: "Contingency accommodation: This is temporary accommodation (including hotels) used when there is insufficient Initial or Dispersal accommodation available."
+    },
+    {
+      file: "scripts/lib/reg-notes.mjs", subject: "ukraineSuppressed",
+      quote: "suppressed for disclosure control purposes and are represented with *. Secondary suppression has also been implemented where needed"
+    },
+    { file: "src/lib/league-tables/schemes.ts", subject: "ukrainePostcode", quote: "is not wholly comparable" }
+  ];
+  for (const { file, subject, quote } of QUOTES) {
+    it(`${file}: ${quote.slice(0, 50)}`, () => {
+      expect(flat(file)).toContain(quote);
+      expect(noteOn(subject).text.replace(/\s+/g, " ")).toContain(quote);
+    });
+  }
+});
+
+describe("no file that cites the workbook types a note number", () => {
+  it("finds no 'note N' in workbook copy or comments", () => {
+    // Another publisher's notes, cited in a file that also cites the workbook.
+    const OTHER = ["the state pension (table notes 1 and 4)"];
+    // The lookup itself, whose comments describe the renumbering and its own output.
+    const HELPERS = ["src/lib/reg-notes.ts", "scripts/lib/reg-notes.mjs"];
     const roots = ["src/lib", "src/components", "src/pages", "scripts/lib", "scripts/transform"];
     const files: string[] = [];
     const walk = (dir: string) => {
@@ -186,42 +214,37 @@ describe("every citation of a numbered note holds the subject it is cited for", 
       }
     };
     roots.forEach(walk);
-    const unlisted: string[] = [];
-    for (const file of files) {
-      const text = flat(file);
+    const typed: string[] = [];
+    for (const file of files.filter((f) => !HELPERS.includes(f))) {
+      let text = flat(file);
       if (!/Reg_0[12]|regional and local authority|Homes for Ukraine note/i.test(text)) continue;
-      const spans = CITATIONS.filter((c) => c.file === file).flatMap((c) => {
-        const out: Array<[number, number]> = [];
-        for (let at = text.indexOf(c.needle); at !== -1; at = text.indexOf(c.needle, at + 1)) out.push([at, at + c.needle.length]);
-        return out;
-      });
-      for (const m of text.matchAll(/\bnotes? \d+/gi)) {
-        if (!spans.some(([a, b]) => m.index! >= a && m.index! < b)) unlisted.push(`${file}: ...${text.slice(Math.max(0, m.index! - 50), m.index! + 20)}...`);
-      }
+      for (const phrase of OTHER) text = text.split(phrase).join("");
+      for (const m of text.matchAll(/\bnotes? \d+/gi)) typed.push(`${file}: ...${text.slice(Math.max(0, m.index! - 50), m.index! + 20)}...`);
     }
-    expect(unlisted, "add each to CITATIONS with the note's subject").toEqual([]);
+    expect(typed, "cite by subject through src/lib/reg-notes.ts or regNoteCitation()").toEqual([]);
   });
 });
 
 describe("R758: Home Office symbols are never read as zero", () => {
+  const symbols = regSymbols(notes);
+
   it("reads numbers, and gives null with a reason for * and -", () => {
-    expect(readRegCell(381)).toEqual({ value: 381, reason: null });
-    expect(readRegCell("1,296")).toEqual({ value: 1296, reason: null });
-    expect(readRegCell("0")).toEqual({ value: 0, reason: null });
-    expect(readRegCell("*").value).toBeNull();
-    expect(readRegCell("*").reason).toBe(REG_SYMBOLS["*"]);
-    expect(readRegCell("-").value).toBeNull();
+    expect(readRegCell(381, symbols)).toEqual({ value: 381, reason: null });
+    expect(readRegCell("1,296", symbols)).toEqual({ value: 1296, reason: null });
+    expect(readRegCell("0", symbols)).toEqual({ value: 0, reason: null });
+    expect(readRegCell("*", symbols).value).toBeNull();
+    expect(readRegCell("*", symbols).reason).toBe(symbols["*"]);
+    expect(readRegCell("-", symbols).value).toBeNull();
   });
 
   it("refuses a symbol it does not know rather than guessing", () => {
-    expect(() => readRegCell("[c]")).toThrow(/Unrecognised cell/);
-    expect(() => readRegCell("")).toThrow(/Unrecognised cell/);
+    expect(() => readRegCell("[c]", symbols)).toThrow(/Unrecognised cell/);
+    expect(() => readRegCell("", symbols)).toThrow(/Unrecognised cell/);
   });
 
   it("defines * in the workbook's own terms, from the note it cites", () => {
-    const note9 = noteText("group", 9);
-    expect(note9.text).toMatch(/represented with \*/);
-    expect(REG_SYMBOLS["*"]).toMatch(/fewer than 5 people, or secondary suppression/);
+    expect(noteOn("ukraineSuppressed").text).toMatch(/represented with \*/);
+    expect(symbols["*"]).toMatch(/fewer than 5 people, or secondary suppression/);
   });
 
   it("pairs every null Homes for Ukraine count with a reason, and every reason with a null", () => {

@@ -9,8 +9,8 @@
  * regional and local authority data, table Reg_02). Nothing here is typed by hand.
  *
  * WHAT CONTINGENCY ACCOMMODATION IS. The Home Office's own definition, from the Notes
- * sheet of the regional and local authority dataset (note 24, "Supported Asylum seekers",
- * year ending September 2026 edition): "Contingency accommodation: This is temporary
+ * sheet of the regional and local authority dataset (the "Supported Asylum seekers" note on
+ * accommodation types; src/lib/reg-notes.ts gives its number): "Contingency accommodation: This is temporary
  * accommodation (including hotels) used when there is insufficient Initial or Dispersal
  * accommodation available." The Reg_02 column
  * is "of which, Supported Asylum - Contingency Accommodation (population)": a count of
@@ -18,10 +18,11 @@
  * and never name, list or locate a site.
  *
  * WHAT THE ROUTES FIGURES ARE. The Afghan Resettlement Programme column is a stock: people
- * in the area on the last day of the quarter (note 11). The Homes for Ukraine column is
+ * in the area on the last day of the quarter (the Afghan note on stock population). The Homes for Ukraine column is
  * arrivals, assigned by the sponsor's or accommodation postcode, excluding super sponsors
- * and the Ukraine Family Scheme (notes 1, 4 and 7), and counts under 5 are suppressed
- * (note 9), which the mart carries as null with the reason (R758), never as 0. The two are
+ * and the Ukraine Family Scheme (the Homes for Ukraine notes on the sponsor's postcode, the
+ * Ukraine Family Scheme and super sponsor arrivals), and counts under 5 are suppressed (the
+ * Homes for Ukraine note on disclosure control), which the mart carries as null with the reason (R758), never as 0. The two are
  * never presented as one figure.
  */
 import { commonAreaName } from "./serp";

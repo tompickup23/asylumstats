@@ -13,9 +13,11 @@
 
 /**
  * "share" is a percentage computed here; "proportion" is a published 0 to 1 value, drawn as
- * a percentage; "ratio" is one computed value over another, drawn to two decimal places.
+ * a percentage; "ratio" is one computed value over another, drawn to two decimal places;
+ * "currency" is whole pounds. A value published in £ thousand is converted to pounds once,
+ * in the table builder, and the column's `published` says what the publisher printed.
  */
-export type ColumnKind = "count" | "rate" | "share" | "proportion" | "ratio" | "rank" | "text";
+export type ColumnKind = "count" | "rate" | "share" | "proportion" | "ratio" | "rank" | "text" | "currency";
 
 /**
  * The basis rule from CLAUDE.md: a value the publisher printed is "published"; one this
@@ -44,6 +46,13 @@ export interface LeagueColumn {
   decimals?: number;
   /** Published or derived, and from what; shown under the table when given. */
   basis?: ColumnBasis;
+  /**
+   * For a "currency" column: the unit the publisher printed, when it is not whole pounds
+   * ("£ thousand"). Shown in the column's note and the CSV header.
+   */
+  published?: string;
+  /** In the CSV only, not drawn in the table (earlier editions of the same measure). */
+  csvOnly?: boolean;
 }
 
 export type CellValue = number | string | null;
@@ -54,7 +63,19 @@ export interface LeagueRow {
   areaName: string;
   /** The name people type (commonAreaName). */
   displayName: string;
-  href: string;
+  /**
+   * The council's place page. Null for a council the site has no page for (a county
+   * council in a two-tier area): the row is drawn unlinked and labelled by `rowKind`.
+   */
+  href: string | null;
+  /** "county": a county council's own row, drawn unlinked with the words "county council". */
+  rowKind?: "county";
+  /**
+   * Why a cell is empty, where the reason is more exact than the column's: "Not submitted",
+   * "Two rows in the return", "See county council row". Drawn in place of the value and
+   * written to the CSV notes column; the CSV value stays blank.
+   */
+  reasons?: Record<string, string>;
   regionName: string;
   countryName: string;
   cells: Record<string, CellValue>;
@@ -154,10 +175,20 @@ export interface LeagueTable {
    * scheduled release is known for this table's source.
    */
   nextRelease?: string | null;
+  /**
+   * Cautions drawn directly under the table, before the notes, each with the words it
+   * quotes and where they come from (the floor rule and the mixed grant line).
+   */
+  cautions?: Array<{ text: string; quote?: string; cite: string; url: string }>;
+  /** What "Not published" means in this table, when the publisher is not the Home Office. */
+  nullMeaning?: string;
+  /** What a blank CSV cell means, for the download line. */
+  csvBlank?: string;
   /** A section this table belongs to, linked from the table's related list. */
   hub?: { href: string; label: string; text: string };
   /** The number of rows the ItemList in structured data names. */
   topCount: number;
   related: string[];
-  csvPath: string;
+  /** The table as a file, or null where the table offers no download (the council money tables). */
+  csvPath: string | null;
 }

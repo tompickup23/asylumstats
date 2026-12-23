@@ -24,6 +24,7 @@ import { commonAreaName, firstThatFits, shortPeriod, DESCRIPTION_LIMIT_PX, DESCR
 import type { LocalRouteAreaSummary } from "../route-data";
 import { POPULATION_FLOOR, areas, baseRow, leagueSource, n, tableCsvPath } from "./shared";
 import type { CellValue, ColumnSource, LeagueColumn, LeagueSource, LeagueTable } from "./types";
+import { regNotes } from "../reg-notes";
 
 export const FAIR_SHARE_SLUG = "asylum-support-share-by-council";
 
@@ -248,15 +249,15 @@ export function asylumSupportShareByCouncil(): LeagueTable {
     source,
     columnSources: [ukRowSource(source, when)],
     counts: [
-      `People in receipt of Home Office asylum support under sections 4, 95 and 98 of the Immigration and Asylum Act 1999, including dependants, counted where they were on the last day of the quarter (Reg_02, notes 22 and 23), against the population the Home Office prints beside each council in the same table.`,
-      `The populations are the mid-year estimates named in the table's notes: ONS for England and Wales (note 6), National Records of Scotland for Scotland (note 7) and NISRA for Northern Ireland (note 8), all mid-2025.`,
+      `People in receipt of Home Office asylum support under sections 4, 95 and 98 of the Immigration and Asylum Act 1999, including dependants, counted where they were on the last day of the quarter (Reg_02, ${regNotes("supportSections", "supportLocation")}), against the population the Home Office prints beside each council in the same table.`,
+      `The populations are the mid-year estimates named in the table's notes: ONS for England and Wales (table ${regNotes("populationEnglandWales")}), National Records of Scotland for Scotland (table ${regNotes("populationScotland")}) and NISRA for Northern Ireland (table ${regNotes("populationNorthernIreland")}), all mid-2025.`,
       `The UK figures are the United Kingdom total row of table Reg_01 in the same edition: ${n(d.ukSupported)} people on asylum support and a population of ${n(d.ukPopulation)}. ` +
         `${reconcile("number of people on support", d.ukSupported, d.sumSupported, "people")} ${reconcile("population", d.ukPopulation, d.sumPopulation, "residents")}`,
       `The working, for every row: the council's count divided by the UK count gives its share of people on support; its population divided by the UK population gives its share of the population; the first share divided by the second gives the ratio. ${example}`
     ],
     excludes: [
-      "Unaccompanied asylum seeking children and care leavers, who are looked after by councils and counted by the Department for Education (note 25).",
-      "People seeking asylum who are not on Home Office support. Being on support is not the same as being housed: people on subsistence only receive cash support and no accommodation (note 24).",
+      `Unaccompanied asylum seeking children and care leavers, who are looked after by councils and counted by the Department for Education (${regNotes("unaccompaniedChildren")}).`,
+      `People seeking asylum who are not on Home Office support. Being on support is not the same as being housed: people on subsistence only receive cash support and no accommodation (${regNotes("accommodationTypes")}).`,
       "Other groups the Home Office publishes by council, such as Homes for Ukraine arrivals and the Afghan Resettlement Programme, which are in their own table."
     ],
     notes: [

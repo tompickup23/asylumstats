@@ -251,6 +251,16 @@
 .lt-council a:focus-visible {
   text-decoration: underline;
 }
+/* A county council: the site has no page for it, so its name is not a link. */
+.lt-unlinked {
+  color: var(--text);
+}
+.lt-kind {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
 
 /* The ranked measure: a bar on a track, then the value. */
 .lt-main {

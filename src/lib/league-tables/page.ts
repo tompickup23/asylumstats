@@ -8,7 +8,7 @@ import { HOME_OFFICE_LOCAL_AUTHORITY_SOURCE, OGL_V3, SITE_ORGANIZATION } from ".
 import { formatFindingDate } from "../finding-dates";
 import { routesRelease } from "../headline-figures";
 import { SITE_URL } from "../site-identity";
-import { n, sourceLine, tableCsvPath, tablePath } from "./shared";
+import { n, sourceLine, tablePath } from "./shared";
 import type { ColumnSource, LeagueTable } from "./types";
 
 /** A column source as the Dataset it was read from. */
@@ -49,7 +49,7 @@ export function leagueStructuredData(table: LeagueTable) {
       temporalCoverage: table.source.temporalCoverage ?? table.source.asAt,
       spatialCoverage: { "@type": "Country", name: "United Kingdom" },
       variableMeasured: table.columns.filter((c) => c.kind !== "rank").map((c) => c.label),
-      distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE_URL}${tableCsvPath(table.slug)}` }]
+      ...(table.csvPath ? { distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE_URL}${table.csvPath}` }] } : {})
     },
     {
       "@context": "https://schema.org",
@@ -60,8 +60,8 @@ export function leagueStructuredData(table: LeagueTable) {
       itemListElement: table.rows.slice(0, table.topCount).map((row, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        name: row.displayName,
-        url: `${SITE_URL}${row.href}`
+        name: row.rowKind === "county" ? `${row.displayName} County Council` : row.displayName,
+        ...(row.href ? { url: `${SITE_URL}${row.href}` } : {})
       }))
     }
   ];

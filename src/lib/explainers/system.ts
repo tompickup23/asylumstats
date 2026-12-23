@@ -17,6 +17,7 @@ import {
 } from "../headline-figures";
 import { SMALL_BOATS_COUNT_SCOPE } from "../official-figures";
 import {
+  arrivalsInBoats,
   peopleCrossed,
   smallBoatsComparison,
   smallBoatsPeriod,
@@ -292,17 +293,11 @@ function smallBoatCrossings(): Explainer {
   const running = smallBoatsRunningTotals();
   const daily = running.length > 1 && Date.parse(running[1].date) - Date.parse(running[0].date) === 86_400_000;
   const sevenDays = smallBoatsLastSevenDays();
-  const sevenDaysText =
-    sevenDays.arrivals === 0
-      ? "no one"
-      : `${fmtInt(sevenDays.arrivals)} ${sevenDays.arrivals === 1 ? "person" : "people"} in ${fmtInt(sevenDays.boats)} ${sevenDays.boats === 1 ? "boat" : "boats"}`;
+  const sevenDaysText = arrivalsInBoats(sevenDays.arrivals, sevenDays.boats);
   // Keep the first year when the seven days straddle New Year: "29 December 2026 to 4 January 2027".
   const weekFrom = formatLongDate(sevenDays.from);
   const weekSpan = `${sevenDays.from.slice(0, 4) === sevenDays.to.slice(0, 4) ? weekFrom.replace(/ \d{4}$/, "") : weekFrom} to ${formatLongDate(sevenDays.to)}`;
-  const weekText =
-    week.arrivals === 0
-      ? "no one"
-      : `${fmtInt(week.arrivals)} ${week.arrivals === 1 ? "person" : "people"} in ${fmtInt(week.boats)} ${week.boats === 1 ? "boat" : "boats"}`;
+  const weekText = arrivalsInBoats(week.arrivals, week.boats);
   const shortDate = (iso: string) =>
     new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
   const lastSentence = previousFullYear && !boats.complete

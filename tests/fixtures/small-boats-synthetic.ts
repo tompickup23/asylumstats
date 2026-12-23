@@ -16,6 +16,8 @@ export interface SyntheticOptions {
   zeroFrom?: string;
   /** Publication date for the file name, ISO. Defaults to the day after `end`. */
   published?: string;
+  /** Sets the last seven days: this many people in this many boats on the last day, none on the six before. */
+  lastSevenDays?: { arrivals: number; boats: number };
 }
 
 const DAY = 86_400_000;
@@ -28,13 +30,17 @@ function syntheticDay(index: number): { arrivals: number; boats: number } {
   return { arrivals, boats: Math.max(1, Math.round(arrivals / 55)) };
 }
 
-export function syntheticSmallBoatsMart({ end, zeroFrom, published }: SyntheticOptions) {
+export function syntheticSmallBoatsMart({ end, zeroFrom, published, lastSevenDays }: SyntheticOptions) {
   const start = Date.parse("2018-01-01T00:00:00Z");
   const last = Date.parse(`${end}T00:00:00Z`);
   const daily: Array<{ date: string; arrivals: number; boats: number }> = [];
   for (let at = start, index = 0; at <= last; at += DAY, index += 1) {
     const date = iso(at);
     daily.push({ date, ...(zeroFrom && date >= zeroFrom ? { arrivals: 0, boats: 0 } : syntheticDay(index)) });
+  }
+  if (lastSevenDays) {
+    for (const day of daily.slice(-7)) Object.assign(day, { arrivals: 0, boats: 0 });
+    Object.assign(daily[daily.length - 1], lastSevenDays);
   }
 
   // Weeks end on Sundays; only complete weeks are in the weekly sheet.
@@ -69,5 +75,9 @@ export const YEAR_TURN_SCENARIOS = {
   firstDaysOfJanuary: { end: "2027-01-04", published: "2027-01-08" },
   thirdWeekOfJanuary: { end: "2027-01-21", published: "2027-01-22" },
   firstWeekWithNoCrossings: { end: "2027-01-07", published: "2027-01-08", zeroFrom: "2027-01-01" },
-  midMarch: { end: "2027-03-18", published: "2027-03-19" }
+  midMarch: { end: "2027-03-18", published: "2027-03-19" },
+  // Mid-December with no crossings in the last seven days, as in the series of 18 December
+  // 2026, and with exactly one person in one boat.
+  lastSevenDaysNoCrossings: { end: "2026-12-16", published: "2026-12-18", lastSevenDays: { arrivals: 0, boats: 0 } },
+  lastSevenDaysOnePerson: { end: "2026-12-16", published: "2026-12-18", lastSevenDays: { arrivals: 1, boats: 1 } }
 } satisfies Record<string, SyntheticOptions>;

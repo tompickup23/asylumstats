@@ -2,8 +2,8 @@
  * The two tables built on the asylum support columns of Reg_02: everyone on support, and
  * the people in contingency accommodation, the Home Office category that includes hotels.
  *
- * Contingency accommodation in the Home Office's own words (Reg_02 notes sheet, note 24 in
- * the year ending September 2026 edition):
+ * Contingency accommodation in the Home Office's own words (the Reg_02 Notes sheet, the
+ * supported asylum note on accommodation types):
  * temporary accommodation, including hotels, used when there is not enough initial or
  * dispersal accommodation. The column counts people at the quarter end, not hotels, and
  * nothing here names, lists or locates a site.
@@ -16,6 +16,7 @@ import {
 } from "./shared";
 import { DEPRIVATION_COLUMNS, deprivationCells, deprivationNote, deprivationSource } from "./deprivation";
 import type { LeagueColumn, LeagueTable } from "./types";
+import { regNotes } from "../reg-notes";
 
 const fitDescription = (candidates: string[]) => firstThatFits(candidates, DESCRIPTION_LIMIT_PX, DESCRIPTION_FONT_PX);
 const fitTitle = (candidates: string[]) => firstThatFits(candidates);
@@ -25,14 +26,14 @@ const PLACE_COLUMNS = (rateLabel: string): LeagueColumn[] => [
 ];
 
 const SUPPORT_SCOPE = [
-  "People in receipt of Home Office asylum support under sections 4, 95 and 98 of the Immigration and Asylum Act 1999, including dependants, counted where they were on the last day of the quarter (Reg_02 notes 22 and 23).",
+  `People in receipt of Home Office asylum support under sections 4, 95 and 98 of the Immigration and Asylum Act 1999, including dependants, counted where they were on the last day of the quarter (Reg_02 ${regNotes("supportSections", "supportLocation")}).`,
   "The count is a snapshot of people on support on one day. It is not the number of claims made, or the number of different people who passed through support over the year."
 ];
 
 const SUPPORT_EXCLUDES = [
-  "Unaccompanied asylum seeking children and care leavers, who are looked after by councils and counted by the Department for Education (note 25).",
+  `Unaccompanied asylum seeking children and care leavers, who are looked after by councils and counted by the Department for Education (${regNotes("unaccompaniedChildren")}).`,
   "People seeking asylum who are not on Home Office support, and people whose location the Home Office records as unknown.",
-  "Being on support is not the same as being housed: people on subsistence only receive cash support and no accommodation (note 24)."
+  `Being on support is not the same as being housed: people on subsistence only receive cash support and no accommodation (${regNotes("accommodationTypes")}).`
 ];
 
 export function asylumSeekersByCouncil(): LeagueTable {
@@ -173,7 +174,7 @@ export function asylumHotelsByCouncil(): LeagueTable {
     source,
     columnSources: [deprivationSource()],
     counts: [
-      "People on asylum support who were in contingency accommodation on the last day of the quarter. The Home Office describes it as temporary accommodation, including hotels, used when there is not enough initial or dispersal accommodation (Reg_02 note 24).",
+      `People on asylum support who were in contingency accommodation on the last day of the quarter. The Home Office describes it as temporary accommodation, including hotels, used when there is not enough initial or dispersal accommodation (Reg_02 ${regNotes("accommodationTypes")}).`,
       "The Home Office table does not split hotels from other contingency accommodation by council, so the column is the whole category. It counts people, not hotels."
     ],
     excludes: [

@@ -27,11 +27,43 @@ const { table } = Astro.props;
     rows={table.rows}
     source={table.source}
     defaultSort={table.defaultSort}
-    csvName={table.slug}
+    csvName={table.csvPath ? table.slug : null}
     columnSources={table.columnSources}
   />
+  {table.cautions && (
+    <aside class="league-cautions" aria-label="Read before using these figures">
+      {table.cautions.map((caution) => (
+        <p>
+          {caution.text}
+          {caution.quote && <> The guidance says: “{caution.quote}”</>}
+          {" "}<a href={caution.url}>{caution.cite}</a>.
+        </p>
+      ))}
+    </aside>
+  )}
   <p class="league-hint">
-    Each council links to its own page. On a phone some columns are left out of each card; the{" "}
-    <a href={table.csvPath} download>full CSV</a> has them all.
+    {table.csvPath
+      ? <>Each council links to its own page. On a phone some columns are left out of each card; the <a href={table.csvPath} download>full CSV</a> has them all.</>
+      : <>Each council links to its own page. On a phone some columns are left out of each card; a wider screen shows them all.</>}
   </p>
 </LeagueTablePage>
+
+<style>
+  .league-cautions {
+    max-width: 70ch;
+    margin: 0.9rem 0 0;
+    padding: 0.8rem 1rem;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-wash);
+  }
+  .league-cautions p {
+    margin: 0 0 0.5rem;
+    line-height: 1.55;
+  }
+  .league-cautions p:last-child {
+    margin-bottom: 0;
+  }
+  .league-cautions a {
+    color: var(--accent);
+  }
+</style>

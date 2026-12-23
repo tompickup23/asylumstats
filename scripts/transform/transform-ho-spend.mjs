@@ -35,6 +35,13 @@
  *
  *   node scripts/transform/transform-ho-spend.mjs
  *   node scripts/transform/transform-ho-spend.mjs --check   # verify, write nothing
+ *
+ * It also writes ho-grant-lines.json and data/canonical/ho_spend_grants/grant-lines.csv:
+ * Home Office grant lines from August 2026 by scheme reference (scripts/lib/ho-grant-lines.mjs).
+ * That mart is refused, and the run exits 1, if a grant line under an asylum or immigration
+ * expense area has a transaction number that cannot be parsed or a reference not listed in
+ * data/manual/grant-references.csv or its out-of-scope list. The four marts above are written
+ * either way, so a new scheme reference cannot cost the rest of the refresh.
  */
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
@@ -42,12 +49,17 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import XLSX from "../lib/xlsx.mjs";
 import { parseCsvGrid, readCsv } from "../lib/csv-parser.mjs";
+import { createCouncilMatcher, loadSiteCouncils, loadCouncilAliases } from "../lib/council-names.mjs";
+import {
+  buildGrantLines, loadReferenceTable, extractRows, EXTRACT_COLUMNS, reconciliationTable
+} from "../lib/ho-grant-lines.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "../..");
 const RAW = resolve(ROOT, "data/raw/ho_spend");
 const OUT = resolve(ROOT, "data/marts/ho_spend");
 const MANUAL = resolve(ROOT, "data/manual");
+const GRANTS_CANONICAL = resolve(ROOT, "data/canonical/ho_spend_grants");
 
 const checkOnly = process.argv.includes("--check");
 
@@ -421,6 +433,9 @@ function buildReconciliation(allRows, taggedRows, fy) {
     // tagged subset: a grant to a council would not necessarily carry an asylum code,
     // so restricting to tagged rows would beg the question.
     councils: sum(allInYear.filter((r) => isCouncil(r.supplier))),
+    // Most of that total is not asylum money at all (business rates, citizenship
+    // ceremonies, car parking). This is the part that carries an asylum code.
+    councilsAsylumCoded: sum(taggedInYear.filter((r) => isCouncil(r.supplier))),
     councilsIncludingRefugeeCouncil: sum(allInYear.filter((r) => COUNCIL_RE.test(r.supplier) && !/CORPORATION UK|COMPUTER SCIENCES|ENTRUST|ORACLE|POLICE|FIRE AUTHORITY/i.test(r.supplier)))
   };
 
@@ -489,10 +504,13 @@ function buildReconciliation(allRows, taggedRows, fy) {
       estimatedGbp: 883000000,
       estimatedNote: "£247m dispersal grants plus £636m for unaccompanied children (NAO, 2024-25).",
       publishedGbp: visible.councils,
+      publishedAsylumCodedGbp: visible.councilsAsylumCoded,
       publishedIncludingRefugeeCouncilGbp: visible.councilsIncludingRefugeeCouncil,
       note:
         "Refugee Council is a charity, not a local authority. Counting it, as a naive name " +
-        "search would, roughly trebles the published figure and is wrong."
+        "search would, more than doubles the published figure and is wrong. The published " +
+        "figure is every payment to a council for any purpose; publishedAsylumCodedGbp is the " +
+        "part that carries an asylum expense area or expense type."
     },
     whatThisIsNot:
       "The difference between the two columns is NOT missing, wasted or hidden money. It is " +
@@ -607,6 +625,7 @@ function build() {
   const parsedOk = report.filter((r) => r[2] === "ok").length;
 
   return {
+    rows,
     entities: {
       generatedAt: new Date().toISOString(),
       basis: "published_transaction",
@@ -723,6 +742,64 @@ const files = {
   "asylum-cost-reconciliation.json": marts.reconciliation,
   "ho-spend-diagnostics.json": marts.diagnostics
 };
+
+/* ---------------------------------------------------------------- grant lines */
+
+const grantManifest = JSON.parse(readFileSync(resolve(RAW, "_manifest.json"), "utf8"));
+const grants = buildGrantLines({
+  rows: marts.rows,
+  parseDate,
+  manifest: grantManifest,
+  references: loadReferenceTable(resolve(MANUAL, "grant-references.csv"), resolve(MANUAL, "grant-references-out-of-scope.csv")),
+  matcher: createCouncilMatcher({ areas: loadSiteCouncils(ROOT), aliases: loadCouncilAliases(ROOT) })
+});
+
+// The same guard as the main mart: a partial fetch must not quietly drop months of lines.
+const grantPath = resolve(OUT, "ho-grant-lines.json");
+if (existsSync(grantPath) && !process.argv.includes("--allow-regression")) {
+  try {
+    const before = JSON.parse(readFileSync(grantPath, "utf8"));
+    const beforeLines = before.national.byMonth.reduce((t, m) => t + m.lines, 0);
+    if (grants.lines.length < beforeLines) {
+      grants.problems.push(`grant lines fell from ${beforeLines} to ${grants.lines.length}: almost always an incomplete fetch`);
+    }
+  } catch {
+    // An unreadable previous mart is replaced.
+  }
+}
+
+console.log("\nHome Office grant lines by scheme reference (published transactions):");
+console.log(reconciliationTable(grants.mart));
+console.log("\nRate fit (counts of lines, no implied counts):");
+for (const f of grants.mart.rateFit) {
+  console.log(`  ${f.group} ${f.financialYear}: ${f.lines} lines, ${f.exactMultiple} exact multiple, ${f.incentive} fit an incentive amount, ${f.neither} fit neither`);
+}
+if (grants.mart.unmatched.length) {
+  console.log("\nUnmatched payees:");
+  for (const u of grants.mart.unmatched) console.log(`  ${u.payee} (${u.reference}): ${u.lines} lines, £${u.amountGbp.toLocaleString("en-GB")}. ${u.reason}`);
+}
+if (grants.mart.coverage.monthsWithoutLines.length) {
+  console.log(`\nFiles with no grant line in scope: ${grants.mart.coverage.monthsWithoutLines.join(", ")}`);
+}
+
+const csvCell = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+const grantExtract = [EXTRACT_COLUMNS.join(","), ...extractRows(grants.lines).map((r) => EXTRACT_COLUMNS.map((c) => csvCell(r[c])).join(","))].join("\n") + "\n";
+
+if (grants.problems.length) {
+  console.error(`\ntransform-ho-spend: REFUSING to write ho-grant-lines.json (${grants.problems.length} problem(s)):`);
+  for (const problem of grants.problems) console.error(`  ${problem}`);
+  console.error("\nAdd the reference to data/manual/grant-references.csv after reading its funding instruction, or to\ngrant-references-out-of-scope.csv with a reason. The other Home Office marts are written as usual.");
+  process.exitCode = 1;
+} else {
+  files["ho-grant-lines.json"] = { generatedAt: new Date().toISOString(), ...grants.mart };
+  const extractPath = resolve(GRANTS_CANONICAL, "grant-lines.csv");
+  if (checkOnly) {
+    if (!existsSync(extractPath) || readFileSync(extractPath, "utf8") !== grantExtract) console.error("  drift: data/canonical/ho_spend_grants/grant-lines.csv");
+  } else {
+    mkdirSync(GRANTS_CANONICAL, { recursive: true });
+    writeFileSync(extractPath, grantExtract);
+  }
+}
 
 let drift = 0;
 for (const [name, payload] of Object.entries(files)) {

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T04:51:59.962Z",
+ "generatedAt": "2026-12-23T14:57:58.812Z",
  "fy": "2024/25",
  "basisRule": "Two figures with different `basis` values may be COMPARED side by side, with both bases named. They may never be summed, subtracted into a single total, or drawn as one chart series. A ratio between two bases is itself `derived` and must name both inputs, which is what `capture` below does.",
  "headline": {
@@ -22,8 +22,9 @@
   "estimatedGbp": 883000000,
   "estimatedNote": "£247m dispersal grants plus £636m for unaccompanied children (NAO, 2024-25).",
   "publishedGbp": 1595281.49,
+  "publishedAsylumCodedGbp": 44072.9,
   "publishedIncludingRefugeeCouncilGbp": 3593344.93,
-  "note": "Refugee Council is a charity, not a local authority. Counting it, as a naive name search would, roughly trebles the published figure and is wrong."
+  "note": "Refugee Council is a charity, not a local authority. Counting it, as a naive name search would, more than doubles the published figure and is wrong. The published figure is every payment to a council for any purpose; publishedAsylumCodedGbp is the part that carries an asylum expense area or expense type."
  },
  "whatThisIsNot": "The difference between the two columns is NOT missing, wasted or hidden money. It is money accounted for in aggregate to Parliament and to auditors, and simply not itemised in the transparency publication. Any page built on this must say so before it shows the numbers.",
  "components": [

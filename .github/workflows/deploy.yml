@@ -67,6 +67,8 @@ jobs:
       # anything else would never have run.
       - run: npm run test:search
       - run: npm run test:kit
+      # Tables measured inside their scroll boxes, which the page-level layout specs cannot see.
+      - run: npm run test:tables
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
