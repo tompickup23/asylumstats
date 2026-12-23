@@ -1,0 +1,176 @@
+---
+/**
+ * Council money on a place page: what central government awarded the council, what it
+ * reported receiving, spending and budgeting on its asylum lines, and the Home Office's
+ * published payment lines, in that order. Every figure is read off the money tables' rows
+ * (src/lib/league-tables/place-money.ts) and carries its basis word, its year and its source,
+ * with a link to the council's row. A county council's figures are labelled as the county's.
+ * Nothing here adds, subtracts or divides one figure by another.
+ */
+import { placeMoney } from "../lib/league-tables/place-money";
+import { FLOOR_RULE, MIXED_RULE } from "../lib/league-tables/council-returns-table";
+
+interface Props {
+  areaCode: string;
+  place: string;
+  countryName: string;
+}
+
+const { areaCode, place, countryName } = Astro.props;
+const money = placeMoney(areaCode, countryName);
+const hasLines = money.groups.some((g) => g.kind === "paid_lines");
+const groupNote: Record<string, string | undefined> = { reported_received: MIXED_RULE, reported_spent: FLOOR_RULE };
+---
+
+<section id="council-money" class="section section-anchor place-money">
+  <div class="section-head">
+    <div>
+      <h2>Asylum and refugee money for {place}</h2>
+      <p class="lede">
+        {money.empty
+          ? `No figure for ${place} is published in the grants register, the council returns or the Home Office payment lines held here.`
+          : "Each figure as its publisher printed it, with its kind and year. Open a heading to see them. They are never added together or set against each other."}
+      </p>
+    </div>
+  </div>
+
+  {money.countyName && (
+    <p class="pm-note">
+      {place} is a district. Children's services and Homes for Ukraine sit with {money.countyName}, so the county's whole figures are shown too, labelled, not {place}'s part of them.
+    </p>
+  )}
+  {!money.inEngland && (
+    <p class="pm-note">Councils outside England do not make returns to MHCLG, so for {place} only grants register awards and Home Office payment lines are shown.</p>
+  )}
+
+  {money.groups.map((group) => {
+    const sources = [...new Map(group.figures.map((f) => [f.source, f.sourceUrl])).entries()];
+    return (
+      <details class="pm-group" data-money-kind={group.kind}>
+        <summary class="pm-summary"><h3 class="pm-heading">{group.heading}</h3> <span class="pm-count tiny">{group.figures.length === 1 ? "1 figure" : `${group.figures.length} figures`}</span></summary>
+        <p class="pm-basis tiny">{group.basisSentence}{groupNote[group.kind] ? ` ${groupNote[group.kind]}` : ""}</p>
+        <table class="pm-table">
+          <thead>
+            <tr><th scope="col">Council</th><th scope="col">Figure</th><th scope="col">Kind and year</th><th scope="col" class="pm-num">Amount</th><th scope="col">Links</th></tr>
+          </thead>
+          <tbody>
+            {group.figures.map((figure) => (
+              <tr data-money-row data-basis={group.word} data-year={figure.year} data-county={figure.viaCounty ? "true" : "false"}>
+                <td data-label="Council" class:list={["pm-council", { "pm-county": figure.viaCounty }]}>{figure.council}</td>
+                <td data-label="Figure" class="pm-what">{figure.what}</td>
+                <td data-label="Kind and year" class="pm-tag"><span class="pm-basis-word">{group.word}</span> <span class="pm-year">{figure.year}</span></td>
+                <td data-label="Amount" class:list={["pm-value pm-num", { "pm-missing": figure.missing }]}>{figure.value}</td>
+                <td data-label="Links" class="pm-links tiny"><a href={figure.sourceUrl}>Source file</a> · <a href={figure.href}>Row in the table</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="pm-sources tiny">Source{sources.length > 1 ? "s" : ""}: {sources.map(([line, url], i) => <>{i > 0 && "; "}<a href={url}>{line}</a></>)}.</p>
+      </details>
+    );
+  })}
+
+  {!money.empty && (
+    <p class="pm-note tiny">
+      {hasLines ? money.linesCaution : `No Home Office grant line to ${place}${money.countyName ? ` or ${money.countyName}` : ""} appears in the files${money.linesSpan ? ` for ${money.linesSpan}` : ""}. ${money.linesCaution}`}
+    </p>
+  )}
+</section>
+
+<style>
+  .pm-note {
+    max-width: 75ch;
+    margin: 0 0 0.6rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .pm-group { margin: 0; border-top: 1px solid var(--border); }
+  .pm-group:last-of-type { border-bottom: 1px solid var(--border); }
+  .pm-summary {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.3rem 0;
+    cursor: pointer;
+  }
+  .pm-summary::-webkit-details-marker { display: none; }
+  .pm-summary::before { content: "\25B8"; color: var(--accent); font-size: 0.9rem; }
+  .pm-group[open] > .pm-summary::before { content: "\25BE"; }
+  .pm-heading { display: inline; margin: 0; font-size: 1.02rem; }
+  .pm-count { color: var(--text-muted); }
+  .pm-group[open] { padding-bottom: 0.8rem; }
+  .pm-basis { margin: 0.25rem 0 0.6rem; max-width: 80ch; color: var(--text-muted); }
+  .pm-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .pm-table th {
+    text-align: left;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 0.3rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .pm-table td {
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.4;
+  }
+  .pm-num { text-align: right; }
+  .pm-council { font-weight: 600; }
+  .pm-council.pm-county { font-weight: 400; font-style: italic; }
+  .pm-tag { white-space: nowrap; font-size: 0.78rem; font-weight: 600; }
+  .pm-basis-word,
+  .pm-year {
+    display: inline-block;
+    padding: 0.05rem 0.4rem;
+    border-radius: var(--radius-sm, 6px);
+    background: var(--accent-wash);
+  }
+  .pm-value { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .pm-value.pm-missing { font-style: italic; font-weight: 400; color: var(--text-faint); }
+  .pm-links { white-space: nowrap; }
+  .pm-links a,
+  .pm-sources a { color: var(--accent); }
+  .pm-sources {
+    margin: 0.4rem 0 0;
+    max-width: 90ch;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+  }
+  /* On a phone each figure is a short card: the council and the amount first, the rest under it. */
+  @media (max-width: 819px) {
+    .pm-table thead {
+      display: none;
+    }
+    .pm-table,
+    .pm-table tbody,
+    .pm-table tr,
+    .pm-table td {
+      display: block;
+    }
+    .pm-table tr {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.15rem 0.6rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .pm-table td {
+      padding: 0;
+      border: 0;
+      text-align: left;
+    }
+    .pm-what,
+    .pm-links {
+      grid-column: 1 / -1;
+    }
+    .pm-tag {
+      grid-column: 1 / -1;
+      order: -1;
+    }
+    .pm-links {
+      white-space: normal;
+    }
+  }
+
+</style>

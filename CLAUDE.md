@@ -439,6 +439,43 @@ The bases are listed once in `src/lib/council-money-basis.ts` (shared with the g
   script (the transform reads lines by number, so check 326 and 349 still mean the same). DfE: the
   latest release is found by title. Then `npm test`.
 
+## Council money section (added 23 Dec 2026)
+
+Reader-facing surfaces for the three council money data layers above. No hub and no menu entry:
+four tables under `/tables/` (so the tables hub, sitemap, search index, llms.txt, CSVs and OG cards
+pick them up from `getLeagueTables()`), a block on every place page, a `/methodology/` block
+(`MoneyMethod.astro`) and the source rows in `source-scope.json`. Scope `local_route_relevant`.
+
+| Table | Builder in `src/lib/league-tables/` | Reads |
+|---|---|---|
+| `/tables/asylum-dispersal-grant-by-council/` | `dispersal-grant.ts` | register, two latest editions with dispersal; Reg_02 support count as dated context |
+| `/tables/council-asylum-spending-and-grants/` | `council-returns-table.ts` | RO3 lines 26, 49, 18 (net), RG line 839, RA lines 326 and 349, England |
+| `/tables/refugee-scheme-grants-by-council/` | `refugee-schemes-grants.ts` | register: Homes for Ukraine, Afghan, resettlement; earlier editions CSV only |
+| `/tables/unaccompanied-asylum-seeking-children-grants-by-council/` | `children-grants.ts` | DfE count, Home Office lines by claim year, register 2021-22 and 2022-23 |
+
+- **Table plumbing.** Column kind `currency` (whole pounds; £ thousand is converted once in the
+  builder and the column's `published` names the unit, also in the CSV header). `LeagueRow.href` is
+  null for a county council row (`rowKind: "county"`, drawn unlinked with "county council");
+  `LeagueRow.reasons` says why a cell is empty ("Not submitted", "Suppressed", "Not in the
+  register", "See county council row", "No line published") and is written to a CSV `notes` column.
+  `csvOnly` columns are in the CSV, not drawn. `cautions` sit directly under the table.
+- **Place block.** `PlaceMoney.astro` reads `placeMoney()` (`place-money.ts`), which reads the built
+  table rows, never the marts, in a fixed order: awarded, reported received, reported spent,
+  budgeted, Home Office lines. District pages show the county council's figures, labelled. Outside
+  England only register awards and Home Office lines exist, and the block says the returns are
+  England only. A council with nothing gets one sentence.
+- **Copy rules** (`tests/council-money-surfaces.test.ts`, over the builders, the components and
+  `dist/`): no shortfall, underfunded, gap, loss, subsidy or out of pocket about a council; no grant
+  minus spending, no ratio of money to money or money to children; every figure in the block carries
+  a basis word and a year in its own row; a missing figure is never drawn as £0; no dashes; no AI DOGE.
+- **`/cost/` `actualGrant` stays null.** The register award is for an earlier year under that year's
+  instruction and rates, and `grantEquivalent` applies the current rate to the current count, so side
+  by side they read as one grant measured twice. `AREA_COST_NOTES.grant` says so and points to the
+  place page block.
+- **New edition or year.** Nothing here is typed: a new register edition, outturn year, DfE count or
+  Home Office month moves titles, columns, answers and the block once its mart is rebuilt. Check the
+  new table titles still fit the pixel budget (`tests/league-tables.test.ts`).
+
 ## Cross-repo integration
 
 **Consumed by another repo (10 Aug 2026):**

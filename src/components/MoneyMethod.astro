@@ -1,0 +1,99 @@
+---
+/**
+ * The council money method on /methodology/: what each source is, the five bases, the floor
+ * rule, awarded against paid, and what is not published. The sources and bases are read from
+ * the marts and src/lib/council-money-basis.ts, so the block names what the tables use.
+ */
+import { COUNCIL_MONEY_BASES } from "../lib/council-money-basis";
+import { loadCouncilGrants } from "../lib/council-grants";
+import { loadCouncilReturns } from "../lib/council-returns";
+import { loadHomeOfficeGrantLines } from "../lib/home-office-grants";
+import { getLeagueTable, tablePath } from "../lib/league-tables";
+import { DISPERSAL_TABLE_SLUG } from "../lib/league-tables/dispersal-grant";
+import { RETURNS_TABLE_SLUG, returnsCautions } from "../lib/league-tables/council-returns-table";
+import { REFUGEE_TABLE_SLUG } from "../lib/league-tables/refugee-schemes-grants";
+import { CHILDREN_TABLE_SLUG, monthSpan } from "../lib/league-tables/children-grants";
+import { AWARDED_NOTE, LINES_CAUTION, listWords, yearWords } from "../lib/league-tables/council-money";
+
+const register = loadCouncilGrants();
+const returns = loadCouncilReturns();
+const lines = loadHomeOfficeGrantLines();
+const budgetYear = returns.series.budget.year as string;
+const editions = register.editions.map((e) => e.edition).sort();
+const basisWords: Record<string, string> = {
+  awarded: "Awarded",
+  council_outturn: "Reported received and reported spent",
+  council_budget: "Budgeted",
+  published_count: "Counted",
+  published_transaction: "Paid (Home Office lines)"
+};
+const tables = [DISPERSAL_TABLE_SLUG, RETURNS_TABLE_SLUG, REFUGEE_TABLE_SLUG, CHILDREN_TABLE_SLUG].map((slug) => getLeagueTable(slug)!);
+const [floor, mixed] = returnsCautions();
+---
+
+<div class="mm">
+  <p>Four tables and a block on every place page show what councils were awarded, reported and were paid for asylum and refugee work:{" "}
+    {tables.map((t, i) => <>{i > 0 && (i === tables.length - 1 ? " and " : ", ")}<a href={tablePath(t.slug)}>{t.title}</a></>)}.
+  </p>
+
+  <h3>The sources</h3>
+  <ul>
+    <li><strong>The Cabinet Office government grants register</strong>, editions {listWords(editions.map(yearWords))}: one row per award, with the scheme, the recipient and the amount awarded. A scheme is used only when a person has checked it is in scope; a council is matched by the recipient name the register prints, and names that cannot be placed on one council are listed, not dropped.</li>
+    <li><strong>MHCLG's council returns</strong>, England only: the asylum lines of the Revenue Outturn return (RO3 lines 18, 26 and 49), the Asylum Seekers grant line of the detailed grants return (RG line 839), and the {yearWords(budgetYear)} Revenue Account budget (lines 326 and 349). Published in £ thousand and shown in whole pounds.</li>
+    <li><strong>The Department for Education's count</strong> of unaccompanied asylum-seeking children looked after on 31 March, with its suppression kept.</li>
+    <li><strong>The Home Office's spending over £25,000 files</strong>, grant lines for {monthSpan(lines.coverage.firstMonth!, lines.coverage.lastMonth!)}, matched to a scheme by the reference in each transaction number, which the Home Office's funding instructions print.</li>
+  </ul>
+
+  <h3>Five bases, never added together</h3>
+  <dl class="mm-bases">
+    {Object.entries(COUNCIL_MONEY_BASES).map(([basis, sentence]) => (
+      <div><dt>{basisWords[basis] ?? basis}</dt><dd>{sentence}</dd></div>
+    ))}
+  </dl>
+  <p>Figures on different bases sit side by side, each named with its year and source. None is added to, subtracted from or divided by another, and different years are never shown as one. A ratio of grant to spending, or of money to children, is not published.</p>
+
+  <h3>Awarded is not paid</h3>
+  <p>{AWARDED_NOTE}</p>
+
+  <h3>The floor rule and the mixed grant line</h3>
+  <p>{floor.text} {mixed.text}</p>
+  <p>So no figure in these tables or in the place page block says what asylum costs a council, or how its spending compares with its grants.</p>
+
+  <h3>What is not published</h3>
+  <ul>
+    <li>A missing figure is shown with its reason ("Not submitted", "Suppressed", "Two rows of that name in the return", "Not in the register", "No line published"), never as zero.</li>
+    <li>{LINES_CAUTION}</li>
+    <li>No number of children, nights, weeks or people is worked out from an amount.</li>
+    <li>{register.gapsNote}</li>
+    <li>Regional partnership grants are paid to regional bodies and are never placed on the council that hosts one.</li>
+    <li>{returns.cautions.at(-1)}</li>
+  </ul>
+</div>
+
+<style>
+  .mm p,
+  .mm li {
+    max-width: 75ch;
+    line-height: 1.6;
+  }
+  .mm h3 {
+    margin: 1.4rem 0 0.4rem;
+    font-size: 1.05rem;
+  }
+  .mm a {
+    color: var(--accent);
+  }
+  .mm-bases {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+  }
+  .mm-bases dt {
+    font-weight: 600;
+  }
+  .mm-bases dd {
+    margin: 0.1rem 0 0;
+    color: var(--text-muted);
+    max-width: 75ch;
+  }
+</style>

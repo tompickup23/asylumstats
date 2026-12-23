@@ -104,10 +104,17 @@ export function ukraineArrivals(area: LocalRouteAreaSummary): number | null {
   return value !== null && value > 0 ? value : null;
 }
 
-/** A cell as text, for the CSV and the no-script table. */
-export function formatCell(column: LeagueColumn, value: CellValue): string {
-  if (value === null || value === undefined) return column.nullLabel ?? "Not published";
+/** Whole pounds: "£474,750", "-£12,000", "£0". */
+export const formatPounds = (value: number) => `${value < 0 ? "-" : ""}£${n(Math.abs(Math.round(value)))}`;
+
+/**
+ * A cell as text, for the CSV and the no-script table. A null cell reads as the row's own
+ * reason where it has one, else the column's null label, else "Not published": never zero.
+ */
+export function formatCell(column: LeagueColumn, value: CellValue, reason?: string): string {
+  if (value === null || value === undefined) return reason ?? column.nullLabel ?? "Not published";
   if (typeof value === "string") return value;
+  if (column.kind === "currency") return formatPounds(value);
   if (column.kind === "rate") return formatRatePer10k(value);
   if (column.kind === "proportion") return `${(value * 100).toFixed(2)}%`;
   if (column.kind === "share") {
@@ -130,19 +137,33 @@ function csvCell(value: string | number | null | undefined): string {
  */
 export function buildLeagueCsv(table: LeagueTable): string {
   const extra = table.columnSources ?? [];
+  // A currency column is written in whole pounds and says so; where the publisher printed
+  // another unit, the header names it.
+  const heading = (c: LeagueColumn) =>
+    c.kind === "currency" ? `${c.label} (£${c.published ? `, published in ${c.published}` : ""})` : c.label;
+  const withReasons = table.rows.some((row) => row.reasons && Object.keys(row.reasons).length);
+  const withKinds = table.rows.some((row) => row.rowKind);
   const header = [
-    "area_code", "area_name", "region", "country", ...table.columns.map((c) => c.label), "as_at", "source_table", "source_edition", "source_url",
+    "area_code", "area_name", ...(withKinds ? ["council_type"] : []), "region", "country", ...table.columns.map(heading),
+    ...(withReasons ? ["notes"] : []), "as_at", "source_table", "source_edition", "source_url",
     ...extra.flatMap((s) => [`${s.id}_source`, `${s.id}_source_url`])
   ];
   const lines = [header.map(csvCell).join(",")];
+  const label = (key: string) => table.columns.find((c) => c.key === key)?.label ?? key;
   for (const row of table.rows) {
+    const notes = Object.entries(row.reasons ?? {}).map(([key, reason]) => `${label(key)}: ${reason}`).join("; ");
+    const cell = (c: LeagueColumn) => {
+      const value = row.cells[c.key];
+      return c.kind === "currency" && typeof value === "number" ? Math.round(value) : value;
+    };
     lines.push(
       [
-        row.areaCode, row.areaName, row.regionName, row.countryName,
-        ...table.columns.map((c) => row.cells[c.key]),
+        row.areaCode, row.areaName, ...(withKinds ? [row.rowKind === "county" ? "county council" : ""] : []), row.regionName, row.countryName,
+        ...table.columns.map(cell),
+        ...(withReasons ? [notes] : []),
         table.source.asAt, table.source.table, table.source.title, table.source.url,
         ...extra.flatMap((s) => [s.line, s.url])
-      ].map((cell) => csvCell(cell as string | number | null)).join(",")
+      ].map((value) => csvCell(value as string | number | null)).join(",")
     );
   }
   return `${lines.join("\n")}\n`;
