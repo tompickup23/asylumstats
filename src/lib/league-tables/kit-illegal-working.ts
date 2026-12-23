@@ -10,7 +10,8 @@
  * (Tom's decision of 17 December 2026); the rate is a measure one tap away, given only
  * where a council has at least RATE_FLOOR named penalties in those lists.
  */
-import { assertLeague, leaguePages, placings, type LeagueImageRule, type LeaguePage, type LeagueTableData, type ScopeDecl } from "../../vendor/estate-kit/dist/src/league/index.js";
+import { assertLeague, leaguePages, placings, type LeagueImageRule, type LeaguePage, type LeagueTableData, type Scope, type ScopeDecl } from "../../vendor/estate-kit/dist/src/league/index.js";
+import { TITLE_LIMIT_PX, firstThatFits } from "../serp";
 import { RATE_FLOOR, businessSitesSource } from "../illegal-working-figures";
 import { penaltyPeriod } from "../illegal-working-data";
 import { illegalWorkingPenaltiesByCouncil } from "./illegal-working";
@@ -126,6 +127,31 @@ export function iwNearPath(areaCode: string): string | undefined {
 }
 
 /**
+ * The `<title>` of a scope page, inside the 600px Google shows. The kit's own title stays as
+ * the page's h1; its wording runs past the cut in a search result. Longest form first, the
+ * council or region at the front. Counts on these pages are named penalties, never "issued".
+ */
+export function iwScopeSearchTitle(scope: Pick<Scope, "kind" | "name">): string {
+  const { name } = scope;
+  const short = name.replace(/ and /g, " & ");
+  return firstThatFits(
+    scope.kind === "near"
+      ? [
+          `${name}: named illegal working penalties, nearby ranks`,
+          `${name}: named illegal working penalties`,
+          `${short}: named illegal working penalties`,
+          `${short}: named illegal work penalties`
+        ]
+      : [
+          `Named illegal working penalties: ${name} councils`,
+          `Named illegal working penalties: ${name}`,
+          `${short}: named illegal work penalties`
+        ],
+    TITLE_LIMIT_PX
+  );
+}
+
+/**
  * The league's scope pages, all councils left out: the 12 region and nation pages ("group")
  * and the 361 "either side" pages ("near"). The sitemap and llms.txt list all 373; the
  * search index takes the regions only, so a search for a council lands on its place page.
@@ -133,5 +159,5 @@ export function iwNearPath(areaCode: string): string | undefined {
 export function iwScopePages(kind?: "group" | "near"): { path: string; title: string; description: string; kind: "group" | "near"; name: string }[] {
   return iwLeaguePages()
     .pages.filter((p) => p.scope.kind !== "all" && (!kind || p.scope.kind === kind))
-    .map((p) => ({ path: p.path, title: p.title, description: p.description, kind: p.scope.kind as "group" | "near", name: p.scope.name }));
+    .map((p) => ({ path: p.path, title: iwScopeSearchTitle(p.scope), description: p.description, kind: p.scope.kind as "group" | "near", name: p.scope.name }));
 }

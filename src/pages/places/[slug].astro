@@ -62,6 +62,7 @@ import PlaceCite from "../../components/PlaceCite.astro";
 import IllegalWorkingRow from "../../components/IllegalWorkingRow.astro";
 import PlaceMoney from "../../components/PlaceMoney.astro";
 import { figureAttrs } from "../../lib/figure-manifest";
+import { placeLastmod } from "../../lib/page-lastmod";
 const localRouteLatest = loadLocalRouteLatest();
 const freshness = placeFreshness(ukRoutesManifest, localRouteLatest.snapshotDate, await loadPlaceAnnouncement(ukRoutesManifest));
 const hotelLedger = loadHotelEntityLedger();
@@ -286,7 +287,8 @@ const pageStructuredData = buildPlaceStructuredData(area, {
   areaRank,
   contingencyRank,
   namedSiteCount,
-  unnamedSiteCount
+  unnamedSiteCount,
+  dateModified: placeLastmod(area)?.slice(0, 10)
 });
 // The page's own figures as a download, declared on its Dataset node as the area-cost
 // dataset declares its CSV.

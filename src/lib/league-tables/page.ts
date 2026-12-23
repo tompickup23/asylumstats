@@ -3,7 +3,7 @@
  * tie notes, the release line and the cite line. Kept here so the page template does no
  * arithmetic of its own.
  */
-import { ROUTES_RELEASE_DATE } from "../data-releases";
+import { tableLastmod } from "../page-lastmod";
 import { HOME_OFFICE_LOCAL_AUTHORITY_SOURCE, OGL_V3, SITE_ORGANIZATION } from "../datasets";
 import { formatFindingDate } from "../finding-dates";
 import { routesRelease } from "../headline-figures";
@@ -43,9 +43,8 @@ export function leagueStructuredData(table: LeagueTable) {
       isBasedOn: table.columnSources?.length
         ? [table.source.datasetNode ?? HOME_OFFICE_LOCAL_AUTHORITY_SOURCE, ...table.columnSources.map(columnSourceNode)]
         : table.source.datasetNode ?? HOME_OFFICE_LOCAL_AUTHORITY_SOURCE,
-      ...(table.source.datasetNode
-        ? table.source.published ? { dateModified: table.source.published } : {}
-        : ROUTES_RELEASE_DATE ? { dateModified: ROUTES_RELEASE_DATE } : {}),
+      // The newest of the sources the table prints, the same day as its sitemap entry.
+      ...(tableLastmod(table) ? { dateModified: tableLastmod(table)!.slice(0, 10) } : {}),
       temporalCoverage: table.source.temporalCoverage ?? table.source.asAt,
       spatialCoverage: { "@type": "Country", name: "United Kingdom" },
       variableMeasured: table.columns.filter((c) => c.kind !== "rank").map((c) => c.label),

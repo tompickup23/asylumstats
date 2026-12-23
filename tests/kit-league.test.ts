@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { leaguePages, placings } from "../src/vendor/estate-kit/dist/src/league/index.js";
-import { IW_IMAGES, IW_IMAGE_SET, IW_IMAGE_SETS, IW_SCOPES, iwLeague, iwLeaguePages } from "../src/lib/league-tables/kit-illegal-working";
+import { TITLE_LIMIT_PX, titleWidth } from "../src/lib/serp";
+import { IW_IMAGES, IW_IMAGE_SET, IW_IMAGE_SETS, IW_SCOPES, iwLeague, iwLeaguePages, iwScopePages } from "../src/lib/league-tables/kit-illegal-working";
 import { illegalWorkingPenaltiesByCouncil } from "../src/lib/league-tables/illegal-working";
 
 /**
@@ -32,6 +33,19 @@ describe("illegal working league from the kit", () => {
     expect(data.columns.find((c) => c.key === "rate")?.kind).toBe("rate");
     const all = iwLeaguePages().pages.find((p) => p.scope.kind === "all")!;
     expect(all.title).toMatch(/by named illegal working penalties/);
+  });
+
+  it("fits every region and either side page title in what Google renders", () => {
+    const pages = iwScopePages();
+    expect(pages.length).toBeGreaterThan(300);
+    for (const p of pages) {
+      expect(titleWidth(p.title), p.title).toBeLessThanOrEqual(TITLE_LIMIT_PX);
+      expect(p.title).toContain(p.name.split(" and ")[0]);
+      expect(p.title).toMatch(/named/i);
+      expect(p.title).toMatch(/penalties/);
+      expect(p.title).not.toMatch(/issued|employer|asylum|per ?cent|%/i);
+    }
+    expect(new Set(pages.map((p) => p.title)).size).toBe(pages.length);
   });
 
   it("declares all councils, each region and either side of each council", () => {
