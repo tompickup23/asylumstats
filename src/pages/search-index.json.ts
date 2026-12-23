@@ -5,7 +5,6 @@ import { explainerPath, getExplainers } from "../lib/explainers";
 import { getLeagueTables, tablePath } from "../lib/league-tables";
 import { iwScopePages } from "../lib/league-tables/kit-illegal-working";
 import { getLeagueTableViews } from "../lib/league-tables/views";
-import { PENALTY_TABLE_SLUG } from "../lib/illegal-working-data";
 
 export const prerender = true;
 
@@ -49,9 +48,8 @@ export const GET: APIRoute = async () => {
 
   // Area views of the two asylum tables: "asylum seekers in Lancashire" finds the view. They
   // rank below the place and region pages, like the region league pages below, so a search for
-  // Derby lands on Derby and not on the Derbyshire view. The penalty table's views are left
-  // out: its 12 region and nation league pages are that table's only scope pages in the index.
-  const viewEntries = getLeagueTableViews().filter((v) => v.view.parentSlug !== PENALTY_TABLE_SLUG).map((v) => ({
+  // Derby lands on Derby and not on the Derbyshire view (tests/league-scope-discovery.test.ts).
+  const viewEntries = getLeagueTableViews().map((v) => ({
     href: tablePath(v.slug),
     title: v.title,
     kind: "page" as const,
@@ -65,7 +63,7 @@ export const GET: APIRoute = async () => {
     title: "Charts to download",
     kind: "page" as const,
     kicker: "Charts",
-    description: "Every league table chart as an image to download and share, each with its source.",
+    description: "Charts of the asylum support and contingency accommodation tables as images to download and share, each with its source.",
     priority: 60,
     searchText: "charts download images share league table cards"
   };

@@ -70,9 +70,9 @@ const views = table.view ? [] : viewsOf(table.slug).map((view) => ({ href: table
       )}
     </div>
 
-    <LeagueTableFigures table={table} />
-
     <slot />
+
+    <LeagueTableFigures table={table} />
 
     <LeagueTableNotes table={table} canonicalUrl={pageUrl} />
 
@@ -90,7 +90,6 @@ const views = table.view ? [] : viewsOf(table.slug).map((view) => ({ href: table
       <ul>
         {related.map((link) => <li><a href={link.href}>{link.label}</a>{link.text && `: ${link.text}`}</li>)}
         <li><a href="/tables/">All league tables</a></li>
-        <li><a href="/charts/">Every chart to download</a></li>
         <li><a href="/places/">Look up any council</a></li>
       </ul>
     </nav>

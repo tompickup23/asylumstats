@@ -8,11 +8,9 @@
  * all read getLeagueTableViews(), the way they read getLeagueTables(), so a new area or a
  * new table is one entry here and none of them can disagree about which views exist.
  *
- * Only three tables have views, the ones where a local cut means something: people on
- * asylum support, people in contingency accommodation, and penalties on the Home Office's
- * named illegal working lists. The penalties views keep that table's scope label
- * (enforcement_context) and its copy rules: counts are penalties on the named lists, never
- * employers, and nothing links them to asylum.
+ * Only the two asylum tables have views: people on asylum support and people in contingency
+ * accommodation. The illegal working table's region and nation pages are the Estate Kit's
+ * (kit-illegal-working.ts), so it has none here: one table, one set of area pages and images.
  */
 import { formatFindingDate } from "../finding-dates";
 import { formatRatePer10k } from "../rate-format";
@@ -20,7 +18,6 @@ import { ordinal } from "../ordinal";
 import { firstThatFits, shortPeriod, DESCRIPTION_FONT_PX, DESCRIPTION_LIMIT_PX } from "../serp";
 import { countyForAreaCode } from "../county-directory";
 import { countySlug } from "../ceremonial-counties";
-import { PENALTY_TABLE_SLUG, penaltyPeriod } from "../illegal-working-data";
 import { areas, n, tableCsvPath } from "./shared";
 import { getLeagueTable } from "./index";
 import type { LeagueRow, LeagueTable, ViewArea, ViewMeta, ViewTotal } from "./types";
@@ -28,7 +25,7 @@ import type { LeagueRow, LeagueTable, ViewArea, ViewMeta, ViewTotal } from "./ty
 /** Fewer councils than this and the page would be thin: no view is made. */
 export const VIEW_MIN_COUNCILS = 4;
 
-export const VIEW_TABLE_SLUGS = ["asylum-seekers-by-council", "asylum-hotels-by-council", PENALTY_TABLE_SLUG] as const;
+export const VIEW_TABLE_SLUGS = ["asylum-seekers-by-council", "asylum-hotels-by-council"] as const;
 
 export interface LeagueTableView extends LeagueTable {
   view: ViewMeta;
@@ -115,7 +112,7 @@ function copyFor(parent: LeagueTable, area: ViewArea, rows: LeagueRow[], meta: O
   const leadLine = lead
     ? `${lead.joined} had the most, ${n(lead.top)} (${lead.names.length > 1 ? "joint " : ""}${ordinal(lead.rank)} of ${meta.ukCouncils} UK councils).`
     : "";
-  const rateLine = rate && rate.area !== null && rate.uk !== null
+  const rateLine = rate.area !== null && rate.uk !== null
     ? `, ${formatRatePer10k(rate.area)} per 10,000 residents against ${formatRatePer10k(rate.uk)} across the UK`
     : "";
   const ranksLine = "Ranks are UK ranks.";
@@ -164,37 +161,13 @@ function copyFor(parent: LeagueTable, area: ViewArea, rows: LeagueRow[], meta: O
       summary: `The ${councils} in ${where} by people in contingency accommodation, which includes hotels, with UK ranks.`
     };
   }
-  // Penalties on the Home Office's named lists: never employers, never linked to asylum.
-  const period2 = penaltyPeriod();
-  const window = `${period2.windowFrom} to ${period2.windowTo}`;
-  const since = meta.totals.find((t) => t.key === "named")!;
-  return {
-    title: `Named illegal working penalties in ${where}, by council, ${period2.fromYear} to ${period2.to}`,
-    seoTitle: firstThatFits([
-      `Named illegal working penalties in ${where} by council (${period2.fromYear} to ${period2.to})`,
-      `Named illegal working penalties in ${where} by council`,
-      `Illegal working penalties in ${where} by council`
-    ]),
-    seoDescription: fitDescription([
-      `Penalties on the Home Office's named illegal working lists in the ${councils} in ${where}: ${n(total.area)} in the four lists covering ${window}, ${n(since.area)} since ${period2.from}. Built from every named list.`,
-      `Penalties on the Home Office's named illegal working lists in the ${councils} in ${where}: ${n(total.area)} in the last four lists. Built from every named list.`,
-      `Penalties on the Home Office's named illegal working lists in ${where}: ${n(total.area)} in the last four lists, by council.`
-    ]),
-    answer: (
-      `In the four lists covering ${window}, ${n(total.area)} penalties on the Home Office's named lists were placed in the ${councils} in ${where}, of ${n(total.uk)} placed in a UK council; an employer penalised more than once is counted each time. ` +
-      `${leadLine} From ${period2.from} to ${period2.to}, ${n(since.area)} were placed there. ${ranksLine}`
-    ).replace(/\s+/g, " ").trim(),
-    figure: n(total.area),
-    figureLabel: `Penalties on the named lists in the ${councils} in ${where}, ${window}`,
-    summary: `The ${councils} in ${where} by penalties on the Home Office's named lists, with UK ranks.`
-  };
+  throw new Error(`no view copy for ${parent.slug}`);
 }
 
 /** The count columns each table's views total. The first is the one the table is ordered on. */
 const TOTAL_KEYS: Record<string, string[]> = {
   "asylum-seekers-by-council": ["supported", "contingency"],
-  "asylum-hotels-by-council": ["contingency", "supported"],
-  [PENALTY_TABLE_SLUG]: ["latest", "named"]
+  "asylum-hotels-by-council": ["contingency", "supported"]
 };
 
 /** People per 10,000 residents over a set of rows: their count over their summed population. */
@@ -205,9 +178,9 @@ function ratePer10k(rows: LeagueRow[], key: string): number | null {
   return residents > 0 ? (people / residents) * 10_000 : null;
 }
 
-/** People per 10,000 residents across every council in an asylum table; null for the penalties table. */
+/** People per 10,000 residents across every council in an asylum table; null for a table without views. */
 export function ukRatePer10k(parent: LeagueTable): number | null {
-  if (parent.slug === PENALTY_TABLE_SLUG || !TOTAL_KEYS[parent.slug]) return null;
+  if (!TOTAL_KEYS[parent.slug]) return null;
   return ratePer10k(parent.rows, TOTAL_KEYS[parent.slug][0]);
 }
 
@@ -227,16 +200,13 @@ export function buildView(parent: LeagueTable, group: AreaGroup): LeagueTableVie
     area: sum(rows, key),
     uk: sum(parent.rows, key)
   }));
-  const isAsylum = parent.slug !== PENALTY_TABLE_SLUG;
   const meta: Omit<ViewMeta, "area"> = {
     parentSlug: parent.slug,
     parentTitle: parent.title,
     councils: rows.length,
     ukCouncils: parent.rows.length,
     totals,
-    ...(isAsylum
-      ? { rate: { key: totals[0].key, label: "Per 10,000 residents", area: ratePer10k(rows, totals[0].key), uk: ukRatePer10k(parent) } }
-      : {})
+    rate: { key: totals[0].key, label: "Per 10,000 residents", area: ratePer10k(rows, totals[0].key), uk: ukRatePer10k(parent) }
   };
   const copy = copyFor(parent, group.area, rows, meta);
   const slug = `${parent.slug}/${group.area.slug}`;
@@ -273,7 +243,7 @@ export function viewsOf(parentSlug: string): LeagueTableView[] {
   return getLeagueTableViews().filter((view) => view.view.parentSlug === parentSlug);
 }
 
-/** The same area on the other tables. */
+/** The same area on the other table. */
 export function siblingViews(view: LeagueTableView): LeagueTableView[] {
   return getLeagueTableViews().filter((other) => other.view.area.slug === view.view.area.slug && other.slug !== view.slug);
 }

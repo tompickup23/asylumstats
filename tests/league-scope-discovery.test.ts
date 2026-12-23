@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { iwScopePages } from "../src/lib/league-tables/kit-illegal-working";
+import { getLeagueTableViews } from "../src/lib/league-tables/views";
 import { scoreEntry } from "../src/scripts/site-search";
 import { SITE_URL } from "../src/lib/site";
 
@@ -10,12 +11,16 @@ import { SITE_URL } from "../src/lib/site";
  * December 2026): all 373 (12 regions and nations, 361 "either side" pages) in the sitemap and
  * llms.txt; only the 12 region pages in the search index, so a search for a council lands on
  * its place page and not on the page of the councils either side of it.
+ *
+ * The area views of the two asylum tables are all in the index, under the same rule: none may
+ * outrank a place's own page for the place's name.
  */
 const DIST = resolve(__dirname, "../dist");
 const built = existsSync(join(DIST, "sitemap.xml")) && existsSync(join(DIST, "search-index.json"));
 
 const regions = iwScopePages("group");
 const near = iwScopePages("near");
+const areaViewPaths = new Set(getLeagueTableViews().map((v) => `/tables/${v.slug}/`));
 
 describe("the scope pages", () => {
   it("are 12 regions and nations and 361 either side pages", () => {
@@ -75,6 +80,29 @@ describe.skipIf(!built)("the scope pages in the built sitemap, llms.txt and sear
       [...index].map((e) => ({ e, s: scoreEntry(e, query) })).filter((x) => x.s >= 0).sort((a, b) => b.s - a.s)[0]?.e.href;
     expect(top("Burnley")).toBe("/places/burnley/");
     expect(top("North West")).toBe("/places/regions/north-west/");
+  });
+
+  it("never ranks an area view of an asylum table above a place's or region's own page", () => {
+    // "Derby" is inside "Derbyshire", so every place name is tried against every view.
+    const viewEntries = index.filter((e) => areaViewPaths.has(e.href));
+    expect(viewEntries).toHaveLength(areaViewPaths.size);
+    const own = index.filter((e) => e.kind === "place" || e.kind === "region");
+    expect(own.length).toBeGreaterThan(300);
+    const beaten: string[] = [];
+    // The scorer returns -1 for an entry without every word, so only views holding the name's
+    // first word are scored: the same answer for a fraction of the work.
+    const texts = viewEntries.map((e) => ({ e, text: `${e.title} ${e.kicker} ${e.description} ${e.searchText}`.toLowerCase() }));
+    for (const place of own) {
+      const score = scoreEntry(place, place.title);
+      const [word] = place.title.toLowerCase().split(/\s+/);
+      for (const { e } of texts.filter((t) => t.text.includes(word))) if (scoreEntry(e, place.title) >= score) beaten.push(`${place.title}: ${e.href}`);
+    }
+    expect(beaten).toEqual([]);
+  });
+
+  it("finds an area view by its subject", () => {
+    const hits = index.filter((e) => scoreEntry(e, "asylum seekers derbyshire") >= 0).map((e) => e.href);
+    expect(hits).toContain("/tables/asylum-seekers-by-council/derbyshire/");
   });
 
   it("finds a region's league page by its subject", () => {

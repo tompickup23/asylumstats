@@ -73,7 +73,7 @@ export const GET: APIRoute = async () => {
 
   // A table read from its own source (the illegal working lists) changed when that source
   // was last published, which its Dataset carries as dateModified, not on the Reg_02 day.
-  for (const table of [...getLeagueTables(), ...getLeagueTableViews()]) {
+  for (const table of getLeagueTables()) {
     if (table.source.datasetNode && table.source.published) {
       lastmod.set(tablePath(table.slug), ukDateTime(table.source.published, "00:00"));
     }

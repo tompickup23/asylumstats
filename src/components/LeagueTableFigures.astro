@@ -1,7 +1,8 @@
 ---
 /**
- * The totals above a table (the area's and the UK's on a view; the UK's on a full table)
- * and the "Download this chart" link to its share card. Every figure is read from the
+ * The totals under an asylum table (the area's and the UK's on a view; the UK's on a full
+ * table) and the "Download this chart" link to its share card. Tables without views or
+ * cards draw nothing here. Every figure is read from the
  * table or view object, and they are the figures the card draws, so the card never shows
  * a number this page does not.
  */
@@ -21,7 +22,7 @@ const view = table.view;
 const parent = view ? getLeagueTable(view.parentSlug)! : table;
 const totals = view?.totals ?? ukTotals(table);
 const ukRate = ukRatePer10k(parent);
-const areaRate = view ? view.rate?.area ?? null : ukRate;
+const areaRate = view ? view.rate.area : ukRate;
 const card = shareCard(table);
 const where = view ? view.area.name : "UK";
 ---
@@ -45,7 +46,7 @@ const where = view ? view.area.name : "UK";
     </dl>
     {ukRate !== null && (
       <p class="ltf-note">
-        The rate across the councils is derived by this site: their {totals[0].label.toLowerCase()} over their residents, both from the
+        The rate across the councils is derived by this site: the first count here divided by the number of residents, both from the
         same Home Office table. It is not the average of the council rates.
       </p>
     )}
@@ -55,12 +56,15 @@ const where = view ? view.area.name : "UK";
         Ranks are UK ranks, and the notes below describe the whole UK table.
       </p>
     )}
-    {card && (
-      <p class="ltf-card">
-        <a href={card.imagePath} download>Download this chart</a> (PNG, 1080 by 1350, {card.subtitle.replace(/^[^,]+, /, "")}).
-        <span class="ltf-source">Source: {card.sourceLine}.</span>
-      </p>
-    )}
+    <p class="ltf-card">
+      {card && (
+        <>
+          <a href={card.imagePath} download>Download this chart</a> (PNG, 1080 by 1350, {card.subtitle.replace(/^[^,]+, /, "")}).
+          <span class="ltf-source">Source: {card.sourceLine}.</span>{" "}
+        </>
+      )}
+      <a href="/charts/">Every chart to download</a>.
+    </p>
   </section>
 )}
 

@@ -229,7 +229,7 @@ export interface ViewMeta {
   /**
    * People per 10,000 residents across the councils, the area's count over its summed
    * population and the UK's likewise: derived, from the count column and the population
-   * Reg_02 prints. Asylum tables only.
+   * Reg_02 prints.
    */
-  rate?: { key: string; label: string; area: number | null; uk: number | null };
+  rate: { key: string; label: string; area: number | null; uk: number | null };
 }

@@ -72,15 +72,4 @@ export function penaltySourceLine(): string {
   );
 }
 
-/** The source line for the last four lists alone, for a card that draws only those. */
-export function penaltyFourListsSourceLine(): string {
-  const { latestList, publisher, title } = mart.source;
-  const { windowFrom, windowTo } = penaltyPeriod();
-  const published = latestList.published ? `, the latest published ${formatFindingDate(latestList.published)}` : "";
-  return (
-    `${publisher}, ${title}, the four named lists for ${windowFrom} to ${windowTo}${published}; ` +
-    `council from the employer's published postcode, ${mart.source.postcodeDirectory.publisher}, ${mart.source.postcodeDirectory.title}, ${mart.source.postcodeDirectory.edition}`
-  );
-}
-
 export const PENALTY_TABLE_SLUG = "illegal-working-penalties-by-council";

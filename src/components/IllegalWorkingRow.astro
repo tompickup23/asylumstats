@@ -8,7 +8,6 @@
 import { PENALTY_TABLE_SLUG, penaltiesForArea, penaltyPeriod, penaltySourceLine } from "../lib/illegal-working-data";
 import { tablePath } from "../lib/league-tables";
 import { iwNearPath } from "../lib/league-tables/kit-illegal-working";
-import { viewsForCouncil } from "../lib/league-tables/views";
 
 interface Props {
   areaCode: string;
@@ -26,8 +25,6 @@ const Heading = headingLevel === 2 ? "h2" : "h3";
 // The table opens with this council pinned (the estate place contract: "pin" in the address).
 const tableHref = `${tablePath(PENALTY_TABLE_SLUG)}?pin=${encodeURIComponent(areaCode)}`;
 const nearHref = iwNearPath(areaCode);
-// The council's region, nation and county cuts of the table, where one exists.
-const areaViews = viewsForCouncil(areaCode, PENALTY_TABLE_SLUG);
 ---
 
 <section id="illegal-working" class="section section-anchor iw" aria-labelledby="iw-title">
@@ -57,7 +54,6 @@ const areaViews = viewsForCouncil(areaCode, PENALTY_TABLE_SLUG);
   <p>
     <a href={tableHref}>Every council, with the gaps in the lists</a>
     {nearHref && <> · <a href={nearHref}>{place} and the councils ranked either side</a></>}
-    {areaViews.map((view) => <> · <a href={tablePath(view.slug)}>Councils in {view.view.area.inName}</a></>)}
     {" "}· <a href="/illegal-working/">What the Home Office publishes on illegal working</a>
   </p>
 </section>

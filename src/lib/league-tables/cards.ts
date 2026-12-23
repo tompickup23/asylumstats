@@ -4,14 +4,12 @@
  * can never show a figure the page does not show. src/lib/og/share-card.ts draws it.
  *
  * What a card draws: the column the table ranks on, as bars from zero, top 10 (all rows
- * when a view has 20 or fewer; never more than 20), each with its UK rank. The two asylum
- * tables draw their per 10,000 residents column and its per head rank, with the UK rate as
- * a dashed reference; the penalties table draws its last-four-lists count and its rank,
- * with no reference, because a count has no UK level to compare with.
+ * when a view has 20 or fewer; never more than 20), each with its UK rank: the per 10,000
+ * residents column and its per head rank, with the UK rate as a dashed reference. Only the
+ * two asylum tables have cards; the illegal working table's images are the Estate Kit's.
  */
 import { formatFindingDate } from "../finding-dates";
 import { formatRatePer10k } from "../rate-format";
-import { PENALTY_TABLE_SLUG, penaltyFourListsSourceLine, penaltyPeriod } from "../illegal-working-data";
 import { getLeagueTables } from "./index";
 import { POPULATION_FLOOR, formatCell, n } from "./shared";
 import { VIEW_TABLE_SLUGS, getLeagueTableViews, ukRatePer10k } from "./views";
@@ -52,8 +50,8 @@ export interface ShareCard {
 
 /** The /charts/ page's own title and description, measured in tests beside the tables'. */
 export const CHARTS_PAGE = {
-  title: "Council league table charts to download and share",
-  description: "Every council league table chart as an image to download: asylum support, contingency accommodation and named illegal working penalties."
+  title: "Asylum support charts by council to download and share",
+  description: "Charts of asylum support and contingency accommodation by council, for the UK and each region, nation and county, as images to download."
 };
 
 export const cardImagePath = (slug: string) => `/og/share/tables/${slug}.png`;
@@ -61,8 +59,7 @@ export const cardImagePath = (slug: string) => `/og/share/tables/${slug}.png`;
 /** What each table's card draws: the column and the rank column beside it. */
 const CARD_COLUMNS: Record<string, { value: string; rank: string }> = {
   "asylum-seekers-by-council": { value: "rate", rank: "rateRank" },
-  "asylum-hotels-by-council": { value: "rate", rank: "rateRank" },
-  [PENALTY_TABLE_SLUG]: { value: "latest", rank: "rank" }
+  "asylum-hotels-by-council": { value: "rate", rank: "rateRank" }
 };
 
 const HOUSING_NOTE = "The Home Office and its accommodation contractors decide where people on support are housed; councils do not set the number.";
@@ -127,30 +124,6 @@ export function shareCard(table: LeagueTable): ShareCard | null {
   const pageHref = `/tables/${table.slug}/`;
   const ranksNote = area ? " Ranks are UK ranks." : "";
 
-  if (parentSlug === PENALTY_TABLE_SLUG) {
-    const period = penaltyPeriod();
-    const window = `${period.windowFrom} to ${period.windowTo}`;
-    return {
-      slug: table.slug,
-      pageHref,
-      area: area?.name ?? null,
-      imagePath: cardImagePath(table.slug),
-      kicker: "Illegal working penalties",
-      date: window,
-      title: area ? `Penalties on the Home Office's named lists in ${area.inName}` : "Penalties on the Home Office's named lists",
-      subtitle: `Named in the last four lists, ${shown}`,
-      rows,
-      reference: null,
-      notes: [
-        { lead: "Counts", text: `Penalties on the Home Office's named lists, placed by the employer's published postcode; an employer penalised more than once is counted each time.${ranksNote}` },
-        { lead: "Source", text: `${penaltyFourListsSourceLine()}.` },
-        { lead: "Left out", text: `Penalties the lists do not name, and named penalties whose postcode places them in no council${zero > 0 ? "; councils with none in these lists are 0 in the table" : ""}.` },
-        { lead: "Note", text: "Civil penalties, not criminal convictions; the lists do not publish the workers' immigration status." }
-      ],
-      sourceLine: `Home Office named illegal working lists, ${window}`
-    };
-  }
-
   const uk = ukRatePer10k(parent);
   const below = unranked.map((row) => row.displayName);
   const hotels = parentSlug === "asylum-hotels-by-council";
@@ -194,8 +167,4 @@ export function getShareCards(): ShareCard[] {
     return [table, ...getLeagueTableViews().filter((v) => v.view.parentSlug === slug)].map(shareCard).filter((c): c is ShareCard => c !== null);
   });
   return cache;
-}
-
-export function shareCardFor(slug: string): ShareCard | undefined {
-  return getShareCards().find((card) => card.slug === slug);
 }
