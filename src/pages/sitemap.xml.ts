@@ -15,6 +15,7 @@ import { hubChangedOn } from "../lib/illegal-working-figures";
 import { SECTION_CHANGED_ON as CONVICTIONS_CHANGED_ON } from "../lib/convictions-figures";
 import { CONVICTIONS_HUB_PATH, CONVICTIONS_TABLE_PATH } from "../lib/convictions-section";
 import { arrangeNews } from "../lib/research-sections";
+import { findingModifiedDate } from "../lib/finding-dates";
 import {
   editorialDateTime, explainerDateTime, newestDateTime, routesReleaseDateTime, ukDateTime,
   OFFICIAL_RELEASE_TIME
@@ -112,7 +113,7 @@ export const GET: APIRoute = async () => {
   for (const finding of findings.filter((f) => !f.data.withdrawn && !f.data.draft)) {
     const path = `/findings/${finding.id.replace(/\.md$/, "")}/`;
     paths.push(path);
-    const changed = finding.data.updated ?? finding.data.date;
+    const changed = findingModifiedDate(finding.data);
     if (changed) lastmod.set(path, editorialDateTime(changed));
   }
   if (!paths.includes("/findings/")) paths.push("/findings/");

@@ -28,6 +28,8 @@ export interface ResearchItem {
     category: Category;
     date: string;
     updated?: string;
+    /** Carried for completeness. No ordering here may read it. */
+    corrected?: string;
     featured?: number;
     content_type: "finding" | "article" | "news";
     superseded_by?: string;

@@ -1127,3 +1127,15 @@ function formatCardValue(value: number, suffix?: string): string {
   </section>
   </DataDrawer>
 </BaseLayout>
+
+<style>
+  /* The site's table cards hold 500px of table. These have two columns and sit in cards half
+     that width, so the figures were off the edge and only the area names showed. */
+  #local-pressure-leaders .table-card table {
+    min-width: 0;
+    width: 100%;
+  }
+  #local-pressure-leaders .table-card td {
+    text-align: right;
+  }
+</style>

@@ -743,6 +743,14 @@ const mapInteractionCaption =
         link.classList.toggle("is-focused", link === selectedLink);
       }
 
+      // A map whose regions are links keeps the whole of Britain in view. Zooming its viewBox drew
+      // the rest of the map outside the box (the SVG does not clip), over the heading and text,
+      // and left a choropleth showing one region. Only a map used to select a region zooms.
+      if (root.dataset.regionMapLinkMode !== "select") {
+        root.dataset.regionMapSelectedRegion = selectedLink.dataset.regionMapRegion ?? regionName;
+        return;
+      }
+
       const focusBox = buildMapFocusViewBox(root, svg, regionPath);
 
       if (!focusBox) {

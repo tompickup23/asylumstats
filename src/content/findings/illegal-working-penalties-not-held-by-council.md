@@ -10,7 +10,7 @@ source_url: "https://questions-statements.parliament.uk/written-questions/detail
 source_label: "UK Parliament, written answer to questions 49892 and 49894, Home Office, 14 December 2026"
 summary: "Asked for civil penalty notices in Bedford, Central Bedfordshire and Luton, the Home Office said it records penalties by postcode, not by council, and cannot give the figures. The penalties it names each quarter carry a postcode, so a council count of named penalties can be built from its own lists."
 seo_title: "Illegal working penalties by council: what the Home Office holds"
-seo_description: "The Home Office told Parliament it records civil penalties by postcode, not council. Its named penalty lists, placed by postcode, give a count for every council."
+seo_description: "The Home Office told Parliament it records civil penalties by postcode, not council. Its named lists, placed by postcode, give a count by council."
 ---
 
 **What the Home Office said.** On 14 December 2026 the Home Office answered two Commons written questions on illegal working, one asking how many civil penalty notices were issued to businesses in Bedford, Central Bedfordshire and Luton in 2024, 2025 and 2026. The answer says the Home Office "records civil penalty activity by postcode rather than by local authority area", does not hold data on civil penalty notices at the level asked for, and so cannot give a breakdown for the three councils. It adds that it does not routinely publish enforcement visits, arrests or their outcomes by council, only by region.

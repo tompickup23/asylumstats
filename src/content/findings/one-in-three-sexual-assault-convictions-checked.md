@@ -10,7 +10,7 @@ source_url: "https://www.gov.uk/government/publications/pnc-conviction-data-by-n
 source_label: "Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025, Table 6C, 18 December 2026"
 summary: "In 2025, 31.0% of conviction occasions for sexual assault on a female with a recorded nationality were recorded under a foreign nationality (28.6% to 36.3%). The fair statement: above the age and sex benchmark on every basis tested for usual residents; not tested against people not usually resident."
 seo_title: "The 'one in three' claim about sexual assault convictions, checked"
-seo_description: "31.0% of 2025 sexual assault on a female conviction occasions with a recorded nationality were under a foreign one. What that means against age and sex."
+seo_description: "31.0% of 2025 sexual assault on a female conviction occasions with a recorded nationality were under a foreign one. Set against age and sex."
 ---
 
 This page checks the 2025 figure for one offence code, sexual assault on a female: what it counts, how wide its range is, and what it shows once age and sex are taken into account.

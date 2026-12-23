@@ -23,6 +23,24 @@ export function findingDisplayDate(data: { date: string; updated?: string }): st
   return data.updated ?? data.date;
 }
 
+/**
+ * The day the page last changed, for search engines and the feed: the later of the shown
+ * date and any correction. Listings must keep using findingDisplayDate, so that a
+ * correction never moves a piece.
+ */
+export function findingModifiedDate(data: { date: string; updated?: string; corrected?: string }): string {
+  const shown = findingDisplayDate(data);
+  return data.corrected && data.corrected > shown ? data.corrected : shown;
+}
+
+/** The date line under an article's badge. */
+export function findingDateLine(data: { date: string; updated?: string; corrected?: string }): string {
+  const published = findingIsRevised(data)
+    ? `Updated ${formatFindingDate(data.updated!)}, first published ${formatFindingDate(data.date)}`
+    : formatFindingDate(data.date);
+  return data.corrected ? `${published}. Corrected ${formatFindingDate(data.corrected)}` : published;
+}
+
 /** True when the piece has been revised since publication, so the label can say so. */
 export function findingIsRevised(data: { date: string; updated?: string }): boolean {
   return Boolean(data.updated && data.updated !== data.date);

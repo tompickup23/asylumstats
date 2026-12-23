@@ -1,7 +1,7 @@
 ---
 import { editorialDateTime } from "../../lib/page-dates";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { formatFindingDate, findingIsRevised } from "../../lib/finding-dates";
+import { findingDateLine, findingModifiedDate } from "../../lib/finding-dates";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ShareButton from "../../components/ShareButton.astro";
 import TrueCostAnswer from "../../components/TrueCostAnswer.astro";
@@ -107,7 +107,7 @@ const verdictLabel: Record<string, string> = {
     "url": pageUrl,
     "image": `https://asylumstats.co.uk${ogImage}`,
     "datePublished": editorialDateTime(finding.data.date),
-    "dateModified": editorialDateTime(finding.data.updated ?? finding.data.date),
+    "dateModified": editorialDateTime(findingModifiedDate(finding.data)),
     ...articleAttribution()
   }, ...(embedded ? [videoObjectNode(embedded, pageUrl, SITE_URL)] : [])]}
 >
@@ -138,9 +138,7 @@ const verdictLabel: Record<string, string> = {
         {verdictLabel[finding.data.verdict]}
       </span>
       <span class="finding-detail-date">
-        {findingIsRevised(finding.data)
-          ? `Updated ${formatFindingDate(finding.data.updated!)}, first published ${formatFindingDate(finding.data.date)}`
-          : formatFindingDate(finding.data.date)}
+        {findingDateLine(finding.data)}
       </span>
       <ShareButton
         url={pageUrl}

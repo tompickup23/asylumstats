@@ -10,7 +10,7 @@ source_url: "{{hoUrl}}"
 source_label: "Home Office, regional and local authority dataset, table {{hoTable}}, {{hoDate}}; MHCLG, {{iodTitle}}, File 10"
 summary: "In England's least deprived fifth of councils, Homes for Ukraine arrivals recorded up to {{hoDate}} came to {{f5ukraineRate}} per 10,000 residents, and people in asylum dispersal accommodation on that date to {{f5dispersalRate}}. In the most deprived fifth the figures were {{f1ukraineRate}} and {{f1dispersalRate}}. One scheme counts arrivals at a sponsor's address; the other counts people in housing the Home Office provides."
 seo_title: "Homes for Ukraine and asylum dispersal: opposite maps"
-seo_description: "Per 10,000 residents in England's least deprived councils: {{f5ukraineRate}} Homes for Ukraine arrivals to date, {{f5dispersalRate}} people in asylum dispersal. Most deprived: {{f1ukraineRate}} and {{f1dispersalRate}}."
+seo_description: "Least deprived English councils, per 10,000 people: {{f5ukraineRate}} Homes for Ukraine arrivals, {{f5dispersalRate}} in asylum dispersal. Most deprived: {{f1ukraineRate}} and {{f1dispersalRate}}."
 ---
 
 **Where people arriving under Homes for Ukraine were recorded, and where the Home Office houses people on asylum support, are different maps.** In the fifth of English councils ranked least deprived, Homes for Ukraine arrivals came to **{{f5ukraineRate}} per 10,000 residents** and people in asylum dispersal accommodation to **{{f5dispersalRate}}**. In the most deprived fifth the figures were **{{f1ukraineRate}}** and **{{f1dispersalRate}}**.

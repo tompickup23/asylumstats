@@ -2,6 +2,7 @@
 headline: "Birmingham: 43% White British today, projected 16% by 2051"
 date: "2026-04-14"
 updated: "2026-10-12"
+corrected: "2026-12-23"
 category: demographics
 stat_value: "43% → 16%"
 stat_label: "WBI 2021→2051"

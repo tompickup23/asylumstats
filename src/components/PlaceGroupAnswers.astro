@@ -51,6 +51,7 @@ const ukraineSuppressed = ukraineSuppressedNote(
   <article class="group-q-item" id="hotels">
     <h2 class="group-q-head">Are there asylum hotels in {groupName}?</h2>
     <p class="group-q-answer">{hotelsAnswer(contingency, snapshotDate, groupName)} {summed}</p>
+    <div class="group-q-scroll" role="region" tabindex="0" aria-label={`Councils in ${groupName}, scrolls sideways on narrow screens`}>
     <table class="group-q-table">
       <caption>
         Councils in {groupName}: people on asylum support, rate per 10,000 residents and people
@@ -83,6 +84,7 @@ const ukraineSuppressed = ukraineSuppressedNote(
         </tr>
       </tfoot>
     </table>
+    </div>
   </article>
 
   <article class="group-q-item" id="afghan">
@@ -102,7 +104,17 @@ const ukraineSuppressed = ukraineSuppressedNote(
 <style>
   .group-q {
     display: grid;
+    /* Without a zero minimum the table's longest heading widens the whole page on a phone. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
+  }
+  .group-q-scroll {
+    overflow-x: auto;
+    margin-top: 0.9rem;
+  }
+  .group-q-scroll:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
   .group-q-item {
     border-top: 1px solid var(--rule, rgba(0, 0, 0, 0.1));
@@ -119,7 +131,6 @@ const ukraineSuppressed = ukraineSuppressedNote(
     line-height: 1.6;
   }
   .group-q-table {
-    margin-top: 0.9rem;
     width: 100%;
     border-collapse: collapse;
     font-size: 0.9rem;
@@ -154,7 +165,13 @@ const ukraineSuppressed = ukraineSuppressedNote(
     }
     .group-q-table th,
     .group-q-table td {
-      padding: 0.35rem 0.3rem;
+      padding: 0.35rem 0.25rem;
+    }
+    /* Capitals and tracking make "contingency accommodation" too wide for a phone. */
+    .group-q-table thead th {
+      text-transform: none;
+      letter-spacing: normal;
+      font-size: 0.75rem;
     }
   }
 </style>

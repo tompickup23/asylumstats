@@ -1,6 +1,7 @@
 ---
 headline: "Arab share projected to at least triple in 65 of 311 councils by 2051"
 date: "2026-04-14"
+corrected: "2026-12-23"
 category: demographics
 stat_value: "332K"
 stat_label: "Arab population (Census 2021)"

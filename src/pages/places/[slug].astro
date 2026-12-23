@@ -15,6 +15,7 @@ import BenchmarkStrip from "../../components/BenchmarkStrip.astro";
 import PlaceComparison from "../../components/PlaceComparison.astro";
 import ProjectionChart from "../../components/ProjectionChart.astro";
 import ScenarioSelector from "../../components/ScenarioSelector.astro";
+import { SHOW_SCENARIO_EXPLORER } from "../../lib/scenario-explorer";
 import HousingPressure from "../../components/HousingPressure.astro";
 import CostCalculator from "../../components/CostCalculator.astro";
 import ShiftShareChart from "../../components/ShiftShareChart.astro";
@@ -547,7 +548,9 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
         </p>
       </details>
 
-      {(scenarioSummaries as any)?.areas?.[modelCode] && (
+      {/* Off: its April 2026 scenarios disagree with the v8.1 projection above. The reason and
+          the conditions for turning it back on are in src/lib/scenario-explorer.ts. */}
+      {SHOW_SCENARIO_EXPLORER && (scenarioSummaries as any)?.areas?.[modelCode] && (
         <ScenarioSelector
           areaCode={area.areaCode}
           areaName={area.areaName}

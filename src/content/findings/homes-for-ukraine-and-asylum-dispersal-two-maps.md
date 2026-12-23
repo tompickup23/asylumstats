@@ -10,7 +10,7 @@ source_url: "https://www.gov.uk/government/statistical-data-sets/immigration-sys
 source_label: "Home Office, regional and local authority dataset, table Reg_02, 30 September 2026; MHCLG, English indices of deprivation 2025, File 10"
 summary: "In England's least deprived fifth of councils, Homes for Ukraine arrivals recorded up to 30 September 2026 came to 35.5 per 10,000 residents, and people in asylum dispersal accommodation on that date to 2.0. In the most deprived fifth the figures were 15.1 and 19.6. One scheme counts arrivals at a sponsor's address; the other counts people in housing the Home Office provides."
 seo_title: "Homes for Ukraine and asylum dispersal: opposite maps"
-seo_description: "Per 10,000 residents in England's least deprived councils: 35.5 Homes for Ukraine arrivals to date, 2.0 people in asylum dispersal. Most deprived: 15.1 and 19.6."
+seo_description: "Least deprived English councils, per 10,000 people: 35.5 Homes for Ukraine arrivals, 2.0 in asylum dispersal. Most deprived: 15.1 and 19.6."
 ---
 
 **Where people arriving under Homes for Ukraine were recorded, and where the Home Office houses people on asylum support, are different maps.** In the fifth of English councils ranked least deprived, Homes for Ukraine arrivals came to **35.5 per 10,000 residents** and people in asylum dispersal accommodation to **2.0**. In the most deprived fifth the figures were **15.1** and **19.6**.

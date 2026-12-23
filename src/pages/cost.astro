@@ -9,7 +9,7 @@ import ShareButton from "../components/ShareButton.astro";
 import { buildAreaCostDataset, AREA_COST_CSV_PATH, AREA_COST_METADATA_PATH } from "../lib/area-cost-dataset";
 import { getAllAreaCosts } from "../lib/area-cost";
 const crumbs = [{ label: "Asylum costs by town" }];
-const description = "Compare asylum support, annualised priced subtotals and relative burden across UK local authorities. See missing costs, hotel-rate scenarios and source dates.";
+const description = "Asylum support, annualised priced subtotals and relative burden by UK local authority, with missing costs, hotel-rate scenarios and source dates.";
 ---
 <BaseLayout title="Asylum costs by council: every UK local authority" description={description} image="/og/cost.png" structuredData={[breadcrumbListNode(crumbs, buildAbsoluteUrl(Astro.url.pathname)), buildAreaCostDataset(description)]}>
   <Breadcrumbs items={crumbs} />

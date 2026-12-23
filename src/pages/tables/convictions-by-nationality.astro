@@ -17,7 +17,7 @@ import { CONVICTIONS_HUB_PATH } from "../../lib/convictions-section";
 const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
 const crumbs = [{ label: "Convictions by nationality", href: CONVICTIONS_HUB_PATH }, { label: "Full table" }];
 const title = "Convictions by recorded nationality: the full table";
-const description = "Conviction occasions 2020 to 2025 by recorded nationality and offence, with the ratio to the age and sex benchmark on the usable population measures.";
+const description = "Conviction occasions 2020 to 2025 by recorded nationality and offence, and the ratio to the age and sex benchmark on usable population measures.";
 ---
 
 <BaseLayout title={title} description={description} structuredData={[breadcrumbListNode(crumbs, pageUrl)]}>

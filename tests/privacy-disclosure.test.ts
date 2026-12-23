@@ -69,6 +69,12 @@ describe("the privacy policy describes the scripts the layout loads", () => {
     expect(privacy).toMatch(/members-api\.parliament\.uk/);
   });
 
+  it("names GitHub Pages alone as the host while GitHub Pages is what deploys the site", () => {
+    if (!/actions\/deploy-pages/.test(read(".github/workflows/deploy.yml"))) return;
+    expect(privacy).toMatch(/GitHub Pages, which hosts and serves this website/);
+    expect(privacy).not.toMatch(/Cloudflare, which\s+host/);
+  });
+
   it("states a retention position", () => {
     expect(privacy).toMatch(/<h2>Retention<\/h2>/);
   });

@@ -31,7 +31,7 @@ const STATIC_PAGE_ENTRIES: SiteSearchEntry[] = [
     description: "Conviction occasions on the Police National Computer by recorded nationality, 2020 to 2025: shares with ranges, an age and sex benchmark, per head trends and the faults in the release.",
     priority: 100, searchText: "convictions by nationality conviction occasions recorded nationality police national computer pnc ministry of justice moj foreign recorded share age and sex benchmark per head" },
   { href: "/tables/convictions-by-nationality/", title: "Convictions by recorded nationality: the full table", kind: "page", kicker: "Convictions by nationality",
-    description: "Conviction occasions 2020 to 2025 by recorded nationality and offence, with the ratio to the age and sex benchmark on the usable population measures.",
+    description: "Conviction occasions 2020 to 2025 by recorded nationality and offence, and the ratio to the age and sex benchmark on usable population measures.",
     priority: 95, searchText: "convictions by nationality full table conviction occasions recorded nationality offence ratio age and sex benchmark country of birth passport" },
   { href: "/cost/", title: "Asylum costs by town", kind: "page", kicker: "Cost and burden share",
     description: "Priced subtotals, missing costs and relative burden across every local authority.",

@@ -11,7 +11,7 @@ source_label: "Home Office, Illegal working civil penalties for UK employers, ev
 summary: "The Home Office replaces its list of named illegal working penalties each quarter. Kept together, the lists from July 2008 to June 2026 give a record by year and by council, with the missing lists and the rule changes stated."
 seo_title: "Illegal working penalties 2008 to 2026: every named list"
 video_embed: "illegal-working-penalty-map"
-seo_description: "Every illegal working penalty the Home Office named from July 2008 to June 2026, by list year and by council, with the missing lists and rule changes stated."
+seo_description: "Illegal working penalties the Home Office named, July 2008 to June 2026, by list year and council, with the missing lists and rule changes stated."
 ---
 
 <span id="iw-film"></span>
