@@ -1,21 +1,21 @@
 ---
-headline: "Hotels house 29% of asylum seekers and take 76% of the contract cost"
+headline: "Hotels held 29% of people on asylum support at end 2025 and took 76% of contract cost in April to October 2024"
 date: "2026-04-14"
-updated: "2026-12-13"
+updated: "2026-12-23"
 category: spending
 stat_value: "76%"
 stat_label: "Hotel share of accommodation contract cost, first seven months of 2024-25"
 verdict: critical
 source_url: "https://www.nao.org.uk/reports/the-home-offices-asylum-accommodation-contracts/"
 source_label: "National Audit Office, HC 874 as corrected 1 July 2025"
-summary: "197 asylum hotels house approximately 31,000 people, 29% of the 107,003 on the supported asylum population at 31 December 2025. Hotels took around 76% of the cost of the accommodation contracts in the first seven months of 2024-25, £1.3 billion of an estimated £1.7 billion. In April 2026 the Home Office put a hotel place at £199 per person per night and dispersal housing at £25. The hotel-heavy model is a policy choice, not a necessity."
-seo_title: "Hotels house 29% of asylum seekers and take 76% of the cost"
-seo_description: "197 asylum hotels housed about 31,000 people, 29% of the supported population, but took around 76% of accommodation contract cost in 2024-25."
+summary: "At 31 December 2025 asylum hotels housed 30,657 people, 29% of the 107,003 on asylum support. By 30 September 2026 it was 13,185, 14% of 93,453. Hotels took around 76% of the cost of the accommodation contracts in the first seven months of 2024-25, £1.3 billion of an estimated £1.7 billion. In April 2026 the Home Office put a hotel place at £199 per person per night and dispersal housing at £25. The hotel-heavy model is a policy choice, not a necessity."
+seo_title: "Asylum hotels: 29% of people (Dec 2025), 76% of the cost"
+seo_description: "Hotels housed 29% of people on asylum support at 31 December 2025. They took around 76% of contract cost in the first seven months of 2024-25."
 ---
 
 **The arithmetic of asylum hotels is simple. And damning.**
 
-| Accommodation type | People | Share of contract cost | Cost per person |
+| Accommodation type | People, 31 December 2025 | Share of contract cost, first seven months of 2024-25 | Cost per person |
 |-------------------|--------|-------------|-----------------|
 | Hotels (contingency) | ~31,000 (29%) | 76% | £199/night (April 2026) |
 | Everyone else on support, mostly in dispersal housing | ~76,000 (71%) | 24% | £25/night for dispersal housing (April 2026) |
@@ -28,6 +28,8 @@ In April 2026 the Home Office put a contingency hotel place at **£199 per perso
 
 **31,000 people.** This is the 30,657 people in hotel accommodation at 31 December 2025, rounded (Home Office, Immigration system statistics, year ending December 2025, table Asy_D09). The 76,000 is everyone else on asylum support at that date: 107,003 less 30,657.
 
+<span id="hotels-latest"></span>
+
 **£5.77 million per day** on hotels across 2024/25, £2.1 billion for the year (House of Commons Library, CDP-2025-0184). The 10-year asylum accommodation contract is forecast at £15.3 billion (NAO).
 
 **Why hotels persist:** The asylum backlog creates the demand. At 31 December 2025, 64,426 people, main applicants and their dependants, were awaiting an initial decision on an asylum claim; by 30 September 2026 it was 40,887 people, in 32,669 cases (Home Office, Immigration system statistics, year ending September 2026, published 26 November 2026, section 1 and table Asy_D03, asylum claims awaiting a decision). While that queue lasts, the accommodation system cannot place everyone in dispersal housing fast enough, and hotels fill the gap at about eight times the nightly price.
@@ -35,5 +37,7 @@ In April 2026 the Home Office put a contingency hotel place at **£199 per perso
 **The three prime providers** are Serco, Mears Group and Clearsprings Ready Homes. They operate regional monopolies over asylum accommodation, including hotel procurement. Their contracts are the mechanism through which the hotel budget flows.
 
 **Data sources:** NAO asylum accommodation investigation. Home Office quarterly immigration statistics (Dec 2025). Hotel cost share from parliamentary scrutiny reports.
+
+**Updated 23 December 2026.** The headline and summary gave the 29% in the present tense. It is the share at 31 December 2025, and they now say so. The latest count of people in hotels is added. No earlier figure was changed.
 
 > **Correction, 13 December 2026.** This piece said hotels cost about ten times as much as dispersal housing, at about £188 against £18 a night, without a source or date. It now gives the Home Office's own rates: £199 against £25 per person per night in April 2026, and £144.98 against £23.25 at the end of June 2025. The 64,426 awaiting a decision is dated to 31 December 2025, an undated claim that the average wait exceeded 12 months is removed, and two sentences broken in an earlier punctuation edit are mended. The table row labelled dispersal housing counted everyone outside hotels and now says so, and the 31,000 in hotels is dated to 31 December 2025. A later edit the same day corrected the unit of the backlog: the Home Office counts 64,426 and 40,887 as people, including dependants, not as asylum claims.

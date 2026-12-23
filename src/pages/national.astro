@@ -88,6 +88,15 @@ const topGrantRates = (grantRates.leagueTable || []).slice(0, 8);
 const bottomGrantRates = [...(grantRates.leagueTable || [])].sort((a: any, b: any) => a.grantRatePct - b.grantRatePct).slice(0, 8);
 const topClaimants = (grantRates.volumeRanking || []).slice(0, 8);
 const hasAppealData = grantRates.summary?.nationalitiesWithAppealData > 0;
+// The after-appeals rates come from Asy_D04 (main applicants, by year of claim), so the initial
+// rate shown beside them is that table's own. The league table's grantRatePct is Asy_D02 (all
+// decisions since 2020, dependants included): set beside an Asy_D04 rate it is not an uplift.
+const appealInitialRate = (row: any) => {
+  const rate = grantRates.outcomeAnalysis?.trueGrantRates?.[row.nationality]?.initialGrantRatePct;
+  if (typeof rate !== "number") throw new Error(`national: no Asy_D04 initial grant rate for ${row.nationality}`);
+  return rate;
+};
+const appealBasis = `Main applicants who claimed asylum in ${grantRates.outcomeAnalysis?.claimYears?.replace("-", " to ")}: rate at initial decision, then at latest outcome (Asy_D04).`;
 const biggestUplifts = hasAppealData
   ? (grantRates.leagueTable || [])
       .filter((r: any) => r.appealUpliftPp > 10 && r.substantiveDecisions >= 200)
@@ -276,7 +285,7 @@ const sections = [
       <div>
         <h2>Grant rates by nationality</h2>
         <p class="lede">
-          {grantRates.summary?.nationalitiesInLeagueTable} nationalities assessed (2020-2025).{" "}
+          {grantRates.summary?.nationalitiesInLeagueTable} nationalities assessed on initial decisions made from {grantRates.recentPeriod}, main applicants and dependants together.{" "}
           {grantRates.summary?.genuineRefugeeNationalities} with 75%+ grant rate,{" "}
           {grantRates.summary?.likelyEconomicMigrationNationalities} with under 25%.
           Initial decisions only. The real protection rate is higher after appeals are counted.
@@ -320,7 +329,7 @@ const sections = [
     <div class="grid-2" id="grant-true-view" style="display: none;">
       <article class="feature-card">
         <h3>Highest true grant rates</h3>
-        <p class="tiny" style="opacity: 0.6;">After appeals: the real protection rate.</p>
+        <p class="tiny" style="opacity: 0.6;">After appeals: the real protection rate. {appealBasis}</p>
         <div class="data-list">
           {(grantRates.leagueTable || [])
             .filter((r: any) => r.trueGrantRatePct != null)
@@ -330,7 +339,7 @@ const sections = [
               <div class="data-row">
                 <span style="font-size: 0.85rem;">{row.nationality}</span>
                 <span class="data-row-meta">
-                  <span style="color: var(--text-muted); font-size: 0.72rem; text-decoration: line-through;">{row.grantRatePct}%</span>
+                  <span style="color: var(--text-muted); font-size: 0.72rem; text-decoration: line-through;">{appealInitialRate(row)}%</span>
                   <span style="color: var(--accent-success, #a51d5c); font-weight: 600; margin-left: 0.3rem;">{row.trueGrantRatePct}%</span>
                 </span>
               </div>
@@ -339,13 +348,13 @@ const sections = [
       </article>
       <article class="feature-card">
         <h3>Biggest appeal uplifts</h3>
-        <p class="tiny" style="opacity: 0.6;">Where appeals change the story most</p>
+        <p class="tiny" style="opacity: 0.6;">Where appeals change the story most. {appealBasis}</p>
         <div class="data-list">
           {biggestUplifts.map((row: any) => (
             <div class="data-row">
               <span style="font-size: 0.85rem;">{row.nationality}</span>
               <span class="data-row-meta">
-                <span style="color: var(--text-muted); font-size: 0.78rem;">{row.grantRatePct}%</span>
+                <span style="color: var(--text-muted); font-size: 0.78rem;">{appealInitialRate(row)}%</span>
                 <span style="color: var(--text-muted); font-size: 0.78rem;"> → </span>
                 <span style="color: var(--accent-success, #a51d5c); font-weight: 600;">{row.trueGrantRatePct}%</span>
                 <span style="color: var(--warning); font-size: 0.72rem; margin-left: 0.3rem;">+{row.appealUpliftPp}pp</span>

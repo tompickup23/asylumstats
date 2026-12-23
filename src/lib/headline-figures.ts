@@ -39,6 +39,37 @@ export function routesRelease(): { publishedDate: string | null; nextEditionDueB
   };
 }
 
+export interface HotelPopulationPoint {
+  /** ISO quarter end. */
+  periodEnd: string;
+  /** People in contingency hotel accommodation (Home Office Asy_D09). */
+  hotel: number;
+  /** Everyone in receipt of asylum support on the same day, any support type. */
+  supported: number;
+  /** hotel as a percentage of supported. */
+  sharePct: number;
+}
+
+/**
+ * People in asylum hotels at each quarter end, with the share of everyone on asylum support.
+ * Both counts are the Home Office's Asy_D09; the share is ours, one divided by the other, and
+ * matches the `hotelShareOfSupportPct` the dashboard mart holds for the latest quarter.
+ */
+export function hotelPopulationSeries(): HotelPopulationPoint[] {
+  const { hotelAccommodation, supportedAsylum } = loadRouteDashboard().nationalSystemDynamics.stockSeries;
+  if (hotelAccommodation.length === 0) throw new Error("hotelPopulationSeries: no hotel population series");
+  return hotelAccommodation.map((point) => {
+    const total = supportedAsylum.find((row) => row.periodEnd === point.periodEnd);
+    if (!point.periodEnd || !total) throw new Error(`hotelPopulationSeries: no support total for ${point.periodLabel}`);
+    return {
+      periodEnd: point.periodEnd,
+      hotel: point.value,
+      supported: total.value,
+      sharePct: (point.value / total.value) * 100
+    };
+  });
+}
+
 export interface GrantRate {
   pct: number;
   grants: number;

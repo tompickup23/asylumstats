@@ -1,0 +1,20 @@
+---
+/**
+ * One dated sentence giving the latest quarter's hotel population, for findings whose own
+ * figures are dated to December 2025. Read from the quarterly series, so it moves with each
+ * Home Office release. Placed by src/components/finding-inserts.ts.
+ */
+import { fmtInt, formatLongDate, hotelPopulationSeries } from "../../lib/headline-figures";
+import { asylumSupportReleaseUrl } from "../../lib/explainers/cost";
+
+const last = hotelPopulationSeries().at(-1)!;
+const asAt = formatLongDate(last.periodEnd);
+const yearEnding = asAt.replace(/^\d+ /, "");
+---
+
+<p>
+  <strong>The latest count.</strong> At {asAt}, {fmtInt(last.hotel)} people were in hotels,{" "}
+  {last.sharePct.toFixed(1)}% of the {fmtInt(last.supported)} on asylum support (Home Office,{" "}
+  <a href={asylumSupportReleaseUrl(last.periodEnd)}>Immigration system statistics, year ending {yearEnding}</a>,
+  table Asy_D09). No cost on this page is worked out from that count.
+</p>

@@ -6,6 +6,8 @@
  * Anchors must appear in the article in the order listed; a missing one stops the build.
  */
 import TrueCostCategoryChart from "./TrueCostCategoryChart.astro";
+import HotelPopulationLatest from "./hotels/HotelPopulationLatest.astro";
+import HotelPopulationTable from "./hotels/HotelPopulationTable.astro";
 import IwFilm from "./illegal-working/IwFilm.astro";
 import IwYearChart from "./illegal-working/IwYearChart.astro";
 import IwYearTable from "./illegal-working/IwYearTable.astro";
@@ -23,7 +25,13 @@ export interface FindingInsert {
 }
 
 export const FINDING_INSERTS: Record<string, FindingInsert[]> = {
-  "true-cost-of-asylum": [{ anchor: "the-total", component: TrueCostCategoryChart }],
+  "true-cost-of-asylum": [
+    { anchor: "hotels-latest", component: HotelPopulationLatest },
+    { anchor: "the-total", component: TrueCostCategoryChart }
+  ],
+  "hotel-budget-share": [{ anchor: "hotels-latest", component: HotelPopulationLatest }],
+  "three-providers-monopoly": [{ anchor: "hotels-latest", component: HotelPopulationLatest }],
+  "daily-hotel-cost": [{ anchor: "hotels-by-quarter", component: HotelPopulationTable }],
   "illegal-working-penalties-2008-2026": [
     { anchor: "iw-film", component: IwFilm },
     { anchor: "iw-years", component: IwYearChart },
