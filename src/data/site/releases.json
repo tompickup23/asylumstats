@@ -6,6 +6,12 @@
     "sourceUrl": "https://www.gov.uk/government/statistics/government-grants-statistics-2024-to-2025"
   },
   {
+    "date": "2026-12-19",
+    "title": "Projection model v8.1: six findings corrected",
+    "summary": "The ethnic projections now come from UK Demographics' model v8.1, published on 14 December 2026, which projects all 318 councils in England and Wales from one run; model v8.0 projected 269 and carried 49 from an earlier run. Councils projected below half White British by 2051 are now 87, not 86, and 58 of them have a White British majority today, not 59; Cardiff is the first Welsh council in the count. The national White British share for 2051, weighted by 2021 population, is 56.9%, not 55.1%. Birmingham is projected at 15.7% White British in 2051, not 14.9%, and Burnley crosses half in 2052, not 2050. The Arab finding's count of councils where the Arab share at least triples by 2051 is 65 of 311, not 20, a figure that predated the August recalibration, and the Gypsy or Irish Traveller list now matches the Census shares in the file. Model v8.1 withdraws the Monte Carlo intervals, so place pages no longer show an 80% band. Each finding carries a dated note of the figures it replaced.",
+    "sourceUrl": "https://www.ukdemographics.co.uk/methodology/"
+  },
+  {
     "date": "2026-12-16",
     "title": "Adult social care spend for 2025-26 and Council Taxbase 2026",
     "summary": "Place pages and the pressure index now use the Department of Health and Social Care's adult social care finance report for 2025 to 2026, published on 22 October 2026, in place of the 2024 to 2025 report. Gross spend per adult in England is £675, against £627 a year earlier. The pressure index is recomputed: Manchester, Liverpool, Middlesbrough and Pendle keep the first four places, and Walsall and Leicester are now fifth and sixth. Blackpool's social care spend is £926 per adult, 6th of 153 councils. The single adult council tax discount figures move to MHCLG's Council Taxbase 2026, a snapshot of 5 October 2026 published on 18 November 2026. Both findings carry a dated note of the figures they replaced.",

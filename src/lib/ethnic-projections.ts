@@ -16,6 +16,12 @@ export interface EthnicGroup {
 }
 
 export interface EthnicSnapshot {
+  /**
+   * Census 2021 TS021 shares as published. Model v8.1 writes `groups` from its own
+   * base (the ONS custom dataset, with 16 bases fitted to other tables), which differs
+   * from TS021 by up to 0.09 points; a Census 2021 figure on a page reads this one.
+   */
+  census_groups?: EthnicGroup;
   year: number;
   total_population: number;
   groups: EthnicGroup;
@@ -93,10 +99,17 @@ interface EthnicProjectionsData {
   source: string;
   methodology: string;
   lastUpdated: string;
+  modelVersion?: string;
   areas: Record<string, AreaEthnicProjection>;
 }
 
 const data = rawProjections as unknown as EthnicProjectionsData;
+
+/**
+ * The model version of the synced projection file ("8.1"), as UK Demographics wrote it.
+ * Pages print this rather than typing a version, so the next sync moves every label.
+ */
+export const PROJECTION_MODEL_VERSION: string = data.modelVersion ?? "unknown";
 
 export function getEthnicProjection(areaCode: string): AreaEthnicProjection | null {
   return areaRecord(areaCode) ?? null;
@@ -170,7 +183,7 @@ export function getSignificantDemographicShifts(cutoffYear = 2070): Array<{
         areaCode,
         areaName: area.areaName,
         thresholdYear: wbThreshold.year,
-        currentWbPct: area.current.groups.white_british,
+        currentWbPct: (area.current.census_groups ?? area.current.groups).white_british,
         baselineWbPct: area.baseline.groups.white_british,
         annualDeclinePp: Math.abs(area.annualChangePp.white_british),
         confidence: wbThreshold.confidence
@@ -193,7 +206,8 @@ export function getEthnicCompositionTimeline(areaCode: string): Array<{
 
   const timeline = [
     { year: String(area.baseline.year), groups: area.baseline.groups, isProjection: false },
-    { year: String(area.current.year), groups: area.current.groups, isProjection: false }
+    // The Census 2021 point is TS021 as published (census_groups), not the model base.
+    { year: String(area.current.year), groups: area.current.census_groups ?? area.current.groups, isProjection: false }
   ];
 
   for (const [year, groups] of Object.entries(area.projections)) {
@@ -251,13 +265,14 @@ export function distinctAreaCodes(): string[] {
  * This reads the modelled series WITHOUT the plausibility guard, which is the
  * opposite of areasBelowFiftyBy below and is deliberate. The areas the guard
  * withholds are the fastest-diversifying ones, so dropping them from a national
- * aggregate biases it upward: 55.06% becomes 56.21% at 2051. A count of areas
+ * aggregate biases it upward (under model v8.0, 55.06% became 56.21% at 2051). A count of areas
  * must not name an area on a withheld projection; a national total needs full
  * coverage. Say which is which wherever both appear.
  *
- * Note the denominator: 49 areas have no 2061 projection, and they are not a
- * random 49, so a 2061 figure from this function is not comparable with the
- * earlier years and should be reported with its area count or not at all.
+ * Note the denominator. Under model v8.0, 49 areas had no 2061 projection and they
+ * were not a random 49, so a 2061 figure was not comparable with the earlier years.
+ * Model v8.1 projects all 318 to 2061; `areas` still says how many were summed, and
+ * a page printing two years side by side compares them before calling them a series.
  */
 export function nationalGroupShare(
   group: keyof EthnicGroup,
@@ -332,34 +347,34 @@ export function nationalWhiteBritishShare(
  * Authorities the model puts below a 50% White British share at `year`, read off
  * the decadal projection and with the plausibility guard applied.
  *
- * The guard is not optional here. Six London boroughs (Enfield, Barnet,
- * Haringey, Lambeth, Islington and Hackney) have a 2051 projection that
- * plausibleThrough withholds, and their place pages do not show it. Counting
- * them anyway gives 92 where this site publishes 86, and would put a number on
- * the homepage that no place page will confirm.
+ * The guard is not optional here. Under model v8.1 four London boroughs (Barnet,
+ * Enfield, Hackney and Haringey) have a 2051 projection that plausibleThrough
+ * withholds, and their place pages do not show it. Counting them anyway gives 91
+ * where this site publishes 87, and would put a number on the homepage that no
+ * place page will confirm. (Under v8.0 it was six boroughs, 92 against 86.)
  *
  * Two things about `total` that a caller must not print without.
  *
  * It is a LOWER BOUND, not the model's answer. The guard withholds exactly the
  * fastest-diversifying areas, and every area it withholds is below 50%, so it can
- * only ever push the count down: 86 published against 92 the model produces at
- * 2051. That is the same bias this file refuses to accept in
+ * only ever push the count down: 87 published against 91 the model produces at
+ * 2051 under v8.1. That is the same bias this file refuses to accept in
  * nationalWhiteBritishShare, tolerated here for a different and narrower reason,
  * which is that a count names areas and no count should name an area whose place
  * page declines to show the projection behind it. `withheld` carries the size of
- * the gap so a page can say so rather than implying 86 is all the model found.
+ * the gap so a page can say so rather than implying the count is all the model found.
  *
- * And `areasScored` is not the same at every year. 49 authorities have no 2061
- * projection and they are not a random 49, so a 2061 count is taken over 269
- * authorities where 2051 is taken over 318. Printing the two side by side as a
- * series compares different denominators. The homepage trajectory already stops
- * at 2051 for exactly this reason while the key stats beneath it did not, which
- * is the failure this field exists to make visible.
+ * And `areasScored` need not be the same at every year. Under model v8.0, 49
+ * authorities had no 2061 projection and they were not a random 49, so a 2061
+ * count was taken over 269 authorities where 2051 was taken over 318, and printing
+ * the two side by side compared different denominators. Model v8.1 scores all 318
+ * at both years; a page compares `areasScored` before printing two years together,
+ * which is the failure this field exists to make visible.
  *
  * This also deliberately does not read `thresholds[]`. That array carries an
  * interpolated crossing year which can name a decade at which the decadal
- * projection is still above 50%: West Northamptonshire is listed as crossing in
- * 2051 and projected at 50.28% in 2051, and Bedford and Welwyn Hatfield do the
+ * projection is still above 50%: under v8.0 West Northamptonshire was listed as crossing in
+ * 2051 and projected at 50.28% in 2051, and Bedford and Welwyn Hatfield did the
  * same at 2041. Counting off the thresholds made the homepage say 60 where the
  * finding said 59, for one area that has not actually crossed.
  */
@@ -408,8 +423,8 @@ export function areasBelowFiftyBy(year: number): {
  * as a date rather than a projection.
  *
  * The band re-runs the same interpolation with the model's measured out-of-sample
- * error applied to the projected endpoint, widened by sqrt(decades) on the same
- * rule the Monte Carlo run uses. It is a sensitivity band and not a confidence
+ * error applied to the projected endpoint, widened by sqrt(decades), the rule the
+ * model v8.0 Monte Carlo run used (model v8.1 withdraws that run). It is a sensitivity band and not a confidence
  * interval: it propagates the one-decade error that was actually measured and
  * nothing else, so it understates the true uncertainty at long horizons rather
  * than bounding it. That is why a further-out crossing comes back wider, and why
@@ -572,11 +587,11 @@ export interface ShareRange {
  *
  * Same rule as `whiteBritishCrossingRange`, deliberately: one measured error, the
  * white_british mean absolute error from the out-of-sample test, widened by sqrt(decades)
- * on the same basis as the Monte Carlo run. It is a sensitivity band, not a confidence
+ * on the basis the model v8.0 Monte Carlo run used. It is a sensitivity band, not a confidence
  * interval. It propagates the one-decade error that was actually measured and nothing else,
  * so at a thirty-year horizon it understates the true uncertainty rather than bounding it.
  *
- * This is NOT for areas that already publish the stochastic 80% interval. Two intervals of
+ * This is NOT for areas that publish a stochastic 80% interval (none do under model v8.1). Two intervals of
  * different kinds on one figure is the "same unit, different meaning" trap this site has
  * been caught by before. Use `consistentBand` first and fall back to this only where it
  * withholds, so every area carries exactly one and no area carries two.

@@ -214,9 +214,14 @@ describe("the published counts reproduce from the projection file", () => {
     }
   });
 
-  it("reports a 2061 figure on a smaller area set, so never alongside the others", () => {
-    expect(nationalWhiteBritishShare(2061)!.areas).toBeLessThan(
+  it("never scores 2061 over more areas than 2051, and says how many it scored", () => {
+    // Under model v8.0, 2061 covered 269 areas against 318 at 2051; model v8.1
+    // covers 318 at both. Either way the helper reports its own denominator.
+    expect(nationalWhiteBritishShare(2061)!.areas).toBeLessThanOrEqual(
       nationalWhiteBritishShare(2051)!.areas
+    );
+    expect(nationalWhiteBritishShare(2061)!.areas).toBe(
+      distinctAreaCodes().filter((c) => wb(c, 2061) != null).length
     );
   });
 });
@@ -234,10 +239,10 @@ describe("the same metric reads the same on every page that prints it", () => {
     const [stat] = grab(front, /stat_value: "(\d+)"/, "stat_value");
     const [headline] = grab(front, /headline: "(\d+) local authorities projected minority White British by 2051"/, "headline");
     const [summary, split] = grab(
-      front, /summary: "(\d+) English local authorities[^"]*?(\d+) of those have a White British majority today/, "summary");
+      front, /summary: "(\d+) (?:English local authorities|local authorities in England and Wales)[^"]*?(\d+) of those have a White British majority today/, "summary");
     const [seoTitle] = grab(front, /seo_title: "(\d+) councils projected minority/, "seo_title");
     const [seoDesc, seoSplit] = grab(
-      front, /seo_description: "(\d+) English local authorities[^"]*?(\d+) of them have a White British majority today/, "seo_description");
+      front, /seo_description: "(\d+) (?:English local authorities|local authorities in England and Wales)[^"]*?(\d+) of them have a White British majority today/, "seo_description");
     for (const [label, n] of [["stat_value", stat], ["headline", headline], ["summary", summary], ["seo_title", seoTitle], ["seo_description", seoDesc]]) {
       expect(Number(n), label).toBe(total);
     }
@@ -375,14 +380,14 @@ describe("the same metric reads the same on every page that prints it", () => {
     for (const [name, page] of [["teaser", teaser], ["methodology", methodology], ["index", index], ["finding", finding]] as const) {
       expect(page, name).toContain(mae);
     }
-    const [fMae, fBias, fAreas] = grab(finding, /\(MAE (\d\.\d\d)pp, bias ([+-]\d\.\d\d)pp across (\d+) areas\)/, "finding source line");
+    const [fMae, fBias, fAreas] = grab(finding, /\(MAE (\d\.\d\d)pp, bias ([+-]\d\.\d\d)pp across (\d+) (?:English )?areas\)/, "finding source line");
     expect(`${fMae}pp`).toBe(mae);
     expect(fBias).toBe(bias);
     expect(Number(fAreas)).toBe(validation.areasScored);
     const [fMean] = grab(finding, /mean error of ([+-]\d\.\d\d) percentage points/, "finding mean error");
     expect(fMean).toBe(bias);
     const [mMae, mBias, mAreas] = grab(
-      methodology, /forecasting 2021: MAE (\d\.\d\d)pp on the White British share, bias ([+-]\d\.\d\d)pp, across (\d+) areas/,
+      methodology, /forecasting 2021: MAE (\d\.\d\d)pp on the White British share, bias ([+-]\d\.\d\d)pp, across (\d+) (?:English )?areas/,
       "methodology model summary");
     expect(`${mMae}pp`).toBe(mae);
     expect(mBias).toBe(bias);
@@ -698,17 +703,21 @@ describe("a national aggregate is derived once, not per page", () => {
  * below 50%. Both facts are now published rather than only the flattering one.
  */
 describe("a count carries the denominator it was taken over", () => {
-  it("scores 2061 over fewer authorities than 2051", () => {
+  it("scores each year over the authorities that have a projection for it", () => {
     const scored = (year: number) => distinctAreaCodes().filter((c) => wb(c, year) != null).length;
     expect(areasBelowFiftyBy(2051).areasScored).toBe(scored(2051));
     expect(areasBelowFiftyBy(2061).areasScored).toBe(scored(2061));
-    expect(areasBelowFiftyBy(2061).areasScored).toBeLessThan(areasBelowFiftyBy(2051).areasScored);
+    expect(areasBelowFiftyBy(2061).areasScored).toBeLessThanOrEqual(areasBelowFiftyBy(2051).areasScored);
   });
 
   it("says so wherever both years are printed together", () => {
+    // The homepage compares the two denominators and prints "Not comparable" when
+    // they differ (model v8.0); with one denominator (model v8.1) it gives the
+    // 2061 guard gap the same way it gives the 2051 one.
     const page = read("src/pages/index.astro");
-    expect(page).toContain("areasScored");
+    expect(page).toContain("below50at2061.areasScored === below50at2051.areasScored");
     expect(page).toMatch(/Not comparable/i);
+    expect(page).toContain("below50at2061.withheld");
   });
 
   it("publishes the guard gap, because the guard only removes areas below 50%", () => {

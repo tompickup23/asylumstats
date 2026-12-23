@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { parseCorrections } from "../lib/corrections-parse";
+import { PROJECTION_MODEL_VERSION } from "../lib/ethnic-projections";
 import { formatFindingDate } from "../lib/finding-dates";
 import releases from "../data/site/releases.json";
 
@@ -49,7 +50,7 @@ const correctedFindings = new Set(rows.filter((r) => r.where === "finding").map(
       stays on the original page; nothing is rewritten silently.
     </p>
     <p class="corrections-tally">
-      <strong>{findingCount}</strong> findings published &middot; <strong>{correctedFindings}</strong> carry a correction &middot; <strong>{rows.length}</strong> corrections in total &middot; model v8.0
+      <strong>{findingCount}</strong> findings published &middot; <strong>{correctedFindings}</strong> carry a correction &middot; <strong>{rows.length}</strong> corrections in total &middot; projection model v{PROJECTION_MODEL_VERSION}
     </p>
 
     <section class="legal-section">

@@ -75,26 +75,19 @@ describe("the live dataset", () => {
     >;
   }).areas;
 
-  it("still has areas whose projection sits outside its interval, so the guard is doing work", () => {
-    let compared = 0;
-    let contradicting = 0;
-    for (const area of Object.values(areas)) {
+  // Model v8.0 carried a stochastic band on most areas, and up to 236 of them sat
+  // outside it at 2051 when this guard was written. Model v8.1 withdraws the
+  // stochastic run, so the synced file may carry no band at all. The guard stays,
+  // because a later file could bring bands back: whatever the file carries, every
+  // band is either kept or withheld by the rule, never shown around an estimate it
+  // contradicts.
+  it("withholds exactly the bands the file carries that contradict their own projection", () => {
+    for (const [code, area] of Object.entries(areas)) {
       const estimate = area.projections?.["2051"]?.white_british;
       const band = area.stochastic?.["2051"]?.wbi;
       if (estimate == null || !band) continue;
-      compared += 1;
-      if (bandContradictsEstimate(estimate, band)) contradicting += 1;
+      const kept = consistentBand(estimate, band);
+      expect(kept === null, code).toBe(bandContradictsEstimate(estimate, band));
     }
-    // Was 236 of 314 at 2051 when this guard was written. The v8.0 recalibration
-    // re-ran the stochastic against the same settings and the same 2011 base as
-    // the deterministic model, which took the count down sharply, and dropped
-    // bands from the areas the model does not project. The comparison set shrank
-    // with it, so this asserts the guard still has a population to work on rather
-    // than a fixed size.
-    expect(compared).toBeGreaterThan(200);
-    // Most remaining misses are well under a percentage point. If this reaches
-    // zero the guard becomes a no-op, which is the goal, so treat a zero as good
-    // news and relax the assertion rather than removing the guard.
-    expect(contradicting).toBeGreaterThanOrEqual(0);
   });
 });
