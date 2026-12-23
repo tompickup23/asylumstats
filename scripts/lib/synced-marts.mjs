@@ -29,5 +29,7 @@ export const SYNCED = {
   // transform-routes empties data/marts/uk_routes/ on every run.
   "area_comparisons/area-comparisons.json": "area-comparisons.json",
   "home_office_rio/rio-employment.json": "rio-employment.json",
-  "home_office_enforcement/illegal-working-enforcement.json": "illegal-working-enforcement.json"
+  "home_office_enforcement/illegal-working-enforcement.json": "illegal-working-enforcement.json",
+  // Built by hand from the Cabinet Office grants registers (npm run ingest:grantsregister).
+  "grants_register/council-grants.json": "council-grants.json"
 };

@@ -315,6 +315,44 @@ in the full table only; any police computer violence figure after 2022, or total
 including it, outside the faults block. 20A.2 is always "above the age and sex benchmark on every basis
 tested for usual residents; not tested against people not usually resident", beside the break-even shares.
 
+## Grants register (added 23 Dec 2026)
+
+What central government awarded each council under asylum, refugee and Homes for Ukraine schemes,
+from the Cabinet Office "Government grants register" (one ODS a year on GOV.UK, sheet `#Awards`).
+Data only so far: no page reads it yet.
+
+- **Run by hand, once a year; not in `refresh-data.yml`.** `npm run ingest:grantsregister` =
+  `fetch:grantsregister` (attachment URL from the GOV.UK content API, magic-byte sniff, refuses a
+  non-ODS or bot check page, prints each sha256 against the hash checked on 23 Dec 2026) then
+  `transform:grantsregister` (streams `content.xml` through `scripts/lib/ods-stream.mjs`; the files
+  are too big to load whole). Raw ODS gitignored; `data/raw/grants_register/_manifest.json`,
+  `data/canonical/grants_register/` (in-scope awards and `SOURCE.md`) and
+  `data/marts/grants_register/council-grants.json` are committed. Loader `src/lib/council-grants.ts`
+  (`grantsForArea()` adds the county's rows to a district, labelled `viaCounty`; either Barnsley or
+  Sheffield code works).
+- **Scope is a hand list.** `data/manual/grant-schemes.csv` has one row per (edition, code, title),
+  in scope or out with a reason. A scheme not listed never reaches the mart, and the transform
+  refuses to write if an award's title, or its scheme's description, matches the keyword list and
+  is not listed: a renamed scheme stops the run until a person decides.
+- **Names.** `scripts/lib/council-names.mjs` (shared with the Home Office payment files): checked
+  alias rows in `data/manual/council-name-aliases.csv` first, then a plain normaliser. Councils
+  abolished with no single successor (Cumbria, Northamptonshire, the old North Yorkshire and Somerset
+  districts) and names that cannot be placed are listed as `unmatched` with a reason; charities,
+  health bodies, the International Organisation for Migration and partnership hosts are `nonCouncil`.
+  Strategic Migration Partnership grants are always `nonCouncil`, never added to the host council.
+- **Awarded, never paid or received.** The field note says value "as per the funding agreement" and
+  the Home Office calls its figures budgeted. Every figure carries `basis: "awarded"` and its
+  register, sheet and URL; never add one to a published transaction or a council return.
+- **To add an edition:** add it to `EDITIONS` in the fetch script, run the ingest, add the new
+  keyword-matched schemes the transform names to `grant-schemes.csv`, alias the unmatched names it
+  prints after checking each, then `npm test`.
+- **Known gaps.** The main unaccompanied children and leaving care schemes are in 2021-22 and
+  2022-23 only; 2023-24 and 2024-25 hold a Kent scheme alone. "Move On Grant Funding" (2024-25) is
+  one award with the International Organisation for Migration as recipient, though it was for named
+  councils. Homes for Ukraine has negative awards (24 in 2023-24, 38 in 2024-25), kept and counted
+  apart. The transform refuses unless council + unmatched + not a council equals each scheme's
+  file total to the penny.
+
 ## Cross-repo integration
 
 **Consumed by another repo (10 Aug 2026):**

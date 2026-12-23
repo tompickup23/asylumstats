@@ -205,5 +205,14 @@
     "publiclyIncluded": "yes",
     "use": "Conviction occasions recorded under a foreign nationality, as shares with ranges and against an age and sex benchmark on two population bases. Occasions, not people; the data hold no immigration status, so no count or ratio is tied to asylum seekers.",
     "sourceUrl": "https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025"
+  },
+  {
+    "name": "Government grants register (2021-22 to 2024-25)",
+    "type": "official local",
+    "coverage": "Council, financial year and scheme, for the Home Office asylum and refugee schemes and Homes for Ukraine",
+    "scope": "local_route_relevant",
+    "publiclyIncluded": "no",
+    "use": "Amounts awarded to each council under named asylum, refugee and Homes for Ukraine schemes, from the Cabinet Office register of government grants. Awarded as per the funding agreement, not amounts paid; a scheme is used only when it is named in the register and checked by hand.",
+    "sourceUrl": "https://www.gov.uk/government/statistics/government-grants-statistics-2024-to-2025"
   }
 ]
