@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T17:45:35.952Z",
+  "generated_at": "2026-12-24T18:20:00.206Z",
   "dataset_id": "hotel_entities",
   "source_files": [
     {
@@ -30,12 +30,12 @@
     {
       "name": "archiveLeads",
       "path": "data/raw/hotel_entities/archive-hotel-leads.json",
-      "sha256": "fe4d60136e8b2320c65efc930c9d046d9c31a25f26ac15a5b92d4bef13be21d0"
+      "sha256": "fef416d9ef2e16b7726d051b3d60c7d2d2ddff139e786400f084b44b68242828"
     },
     {
       "name": "asylumFinance",
       "path": "src/data/live/asylum-finance.json",
-      "sha256": "536bdc05decb68c9a607ca7a7bc4c38b631a42d79b6fedaa8724ae5e0d0911d3"
+      "sha256": "71685fd8c7af329535491c9d97adb56041e8a3865065cd7f9ceb0a6d8df0954e"
     }
   ],
   "counts": {
