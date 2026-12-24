@@ -426,6 +426,9 @@ describe("convictions rulings", () => {
     // The controls are selects fed by TABLE_ORDERS: no column header sort, no typed order of its own.
     expect(controls).toMatch(/TABLE_ORDERS\.map/);
     expect(table).not.toMatch(/aria-sort|<button/);
+    // One short line announces a change; the table itself is not a live region.
+    expect(controls.match(/aria-live=/g)).toHaveLength(1);
+    expect(controls).toMatch(/data-cv-results aria-live="polite"/);
   });
 
   it("keeps single codes (20A.2, 19C) out of the hub grid, and its rows match the analysis's matrix", () => {

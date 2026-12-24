@@ -31,12 +31,13 @@ const names = tableNationalities();
     </select>
   </label>
 </form>
+<p class="cv-results" data-cv-results aria-live="polite"></p>
 <p class="tiny cv-order-note" data-cv-order-note hidden>
   The range orders use the end of each range nearest 1, the most cautious reading of an above or below result. Results that are not
   distinguishable from the benchmark, or that depend on the population measure, are not ordered against each other and stay alphabetical.
   No order by conviction occasions is offered: it mostly tracks population size.
 </p>
-<section class="cv-one" data-cv-one hidden aria-live="polite">
+<section class="cv-one" data-cv-one hidden>
   <h2 data-cv-one-title></h2>
   <p class="tiny">
     Every offence with at least 50 conviction occasions under this recorded nationality, 2020 to 2025. Each ratio assumes the people
@@ -91,6 +92,21 @@ const names = tableNationalities();
       for (const r of rows) table.appendChild(r);
     };
 
+    const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+    /** What the choice shows, in one line: a count of results, any rows with no usable measure, and the order. */
+    const describe = (offence: string, nationality: string, order: string) => {
+      const table = nationality ? oneTable : drawers.find((d) => d.dataset.cvOffence === offence);
+      const rows = [...(table?.querySelectorAll<HTMLElement>("tbody[data-cv-row]") ?? [])];
+      const results = rows.filter((r) => near(r) !== null).length;
+      const none = rows.length - results;
+      const label = pick("order").selectedOptions[0].text;
+      const orderText = nationality && order === "name" ? "in offence order" : label.charAt(0).toLowerCase() + label.slice(1);
+      const extra = none ? `, ${none} with no usable population measure` : "";
+      if (nationality) return `${nationality}: ${results ? plural(results, "offence", "offences") : "no offence"} with a result${extra}, ${orderText}.`;
+      if (offence) return `${pick("offence").selectedOptions[0].text}: ${plural(results, "recorded nationality", "recorded nationalities")} with a result${extra}, ${orderText}.`;
+      return `All ${drawers.length} offences, each ${orderText}.`;
+    };
+
     const apply = () => {
       const nationality = pick("nationality").value;
       // One nationality is shown across every offence, so the offence choice is cleared while it is set.
@@ -127,6 +143,8 @@ const names = tableNationalities();
           d.open = offence ? d.dataset.cvOffence === offence : wasOpen.get(d)!;
         }
       }
+
+      document.querySelector("[data-cv-results]")!.textContent = describe(offence, nationality, order);
 
       const q = new URLSearchParams();
       if (nationality) q.set("nationality", nationality);

@@ -461,6 +461,13 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
 }
+.cv-results {
+  margin: 0.75rem 0 0.5rem;
+  font-weight: 600;
+}
+.cv-results:empty {
+  display: none;
+}
 .cv-order-note {
   margin: 0 0 1rem;
 }
