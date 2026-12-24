@@ -257,6 +257,16 @@
   font-size: 0.7rem;
   letter-spacing: 0.03em;
 }
+/* Each name and offence heading opens its view of the full table. */
+.cv-grid th a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.2em;
+}
+.cv-grid th a:hover {
+  text-decoration-color: currentColor;
+}
 .cv-grid thead th:first-child {
   left: 0;
   z-index: 3;

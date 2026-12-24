@@ -4,11 +4,12 @@
  * seven offence groups over the threshold, in alphabetical order, which is not a ranking. Each cell is
  * the public state and the range shown: the usable bases only, never an unusable passport basis. Single
  * codes (20A.2, 19C) are in the full table alone. The counts in the summary are computed here from the
- * mart, never typed.
+ * mart, never typed. Each nationality and each offence heading links to its view of the full table.
  */
 import "../../styles/convictions.css";
 import { BIRTH_MEASURE_NOTE, GRID_OFFENCES, RANGE_DESCRIPTION, VERDICT_LABEL, VERDICT_ORDER, excludedPairs, gridSummary, ratioRange } from "../../lib/convictions-figures";
 import { offenceShort } from "../../lib/convictions-data";
+import { nationalityView, offenceView } from "../../lib/convictions-section";
 
 const { rows, cells, total, byState, calculatedOnce } = gridSummary();
 /** A blank cell means fewer than 50 occasions only while no pair without a usable measure sits in a grid row. */
@@ -46,13 +47,13 @@ const cell = (name: string, k: string) => cells.find((n) => n.nationality === na
     <thead>
       <tr>
         <th scope="col">Recorded nationality</th>
-        {GRID_OFFENCES.map((k) => <th scope="col">{offenceShort(k)}</th>)}
+        {GRID_OFFENCES.map((k) => <th scope="col"><a href={offenceView(k)}>{offenceShort(k)}</a></th>)}
       </tr>
     </thead>
     <tbody>
       {rows.map((name) => (
         <tr>
-          <th scope="row">{name}</th>
+          <th scope="row"><a href={nationalityView(name)}>{name}</a></th>
           {GRID_OFFENCES.map((k) => {
             const n = cell(name, k);
             return n ? (

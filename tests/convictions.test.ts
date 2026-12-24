@@ -467,6 +467,21 @@ describe("convictions rulings", () => {
     expect(read(CARDS)).toMatch(/hollow/);
   });
 
+  it.skipIf(!existsSync(join(DIST, "convictions-by-nationality/index.html")))("links every grid row and offence heading to a view the full table's selects offer", () => {
+    const hub = readFileSync(join(DIST, "convictions-by-nationality/index.html"), "utf8");
+    const table = readFileSync(join(DIST, "tables/convictions-by-nationality/index.html"), "utf8");
+    const decode = (s: string) => s.replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, "&");
+    const options = (pick: string) =>
+      new Set([...(new RegExp(`<select[^>]*data-cv-pick="${pick}"[\\s\\S]*?</select>`).exec(table)?.[0] ?? "").matchAll(/<option value="([^"]*)"/g)].map((m) => decode(m[1])));
+    const grid = hub.slice(hub.indexOf("cv-grid\""));
+    const linked = (pick: string) =>
+      [...grid.matchAll(new RegExp(`<th scope="(?:row|col)"[^>]*><a href="([^"]*\\?${pick}=[^"]*)"[^>]*>`, "g"))].map((m) => new URL(decode(m[1]), "https://asylumstats.co.uk").searchParams.get(pick)!);
+    expect(linked("nationality")).toEqual(gridSummary().rows);
+    expect(linked("offence")).toEqual([...GRID_OFFENCES]);
+    for (const name of linked("nationality")) expect(options("nationality").has(name), name).toBe(true);
+    for (const key of linked("offence")) expect(options("offence").has(key), key).toBe(true);
+  });
+
   it("matches the grid caption's blank-cell sentence to the pairs with no usable measure", () => {
     const g = gridSummary();
     const inGrid = excludedPairs().filter((e) => g.rows.includes(e.nationality) && (GRID_OFFENCES as readonly string[]).includes(e.offenceKey));
