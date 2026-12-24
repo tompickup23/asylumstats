@@ -12,6 +12,7 @@ import { measureKitFigures } from "./kit-charts-measure";
  * measure ignores hidden drawings and pattern text and still fails a 3 px overflow.
  */
 const PAGES = [
+  "/routes/",
   "/illegal-working/",
   "/findings/illegal-working-penalties-2008-2026/",
   "/findings/illegal-working-penalties-issued-and-collected/",

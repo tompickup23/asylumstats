@@ -14,6 +14,8 @@ export const SYNCED = {
   // Renamed on the way through: the mart is national-route-dashboard, the site has
   // always imported it as route-dashboard.
   "uk_routes/national-route-dashboard.json": "route-dashboard.json",
+  // Small boat arrivals by recorded nationality and quarter (IER_D01), from the same transform.
+  "uk_routes/small-boat-nationalities.json": "small-boat-nationalities.json",
   "moj_tribunals/tribunal-appeals.json": "tribunal-appeals.json",
   "money_ledger/money-ledger.json": "money-ledger.json",
   "hotel_entities/hotel-entity-ledger.json": "hotel-entity-ledger.json",
@@ -32,6 +34,8 @@ export const SYNCED = {
   "area_comparisons/area-comparisons.json": "area-comparisons.json",
   "home_office_rio/rio-employment.json": "rio-employment.json",
   "home_office_enforcement/illegal-working-enforcement.json": "illegal-working-enforcement.json",
+  // Foreign national offenders living in the community (FNO_08a, FNO_08): one chart on /routes/.
+  "home_office_enforcement/fno-community.json": "fno-community.json",
   // Built by hand from the Cabinet Office grants registers (npm run ingest:grantsregister).
   "grants_register/council-grants.json": "council-grants.json",
   // Built by hand from MHCLG and Department for Education returns (npm run ingest:councilreturns).

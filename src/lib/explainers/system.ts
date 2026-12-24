@@ -404,7 +404,7 @@ function smallBoatCrossings(): Explainer {
       }
     ],
     relatedFindings: ["small-boats-arrivals", "returns-39k-vs-manifesto"],
-    relatedExplainers: ["how-many-asylum-seekers-are-waiting-for-a-decision", "uk-asylum-grant-rate"],
+    relatedExplainers: ["which-nationalities-cross-the-channel-in-small-boats", "how-many-asylum-seekers-are-waiting-for-a-decision", "uk-asylum-grant-rate"],
     relatedPages: [{ href: "/routes/", label: "Every route into the UK" }]
   };
 }

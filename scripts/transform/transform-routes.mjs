@@ -5,6 +5,7 @@ import xlsx from "../lib/xlsx.mjs";
 import { buildAppealsBlock, readTribunalAppeals } from "../lib/tribunal-appeals.mjs";
 import { readRoutesManifest, releasePageUrl, releaseSectionUrl, resolveSource } from "../lib/route-release.mjs";
 import { advanceHeldReleases, heldReleaseFromReg02 } from "../lib/held-releases.mjs";
+import { buildSmallBoatNationalities, stringifyNationalityMart } from "../lib/small-boat-nationalities.mjs";
 import { readRegCell, readRegNotes, regSymbols } from "../lib/reg-notes.mjs";
 
 const rawDir = path.resolve("data/raw/uk_routes");
@@ -988,6 +989,27 @@ function sumWindowByMethod(method) {
     0
   );
 }
+
+// Throws, before any mart is written, if the nationalities do not add up to the small boat
+// total above for every quarter.
+const smallBoatNationalities = buildSmallBoatNationalities({
+  rows: illegalEntryRows,
+  quarters: illegalEntryQuartersInOrder,
+  totalForQuarter: (quarter) => illegalEntryByQuarterMethod.get(`${quarter}|Small boat arrivals`) || 0,
+  source: {
+    publisher: "Home Office",
+    title: "Illegal entry routes to the UK detailed datasets",
+    table: "IER_D01",
+    sheet: "Data_IER_D01",
+    edition: sourceMeta.illegalEntry.period_label,
+    releaseDate: sourceMeta.illegalEntry.release_date,
+    sourceUrl: sourceMeta.illegalEntry.source_url,
+    attachmentUrl: sourceMeta.illegalEntry.attachment_url,
+    fileName: path.basename(sourceFiles.illegalEntry),
+    sha256: illegalEntryHash,
+    licence: "Crown copyright, Open Government Licence v3.0"
+  }
+});
 
 const illegalEntryWindowLabel = illegalEntryLatestWindow.length === 4
   ? `Year ending ${
@@ -2424,7 +2446,8 @@ const canonicalManifest = {
     "local_resettlement_observations.ndjson",
     "national-route-dashboard.json",
     "local-route-latest.json",
-    "area-route-summaries.json"
+    "area-route-summaries.json",
+    "small-boat-nationalities.json"
   ]
 };
 
@@ -2439,6 +2462,7 @@ writeJson(path.join(canonicalDir, "manifest.json"), canonicalManifest);
 writeJson(path.join(martsDir, "national-route-dashboard.json"), routeDashboard);
 writeJson(path.join(martsDir, "local-route-latest.json"), localRouteLatest);
 writeJson(path.join(martsDir, "area-route-summaries.json"), localAreaSummaries);
+writeFileSync(path.join(martsDir, "small-boat-nationalities.json"), stringifyNationalityMart(smallBoatNationalities));
 
 // The workbook's Notes sheet, word for word, with the file it came from. The numbers move
 // between editions, so pages never type one: src/lib/reg-notes.ts reads each cited note's
@@ -2482,6 +2506,7 @@ writeJson(
 
 copyFileSync(path.join(martsDir, "national-route-dashboard.json"), path.join(liveDir, "route-dashboard.json"));
 copyFileSync(path.join(martsDir, "local-route-latest.json"), path.join(liveDir, "local-route-latest.json"));
+copyFileSync(path.join(martsDir, "small-boat-nationalities.json"), path.join(liveDir, "small-boat-nationalities.json"));
 
 console.log(
   `Built uk_routes marts with ${observationRows.length} canonical observations across ${localAreaSummaries.length} areas.`

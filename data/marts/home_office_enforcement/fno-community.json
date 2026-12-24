@@ -1,0 +1,480 @@
+{
+  "dataset": "home_office_enforcement",
+  "title": "Foreign national offenders living in the community: two official series",
+  "publisher": "Home Office",
+  "retrieved": "2026-12-24",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "scope": "enforcement_context",
+  "scopeNote": "Published on /routes/ as one UK series (owner's decision, 24 December 2026). UK totals of people at each quarter end, not releases and not offences. The tables give no place, nationality or offence, and no asylum or immigration route, so no count is tied to asylum seekers.",
+  "seriesRule": "Two series with different definitions. They are never joined, drawn as one line, or subtracted from one another.",
+  "enforcementAction": {
+    "source": {
+      "publisher": "Home Office",
+      "title": "Immigration Enforcement data: July to September 2026",
+      "table": "FNO_08a",
+      "tableTitle": "FNOs subject to enforcement action living in the community: criteria and non-criteria",
+      "column": "Total",
+      "edition": "July to September 2026",
+      "published": "2026-11-26",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6b073454dd1c746a6c9dbf2f/immigration-enforcement-data-jul-to-sep-2026.ods",
+      "landing": "https://www.gov.uk/government/statistical-data-sets/migration-transparency-data",
+      "file": "immigration-enforcement-data-jul-to-sep-2026.ods",
+      "sha256": "f747aa20269708fb36b9ba4433de8acc55168f6e6d9469b21628d7c214f76fdd",
+      "basis": "published_statistic",
+      "notes": [
+        {
+          "number": 1,
+          "paragraphs": [
+            {
+              "text": "Criteria Case Definition:"
+            },
+            {
+              "text": "A case is a criteria case, if the enforcement action is being pursued under:",
+              "items": [
+                "the duty to deport (Section 32 of the UK Borders Act 2007)",
+                "Conducive to the public good (Section 3(5) of the Immigration Act 1971)",
+                "Regulation 27A of the EEA Regulations 2016"
+              ]
+            },
+            {
+              "text": "Non-criteria case Definition:"
+            },
+            {
+              "text": "A non-criteria case is where deportation cannot be pursued, and so enforcement action is being pursued under Section 10 of the Immigration and Asylum Act 1999."
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "paragraphs": [
+            {
+              "text": "Foreign national offenders released into the community after being detained under immigration powers (in prison or immigration detention), while subject to enforcement action."
+            }
+          ]
+        },
+        {
+          "number": 12,
+          "paragraphs": [
+            {
+              "text": "The Sentencing Act 2026 expanded the use of suspended sentences as an alternative to custody, and broadened the duty to deport to include people given suspended sentences of 12 months or more. This contributed to an increase in foreign national offenders subject to enforcement action living the community from Q1 2026."
+            }
+          ]
+        },
+        {
+          "number": 13,
+          "paragraphs": [
+            {
+              "text": "The calculation changed in Q1 2026 and reflects developments in the availability of data on FNOs for statistical purposes. This calculation was applied to the whole table."
+            }
+          ]
+        }
+      ]
+    },
+    "quarters": [
+      {
+        "quarter": "2022 Q4",
+        "periodEnd": "2022-12-31",
+        "people": 14725,
+        "cell": "FNO_08a!C6"
+      },
+      {
+        "quarter": "2023 Q1",
+        "periodEnd": "2023-03-31",
+        "people": 15104,
+        "cell": "FNO_08a!C7"
+      },
+      {
+        "quarter": "2023 Q2",
+        "periodEnd": "2023-06-30",
+        "people": 15526,
+        "cell": "FNO_08a!C8"
+      },
+      {
+        "quarter": "2023 Q3",
+        "periodEnd": "2023-09-30",
+        "people": 15900,
+        "cell": "FNO_08a!C9"
+      },
+      {
+        "quarter": "2023 Q4",
+        "periodEnd": "2023-12-31",
+        "people": 16535,
+        "cell": "FNO_08a!C10"
+      },
+      {
+        "quarter": "2024 Q1",
+        "periodEnd": "2024-03-31",
+        "people": 17054,
+        "cell": "FNO_08a!C11"
+      },
+      {
+        "quarter": "2024 Q2",
+        "periodEnd": "2024-06-30",
+        "people": 17799,
+        "cell": "FNO_08a!C12"
+      },
+      {
+        "quarter": "2024 Q3",
+        "periodEnd": "2024-09-30",
+        "people": 18290,
+        "cell": "FNO_08a!C13"
+      },
+      {
+        "quarter": "2024 Q4",
+        "periodEnd": "2024-12-31",
+        "people": 18802,
+        "cell": "FNO_08a!C14"
+      },
+      {
+        "quarter": "2025 Q1",
+        "periodEnd": "2025-03-31",
+        "people": 18836,
+        "cell": "FNO_08a!C15"
+      },
+      {
+        "quarter": "2025 Q2",
+        "periodEnd": "2025-06-30",
+        "people": 19158,
+        "cell": "FNO_08a!C16"
+      },
+      {
+        "quarter": "2025 Q3",
+        "periodEnd": "2025-09-30",
+        "people": 19322,
+        "cell": "FNO_08a!C17"
+      },
+      {
+        "quarter": "2025 Q4",
+        "periodEnd": "2025-12-31",
+        "people": 19599,
+        "cell": "FNO_08a!C18"
+      },
+      {
+        "quarter": "2026 Q1",
+        "periodEnd": "2026-03-31",
+        "people": 20224,
+        "cell": "FNO_08a!C19"
+      },
+      {
+        "quarter": "2026 Q2",
+        "periodEnd": "2026-06-30",
+        "people": 21629,
+        "cell": "FNO_08a!C20"
+      },
+      {
+        "quarter": "2026 Q3",
+        "periodEnd": "2026-09-30",
+        "people": 22571,
+        "cell": "FNO_08a!C21"
+      }
+    ]
+  },
+  "deportationAction": {
+    "source": {
+      "publisher": "Home Office",
+      "title": "Immigration Enforcement data: July to September 2026",
+      "table": "FNO_08",
+      "tableTitle": "FNOs subject to deportation action living in the community and the length of time since the end of their custodial sentence",
+      "column": "Criteria only",
+      "edition": "July to September 2026",
+      "published": "2026-11-26",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6b073454dd1c746a6c9dbf2f/immigration-enforcement-data-jul-to-sep-2026.ods",
+      "landing": "https://www.gov.uk/government/statistical-data-sets/migration-transparency-data",
+      "file": "immigration-enforcement-data-jul-to-sep-2026.ods",
+      "sha256": "f747aa20269708fb36b9ba4433de8acc55168f6e6d9469b21628d7c214f76fdd",
+      "basis": "published_statistic",
+      "notes": [
+        {
+          "number": 1,
+          "paragraphs": [
+            {
+              "text": "Criteria Case Definition:"
+            },
+            {
+              "text": "A case is a criteria case, if the enforcement action is being pursued under:",
+              "items": [
+                "the duty to deport (Section 32 of the UK Borders Act 2007)",
+                "Conducive to the public good (Section 3(5) of the Immigration Act 1971)",
+                "Regulation 27A of the EEA Regulations 2016"
+              ]
+            },
+            {
+              "text": "Non-criteria case Definition:"
+            },
+            {
+              "text": "A non-criteria case is where deportation cannot be pursued, and so enforcement action is being pursued under Section 10 of the Immigration and Asylum Act 1999."
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "paragraphs": [
+            {
+              "text": "The time-boundings (0-6 months, 6-12 months etc.) relate to the time since the individuals custodial sentence. There are instances where an individual has entered a period of IS Detention immediately following their custodial sentence and then subsequently been released in to the community."
+            }
+          ]
+        }
+      ]
+    },
+    "quarters": [
+      {
+        "quarter": "2012 Q1",
+        "periodEnd": "2012-03-31",
+        "people": 3943,
+        "cell": "FNO_08!B5"
+      },
+      {
+        "quarter": "2012 Q2",
+        "periodEnd": "2012-06-30",
+        "people": 3954,
+        "cell": "FNO_08!B6"
+      },
+      {
+        "quarter": "2012 Q3",
+        "periodEnd": "2012-09-30",
+        "people": 3980,
+        "cell": "FNO_08!B7"
+      },
+      {
+        "quarter": "2012 Q4",
+        "periodEnd": "2012-12-31",
+        "people": 4102,
+        "cell": "FNO_08!B8"
+      },
+      {
+        "quarter": "2013 Q1",
+        "periodEnd": "2013-03-31",
+        "people": 4002,
+        "cell": "FNO_08!B9"
+      },
+      {
+        "quarter": "2013 Q2",
+        "periodEnd": "2013-06-30",
+        "people": 4066,
+        "cell": "FNO_08!B10"
+      },
+      {
+        "quarter": "2013 Q3",
+        "periodEnd": "2013-09-30",
+        "people": 4169,
+        "cell": "FNO_08!B11"
+      },
+      {
+        "quarter": "2013 Q4",
+        "periodEnd": "2013-12-31",
+        "people": 4153,
+        "cell": "FNO_08!B12"
+      },
+      {
+        "quarter": "2014 Q1",
+        "periodEnd": "2014-03-31",
+        "people": 4247,
+        "cell": "FNO_08!B13"
+      },
+      {
+        "quarter": "2014 Q2",
+        "periodEnd": "2014-06-30",
+        "people": 4428,
+        "cell": "FNO_08!B14"
+      },
+      {
+        "quarter": "2014 Q3",
+        "periodEnd": "2014-09-30",
+        "people": 4702,
+        "cell": "FNO_08!B15"
+      },
+      {
+        "quarter": "2014 Q4",
+        "periodEnd": "2014-12-31",
+        "people": 4903,
+        "cell": "FNO_08!B16"
+      },
+      {
+        "quarter": "2015 Q1",
+        "periodEnd": "2015-03-31",
+        "people": 5053,
+        "cell": "FNO_08!B17"
+      },
+      {
+        "quarter": "2015 Q2",
+        "periodEnd": "2015-06-30",
+        "people": 5021,
+        "cell": "FNO_08!B18"
+      },
+      {
+        "quarter": "2015 Q3",
+        "periodEnd": "2015-09-30",
+        "people": 5267,
+        "cell": "FNO_08!B19"
+      },
+      {
+        "quarter": "2015 Q4",
+        "periodEnd": "2015-12-31",
+        "people": 5789,
+        "cell": "FNO_08!B20"
+      },
+      {
+        "quarter": "2016 Q1",
+        "periodEnd": "2016-03-31",
+        "people": 5895,
+        "cell": "FNO_08!B21"
+      },
+      {
+        "quarter": "2016 Q2",
+        "periodEnd": "2016-06-30",
+        "people": 5928,
+        "cell": "FNO_08!B22"
+      },
+      {
+        "quarter": "2016 Q3",
+        "periodEnd": "2016-09-30",
+        "people": 5884,
+        "cell": "FNO_08!B23"
+      },
+      {
+        "quarter": "2016 Q4",
+        "periodEnd": "2016-12-31",
+        "people": 5705,
+        "cell": "FNO_08!B24"
+      },
+      {
+        "quarter": "2017 Q1",
+        "periodEnd": "2017-03-31",
+        "people": 5547,
+        "cell": "FNO_08!B25"
+      },
+      {
+        "quarter": "2017 Q2",
+        "periodEnd": "2017-06-30",
+        "people": 5728,
+        "cell": "FNO_08!B26"
+      },
+      {
+        "quarter": "2017 Q3",
+        "periodEnd": "2017-09-30",
+        "people": 5933,
+        "cell": "FNO_08!B27"
+      },
+      {
+        "quarter": "2017 Q4",
+        "periodEnd": "2017-12-31",
+        "people": 6231,
+        "cell": "FNO_08!B28"
+      },
+      {
+        "quarter": "2018 Q1",
+        "periodEnd": "2018-03-31",
+        "people": 6249,
+        "cell": "FNO_08!B29"
+      },
+      {
+        "quarter": "2018 Q2",
+        "periodEnd": "2018-06-30",
+        "people": 6533,
+        "cell": "FNO_08!B30"
+      },
+      {
+        "quarter": "2018 Q3",
+        "periodEnd": "2018-09-30",
+        "people": 6762,
+        "cell": "FNO_08!B31"
+      },
+      {
+        "quarter": "2018 Q4",
+        "periodEnd": "2018-12-31",
+        "people": 6948,
+        "cell": "FNO_08!B32"
+      },
+      {
+        "quarter": "2019 Q1",
+        "periodEnd": "2019-03-31",
+        "people": 7015,
+        "cell": "FNO_08!B33"
+      },
+      {
+        "quarter": "2019 Q2",
+        "periodEnd": "2019-06-30",
+        "people": 7341,
+        "cell": "FNO_08!B34"
+      },
+      {
+        "quarter": "2019 Q3",
+        "periodEnd": "2019-09-30",
+        "people": 7483,
+        "cell": "FNO_08!B35"
+      },
+      {
+        "quarter": "2019 Q4",
+        "periodEnd": "2019-12-31",
+        "people": 7869,
+        "cell": "FNO_08!B36"
+      },
+      {
+        "quarter": "2020 Q1",
+        "periodEnd": "2020-03-31",
+        "people": 8497,
+        "cell": "FNO_08!B37"
+      },
+      {
+        "quarter": "2020 Q2",
+        "periodEnd": "2020-06-30",
+        "people": 9413,
+        "cell": "FNO_08!B38"
+      },
+      {
+        "quarter": "2020 Q3",
+        "periodEnd": "2020-09-30",
+        "people": 9987,
+        "cell": "FNO_08!B39"
+      },
+      {
+        "quarter": "2020 Q4",
+        "periodEnd": "2020-12-31",
+        "people": 10373,
+        "cell": "FNO_08!B40"
+      },
+      {
+        "quarter": "2021 Q1",
+        "periodEnd": "2021-03-31",
+        "people": 10714,
+        "cell": "FNO_08!B41"
+      },
+      {
+        "quarter": "2021 Q2",
+        "periodEnd": "2021-06-30",
+        "people": 10882,
+        "cell": "FNO_08!B42"
+      },
+      {
+        "quarter": "2021 Q3",
+        "periodEnd": "2021-09-30",
+        "people": 10929,
+        "cell": "FNO_08!B43"
+      },
+      {
+        "quarter": "2021 Q4",
+        "periodEnd": "2021-12-31",
+        "people": 11236,
+        "cell": "FNO_08!B44"
+      },
+      {
+        "quarter": "2022 Q1",
+        "periodEnd": "2022-03-31",
+        "people": 11358,
+        "cell": "FNO_08!B45"
+      },
+      {
+        "quarter": "2022 Q2",
+        "periodEnd": "2022-06-30",
+        "people": 11561,
+        "cell": "FNO_08!B46"
+      },
+      {
+        "quarter": "2022 Q3",
+        "periodEnd": "2022-09-30",
+        "people": 11769,
+        "cell": "FNO_08!B47"
+      }
+    ]
+  }
+}

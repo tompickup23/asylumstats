@@ -1,0 +1,111 @@
+---
+/**
+ * Small boat arrivals by recorded nationality, on /routes/: an Estate Kit Line over complete
+ * calendar years, RankedBars for the latest four quarters, and the years as a table. Every
+ * word with a figure in it is computed in src/lib/small-boat-nationalities.ts.
+ */
+import "../../styles/boat-nationalities.css";
+import DataDrawer from "../DataDrawer.astro";
+import Line from "../../vendor/estate-kit/src/components/Line.astro";
+import RankedBars from "../../vendor/estate-kit/src/components/RankedBars.astro";
+import { fmtInt, formatLongDate } from "../../lib/headline-figures";
+import {
+  barKeys,
+  boatNationalityFigures,
+  boatNationalitySummary,
+  boatNationalityTable,
+  leaderRunsText,
+  leaderSentence,
+  lineKeys,
+  loadBoatNationalities,
+  partYearLabel
+} from "../../lib/small-boat-nationalities";
+
+const { source } = loadBoatNationalities();
+const s = boatNationalitySummary();
+const set = boatNationalityFigures();
+const table = boatNationalityTable(s);
+const span = `${s.completeYears[0].year} to ${s.completeYears.at(-1)!.year}`;
+const edition = `${source.edition.replace(/^Year/, "year")}, published ${formatLongDate(source.releaseDate)}`;
+---
+
+<section class="section section-anchor bn-kit" id="small-boat-nationalities">
+  <div class="section-head">
+    <div>
+      <h2>{leaderSentence(s)}</h2>
+      <p class="lede">
+        People detected arriving in small boats, by the nationality recorded. The largest was {leaderRunsText(s)}. These are
+        arrivals: not asylum claims, not grants, and not people still in the UK.
+      </p>
+    </div>
+  </div>
+  <div class="bn-panels">
+    <div class="panel panel-pad" data-fact>
+      <Line
+        set={set}
+        series={lineKeys(s)}
+        title={`Small boat arrivals detected, by recorded nationality, ${span}`}
+        site="asylumstats"
+        titlePlacement="html"
+        sourcePlacement="html"
+        id="boat-nationality-years"
+      />
+      <p class="bn-note">
+        {s.linesCut
+          ? `More nationalities have been the largest in a complete year than one chart can draw, so it shows the ${s.lines.length} of them with the most arrivals over all complete years.`
+          : "One line for each nationality that was the largest in at least one complete year."}
+        {s.partYear && ` ${s.partYear.year} is left off because it is not finished: this edition covers ${partYearLabel(s.partYear)}.`}
+      </p>
+    </div>
+    <div class="panel panel-pad" data-fact>
+      <RankedBars
+        set={set}
+        rows={barKeys(s).map((figure) => ({ figure }))}
+        title={`Small boat arrivals detected, by recorded nationality, ${s.window.label}`}
+        classLabel="Recorded nationalities"
+        basis="people detected arriving in small boats"
+        density="compact"
+        site="asylumstats"
+        titlePlacement="html"
+        sourcePlacement="html"
+        id="boat-nationality-latest"
+      />
+      <p class="bn-note">
+        The bars add up to {fmtInt(s.window.total)} people. "All other nationalities" includes {fmtInt(s.window.withoutCountry)} recorded
+        without a country, {fmtInt(s.window.notRecorded)} of them "Not currently recorded".
+      </p>
+    </div>
+  </div>
+</section>
+
+<DataDrawer
+  id="small-boat-nationalities-table"
+  label="Table"
+  title="Small boat arrivals by recorded nationality, year by year"
+  summary="The nationalities named in the two charts, every other nationality together, and the total."
+  open={false}
+>
+  <div class="bn-kit">
+    <p class="bn-note" id="bn-table-note">
+      People detected arriving in small boats, by recorded nationality and calendar year.
+      {s.partYear && ` ${partYearLabel(s.partYear)} is part of a year and cannot be compared with a whole one.`}
+    </p>
+    <div class="bn-table" tabindex="0" role="region" aria-label="Small boat arrivals by recorded nationality and year">
+      <table aria-label="Small boat arrivals by recorded nationality and year" aria-describedby="bn-table-note">
+        <thead>
+          <tr><th scope="col">Recorded nationality</th>{table.columns.map((column) => <th scope="col">{column}</th>)}</tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row) => (
+            <tr><th scope="row">{row.name}</th>{row.values.map((value) => <td>{fmtInt(value)}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="bn-note">
+      Source: <a href={source.sourceUrl} target="_blank" rel="noopener">{source.publisher}, {source.title}, table {source.table}, {edition}</a>.
+      Nationalities are named as the Home Office names them. The daily small boats count elsewhere on this site is a separate Home
+      Office publication, and its totals for a year can differ slightly.
+    </p>
+  </div>
+</DataDrawer>

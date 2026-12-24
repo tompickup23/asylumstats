@@ -13,6 +13,12 @@
  *          half-year from 2019, by region and sector for the latest half-year, and by region
  *          and sector for each calendar year in the December notes.
  *
+ * A second mart, fno-community.json, is written from two more tables of the same workbook as
+ * CP_02: FNO_08a (foreign national offenders subject to enforcement action living in the
+ * community, from 2022 Q4) and FNO_08 (the older series on deportation action, criteria cases
+ * only, 2012 Q1 to 2022 Q3). The definitions differ, so they are held as two series and never
+ * joined. Context only: no page reads it.
+ *
  * Nothing is estimated or filled in. "<5" in a note is held as null with the cell listed
  * under `suppressed`; a blank cell (a sector not used in that year) is held as null with no
  * flag. Every table is checked as it is read: headers, row labels, and that regions add to
@@ -36,6 +42,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const RAW_DIR = resolve(ROOT, "data/raw/home_office_enforcement");
 const MANIFEST = resolve(ROOT, "data/raw/manifests/home_office_enforcement.json");
 const MART = resolve(ROOT, "data/marts/home_office_enforcement/illegal-working-enforcement.json");
+const FNO_MART = resolve(ROOT, "data/marts/home_office_enforcement/fno-community.json");
 const manifest = JSON.parse(readFileSync(MANIFEST, "utf8"));
 const BASIS = "published_statistic";
 
@@ -154,6 +161,98 @@ function readCp02() {
       sha256: entry.sha256,
       basis: BASIS,
       notes: notesFor(book, "CP_02-03").filter((note) => citedNotes.has(note.number))
+    },
+    quarters
+  };
+}
+
+// ---------------------------------------------------------------------------------------
+// Foreign national offenders living in the community (context only)
+// ---------------------------------------------------------------------------------------
+
+/**
+ * The notes a table's title cites, word for word, each with the unnumbered paragraphs printed
+ * under it. A bulleted paragraph keeps its bullets as `items`, so no bullet mark is stored.
+ */
+function citedNotes(book, heading, numbers) {
+  const rows = XLSX.utils.sheet_to_json(book.Sheets.Notes, { header: 1, raw: true, defval: null });
+  const start = rows.findIndex((row) => norm(row?.[1]).startsWith(heading));
+  if (start < 0) throw new Error(`Notes sheet has no heading starting "${heading}"`);
+  const notes = [];
+  for (const row of rows.slice(start + 1)) {
+    const text = norm(row?.[1]);
+    if (!text) break;
+    if (typeof row[0] === "number") notes.push({ number: row[0], paragraphs: [] });
+    if (!notes.length) throw new Error(`Notes under "${heading}" do not start with a number`);
+    const [lead, ...items] = String(row[1]).split(/\n\s*- /).map(norm);
+    notes.at(-1).paragraphs.push(items.length ? { text: lead, items } : { text: lead });
+  }
+  return numbers.map((number) => {
+    const note = notes.find((candidate) => candidate.number === number);
+    if (!note) throw new Error(`Notes under "${heading}" have no note ${number}`);
+    return note;
+  });
+}
+
+const FNO_TABLES = {
+  FNO_08: {
+    title: "FNOs subject to deportation action living in the community and the length of time since the end of their custodial sentence",
+    header: ["Quarter", "Criteria only", "Criteria and Non-Criteria"],
+    first: "2012 Q1",
+    last: "2022 Q3"
+  },
+  FNO_08a: {
+    title: "FNOs subject to enforcement action living in the community: criteria and non-criteria",
+    header: ["Quarter", "Total"],
+    first: "2022 Q4",
+    last: null
+  }
+};
+
+function readFnoCommunity(table) {
+  const spec = FNO_TABLES[table];
+  const { entry, bytes } = banked("enforcement");
+  const { book, rows } = sheetRows(bytes, table);
+  // The title ends with the numbers of the notes that apply to it.
+  const heading = norm(rows[0]?.[0]).match(/^(\w+): (.*?)\s*(\d+(?:, ?\d+)*)$/);
+  if (!heading || heading[1] !== table || heading[2] !== spec.title) throw new Error(`${table} title is "${norm(rows[0]?.[0])}"`);
+  const headerRow = rows.findIndex((row) => (row ?? []).some((cell) => norm(cell) === "Quarter"));
+  if (headerRow < 0) throw new Error(`${table} has no Quarter header`);
+  const at = rows[headerRow].findIndex((cell) => norm(cell) === "Quarter");
+  spec.header.forEach((text, i) => {
+    if (norm(rows[headerRow][at + i]) !== text) throw new Error(`${table} column ${i + 1} is "${norm(rows[headerRow][at + i])}", expected "${text}"`);
+  });
+  const column = XLSX.utils.encode_col(at + 1);
+  const quarters = [];
+  for (let r = headerRow + 1; r < rows.length; r += 1) {
+    const row = rows[r];
+    if (!row || !norm(row[at])) continue;
+    const people = row[at + 1];
+    if (!Number.isInteger(people)) throw new Error(`${table} row ${r + 1}: ${JSON.stringify(row)}`);
+    // FNO_08 has an empty column for criteria and non-criteria cases together. A figure there
+    // would be a third definition: stop and read the workbook.
+    if (table === "FNO_08" && row[at + 2] !== null) throw new Error(`FNO_08 row ${r + 1}: "Criteria and Non-Criteria" is no longer empty`);
+    const { quarter, periodEnd } = quarterParts(row[at]);
+    quarters.push({ quarter, periodEnd, people, cell: `${table}!${column}${r + 1}` });
+  }
+  if (quarters[0]?.quarter !== spec.first) throw new Error(`${table} starts at ${quarters[0]?.quarter}, expected ${spec.first}`);
+  if (spec.last && quarters.at(-1).quarter !== spec.last) throw new Error(`${table} ends at ${quarters.at(-1).quarter}, expected ${spec.last}`);
+  assertContiguous(quarters, table);
+  return {
+    source: {
+      publisher: "Home Office",
+      title: entry.title,
+      table,
+      tableTitle: spec.title,
+      column: spec.header[1],
+      edition: editionOf(entry.title),
+      published: entry.published,
+      sourceUrl: entry.sourceUrl,
+      landing: entry.landing,
+      file: entry.file,
+      sha256: entry.sha256,
+      basis: BASIS,
+      notes: citedNotes(book, "FNO_01-11", heading[3].split(",").map(Number))
     },
     quarters
   };
@@ -605,4 +704,31 @@ const last = cp02.quarters.at(-1);
 console.log(
   `Wrote ${MART.replace(`${ROOT}/`, "")}: CP_02 ${cp02.quarters.length} quarters to ${last.quarter}, SC_01 ${sc01.quarters.length} quarters, ` +
     `${activity.halfYears.length} half-years, ${regionYears.years.length} calendar years by region and sector, ${disagreements.length} published disagreements.`
+);
+
+// Written last, so a change to these two tables cannot hold back the illegal working mart above.
+const fnoMart = {
+  dataset: "home_office_enforcement",
+  title: "Foreign national offenders living in the community: two official series",
+  publisher: "Home Office",
+  retrieved: manifest.retrieved,
+  licence: manifest.licence,
+  scope: "enforcement_context",
+  scopeNote:
+    "Published on /routes/ as one UK series (owner's decision, 24 December 2026). UK totals of people at each quarter end, not releases and not offences. The tables give no place, nationality or offence, and no asylum or immigration route, so no count is tied to asylum seekers.",
+  seriesRule:
+    "Two series with different definitions. They are never joined, drawn as one line, or subtracted from one another.",
+  enforcementAction: readFnoCommunity("FNO_08a"),
+  deportationAction: readFnoCommunity("FNO_08")
+};
+if (fnoMart.deportationAction.quarters.at(-1).periodEnd >= fnoMart.enforcementAction.quarters[0].periodEnd) {
+  throw new Error("FNO_08 and FNO_08a overlap");
+}
+writeFileSync(FNO_MART, `${JSON.stringify(fnoMart, null, 2)}\n`);
+console.log(
+  `Wrote ${FNO_MART.replace(`${ROOT}/`, "")}: ` +
+    ["enforcementAction", "deportationAction"]
+      .map((key) => `${fnoMart[key].source.table} ${fnoMart[key].quarters[0].quarter} to ${fnoMart[key].quarters.at(-1).quarter}`)
+      .join(", ") +
+    "."
 );
