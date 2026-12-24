@@ -226,11 +226,23 @@ const STRESS_SENSITIVITIES = ["growth_as_men_18_to_39", "asylum_claimant_profile
 const tablesFor = (k) => (k === "20A.2" || k === "19C" ? "Tables 1C to 6C" : k === "violence_2020_2022" ? "Tables 1A to 3A" : "Tables 1A to 6A");
 const crosses = (lo, hi) => lo <= 1 && hi >= 1;
 
-/** A usable basis: the census category it is counted on and its own range. No unusable basis is ever kept. */
-function basisOut(b) {
+/**
+ * A usable basis: the census category it is counted on, its all-ages Census 2021 count, the conviction
+ * occasions its age and sex alone would give, and its own range. No unusable basis is ever kept.
+ */
+function basisOut(b, observed, where) {
   if (!b) return null;
+  const { central, low, high } = b.expected ?? {};
+  if (!(low > 0 && low <= central && central <= high)) fail(`${where}: expected occasions missing or out of order`);
+  if (!Number.isInteger(b.census_2021_count) || b.census_2021_count <= 0 || !b.census_category) fail(`${where}: no Census 2021 count or category`);
+  // The file rounds expected to 3 decimal places and the ratio to 4, so allow for both roundings.
+  const ratio = observed.central / central;
+  if (Math.abs(ratio - b.ratio_central) > 0.5e-4 + (ratio * 0.5e-3) / central + 1e-9) fail(`${where}: ${observed.central} over ${central} is not the ratio ${b.ratio_central}`);
   return {
     census: b.census_label,
+    censusCategory: b.census_category,
+    census2021Count: b.census_2021_count,
+    expected: { central, low, high },
     passportOverBirthCensus: b.passport_over_birth_census ?? null,
     ratioCentral: b.ratio_central,
     poisson95: b.poisson_95,
@@ -267,6 +279,7 @@ const nationalities = nat.pairs.map((p) => {
   const afterStress = stressApplied ? "not distinguishable" : p.public_verdict;
   const verdict = afterStress === "above" && p.flags.birth_basis_only ? "above on the country of birth measure only" : afterStress;
   if (!PUBLIC_STATES.includes(verdict)) fail(`unexpected state ${verdict}`);
+  if (p.bases.passport && p.passport_basis_status !== "usable") fail(`${p.nationality} ${p.offence}: figures given for a passport basis that is not usable`);
   const usableStatus = p.passport_basis_status === "usable" ? "usable" : p.passport_basis_status.startsWith("unusable") ? "unusable" : "none";
   return {
     nationality: p.nationality,
@@ -275,8 +288,8 @@ const nationalities = nat.pairs.map((p) => {
     period: p.period,
     sourceTables: tablesFor(offenceKey),
     observed: { lower: p.observed.lower, upper: p.observed.upper, central: p.observed.central },
-    birth: basisOut(p.bases.birth),
-    passport: basisOut(p.bases.passport),
+    birth: basisOut(p.bases.birth, p.observed, `${p.nationality} ${p.offence} birth`),
+    passport: basisOut(p.bases.passport, p.observed, `${p.nationality} ${p.offence} passport`),
     passportStatus: usableStatus,
     /** Which side of 1 an unusable passport basis falls on. Its number is never published. */
     unusablePassportSide: p.unusable_passport_side_of_1 ?? null,
@@ -329,6 +342,9 @@ const faults = {
   codeMismatch: ex.faults.code_mismatch
 };
 
+const censusSource = ex.meta.sources.find((s) => s.id === "ons_census2021");
+if (!censusSource) fail("the export names no Census 2021 source");
+
 const mart = {
   source: {
     publisher: "Ministry of Justice",
@@ -338,7 +354,8 @@ const mart = {
     workbook: { title: wbEntry.title, url: wbEntry.url, sha256: wbSha },
     informationSheet: { title: sheetEntry.title, url: sheetEntry.url, sha256: sheetEntry.sha256 },
     licence: manifest.licence,
-    courts: ex.meta.sources.find((s) => s.id === "moj_cjsq")
+    courts: ex.meta.sources.find((s) => s.id === "moj_cjsq"),
+    census: { publisher: censusSource.publisher, title: censusSource.title, edition: censusSource.edition }
   },
   export: { path: "data/canonical/moj_pnc_nationality/convictions-nationality-export.json", sha256: sha256(exportBuf), built: ex.meta.built },
   nationalityExport: { path: "data/canonical/moj_pnc_nationality/nationality_public.json", sha256: sha256(natBuf), built: nat.meta.built, run: nat.meta.run },

@@ -122,10 +122,18 @@
 .cv-table tbody:last-child tr:last-child > * {
   border-bottom: 0;
 }
+/* Each result is its own tbody, so the site's rule for a table's last row must not clear its line. */
+.cv-table tbody:not(:last-child) tr:last-child > * {
+  border-bottom: 1px solid var(--border);
+}
 .cv-table .num {
   text-align: right;
   white-space: nowrap;
   font-variant-numeric: tabular-nums lining-nums;
+}
+/* Header words wrap, so seven columns fit the page; only the figures stay on one line. */
+.cv-table thead .num {
+  white-space: normal;
 }
 .cv-table .group th {
   background: var(--bg-subtle);

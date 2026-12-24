@@ -86,6 +86,15 @@ export interface Trend {
 export interface BasisEntry {
   /** The Census 2021 category the population is counted on: "country of birth" or "passport". */
   census: string;
+  /** The census category itself, as the Office for National Statistics names it. */
+  censusCategory: string;
+  /** Usual residents of England and Wales in that category on Census Day 2021, all ages. */
+  census2021Count: number;
+  /**
+   * Conviction occasions that age and sex alone would give this population, on the central, low and high
+   * population estimates for the pooled years (modelled after Census 2021, not the census count itself).
+   */
+  expected: { central: number; low: number; high: number };
   passportOverBirthCensus: number | null;
   ratioCentral: number;
   poisson95: [number, number];
@@ -155,6 +164,7 @@ export interface ConvictionsMart {
     informationSheet: { title: string; url: string; sha256: string };
     licence: string;
     courts: { publisher: string; title: string; edition: string; publication_date: string; url: string; file_url?: string };
+    census: { publisher: string; title: string; edition: string };
   };
   export: { path: string; sha256: string; built: string };
   unit: string;

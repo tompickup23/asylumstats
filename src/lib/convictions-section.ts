@@ -8,6 +8,10 @@
 export const CONVICTIONS_HUB_PATH = "/convictions-by-nationality/";
 export const CONVICTIONS_TABLE_PATH = "/tables/convictions-by-nationality/";
 
+/** A view of the full table: one recorded nationality across offences, or one offence. */
+export const nationalityView = (name: string) => `${CONVICTIONS_TABLE_PATH}?nationality=${encodeURIComponent(name)}`;
+export const offenceView = (key: string) => `${CONVICTIONS_TABLE_PATH}?offence=${encodeURIComponent(key)}`;
+
 export const CONVICTIONS_FINDINGS = [
   { slug: "convictions-by-nationality-released-2026-12-18", title: "The Ministry of Justice publishes convictions by recorded nationality" },
   { slug: "one-in-three-sexual-assault-convictions-checked", title: "One in three? The sexual assault figure, checked" },

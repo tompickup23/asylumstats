@@ -626,6 +626,36 @@ export function observedText(n: NationalityRecord): string {
   return lo === hi ? nf(0).format(lo) : `${nf(0).format(lo)} to ${nf(0).format(hi)}`;
 }
 
+/**
+ * Conviction occasions that age and sex alone would give, as whole numbers, on one measure: country of
+ * birth, or passport where that is the only usable one. Low and high are the population estimates' ends.
+ */
+export function expectedText(n: NationalityRecord): { central: string; range: string; passportOnly: boolean } {
+  const b = n.birth ?? n.passport;
+  if (!b) throw new Error(`${n.nationality} ${n.offenceKey} has no usable population measure`);
+  const { central, low, high } = b.expected;
+  return { central: nf(0).format(central), range: `${nf(0).format(low)} to ${nf(0).format(high)}`, passportOnly: !n.birth };
+}
+
+/** Names that take "the" in a sentence. */
+const WITH_ARTICLE = new Set(["Czech Republic", "Gambia", "Netherlands", "United States of America"]);
+
+/** The Census 2021 count on each usable measure, as a sentence. An unusable measure is never mentioned with a number. */
+export function censusText(n: NationalityRecord): string {
+  const country = WITH_ARTICLE.has(n.nationality) ? `the ${n.nationality}` : n.nationality;
+  const parts = [
+    n.birth ? `${nf(0).format(n.birth.census2021Count)} usual residents born in ${country}` : "",
+    n.passport ? `${nf(0).format(n.passport.census2021Count)} usual residents counted as holding a passport of ${country} (the census counts a UK passport first)` : ""
+  ].filter(Boolean);
+  return `Census 2021, England and Wales: ${parts.join("; ")}.`;
+}
+export const CENSUS_SOURCE_LINE = `${mart.source.census.publisher}, ${mart.source.census.title}`;
+
+/** Every recorded nationality on the full table, alphabetical: the options a reader or a link may pick. */
+export function tableNationalities(): string[] {
+  return [...new Set([...mart.nationalities, ...mart.excludedNoBasis].map((n) => n.nationality))].sort((a, b) => a.localeCompare(b, "en-GB"));
+}
+
 export const NATIONALITY_SOURCE = benchmarkSource("standardised ratios by recorded nationality, pooled 2020 to 2025");
 export const NATIONALITY_SOURCE_LINE = [NATIONALITY_SOURCE.publisher, NATIONALITY_SOURCE.title, NATIONALITY_SOURCE.table, NATIONALITY_SOURCE.edition].join(", ");
 

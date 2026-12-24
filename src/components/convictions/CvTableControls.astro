@@ -7,10 +7,10 @@
  * cannot be told from the benchmark is never placed above or below another.
  */
 import "../../styles/convictions.css";
-import { nationalityRecords, excludedPairs, TABLE_ORDERS } from "../../lib/convictions-figures";
+import { CENSUS_SOURCE_LINE, TABLE_ORDERS, tableNationalities } from "../../lib/convictions-figures";
 import { NATIONALITY_OFFENCES, offenceName } from "../../lib/convictions-data";
 
-const names = [...new Set([...nationalityRecords().map((n) => n.nationality), ...excludedPairs().map((e) => e.nationality)])].sort((a, b) => a.localeCompare(b, "en-GB"));
+const names = tableNationalities();
 ---
 <form class="cv-controls" data-cv-controls hidden aria-label="Choose what the table shows">
   <label>Offence
@@ -42,6 +42,10 @@ const names = [...new Set([...nationalityRecords().map((n) => n.nationality), ..
     Every offence with at least 50 conviction occasions under this recorded nationality, 2020 to 2025. Each ratio assumes the people
     convicted are usually resident. The two single offence codes rest on small counts: read them with their conviction occasions.
   </p>
+  <p data-cv-census></p>
+  <p class="tiny" data-cv-census-source>
+    Source: {CENSUS_SOURCE_LINE}. Expected occasions use a population modelled for each year from this count, not the count itself.
+  </p>
   <div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label="Results for one recorded nationality, by offence">
     <table>
       <caption class="cv-sr" data-cv-one-caption></caption>
@@ -49,6 +53,7 @@ const names = [...new Set([...nationalityRecords().map((n) => n.nationality), ..
         <tr>
           <th scope="col">Offence</th>
           <th scope="col" class="num">Conviction occasions</th>
+          <th scope="col" class="num">Expected from age and sex</th>
           <th scope="col" class="num">Ratio, country of birth measure</th>
           <th scope="col" class="num">Ratio, passport measure</th>
           <th scope="col" class="num">Range shown</th>
@@ -110,9 +115,12 @@ const names = [...new Set([...nationalityRecords().map((n) => n.nationality), ..
           oneTable.appendChild(copy);
         }
         reorder(oneTable, order);
-        one.querySelector("[data-cv-one-title]")!.textContent = `${nationality}: every offence with a result`;
+        const census = oneTable.querySelector<HTMLElement>("tbody[data-census]")?.dataset.census;
+        one.querySelector("[data-cv-census]")!.textContent = census ?? "No Census 2021 population measure is usable for this recorded nationality.";
+        one.querySelector<HTMLElement>("[data-cv-census-source]")!.hidden = !census;
+        one.querySelector("[data-cv-one-title]")!.textContent = `${nationality}: results by offence`;
         one.querySelector("[data-cv-one-caption]")!.textContent =
-          `Recorded nationality ${nationality}: conviction occasions 2020 to 2025 by offence, and the ratio to the age and sex benchmark on each usable population measure.`;
+          `Recorded nationality ${nationality}: conviction occasions 2020 to 2025 by offence, the number age and sex alone would give, and the ratio to the age and sex benchmark on each usable population measure.`;
       } else {
         for (const d of drawers) {
           d.hidden = Boolean(offence) && d.dataset.cvOffence !== offence;
