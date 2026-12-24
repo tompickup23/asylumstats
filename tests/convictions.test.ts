@@ -426,6 +426,8 @@ describe("convictions rulings", () => {
     // The controls are selects fed by TABLE_ORDERS: no column header sort, no typed order of its own.
     expect(controls).toMatch(/TABLE_ORDERS\.map/);
     expect(table).not.toMatch(/aria-sort|<button/);
+    // No download of the nationality results (Tom, 24 December 2026).
+    for (const text of [page, table, controls]) expect(text).not.toMatch(/\.csv|download/i);
     // One short line announces a change; the table itself is not a live region.
     expect(controls.match(/aria-live=/g)).toHaveLength(1);
     expect(controls).toMatch(/data-cv-results aria-live="polite"/);

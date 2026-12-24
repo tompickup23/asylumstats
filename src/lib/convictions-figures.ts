@@ -645,7 +645,7 @@ export function censusText(n: NationalityRecord): string {
   const country = WITH_ARTICLE.has(n.nationality) ? `the ${n.nationality}` : n.nationality;
   const parts = [
     n.birth ? `${nf(0).format(n.birth.census2021Count)} usual residents born in ${country}` : "",
-    n.passport ? `${nf(0).format(n.passport.census2021Count)} usual residents counted as holding a passport of ${country} (the census counts a UK passport first)` : ""
+    n.passport ? `${nf(0).format(n.passport.census2021Count)} usual residents counted as holding a passport of ${country} (a person with more than one passport is counted once: a UK passport first, then an Irish one, then any other)` : ""
   ].filter(Boolean);
   return `Census 2021, England and Wales: ${parts.join("; ")}.`;
 }
