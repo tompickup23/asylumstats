@@ -313,6 +313,9 @@ CP_02, so it rides on the refresh job. Loader and figure record `src/lib/fno-com
 - **Notes 12 and 13 sit beside the chart, quoted from the mart.** The Sentencing Act 2026 widened the
   duty to deport, and the calculation changed in 2026 Q1 for the whole table. No per cent change.
 - The transform throws on a changed title, header, first quarter or gap, after the enforcement mart is written.
+- **No CSV download** (Tom, 24 Dec 2026): the chart passes `csv={false}` to the kit, because the series
+  cannot be read without notes 12 and 13 and a file leaves them behind. The table under the chart and the
+  source line stay. `tests/routes-charts-download.test.ts` holds this, in the component and in `dist/`.
 
 ### News and the About page (added 14 Dec 2026)
 
@@ -529,6 +532,14 @@ pick them up from `getLeagueTables()`), a block on every place page, a `/methodo
 - **Copy rules.** "Small boat arrivals detected" by "recorded nationality": never claims, grants or people
   still in the UK. The unfinished year is off the line and labelled a part year, with no per cent change.
   Never beside convictions, penalties or offenders. No rank numbers.
+- **No CSV download** (Tom, 24 Dec 2026): both charts pass `csv={false}` to the kit, because a file of
+  counts by nationality travels without the notes beside the charts. The table under each chart, the
+  year by year table and the link to the Home Office file stay. `tests/routes-charts-download.test.ts`
+  holds this, in the component and in `dist/`.
+- **Phone layout** (`src/styles/boat-nationalities.css`, shared with the offenders chart): the panel runs
+  from one side of the page's drawer to the other, inside the drawer's border, with 12px of padding, and
+  only the drawing runs into that padding, so the kit's 343px phone drawing is not squeezed at 375px.
+  Never break a panel out to the screen edge: it cuts the drawer's border.
 
 ## Cross-repo integration
 

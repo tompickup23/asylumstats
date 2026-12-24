@@ -3,6 +3,8 @@
  * Foreign national offenders the Home Office is trying to remove who are living in the
  * community, on /routes/: one Estate Kit Line of table FNO_08a. Scope enforcement_context.
  * Every figure is read from src/lib/fno-community.ts; the rules are in its header.
+ * No CSV download (csv={false}): the series cannot be read without the Home Office's two
+ * notes on 2026, and a file would leave them behind.
  */
 import "../../styles/boat-nationalities.css";
 import Line from "../../vendor/estate-kit/src/components/Line.astro";
@@ -33,6 +35,7 @@ const set = fnoCommunityFigures();
         site="asylumstats"
         titlePlacement="html"
         sourcePlacement="html"
+        csv={false}
         id="fno-community-quarters"
       />
       <div>

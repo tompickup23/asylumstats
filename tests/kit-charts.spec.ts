@@ -7,9 +7,11 @@ import { measureKitFigures } from "./kit-charts-measure";
  * docs/CHARTS-TWO-DRAWINGS.md). These checks run on every page with a kit chart, at the
  * phone width and the desk width: exactly one drawing of each chart is shown, every
  * printed figure in it is at least 13 px on the screen, nothing in it runs past its edge,
- * and a CSV link follows every chart that has a table. Only the shown drawing's rendered
- * text is measured (tests/kit-charts-measure.ts); tests/kit-charts-fixture.spec.ts proves the
- * measure ignores hidden drawings and pattern text and still fails a 3 px overflow.
+ * and a CSV link follows every chart that has a table, except on /routes/, whose three charts
+ * offer none (owner's decision, 24 December 2026; see tests/routes-charts-download.test.ts).
+ * Only the shown drawing's rendered text is measured (tests/kit-charts-measure.ts);
+ * tests/kit-charts-fixture.spec.ts proves the measure ignores hidden drawings and pattern text
+ * and still fails a 3 px overflow.
  */
 const PAGES = [
   "/routes/",
@@ -22,12 +24,15 @@ const PAGES = [
   "/findings/convictions-release-withheld-and-wrong/"
 ];
 const MIN_PX = 13;
+// Pages whose kit charts are drawn with csv={false}: a table and a source line, no download.
+const NO_CSV = new Set(["/routes/"]);
 
 for (const width of [375, 1440]) {
   test.describe(`kit charts at ${width} px`, () => {
     test.use({ viewport: { width, height: 900 } });
     for (const path of PAGES) {
-      test(`${path}: one drawing shown, text at ${MIN_PX} px or more, a CSV link`, async ({ page }) => {
+      const csvRule = NO_CSV.has(path) ? "no CSV link" : "a CSV link";
+      test(`${path}: one drawing shown, text at ${MIN_PX} px or more, ${csvRule}`, async ({ page }) => {
         await page.goto(path);
         // Measure the settled page: the kit wraps chart text to the site's web font (Source Sans 3),
         // and a wider fallback font measured before it loads would read as text past the edge.
@@ -41,7 +46,8 @@ for (const width of [375, 1440]) {
           expect(f.shown, `${f.id}: drawings shown (${f.shownDrawings.join(", ")})`).toBe(1);
           expect(f.small, `${f.id}: text under ${MIN_PX} px`).toEqual([]);
           expect(f.overflow, `${f.id}: text past the drawing's edge`).toEqual([]);
-          if (f.table) expect(f.csv, `${f.id}: no CSV link`).toBe(true);
+          if (NO_CSV.has(path)) expect(f.csv, `${f.id}: a CSV link on a page that offers none`).toBe(false);
+          else if (f.table) expect(f.csv, `${f.id}: no CSV link`).toBe(true);
         }
       });
     }

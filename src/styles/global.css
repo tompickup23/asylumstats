@@ -822,8 +822,10 @@ main {
   gap: 1rem;
 }
 
+/* min(320px, 100%): inside a drawer on a phone the column is under 320px (304px at 360px wide),
+   and a fixed 320px minimum made the drawer, and at 360px the page, wider than the screen. */
 .viz-grid {
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
 }
 
 .benchmark-grid {

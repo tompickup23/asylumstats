@@ -49,14 +49,26 @@
     gap: 2rem;
   }
 }
-/* The kit's phone drawing is 343px wide and its text falls under 13px if squeezed, so on a phone the panels run edge to edge. */
+/*
+ * A phone. The kit's phone drawing is 343px wide and its smallest text is 13px, so it must not
+ * be squeezed, and the drawer these sections sit in leaves a column of about 319px at 375px.
+ * So the panel runs from one side of the drawer to the other, inside the drawer's border, with
+ * 12px of padding for its words, and the drawing alone runs into that padding for the few
+ * pixels it is short. Nothing crosses the drawer's border and nothing widens the page.
+ */
 @media (max-width: 640px) {
-  .bn-panels > .panel {
-    /* Half a pixel in on each side, so rounding never widens the page. */
-    margin-inline: calc(50% - 50vw + 0.5px);
-    padding-inline: 15.5px;
+  .data-drawer-body .bn-panels > .panel {
+    --bn-pad: 0.75rem;
+    /* Out to the drawer's border: the drawer body's own inline padding (.data-drawer-body in global.css). */
+    margin-inline: -1.2rem;
+    padding-inline: var(--bn-pad);
     border-inline: 0;
     border-radius: 0;
+    box-shadow: none;
+  }
+  /* Half of what the column is short of 343px, never more than the padding it runs into. */
+  .bn-panels .ek-drawings {
+    margin-inline: calc(-1 * clamp(0px, (343px - 100%) / 2, var(--bn-pad, 1.25rem)));
   }
 }
 /* A grid child of the drawer: without this the table widens a phone page instead of scrolling. */

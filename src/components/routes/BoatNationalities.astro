@@ -3,6 +3,8 @@
  * Small boat arrivals by recorded nationality, on /routes/: an Estate Kit Line over complete
  * calendar years, RankedBars for the latest four quarters, and the years as a table. Every
  * word with a figure in it is computed in src/lib/small-boat-nationalities.ts.
+ * No CSV download (csv={false}): a file of counts by nationality travels without the notes
+ * beside the charts. Each chart keeps its table and its link to the Home Office file.
  */
 import "../../styles/boat-nationalities.css";
 import DataDrawer from "../DataDrawer.astro";
@@ -48,6 +50,7 @@ const edition = `${source.edition.replace(/^Year/, "year")}, published ${formatL
         site="asylumstats"
         titlePlacement="html"
         sourcePlacement="html"
+        csv={false}
         id="boat-nationality-years"
       />
       <p class="bn-note">
@@ -68,6 +71,7 @@ const edition = `${source.edition.replace(/^Year/, "year")}, published ${formatL
         site="asylumstats"
         titlePlacement="html"
         sourcePlacement="html"
+        csv={false}
         id="boat-nationality-latest"
       />
       <p class="bn-note">
