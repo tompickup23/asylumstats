@@ -36,6 +36,17 @@
   line-height: 1.55;
   color: var(--text-muted);
 }
+/* The site's base style makes a link take its paragraph's colour with no underline, so a link in
+   these sections' own words is underlined here, as the cost pages do. */
+.bn-kit .lede a,
+.bn-kit .bn-note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bn-kit .lede a:hover,
+.bn-kit .bn-note a:hover {
+  color: var(--text);
+}
 .bn-panels {
   display: grid;
   gap: 1rem;

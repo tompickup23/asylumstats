@@ -4,7 +4,8 @@
  * calendar years, RankedBars for the latest four quarters, and the years as a table. Every
  * word with a figure in it is computed in src/lib/small-boat-nationalities.ts.
  * No CSV download (csv={false}): a file of counts by nationality travels without the notes
- * beside the charts. Each chart keeps its table and its link to the Home Office file.
+ * beside the charts. Each chart keeps its table and its source line. The kit prints that line
+ * as plain words, so the lede and the year by year table link the Home Office release.
  */
 import "../../styles/boat-nationalities.css";
 import DataDrawer from "../DataDrawer.astro";
@@ -36,8 +37,9 @@ const edition = `${source.edition.replace(/^Year/, "year")}, published ${formatL
     <div>
       <h2>{leaderSentence(s)}</h2>
       <p class="lede">
-        People detected arriving in small boats, by the nationality recorded. The largest was {leaderRunsText(s)}. These are
-        arrivals: not asylum claims, not grants, and not people still in the UK.
+        People detected arriving in small boats, by the nationality recorded, from the Home Office's{" "}
+        <a href={source.sourceUrl} target="_blank" rel="noopener">{source.title}</a>. The largest was {leaderRunsText(s)}.
+        These are arrivals: not asylum claims, not grants, and not people still in the UK.
       </p>
     </div>
   </div>
