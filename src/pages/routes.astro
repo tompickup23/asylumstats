@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import BoatNationalities from "../components/routes/BoatNationalities.astro";
+import FnoCommunity from "../components/routes/FnoCommunity.astro";
 import DataDrawer from "../components/DataDrawer.astro";
 import PageContents from "../components/PageContents.astro";
 import PageGuide from "../components/PageGuide.astro";
@@ -889,6 +891,8 @@ function formatCardValue(value: number, suffix?: string): string {
     </div>
   </section>
 
+  <FnoCommunity />
+
   <section id="route-splits" class="section section-anchor">
     <div class="section-head">
       <div>
@@ -1007,6 +1011,8 @@ function formatCardValue(value: number, suffix?: string): string {
       ))}
     </div>
   </section>
+
+  <BoatNationalities />
 
   <section id="regional-pressure" class="section section-anchor">
     <div class="section-head">

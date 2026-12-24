@@ -198,6 +198,15 @@
     "sourceUrl": "https://www.gov.uk/government/publications/illegal-working-penalties-uk-report"
   },
   {
+    "name": "Immigration Enforcement data, tables FNO_08a and FNO_08 (foreign national offenders living in the community)",
+    "type": "official national",
+    "coverage": "UK total at each quarter end",
+    "scope": "enforcement_context",
+    "publiclyIncluded": "yes",
+    "use": "People with a criminal conviction whom the Home Office is trying to deport or remove and who are living in the community, counted at each quarter end. No place, nationality or offence is published, and no asylum or immigration route, so no count is tied to asylum seekers.",
+    "sourceUrl": "https://www.gov.uk/government/statistical-data-sets/migration-transparency-data"
+  },
+  {
     "name": "Police National Computer conviction occasions by recorded nationality (2020 to 2025)",
     "type": "official national",
     "coverage": "England and Wales, seven offence groups and the sexual offence codes, by first recorded nationality",

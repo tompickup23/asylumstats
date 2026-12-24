@@ -1,0 +1,54 @@
+---
+/**
+ * Foreign national offenders the Home Office is trying to remove who are living in the
+ * community, on /routes/: one Estate Kit Line of table FNO_08a. Scope enforcement_context.
+ * Every figure is read from src/lib/fno-community.ts; the rules are in its header.
+ */
+import "../../styles/boat-nationalities.css";
+import Line from "../../vendor/estate-kit/src/components/Line.astro";
+import { fmtInt } from "../../lib/headline-figures";
+import { FNO_SERIES_KEY, fnoCommunityFigures, fnoCommunitySummary, quarterEndWords } from "../../lib/fno-community";
+
+const s = fnoCommunitySummary();
+const set = fnoCommunityFigures();
+---
+
+<section class="section section-anchor bn-kit" id="offenders-in-the-community">
+  <div class="section-head">
+    <div>
+      <h2>Foreign national offenders the Home Office is trying to remove from the UK, living in the community</h2>
+      <p class="lede">
+        {fmtInt(s.first.people)} at {quarterEndWords(s.first.periodEnd)}. {fmtInt(s.last.people)} at {quarterEndWords(s.last.periodEnd)}.
+        These are people with a criminal conviction whose deportation or removal the Home Office is pursuing, and who are not
+        held in prison or immigration detention.
+      </p>
+    </div>
+  </div>
+  <div class="bn-panels">
+    <div class="panel panel-pad" data-fact>
+      <Line
+        set={set}
+        series={[FNO_SERIES_KEY]}
+        title="Foreign national offenders subject to enforcement action and living in the community, UK, at each quarter end"
+        site="asylumstats"
+        titlePlacement="html"
+        sourcePlacement="html"
+        id="fno-community-quarters"
+      />
+      <div>
+        <p class="bn-note">
+          A count of people on the last day of each quarter, not of offences and not of releases. It covers people the Home
+          Office can deport and people it cannot deport but is removing under another power; the table does not split the two.
+        </p>
+        <p class="bn-note">
+          Two things changed in 2026, in the Home Office's words. "{s.sentencingNote}" And: "{s.calculationNote}" So part of
+          the rise from 2026 follows a change in the law, and these figures may not match earlier editions of the table.
+        </p>
+        <p class="bn-note">
+          The table gives one figure for the UK. It does not say where anyone lives, their nationality, their offence, or
+          whether they ever claimed asylum, so nothing here is a figure about asylum seekers.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
