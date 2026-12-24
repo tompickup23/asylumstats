@@ -266,14 +266,27 @@ not: they describe the film, which covers lists to June 2026.
 **Copy rules.** Every count from the lists is "penalties on the Home Office's named lists", never "penalties
 issued" and never employers: an employer is named only if unpaid 28 days after appeal rights end, or on a
 second or later penalty, and one penalised more than once is counted each time. No count of distinct
-employers is published (it needs name matching the repo does not hold); `tests/illegal-working-unit.test.ts`
-guards this. The lists do not publish the workers' immigration status, so no sentence links a count to
+employers is published: the mart counts distinct companies but not individuals (see "Who is named"), and
+`tests/illegal-working-unit.test.ts` guards this. The lists do not publish the workers' immigration status, so no sentence links a count to
 asylum seekers. List years are not a trend (the rule on who is named dates from a publishing policy of
 January 2012 and earlier lists followed other rules; one national list replaced six regional lists from
 October 2024, a format change; the maximum rose 13 February 2024): no per cent change, bars from zero, never a line. Bases (named list rows,
 CP_02 published statistic, written answer cash collected, HC 440 audited account) sit side by side,
 each named, and are never summed, subtracted or turned into a rate; the one cross-source figure,
 named penalties per 10,000 business sites, is labelled derived. No names of people or businesses.
+
+**Who is named** (added 24 Dec 2026; data only, no page reads it yet). The penalty mart splits every count
+`byKind` (company, individual or unincorporated, no liable party printed, other body) and carries `companies`:
+distinct companies by Companies House number, for penalties matched to the register with certainty only.
+Both come from a private identity file in the tompickup.co.uk research folder, which the transform refuses
+to use unless it has exactly the store's distinct penalties with the same liable parties.
+- The company count is a floor and is always "companies identified with certainty on the Companies House
+  register", never employers: probable, ambiguous and not found matches stay penalties only, and individuals
+  are not counted as people.
+- Council company counts do not add up to the total (a company penalised in two councils is in each).
+- Kind is who the penalty was served on, not who owns or runs the business.
+- No company number reaches the mart. **No name tables** (Tom, 24 Dec 2026): no count, rank or share of
+  forenames or surnames of anyone on the lists or of any director, in data, copy or cards.
 
 **Kit forms.** Every chart and tile in the section is an Estate Kit form reading
 `src/lib/illegal-working-figures.ts` (the figure record); add a figure there, never a typed number in

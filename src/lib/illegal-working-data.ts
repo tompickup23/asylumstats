@@ -9,6 +9,11 @@
  * penalties issued, and never of distinct employers, and the lists do not publish the
  * workers' immigration status, so nothing built from here may mention asylum seekers as
  * the workers. List years are list periods and are not a trend.
+ *
+ * `byKind` splits each count by the kind of liable party the list prints. `companies`
+ * counts distinct companies by Companies House number, for certain matches only: a floor,
+ * and a count of companies, never of employers (individuals are not counted as people).
+ * Council company counts do not add up to the total. No page reads either yet.
  */
 import mart from "../data/live/illegal-working-penalties.json";
 import { formatFindingDate } from "./finding-dates";
@@ -19,14 +24,49 @@ export interface PenaltyYear {
   value: number;
 }
 
+export type PartyKind = "company" | "individual" | "noPartyPrinted" | "otherBody";
+
+export type PenaltiesByKind = Record<PartyKind, { named: number; value: number }>;
+
+export interface PenaltyCompanies {
+  /** Penalties whose liable party is a company. */
+  penalties: number;
+  /** Of those, the penalties matched to one company on the register with certainty. */
+  matchedPenalties: number;
+  /** Distinct Companies House numbers among the matched penalties. */
+  distinctCompanies: number;
+  companiesNamedMoreThanOnce: number;
+  penaltiesOnThoseCompanies: number;
+  /** Company penalties counted as penalties only, by why no company is counted. */
+  penaltiesNotMatched: { probable: number; ambiguous: number; notFound: number };
+}
+
 export interface PenaltyArea {
   areaCode: string;
   named: number;
   value: number;
   valueBlank: number;
   latestFourQuarters: { named: number; value: number };
+  byKind: PenaltiesByKind;
+  companies: PenaltyCompanies;
   byYear: PenaltyYear[];
 }
+
+const noKinds = (): PenaltiesByKind => ({
+  company: { named: 0, value: 0 },
+  individual: { named: 0, value: 0 },
+  noPartyPrinted: { named: 0, value: 0 },
+  otherBody: { named: 0, value: 0 }
+});
+
+const noCompanies = (): PenaltyCompanies => ({
+  penalties: 0,
+  matchedPenalties: 0,
+  distinctCompanies: 0,
+  companiesNamedMoreThanOnce: 0,
+  penaltiesOnThoseCompanies: 0,
+  penaltiesNotMatched: { probable: 0, ambiguous: 0, notFound: 0 }
+});
 
 export type PenaltyMart = typeof mart;
 
@@ -43,6 +83,8 @@ export function penaltiesForArea(areaCode: string): PenaltyArea {
       value: 0,
       valueBlank: 0,
       latestFourQuarters: { named: 0, value: 0 },
+      byKind: noKinds(),
+      companies: noCompanies(),
       byYear: []
     }
   );

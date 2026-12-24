@@ -26,7 +26,7 @@ const csv = buildLeagueCsv(table);
 const ledger = JSON.parse(readFileSync(join(ROOT, "src/data/live/source-scope.json"), "utf8")) as Array<Record<string, string>>;
 const ledgerText = JSON.stringify(ledger.filter((s) => s.scope === "enforcement_context"));
 
-const FORBIDDEN_KEY = /^(liable_?party|business_?name|trading_?name|employer_?name|address|postcode|pc_?key|pckey_?best|pid|name|lat|lon|long)$/i;
+const FORBIDDEN_KEY = /^(liable_?party|business_?name|trading_?name|employer_?name|address|postcode|pc_?key|pckey_?best|pid|name|lat|lon|long|ch_?number|company_?number|crn|officer|director)$/i;
 const FULL_POSTCODE = /\b[A-Z]{1,2}[0-9][A-Z0-9]? ?[0-9][ABD-HJLNP-UW-Z]{2}\b/;
 const COMPANY_SUFFIX = /\b(Ltd|Limited|PLC|LLP|t\/a)\b/i;
 const DASH = /[–—]|\s-\s|&mdash;|&ndash;/;
@@ -170,6 +170,76 @@ describe("illegal working mart: shape and agreement", () => {
     expect(words).not.toMatch(/asylum/i);
     expect(words).not.toMatch(/penalties issued/i);
     expect(table.title).toMatch(/^Named illegal working penalties by council/);
+  });
+});
+
+describe("illegal working mart: who is named", () => {
+  const KINDS = ["company", "individual", "noPartyPrinted", "otherBody"];
+  const sum = (list: number[]) => list.reduce((s, v) => s + v, 0);
+  const levels: Array<[string, any]> = [
+    ["all lists", mart.totals],
+    ["latest four quarters", mart.latestFourQuarters],
+    ...mart.areas.map((a: any) => [a.areaCode, a] as [string, any])
+  ];
+
+  it("splits every count by kind of liable party, and the kinds add up to the count", () => {
+    for (const [label, level] of [...levels, ...mart.national.map((y: any) => [String(y.year), y] as [string, any])]) {
+      expect(Object.keys(level.byKind), label).toEqual(KINDS);
+      for (const kind of KINDS) {
+        expect(isCount(level.byKind[kind].named), `${label} ${kind}`).toBe(true);
+        expect(level.byKind[kind].value, `${label} ${kind}`).toBeGreaterThanOrEqual(0);
+      }
+      expect(sum(KINDS.map((k) => level.byKind[k].named)), label).toBe(level.named);
+      expect(Math.abs(sum(KINDS.map((k) => level.byKind[k].value)) - level.value), label).toBeLessThan(0.01);
+    }
+    for (const kind of KINDS) {
+      expect(sum(mart.national.map((y: any) => y.byKind[kind].named)), kind).toBe(mart.totals.byKind[kind].named);
+    }
+  });
+
+  it("counts distinct companies only among certain matches, and never more companies than penalties", () => {
+    for (const [label, level] of levels) {
+      const c = level.companies;
+      for (const v of [c.penalties, c.matchedPenalties, c.distinctCompanies, c.companiesNamedMoreThanOnce, c.penaltiesOnThoseCompanies, ...Object.values(c.penaltiesNotMatched)]) {
+        expect(isCount(v), label).toBe(true);
+      }
+      expect(c.penalties, label).toBe(level.byKind.company.named);
+      expect(c.matchedPenalties + sum(Object.values(c.penaltiesNotMatched) as number[]), label).toBe(c.penalties);
+      expect(c.distinctCompanies, label).toBeLessThanOrEqual(c.matchedPenalties);
+      expect(c.companiesNamedMoreThanOnce, label).toBeLessThanOrEqual(c.distinctCompanies);
+      expect(c.penaltiesOnThoseCompanies, label).toBeGreaterThanOrEqual(2 * c.companiesNamedMoreThanOnce);
+      // Every matched penalty is either a company's only one or one of a repeat company's.
+      expect(c.matchedPenalties - c.penaltiesOnThoseCompanies, label).toBe(c.distinctCompanies - c.companiesNamedMoreThanOnce);
+    }
+  });
+
+  it("does not let council company counts stand in for the total", () => {
+    // A company penalised in two councils is counted in each, so the councils can only match or exceed
+    // the companies among placed penalties, and the placed can never exceed the total.
+    expect(sum(mart.areas.map((a: any) => a.companies.matchedPenalties))).toBeLessThanOrEqual(mart.totals.companies.matchedPenalties);
+    expect(mart.companiesRule).toMatch(/do not add up to the total/);
+  });
+
+  it("says what the company count is, and that there is no count of all distinct employers", () => {
+    expect(mart.companiesRule).toMatch(/Companies House number/);
+    expect(mart.companiesRule).toMatch(/with certainty/);
+    expect(mart.companiesRule).toMatch(/floor/);
+    expect(mart.companiesRule).toMatch(/no count of all distinct employers/);
+    expect(mart.partyKindRule).toMatch(/not who owns or runs the business/);
+    expect(mart.measure).toMatch(/not distinct employers/);
+    expect(mart.source.identity.sha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(mart.source.identity.registerRead).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(mart.source.identity.penalties).toBe(mart.totals.named);
+    for (const rule of [mart.companiesRule, mart.partyKindRule]) expect(rule).not.toMatch(DASH);
+  });
+
+  // Local only, like the name check above: no Companies House number from the private
+  // identity file may be a key or a string anywhere in the mart.
+  const identityFile = join(homedir(), "tompickup.co.uk/docs/research/sponsor-licences/national/penalty_identity_full_2026-12-13.csv");
+  it.skipIf(!existsSync(identityFile))("holds no company number", () => {
+    const numbers = new Set((readCsv(identityFile) as Array<Record<string, string>>).map((r) => r.ch_number).filter(Boolean));
+    const found = [...keys(mart), ...strings(mart).flatMap((s) => s.split(/[^A-Z0-9]+/))].filter((token) => numbers.has(token)).length;
+    expect(found, "company numbers found in the mart (not printed here)").toBe(0);
   });
 });
 
