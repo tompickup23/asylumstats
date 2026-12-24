@@ -1,14 +1,17 @@
 ---
 /**
- * One offence's nationality results for the full table, alphabetical, never ranked: occasions 2020 to
- * 2025 with bounds, the range on each usable population basis, the range shown, the state and notes.
+ * One offence's nationality results for the full table, built alphabetical: occasions 2020 to
+ * 2025 with bounds, the number age and sex alone would give, the range on each usable population basis, the range shown, the state and notes.
  * An unusable passport basis enters no range and no number of it is printed; where it points the other
  * way from the range shown, the notes say so in words. Pairs over the threshold with no usable basis are
  * listed with their counts only. † marks a range calculated once.
+ *
+ * Each result is its own tbody carrying its name, state and the end of its range nearest 1, which
+ * CvTableControls reads to regroup or reorder the rows. No rank number and no order by occasions.
  */
 import "../../styles/convictions.css";
-import { alphabetical, BIRTH_MEASURE_NOTE, excludedPairs, nationalityRecords, observedText, ratioRange, ratioText, VERDICT_LABEL } from "../../lib/convictions-figures";
-import { offenceName } from "../../lib/convictions-data";
+import { alphabetical, BIRTH_MEASURE_NOTE, censusText, excludedPairs, expectedText, nationalityRecords, nearestOne, observedText, ratioRange, ratioText, VERDICT_LABEL, VERDICT_ORDER } from "../../lib/convictions-figures";
+import { offenceName, NATIONALITY_OFFENCES } from "../../lib/convictions-data";
 import type { BasisEntry, NationalityRecord } from "../../lib/convictions-data";
 
 interface Props {
@@ -62,7 +65,7 @@ const singleCode = offence === "20A.2" || offence === "19C";
 const results = rows.filter((r) => r.rec).length;
 const noMeasure = rows.length > results ? rows.filter((r) => !r.rec).length : 0;
 ---
-<details class="cv-drawer" open={open}>
+<details class="cv-drawer" open={open} data-cv-offence={offence} data-cv-offence-name={offenceName(offence)} data-cv-offence-index={(NATIONALITY_OFFENCES as readonly string[]).indexOf(offence)}>
   <summary><h2 id={id}>{offenceName(offence)}</h2>{" "}<span class="tiny">{results} recorded {results === 1 ? "nationality" : "nationalities"}{noMeasure ? `, and ${noMeasure} with no usable population measure` : ""}</span></summary>
   {singleCode && (
     <p class="tiny">
@@ -73,23 +76,31 @@ const noMeasure = rows.length > results ? rows.filter((r) => !r.rec).length : 0;
   )}
   <div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label={`${offenceName(offence)}: results by recorded nationality`}>
     <table>
+      <caption class="cv-sr">
+        {offenceName(offence)}: conviction occasions 2020 to 2025 by recorded nationality, the number age and sex alone would give, and the ratio to the age and sex benchmark on each
+        usable population measure. Ministry of Justice police computer data, published 18 December 2026; Asylum Stats analysis. Derived.
+      </caption>
       <thead>
         <tr>
           <th scope="col">Recorded nationality</th>
           <th scope="col" class="num">Conviction occasions</th>
+          <th scope="col" class="num">Expected from age and sex</th>
           <th scope="col" class="num">Ratio, country of birth measure</th>
           <th scope="col" class="num">Ratio, passport measure</th>
           <th scope="col" class="num">Range shown</th>
           <th scope="col">Result</th>
         </tr>
       </thead>
-      <tbody>
-        {rows.map(({ name, rec: n, occasions }) =>
-          n ? (
-            <Fragment>
+      {rows.map(({ name, rec: n, occasions }) =>
+        n ? (
+          <tbody data-cv-row data-name={name} data-state={VERDICT_ORDER.indexOf(n.verdict)} data-near={nearestOne(n)} data-census={censusText(n)}>
             <tr>
               <th scope="row">{name}</th>
               <td class="num">{occasions}</td>
+              <td class="num">
+                {expectedText(n).central} <span class="cv-range">({expectedText(n).range})</span>
+                {expectedText(n).passportOnly && <span class="cv-range">passport measure</span>}
+              </td>
               <td class="num">{birthText(n.birth)}</td>
               <td class="num">{passportText(n)}</td>
               <td class="num">{ratioRange(n.range.min, n.range.max)}{n.checked === "single_run" ? " †" : ""}</td>
@@ -97,19 +108,20 @@ const noMeasure = rows.length > results ? rows.filter((r) => !r.rec).length : 0;
             </tr>
             {notesText(n) && (
               <tr class="cv-note-row">
-                <td colspan="6"><span class="cv-sr">Notes for {name}: </span>{notesText(n)}</td>
+                <td colspan="7"><span class="cv-sr">Notes for {name}: </span>{notesText(n)}</td>
               </tr>
             )}
-            </Fragment>
-          ) : (
+          </tbody>
+        ) : (
+          <tbody data-cv-row data-name={name} data-state={VERDICT_ORDER.length} data-near="">
             <tr>
               <th scope="row">{name}</th>
               <td class="num">{occasions}</td>
-              <td colspan="4">No usable population measure</td>
+              <td colspan="5">No usable population measure</td>
             </tr>
-          )
-        )}
-      </tbody>
+          </tbody>
+        )
+      )}
     </table>
   </div>
 </details>

@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import * as XLSX from "xlsx";
 import { convictionsMart } from "../src/lib/convictions-data";
-import { allFigures, BIRTH_MEASURE_NOTE, excludedPairs, faultFigure, fig, fmt, GRID_OFFENCES, gridSummary, headline, kitFigures, nationalityRecords, ratioRange, ratioText, VERDICT_LABEL, VERDICT_ORDER } from "../src/lib/convictions-figures";
+import { allFigures, BIRTH_MEASURE_NOTE, censusText, excludedPairs, expectedText, faultFigure, fig, fmt, GRID_OFFENCES, gridSummary, headline, kitFigures, nationalityRecords, nearestOne, ratioRange, ratioText, TABLE_ORDERS, VERDICT_LABEL, VERDICT_ORDER } from "../src/lib/convictions-figures";
 import { CONVICTIONS_FINDINGS, CONVICTIONS_SOURCE_FILES } from "../src/lib/convictions-section";
 import { getExplainers } from "../src/lib/explainers";
 
@@ -410,12 +410,27 @@ describe("convictions rulings", () => {
     }
   });
 
-  it("has no sort control on the full table: alphabetical only", () => {
+  it("orders the full table only by name, result or the end of the range nearest 1: no rank, no order by occasions", () => {
+    expect(TABLE_ORDERS.map((o) => o.key)).toEqual(["name", "result", "above", "below"]);
+    for (const n of mart.nationalities) {
+      const k = nearestOne(n);
+      if (n.verdict.startsWith("above")) { expect(k, `${n.nationality} ${n.offenceKey}`).toBe(n.range.min); expect(k).toBeGreaterThan(1); }
+      else if (n.verdict.startsWith("below")) { expect(k, `${n.nationality} ${n.offenceKey}`).toBe(n.range.max); expect(k).toBeLessThan(1); }
+      else expect(k, `${n.nationality} ${n.offenceKey}`).toBe(1);
+    }
     const page = read("src/pages/tables/convictions-by-nationality.astro");
     const table = read("src/components/convictions/CvNationalityTable.astro");
-    for (const text of [page, table]) {
-      expect(text).not.toMatch(/data-cv-order|data-cv-sortable|data-occ=|<button|\.sort\(/);
-    }
+    const controls = read("src/components/convictions/CvTableControls.astro");
+    // No sort key from the count, and no rank cell or counter anywhere on the page.
+    for (const text of [page, table, controls]) expect(text).not.toMatch(/data-occ|data-count|data-rank|counter-increment/i);
+    // The controls are selects fed by TABLE_ORDERS: no column header sort, no typed order of its own.
+    expect(controls).toMatch(/TABLE_ORDERS\.map/);
+    expect(table).not.toMatch(/aria-sort|<button/);
+    // No download of the nationality results (Tom, 24 December 2026).
+    for (const text of [page, table, controls]) expect(text).not.toMatch(/\.csv|download/i);
+    // One short line announces a change; the table itself is not a live region.
+    expect(controls.match(/aria-live=/g)).toHaveLength(1);
+    expect(controls).toMatch(/data-cv-results aria-live="polite"/);
   });
 
   it("keeps single codes (20A.2, 19C) out of the hub grid, and its rows match the analysis's matrix", () => {
@@ -457,6 +472,21 @@ describe("convictions rulings", () => {
     expect(read(CARDS)).toMatch(/hollow/);
   });
 
+  it.skipIf(!existsSync(join(DIST, "convictions-by-nationality/index.html")))("links every grid row and offence heading to a view the full table's selects offer", () => {
+    const hub = readFileSync(join(DIST, "convictions-by-nationality/index.html"), "utf8");
+    const table = readFileSync(join(DIST, "tables/convictions-by-nationality/index.html"), "utf8");
+    const decode = (s: string) => s.replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, "&");
+    const options = (pick: string) =>
+      new Set([...(new RegExp(`<select[^>]*data-cv-pick="${pick}"[\\s\\S]*?</select>`).exec(table)?.[0] ?? "").matchAll(/<option value="([^"]*)"/g)].map((m) => decode(m[1])));
+    const grid = hub.slice(hub.indexOf("cv-grid\""));
+    const linked = (pick: string) =>
+      [...grid.matchAll(new RegExp(`<th scope="(?:row|col)"[^>]*><a href="([^"]*\\?${pick}=[^"]*)"[^>]*>`, "g"))].map((m) => new URL(decode(m[1]), "https://asylumstats.co.uk").searchParams.get(pick)!);
+    expect(linked("nationality")).toEqual(gridSummary().rows);
+    expect(linked("offence")).toEqual([...GRID_OFFENCES]);
+    for (const name of linked("nationality")) expect(options("nationality").has(name), name).toBe(true);
+    for (const key of linked("offence")) expect(options("offence").has(key), key).toBe(true);
+  });
+
   it("matches the grid caption's blank-cell sentence to the pairs with no usable measure", () => {
     const g = gridSummary();
     const inGrid = excludedPairs().filter((e) => g.rows.includes(e.nationality) && (GRID_OFFENCES as readonly string[]).includes(e.offenceKey));
@@ -485,12 +515,21 @@ describe("convictions rulings", () => {
     expect(grid).not.toMatch(/20A\.2|19C/);
     const table = readFileSync(join(DIST, "tables/convictions-by-nationality/index.html"), "utf8");
     const main = /<main[\s\S]*?<\/main>/.exec(table)?.[0] ?? table;
-    expect(main).not.toMatch(/<button|data-cv-order/);
+    expect(main).not.toMatch(/data-occ|data-rank|aria-sort/);
+    // Built alphabetical in every drawer, whatever order a reader later picks.
+    for (const drawer of main.split("<details").slice(1)) {
+      const names = [...drawer.matchAll(/<tbody[^>]*data-name="([^"]+)"/g)].map((m) => m[1].replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, "&"));
+      expect(names.length).toBeGreaterThan(0);
+      expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "en-GB")));
+    }
+    const orders = /<select[^>]*data-cv-pick="order"[\s\S]*?<\/select>/.exec(main)?.[0] ?? "";
+    expect([...orders.matchAll(/value="([^"]+)"/g)].map((m) => m[1])).toEqual(TABLE_ORDERS.map((o) => o.key));
     const problems: string[] = [];
     for (const rel of ["convictions-by-nationality/index.html", "tables/convictions-by-nationality/index.html", ...CONVICTIONS_FINDINGS.map((f) => `findings/${f.slug}/index.html`)]) {
       const html = readFileSync(join(DIST, rel), "utf8");
       const body = (/<main[\s\S]*?<\/main>/.exec(html)?.[0] ?? html)
-        .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, " ")
+        // A select's options are menu labels (offence names, order names), not sentences making a claim.
+        .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>|<select[\s\S]*?<\/select>/g, " ")
         .replace(/<(p|li|h[1-6]|tr|caption|figcaption|div|summary)\b/g, "\n\n<$1")
         .replace(/<[^>]+>/g, " ")
         .replace(/&nbsp;/g, " ")
@@ -510,6 +549,56 @@ describe("convictions rulings", () => {
     // An unusable passport basis is kept only as a side of 1: no record carries its number.
     for (const n of nationalityRecords()) if (n.passportStatus !== "usable") expect(n.passport).toBeNull();
     expect(JSON.stringify(mart)).not.toMatch(/if_unreliable_passport_counted|usedInVerdict|verdictUsableBasesOnly/);
+  });
+
+  it("carries expected occasions that agree with the counts and the ratio on every usable basis", () => {
+    for (const n of nationalityRecords()) {
+      for (const b of [n.birth, n.passport]) {
+        if (!b) continue;
+        const { central, low, high } = b.expected;
+        const at = `${n.nationality} ${n.offenceKey} ${b.census}`;
+        expect(low, at).toBeGreaterThan(0);
+        expect(low, at).toBeLessThanOrEqual(central);
+        expect(central, at).toBeLessThanOrEqual(high);
+        // The source rounds expected to 3 decimal places and the ratio to 4.
+        const ratio = n.observed.central / central;
+        expect(Math.abs(ratio - b.ratioCentral), at).toBeLessThanOrEqual(0.5e-4 + (ratio * 0.5e-3) / central + 1e-9);
+        expect(b.censusCategory, at).toBeTruthy();
+        expect(Number.isInteger(b.census2021Count) && b.census2021Count > 0, at).toBe(true);
+      }
+    }
+    expect(mart.source.census.publisher).toBe("Office for National Statistics");
+    expect(mart.source.census.title).toMatch(/Census 2021/);
+  });
+
+  it("gives one Census 2021 count per nationality and measure, whatever the offence", () => {
+    const seen = new Map<string, string>();
+    for (const n of nationalityRecords()) {
+      const text = censusText(n);
+      expect(seen.get(n.nationality) ?? text, n.nationality).toBe(text);
+      seen.set(n.nationality, text);
+    }
+  });
+
+  it("lets an unusable passport basis contribute no expected or census number", () => {
+    const unusable = nationalityRecords().filter((n) => n.passportStatus !== "usable");
+    expect(unusable.length).toBeGreaterThan(0);
+    for (const n of unusable) {
+      const at = `${n.nationality} ${n.offenceKey}`;
+      expect(n.passport, at).toBeNull();
+      expect(censusText(n), at).not.toMatch(/passport/);
+      expect(expectedText(n).passportOnly, at).toBe(false);
+      // Census and expected numbers sit only inside a usable basis, never on the record itself.
+      expect(Object.keys(n).filter((k) => /expected|census/i.test(k)), at).toEqual([]);
+      expect(n.birth!.passportOverBirthCensus, at).toBeNull();
+    }
+  });
+
+  it("divides no count by a population: no rate per head and no per nationality counts by period", () => {
+    for (const rel of ["src/pages/tables/convictions-by-nationality.astro", "src/components/convictions/CvNationalityTable.astro", "src/components/convictions/CvTableControls.astro"]) {
+      expect(read(rel), rel).not.toMatch(/per (?:10,000|100,000|1,000|head|capita)/i);
+    }
+    for (const n of mart.nationalities) expect(n).not.toHaveProperty("blocks");
   });
 
   it("applies the stress rule: a usable range clear of 1 that the strictest test takes across 1 is not distinguishable", () => {

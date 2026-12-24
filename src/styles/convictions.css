@@ -119,13 +119,21 @@
   text-transform: uppercase;
   color: var(--text-muted);
 }
-.cv-table tbody tr:last-child > * {
+.cv-table tbody:last-child tr:last-child > * {
   border-bottom: 0;
+}
+/* Each result is its own tbody, so the site's rule for a table's last row must not clear its line. */
+.cv-table tbody:not(:last-child) tr:last-child > * {
+  border-bottom: 1px solid var(--border);
 }
 .cv-table .num {
   text-align: right;
   white-space: nowrap;
   font-variant-numeric: tabular-nums lining-nums;
+}
+/* Header words wrap, so seven columns fit the page; only the figures stay on one line. */
+.cv-table thead .num {
+  white-space: normal;
 }
 .cv-table .group th {
   background: var(--bg-subtle);
@@ -248,6 +256,16 @@
   min-width: 4.75rem;
   font-size: 0.7rem;
   letter-spacing: 0.03em;
+}
+/* Each name and offence heading opens its view of the full table. */
+.cv-grid th a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.2em;
+}
+.cv-grid th a:hover {
+  text-decoration-color: currentColor;
 }
 .cv-grid thead th:first-child {
   left: 0;
@@ -409,4 +427,53 @@
   left: 0;
   z-index: 1;
   background: var(--bg-card);
+}
+
+/* Full table controls: which offence, which nationality, which order. Shown once the script runs. */
+.cv-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.75rem 1rem;
+  margin: 1.25rem 0 0.5rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+.cv-controls label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.cv-controls select {
+  min-height: 44px;
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.cv-results {
+  margin: 0.75rem 0 0.5rem;
+  font-weight: 600;
+}
+.cv-results:empty {
+  display: none;
+}
+.cv-order-note {
+  margin: 0 0 1rem;
+}
+.cv-one h2 {
+  margin-top: 1.25rem;
+}
+.cv-share {
+  margin: 1.5rem 0 0;
 }

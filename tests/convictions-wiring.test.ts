@@ -5,6 +5,9 @@ import frame from "../src/data/site-frame.json";
 import sourceScope from "../src/data/live/source-scope.json";
 import { getIndexableSitePaths } from "../src/lib/site";
 import { getPublicSearchEntries } from "../src/lib/site-search";
+import { tableNationalities } from "../src/lib/convictions-figures";
+import { scoreEntry } from "../src/scripts/site-search";
+import { descriptionWidth, titleWidth, BRAND_SUFFIX, DESCRIPTION_LIMIT_PX, TITLE_LIMIT_PX } from "../src/lib/serp";
 import { CONVICTIONS_FINDINGS, CONVICTIONS_HUB_PATH, CONVICTIONS_TABLE_PATH } from "../src/lib/convictions-section";
 
 /**
@@ -51,6 +54,30 @@ describe("convictions section: sitemap, search and sources", () => {
     const entries = getPublicSearchEntries().filter((e) => e.href === CONVICTIONS_HUB_PATH || e.href === CONVICTIONS_TABLE_PATH);
     expect(entries.map((e) => e.href).sort()).toEqual([CONVICTIONS_HUB_PATH, CONVICTIONS_TABLE_PATH].sort());
     for (const e of entries) expect(`${e.title} ${e.kicker} ${e.description} ${e.searchText}`, e.href).not.toMatch(BANNED);
+  });
+
+  it("adds one search entry per recorded nationality, opening its view and never ahead of a place or region", () => {
+    const all = getPublicSearchEntries();
+    const entries = all.filter((e) => e.href.startsWith(`${CONVICTIONS_TABLE_PATH}?`));
+    expect(entries.map((e) => new URL(e.href, "https://asylumstats.co.uk").searchParams.get("nationality")).sort()).toEqual([...tableNationalities()].sort());
+    for (const e of entries) {
+      expect(e.kind, e.href).toBe("page");
+      expect(`${e.title} ${e.kicker} ${e.description} ${e.searchText}`, e.href).not.toMatch(BANNED);
+    }
+    for (const place of all.filter((e) => e.kind !== "page")) {
+      const best = Math.max(...entries.map((e) => scoreEntry(e, place.title)));
+      expect(best, place.title).toBeLessThan(scoreEntry(place, place.title));
+    }
+  });
+
+  it("gives the table a title and description that fit what Google renders, in words that keep the copy rules", () => {
+    const page = readFileSync(join(ROOT, "src/pages/tables/convictions-by-nationality.astro"), "utf8");
+    const [title, description] = ["title", "description"].map((k) => new RegExp(`^const ${k} = "([^"]+)";$`, "m").exec(page)![1]);
+    expect(titleWidth(title + BRAND_SUFFIX), title).toBeLessThanOrEqual(TITLE_LIMIT_PX);
+    expect(descriptionWidth(description), description).toBeLessThanOrEqual(DESCRIPTION_LIMIT_PX);
+    expect(description).toMatch(/recorded nationality/);
+    expect(description).toMatch(/conviction occasions/);
+    expect(`${title} ${description}`).not.toMatch(BANNED);
   });
 
   it("carries the section's source as one justice_context row in source-scope.json", () => {

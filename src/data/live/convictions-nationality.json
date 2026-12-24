@@ -29,6 +29,11 @@
     "pros_conv_sent_2025_q4.csv": "be43e4fd664d8531fc1deb046f83c9160ab3a2cb13484e5b4fa7e21d153084a2"
    },
    "provenance_note": "raw/external/moj_cjsq_dec2025/SOURCE.md"
+  },
+  "census": {
+   "publisher": "Office for National Statistics",
+   "title": "Census 2021, create a custom dataset, usual residents, England and Wales",
+   "edition": "passports_all_52a by sex by resident_age_101a; country_of_birth_190a by sex by resident_age_101a"
   }
  },
  "export": {
@@ -11145,6 +11150,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Afghanistan",
+    "census2021Count": 85695,
+    "expected": {
+     "central": 115.105,
+     "low": 99.533,
+     "high": 144.762
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.4508,
     "poisson95": [
@@ -11194,6 +11206,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Afghanistan",
+    "census2021Count": 85695,
+    "expected": {
+     "central": 897.878,
+     "low": 774.381,
+     "high": 1132.255
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2662,
     "poisson95": [
@@ -11243,6 +11262,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Afghanistan",
+    "census2021Count": 85695,
+    "expected": {
+     "central": 728.034,
+     "low": 639.618,
+     "high": 896.85
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.6909,
     "poisson95": [
@@ -11292,6 +11318,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Afghanistan",
+    "census2021Count": 85695,
+    "expected": {
+     "central": 222.259,
+     "low": 195.176,
+     "high": 274.045
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.7064,
     "poisson95": [
@@ -11341,6 +11374,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Afghanistan",
+    "census2021Count": 85695,
+    "expected": {
+     "central": 295.003,
+     "low": 282.48,
+     "high": 318.39
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4203,
     "poisson95": [
@@ -11390,6 +11430,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Afghanistan",
+    "census2021Count": 85695,
+    "expected": {
+     "central": 2050.658,
+     "low": 1785.308,
+     "high": 2555.89
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.5498,
     "poisson95": [
@@ -11439,6 +11486,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Albania",
+    "census2021Count": 68675,
+    "expected": {
+     "central": 102.221,
+     "low": 91.909,
+     "high": 121.951
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.8951,
     "poisson95": [
@@ -11488,6 +11542,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Albania",
+    "census2021Count": 68675,
+    "expected": {
+     "central": 811.752,
+     "low": 729.238,
+     "high": 968.906
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2957,
     "poisson95": [
@@ -11537,6 +11598,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Albania",
+    "census2021Count": 68675,
+    "expected": {
+     "central": 683.098,
+     "low": 619.834,
+     "high": 802.359
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 13.6803,
     "poisson95": [
@@ -11586,6 +11654,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Albania",
+    "census2021Count": 68675,
+    "expected": {
+     "central": 190.835,
+     "low": 173.175,
+     "high": 224.155
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.352,
     "poisson95": [
@@ -11635,6 +11710,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Albania",
+    "census2021Count": 68675,
+    "expected": {
+     "central": 289.619,
+     "low": 276.319,
+     "high": 308.887
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4454,
     "poisson95": [
@@ -11684,6 +11766,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Albania",
+    "census2021Count": 68675,
+    "expected": {
+     "central": 1860.766,
+     "low": 1680.142,
+     "high": 2203.217
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 5.368,
     "poisson95": [
@@ -11733,6 +11822,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Algeria",
+    "census2021Count": 29841,
+    "expected": {
+     "central": 9.359,
+     "low": 8.941,
+     "high": 10.491
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 11.3789,
     "poisson95": [
@@ -11782,6 +11878,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Algeria",
+    "census2021Count": 29841,
+    "expected": {
+     "central": 249.877,
+     "low": 236.902,
+     "high": 285.278
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 4.2941,
     "poisson95": [
@@ -11831,6 +11934,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Algeria",
+    "census2021Count": 29841,
+    "expected": {
+     "central": 151.575,
+     "low": 144.653,
+     "high": 170.246
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 2.0518,
     "poisson95": [
@@ -11880,6 +11990,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Algeria",
+    "census2021Count": 29841,
+    "expected": {
+     "central": 51.436,
+     "low": 49.09,
+     "high": 57.768
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.6234,
     "poisson95": [
@@ -11929,6 +12046,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Algeria",
+    "census2021Count": 29841,
+    "expected": {
+     "central": 80.011,
+     "low": 78.717,
+     "high": 82.018
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.8874,
     "poisson95": [
@@ -11978,6 +12102,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Algeria",
+    "census2021Count": 29841,
+    "expected": {
+     "central": 505.216,
+     "low": 480.425,
+     "high": 572.566
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 3.259,
     "poisson95": [
@@ -12027,6 +12158,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: Central and Western Africa: Angola",
+    "census2021Count": 19716,
+    "expected": {
+     "central": 93.382,
+     "low": 92.828,
+     "high": 112.126
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.8781,
     "poisson95": [
@@ -12076,6 +12214,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: Central and Western Africa: Angola",
+    "census2021Count": 19716,
+    "expected": {
+     "central": 282.359,
+     "low": 280.646,
+     "high": 344.304
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.68,
     "poisson95": [
@@ -12125,6 +12270,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Bangladesh",
+    "census2021Count": 273046,
+    "expected": {
+     "central": 285.833,
+     "low": 265.21,
+     "high": 307.28
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.5318,
     "poisson95": [
@@ -12174,6 +12326,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Bangladesh",
+    "census2021Count": 273046,
+    "expected": {
+     "central": 2337.705,
+     "low": 2163.628,
+     "high": 2519.048
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.0669,
     "poisson95": [
@@ -12223,6 +12382,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Bangladesh",
+    "census2021Count": 273046,
+    "expected": {
+     "central": 1440.106,
+     "low": 1345.422,
+     "high": 1538.692
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.209,
     "poisson95": [
@@ -12272,6 +12438,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Bangladesh",
+    "census2021Count": 273046,
+    "expected": {
+     "central": 713.086,
+     "low": 697.16,
+     "high": 728.597
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.129,
     "poisson95": [
@@ -12321,6 +12494,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Bangladesh",
+    "census2021Count": 273046,
+    "expected": {
+     "central": 4705.258,
+     "low": 4373.413,
+     "high": 5050.751
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1489,
     "poisson95": [
@@ -12370,6 +12550,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: South America: Brazil",
+    "census2021Count": 111479,
+    "expected": {
+     "central": 668.75,
+     "low": 638.388,
+     "high": 737.116
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.3858,
     "poisson95": [
@@ -12419,6 +12606,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: South America: Brazil",
+    "census2021Count": 111479,
+    "expected": {
+     "central": 203.522,
+     "low": 194.238,
+     "high": 224.229
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.3194,
     "poisson95": [
@@ -12468,6 +12662,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: South America: Brazil",
+    "census2021Count": 111479,
+    "expected": {
+     "central": 333.132,
+     "low": 323.957,
+     "high": 339.325
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1831,
     "poisson95": [
@@ -12517,6 +12718,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: South America: Brazil",
+    "census2021Count": 111479,
+    "expected": {
+     "central": 1994.306,
+     "low": 1899.733,
+     "high": 2216.371
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2191,
     "poisson95": [
@@ -12566,6 +12774,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Bulgaria",
+    "census2021Count": 150264,
+    "expected": {
+     "central": 147.5,
+     "low": 138.293,
+     "high": 147.899
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.539,
     "poisson95": [
@@ -12615,6 +12830,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Bulgaria",
+    "census2021Count": 150264,
+    "expected": {
+     "central": 1234.835,
+     "low": 1159.239,
+     "high": 1238.445
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.7944,
     "poisson95": [
@@ -12664,6 +12886,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Bulgaria",
+    "census2021Count": 150264,
+    "expected": {
+     "central": 951.033,
+     "low": 887.953,
+     "high": 953.174
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.491,
     "poisson95": [
@@ -12713,6 +12942,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Bulgaria",
+    "census2021Count": 150264,
+    "expected": {
+     "central": 288.951,
+     "low": 269.651,
+     "high": 289.577
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.8167,
     "poisson95": [
@@ -12762,6 +12998,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Bulgaria",
+    "census2021Count": 150264,
+    "expected": {
+     "central": 507.826,
+     "low": 464.405,
+     "high": 507.826
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1871,
     "poisson95": [
@@ -12811,6 +13054,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Bulgaria",
+    "census2021Count": 150264,
+    "expected": {
+     "central": 2735.846,
+     "low": 2561.177,
+     "high": 2742.883
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.6636,
     "poisson95": [
@@ -12860,6 +13110,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: South America: Chile",
+    "census2021Count": 7885,
+    "expected": {
+     "central": 52.197,
+     "low": 49.159,
+     "high": 59.082
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.5997,
     "poisson95": [
@@ -12909,6 +13166,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: South America: Chile",
+    "census2021Count": 7885,
+    "expected": {
+     "central": 108.646,
+     "low": 102.675,
+     "high": 122.1
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.9756,
     "poisson95": [
@@ -12958,6 +13222,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Eastern Asia: China",
+    "census2021Count": 182383,
+    "expected": {
+     "central": 1274.922,
+     "low": 1202.467,
+     "high": 1486.843
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.0757,
     "poisson95": [
@@ -12971,6 +13242,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Middle East and Asia: Eastern Asia: China",
+    "census2021Count": 108873,
+    "expected": {
+     "central": 956.697,
+     "low": 870.461,
+     "high": 1239.164
+    },
     "passportOverBirthCensus": 0.5969,
     "ratioCentral": 0.1009,
     "poisson95": [
@@ -13019,6 +13297,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Eastern Asia: China",
+    "census2021Count": 182383,
+    "expected": {
+     "central": 3328.111,
+     "low": 3128.587,
+     "high": 3928.555
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.0751,
     "poisson95": [
@@ -13032,6 +13317,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Middle East and Asia: Eastern Asia: China",
+    "census2021Count": 108873,
+    "expected": {
+     "central": 2380.163,
+     "low": 2155.751,
+     "high": 3135.308
+    },
     "passportOverBirthCensus": 0.5969,
     "ratioCentral": 0.105,
     "poisson95": [
@@ -13080,6 +13372,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: South America: Colombia",
+    "census2021Count": 37830,
+    "expected": {
+     "central": 249.585,
+     "low": 240.874,
+     "high": 293.166
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4147,
     "poisson95": [
@@ -13129,6 +13428,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: South America: Colombia",
+    "census2021Count": 37830,
+    "expected": {
+     "central": 535.422,
+     "low": 517.88,
+     "high": 622.485
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4679,
     "poisson95": [
@@ -13178,6 +13484,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Czechia",
+    "census2021Count": 46180,
+    "expected": {
+     "central": 292.526,
+     "low": 284.922,
+     "high": 299.35
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.8802,
     "poisson95": [
@@ -13227,6 +13540,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Czechia",
+    "census2021Count": 46180,
+    "expected": {
+     "central": 223.322,
+     "low": 217.469,
+     "high": 227.531
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.3031,
     "poisson95": [
@@ -13276,6 +13596,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Czechia",
+    "census2021Count": 46180,
+    "expected": {
+     "central": 68.647,
+     "low": 66.879,
+     "high": 69.953
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 2.0977,
     "poisson95": [
@@ -13325,6 +13652,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Czechia",
+    "census2021Count": 46180,
+    "expected": {
+     "central": 122.258,
+     "low": 117.908,
+     "high": 122.258
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.7525,
     "poisson95": [
@@ -13374,6 +13708,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Czechia",
+    "census2021Count": 46180,
+    "expected": {
+     "central": 643.996,
+     "low": 627.304,
+     "high": 657.593
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.6724,
     "poisson95": [
@@ -13423,6 +13764,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Egypt",
+    "census2021Count": 43529,
+    "expected": {
+     "central": 302.91,
+     "low": 273.92,
+     "high": 321.757
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.5596,
     "poisson95": [
@@ -13472,6 +13820,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Egypt",
+    "census2021Count": 43529,
+    "expected": {
+     "central": 229.152,
+     "low": 209.721,
+     "high": 241.869
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.6459,
     "poisson95": [
@@ -13521,6 +13876,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Egypt",
+    "census2021Count": 43529,
+    "expected": {
+     "central": 680.672,
+     "low": 619.235,
+     "high": 720.748
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.6339,
     "poisson95": [
@@ -13570,6 +13932,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Eritrea",
+    "census2021Count": 36382,
+    "expected": {
+     "central": 44.236,
+     "low": 39.23,
+     "high": 52.304
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 2.6336,
     "poisson95": [
@@ -13619,6 +13988,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Eritrea",
+    "census2021Count": 36382,
+    "expected": {
+     "central": 361.368,
+     "low": 319.723,
+     "high": 428.629
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4898,
     "poisson95": [
@@ -13668,6 +14044,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Eritrea",
+    "census2021Count": 36382,
+    "expected": {
+     "central": 304.994,
+     "low": 273.328,
+     "high": 354.879
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.6951,
     "poisson95": [
@@ -13717,6 +14100,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Eritrea",
+    "census2021Count": 36382,
+    "expected": {
+     "central": 92.61,
+     "low": 82.971,
+     "high": 107.731
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.285,
     "poisson95": [
@@ -13766,6 +14156,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Eritrea",
+    "census2021Count": 36382,
+    "expected": {
+     "central": 124.777,
+     "low": 118.696,
+     "high": 131.893
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.6892,
     "poisson95": [
@@ -13815,6 +14212,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Eritrea",
+    "census2021Count": 36382,
+    "expected": {
+     "central": 839.982,
+     "low": 748.148,
+     "high": 986.414
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.8078,
     "poisson95": [
@@ -13864,6 +14268,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Ethiopia",
+    "census2021Count": 22149,
+    "expected": {
+     "central": 114.448,
+     "low": 109.163,
+     "high": 127.415
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.7034,
     "poisson95": [
@@ -13913,6 +14324,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Ethiopia",
+    "census2021Count": 22149,
+    "expected": {
+     "central": 346.123,
+     "low": 328.681,
+     "high": 388.241
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.6024,
     "poisson95": [
@@ -13962,6 +14380,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: France",
+    "census2021Count": 155323,
+    "expected": {
+     "central": 1019.588,
+     "low": 995.46,
+     "high": 1022.349
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2638,
     "poisson95": [
@@ -13975,6 +14400,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: France",
+    "census2021Count": 163500,
+    "expected": {
+     "central": 974.618,
+     "low": 957.11,
+     "high": 1036.745
+    },
     "passportOverBirthCensus": 1.0526,
     "ratioCentral": 0.276,
     "poisson95": [
@@ -14023,6 +14455,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: France",
+    "census2021Count": 155323,
+    "expected": {
+     "central": 826.089,
+     "low": 804.809,
+     "high": 827.808
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.3014,
     "poisson95": [
@@ -14036,6 +14475,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: France",
+    "census2021Count": 163500,
+    "expected": {
+     "central": 786.072,
+     "low": 770.972,
+     "high": 828.681
+    },
     "passportOverBirthCensus": 1.0526,
     "ratioCentral": 0.3168,
     "poisson95": [
@@ -14084,6 +14530,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: France",
+    "census2021Count": 155323,
+    "expected": {
+     "central": 252.102,
+     "low": 245.605,
+     "high": 252.611
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.357,
     "poisson95": [
@@ -14097,6 +14550,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: France",
+    "census2021Count": 163500,
+    "expected": {
+     "central": 243.885,
+     "low": 239.268,
+     "high": 257.161
+    },
     "passportOverBirthCensus": 1.0526,
     "ratioCentral": 0.369,
     "poisson95": [
@@ -14145,6 +14605,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: France",
+    "census2021Count": 155323,
+    "expected": {
+     "central": 430.949,
+     "low": 414.783,
+     "high": 430.949
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2158,
     "poisson95": [
@@ -14158,6 +14625,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: France",
+    "census2021Count": 163500,
+    "expected": {
+     "central": 426.49,
+     "low": 413.42,
+     "high": 433.385
+    },
     "passportOverBirthCensus": 1.0526,
     "ratioCentral": 0.2181,
     "poisson95": [
@@ -14206,6 +14680,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: France",
+    "census2021Count": 155323,
+    "expected": {
+     "central": 2321.305,
+     "low": 2263.993,
+     "high": 2326.814
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.3074,
     "poisson95": [
@@ -14219,6 +14700,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: France",
+    "census2021Count": 163500,
+    "expected": {
+     "central": 2220.261,
+     "low": 2179.253,
+     "high": 2351.047
+    },
     "passportOverBirthCensus": 1.0526,
     "ratioCentral": 0.3214,
     "poisson95": [
@@ -14267,6 +14755,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: Central and Western Africa: The Gambia",
+    "census2021Count": 17400,
+    "expected": {
+     "central": 140.761,
+     "low": 135.928,
+     "high": 164.987
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4582,
     "poisson95": [
@@ -14316,6 +14811,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: Central and Western Africa: The Gambia",
+    "census2021Count": 17400,
+    "expected": {
+     "central": 103.459,
+     "low": 100.345,
+     "high": 118.638
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.9718,
     "poisson95": [
@@ -14365,6 +14867,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: Central and Western Africa: The Gambia",
+    "census2021Count": 17400,
+    "expected": {
+     "central": 307.308,
+     "low": 297.394,
+     "high": 356.391
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.1552,
     "poisson95": [
@@ -14414,6 +14923,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Georgia",
+    "census2021Count": 5041,
+    "expected": {
+     "central": 45.127,
+     "low": 39.461,
+     "high": 58.733
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 4.4541,
     "poisson95": [
@@ -14463,6 +14979,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Georgia",
+    "census2021Count": 5041,
+    "expected": {
+     "central": 93.247,
+     "low": 82.179,
+     "high": 119.718
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 2.7829,
     "poisson95": [
@@ -14512,6 +15035,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Germany",
+    "census2021Count": 263365,
+    "expected": {
+     "central": 1486.821,
+     "low": 1463.867,
+     "high": 1487.337
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.0726,
     "poisson95": [
@@ -14525,6 +15055,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Germany",
+    "census2021Count": 119351,
+    "expected": {
+     "central": 607.774,
+     "low": 589.688,
+     "high": 625.5
+    },
     "passportOverBirthCensus": 0.4532,
     "ratioCentral": 0.1777,
     "poisson95": [
@@ -14573,6 +15110,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Germany",
+    "census2021Count": 263365,
+    "expected": {
+     "central": 1122.654,
+     "low": 1106.539,
+     "high": 1122.953
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1229,
     "poisson95": [
@@ -14586,6 +15130,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Germany",
+    "census2021Count": 119351,
+    "expected": {
+     "central": 497.263,
+     "low": 482.895,
+     "high": 510.164
+    },
     "passportOverBirthCensus": 0.4532,
     "ratioCentral": 0.2775,
     "poisson95": [
@@ -14634,6 +15185,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Germany",
+    "census2021Count": 263365,
+    "expected": {
+     "central": 3290.061,
+     "low": 3241.158,
+     "high": 3291.064
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1085,
     "poisson95": [
@@ -14647,6 +15205,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Germany",
+    "census2021Count": 119351,
+    "expected": {
+     "central": 1404.663,
+     "low": 1363.517,
+     "high": 1443.32
+    },
     "passportOverBirthCensus": 0.4532,
     "ratioCentral": 0.2542,
     "poisson95": [
@@ -14695,6 +15260,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: Central and Western Africa: Ghana",
+    "census2021Count": 132566,
+    "expected": {
+     "central": 1039.616,
+     "low": 902.81,
+     "high": 1176.547
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.0972,
     "poisson95": [
@@ -14708,6 +15280,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Africa: Central and Western Africa: Ghana",
+    "census2021Count": 47966,
+    "expected": {
+     "central": 581.571,
+     "low": 414.123,
+     "high": 783.098
+    },
     "passportOverBirthCensus": 0.3618,
     "ratioCentral": 0.1737,
     "poisson95": [
@@ -14756,6 +15335,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: Central and Western Africa: Ghana",
+    "census2021Count": 132566,
+    "expected": {
+     "central": 688.039,
+     "low": 608.622,
+     "high": 766.706
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1875,
     "poisson95": [
@@ -14769,6 +15355,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Africa: Central and Western Africa: Ghana",
+    "census2021Count": 47966,
+    "expected": {
+     "central": 405.593,
+     "low": 299.206,
+     "high": 530.147
+    },
     "passportOverBirthCensus": 0.3618,
     "ratioCentral": 0.3181,
     "poisson95": [
@@ -14817,6 +15410,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: Central and Western Africa: Ghana",
+    "census2021Count": 132566,
+    "expected": {
+     "central": 308.715,
+     "low": 298.763,
+     "high": 316.574
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1749,
     "poisson95": [
@@ -14830,6 +15430,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Africa: Central and Western Africa: Ghana",
+    "census2021Count": 47966,
+    "expected": {
+     "central": 145.427,
+     "low": 131.401,
+     "high": 157.104
+    },
     "passportOverBirthCensus": 0.3618,
     "ratioCentral": 0.3713,
     "poisson95": [
@@ -14878,6 +15485,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: Central and Western Africa: Ghana",
+    "census2021Count": 132566,
+    "expected": {
+     "central": 2166.442,
+     "low": 1897.746,
+     "high": 2434.022
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1652,
     "poisson95": [
@@ -14891,6 +15505,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Africa: Central and Western Africa: Ghana",
+    "census2021Count": 47966,
+    "expected": {
+     "central": 1231.108,
+     "low": 891.557,
+     "high": 1634.234
+    },
     "passportOverBirthCensus": 0.3618,
     "ratioCentral": 0.2908,
     "poisson95": [
@@ -14939,6 +15560,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Greece",
+    "census2021Count": 80114,
+    "expected": {
+     "central": 536.987,
+     "low": 502.301,
+     "high": 537.3
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.7505,
     "poisson95": [
@@ -14988,6 +15616,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Greece",
+    "census2021Count": 80114,
+    "expected": {
+     "central": 1487.954,
+     "low": 1391.546,
+     "high": 1488.936
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.3464,
     "poisson95": [
@@ -15037,6 +15672,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Hungary",
+    "census2021Count": 95406,
+    "expected": {
+     "central": 733.182,
+     "low": 711.113,
+     "high": 754.472
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.3901,
     "poisson95": [
@@ -15086,6 +15728,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Hungary",
+    "census2021Count": 95406,
+    "expected": {
+     "central": 542.207,
+     "low": 525.694,
+     "high": 555.032
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.225,
     "poisson95": [
@@ -15135,6 +15784,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Hungary",
+    "census2021Count": 95406,
+    "expected": {
+     "central": 164.549,
+     "low": 159.602,
+     "high": 168.439
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.6199,
     "poisson95": [
@@ -15184,6 +15840,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Hungary",
+    "census2021Count": 95406,
+    "expected": {
+     "central": 302.822,
+     "low": 290.036,
+     "high": 302.822
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2213,
     "poisson95": [
@@ -15233,6 +15896,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Hungary",
+    "census2021Count": 95406,
+    "expected": {
+     "central": 1588.417,
+     "low": 1540.676,
+     "high": 1630.37
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.3812,
     "poisson95": [
@@ -15282,6 +15952,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: India",
+    "census2021Count": 920372,
+    "expected": {
+     "central": 1056.731,
+     "low": 905.466,
+     "high": 1204.153
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.3653,
     "poisson95": [
@@ -15295,6 +15972,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Middle East and Asia: Southern Asia: India",
+    "census2021Count": 369224,
+    "expected": {
+     "central": 640.572,
+     "low": 474.077,
+     "high": 836.312
+    },
     "passportOverBirthCensus": 0.4012,
     "ratioCentral": 0.6026,
     "poisson95": [
@@ -15343,6 +16027,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: India",
+    "census2021Count": 920372,
+    "expected": {
+     "central": 8119.687,
+     "low": 6933.399,
+     "high": 9292.043
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.0921,
     "poisson95": [
@@ -15356,6 +16047,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Middle East and Asia: Southern Asia: India",
+    "census2021Count": 369224,
+    "expected": {
+     "central": 5490.548,
+     "low": 4050.721,
+     "high": 7199.403
+    },
     "passportOverBirthCensus": 0.4012,
     "ratioCentral": 0.1362,
     "poisson95": [
@@ -15404,6 +16102,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: India",
+    "census2021Count": 920372,
+    "expected": {
+     "central": 5612.254,
+     "low": 4867.499,
+     "high": 6332.572
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.059,
     "poisson95": [
@@ -15417,6 +16122,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Middle East and Asia: Southern Asia: India",
+    "census2021Count": 369224,
+    "expected": {
+     "central": 4059.189,
+     "low": 3062.585,
+     "high": 5217.239
+    },
     "passportOverBirthCensus": 0.4012,
     "ratioCentral": 0.0815,
     "poisson95": [
@@ -15465,6 +16177,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: India",
+    "census2021Count": 920372,
+    "expected": {
+     "central": 1757.645,
+     "low": 1523.969,
+     "high": 1982.568
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1001,
     "poisson95": [
@@ -15478,6 +16197,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Middle East and Asia: Southern Asia: India",
+    "census2021Count": 369224,
+    "expected": {
+     "central": 1176.925,
+     "low": 888.105,
+     "high": 1510.773
+    },
     "passportOverBirthCensus": 0.4012,
     "ratioCentral": 0.1495,
     "poisson95": [
@@ -15526,6 +16252,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: India",
+    "census2021Count": 920372,
+    "expected": {
+     "central": 2336.874,
+     "low": 2204.003,
+     "high": 2447.622
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.0698,
     "poisson95": [
@@ -15539,6 +16272,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Middle East and Asia: Southern Asia: India",
+    "census2021Count": 369224,
+    "expected": {
+     "central": 1329.29,
+     "low": 1155.692,
+     "high": 1496.626
+    },
     "passportOverBirthCensus": 0.4012,
     "ratioCentral": 0.1226,
     "poisson95": [
@@ -15587,6 +16327,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: India",
+    "census2021Count": 920372,
+    "expected": {
+     "central": 17220.177,
+     "low": 14813.174,
+     "high": 19573.241
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.0995,
     "poisson95": [
@@ -15600,6 +16347,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Middle East and Asia: Southern Asia: India",
+    "census2021Count": 369224,
+    "expected": {
+     "central": 11836.675,
+     "low": 8828.183,
+     "high": 15368.847
+    },
     "passportOverBirthCensus": 0.4012,
     "ratioCentral": 0.1448,
     "poisson95": [
@@ -15648,6 +16402,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: India",
+    "census2021Count": 920372,
+    "expected": {
+     "central": 193.85,
+     "low": 166.145,
+     "high": 220.69
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.7944,
     "poisson95": [
@@ -15661,6 +16422,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Middle East and Asia: Southern Asia: India",
+    "census2021Count": 369224,
+    "expected": {
+     "central": 122.266,
+     "low": 90.605,
+     "high": 159.107
+    },
     "passportOverBirthCensus": 0.4012,
     "ratioCentral": 1.2596,
     "poisson95": [
@@ -15709,6 +16477,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Iran",
+    "census2021Count": 109149,
+    "expected": {
+     "central": 128.831,
+     "low": 120.237,
+     "high": 144.578
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.1255,
     "poisson95": [
@@ -15758,6 +16533,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Iran",
+    "census2021Count": 109149,
+    "expected": {
+     "central": 945.908,
+     "low": 882.319,
+     "high": 1064.297
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.6364,
     "poisson95": [
@@ -15807,6 +16589,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Iran",
+    "census2021Count": 109149,
+    "expected": {
+     "central": 698.276,
+     "low": 655.185,
+     "high": 775.628
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.8893,
     "poisson95": [
@@ -15856,6 +16645,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Iran",
+    "census2021Count": 109149,
+    "expected": {
+     "central": 217.067,
+     "low": 203.617,
+     "high": 241.081
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.9767,
     "poisson95": [
@@ -15905,6 +16701,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Iran",
+    "census2021Count": 109149,
+    "expected": {
+     "central": 323.135,
+     "low": 312.142,
+     "high": 335.573
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4611,
     "poisson95": [
@@ -15954,6 +16757,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Iran",
+    "census2021Count": 109149,
+    "expected": {
+     "central": 2071.913,
+     "low": 1938.066,
+     "high": 2316.649
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.7949,
     "poisson95": [
@@ -16003,6 +16813,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Iraq",
+    "census2021Count": 89387,
+    "expected": {
+     "central": 100.977,
+     "low": 93.129,
+     "high": 108.809
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.2181,
     "poisson95": [
@@ -16052,6 +16869,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Iraq",
+    "census2021Count": 89387,
+    "expected": {
+     "central": 773.241,
+     "low": 711.201,
+     "high": 834.124
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.3712,
     "poisson95": [
@@ -16101,6 +16925,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Iraq",
+    "census2021Count": 89387,
+    "expected": {
+     "central": 548.304,
+     "low": 510.224,
+     "high": 586.963
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.1417,
     "poisson95": [
@@ -16150,6 +16981,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Iraq",
+    "census2021Count": 89387,
+    "expected": {
+     "central": 174.013,
+     "low": 161.944,
+     "high": 186.346
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.3217,
     "poisson95": [
@@ -16199,6 +17037,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Iraq",
+    "census2021Count": 89387,
+    "expected": {
+     "central": 256.779,
+     "low": 251.978,
+     "high": 262.579
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.6504,
     "poisson95": [
@@ -16248,6 +17093,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Iraq",
+    "census2021Count": 89387,
+    "expected": {
+     "central": 1662.251,
+     "low": 1537.555,
+     "high": 1786.694
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.798,
     "poisson95": [
@@ -16297,6 +17149,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Ireland",
+    "census2021Count": 324670,
+    "expected": {
+     "central": 189.35,
+     "low": 186.798,
+     "high": 189.616
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.6047,
     "poisson95": [
@@ -16310,6 +17169,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Ireland",
+    "census2021Count": 364731,
+    "expected": {
+     "central": 248.677,
+     "low": 237.033,
+     "high": 249.744
+    },
     "passportOverBirthCensus": 1.1234,
     "ratioCentral": 0.4604,
     "poisson95": [
@@ -16358,6 +17224,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Ireland",
+    "census2021Count": 324670,
+    "expected": {
+     "central": 57.802,
+     "low": 56.915,
+     "high": 57.866
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.8858,
     "poisson95": [
@@ -16371,6 +17244,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Ireland",
+    "census2021Count": 364731,
+    "expected": {
+     "central": 95.656,
+     "low": 91.545,
+     "high": 95.993
+    },
     "passportOverBirthCensus": 1.1234,
     "ratioCentral": 1.1395,
     "poisson95": [
@@ -16419,6 +17299,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Ireland",
+    "census2021Count": 324670,
+    "expected": {
+     "central": 1082.659,
+     "low": 1067.062,
+     "high": 1084.388
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 2.3322,
     "poisson95": [
@@ -16432,6 +17319,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Ireland",
+    "census2021Count": 364731,
+    "expected": {
+     "central": 1621.705,
+     "low": 1543.321,
+     "high": 1629.148
+    },
     "passportOverBirthCensus": 1.1234,
     "ratioCentral": 1.557,
     "poisson95": [
@@ -16480,6 +17374,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Ireland",
+    "census2021Count": 324670,
+    "expected": {
+     "central": 772.199,
+     "low": 760.999,
+     "high": 773.151
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.8029,
     "poisson95": [
@@ -16493,6 +17394,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Ireland",
+    "census2021Count": 364731,
+    "expected": {
+     "central": 1246.172,
+     "low": 1192.118,
+     "high": 1250.84
+    },
     "passportOverBirthCensus": 1.1234,
     "ratioCentral": 0.4975,
     "poisson95": [
@@ -16541,6 +17449,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Ireland",
+    "census2021Count": 324670,
+    "expected": {
+     "central": 263.675,
+     "low": 259.849,
+     "high": 263.994
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.0885,
     "poisson95": [
@@ -16554,6 +17469,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Ireland",
+    "census2021Count": 364731,
+    "expected": {
+     "central": 407.74,
+     "low": 389.93,
+     "high": 409.259
+    },
     "passportOverBirthCensus": 1.1234,
     "ratioCentral": 0.7039,
     "poisson95": [
@@ -16602,6 +17524,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Ireland",
+    "census2021Count": 324670,
+    "expected": {
+     "central": 436.566,
+     "low": 429.024,
+     "high": 436.566
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.1018,
     "poisson95": [
@@ -16615,6 +17544,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Ireland",
+    "census2021Count": 364731,
+    "expected": {
+     "central": 659.989,
+     "low": 644.958,
+     "high": 660.414
+    },
     "passportOverBirthCensus": 1.1234,
     "ratioCentral": 0.7288,
     "poisson95": [
@@ -16663,6 +17599,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Ireland",
+    "census2021Count": 324670,
+    "expected": {
+     "central": 2407.698,
+     "low": 2373.034,
+     "high": 2411.087
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.5338,
     "poisson95": [
@@ -16676,6 +17619,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Ireland",
+    "census2021Count": 364731,
+    "expected": {
+     "central": 3682.439,
+     "low": 3513.557,
+     "high": 3697.735
+    },
     "passportOverBirthCensus": 1.1234,
     "ratioCentral": 1.0029,
     "poisson95": [
@@ -16724,6 +17674,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Italy",
+    "census2021Count": 276667,
+    "expected": {
+     "central": 230.018,
+     "low": 217.764,
+     "high": 230.141
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.5065,
     "poisson95": [
@@ -16737,6 +17694,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Italy",
+    "census2021Count": 368744,
+    "expected": {
+     "central": 301.837,
+     "low": 293.88,
+     "high": 320.164
+    },
     "passportOverBirthCensus": 1.3328,
     "ratioCentral": 0.386,
     "poisson95": [
@@ -16785,6 +17749,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Italy",
+    "census2021Count": 276667,
+    "expected": {
+     "central": 1723.842,
+     "low": 1634.192,
+     "high": 1724.825
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1734,
     "poisson95": [
@@ -16798,6 +17769,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Italy",
+    "census2021Count": 368744,
+    "expected": {
+     "central": 2297.615,
+     "low": 2238.334,
+     "high": 2440.435
+    },
     "passportOverBirthCensus": 1.3328,
     "ratioCentral": 0.1301,
     "poisson95": [
@@ -16846,6 +17824,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Italy",
+    "census2021Count": 276667,
+    "expected": {
+     "central": 1501.226,
+     "low": 1417.849,
+     "high": 1501.888
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4157,
     "poisson95": [
@@ -16859,6 +17844,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Italy",
+    "census2021Count": 368744,
+    "expected": {
+     "central": 1923.715,
+     "low": 1865.532,
+     "high": 2024.347
+    },
     "passportOverBirthCensus": 1.3328,
     "ratioCentral": 0.3244,
     "poisson95": [
@@ -16907,6 +17899,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Italy",
+    "census2021Count": 276667,
+    "expected": {
+     "central": 472.552,
+     "low": 446.216,
+     "high": 472.754
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.3809,
     "poisson95": [
@@ -16920,6 +17919,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Italy",
+    "census2021Count": 368744,
+    "expected": {
+     "central": 607.253,
+     "low": 588.953,
+     "high": 639.14
+    },
     "passportOverBirthCensus": 1.3328,
     "ratioCentral": 0.2964,
     "poisson95": [
@@ -16968,6 +17974,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Italy",
+    "census2021Count": 276667,
+    "expected": {
+     "central": 761.874,
+     "low": 709.532,
+     "high": 761.874
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2021,
     "poisson95": [
@@ -16981,6 +17994,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Italy",
+    "census2021Count": 368744,
+    "expected": {
+     "central": 1015.401,
+     "low": 965.373,
+     "high": 1029.29
+    },
     "passportOverBirthCensus": 1.3328,
     "ratioCentral": 0.1517,
     "poisson95": [
@@ -17029,6 +18049,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Italy",
+    "census2021Count": 276667,
+    "expected": {
+     "central": 4128.253,
+     "low": 3905.582,
+     "high": 4130.311
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.3155,
     "poisson95": [
@@ -17042,6 +18069,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Italy",
+    "census2021Count": 368744,
+    "expected": {
+     "central": 5379.663,
+     "low": 5228.516,
+     "high": 5686.573
+    },
     "passportOverBirthCensus": 1.3328,
     "ratioCentral": 0.2421,
     "poisson95": [
@@ -17090,6 +18124,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: The Caribbean: Jamaica",
+    "census2021Count": 142162,
+    "expected": {
+     "central": 79.469,
+     "low": 78.289,
+     "high": 99.252
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.0067,
     "poisson95": [
@@ -17139,6 +18180,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: The Caribbean: Jamaica",
+    "census2021Count": 142162,
+    "expected": {
+     "central": 467.72,
+     "low": 460.306,
+     "high": 590.374
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4297,
     "poisson95": [
@@ -17188,6 +18236,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: The Caribbean: Jamaica",
+    "census2021Count": 142162,
+    "expected": {
+     "central": 317.189,
+     "low": 312.424,
+     "high": 388.031
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 2.601,
     "poisson95": [
@@ -17237,6 +18292,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: The Caribbean: Jamaica",
+    "census2021Count": 142162,
+    "expected": {
+     "central": 103.538,
+     "low": 101.976,
+     "high": 126.815
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 2.1441,
     "poisson95": [
@@ -17286,6 +18348,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: The Caribbean: Jamaica",
+    "census2021Count": 142162,
+    "expected": {
+     "central": 180.385,
+     "low": 178.032,
+     "high": 188.886
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.9535,
     "poisson95": [
@@ -17335,6 +18404,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: The Caribbean: Jamaica",
+    "census2021Count": 142162,
+    "expected": {
+     "central": 1004.26,
+     "low": 988.779,
+     "high": 1249.236
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.3672,
     "poisson95": [
@@ -17384,6 +18460,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Kenya",
+    "census2021Count": 134940,
+    "expected": {
+     "central": 299.92,
+     "low": 289.011,
+     "high": 346.971
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2767,
     "poisson95": [
@@ -17433,6 +18516,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Kenya",
+    "census2021Count": 134940,
+    "expected": {
+     "central": 958.802,
+     "low": 921.06,
+     "high": 1121.519
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2102,
     "poisson95": [
@@ -17482,6 +18572,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Kuwait",
+    "census2021Count": 22181,
+    "expected": {
+     "central": 169.266,
+     "low": 163.534,
+     "high": 197.733
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4608,
     "poisson95": [
@@ -17531,6 +18628,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Kuwait",
+    "census2021Count": 22181,
+    "expected": {
+     "central": 148.009,
+     "low": 143.742,
+     "high": 169.402
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.5675,
     "poisson95": [
@@ -17580,6 +18684,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Kuwait",
+    "census2021Count": 22181,
+    "expected": {
+     "central": 405.375,
+     "low": 392.74,
+     "high": 468.558
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.5994,
     "poisson95": [
@@ -17629,6 +18740,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Latvia",
+    "census2021Count": 88580,
+    "expected": {
+     "central": 69.954,
+     "low": 68.664,
+     "high": 71.932
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.9006,
     "poisson95": [
@@ -17678,6 +18796,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Latvia",
+    "census2021Count": 88580,
+    "expected": {
+     "central": 630.897,
+     "low": 617.638,
+     "high": 648.979
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.8971,
     "poisson95": [
@@ -17727,6 +18852,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Latvia",
+    "census2021Count": 88580,
+    "expected": {
+     "central": 484.712,
+     "low": 474.93,
+     "high": 496.382
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.7262,
     "poisson95": [
@@ -17776,6 +18908,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Latvia",
+    "census2021Count": 88580,
+    "expected": {
+     "central": 148.602,
+     "low": 145.657,
+     "high": 152.207
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.393,
     "poisson95": [
@@ -17825,6 +18964,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Latvia",
+    "census2021Count": 88580,
+    "expected": {
+     "central": 265.191,
+     "low": 258.945,
+     "high": 265.954
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.0219,
     "poisson95": [
@@ -17874,6 +19020,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Latvia",
+    "census2021Count": 88580,
+    "expected": {
+     "central": 1395.694,
+     "low": 1367.144,
+     "high": 1432.56
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.8899,
     "poisson95": [
@@ -17923,6 +19076,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Libya",
+    "census2021Count": 17798,
+    "expected": {
+     "central": 115.899,
+     "low": 112.752,
+     "high": 138.053
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.5013,
     "poisson95": [
@@ -17972,6 +19132,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Libya",
+    "census2021Count": 17798,
+    "expected": {
+     "central": 84.866,
+     "low": 82.876,
+     "high": 98.786
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.196,
     "poisson95": [
@@ -18021,6 +19188,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Libya",
+    "census2021Count": 17798,
+    "expected": {
+     "central": 256.376,
+     "low": 249.887,
+     "high": 301.976
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.4412,
     "poisson95": [
@@ -18070,6 +19244,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Lithuania",
+    "census2021Count": 164163,
+    "expected": {
+     "central": 132.663,
+     "low": 129.504,
+     "high": 139.754
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.0252,
     "poisson95": [
@@ -18083,6 +19264,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Lithuania",
+    "census2021Count": 185160,
+    "expected": {
+     "central": 132.361,
+     "low": 129.536,
+     "high": 136.44
+    },
     "passportOverBirthCensus": 1.1279,
     "ratioCentral": 1.0275,
     "poisson95": [
@@ -18131,6 +19319,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Lithuania",
+    "census2021Count": 164163,
+    "expected": {
+     "central": 1183.176,
+     "low": 1150.634,
+     "high": 1246.379
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.9745,
     "poisson95": [
@@ -18144,6 +19339,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Lithuania",
+    "census2021Count": 185160,
+    "expected": {
+     "central": 1175.101,
+     "low": 1146.404,
+     "high": 1211.257
+    },
     "passportOverBirthCensus": 1.1279,
     "ratioCentral": 0.9812,
     "poisson95": [
@@ -18192,6 +19394,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Lithuania",
+    "census2021Count": 164163,
+    "expected": {
+     "central": 920.916,
+     "low": 897.233,
+     "high": 963.384
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.2162,
     "poisson95": [
@@ -18205,6 +19414,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Lithuania",
+    "census2021Count": 185160,
+    "expected": {
+     "central": 916.477,
+     "low": 895.391,
+     "high": 940.9
+    },
     "passportOverBirthCensus": 1.1279,
     "ratioCentral": 1.2221,
     "poisson95": [
@@ -18253,6 +19469,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Lithuania",
+    "census2021Count": 164163,
+    "expected": {
+     "central": 275.816,
+     "low": 268.834,
+     "high": 288.644
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.4466,
     "poisson95": [
@@ -18266,6 +19489,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Lithuania",
+    "census2021Count": 185160,
+    "expected": {
+     "central": 282.34,
+     "low": 275.958,
+     "high": 289.954
+    },
     "passportOverBirthCensus": 1.1279,
     "ratioCentral": 1.4132,
     "poisson95": [
@@ -18314,6 +19544,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Lithuania",
+    "census2021Count": 164163,
+    "expected": {
+     "central": 508.288,
+     "low": 493.98,
+     "high": 514.656
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.9817,
     "poisson95": [
@@ -18327,6 +19564,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Lithuania",
+    "census2021Count": 185160,
+    "expected": {
+     "central": 504.792,
+     "low": 492.02,
+     "high": 508.416
+    },
     "passportOverBirthCensus": 1.1279,
     "ratioCentral": 0.9885,
     "poisson95": [
@@ -18375,6 +19619,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Lithuania",
+    "census2021Count": 164163,
+    "expected": {
+     "central": 2623.586,
+     "low": 2554.278,
+     "high": 2754.439
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.0966,
     "poisson95": [
@@ -18388,6 +19639,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Lithuania",
+    "census2021Count": 185160,
+    "expected": {
+     "central": 2624.191,
+     "low": 2562.405,
+     "high": 2699.684
+    },
     "passportOverBirthCensus": 1.1279,
     "ratioCentral": 1.0963,
     "poisson95": [
@@ -18436,6 +19694,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: South-East Asia: Malaysia",
+    "census2021Count": 61503,
+    "expected": {
+     "central": 278.06,
+     "low": 258.4,
+     "high": 297.397
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2697,
     "poisson95": [
@@ -18449,6 +19714,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Middle East and Asia: South-East Asia: Malaysia",
+    "census2021Count": 32865,
+    "expected": {
+     "central": 229.051,
+     "low": 201.539,
+     "high": 287.463
+    },
     "passportOverBirthCensus": 0.5344,
     "ratioCentral": 0.3274,
     "poisson95": [
@@ -18497,6 +19769,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: South-East Asia: Malaysia",
+    "census2021Count": 61503,
+    "expected": {
+     "central": 764.136,
+     "low": 706.172,
+     "high": 821.45
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1747,
     "poisson95": [
@@ -18510,6 +19789,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Middle East and Asia: South-East Asia: Malaysia",
+    "census2021Count": 32865,
+    "expected": {
+     "central": 594.417,
+     "low": 518.483,
+     "high": 756.396
+    },
     "passportOverBirthCensus": 0.5344,
     "ratioCentral": 0.2246,
     "poisson95": [
@@ -18558,6 +19844,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Moldova",
+    "census2021Count": 55392,
+    "expected": {
+     "central": 499.962,
+     "low": 483.186,
+     "high": 582.718
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.169,
     "poisson95": [
@@ -18607,6 +19900,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Moldova",
+    "census2021Count": 55392,
+    "expected": {
+     "central": 1136.844,
+     "low": 1100.978,
+     "high": 1311.627
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1948,
     "poisson95": [
@@ -18656,6 +19956,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Morocco",
+    "census2021Count": 32658,
+    "expected": {
+     "central": 216.926,
+     "low": 200.094,
+     "high": 235.603
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.3415,
     "poisson95": [
@@ -18705,6 +20012,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Morocco",
+    "census2021Count": 32658,
+    "expected": {
+     "central": 138.628,
+     "low": 129.224,
+     "high": 149.091
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.1686,
     "poisson95": [
@@ -18754,6 +20068,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Morocco",
+    "census2021Count": 32658,
+    "expected": {
+     "central": 444.723,
+     "low": 412.204,
+     "high": 480.858
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.2873,
     "poisson95": [
@@ -18803,6 +20124,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Netherlands",
+    "census2021Count": 67387,
+    "expected": {
+     "central": 346.654,
+     "low": 340.381,
+     "high": 348.576
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2625,
     "poisson95": [
@@ -18852,6 +20180,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Netherlands",
+    "census2021Count": 67387,
+    "expected": {
+     "central": 362.496,
+     "low": 355.531,
+     "high": 364.049
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.3573,
     "poisson95": [
@@ -18901,6 +20236,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Netherlands",
+    "census2021Count": 67387,
+    "expected": {
+     "central": 114.643,
+     "low": 112.476,
+     "high": 115.139
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.9595,
     "poisson95": [
@@ -18950,6 +20292,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Netherlands",
+    "census2021Count": 67387,
+    "expected": {
+     "central": 166.478,
+     "low": 162.264,
+     "high": 166.478
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4986,
     "poisson95": [
@@ -18999,6 +20348,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Netherlands",
+    "census2021Count": 67387,
+    "expected": {
+     "central": 920.191,
+     "low": 903.009,
+     "high": 924.627
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.8444,
     "poisson95": [
@@ -19048,6 +20404,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: Central and Western Africa: Nigeria",
+    "census2021Count": 270763,
+    "expected": {
+     "central": 372.108,
+     "low": 280.126,
+     "high": 458.469
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4233,
     "poisson95": [
@@ -19061,6 +20424,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Africa: Central and Western Africa: Nigeria",
+    "census2021Count": 117634,
+    "expected": {
+     "central": 237.42,
+     "low": 155.024,
+     "high": 344.999
+    },
     "passportOverBirthCensus": 0.4345,
     "ratioCentral": 0.6634,
     "poisson95": [
@@ -19109,6 +20479,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: Central and Western Africa: Nigeria",
+    "census2021Count": 270763,
+    "expected": {
+     "central": 2988.429,
+     "low": 2233.576,
+     "high": 3699.498
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.0706,
     "poisson95": [
@@ -19122,6 +20499,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Africa: Central and Western Africa: Nigeria",
+    "census2021Count": 117634,
+    "expected": {
+     "central": 2043.098,
+     "low": 1326.229,
+     "high": 2981.869
+    },
     "passportOverBirthCensus": 0.4345,
     "ratioCentral": 0.1033,
     "poisson95": [
@@ -19170,6 +20554,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: Central and Western Africa: Nigeria",
+    "census2021Count": 270763,
+    "expected": {
+     "central": 1958.236,
+     "low": 1510.628,
+     "high": 2380.964
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2129,
     "poisson95": [
@@ -19183,6 +20574,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Africa: Central and Western Africa: Nigeria",
+    "census2021Count": 117634,
+    "expected": {
+     "central": 1367.153,
+     "low": 919.608,
+     "high": 1953.906
+    },
     "passportOverBirthCensus": 0.4345,
     "ratioCentral": 0.305,
     "poisson95": [
@@ -19231,6 +20629,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: Central and Western Africa: Nigeria",
+    "census2021Count": 270763,
+    "expected": {
+     "central": 629.352,
+     "low": 485.304,
+     "high": 765.394
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1859,
     "poisson95": [
@@ -19244,6 +20649,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Africa: Central and Western Africa: Nigeria",
+    "census2021Count": 117634,
+    "expected": {
+     "central": 428.016,
+     "low": 287.969,
+     "high": 611.652
+    },
     "passportOverBirthCensus": 0.4345,
     "ratioCentral": 0.2734,
     "poisson95": [
@@ -19292,6 +20704,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: Central and Western Africa: Nigeria",
+    "census2021Count": 270763,
+    "expected": {
+     "central": 732.815,
+     "low": 683.749,
+     "high": 779.341
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1842,
     "poisson95": [
@@ -19305,6 +20724,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Africa: Central and Western Africa: Nigeria",
+    "census2021Count": 117634,
+    "expected": {
+     "central": 397.112,
+     "low": 342.102,
+     "high": 462.456
+    },
     "passportOverBirthCensus": 0.4345,
     "ratioCentral": 0.34,
     "poisson95": [
@@ -19353,6 +20779,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: Central and Western Africa: Nigeria",
+    "census2021Count": 270763,
+    "expected": {
+     "central": 6188.453,
+     "low": 4694.132,
+     "high": 7597.482
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1567,
     "poisson95": [
@@ -19366,6 +20799,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Africa: Central and Western Africa: Nigeria",
+    "census2021Count": 117634,
+    "expected": {
+     "central": 4246.669,
+     "low": 2803.338,
+     "high": 6137.632
+    },
     "passportOverBirthCensus": 0.4345,
     "ratioCentral": 0.2283,
     "poisson95": [
@@ -19414,6 +20854,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Pakistan",
+    "census2021Count": 623555,
+    "expected": {
+     "central": 616.851,
+     "low": 573.506,
+     "high": 668.831
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.5026,
     "poisson95": [
@@ -19463,6 +20910,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Pakistan",
+    "census2021Count": 623555,
+    "expected": {
+     "central": 4802.664,
+     "low": 4452.395,
+     "high": 5218.484
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.0483,
     "poisson95": [
@@ -19512,6 +20966,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Pakistan",
+    "census2021Count": 623555,
+    "expected": {
+     "central": 3190.671,
+     "low": 2988.429,
+     "high": 3435.398
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1529,
     "poisson95": [
@@ -19561,6 +21022,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Pakistan",
+    "census2021Count": 623555,
+    "expected": {
+     "central": 1029.334,
+     "low": 964.201,
+     "high": 1108.256
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1525,
     "poisson95": [
@@ -19610,6 +21078,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Pakistan",
+    "census2021Count": 623555,
+    "expected": {
+     "central": 1543.251,
+     "low": 1515.618,
+     "high": 1579.078
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1231,
     "poisson95": [
@@ -19659,6 +21134,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Pakistan",
+    "census2021Count": 623555,
+    "expected": {
+     "central": 10031.518,
+     "low": 9345.164,
+     "high": 10853.613
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1237,
     "poisson95": [
@@ -19708,6 +21190,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Pakistan",
+    "census2021Count": 623555,
+    "expected": {
+     "central": 113.37,
+     "low": 105.456,
+     "high": 122.892
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.7806,
     "poisson95": [
@@ -19757,6 +21246,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Poland",
+    "census2021Count": 743082,
+    "expected": {
+     "central": 637.247,
+     "low": 623.969,
+     "high": 662.39
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.6811,
     "poisson95": [
@@ -19770,6 +21266,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Poland",
+    "census2021Count": 760153,
+    "expected": {
+     "central": 585.688,
+     "low": 573.407,
+     "high": 607.434
+    },
     "passportOverBirthCensus": 1.023,
     "ratioCentral": 0.741,
     "poisson95": [
@@ -19818,6 +21321,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Poland",
+    "census2021Count": 743082,
+    "expected": {
+     "central": 299.831,
+     "low": 292.789,
+     "high": 310.008
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4536,
     "poisson95": [
@@ -19831,6 +21341,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Poland",
+    "census2021Count": 760153,
+    "expected": {
+     "central": 312.612,
+     "low": 305.187,
+     "high": 322.455
+    },
     "passportOverBirthCensus": 1.023,
     "ratioCentral": 0.435,
     "poisson95": [
@@ -19879,6 +21396,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Poland",
+    "census2021Count": 743082,
+    "expected": {
+     "central": 5705.717,
+     "low": 5569.854,
+     "high": 5932.1
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4054,
     "poisson95": [
@@ -19892,6 +21416,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Poland",
+    "census2021Count": 760153,
+    "expected": {
+     "central": 5232.188,
+     "low": 5107.365,
+     "high": 5428.316
+    },
     "passportOverBirthCensus": 1.023,
     "ratioCentral": 0.4421,
     "poisson95": [
@@ -19940,6 +21471,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Poland",
+    "census2021Count": 743082,
+    "expected": {
+     "central": 196.267,
+     "low": 191.768,
+     "high": 203.594
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.6318,
     "poisson95": [
@@ -19953,6 +21491,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Poland",
+    "census2021Count": 760153,
+    "expected": {
+     "central": 184.808,
+     "low": 180.553,
+     "high": 191.307
+    },
     "passportOverBirthCensus": 1.023,
     "ratioCentral": 0.671,
     "poisson95": [
@@ -20001,6 +21546,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Poland",
+    "census2021Count": 743082,
+    "expected": {
+     "central": 4058.901,
+     "low": 3966.625,
+     "high": 4198.232
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.6248,
     "poisson95": [
@@ -20014,6 +21566,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Poland",
+    "census2021Count": 760153,
+    "expected": {
+     "central": 3771.017,
+     "low": 3684.868,
+     "high": 3892.515
+    },
     "passportOverBirthCensus": 1.023,
     "ratioCentral": 0.6725,
     "poisson95": [
@@ -20062,6 +21621,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Poland",
+    "census2021Count": 743082,
+    "expected": {
+     "central": 1258.034,
+     "low": 1229.889,
+     "high": 1301.535
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.0739,
     "poisson95": [
@@ -20075,6 +21641,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Poland",
+    "census2021Count": 760153,
+    "expected": {
+     "central": 1203.116,
+     "low": 1176.11,
+     "high": 1242.084
+    },
     "passportOverBirthCensus": 1.023,
     "ratioCentral": 1.1229,
     "poisson95": [
@@ -20123,6 +21696,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Poland",
+    "census2021Count": 743082,
+    "expected": {
+     "central": 2277.249,
+     "low": 2217.343,
+     "high": 2298.241
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.6556,
     "poisson95": [
@@ -20136,6 +21716,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Poland",
+    "census2021Count": 760153,
+    "expected": {
+     "central": 2132.944,
+     "low": 2076.816,
+     "high": 2151.324
+    },
     "passportOverBirthCensus": 1.023,
     "ratioCentral": 0.7,
     "poisson95": [
@@ -20184,6 +21771,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Poland",
+    "census2021Count": 743082,
+    "expected": {
+     "central": 12155.999,
+     "low": 11874.894,
+     "high": 12607.86
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.5671,
     "poisson95": [
@@ -20197,6 +21791,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Poland",
+    "census2021Count": 760153,
+    "expected": {
+     "central": 11289.431,
+     "low": 11027.49,
+     "high": 11684.111
+    },
     "passportOverBirthCensus": 1.023,
     "ratioCentral": 0.6107,
     "poisson95": [
@@ -20245,6 +21846,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Poland",
+    "census2021Count": 743082,
+    "expected": {
+     "central": 122.15,
+     "low": 119.641,
+     "high": 126.96
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.5473,
     "poisson95": [
@@ -20258,6 +21866,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Poland",
+    "census2021Count": 760153,
+    "expected": {
+     "central": 112.538,
+     "low": 110.213,
+     "high": 116.681
+    },
     "passportOverBirthCensus": 1.023,
     "ratioCentral": 1.6794,
     "poisson95": [
@@ -20306,6 +21921,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Portugal (including Madeira and the Azores)",
+    "census2021Count": 156300,
+    "expected": {
+     "central": 144.646,
+     "low": 131.953,
+     "high": 144.921
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.2098,
     "poisson95": [
@@ -20319,6 +21941,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Portugal",
+    "census2021Count": 286488,
+    "expected": {
+     "central": 259.177,
+     "low": 243.276,
+     "high": 264.865
+    },
     "passportOverBirthCensus": 1.8329,
     "ratioCentral": 0.6752,
     "poisson95": [
@@ -20367,6 +21996,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Portugal (including Madeira and the Azores)",
+    "census2021Count": 156300,
+    "expected": {
+     "central": 75.776,
+     "low": 69.236,
+     "high": 75.886
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.1481,
     "poisson95": [
@@ -20380,6 +22016,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Portugal",
+    "census2021Count": 286488,
+    "expected": {
+     "central": 133.605,
+     "low": 125.748,
+     "high": 136.071
+    },
     "passportOverBirthCensus": 1.8329,
     "ratioCentral": 0.6512,
     "poisson95": [
@@ -20428,6 +22071,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Portugal (including Madeira and the Azores)",
+    "census2021Count": 156300,
+    "expected": {
+     "central": 1138.508,
+     "low": 1041.458,
+     "high": 1140.841
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.3794,
     "poisson95": [
@@ -20441,6 +22091,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Portugal",
+    "census2021Count": 286488,
+    "expected": {
+     "central": 2020.046,
+     "low": 1897.98,
+     "high": 2065.44
+    },
     "passportOverBirthCensus": 1.8329,
     "ratioCentral": 0.2139,
     "poisson95": [
@@ -20489,6 +22146,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Portugal (including Madeira and the Azores)",
+    "census2021Count": 156300,
+    "expected": {
+     "central": 957.926,
+     "low": 874.825,
+     "high": 959.435
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.0523,
     "poisson95": [
@@ -20502,6 +22166,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Portugal",
+    "census2021Count": 286488,
+    "expected": {
+     "central": 1675.115,
+     "low": 1575.8,
+     "high": 1707.003
+    },
     "passportOverBirthCensus": 1.8329,
     "ratioCentral": 0.6017,
     "poisson95": [
@@ -20550,6 +22221,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Portugal (including Madeira and the Azores)",
+    "census2021Count": 156300,
+    "expected": {
+     "central": 297.034,
+     "low": 271.091,
+     "high": 297.489
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.1042,
     "poisson95": [
@@ -20563,6 +22241,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Portugal",
+    "census2021Count": 286488,
+    "expected": {
+     "central": 523.357,
+     "low": 492.15,
+     "high": 533.335
+    },
     "passportOverBirthCensus": 1.8329,
     "ratioCentral": 0.6267,
     "poisson95": [
@@ -20611,6 +22296,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Portugal (including Madeira and the Azores)",
+    "census2021Count": 156300,
+    "expected": {
+     "central": 478.753,
+     "low": 436.66,
+     "high": 478.753
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.6037,
     "poisson95": [
@@ -20624,6 +22316,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Portugal",
+    "census2021Count": 286488,
+    "expected": {
+     "central": 844.293,
+     "low": 800.116,
+     "high": 848.594
+    },
     "passportOverBirthCensus": 1.8329,
     "ratioCentral": 0.3423,
     "poisson95": [
@@ -20672,6 +22371,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Portugal (including Madeira and the Azores)",
+    "census2021Count": 156300,
+    "expected": {
+     "central": 2657.143,
+     "low": 2428.082,
+     "high": 2661.901
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.7741,
     "poisson95": [
@@ -20685,6 +22391,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Portugal",
+    "census2021Count": 286488,
+    "expected": {
+     "central": 4687.606,
+     "low": 4406.676,
+     "high": 4784.613
+    },
     "passportOverBirthCensus": 1.8329,
     "ratioCentral": 0.4388,
     "poisson95": [
@@ -20733,6 +22446,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Romania",
+    "census2021Count": 538841,
+    "expected": {
+     "central": 572.706,
+     "low": 552.455,
+     "high": 574.695
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.0023,
     "poisson95": [
@@ -20746,6 +22466,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Romania",
+    "census2021Count": 550310,
+    "expected": {
+     "central": 527.042,
+     "low": 509.188,
+     "high": 544.058
+    },
     "passportOverBirthCensus": 1.0213,
     "ratioCentral": 1.0891,
     "poisson95": [
@@ -20794,6 +22521,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Romania",
+    "census2021Count": 538841,
+    "expected": {
+     "central": 273.166,
+     "low": 262.491,
+     "high": 273.889
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.1019,
     "poisson95": [
@@ -20807,6 +22541,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Romania",
+    "census2021Count": 550310,
+    "expected": {
+     "central": 260.27,
+     "low": 250.414,
+     "high": 267.315
+    },
     "passportOverBirthCensus": 1.0213,
     "ratioCentral": 1.1565,
     "poisson95": [
@@ -20855,6 +22596,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Romania",
+    "census2021Count": 538841,
+    "expected": {
+     "central": 4767.862,
+     "low": 4599.529,
+     "high": 4785.459
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 2.0284,
     "poisson95": [
@@ -20868,6 +22616,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Romania",
+    "census2021Count": 550310,
+    "expected": {
+     "central": 4365.238,
+     "low": 4216.359,
+     "high": 4507.551
+    },
     "passportOverBirthCensus": 1.0213,
     "ratioCentral": 2.2155,
     "poisson95": [
@@ -20916,6 +22671,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Romania",
+    "census2021Count": 538841,
+    "expected": {
+     "central": 174.343,
+     "low": 167.962,
+     "high": 174.919
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.6051,
     "poisson95": [
@@ -20929,6 +22691,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Romania",
+    "census2021Count": 550310,
+    "expected": {
+     "central": 161.692,
+     "low": 155.967,
+     "high": 166.598
+    },
     "passportOverBirthCensus": 1.0213,
     "ratioCentral": 0.6525,
     "poisson95": [
@@ -20977,6 +22746,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Romania",
+    "census2021Count": 538841,
+    "expected": {
+     "central": 3892.806,
+     "low": 3744.261,
+     "high": 3903.964
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.3147,
     "poisson95": [
@@ -20990,6 +22766,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Romania",
+    "census2021Count": 550310,
+    "expected": {
+     "central": 3622.367,
+     "low": 3488.523,
+     "high": 3723.189
+    },
     "passportOverBirthCensus": 1.0213,
     "ratioCentral": 0.3382,
     "poisson95": [
@@ -21038,6 +22821,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Romania",
+    "census2021Count": 538841,
+    "expected": {
+     "central": 1137.613,
+     "low": 1093.792,
+     "high": 1140.742
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.9564,
     "poisson95": [
@@ -21051,6 +22841,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Romania",
+    "census2021Count": 550310,
+    "expected": {
+     "central": 1060.055,
+     "low": 1020.57,
+     "high": 1089.348
+    },
     "passportOverBirthCensus": 1.0213,
     "ratioCentral": 1.0264,
     "poisson95": [
@@ -21099,6 +22896,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Romania",
+    "census2021Count": 538841,
+    "expected": {
+     "central": 2018.872,
+     "low": 1916.57,
+     "high": 2018.872
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4567,
     "poisson95": [
@@ -21112,6 +22916,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Romania",
+    "census2021Count": 550310,
+    "expected": {
+     "central": 1906.834,
+     "low": 1811.328,
+     "high": 1921.952
+    },
     "passportOverBirthCensus": 1.0213,
     "ratioCentral": 0.4835,
     "poisson95": [
@@ -21160,6 +22971,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Romania",
+    "census2021Count": 538841,
+    "expected": {
+     "central": 10818.496,
+     "low": 10420.49,
+     "high": 10853.669
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.1984,
     "poisson95": [
@@ -21173,6 +22991,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Romania",
+    "census2021Count": 550310,
+    "expected": {
+     "central": 9996.664,
+     "low": 9641.021,
+     "high": 10298.057
+    },
     "passportOverBirthCensus": 1.0213,
     "ratioCentral": 1.2969,
     "poisson95": [
@@ -21221,6 +23046,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Romania",
+    "census2021Count": 538841,
+    "expected": {
+     "central": 111.092,
+     "low": 107.051,
+     "high": 111.452
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.6293,
     "poisson95": [
@@ -21234,6 +23066,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Romania",
+    "census2021Count": 550310,
+    "expected": {
+     "central": 102.443,
+     "low": 98.874,
+     "high": 105.674
+    },
     "passportOverBirthCensus": 1.0213,
     "ratioCentral": 1.7668,
     "poisson95": [
@@ -21282,6 +23121,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Romania",
+    "census2021Count": 538841,
+    "expected": {
+     "central": 59.928,
+     "low": 57.976,
+     "high": 60.179
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.6186,
     "poisson95": [
@@ -21295,6 +23141,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Romania",
+    "census2021Count": 550310,
+    "expected": {
+     "central": 55.319,
+     "low": 53.602,
+     "high": 57.307
+    },
     "passportOverBirthCensus": 1.0213,
     "ratioCentral": 1.7535,
     "poisson95": [
@@ -21343,6 +23196,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Russia",
+    "census2021Count": 56053,
+    "expected": {
+     "central": 368.111,
+     "low": 338.794,
+     "high": 395.793
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1807,
     "poisson95": [
@@ -21392,6 +23252,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Russia",
+    "census2021Count": 56053,
+    "expected": {
+     "central": 768.871,
+     "low": 711.058,
+     "high": 822.788
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2211,
     "poisson95": [
@@ -21441,6 +23308,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: Central and Western Africa: Sierra Leone",
+    "census2021Count": 24798,
+    "expected": {
+     "central": 96.434,
+     "low": 94.492,
+     "high": 113.762
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.3896,
     "poisson95": [
@@ -21490,6 +23364,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: Central and Western Africa: Sierra Leone",
+    "census2021Count": 24798,
+    "expected": {
+     "central": 307.515,
+     "low": 300.857,
+     "high": 367.61
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.8374,
     "poisson95": [
@@ -21539,6 +23420,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Slovakia",
+    "census2021Count": 73940,
+    "expected": {
+     "central": 31.177,
+     "low": 30.333,
+     "high": 31.938
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 3.3198,
     "poisson95": [
@@ -21588,6 +23476,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Slovakia",
+    "census2021Count": 73940,
+    "expected": {
+     "central": 509.601,
+     "low": 496.015,
+     "high": 525.125
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.2618,
     "poisson95": [
@@ -21637,6 +23532,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Slovakia",
+    "census2021Count": 73940,
+    "expected": {
+     "central": 384.197,
+     "low": 374.064,
+     "high": 393.666
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.7054,
     "poisson95": [
@@ -21686,6 +23588,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Slovakia",
+    "census2021Count": 73940,
+    "expected": {
+     "central": 119.785,
+     "low": 116.679,
+     "high": 122.759
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.6029,
     "poisson95": [
@@ -21735,6 +23644,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Slovakia",
+    "census2021Count": 73940,
+    "expected": {
+     "central": 210.869,
+     "low": 203.887,
+     "high": 210.869
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.6307,
     "poisson95": [
@@ -21784,6 +23700,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Slovakia",
+    "census2021Count": 73940,
+    "expected": {
+     "central": 1118.416,
+     "low": 1088.937,
+     "high": 1149.279
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.1534,
     "poisson95": [
@@ -21833,6 +23756,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Somalia",
+    "census2021Count": 108916,
+    "expected": {
+     "central": 87.878,
+     "low": 85.39,
+     "high": 103.961
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.9047,
     "poisson95": [
@@ -21882,6 +23812,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Somalia",
+    "census2021Count": 108916,
+    "expected": {
+     "central": 37.944,
+     "low": 36.982,
+     "high": 43.943
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.9634,
     "poisson95": [
@@ -21931,6 +23868,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Somalia",
+    "census2021Count": 108916,
+    "expected": {
+     "central": 727.869,
+     "low": 706.464,
+     "high": 864.733
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4424,
     "poisson95": [
@@ -21980,6 +23924,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Somalia",
+    "census2021Count": 108916,
+    "expected": {
+     "central": 541.878,
+     "low": 527.975,
+     "high": 628.928
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.4284,
     "poisson95": [
@@ -22029,6 +23980,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Somalia",
+    "census2021Count": 108916,
+    "expected": {
+     "central": 166.882,
+     "low": 162.585,
+     "high": 193.837
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.1565,
     "poisson95": [
@@ -22078,6 +24036,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Somalia",
+    "census2021Count": 108916,
+    "expected": {
+     "central": 272.49,
+     "low": 269.541,
+     "high": 281.737
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.8954,
     "poisson95": [
@@ -22127,6 +24092,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Somalia",
+    "census2021Count": 108916,
+    "expected": {
+     "central": 1588.278,
+     "low": 1544.506,
+     "high": 1865.763
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.9255,
     "poisson95": [
@@ -22176,6 +24148,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: South Africa",
+    "census2021Count": 217177,
+    "expected": {
+     "central": 1562.21,
+     "low": 1499.5,
+     "high": 1819.013
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.0685,
     "poisson95": [
@@ -22225,6 +24204,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: South Africa",
+    "census2021Count": 217177,
+    "expected": {
+     "central": 1095.109,
+     "low": 1055.529,
+     "high": 1248.944
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1443,
     "poisson95": [
@@ -22274,6 +24260,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: South Africa",
+    "census2021Count": 217177,
+    "expected": {
+     "central": 555.896,
+     "low": 546.699,
+     "high": 571.354
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1817,
     "poisson95": [
@@ -22323,6 +24316,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: South Africa",
+    "census2021Count": 217177,
+    "expected": {
+     "central": 3326.747,
+     "low": 3199.418,
+     "high": 3835.45
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1199,
     "poisson95": [
@@ -22372,6 +24372,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Spain (including Canary Islands)",
+    "census2021Count": 166915,
+    "expected": {
+     "central": 84.268,
+     "low": 78.433,
+     "high": 84.349
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.712,
     "poisson95": [
@@ -22385,6 +24392,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Spain",
+    "census2021Count": 216719,
+    "expected": {
+     "central": 96.064,
+     "low": 91.374,
+     "high": 99.238
+    },
     "passportOverBirthCensus": 1.2984,
     "ratioCentral": 0.6246,
     "poisson95": [
@@ -22433,6 +24447,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Spain (including Canary Islands)",
+    "census2021Count": 166915,
+    "expected": {
+     "central": 1037.942,
+     "low": 970.492,
+     "high": 1039.358
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2572,
     "poisson95": [
@@ -22446,6 +24467,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Spain",
+    "census2021Count": 216719,
+    "expected": {
+     "central": 1376.373,
+     "low": 1315.989,
+     "high": 1431.726
+    },
     "passportOverBirthCensus": 1.2984,
     "ratioCentral": 0.194,
     "poisson95": [
@@ -22494,6 +24522,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Spain (including Canary Islands)",
+    "census2021Count": 166915,
+    "expected": {
+     "central": 869.279,
+     "low": 809.511,
+     "high": 870.191
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.3152,
     "poisson95": [
@@ -22507,6 +24542,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Spain",
+    "census2021Count": 216719,
+    "expected": {
+     "central": 1129.41,
+     "low": 1075.139,
+     "high": 1167.883
+    },
     "passportOverBirthCensus": 1.2984,
     "ratioCentral": 0.2426,
     "poisson95": [
@@ -22555,6 +24597,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Spain (including Canary Islands)",
+    "census2021Count": 166915,
+    "expected": {
+     "central": 283.754,
+     "low": 264.137,
+     "high": 284.044
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.511,
     "poisson95": [
@@ -22568,6 +24617,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Spain",
+    "census2021Count": 216719,
+    "expected": {
+     "central": 358.349,
+     "low": 341.041,
+     "high": 370.621
+    },
     "passportOverBirthCensus": 1.2984,
     "ratioCentral": 0.4046,
     "poisson95": [
@@ -22616,6 +24672,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Spain (including Canary Islands)",
+    "census2021Count": 166915,
+    "expected": {
+     "central": 447.319,
+     "low": 410.718,
+     "high": 447.319
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2325,
     "poisson95": [
@@ -22629,6 +24692,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Spain",
+    "census2021Count": 216719,
+    "expected": {
+     "central": 591.154,
+     "low": 553.634,
+     "high": 596.908
+    },
     "passportOverBirthCensus": 1.2984,
     "ratioCentral": 0.1759,
     "poisson95": [
@@ -22677,6 +24747,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Spain (including Canary Islands)",
+    "census2021Count": 166915,
+    "expected": {
+     "central": 2439.6,
+     "low": 2275.997,
+     "high": 2442.507
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.3359,
     "poisson95": [
@@ -22690,6 +24767,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: EU Member countries: Spain",
+    "census2021Count": 216719,
+    "expected": {
+     "central": 3181.181,
+     "low": 3034.541,
+     "high": 3299.053
+    },
     "passportOverBirthCensus": 1.2984,
     "ratioCentral": 0.2576,
     "poisson95": [
@@ -22738,6 +24822,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Sri Lanka",
+    "census2021Count": 144294,
+    "expected": {
+     "central": 1103.042,
+     "low": 996.718,
+     "high": 1164.852
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.0721,
     "poisson95": [
@@ -22787,6 +24878,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Sri Lanka",
+    "census2021Count": 144294,
+    "expected": {
+     "central": 673.781,
+     "low": 617.026,
+     "high": 708.438
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1121,
     "poisson95": [
@@ -22836,6 +24934,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Sri Lanka",
+    "census2021Count": 144294,
+    "expected": {
+     "central": 334.212,
+     "low": 327.106,
+     "high": 341.563
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2274,
     "poisson95": [
@@ -22885,6 +24990,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Southern Asia: Sri Lanka",
+    "census2021Count": 144294,
+    "expected": {
+     "central": 2225.792,
+     "low": 2023.582,
+     "high": 2346.084
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1265,
     "poisson95": [
@@ -22934,6 +25046,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Sudan",
+    "census2021Count": 37396,
+    "expected": {
+     "central": 45.58,
+     "low": 41.238,
+     "high": 51.987
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 3.1044,
     "poisson95": [
@@ -22983,6 +25102,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Sudan",
+    "census2021Count": 37396,
+    "expected": {
+     "central": 348.507,
+     "low": 314.489,
+     "high": 399.136
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.5767,
     "poisson95": [
@@ -23032,6 +25158,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Sudan",
+    "census2021Count": 37396,
+    "expected": {
+     "central": 281.147,
+     "low": 256.735,
+     "high": 316.583
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.7861,
     "poisson95": [
@@ -23081,6 +25214,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Sudan",
+    "census2021Count": 37396,
+    "expected": {
+     "central": 88.429,
+     "low": 80.73,
+     "high": 99.52
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.521,
     "poisson95": [
@@ -23130,6 +25270,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Sudan",
+    "census2021Count": 37396,
+    "expected": {
+     "central": 120.177,
+     "low": 115.754,
+     "high": 124.457
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.7739,
     "poisson95": [
@@ -23179,6 +25326,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Sudan",
+    "census2021Count": 37396,
+    "expected": {
+     "central": 798.985,
+     "low": 725.397,
+     "high": 907.061
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.95,
     "poisson95": [
@@ -23228,6 +25382,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Sudan",
+    "census2021Count": 37396,
+    "expected": {
+     "central": 8.589,
+     "low": 7.777,
+     "high": 9.776
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 7.7421,
     "poisson95": [
@@ -23277,6 +25438,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Sweden",
+    "census2021Count": 33010,
+    "expected": {
+     "central": 164.72,
+     "low": 146.912,
+     "high": 165.903
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.856,
     "poisson95": [
@@ -23326,6 +25494,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Sweden",
+    "census2021Count": 33010,
+    "expected": {
+     "central": 451.985,
+     "low": 401.324,
+     "high": 455.67
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.5907,
     "poisson95": [
@@ -23375,6 +25550,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Syria",
+    "census2021Count": 42871,
+    "expected": {
+     "central": 357.569,
+     "low": 314.135,
+     "high": 407.177
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.3132,
     "poisson95": [
@@ -23424,6 +25606,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Syria",
+    "census2021Count": 42871,
+    "expected": {
+     "central": 289.361,
+     "low": 258.409,
+     "high": 324.838
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4683,
     "poisson95": [
@@ -23473,6 +25662,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Syria",
+    "census2021Count": 42871,
+    "expected": {
+     "central": 95.046,
+     "low": 84.828,
+     "high": 106.755
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.747,
     "poisson95": [
@@ -23522,6 +25718,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: Middle East: Syria",
+    "census2021Count": 42871,
+    "expected": {
+     "central": 828.385,
+     "low": 733.951,
+     "high": 936.449
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.5161,
     "poisson95": [
@@ -23571,6 +25774,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: The Caribbean: Trinidad and Tobago",
+    "census2021Count": 21662,
+    "expected": {
+     "central": 51.862,
+     "low": 51.167,
+     "high": 63.023
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.2148,
     "poisson95": [
@@ -23620,6 +25830,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: The Caribbean: Trinidad and Tobago",
+    "census2021Count": 21662,
+    "expected": {
+     "central": 166.243,
+     "low": 163.903,
+     "high": 205.266
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.9203,
     "poisson95": [
@@ -23669,6 +25886,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Tunisia",
+    "census2021Count": 8053,
+    "expected": {
+     "central": 75.199,
+     "low": 72.425,
+     "high": 88.358
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.4894,
     "poisson95": [
@@ -23718,6 +25942,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: North Africa: Tunisia",
+    "census2021Count": 8053,
+    "expected": {
+     "central": 158.136,
+     "low": 152.642,
+     "high": 184.134
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.3438,
     "poisson95": [
@@ -23767,6 +25998,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Turkey",
+    "census2021Count": 127636,
+    "expected": {
+     "central": 142.637,
+     "low": 133.057,
+     "high": 154.441
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.5398,
     "poisson95": [
@@ -23780,6 +26018,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: Rest of Europe: Turkey",
+    "census2021Count": 45435,
+    "expected": {
+     "central": 57.027,
+     "low": 47.196,
+     "high": 75.967
+    },
     "passportOverBirthCensus": 0.356,
     "ratioCentral": 1.3502,
     "poisson95": [
@@ -23828,6 +26073,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Turkey",
+    "census2021Count": 127636,
+    "expected": {
+     "central": 1146.988,
+     "low": 1069.061,
+     "high": 1244.546
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.0759,
     "poisson95": [
@@ -23841,6 +26093,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: Rest of Europe: Turkey",
+    "census2021Count": 45435,
+    "expected": {
+     "central": 488.074,
+     "low": 403.408,
+     "high": 653.911
+    },
     "passportOverBirthCensus": 0.356,
     "ratioCentral": 0.1783,
     "poisson95": [
@@ -23889,6 +26148,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Turkey",
+    "census2021Count": 127636,
+    "expected": {
+     "central": 767.645,
+     "low": 720.136,
+     "high": 825.312
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2957,
     "poisson95": [
@@ -23902,6 +26168,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: Rest of Europe: Turkey",
+    "census2021Count": 45435,
+    "expected": {
+     "central": 346.155,
+     "low": 291.251,
+     "high": 449.474
+    },
     "passportOverBirthCensus": 0.356,
     "ratioCentral": 0.6558,
     "poisson95": [
@@ -23950,6 +26223,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Turkey",
+    "census2021Count": 127636,
+    "expected": {
+     "central": 242.188,
+     "low": 227.204,
+     "high": 260.358
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4005,
     "poisson95": [
@@ -23963,6 +26243,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: Rest of Europe: Turkey",
+    "census2021Count": 45435,
+    "expected": {
+     "central": 105.368,
+     "low": 88.699,
+     "high": 136.609
+    },
     "passportOverBirthCensus": 0.356,
     "ratioCentral": 0.9206,
     "poisson95": [
@@ -24011,6 +26298,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Turkey",
+    "census2021Count": 127636,
+    "expected": {
+     "central": 378.504,
+     "low": 366.236,
+     "high": 387.864
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2536,
     "poisson95": [
@@ -24024,6 +26318,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: Rest of Europe: Turkey",
+    "census2021Count": 45435,
+    "expected": {
+     "central": 163.45,
+     "low": 149.524,
+     "high": 178.429
+    },
     "passportOverBirthCensus": 0.356,
     "ratioCentral": 0.5873,
     "poisson95": [
@@ -24072,6 +26373,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Turkey",
+    "census2021Count": 127636,
+    "expected": {
+     "central": 2389.868,
+     "low": 2234.197,
+     "high": 2582.02
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2174,
     "poisson95": [
@@ -24085,6 +26393,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "Europe: Other Europe: Rest of Europe: Turkey",
+    "census2021Count": 45435,
+    "expected": {
+     "central": 1038.047,
+     "low": 865.335,
+     "high": 1369.987
+    },
     "passportOverBirthCensus": 0.356,
     "ratioCentral": 0.5005,
     "poisson95": [
@@ -24133,6 +26448,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Uganda",
+    "census2021Count": 62066,
+    "expected": {
+     "central": 133.87,
+     "low": 130.497,
+     "high": 158.039
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.549,
     "poisson95": [
@@ -24182,6 +26504,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Uganda",
+    "census2021Count": 62066,
+    "expected": {
+     "central": 444.96,
+     "low": 432.84,
+     "high": 531.994
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4034,
     "poisson95": [
@@ -24231,6 +26560,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Ukraine",
+    "census2021Count": 39497,
+    "expected": {
+     "central": 717.195,
+     "low": 534.575,
+     "high": 1168.082
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1422,
     "poisson95": [
@@ -24280,6 +26616,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Europe: Other Europe: Ukraine",
+    "census2021Count": 39497,
+    "expected": {
+     "central": 1446.383,
+     "low": 1074.371,
+     "high": 2349.537
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1697,
     "poisson95": [
@@ -24329,6 +26672,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: North America: United States",
+    "census2021Count": 203276,
+    "expected": {
+     "central": 981.253,
+     "low": 953.047,
+     "high": 1108.881
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1437,
     "poisson95": [
@@ -24342,6 +26692,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "The Americas and the Caribbean: North America: United States",
+    "census2021Count": 122797,
+    "expected": {
+     "central": 571.446,
+     "low": 543.306,
+     "high": 839.465
+    },
     "passportOverBirthCensus": 0.6041,
     "ratioCentral": 0.2467,
     "poisson95": [
@@ -24390,6 +26747,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: North America: United States",
+    "census2021Count": 203276,
+    "expected": {
+     "central": 309.848,
+     "low": 300.847,
+     "high": 350.532
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1904,
     "poisson95": [
@@ -24403,6 +26767,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "The Americas and the Caribbean: North America: United States",
+    "census2021Count": 122797,
+    "expected": {
+     "central": 175.214,
+     "low": 166.526,
+     "high": 257.782
+    },
     "passportOverBirthCensus": 0.6041,
     "ratioCentral": 0.3367,
     "poisson95": [
@@ -24451,6 +26822,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: North America: United States",
+    "census2021Count": 203276,
+    "expected": {
+     "central": 463.316,
+     "low": 455.046,
+     "high": 474.598
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1166,
     "poisson95": [
@@ -24464,6 +26842,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "The Americas and the Caribbean: North America: United States",
+    "census2021Count": 122797,
+    "expected": {
+     "central": 288.531,
+     "low": 279.565,
+     "high": 315.577
+    },
     "passportOverBirthCensus": 0.6041,
     "ratioCentral": 0.1872,
     "poisson95": [
@@ -24512,6 +26897,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "The Americas and the Caribbean: North America: United States",
+    "census2021Count": 203276,
+    "expected": {
+     "central": 2727.854,
+     "low": 2645.869,
+     "high": 3113.66
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.1096,
     "poisson95": [
@@ -24525,6 +26917,13 @@
    },
    "passport": {
     "census": "passport",
+    "censusCategory": "The Americas and the Caribbean: North America: United States",
+    "census2021Count": 122797,
+    "expected": {
+     "central": 1644.06,
+     "low": 1559.319,
+     "high": 2482.974
+    },
     "passportOverBirthCensus": 0.6041,
     "ratioCentral": 0.1819,
     "poisson95": [
@@ -24573,6 +26972,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: South-East Asia: Vietnam",
+    "census2021Count": 37219,
+    "expected": {
+     "central": 165.924,
+     "low": 153.112,
+     "high": 179.535
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 5.1469,
     "poisson95": [
@@ -24622,6 +27028,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Middle East and Asia: South-East Asia: Vietnam",
+    "census2021Count": 37219,
+    "expected": {
+     "central": 508.364,
+     "low": 466.157,
+     "high": 553.186
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 1.8707,
     "poisson95": [
@@ -24671,6 +27084,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Zimbabwe",
+    "census2021Count": 124149,
+    "expected": {
+     "central": 983.309,
+     "low": 871.097,
+     "high": 1102.631
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.2227,
     "poisson95": [
@@ -24720,6 +27140,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Zimbabwe",
+    "census2021Count": 124149,
+    "expected": {
+     "central": 717.896,
+     "low": 646.912,
+     "high": 793.468
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4416,
     "poisson95": [
@@ -24769,6 +27196,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Zimbabwe",
+    "census2021Count": 124149,
+    "expected": {
+     "central": 218.097,
+     "low": 196.467,
+     "high": 241.091
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.4814,
     "poisson95": [
@@ -24818,6 +27252,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Zimbabwe",
+    "census2021Count": 124149,
+    "expected": {
+     "central": 307.681,
+     "low": 300.861,
+     "high": 315.165
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.403,
     "poisson95": [
@@ -24867,6 +27308,13 @@
    },
    "birth": {
     "census": "country of birth",
+    "censusCategory": "Africa: South and Eastern Africa: Zimbabwe",
+    "census2021Count": 124149,
+    "expected": {
+     "central": 2122.979,
+     "low": 1896.354,
+     "high": 2363.991
+    },
     "passportOverBirthCensus": null,
     "ratioCentral": 0.3446,
     "poisson95": [

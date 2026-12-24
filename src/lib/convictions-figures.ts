@@ -565,7 +565,7 @@ export function gridSummary() {
   return { rows, cells, total: cells.length, byState, calculatedOnce };
 }
 
-/** Names in alphabetical order (en-GB): the only order the section uses for nationalities. */
+/** Names in alphabetical order (en-GB): the order every nationality list is built in. */
 export function alphabetical<T extends { name: string }>(rows: T[]): T[] {
   return [...rows].sort((a, b) => a.name.localeCompare(b.name, "en-GB"));
 }
@@ -587,6 +587,28 @@ export function nationalityRecords(offence?: string): NationalityRecord[] {
     .sort((a, b) => a.nationality.localeCompare(b.nationality, "en-GB") || a.offenceKey.localeCompare(b.offenceKey));
 }
 
+/**
+ * The orders a reader may choose on the full table. Alphabetical is the order the page is built in.
+ * None prints a rank number, and none orders by conviction occasions, which mostly tracks population size.
+ */
+export const TABLE_ORDERS = [
+  { key: "name", label: "Alphabetical" },
+  { key: "result", label: "Grouped by result" },
+  { key: "above", label: "Range furthest above 1 first" },
+  { key: "below", label: "Range furthest below 1 first" }
+] as const;
+
+/**
+ * The sort key for the two range orders: the end of the range shown nearest 1, the most cautious
+ * reading of an above or below result. Every other state gets 1, so results that cannot be told from
+ * the benchmark are never ordered against each other and stay alphabetical.
+ */
+export function nearestOne(n: NationalityRecord): number {
+  if (n.verdict.startsWith("above")) return n.range.min;
+  if (n.verdict.startsWith("below")) return n.range.max;
+  return 1;
+}
+
 export function nationalityRecord(nationality: string, offence: string): NationalityRecord | undefined {
   return mart.nationalities.find((n) => n.nationality === nationality && n.offenceKey === offence);
 }
@@ -602,6 +624,36 @@ export function observedText(n: NationalityRecord): string {
   const lo = n.observed.lower;
   const hi = n.observed.upper;
   return lo === hi ? nf(0).format(lo) : `${nf(0).format(lo)} to ${nf(0).format(hi)}`;
+}
+
+/**
+ * Conviction occasions that age and sex alone would give, as whole numbers, on one measure: country of
+ * birth, or passport where that is the only usable one. Low and high are the population estimates' ends.
+ */
+export function expectedText(n: NationalityRecord): { central: string; range: string; passportOnly: boolean } {
+  const b = n.birth ?? n.passport;
+  if (!b) throw new Error(`${n.nationality} ${n.offenceKey} has no usable population measure`);
+  const { central, low, high } = b.expected;
+  return { central: nf(0).format(central), range: `${nf(0).format(low)} to ${nf(0).format(high)}`, passportOnly: !n.birth };
+}
+
+/** Names that take "the" in a sentence. */
+const WITH_ARTICLE = new Set(["Czech Republic", "Gambia", "Netherlands", "United States of America"]);
+
+/** The Census 2021 count on each usable measure, as a sentence. An unusable measure is never mentioned with a number. */
+export function censusText(n: NationalityRecord): string {
+  const country = WITH_ARTICLE.has(n.nationality) ? `the ${n.nationality}` : n.nationality;
+  const parts = [
+    n.birth ? `${nf(0).format(n.birth.census2021Count)} usual residents born in ${country}` : "",
+    n.passport ? `${nf(0).format(n.passport.census2021Count)} usual residents counted as holding a passport of ${country} (a person with more than one passport is counted once: a UK passport first, then an Irish one, then any other)` : ""
+  ].filter(Boolean);
+  return `Census 2021, England and Wales: ${parts.join("; ")}.`;
+}
+export const CENSUS_SOURCE_LINE = `${mart.source.census.publisher}, ${mart.source.census.title}`;
+
+/** Every recorded nationality on the full table, alphabetical: the options a reader or a link may pick. */
+export function tableNationalities(): string[] {
+  return [...new Set([...mart.nationalities, ...mart.excludedNoBasis].map((n) => n.nationality))].sort((a, b) => a.localeCompare(b, "en-GB"));
 }
 
 export const NATIONALITY_SOURCE = benchmarkSource("standardised ratios by recorded nationality, pooled 2020 to 2025");

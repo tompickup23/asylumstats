@@ -1,0 +1,168 @@
+---
+/**
+ * Controls for the full table: one offence or all, one recorded nationality across every offence, and
+ * the order of the rows. The page is built alphabetical and works without script; this only regroups
+ * rows already on the page. Orders offered are TABLE_ORDERS: no rank number is printed and there is no
+ * order by conviction occasions. The range orders use the end of each range nearest 1, so a result that
+ * cannot be told from the benchmark is never placed above or below another.
+ */
+import "../../styles/convictions.css";
+import { CENSUS_SOURCE_LINE, TABLE_ORDERS, tableNationalities } from "../../lib/convictions-figures";
+import { NATIONALITY_OFFENCES, offenceName } from "../../lib/convictions-data";
+
+const names = tableNationalities();
+---
+<form class="cv-controls" data-cv-controls hidden aria-label="Choose what the table shows">
+  <label>Offence
+    <select data-cv-pick="offence">
+      <option value="">All offences</option>
+      {NATIONALITY_OFFENCES.map((k) => <option value={k}>{offenceName(k)}</option>)}
+    </select>
+  </label>
+  <label>Recorded nationality
+    <select data-cv-pick="nationality">
+      <option value="">All recorded nationalities</option>
+      {names.map((n) => <option value={n}>{n}</option>)}
+    </select>
+  </label>
+  <label>Order
+    <select data-cv-pick="order">
+      {TABLE_ORDERS.map((o) => <option value={o.key}>{o.label}</option>)}
+    </select>
+  </label>
+</form>
+<p class="cv-results" data-cv-results aria-live="polite"></p>
+<p class="tiny cv-order-note" data-cv-order-note hidden>
+  The range orders use the end of each range nearest 1, the most cautious reading of an above or below result. Results that are not
+  distinguishable from the benchmark, or that depend on the population measure, are not ordered against each other and stay alphabetical.
+  No order by conviction occasions is offered: it mostly tracks population size.
+</p>
+<section class="cv-one" data-cv-one hidden>
+  <h2 data-cv-one-title></h2>
+  <p class="tiny">
+    Every offence with at least 50 conviction occasions under this recorded nationality, 2020 to 2025. Each ratio assumes the people
+    convicted are usually resident. The two single offence codes rest on small counts: read them with their conviction occasions.
+  </p>
+  <p data-cv-census></p>
+  <p class="tiny" data-cv-census-source>
+    Source: {CENSUS_SOURCE_LINE}. Expected occasions use a population modelled for each year from this count, not the count itself.
+  </p>
+  <div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label="Results for one recorded nationality, by offence">
+    <table>
+      <caption class="cv-sr" data-cv-one-caption></caption>
+      <thead>
+        <tr>
+          <th scope="col">Offence</th>
+          <th scope="col" class="num">Conviction occasions</th>
+          <th scope="col" class="num">Expected from age and sex</th>
+          <th scope="col" class="num">Ratio, country of birth measure</th>
+          <th scope="col" class="num">Ratio, passport measure</th>
+          <th scope="col" class="num">Range shown</th>
+          <th scope="col">Result</th>
+        </tr>
+      </thead>
+    </table>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-cv-controls]");
+  const one = document.querySelector<HTMLElement>("[data-cv-one]");
+  if (form && one) {
+    const pick = (k: string) => form.querySelector<HTMLSelectElement>(`[data-cv-pick="${k}"]`)!;
+    const drawers = [...document.querySelectorAll<HTMLDetailsElement>("details[data-cv-offence]")];
+    const oneTable = one.querySelector("table")!;
+    const wasOpen = new Map(drawers.map((d) => [d, d.open]));
+    const near = (el: HTMLElement) => (el.dataset.near === "" ? null : Number(el.dataset.near));
+
+    /** Alphabetical (or offence order) always breaks a tie; rows with no usable measure go last in every other order. */
+    const compare = (order: string) => (a: HTMLElement, b: HTMLElement) => {
+      const base = Number(a.dataset.index ?? 0) - Number(b.dataset.index ?? 0) || a.dataset.name!.localeCompare(b.dataset.name!, "en-GB");
+      if (order === "result") return Number(a.dataset.state) - Number(b.dataset.state) || base;
+      if (order === "above" || order === "below") {
+        const x = near(a);
+        const y = near(b);
+        if (x === null || y === null) return (x === null ? 1 : 0) - (y === null ? 1 : 0) || base;
+        return (order === "above" ? y - x : x - y) || base;
+      }
+      return base;
+    };
+    const reorder = (table: Element, order: string) => {
+      const rows = [...table.querySelectorAll<HTMLElement>("tbody[data-cv-row]")].sort(compare(order));
+      for (const r of rows) table.appendChild(r);
+    };
+
+    const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+    /** What the choice shows, in one line: a count of results, any rows with no usable measure, and the order. */
+    const describe = (offence: string, nationality: string, order: string) => {
+      const table = nationality ? oneTable : drawers.find((d) => d.dataset.cvOffence === offence);
+      const rows = [...(table?.querySelectorAll<HTMLElement>("tbody[data-cv-row]") ?? [])];
+      const results = rows.filter((r) => near(r) !== null).length;
+      const none = rows.length - results;
+      const label = pick("order").selectedOptions[0].text;
+      const orderText = nationality && order === "name" ? "in offence order" : label.charAt(0).toLowerCase() + label.slice(1);
+      const extra = none ? `, ${none} with no usable population measure` : "";
+      if (nationality) return `${nationality}: ${results ? plural(results, "offence", "offences") : "no offence"} with a result${extra}, ${orderText}.`;
+      if (offence) return `${pick("offence").selectedOptions[0].text}: ${plural(results, "recorded nationality", "recorded nationalities")} with a result${extra}, ${orderText}.`;
+      return `All ${drawers.length} offences, each ${orderText}.`;
+    };
+
+    const apply = () => {
+      const nationality = pick("nationality").value;
+      // One nationality is shown across every offence, so the offence choice is cleared while it is set.
+      if (nationality) pick("offence").value = "";
+      const offence = pick("offence").value;
+      const order = pick("order").value;
+      for (const d of drawers) reorder(d.querySelector("table")!, order);
+
+      one.hidden = !nationality;
+      pick("offence").disabled = Boolean(nationality);
+      oneTable.querySelectorAll("tbody").forEach((b) => b.remove());
+      if (nationality) {
+        for (const d of drawers) {
+          d.hidden = true;
+          const row = [...d.querySelectorAll<HTMLElement>("tbody[data-cv-row]")].find((r) => r.dataset.name === nationality);
+          if (!row) continue;
+          const copy = row.cloneNode(true) as HTMLElement;
+          copy.dataset.index = d.dataset.cvOffenceIndex;
+          copy.querySelector("th")!.textContent = d.dataset.cvOffenceName!;
+          const sr = copy.querySelector(".cv-note-row .cv-sr");
+          if (sr) sr.textContent = `Notes for ${d.dataset.cvOffenceName}: `;
+          oneTable.appendChild(copy);
+        }
+        reorder(oneTable, order);
+        const census = oneTable.querySelector<HTMLElement>("tbody[data-census]")?.dataset.census;
+        one.querySelector("[data-cv-census]")!.textContent = census ?? "No Census 2021 population measure is usable for this recorded nationality.";
+        one.querySelector<HTMLElement>("[data-cv-census-source]")!.hidden = !census;
+        one.querySelector("[data-cv-one-title]")!.textContent = `${nationality}: results by offence`;
+        one.querySelector("[data-cv-one-caption]")!.textContent =
+          `Recorded nationality ${nationality}: conviction occasions 2020 to 2025 by offence, the number age and sex alone would give, and the ratio to the age and sex benchmark on each usable population measure.`;
+      } else {
+        for (const d of drawers) {
+          d.hidden = Boolean(offence) && d.dataset.cvOffence !== offence;
+          d.open = offence ? d.dataset.cvOffence === offence : wasOpen.get(d)!;
+        }
+      }
+
+      document.querySelector("[data-cv-results]")!.textContent = describe(offence, nationality, order);
+
+      const q = new URLSearchParams();
+      if (nationality) q.set("nationality", nationality);
+      else if (offence) q.set("offence", offence);
+      if (order !== "name") q.set("order", order);
+      const s = q.toString();
+      history.replaceState(null, "", `${location.pathname}${s ? `?${s}` : ""}${location.hash}`);
+    };
+
+    const start = new URLSearchParams(location.search);
+    for (const k of ["offence", "nationality", "order"]) {
+      const v = start.get(k);
+      if (v && [...pick(k).options].some((o) => o.value === v)) pick(k).value = v;
+    }
+    form.hidden = false;
+    document.querySelector<HTMLElement>("[data-cv-order-note]")!.hidden = false;
+    form.addEventListener("change", apply);
+    form.addEventListener("submit", (e) => e.preventDefault());
+    if ([...start.keys()].length) apply();
+  }
+</script>

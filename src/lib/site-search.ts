@@ -2,6 +2,8 @@ import { getPlaceDirectory } from "./place-directory";
 import { getPublicPlaceAreas } from "./site";
 import { getEthnicProjection } from "./ethnic-projections";
 import { formatRatePer10k } from "./rate-format";
+import { tableNationalities } from "./convictions-figures";
+import { nationalityView } from "./convictions-section";
 
 export interface SiteSearchEntry {
   href: string;
@@ -30,8 +32,8 @@ const STATIC_PAGE_ENTRIES: SiteSearchEntry[] = [
   { href: "/convictions-by-nationality/", title: "Convictions by nationality", kind: "page", kicker: "Ministry of Justice release, 18 December 2026",
     description: "Conviction occasions on the Police National Computer by recorded nationality, 2020 to 2025: shares with ranges, an age and sex benchmark, per head trends and the faults in the release.",
     priority: 100, searchText: "convictions by nationality conviction occasions recorded nationality police national computer pnc ministry of justice moj foreign recorded share age and sex benchmark per head" },
-  { href: "/tables/convictions-by-nationality/", title: "Convictions by recorded nationality: the full table", kind: "page", kicker: "Convictions by nationality",
-    description: "Conviction occasions 2020 to 2025 by recorded nationality and offence, and the ratio to the age and sex benchmark on usable population measures.",
+  { href: "/tables/convictions-by-nationality/", title: "Convictions by recorded nationality and offence, 2020 to 2025", kind: "page", kicker: "Convictions by nationality",
+    description: "Conviction occasions 2020 to 2025 by recorded nationality and offence, the number expected from age and sex, and the ratio between them on usable population measures.",
     priority: 95, searchText: "convictions by nationality full table conviction occasions recorded nationality offence ratio age and sex benchmark country of birth passport" },
   { href: "/cost/", title: "Asylum costs by town", kind: "page", kicker: "Cost and burden share",
     description: "Priced subtotals, missing costs and relative burden across every local authority.",
@@ -262,9 +264,22 @@ export function getPublicSearchEntries(): SiteSearchEntry[] {
       .toLowerCase()
   }));
 
+  // One "page" entry per recorded nationality, opening its view of the convictions table. The name comes
+  // last in the title and the priority is low, so a search for a country still leads with the pages about
+  // it, and no part of the UK is named, so a search for one does not match them.
+  const nationalityEntries = tableNationalities().map((name) => ({
+    href: nationalityView(name),
+    title: `Convictions by recorded nationality: ${name}`,
+    kind: "page" as const,
+    kicker: "Convictions by nationality",
+    description: "Conviction occasions recorded under this nationality, 2020 to 2025, by offence, beside the number expected from age and sex.",
+    priority: 15,
+    searchText: `${name} convictions by recorded nationality conviction occasions offence`.toLowerCase()
+  }));
+
   const kindOrder: Record<SiteSearchEntry["kind"], number> = { page: 0, region: 1, place: 2 };
 
-  return [...STATIC_PAGE_ENTRIES, ...regionEntries, ...placeEntries].sort((left, right) => {
+  return [...STATIC_PAGE_ENTRIES, ...nationalityEntries, ...regionEntries, ...placeEntries].sort((left, right) => {
     if (left.kind !== right.kind) {
       return kindOrder[left.kind] - kindOrder[right.kind];
     }
