@@ -2,6 +2,8 @@ import { getPlaceDirectory } from "./place-directory";
 import { getPublicPlaceAreas } from "./site";
 import { getEthnicProjection } from "./ethnic-projections";
 import { formatRatePer10k } from "./rate-format";
+import { tableNationalities } from "./convictions-figures";
+import { nationalityView } from "./convictions-section";
 
 export interface SiteSearchEntry {
   href: string;
@@ -262,9 +264,22 @@ export function getPublicSearchEntries(): SiteSearchEntry[] {
       .toLowerCase()
   }));
 
+  // One "page" entry per recorded nationality, opening its view of the convictions table. The name comes
+  // last in the title and the priority is low, so a search for a country still leads with the pages about
+  // it, and no part of the UK is named, so a search for one does not match them.
+  const nationalityEntries = tableNationalities().map((name) => ({
+    href: nationalityView(name),
+    title: `Convictions by recorded nationality: ${name}`,
+    kind: "page" as const,
+    kicker: "Convictions by nationality",
+    description: "Conviction occasions recorded under this nationality, 2020 to 2025, by offence, beside the number expected from age and sex.",
+    priority: 15,
+    searchText: `${name} convictions by recorded nationality conviction occasions offence`.toLowerCase()
+  }));
+
   const kindOrder: Record<SiteSearchEntry["kind"], number> = { page: 0, region: 1, place: 2 };
 
-  return [...STATIC_PAGE_ENTRIES, ...regionEntries, ...placeEntries].sort((left, right) => {
+  return [...STATIC_PAGE_ENTRIES, ...nationalityEntries, ...regionEntries, ...placeEntries].sort((left, right) => {
     if (left.kind !== right.kind) {
       return kindOrder[left.kind] - kindOrder[right.kind];
     }
