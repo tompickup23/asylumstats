@@ -23,7 +23,7 @@ import {
   show,
   withRange
 } from "../convictions-figures";
-import { CONVICTIONS_FINDINGS, CONVICTIONS_HUB_PATH, CONVICTIONS_TABLE_PATH } from "../convictions-section";
+import { CONVICTIONS_FINDINGS, CONVICTIONS_HUB_PATH, CONVICTIONS_TABLE_PATH, offenceView } from "../convictions-section";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Explainer, ExplainerSource } from "./types";
@@ -141,7 +141,7 @@ function shareOfConvictions(): Explainer {
     ],
     relatedFindings: published(CONVICTIONS_FINDINGS[0].slug, CONVICTIONS_FINDINGS[1].slug),
     relatedExplainers: [BENCHMARK_SLUG, "why-nationality-crime-league-tables-are-unreliable"],
-    relatedPages: SECTION_LINKS
+    relatedPages: [...SECTION_LINKS, { href: offenceView("sexual"), label: "Sexual offences, by recorded nationality" }]
   };
 }
 
@@ -206,7 +206,7 @@ function againstBenchmark(): Explainer {
     ],
     relatedFindings: published(CONVICTIONS_FINDINGS[1].slug, CONVICTIONS_FINDINGS[2].slug),
     relatedExplainers: ["share-of-convictions-recorded-under-a-foreign-nationality", "why-nationality-crime-league-tables-are-unreliable"],
-    relatedPages: SECTION_LINKS
+    relatedPages: [...SECTION_LINKS, { href: offenceView("theft"), label: "Theft offences, by recorded nationality" }]
   };
 }
 
