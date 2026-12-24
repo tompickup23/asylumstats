@@ -8,7 +8,7 @@ import { measureKitFigures } from "./kit-charts-measure";
  * phone width and the desk width: exactly one drawing of each chart is shown, every
  * printed figure in it is at least 13 px on the screen, nothing in it runs past its edge,
  * and a CSV link follows every chart that has a table, except on /routes/, whose three charts
- * offer none (owner's decision, 24 December 2026; see tests/routes-charts-download.test.ts).
+ * offer none (owner's decision, 24 December 2026; see tests/routes-kit-charts.test.ts).
  * Only the shown drawing's rendered text is measured (tests/kit-charts-measure.ts);
  * tests/kit-charts-fixture.spec.ts proves the measure ignores hidden drawings and pattern text
  * and still fails a 3 px overflow.
@@ -53,3 +53,19 @@ for (const width of [375, 1440]) {
     }
   });
 }
+
+// The site's base style strips a link's underline and gives it its paragraph's colour, so a link in
+// running words shows only if its section underlines it. The two kit sections on /routes/ link their
+// Home Office sources in a lede, a note and the year by year table's note.
+test("/routes/: source links in the kit sections are underlined", async ({ page }) => {
+  await page.goto("/routes/");
+  const links = await page.evaluate(() =>
+    [...document.querySelectorAll("#small-boat-nationalities p a[href], #offenders-in-the-community p a[href], #small-boat-nationalities-table p a[href]")].map((a) => ({
+      text: (a.textContent ?? "").trim(),
+      underlined: getComputedStyle(a).textDecorationLine.includes("underline")
+    }))
+  );
+  expect(links.length, "source links found").toBeGreaterThanOrEqual(3);
+  expect(links.filter((link) => !link.underlined).map((link) => link.text), "links with no underline").toEqual([]);
+});
+
