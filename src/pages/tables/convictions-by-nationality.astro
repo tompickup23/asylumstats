@@ -1,13 +1,16 @@
 ---
 /**
  * The full table of nationality results for the convictions by nationality section (justice_context).
- * Not part of the league table system: there is no rank and no sort control. Rows are alphabetical only,
- * because an order by conviction occasions is a ranking by volume, which mostly tracks population size.
+ * Not part of the league table system. Rows are built alphabetical; CvTableControls lets a reader pick
+ * one offence or one recorded nationality, group by result, or order by the end of each range nearest 1.
+ * No rank number, and no order by conviction occasions, which mostly tracks population size.
  */
 import "../../styles/convictions.css";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import CvNationalityTable from "../../components/convictions/CvNationalityTable.astro";
+import CvTableControls from "../../components/convictions/CvTableControls.astro";
+import ShareButton from "../../components/ShareButton.astro";
 import MoreFromSite from "../../components/MoreFromSite.astro";
 import { buildAbsoluteUrl, breadcrumbListNode } from "../../lib/site";
 import { NATIONALITY_SOURCE_LINE, PNC_PAGE, PNC_TITLE } from "../../lib/convictions-figures";
@@ -29,6 +32,7 @@ const description = "Conviction occasions 2020 to 2025 by recorded nationality a
       number age and sex alone would give. Read the result and the range together, never one figure on its own. The method is on the
       {" "}<a href={`${CONVICTIONS_HUB_PATH}#cv-method`}>section page</a>.
     </p>
+    <CvTableControls />
     <div class="cv-notes" role="note">
       <ul>
         <li>Conviction occasions on the Police National Computer, pooled 2020 to 2025: not people, and not offences committed. Where suppressed cells feed the pool, the count is a range.</li>
@@ -44,6 +48,9 @@ const description = "Conviction occasions 2020 to 2025 by recorded nationality a
       Source: {NATIONALITY_SOURCE_LINE}. Counts: Ministry of Justice, <a href={PNC_PAGE}>{PNC_TITLE}</a>, Tables 1A to 6A and 1C to 6C,
       published 18 December 2026. Derived.
     </p>
+    <div class="cv-share">
+      <ShareButton url={pageUrl} title={title} text="Conviction occasions by recorded nationality and offence, 2020 to 2025, against what age and sex predict. Occasions, not people." />
+    </div>
   </article>
   <MoreFromSite keptApart maxWidth={1100} />
 </BaseLayout>

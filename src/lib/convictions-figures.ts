@@ -565,7 +565,7 @@ export function gridSummary() {
   return { rows, cells, total: cells.length, byState, calculatedOnce };
 }
 
-/** Names in alphabetical order (en-GB): the only order the section uses for nationalities. */
+/** Names in alphabetical order (en-GB): the order every nationality list is built in. */
 export function alphabetical<T extends { name: string }>(rows: T[]): T[] {
   return [...rows].sort((a, b) => a.name.localeCompare(b.name, "en-GB"));
 }
@@ -585,6 +585,28 @@ export function nationalityRecords(offence?: string): NationalityRecord[] {
     .filter((n) => !offence || n.offenceKey === offence)
     .slice()
     .sort((a, b) => a.nationality.localeCompare(b.nationality, "en-GB") || a.offenceKey.localeCompare(b.offenceKey));
+}
+
+/**
+ * The orders a reader may choose on the full table. Alphabetical is the order the page is built in.
+ * None prints a rank number, and none orders by conviction occasions, which mostly tracks population size.
+ */
+export const TABLE_ORDERS = [
+  { key: "name", label: "Alphabetical" },
+  { key: "result", label: "Grouped by result" },
+  { key: "above", label: "Range furthest above 1 first" },
+  { key: "below", label: "Range furthest below 1 first" }
+] as const;
+
+/**
+ * The sort key for the two range orders: the end of the range shown nearest 1, the most cautious
+ * reading of an above or below result. Every other state gets 1, so results that cannot be told from
+ * the benchmark are never ordered against each other and stay alphabetical.
+ */
+export function nearestOne(n: NationalityRecord): number {
+  if (n.verdict.startsWith("above")) return n.range.min;
+  if (n.verdict.startsWith("below")) return n.range.max;
+  return 1;
 }
 
 export function nationalityRecord(nationality: string, offence: string): NationalityRecord | undefined {

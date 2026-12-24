@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import * as XLSX from "xlsx";
 import { convictionsMart } from "../src/lib/convictions-data";
-import { allFigures, BIRTH_MEASURE_NOTE, excludedPairs, faultFigure, fig, fmt, GRID_OFFENCES, gridSummary, headline, kitFigures, nationalityRecords, ratioRange, ratioText, VERDICT_LABEL, VERDICT_ORDER } from "../src/lib/convictions-figures";
+import { allFigures, BIRTH_MEASURE_NOTE, excludedPairs, faultFigure, fig, fmt, GRID_OFFENCES, gridSummary, headline, kitFigures, nationalityRecords, nearestOne, ratioRange, ratioText, TABLE_ORDERS, VERDICT_LABEL, VERDICT_ORDER } from "../src/lib/convictions-figures";
 import { CONVICTIONS_FINDINGS, CONVICTIONS_SOURCE_FILES } from "../src/lib/convictions-section";
 import { getExplainers } from "../src/lib/explainers";
 
@@ -410,12 +410,22 @@ describe("convictions rulings", () => {
     }
   });
 
-  it("has no sort control on the full table: alphabetical only", () => {
+  it("orders the full table only by name, result or the end of the range nearest 1: no rank, no order by occasions", () => {
+    expect(TABLE_ORDERS.map((o) => o.key)).toEqual(["name", "result", "above", "below"]);
+    for (const n of mart.nationalities) {
+      const k = nearestOne(n);
+      if (n.verdict.startsWith("above")) { expect(k, `${n.nationality} ${n.offenceKey}`).toBe(n.range.min); expect(k).toBeGreaterThan(1); }
+      else if (n.verdict.startsWith("below")) { expect(k, `${n.nationality} ${n.offenceKey}`).toBe(n.range.max); expect(k).toBeLessThan(1); }
+      else expect(k, `${n.nationality} ${n.offenceKey}`).toBe(1);
+    }
     const page = read("src/pages/tables/convictions-by-nationality.astro");
     const table = read("src/components/convictions/CvNationalityTable.astro");
-    for (const text of [page, table]) {
-      expect(text).not.toMatch(/data-cv-order|data-cv-sortable|data-occ=|<button|\.sort\(/);
-    }
+    const controls = read("src/components/convictions/CvTableControls.astro");
+    // No sort key from the count, and no rank cell or counter anywhere on the page.
+    for (const text of [page, table, controls]) expect(text).not.toMatch(/data-occ|data-count|data-rank|counter-increment/i);
+    // The controls are selects fed by TABLE_ORDERS: no column header sort, no typed order of its own.
+    expect(controls).toMatch(/TABLE_ORDERS\.map/);
+    expect(table).not.toMatch(/aria-sort|<button/);
   });
 
   it("keeps single codes (20A.2, 19C) out of the hub grid, and its rows match the analysis's matrix", () => {
@@ -485,12 +495,21 @@ describe("convictions rulings", () => {
     expect(grid).not.toMatch(/20A\.2|19C/);
     const table = readFileSync(join(DIST, "tables/convictions-by-nationality/index.html"), "utf8");
     const main = /<main[\s\S]*?<\/main>/.exec(table)?.[0] ?? table;
-    expect(main).not.toMatch(/<button|data-cv-order/);
+    expect(main).not.toMatch(/data-occ|data-rank|aria-sort/);
+    // Built alphabetical in every drawer, whatever order a reader later picks.
+    for (const drawer of main.split("<details").slice(1)) {
+      const names = [...drawer.matchAll(/<tbody[^>]*data-name="([^"]+)"/g)].map((m) => m[1].replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, "&"));
+      expect(names.length).toBeGreaterThan(0);
+      expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "en-GB")));
+    }
+    const orders = /<select[^>]*data-cv-pick="order"[\s\S]*?<\/select>/.exec(main)?.[0] ?? "";
+    expect([...orders.matchAll(/value="([^"]+)"/g)].map((m) => m[1])).toEqual(TABLE_ORDERS.map((o) => o.key));
     const problems: string[] = [];
     for (const rel of ["convictions-by-nationality/index.html", "tables/convictions-by-nationality/index.html", ...CONVICTIONS_FINDINGS.map((f) => `findings/${f.slug}/index.html`)]) {
       const html = readFileSync(join(DIST, rel), "utf8");
       const body = (/<main[\s\S]*?<\/main>/.exec(html)?.[0] ?? html)
-        .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, " ")
+        // A select's options are menu labels (offence names, order names), not sentences making a claim.
+        .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>|<select[\s\S]*?<\/select>/g, " ")
         .replace(/<(p|li|h[1-6]|tr|caption|figcaption|div|summary)\b/g, "\n\n<$1")
         .replace(/<[^>]+>/g, " ")
         .replace(/&nbsp;/g, " ")

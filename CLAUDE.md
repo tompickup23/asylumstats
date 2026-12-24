@@ -326,7 +326,7 @@ hub or any listing only once its draft flag is off. `tests/convictions-wiring.te
 **Copy rules** (`tests/convictions.test.ts`, over the section's files, the card script and the built pages).
 Counts are "conviction occasions", never people, offenders or crimes; "recorded under a foreign nationality",
 never migrants or foreigners; a "ratio to the age and sex benchmark", never a crime rate. Nothing sets asylum
-or any immigration status beside a count or ratio. Nationalities alphabetical, never ranked or sortable.
+or any immigration status beside a count or ratio. Nationalities are built alphabetical and carry no rank number. On the full table only, a reader may pick one offence or one recorded nationality, group rows by result, or order them by the end of each range nearest 1 (`TABLE_ORDERS` and `nearestOne()` in `convictions-figures.ts`; Tom, 24 Dec 2026): every state other than above or below sorts as 1, so those rows stay alphabetical. Never an order by conviction occasions, never a "top" list, and the grid, cards and findings stay alphabetical.
 Benchmarks and trends lead with the six groups without violence; trends pool 2020 to 2022 against 2023 to
 2025, each raw change beside the change per head. The 2025 seven-group share is always "in the seven
 published offence groups" (Table 6A), in titles, questions and cards too.

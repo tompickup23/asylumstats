@@ -29,6 +29,7 @@ export const CONVICTIONS_SOURCE_FILES = [
   "src/components/convictions/CvCannotTell.astro",
   "src/components/convictions/CvMethod.astro",
   "src/components/convictions/CvNationalityTable.astro",
+  "src/components/convictions/CvTableControls.astro",
   "src/lib/explainers/crime.ts",
   ...CONVICTIONS_FINDINGS.map((f) => `src/content/findings/${f.slug}.md`)
 ];

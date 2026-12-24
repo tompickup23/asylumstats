@@ -7,6 +7,7 @@
  * seekers.
  */
 import { getCollection } from "astro:content";
+import ShareButton from "../components/ShareButton.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import CvShareTiles from "../components/convictions/CvShareTiles.astro";
@@ -81,7 +82,8 @@ const findings = CONVICTIONS_FINDINGS.filter((f) => published.has(f.slug));
       <h2 id="cv-grid">Conviction occasions by recorded nationality and offence group</h2>
       <p>
         Each cell gives the result on the usable population measures and the range behind it. Alphabetical; not a
-        ranking. Every figure, with occasions and the range on each measure, is in the <a href={CONVICTIONS_TABLE_PATH}>full table</a>.
+        ranking. Every figure, with occasions and the range on each measure, is in the <a href={CONVICTIONS_TABLE_PATH}>full table</a>,
+        where you can pick one offence or one recorded nationality, group the rows by result, or order them by range.
       </p>
       <CvGrid />
     </section>
@@ -110,6 +112,9 @@ const findings = CONVICTIONS_FINDINGS.filter((f) => published.has(f.slug));
         <li>The source: Ministry of Justice, <a href={PNC_PAGE}>{PNC_TITLE}</a>, data tables and information sheet, published 18 December 2026</li>
       </ul>
     </section>
+    <div class="cv-share">
+      <ShareButton url={pageUrl} title={title} text="Conviction occasions by recorded nationality, 2020 to 2025, against what age and sex predict. Occasions, not people." />
+    </div>
   </article>
   <MoreFromSite keptApart maxWidth={960} />
 </BaseLayout>

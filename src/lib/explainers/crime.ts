@@ -7,7 +7,7 @@
  * Police National Computer, never people; "recorded under a foreign nationality", never
  * migrants or foreigners as the subject of a count; a ratio is a ratio to the age and sex
  * benchmark and always carries its range and both population bases; nothing here links a
- * count or ratio to asylum or any immigration status; nationalities are never ranked.
+ * count or ratio to asylum or any immigration status; no rank number, no order by occasions.
  */
 import {
   BOTH_BASES,
@@ -234,13 +234,13 @@ function leagueTables(): Explainer {
     ],
     basis: [
       `Four things can move a nationality's position whatever the real difference. Which population is counted: born in the country, or holding its passport. How many conviction occasions have no recorded nationality, which for sexual offences runs from ${UNKNOWN_SEXUAL} a year. Suppression of every count below ${h("release.threshold")}. And the police computer's break in violence counts from 2023.`,
-      `This section gives each nationality a result and its range on the usable population measures, lists nationalities alphabetically, and publishes no single-number ranking. A result is above or below only if it holds on every test, including the strictest, and an unreliable passport measure enters no range. The full table is at ${CONVICTIONS_TABLE_PATH}.`,
+      `This section gives each nationality a result and its range on the usable population measures, lists nationalities alphabetically, and prints no rank number. The full table can be grouped by result or ordered by range; a range order uses the end of each range nearest 1 and keeps the whole range beside it. A result is above or below only if it holds on every test, including the strictest, and an unreliable passport measure enters no range. The full table is at ${CONVICTIONS_TABLE_PATH}.`,
       ICO_SENTENCE
     ],
     questions: [
       {
         question: "Does this section rank nationalities?",
-        answer: `No. Each nationality with enough conviction occasions has a result for each offence group (${VERDICT_ORDER.map((v) => VERDICT_LABEL[v].toLowerCase()).join(", ").replace(/, ([^,]+)$/, ", or $1")}) with its range on the usable population measures. They are listed alphabetically.`
+        answer: `No. Each nationality with enough conviction occasions has a result for each offence group (${VERDICT_ORDER.map((v) => VERDICT_LABEL[v].toLowerCase()).join(", ").replace(/, ([^,]+)$/, ", or $1")}) with its range on the usable population measures. They are listed alphabetically, and no rank number is printed. The full table can be grouped by result or ordered by the end of each range nearest 1; results that cannot be told from the benchmark are not ordered against each other, and nothing is ordered by conviction occasions.`
       },
       {
         question: "Why not just divide convictions by population?",
