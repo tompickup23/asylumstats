@@ -106,7 +106,7 @@ const findings = CONVICTIONS_FINDINGS.filter((f) => published.has(f.slug));
     <section aria-labelledby="cv-read">
       <h2 id="cv-read">Read more</h2>
       <ul class="cv-links">
-        <li><a href={CONVICTIONS_TABLE_PATH}>Convictions by recorded nationality: the full table</a></li>
+        <li><a href={CONVICTIONS_TABLE_PATH}>Convictions by recorded nationality and offence, 2020 to 2025</a></li>
         {findings.map((f) => <li><a href={`/findings/${f.slug}/`}>{f.title}</a></li>)}
         {explainers.map((e) => <li><a href={`/explained/${e.slug}/`}>{e.question}</a></li>)}
         <li>The source: Ministry of Justice, <a href={PNC_PAGE}>{PNC_TITLE}</a>, data tables and information sheet, published 18 December 2026</li>

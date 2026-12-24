@@ -19,14 +19,16 @@ import { CONVICTIONS_HUB_PATH } from "../../lib/convictions-section";
 
 const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
 const crumbs = [{ label: "Convictions by nationality", href: CONVICTIONS_HUB_PATH }, { label: "Full table" }];
-const title = "Convictions by recorded nationality: the full table";
-const description = "Conviction occasions 2020 to 2025 by recorded nationality and offence, and the ratio to the age and sex benchmark on usable population measures.";
+// The title is what a searcher types and fits with the site name after it; the heading keeps "recorded".
+const title = "Convictions by nationality and offence, 2020 to 2025";
+const heading = "Convictions by recorded nationality and offence, 2020 to 2025";
+const description = "Pick a recorded nationality or an offence: conviction occasions, England and Wales, 2020 to 2025, against what age and sex alone would give.";
 ---
 
 <BaseLayout title={title} description={description} structuredData={[breadcrumbListNode(crumbs, pageUrl)]}>
   <Breadcrumbs items={crumbs} />
   <article class="cv-full shell">
-    <h1>{title}</h1>
+    <h1>{heading}</h1>
     <p class="lede">
       Every recorded nationality with at least 50 conviction occasions for an offence over 2020 to 2025, with the ratio of its occasions to the
       number age and sex alone would give. Read the result and the range together, never one figure on its own. The method is on the
