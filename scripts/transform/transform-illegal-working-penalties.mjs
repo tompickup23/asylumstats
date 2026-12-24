@@ -9,6 +9,9 @@
  *     ~/observatory-data/raw/illegal_working_penalties/README.md           (build date)
  *     ~/observatory-data/raw/onspd_2026-11/ONSPD_NOV_2026.zip              (ONS Postcode Directory)
  *     ~/tompickup.co.uk/docs/research/sponsor-licences/national/verification/amount_corrections_2026-12-14.csv
+ *     ~/tompickup.co.uk/docs/research/sponsor-licences/national/penalty_identity_full_2026-12-13.csv
+ *       (one row per distinct named penalty: kind of liable party, and for a company the
+ *       Companies House number with the grade of the match)
  *   output:
  *     src/data/live/illegal-working-penalties.json   (committed)
  *
@@ -35,7 +38,16 @@
  * file applied (two rows printing two figures, one printed with spaces). Values that
  * cannot be read are left out of the sums and counted.
  *
- * No name, address or postcode is written to the mart: only council codes, counts and sums.
+ * Who. Each penalty carries the kind of liable party the list prints: a company, an
+ * individual or unincorporated business, another body, or no liable party at all (a business
+ * name only: almost all in the 2009 and 2010 editions). Distinct companies are counted by
+ * Companies House number, for penalties matched to the register with certainty only. A
+ * probable match, an ambiguous name and a name not found are counted as penalties and never
+ * as companies. Individuals are not counted as distinct people: that needs name matching
+ * this script does not do. So there is no count of all distinct employers, only of companies.
+ *
+ * No name, address, postcode or company number is written to the mart: only council codes,
+ * counts and sums.
  *
  *   node scripts/transform/transform-illegal-working-penalties.mjs
  */
@@ -57,13 +69,18 @@ const CORRECTIONS = resolve(
   homedir(),
   "tompickup.co.uk/docs/research/sponsor-licences/national/verification/amount_corrections_2026-12-14.csv"
 );
+const IDENTITY = resolve(
+  homedir(),
+  "tompickup.co.uk/docs/research/sponsor-licences/national/penalty_identity_full_2026-12-13.csv"
+);
+const IDENTITY_READ = "2026-12-13";
 const ROUTES = resolve(ROOT, "src/data/live/local-route-latest.json");
 const OUT = resolve(ROOT, "src/data/live/illegal-working-penalties.json");
 
 const FIRST_PLACED_LIST = "2009-09-01";
 const POSTCODE_SHAPE = /^[A-Z]{1,2}[0-9][A-Z0-9]?[0-9][A-Z]{2}$/;
 
-const missing = [PENALTIES, README, ONSPD_ZIP, CORRECTIONS, ROUTES].filter((path) => !existsSync(path));
+const missing = [PENALTIES, README, ONSPD_ZIP, CORRECTIONS, IDENTITY, ROUTES].filter((path) => !existsSync(path));
 if (missing.length > 0) {
   console.error(
     "transform-illegal-working-penalties: the private penalty store is not on this machine, so the mart " +
@@ -123,6 +140,70 @@ for (const row of distinct) {
   row._punctuation = row._postcode !== "" && /[^A-Za-z0-9\s]/.test(String(row.postcode ?? ""));
   row._year = Number(row.period_start.slice(0, 4));
 }
+
+// 2b. Who is named: kind of liable party and, for companies, the Companies House match.
+const KINDS = {
+  company: "company",
+  "individual or unincorporated": "individual",
+  "no liable party printed": "noPartyPrinted",
+  "other body": "otherBody"
+};
+const KIND_KEYS = Object.values(KINDS);
+const GRADES = { certain: "certain", probable: "probable", ambiguous: "ambiguous", "not found": "notFound" };
+const identityRows = readCsv(IDENTITY);
+const identity = new Map(identityRows.map((row) => [row.pid, row]));
+if (identity.size !== identityRows.length) throw new Error("The identity file names a penalty more than once.");
+if (identity.size !== distinct.length) {
+  throw new Error(
+    `The identity file has ${identity.size} penalties and the store has ${distinct.length} distinct named penalties. ` +
+      "It was built for another edition of the store: rebuild it before this mart."
+  );
+}
+for (const row of distinct) {
+  const match = identity.get(row.pid);
+  if (!match) throw new Error(`${row.pid} is not in the identity file.`);
+  if (match.liable_party !== row.liable_party) throw new Error(`${row.pid}: the identity file and the store print different liable parties.`);
+  row._kind = KINDS[match.kind];
+  if (!row._kind) throw new Error(`${row.pid}: kind "${match.kind}" is not one this script knows.`);
+  if (row._kind !== "company") {
+    if (match.ch_number) throw new Error(`${row.pid}: a company number on a row that is not a company.`);
+    continue;
+  }
+  row._grade = GRADES[match.ch_grade];
+  if (!row._grade) throw new Error(`${row.pid}: match grade "${match.ch_grade}" is not one this script knows.`);
+  if (row._grade === "certain") {
+    if (!/^[A-Z0-9]{8}$/.test(match.ch_number)) throw new Error(`${row.pid}: a certain match with no usable company number.`);
+    row._company = match.ch_number;
+  }
+}
+const byKind = (list) =>
+  Object.fromEntries(
+    KIND_KEYS.map((key) => {
+      const ofKind = list.filter((row) => row._kind === key);
+      return [key, { named: ofKind.length, value: round2(ofKind.reduce((sum, row) => sum + (row._value ?? 0), 0)) }];
+    })
+  );
+// Distinct companies among the penalties in `list`, by Companies House number, certain matches only.
+const companiesIn = (list) => {
+  const perCompany = new Map();
+  let penalties = 0;
+  const notCounted = { probable: 0, ambiguous: 0, notFound: 0 };
+  for (const row of list) {
+    if (row._kind !== "company") continue;
+    penalties += 1;
+    if (row._grade === "certain") perCompany.set(row._company, (perCompany.get(row._company) ?? 0) + 1);
+    else notCounted[row._grade] += 1;
+  }
+  const repeat = [...perCompany.values()].filter((count) => count > 1);
+  return {
+    penalties,
+    matchedPenalties: [...perCompany.values()].reduce((sum, count) => sum + count, 0),
+    distinctCompanies: perCompany.size,
+    companiesNamedMoreThanOnce: repeat.length,
+    penaltiesOnThoseCompanies: repeat.reduce((sum, count) => sum + count, 0),
+    penaltiesNotMatched: notCounted
+  };
+};
 
 // 3. The ONSPD: local authority for every postcode the distinct penalties print.
 const wanted = new Set(distinct.map((row) => row._postcode).filter(Boolean));
@@ -223,6 +304,8 @@ const areas = [...areaRows.values()]
     value: sumValues(entry.all),
     valueBlank: blank(entry.all),
     latestFourQuarters: { named: entry.window.length, value: sumValues(entry.window) },
+    byKind: byKind(entry.all),
+    companies: companiesIn(entry.all),
     byYear: [...entry.years.entries()]
       .sort(([a], [b]) => a - b)
       .map(([year, list]) => ({ year, named: list.length, value: sumValues(list) }))
@@ -238,6 +321,7 @@ const national = years.map((year) => {
     named: all.length,
     value: sumValues(all),
     valueBlank: blank(all),
+    byKind: byKind(all),
     placed: inPlace.length,
     placedValue: sumValues(inPlace),
     unplaced: Object.fromEntries(Object.keys(REASONS).map((key) => [key, all.filter((row) => row._reason === key).length]))
@@ -270,6 +354,13 @@ const mart = {
   placeRule:
     "Council is the local authority of the employer's postcode as the list prints it, from the ONS Postcode Directory. " +
     "The Home Office notes penalties are issued by the region they were reported in, which may differ from the address.",
+  partyKindRule:
+    "Kind of liable party is read from the name the list prints: a company (the printed name carries a company suffix or a misspelling of one), an individual or unincorporated business, another body, or no liable party printed (a business name only: almost all in the editions of 2009 and 2010). " +
+    "It says who the penalty was served on, not who owns or runs the business.",
+  companiesRule:
+    "Distinct companies are counted by Companies House number, only for penalties whose printed name was matched to one company on the register with certainty. Penalties with a probable match, an ambiguous name or a name not found are counted as penalties and not as companies, so the count is a floor. " +
+    "A company penalised at premises in two councils is counted once in each council and once in the total, so council counts do not add up to the total. " +
+    "Individuals are not counted as distinct people, so there is no count of all distinct employers.",
   notATrend:
     "List years are not a trend: the rule on who is named dates from a publishing policy of January 2012 and earlier lists followed different rules, one national list replaced the six regional lists from October 2024, and the maximum penalty rose on 13 February 2024.",
   source: {
@@ -289,6 +380,15 @@ const mart = {
       repeatRows,
       removedOrChangedRows: removedRows,
       amountCorrectionsApplied: correctionsApplied
+    },
+    identity: {
+      description:
+        "Kind of liable party for every distinct named penalty and, for companies, the Companies House number with the grade of the match (certain, probable, ambiguous, not found). Private research file; not in this repository.",
+      register: "Companies House, company names and registered offices",
+      registerUrl: "https://find-and-update.company-information.service.gov.uk/",
+      registerRead: IDENTITY_READ,
+      sha256: fileSha256(IDENTITY),
+      penalties: identity.size
     },
     postcodeDirectory: {
       publisher: "Office for National Statistics",
@@ -311,7 +411,9 @@ const mart = {
     placed: placed.length,
     placedValue: sumValues(placed),
     punctuationIgnored: placed.filter((row) => row._punctuation).length,
-    councilsWithAny: areas.length
+    councilsWithAny: areas.length,
+    byKind: byKind(distinct),
+    companies: companiesIn(distinct)
   },
   latestFourQuarters: {
     from: windowStart,
@@ -319,7 +421,9 @@ const mart = {
     lists: windowLists.map((p) => ({ periodStart: p.split("|")[0], periodEnd: p.split("|")[1] })),
     named: windowAll.length,
     value: sumValues(windowAll),
-    placed: windowAll.filter((row) => !row._reason).length
+    placed: windowAll.filter((row) => !row._reason).length,
+    byKind: byKind(windowAll),
+    companies: companiesIn(windowAll)
   },
   unplaced: Object.entries(unplaced).map(([reason, bucket]) => ({ reason, label: REASONS[reason], ...bucket })),
   coverageGaps: [
@@ -346,7 +450,8 @@ console.log(
       rowsPrinted: rows.length, repeatRows, removedRows, distinct: distinct.length, fromSep2009: fromSep2009.length,
       placed: placed.length, unplaced: Object.fromEntries(Object.entries(unplaced).map(([k, v]) => [k, v.count])),
       value: mart.totals.value, valueFromSep2009: mart.totals.valueFromSep2009, placedValue: mart.totals.placedValue,
-      correctionsApplied, councilsWithAny: areas.length, window: mart.latestFourQuarters
+      correctionsApplied, councilsWithAny: areas.length, window: mart.latestFourQuarters,
+      byKind: mart.totals.byKind, companies: mart.totals.companies
     },
     null,
     1

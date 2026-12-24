@@ -1,9 +1,10 @@
 /**
  * The unit of the named-list counts. The Home Office lists name penalties: an employer
  * penalised twice is on them twice, so every count from them is a count of named
- * penalties, never of employers. The repository holds no name matching that could count
- * distinct employers, so no reader-facing string in this section may describe a count as
- * a number of employers.
+ * penalties, never of employers. The mart counts distinct companies (Companies House
+ * number, certain matches only) but not individuals, so there is still no count of distinct
+ * employers, and no reader-facing string in this section may describe a count as a number
+ * of employers.
  *
  * Checks the section's source files and figure records always, and the built pages (the
  * hub, the findings, the council table, its CSV, llms.txt and every place page) once a
