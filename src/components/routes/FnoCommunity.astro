@@ -3,6 +3,9 @@
  * Foreign national offenders the Home Office is trying to remove who are living in the
  * community, on /routes/: one Estate Kit Line of table FNO_08a. Scope enforcement_context.
  * Every figure is read from src/lib/fno-community.ts; the rules are in its header.
+ * No CSV download (csv={false}): the series cannot be read without the Home Office's two
+ * notes on 2026, and a file would leave them behind.
+ * The kit prints its source line as plain words, so the last note links the publication.
  */
 import "../../styles/boat-nationalities.css";
 import Line from "../../vendor/estate-kit/src/components/Line.astro";
@@ -33,6 +36,7 @@ const set = fnoCommunityFigures();
         site="asylumstats"
         titlePlacement="html"
         sourcePlacement="html"
+        csv={false}
         id="fno-community-quarters"
       />
       <div>
@@ -45,7 +49,8 @@ const set = fnoCommunityFigures();
           the rise from 2026 follows a change in the law, and these figures may not match earlier editions of the table.
         </p>
         <p class="bn-note">
-          The table gives one figure for the UK. It does not say where anyone lives, their nationality, their offence, or
+          The table, <a href={s.source.landing} target="_blank" rel="noopener">{s.source.table} in the Home Office's {s.source.title}</a>,
+          gives one figure for the UK. It does not say where anyone lives, their nationality, their offence, or
           whether they ever claimed asylum, so nothing here is a figure about asylum seekers.
         </p>
       </div>
