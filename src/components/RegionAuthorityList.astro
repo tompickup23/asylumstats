@@ -4,7 +4,7 @@
  * British share in 2021 and as projected for 2051. Taken out of places/regions/[region].astro.
  */
 import { slugifyAreaName } from "../lib/site";
-import { getEthnicProjection } from "../lib/ethnic-projections";
+import { census2021Shares, getEthnicProjection } from "../lib/ethnic-projections";
 import type { PlaceDirectoryRegion } from "../lib/place-directory";
 
 interface Props {
@@ -21,7 +21,7 @@ const maxAreaAsylum = rows[0]?.area.supportedAsylum ?? 1;
     const a = row.area;
     const pct = (a.supportedAsylum / maxAreaAsylum) * 100;
     const proj = getEthnicProjection(a.areaCode);
-    const wbiNow = proj?.current?.groups?.white_british;
+    const wbiNow = census2021Shares(proj)?.white_british;
     const wbi51 = proj?.projections?.["2051"]?.white_british;
     return (
       <a href={`/places/${slugifyAreaName(a.areaName)}/`} class="reg-area-row">

@@ -22,7 +22,7 @@ import {
   getPercentileRank,
   getRegionPressureSummaries
 } from "../lib/route-analytics";
-import { getEthnicProjection } from "../lib/ethnic-projections";
+import { census2021Shares, getEthnicProjection } from "../lib/ethnic-projections";
 import { formatRatePer10k } from "../lib/rate-format";
 const localRouteLatest = loadLocalRouteLatest();
 const hotelLedger = loadHotelEntityLedger();
@@ -504,13 +504,13 @@ const compareSections = [
             {(() => {
               const ep = getEthnicProjection(place.areaCode);
               if (!ep) return null;
-              const wbiNow = ep.current?.groups?.white_british;
+              const wbiNow = census2021Shares(ep)?.white_british;
               const wbi2051 = ep.projections?.["2051"]?.white_british;
               if (wbiNow == null) return null;
               return (
                 <>
                   <div class="data-row">
-                    <span>WBI now (Census 2021)</span>
+                    <span>WBI at Census 2021</span>
                     <span class="data-row-value">{wbiNow.toFixed(1)}%</span>
                   </div>
                   {wbi2051 != null && (
@@ -622,7 +622,7 @@ const compareSections = [
           <div class="chip-row">
             <span class="chip accent">{formatOrdinal(profile.supportedPercentile)} percentile by count</span>
             <span class="chip teal">{formatOrdinal(profile.supportedRatePercentile)} percentile by rate</span>
-            <span class="chip">{formatOrdinal(profile.contingencyPercentile)} percentile by contingency</span>
+            <span class="chip">{profile.place.contingencyAccommodation > 0 ? `${formatOrdinal(profile.contingencyPercentile)} percentile by contingency` : "No contingency accommodation"}</span>
           </div>
           <h3>{profile.place.areaName}</h3>
           <p class="lede">

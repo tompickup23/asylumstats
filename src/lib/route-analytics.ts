@@ -1,3 +1,4 @@
+import { formatRatePer10k } from "./rate-format";
 import type { LocalRouteAreaSummary, RouteSeriesPoint } from "./route-data";
 
 export interface RegionPressureSummary {
@@ -111,15 +112,41 @@ export function getDistributionStats(values: number[]): DistributionStats {
   };
 }
 
+/** A whole per cent, rounded down. The count is multiplied first, because 29 / 100 * 100 is 28.999999999999996. */
+function wholePercent(count: number, total: number): number {
+  return total === 0 ? 0 : Math.floor((count * 100) / total);
+}
+
+/**
+ * The share of areas with a lower value, as the pressure index, SEND and social care
+ * percentiles count it. Rounded down, so "more than N% of councils" is never an
+ * overstatement. Until 25 December 2026 this counted the area itself and its ties, and
+ * rounded: Glasgow's page said it carried more than 100% of the country, and a council with
+ * no contingency accommodation was in the 73rd percentile for it.
+ */
 export function getPercentileRank(values: number[], target: number): number {
-  const sorted = sortAscending(values);
+  return wholePercent(values.filter((value) => value < target).length, values.length);
+}
 
-  if (sorted.length === 0) {
-    return 0;
-  }
+/** The share of areas with a higher value, rounded down. Not 100 less the percentile rank, which counts ties. */
+export function getShareAbove(values: number[], target: number): number {
+  return wholePercent(values.filter((value) => value > target).length, values.length);
+}
 
-  const count = sorted.filter((value) => value <= target).length;
-  return Math.round((count / sorted.length) * 100);
+/**
+ * Where an area's rate of people on asylum support sits among all areas, in words. The share
+ * below and the share above are counted apart, because ties and the area itself are in neither.
+ */
+export function describeSupportRate(areaName: string, rate: number, rates: number[]): string {
+  const below = getPercentileRank(rates, rate);
+  if (below === 0) return `No council has a lower rate than ${areaName}, ${formatRatePer10k(rate)} per 10,000.`;
+  const meaning =
+    below >= 70
+      ? `more people on asylum support per head than ${below}% of councils`
+      : below >= 30
+        ? "a moderate load compared with the national picture"
+        : `fewer people on asylum support per head than ${getShareAbove(rates, rate)}% of councils`;
+  return `The rate of ${formatRatePer10k(rate)} per 10,000 puts ${areaName} in the ${formatOrdinal(below)} percentile. That means ${meaning}.`;
 }
 
 export function formatOrdinal(value: number): string {

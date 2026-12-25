@@ -33,7 +33,7 @@ const GUARDED_SOURCES = [
     why:
       "owns distinctAreaCodes (the retired Sheffield and Barnsley codes), the plausibility " +
       "guard, and the population weighting. Use getEthnicProjection, meanWhiteBritishShare, " +
-      "nationalGroupShare, areasBelowFiftyBy or countAreasAbove."
+      "nationalGroupShare or areasBelowFiftyBy."
   },
   {
     file: "small-boats.json",

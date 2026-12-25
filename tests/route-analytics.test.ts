@@ -1,10 +1,16 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { LocalRouteAreaSummary, RouteSeriesPoint } from "../src/lib/route-data";
+import localRouteLatest from "../src/data/live/local-route-latest.json";
 import routeDashboard from "../src/data/live/route-dashboard.json";
+import schoolValidation from "../src/data/live/school-validation.json";
+import { schoolPhaseGapSentence } from "../src/lib/school-phase-gap";
 import {
+  describeSupportRate,
   formatOrdinal,
   getDistributionStats,
   getPercentileRank,
+  getShareAbove,
   getRegionPressureSummaries,
   getSeriesDelta
 } from "../src/lib/route-analytics";
@@ -98,9 +104,27 @@ describe("route analytics helpers", () => {
     expect(stats.max).toBe(50);
   });
 
-  it("returns percentile ranks based on values at or below the target", () => {
+  it("returns the share of areas strictly below or above the target, rounded down", () => {
     expect(getPercentileRank([10, 20, 30, 40], 25)).toBe(50);
-    expect(getPercentileRank([10, 20, 30, 40], 40)).toBe(100);
+    expect(getPercentileRank([10, 20, 30, 40], 40)).toBe(75);
+    expect(getPercentileRank([0, 0, 0, 40], 0)).toBe(0);
+    expect(getShareAbove([0, 0, 0, 40], 0)).toBe(25);
+    expect(getPercentileRank([], 5)).toBe(0);
+    // 2 of 3 is 66.7, which must not become "more than 67%".
+    expect(getPercentileRank([1, 2, 3], 3)).toBe(66);
+    // 29 of 100 is 28.999999999999996 when the division is done first.
+    expect(getPercentileRank([...Array(29).fill(1), ...Array(71).fill(2)], 2)).toBe(29);
+  });
+
+  it("never puts an area above every council, or above a share it does not reach", () => {
+    const rates = localRouteLatest.areas.map((a) => a.supportedAsylumRate ?? 0);
+    for (const rate of rates) {
+      const below = rates.filter((r) => r < rate).length;
+      const above = rates.filter((r) => r > rate).length;
+      expect(getPercentileRank(rates, rate) * rates.length).toBeLessThanOrEqual(below * 100);
+      expect(getShareAbove(rates, rate) * rates.length).toBeLessThanOrEqual(above * 100);
+    }
+    expect(getPercentileRank(rates, Math.max(...rates))).toBeLessThan(100);
   });
 
   it("formats ordinals correctly for percentile copy", () => {
@@ -221,5 +245,51 @@ describe("asylum return rate cohorts", () => {
     expect(lateRate).toBeGreaterThan(20);
     expect(lateRate).toBeLessThan(35);
     expect(earlyRate - lateRate).toBeGreaterThan(20);
+  });
+});
+
+/** Two place page sentences, each checked against the figures it is built from for every council. */
+describe("place page sentences about a council's rate and its schools", () => {
+  const rates = localRouteLatest.areas.map((a) => a.supportedAsylumRate ?? 0);
+
+  it("never claims more councils below or above than there are", () => {
+    for (const area of localRouteLatest.areas) {
+      const rate = area.supportedAsylumRate ?? 0;
+      const sentence = describeSupportRate(area.areaName, rate, rates);
+      const more = sentence.match(/more people on asylum support per head than (\d+)% of councils/);
+      const fewer = sentence.match(/fewer people on asylum support per head than (\d+)% of councils/);
+      if (more) expect(rates.filter((r) => r < rate).length * 100, area.areaName).toBeGreaterThanOrEqual(Number(more[1]) * rates.length);
+      if (fewer) expect(rates.filter((r) => r > rate).length * 100, area.areaName).toBeGreaterThanOrEqual(Number(fewer[1]) * rates.length);
+      expect(sentence, area.areaName).not.toMatch(/\b0th percentile|\b100%|of the country|asylum seekers/);
+      if (rate === 0) expect(sentence).toBe(`No council has a lower rate than ${area.areaName}, 0.0 per 10,000.`);
+    }
+  });
+
+  it("words the three bands", () => {
+    const values = Array.from({ length: 10 }, (_, i) => i + 1);
+    expect(describeSupportRate("Alpha", 10, values)).toBe(
+      "The rate of 10.0 per 10,000 puts Alpha in the 90th percentile. That means more people on asylum support per head than 90% of councils."
+    );
+    expect(describeSupportRate("Alpha", 5, values)).toBe(
+      "The rate of 5.0 per 10,000 puts Alpha in the 40th percentile. That means a moderate load compared with the national picture."
+    );
+    expect(describeSupportRate("Alpha", 2, values)).toBe(
+      "The rate of 2.0 per 10,000 puts Alpha in the 10th percentile. That means fewer people on asylum support per head than 80% of councils."
+    );
+  });
+
+  it("compares primary with secondary pupils in one year, and claims no trend", () => {
+    const pages = readFileSync("src/pages/places/[slug].astro", "utf8");
+    expect(pages).toContain("schoolPhaseGapSentence(schoolValidation.pipelineGap)");
+    expect(pages).not.toContain("pipelineGap.signal");
+    for (const area of (schoolValidation as any).areas) {
+      if (!area.pipelineGap) continue;
+      const { primaryWBIPct, secondaryWBIPct } = area.pipelineGap;
+      const sentence = schoolPhaseGapSentence(area.pipelineGap);
+      expect(sentence).not.toMatch(/accelerat|slowing|diversif|pipeline/i);
+      if (/smaller share/.test(sentence)) expect(primaryWBIPct, area.areaName).toBeLessThan(secondaryWBIPct);
+      if (/larger share/.test(sentence)) expect(primaryWBIPct, area.areaName).toBeGreaterThan(secondaryWBIPct);
+      if (/similar share/.test(sentence)) expect(Math.abs(primaryWBIPct - secondaryWBIPct), area.areaName).toBeLessThan(3);
+    }
   });
 });

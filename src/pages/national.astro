@@ -10,6 +10,7 @@ import { loadMoneyLedger } from "../lib/money-data";
 import { getSeriesDelta } from "../lib/route-analytics";
 import { getCollection } from "astro:content";
 import { getSignificantDemographicShifts, areasBelowFiftyBy, nationalGroupShare } from "../lib/ethnic-projections";
+import { decadePhrase } from "../lib/crossing";
 import grantRateData from "../data/live/grant-rates-nationality.json";
 import schoolValidationData from "../data/live/school-validation.json";
 import { figureAttrs } from "../lib/figure-manifest";
@@ -81,7 +82,7 @@ const nationalEthLines = (() => {
 // withholds and whose place pages therefore do not show it.
 const wbBelow50Count = areasBelowFiftyBy(2051).total;
 
-const significantShifts = getSignificantDemographicShifts(2060);
+const significantShifts = getSignificantDemographicShifts(2051);
 
 const grantRates = grantRateData as any;
 const topGrantRates = (grantRates.leagueTable || []).slice(0, 8);
@@ -198,13 +199,12 @@ const sections = [
         {significantShifts.slice(0, 4).map((shift) => (
           <article class="story-card">
             <div class="chip-row">
-              <span class="chip accent">{shift.thresholdYear}</span>
-              <span class="chip">{shift.confidence}</span>
+              <span class="chip accent">{shift.crossing.from} to {shift.crossing.to}</span>
             </div>
             <strong>{shift.areaName}</strong>
             <p class="tiny" style="opacity: 0.6;">
-              WBI {shift.currentWbPct.toFixed(0)}% → below 50% by {shift.thresholdYear}.
-              Declining {shift.annualDeclinePp.toFixed(1)}pp/year.
+              White British {shift.wb2021Pct.toFixed(0)}% at the 2021 Census, projected to fall below half {decadePhrase(shift.crossing)}.
+              Changed by {shift.annualChangePp.toFixed(1)} points a year between the 2011 and 2021 Censuses.
             </p>
           </article>
         ))}

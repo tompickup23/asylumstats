@@ -29,6 +29,26 @@ describe("every correction in the findings reaches the corrections page", () => 
     }
   });
 
+  it("does not ask readers to share a withdrawn finding", () => {
+    const page = readFileSync("src/pages/findings/[...slug].astro", "utf8");
+    const guarded = page.split("{!finding.data.withdrawn && (");
+    expect(guarded).toHaveLength(3);
+    expect(guarded[0]).not.toMatch(/<ShareButton|finding-share-card"/);
+    expect(guarded[1]).toContain("compact");
+    expect(guarded[2]).toMatch(/finding-share-card"[\s\S]*Share this finding/);
+  });
+
+  // Two hotel findings showed "Corrected 23 December 2026" with a notice headed "Updated",
+  // so /corrections/ left them out until 25 December 2026.
+  it("has a notice of the same date for every finding marked as corrected", () => {
+    const marked = bodies.flatMap(([file, body]) => {
+      const date = /^corrected: "(\d{4}-\d{2}-\d{2})"$/m.exec(body)?.[1];
+      return date ? [{ file, date, dates: parseCorrections(body).map((c) => c.date) }] : [];
+    });
+    expect(marked.length).toBeGreaterThan(5);
+    for (const { file, date, dates } of marked) expect(dates, file).toContain(date);
+  });
+
   it("finds the corrections the site is known to carry", () => {
     const total = bodies.reduce((n, [, body]) => n + parseCorrections(body).length, 0);
     expect(total).toBeGreaterThanOrEqual(6);

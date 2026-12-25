@@ -140,12 +140,14 @@ const verdictLabel: Record<string, string> = {
       <span class="finding-detail-date">
         {findingDateLine(finding.data)}
       </span>
-      <ShareButton
-        url={pageUrl}
-        title={finding.data.headline}
-        text={`${finding.data.stat_value}. ${finding.data.headline}. Source: ${finding.data.source_label}. ${pageUrl}`}
-        compact
-      />
+      {!finding.data.withdrawn && (
+        <ShareButton
+          url={pageUrl}
+          title={finding.data.headline}
+          text={`${finding.data.stat_value}. ${finding.data.headline}. Source: ${finding.data.source_label}. ${pageUrl}`}
+          compact
+        />
+      )}
     </div>
 
     <h1 class="finding-detail-headline">{finding.data.headline}</h1>
@@ -173,6 +175,9 @@ const verdictLabel: Record<string, string> = {
       </div>
     )}
 
+    {/* A withdrawn finding stays up to say what was wrong. It does not ask to be shared. */}
+    {!finding.data.withdrawn && (
+    <Fragment>
     <!-- SHARE CARD -->
     <div class="finding-share-card">
       <div class="finding-share-frame">
@@ -190,6 +195,8 @@ const verdictLabel: Record<string, string> = {
         text={`${finding.data.stat_value}. ${finding.data.headline}. See the data: ${pageUrl}`}
       />
     </div>
+    </Fragment>
+    )}
 
     <footer class="finding-detail-footer">
       <a href={finding.data.source_url} target="_blank" rel="noopener" class="finding-detail-source">
