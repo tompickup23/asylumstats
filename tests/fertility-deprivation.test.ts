@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import fertility from "../src/data/live/fertility-rates.json";
 
@@ -87,11 +87,41 @@ describe("the deprivation gradient is published as what it is", () => {
 
   it("keeps the confounding argument, which the data does support", () => {
     expect(finding).toMatch(/confound/i);
-    expect(finding).toContain("2.52");
-    expect(finding).toContain("1.31");
   });
 
   it("says out loud that the denominator is missing", () => {
     expect(finding).toMatch(/no count of women aged 15-44 per decile/i);
+  });
+});
+
+/**
+ * ONS counts births by the baby's ethnic group, "as defined by the mother" (cover sheet of the
+ * linked births workbook). This site divided them by women counted by their own group and
+ * published the result as a fertility rate: White British 1.31, Pakistani 2.52 and others,
+ * withdrawn on 25 December 2026. A correction may quote them; nothing else may.
+ */
+describe("fertility rates by ethnic group stay withdrawn", () => {
+  const dir = join(process.cwd(), "src/content/findings");
+  const read = (file: string) => readFileSync(join(process.cwd(), file), "utf8");
+  const withdrawn = readFileSync(join(dir, "fertility-rate-reality-check.md"), "utf8");
+  const rate = /(TFR|fertility rate)[^.\n]{0,60}\b(1\.31|2\.52|1\.28)\b|\b(1\.31|2\.52|1\.28)\b[^.\n]{0,40}(TFR|fertility rate)/i;
+
+  it("the data file holds no rate worked out from the 2024 births", () => {
+    for (const key of ["empiricalTFR", "empiricalTFRDetail", "sixGroupTFR", "nationalASFR", "nationalTFR"]) {
+      expect(fertility).not.toHaveProperty(key);
+    }
+  });
+
+  it("the piece is marked withdrawn and carries a dated correction", () => {
+    expect(withdrawn).toMatch(/^withdrawn: true$/m);
+    expect(withdrawn).toMatch(/> \*\*Correction, 25 December 2026\.\*\*/);
+  });
+
+  it("no finding or method note states one outside a correction", () => {
+    const texts = readdirSync(dir)
+      .filter((f) => f.endsWith(".md") && f !== "fertility-rate-reality-check.md")
+      .map((f) => [f, readFileSync(join(dir, f), "utf8").replace(/^> .*$/gm, "")]);
+    texts.push(["methodology.astro", read("src/pages/methodology.astro")]);
+    expect(texts.filter(([, text]) => rate.test(text)).map(([f]) => f)).toEqual([]);
   });
 });

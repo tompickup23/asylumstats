@@ -1,34 +1,35 @@
 ---
-headline: "White British fertility has fallen to 1.31. lower than any demographic model assumed"
+headline: "The White British fertility rate of 1.31 published here is withdrawn"
 date: "2026-04-14"
+corrected: "2026-12-25"
 category: demographics
-stat_value: "1.31"
-stat_label: "WBI TFR (ONS 2024)"
-verdict: alert
+stat_value: "Withdrawn"
+stat_label: "White British fertility rate of 1.31 published April 2026, withdrawn 25 December 2026"
+verdict: info
 source_url: "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths"
-source_label: "ONS Linked Births 2024"
-summary: "ONS 2024 births data reveals White British fertility has fallen to an empirical TFR of approximately 1.31. well below the 1.55 assumed by academic models and the 1.71 implied by Census 2021 child-woman ratios. Pakistani fertility remains at 2.52. The fertility gap between ethnic groups is wider than any published model uses."
-seo_title: "White British fertility has fallen to 1.31"
-seo_description: "ONS 2024 births give White British an empirical TFR near 1.31, below the 1.55 academic models assume. Pakistani fertility remains at 2.52."
+source_label: "ONS, Births in England and Wales: linked births, 2024, cover sheet and Table 5"
+summary: "Corrected 25 December 2026. This piece gave a White British fertility rate of 1.31 and a Pakistani rate of 2.52, and called the first an ONS figure. Neither is an ONS figure, and the sum behind them divided births counted by the baby's ethnic group by women counted by their own. No fertility rate by ethnic group here should be cited."
+withdrawn: true
+seo_title: "Withdrawn: the White British fertility rate of 1.31"
+seo_description: "Corrected: the 1.31 was not an ONS figure. It divided births by the baby's ethnic group by women of that group, so it should not be cited."
 ---
 
-**Every ethnic demographic model in use today overestimates White British fertility.**
+> **Correction, 25 December 2026.** This piece gave total fertility rates of
+> **1.31** for White British women and **2.52** for Pakistani women, and set them
+> beside rates for other groups. All of them are withdrawn. They were labelled as ONS
+> figures and were not: ONS publishes births by ethnic group in the workbook used here,
+> and no fertility rate for any group. They were this site's own sum, and the sum was
+> wrong. It divided births in England in 2024 by the number of women aged 15 to 44 in
+> the same ethnic group at Census 2021. But the ONS cover sheet says: "Ethnicity refers
+> to the baby's ethnic group as defined by the mother". A baby and its mother can be
+> recorded in different groups, so the births and the women did not match. The headline
+> originally read: "White British fertility has fallen to 1.31. lower than any
+> demographic model assumed". It now says what this page can support.
 
-ONS linked births for 2024 (Table 5: 567,460 live births in England, by ethnic group) gives us the first opportunity to compute empirical fertility rates by ethnic group from recent official data. The results challenge the assumptions baked into every published projection.
+**This analysis is withdrawn.** A fertility rate divides births to a group of women by the number of women in that group. This one did not. A baby recorded as Mixed whose mother is White British was counted under Mixed, where the mother was not, and was missing from the White British births, where she was. The published table does not give births by the mother's own ethnic group, so the size of the error cannot be worked out from it, and no corrected rate is given here.
 
-**White British TFR: 1.31.** Academic models use 1.55 (Coleman and Dubuc, 2010; Rees et al., 2012). Census 2021 child-woman ratios imply 1.71. The actual rate in 2024 is 1.31. below replacement (2.1) and below any assumption currently in use. 304,244 births to White British mothers from a female population aged 15-44 of approximately 6.97 million.
+The claims that rested on those rates go with them: that every ethnic demographic model overestimates White British fertility, that the rate was below any assumption in use, and the ratios between groups.
 
-**Pakistani TFR: 2.52.** This is higher than the Census CWR-implied 2.15 and close to the old academic assumption of 2.45. Pakistani fertility has not converged toward the national average as some models assume.
+**What ONS does publish.** The total fertility rate for all women in 2024 was **1.42** children per woman in England, and **1.41** in England and Wales (ONS, [Births in England and Wales: 2024 (refreshed populations)](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/bulletins/birthsummarytablesenglandandwales/2024refreshedpopulations), 27 August 2025).
 
-**The gap between the two is the real story:**
-- Pakistani to White British ratio: 1.92× (each Pakistani woman has nearly twice as many children)
-- Black African to White British: 1.85×
-- Other Asian to White British: 2.00×
-- Indian to White British: 1.66×
-- Black Caribbean to White British: 0.86× (lower than WBI)
-
-**The model implication.** The HP model uses Census 2021 child-woman ratios, based on 2016-2021 births (children aged 0-4 in 2021). ONS 2024 data shows fertility has fallen further since, particularly for White British, so WBI births are falling faster than the model's CWR-based fertility implies. That is an argument about an input that has moved since the base year, and it points one way. It is not a measured property of the model: on the out-of-sample test the White British bias is +0.05pp, close to unbiased, and the settings replaced in August 2026 ran the other way from the claim once made here, projecting change too fast rather than too slow.
-
-**What the 1.31 is.** It is this site's estimate, not an ONS figure. The ONS workbook gives births by ethnic group and no fertility rate for any group. The estimate divides by 6.97 million White British women aged 15-44, from a custom Census dataset. ONS's Census 2021 count for England is 7,105,249, which would make the estimate about 1.28.
-
-**Methodology:** Empirical TFR ≈ (annual births by ethnicity) / (female population aged 15-44 by ethnicity) × 30. Female population denominators from Census 2021 custom dataset. This is a simplified computation. precise TFRs require age-specific rates. ONS births data includes age of mother, enabling precise ASFR computation in future model updates.
+**The projections do not change.** The population projections on this site do not use these rates.
