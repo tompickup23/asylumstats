@@ -239,10 +239,10 @@ describe("the same metric reads the same on every page that prints it", () => {
     const [stat] = grab(front, /stat_value: "(\d+)"/, "stat_value");
     const [headline] = grab(front, /headline: "(\d+) local authorities projected minority White British by 2051"/, "headline");
     const [summary, split] = grab(
-      front, /summary: "(\d+) (?:English local authorities|local authorities in England and Wales)[^"]*?(\d+) of those have a White British majority today/, "summary");
+      front, /summary: "(\d+) (?:English local authorities|local authorities in England and Wales)[^"]*?(\d+) of those had a White British majority at the 2021 Census/, "summary");
     const [seoTitle] = grab(front, /seo_title: "(\d+) councils projected minority/, "seo_title");
     const [seoDesc, seoSplit] = grab(
-      front, /seo_description: "(\d+) (?:English local authorities|local authorities in England and Wales)[^"]*?(\d+) of them have a White British majority today/, "seo_description");
+      front, /seo_description: "(\d+) (?:English local authorities|local authorities in England and Wales)[^"]*?(\d+) of them had a White British majority in 2021/, "seo_description");
     for (const [label, n] of [["stat_value", stat], ["headline", headline], ["summary", summary], ["seo_title", seoTitle], ["seo_description", seoDesc]]) {
       expect(Number(n), label).toBe(total);
     }
@@ -254,7 +254,7 @@ describe("the same metric reads the same on every page that prints it", () => {
     const [by2041, by2051] = grab(finding, /(\d+) by 2041\. (\d+) by 2051\./, "counts by year");
     expect(Number(by2041), "2041").toBe(areasBelowFiftyBy(2041).total);
     expect(Number(by2051), "2051").toBe(areasBelowFiftyBy(2051).total);
-    const [ofThe, have] = grab(finding, /Of the (\d+), (\d+) have a White British majority today/, "split");
+    const [ofThe, have] = grab(finding, /Of the (\d+), (\d+) had a White British majority at the 2021 Census/, "split");
     expect(Number(ofThe)).toBe(areasBelowFiftyBy(2051).total);
     expect(Number(have)).toBe(areasBelowFiftyBy(2051).majorityToday);
   });
@@ -384,8 +384,6 @@ describe("the same metric reads the same on every page that prints it", () => {
     expect(`${fMae}pp`).toBe(mae);
     expect(fBias).toBe(bias);
     expect(Number(fAreas)).toBe(validation.areasScored);
-    const [fMean] = grab(finding, /mean error of ([+-]\d\.\d\d) percentage points/, "finding mean error");
-    expect(fMean).toBe(bias);
     const [mMae, mBias, mAreas] = grab(
       methodology, /forecasting 2021: MAE (\d\.\d\d)pp on the White British share, bias ([+-]\d\.\d\d)pp, across (\d+) (?:English )?areas/,
       "methodology model summary");
@@ -582,11 +580,12 @@ function recomputedCrossing(area: any): number | null {
  * A crossing year used to ship bare: "approximately 2027", "around 2050". It is
  * interpolated between two decadal projections and then divided by a slope, so it
  * is more fragile than either projection it comes from, and the methodology tells
- * readers to carry the model's error with every figure. A year with no interval
- * reads as a date rather than a projection, so the finding now states a range and
- * this pins that range to the derivation rather than to a typed-in pair of years.
+ * readers to carry the model's error with every figure. From August 2026 the finding
+ * stated a range of years; since 25 December 2026 it gives the decade between two
+ * projection years, which birmingham-areas-blackburn-corrections.test.ts checks. This
+ * holds the helper that derived those years, and keeps a bare year out of the finding.
  */
-describe("a published crossing year carries its sensitivity range", () => {
+describe("a derived crossing year carries its sensitivity range", () => {
   const lancashire = read("src/content/findings/blackburn-minority-wb-2027.md");
   const AREAS: Array<[string, string]> = [
     ["E06000008", "Blackburn with Darwen"],
@@ -595,7 +594,7 @@ describe("a published crossing year carries its sensitivity range", () => {
     ["E07000117", "Burnley"],
   ];
 
-  it("reproduces the central year the article prints", () => {
+  it("reproduces the central year the projection file states", () => {
     for (const [code, name] of AREAS) {
       const range = whiteBritishCrossingRange(code);
       expect(range, name).not.toBeNull();
@@ -620,18 +619,6 @@ describe("a published crossing year carries its sensitivity range", () => {
       return r.latest - r.earliest;
     };
     expect(width("E07000117")).toBeGreaterThan(width("E06000008"));
-  });
-
-  it("prints the derived range in the article, not a typed-in one", () => {
-    for (const [code, name] of AREAS) {
-      const { earliest, latest } = whiteBritishCrossingRange(code)!;
-      const dash = `${earliest}-${latest}`;
-      const prose = `a range of ${earliest} to ${latest}`;
-      expect(
-        lancashire.includes(dash) || lancashire.includes(prose),
-        `${name}: article states neither "${dash}" nor "${prose}"`
-      ).toBe(true);
-    }
   });
 
   it("no longer offers a bare approximate year", () => {

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-04-14T14:41:33.638Z",
+  "generatedAt": "2026-12-25T03:25:27.028Z",
   "source": "ONS Births Linked 2024 (Tables 5 & 8) + Census 2021 custom dataset",
-  "methodology": "Census-derived CWRs computed as Children(0-4) / Women(15-44) per ethnic group per LA. The HP model uses these directly. Births by IMD decile from Table 8 marginals. No fertility rate is computed from the 2024 births: ONS counts them by the baby's ethnic group, not the mother's, and this file holds no 2024 count of women.",
+  "methodology": "censusCWR is children aged 0 to 4 over women aged 15 to 44, by recorded ethnic group at Census 2021, added up over the English councils in the ONS custom dataset. The projections do not use it: they take children aged 0 to 9 over women aged 15 to 44, council by council. Births by IMD decile from Table 8 marginals. No fertility rate is computed from the 2024 births: ONS counts them by the baby's ethnic group, not the mother's, and this file holds no 2024 count of women.",
   "censusCWR": {
     "WBI": 0.2842,
     "WIR": 0.1026,
@@ -23,7 +23,7 @@
     "ARB": 0.336,
     "OOT": 0.241
   },
-  "totalBirths2024": 567412,
+  "totalBirths2024": 567460,
   "fertilityByIMD": {
     "Decile 1": {
       "births": 75561,
@@ -79,9 +79,9 @@
   "deprivationGradient": {
     "mostDeprivedQuintileBirths": 144522,
     "leastDeprivedQuintileBirths": 87216,
-    "insight": "The most deprived quintile records 1.66x as many births as the least deprived. This is a ratio of birth counts and not a fertility rate: Table 8 publishes no count of women aged 15-44 per decile, so the age composition of each decile is not controlled for. Deprivation and ethnicity are strongly confounded, with Pakistani and Bangladeshi populations concentrated in deprived areas, so neither gradient can be read as the independent effect of the other.",
     "birthCountRatio": 1.66,
-    "denominator": null
+    "denominator": null,
+    "insight": "The most deprived quintile records 1.66x as many births as the least deprived. This is a ratio of birth counts and not a fertility rate: Table 8 publishes no count of women aged 15-44 per decile, so the age composition of each decile is not controlled for. Deprivation and ethnicity are strongly confounded, with Pakistani and Bangladeshi populations concentrated in deprived areas, so neither gradient can be read as the independent effect of the other."
   },
   "regionalBirthShares": {
     "NORTH EAST": {
@@ -144,5 +144,5 @@
     "Any other White background": 59275,
     "Not stated": 9266
   },
-  "note": "The HP model uses Census-derived CWRs per LA per ethnic group, not these births. Table 8 provides ethnicity, IMD and age as separate marginals, not a full cross-tabulation."
+  "note": "The projections use no figure in this file. Table 8 provides ethnicity, IMD and age as separate marginals, not a full cross-tabulation."
 }

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import iod from "../data/canonical/mhclg_iod/iod2025-lad-imd.json";
+import { spearman } from "../scripts/lib/rank-stats.mjs";
 import fertility from "../src/data/live/fertility-rates.json";
 
 /**
@@ -95,6 +97,49 @@ describe("the deprivation gradient is published as what it is", () => {
 });
 
 /**
+ * Corrected on 25 December 2026. The page said the areas with the fastest ethnic change are the
+ * most deprived, gave 567,412 births (the total without the 48 whose mother's age is not stated),
+ * and read as if no ONS table crossed ethnic group with deprivation.
+ */
+describe("the claims corrected on 25 December 2026", () => {
+  const body = finding.replace(/^>.*$/gm, "");
+  const notice = (/> \*\*Correction, 25 December 2026\.\*\*[\s\S]*?\n\n/.exec(finding)?.[0] ?? "")
+    .replace(/^> ?/gm, "")
+    .replace(/\s+/g, " ");
+
+  it("counts every birth, however ONS Table 8 is added up", () => {
+    const deciles = Object.values(fertility.fertilityByIMD).reduce((sum, d) => sum + d.births, 0);
+    const groups = Object.values(fertility.onsBirths2024ByEthnicity).reduce((sum, n) => sum + n, 0);
+    expect(fertility.totalBirths2024).toBe(deciles);
+    expect(groups).toBe(deciles);
+    expect(body).toContain(`${deciles.toLocaleString("en-GB")} births in England`);
+    expect(body).not.toContain("567,412");
+  });
+
+  it("states the link between ethnic change and deprivation that the data show", () => {
+    const { areas } = JSON.parse(readFileSync(join(process.cwd(), "src/data/live/ethnic-projections.json"), "utf8"));
+    const councils = iod.councils.map(({ code, values }) => ({
+      name: areas[code].areaName as string,
+      rank: values.rankOfAverageScore,
+      fall: areas[code].baseline.groups.white_british - areas[code].current.census_groups.white_british
+    }));
+    const { rho, n } = spearman(councils.map((c) => [c.fall, -c.rank]));
+    const inBoth = [...councils].sort((a, b) => b.fall - a.fall).slice(0, 20).filter((c) => c.rank <= 20);
+    expect(notice).toContain(`Across the ${n} councils in England`);
+    expect(notice).toContain(`rank correlation ${rho.toFixed(2)},`);
+    expect(inBoth.length).toBe(2);
+    expect(notice).toContain(`Only two of the 20 councils with the largest falls, ${inBoth.map((c) => c.name).join(" and ")}, are among`);
+  });
+
+  it("keeps the removed claims out", () => {
+    const methodology = readFileSync(join(process.cwd(), "src/pages/methodology.astro"), "utf8");
+    expect(body).not.toMatch(/fastest ethnic change|highest ethnic minority growth/i);
+    expect(body).not.toMatch(/the published tables give ethnicity|ad-hoc request/i);
+    expect(methodology).not.toMatch(/cross-tabulation is not available/i);
+  });
+});
+
+/**
  * ONS counts births by the baby's ethnic group, "as defined by the mother" (cover sheet of the
  * linked births workbook). This site divided them by women counted by their own group and
  * published the result as a fertility rate: White British 1.31, Pakistani 2.52 and others,
@@ -115,6 +160,12 @@ describe("fertility rates by ethnic group stay withdrawn", () => {
   it("the piece is marked withdrawn and carries a dated correction", () => {
     expect(withdrawn).toMatch(/^withdrawn: true$/m);
     expect(withdrawn).toMatch(/> \*\*Correction, 25 December 2026\.\*\*/);
+  });
+
+  it("links to ONS's page for the workbook, on this piece and on the deprivation one", () => {
+    for (const text of [withdrawn, finding]) {
+      expect(text).toMatch(/^source_url: ".*\/datasets\/birthsinenglandandwaleslinkedbirths"$/m);
+    }
   });
 
   it("no finding or method note states one outside a correction", () => {
