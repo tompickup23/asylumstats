@@ -1,18 +1,31 @@
 ---
-headline: "Recomputed on published data: Manchester, Liverpool and Sheffield carry the highest combined pressure"
+headline: "Recomputed on published data: Manchester, Liverpool and Pendle carry the highest combined pressure"
 date: "2026-04-10"
 updated: "2026-12-16"
-corrected: "2026-12-23"
+corrected: "2026-12-25"
 category: pressure-index
 stat_value: "89.5"
 stat_label: "Manchester, top composite pressure score of 287 English authorities, asylum figures at 30 September 2026"
 verdict: alert
 source_url: "https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-regional-and-local-authority-data"
 source_label: "Home Office local authority data, DfE SEND, DHSC adult social care finance, ONS Census 2011 and 2021"
-summary: "Corrected 12 October 2026 and recomputed 16 December 2026 on adult social care spend for 2025-26 and the Home Office asylum support figures for 30 September 2026. The index covers four published domains, asylum support, demographic change, SEND growth and adult social care spend, across the 287 English authorities that hold all four. Manchester is first on 89.5, Liverpool second on 86.8 and Sheffield third on 83.6. Pendle is the highest in Lancashire, fifth. Until 23 December 2026 this page left out Sheffield and Barnsley."
-seo_title: "Manchester, Liverpool and Sheffield top the pressure index"
-seo_description: "Corrected: recomputed on four published domains for 287 English authorities, Manchester, Liverpool and Sheffield carry the most pressure."
+summary: "Corrected 12 October 2026 and recomputed 16 December 2026 on adult social care spend for 2025-26 and the Home Office asylum support figures for 30 September 2026. The index covers four published domains, asylum support, demographic change, SEND growth and adult social care spend, across the 287 English authorities that hold all four. Manchester is first on 89.5, Liverpool second on 86.7 and Pendle third on 81.2. Until 25 December 2026 this page put Sheffield third, on a demographic change figure that was too high; it is eighth, on 78.2."
+seo_title: "Manchester, Liverpool and Pendle top the pressure index"
+seo_description: "Corrected: recomputed on four published domains for 287 English authorities, Manchester, Liverpool and Pendle carry the most pressure."
 ---
+
+> **Correction, 25 December 2026.** The headline named Sheffield third. It is
+> **eighth**, on **78.2**, not 83.6, and Pendle is third. The demographic column used a
+> yearly change that did not match the Census shares beside it in the projection file,
+> which comes from UK Demographics. Sheffield's White British share fell by 0.63
+> points a year between 2011 and 2021, not 0.95: its 2011 share had been corrected and
+> the yearly change had not. Four councils formed after 2011 were ranked on a change of
+> zero, where their shares do change: Bournemouth, Christchurch and Poole moves from 159th
+> to **56th**, West Suffolk from 180th to **83rd**, East Suffolk from 170th to **152nd**
+> and Dorset from 281st to **271st**. Barnsley moves from 219th to **223rd**. In all, 203
+> of the 287 ranks change, the rest by nine places or fewer. The other three
+> domains do not change. Scores and ranks in the notes below are left as they were
+> published.
 
 > **Correction, 23 December 2026.** This page left out Sheffield and Barnsley. The Home
 > Office lists them under different area codes from the Department for Education
@@ -61,18 +74,18 @@ The composite index combines four domains at local authority level. Each is conv
 
 SEND and adult social care are run by upper-tier councils, so a two-tier district takes its county's figure and its county's percentile, and those two distributions hold one figure per council that runs the service.
 
-**The 287 English authorities with all four domains, highest first, corrected 23 December 2026:**
+**The 287 English authorities with all four domains, highest first, corrected 25 December 2026:**
 
 | Rank | Council | Score | ASC | SEND | Asylum | Demographic |
 |---|---|---|---|---|---|---|
 | 1 | Manchester | 89.5 | 86 | 91 | 90 | 91 |
-| 2 | Liverpool | 86.8 | 79 | 97 | 96 | 75 |
-| 3 | Sheffield | 83.6 | 81 | 94 | 74 | 85 |
-| 4 | Middlesbrough | 81.2 | 77 | 84 | 98 | 66 |
-| 5 | Pendle | 81.2 | 63 | 72 | 97 | 93 |
-| 6 | Walsall | 80.9 | 68 | 85 | 86 | 85 |
-| 7 | Leicester | 79.2 | 92 | 38 | 93 | 95 |
-| 8 | Blackburn with Darwen | 79.1 | 69 | 62 | 99 | 86 |
+| 2 | Liverpool | 86.7 | 79 | 97 | 96 | 75 |
+| 3 | Pendle | 81.2 | 63 | 72 | 97 | 93 |
+| 4 | Middlesbrough | 81.1 | 77 | 84 | 98 | 65 |
+| 5 | Walsall | 81.0 | 68 | 85 | 86 | 86 |
+| 6 | Leicester | 79.2 | 92 | 38 | 93 | 95 |
+| 7 | Blackburn with Darwen | 79.1 | 69 | 62 | 99 | 86 |
+| 8 | Sheffield | 78.2 | 81 | 94 | 74 | 64 |
 
 Columns after the score are percentile ranks, where 100 is the most pressured. Pendle's social care and SEND columns are Lancashire County Council's.
 

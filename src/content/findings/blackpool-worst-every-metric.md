@@ -2,6 +2,7 @@
 headline: "Blackpool's pressure is adult social care, not asylum or SEND growth"
 date: "2026-04-14"
 updated: "2026-12-16"
+corrected: "2026-12-25"
 category: pressure-index
 stat_value: "6th"
 stat_label: "Blackpool's rank for adult social care spend per adult, of 153 councils"
@@ -48,6 +49,6 @@ Sources: DHSC, Adult social care finance report, England: 2025 to 2026, Table 14
 
 Blackpool remains the most deprived local authority in England on IMD 2019, and adult social care spend follows deprivation and age rather than dispersal policy. Asylum accommodation moved out of Blackpool faster than the national average during the first half of 2026: 16,021 people were in hotel accommodation across the UK at 30 June 2026, against 30,657 six months earlier. At 30 September 2026 the UK figure was 13,185.
 
-**In the composite.** On the four-domain pressure index, recomputed on published data, Blackpool scores 67.6 and ranks 43rd of the 287 English authorities with all four domains. Until 23 December 2026 this page said 42nd of 285, because Sheffield and Barnsley were left out of the ranking; Blackpool's score has not changed. The full table is in [the recomputed pressure index](/findings/combined-pressure-top-councils/).
+**In the composite.** On the four-domain pressure index, recomputed on published data, Blackpool scores 67.1 and ranks 44th of the 287 English authorities with all four domains. Until 25 December 2026 this page said 67.6 and 43rd, because several councils were compared on a demographic change that did not match their own Census shares. Blackpool's own figures have not changed. The full table is in [the recomputed pressure index](/findings/combined-pressure-top-councils/).
 
 Where the asylum load actually sits in Lancashire now is in [Four Lancashire authorities are in the national top ten](/findings/lancashire-rate-table-top-nine/).

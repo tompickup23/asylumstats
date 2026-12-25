@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-12-25",
+    "title": "Correction: Sheffield is eighth on the pressure index, not third",
+    "summary": "The pressure index compares councils partly on how fast their White British share changed between the 2011 and 2021 Censuses. The yearly change it read did not match the Census shares held beside it. Sheffield's was -0.95 points a year where its shares give -0.63, so it falls from third to eighth and Pendle is third. Eleven councils formed after 2011 held a change of zero, and four of them are ranked: Bournemouth, Christchurch and Poole moves from 159th to 56th, West Suffolk from 180th to 83rd, East Suffolk from 170th to 152nd and Dorset from 281st to 271st. In all, 203 of the 287 ranks change, the rest by nine places or fewer. The fault was fixed in UK Demographics, where the file comes from, with a test that compares every council's yearly change with its own shares. No projected share changes.",
+    "sourceUrl": "https://asylumstats.co.uk/findings/combined-pressure-top-councils/"
+  },
+  {
+    "date": "2026-12-25",
     "title": "Correction: fertility rates by ethnic group are withdrawn",
     "summary": "This site published a White British total fertility rate of 1.31 and a Pakistani rate of 2.52, with rates for other ethnic groups, and labelled the first an ONS figure. They were this site's own sums, not ONS rates, and they were wrong: births in England in 2024 were counted by the baby's ethnic group, as ONS's cover sheet says, and divided by women counted by their own. They are withdrawn from the finding that led with them, the finding on births and deprivation, and the methodology page. No corrected rate is given, because the published table does not give births by the mother's ethnic group. A national rate of 1.50 and rates by age, which divided 2024 births by women counted in 2021, are withdrawn too: ONS gives 1.42 for England in 2024. The population projections do not use these rates and do not change.",
     "sourceUrl": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/bulletins/birthsummarytablesenglandandwales/2024refreshedpopulations"
