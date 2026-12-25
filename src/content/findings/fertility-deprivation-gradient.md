@@ -2,6 +2,7 @@
 headline: "The most deprived fifth of England records 25.5% of births. The least deprived records 15.4%."
 date: "2026-04-14"
 updated: "2026-09-07"
+corrected: "2026-12-25"
 category: demographics
 stat_value: "25.5%"
 stat_label: "birth share, most deprived fifth"
@@ -12,6 +13,13 @@ summary: "ONS 2024 births by IMD deprivation decile: the most deprived quintile 
 seo_title: "England's most deprived fifth records 25.5% of births"
 seo_description: "ONS 2024 births by deprivation decile: the most deprived fifth records 25.5% of births, the least deprived 15.4%. A ratio of counts, not a fertility rate."
 ---
+
+> **Correction, 25 December 2026.** The piece gave total fertility rates of 2.52 for
+> Pakistani women and 1.31 for White British women. They are withdrawn, along with a
+> national rate of 1.50 and rates by age: all were this site's own sums. The two by
+> ethnic group divided births counted by the baby's ethnic group by women counted by
+> their own. The national ones divided 2024 births by women counted in 2021; ONS gives
+> 1.42 for England in 2024. The birth counts and shares by deprivation do not change.
 
 > **Correction, 7 September 2026.** This piece was headlined "Women in the most
 > deprived areas have 66% more births. Poverty drives fertility, not just
@@ -44,14 +52,10 @@ That gap is not a technicality. IMD deciles are deciles of small areas, not of w
 
 The confounding argument, which was always the point of the page.
 
-Pakistani TFR: about 2.52. White British TFR: about 1.31. Those are this site's rough estimates, not ONS rates: live births in England in 2024 (ONS, linked births, Table 5) over women aged 15-44 at Census 2021, times 30. The estimates are crude, but the gap between them is wide.
+Pakistani and Bangladeshi populations are heavily concentrated in the most deprived deciles. Burnley, Blackburn, Bradford. The areas with the fastest ethnic change are also the most deprived areas. Two gradients sit on top of each other, and the published tables give ethnicity, IMD and age only as separate marginals, never crossed.
 
-But Pakistani and Bangladeshi populations are heavily concentrated in the most deprived deciles. Burnley, Blackburn, Bradford. The areas with the fastest ethnic change are also the most deprived areas. Two gradients sit on top of each other, and the published tables give ethnicity, IMD and age only as separate marginals, never crossed.
+So the honest statement is the negative one. Anyone reading the pattern of births as the effect of ethnicity alone is asserting something the published data cannot establish, because the deprivation gradient is not held constant. That does not license the reverse claim either. Nothing here shows deprivation causing the pattern, and this page no longer says it does.
 
-So the honest statement is the negative one. Anyone attributing the whole fertility differential to ethnicity is asserting something the published data cannot establish, because the deprivation gradient is not held constant. That does not license the reverse claim either. Nothing here shows deprivation causing the difference, and this page no longer says it does.
+Separating the two would need ethnic-specific age-specific fertility rates by deprivation decile, which means an ONS ad-hoc request. Until that exists, the projections use Census-derived child-woman ratios per authority per ethnic group.
 
-Separating the two would need ethnic-specific age-specific fertility rates by deprivation decile, which means an ONS ad-hoc request. Until that exists, the projections use Census-derived child-woman ratios per authority per ethnic group and do not use these TFRs as inputs at all.
-
-Peak fertility age: 30-34 (98.0 per 1000 women). Under-20 fertility: 8.1 per 1000. National TFR: 1.50.
-
-**Source:** ONS Linked Births 2024, Table 8, for births by IMD decile. Census 2021 custom dataset for the ethnic-group TFR denominators, which exist; there is no equivalent denominator by deprivation decile in the published tables. Table 8 provides ethnicity, IMD and age as separate marginals, not a full cross-tabulation.
+**Source:** ONS Linked Births 2024, Table 8, for births by IMD decile. There is no count of women by deprivation decile in the published tables. Table 8 provides ethnicity, IMD and age as separate marginals, not a full cross-tabulation.

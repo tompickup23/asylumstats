@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-25",
+    "title": "Correction: fertility rates by ethnic group are withdrawn",
+    "summary": "This site published a White British total fertility rate of 1.31 and a Pakistani rate of 2.52, with rates for other ethnic groups, and labelled the first an ONS figure. They were this site's own sums, not ONS rates, and they were wrong: births in England in 2024 were counted by the baby's ethnic group, as ONS's cover sheet says, and divided by women counted by their own. They are withdrawn from the finding that led with them, the finding on births and deprivation, and the methodology page. No corrected rate is given, because the published table does not give births by the mother's ethnic group. A national rate of 1.50 and rates by age, which divided 2024 births by women counted in 2021, are withdrawn too: ONS gives 1.42 for England in 2024. The population projections do not use these rates and do not change.",
+    "sourceUrl": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/bulletins/birthsummarytablesenglandandwales/2024refreshedpopulations"
+  },
+  {
     "date": "2026-12-24",
     "title": "Small boat arrivals by recorded nationality, on the routes page",
     "summary": "The routes page now shows people detected arriving in small boats by the nationality recorded, from the Home Office's Illegal entry routes to the UK detailed datasets, table IER_D01, year ending September 2026, published on 26 November 2026. One chart follows the complete calendar years 2018 to 2025: the largest recorded nationality was Iran from 2018 to 2021, Albania in 2022, Afghanistan in 2023 and 2024, and Eritrea in 2025. A second gives the year ending September 2026, when 26,581 people were detected: the largest recorded nationalities were Eritrea with 4,399, Sudan with 3,651 and Somalia with 3,587, and 1,738 people were recorded without a country. These are arrivals, not asylum claims, grants or people still in the UK. A new explainer answers which nationalities cross the Channel in small boats. Each chart gives its figures as a table, and the section links to the Home Office release.",
@@ -162,7 +168,7 @@
   {
     "date": "2026-04-14",
     "title": "ONS Births 2024 fertility data integrated",
-    "summary": "Empirical TFRs from ONS Linked Births 2024. White British TFR 1.31, Pakistani 2.52. National ASFRs by age band. IMD deprivation fertility gradient 1.66x. 567,460 births analysed."
+    "summary": "ONS Linked Births 2024 added: 567,460 live births in England, by ethnic group, age of mother and deprivation. The fertility rates this entry gave were withdrawn on 25 December 2026, and a ratio it called a fertility gradient on 7 September 2026."
   },
   {
     "date": "2026-02-26",
