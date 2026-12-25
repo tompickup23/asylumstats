@@ -1,0 +1,123 @@
+---
+/**
+ * The totals under an asylum table (the area's and the UK's on a view; the UK's on a full
+ * table) and the "Download this chart" link to its share card. Tables without views or
+ * cards draw nothing here. Every figure is read from the
+ * table or view object, and they are the figures the card draws, so the card never shows
+ * a number this page does not.
+ */
+import type { LeagueTable } from "../lib/league-tables";
+import { n } from "../lib/league-tables/shared";
+import { shareCard } from "../lib/league-tables/cards";
+import { getLeagueTable } from "../lib/league-tables";
+import { ukRatePer10k, ukTotals } from "../lib/league-tables/views";
+import { formatRatePer10k } from "../lib/rate-format";
+
+interface Props {
+  table: LeagueTable;
+}
+
+const { table } = Astro.props;
+const view = table.view;
+const parent = view ? getLeagueTable(view.parentSlug)! : table;
+const totals = view?.totals ?? ukTotals(table);
+const ukRate = ukRatePer10k(parent);
+const areaRate = view ? view.rate.area : ukRate;
+const card = shareCard(table);
+const where = view ? view.area.name : "UK";
+---
+
+{totals.length > 0 && (
+  <section class="ltf" aria-labelledby="ltf-title">
+    <h2 id="ltf-title" class="ltf-title">{view ? `${view.area.name} and the UK` : "Across the UK"}</h2>
+    <dl class="ltf-grid">
+      {totals.map((total) => (
+        <div>
+          <dt>{total.label}</dt>
+          <dd><strong>{n(total.area)}</strong> {view ? `in ${view.councils} councils` : `in ${table.rows.length} councils`}{view && <span class="ltf-uk">UK: {n(total.uk)} in {view.ukCouncils}</span>}</dd>
+        </div>
+      ))}
+      {ukRate !== null && (
+        <div>
+          <dt>Per 10,000 residents, all these councils</dt>
+          <dd><strong>{formatRatePer10k(areaRate)}</strong> {where}{view && <span class="ltf-uk">UK: {formatRatePer10k(ukRate)}</span>}</dd>
+        </div>
+      )}
+    </dl>
+    {ukRate !== null && (
+      <p class="ltf-note">
+        The rate across the councils is derived by this site: the first count here divided by the number of residents, both from the
+        same Home Office table. It is not the average of the council rates.
+      </p>
+    )}
+    {view && (
+      <p class="ltf-note">
+        This is the {view.area.name} part of the <a href={`/tables/${view.parentSlug}/`}>UK table of all {view.ukCouncils} councils</a>.
+        Ranks are UK ranks, and the notes below describe the whole UK table.
+      </p>
+    )}
+    <p class="ltf-card">
+      {card && (
+        <>
+          <a href={card.imagePath} download>Download this chart</a> (PNG, 1080 by 1350, {card.subtitle.replace(/^[^,]+, /, "")}).
+          <span class="ltf-source">Source: {card.sourceLine}.</span>{" "}
+        </>
+      )}
+      <a href="/charts/">Every chart to download</a>.
+    </p>
+  </section>
+)}
+
+<style>
+  .ltf {
+    margin: 1.5rem 0 0;
+    max-width: 68rem;
+  }
+  .ltf-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    margin: 0 0 0.5rem;
+  }
+  .ltf-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+  }
+  .ltf-grid div {
+    border-top: 2px solid var(--border);
+    padding-top: 0.5rem;
+  }
+  .ltf-grid dt {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .ltf-grid dd {
+    margin: 0.2rem 0 0;
+  }
+  .ltf-grid strong {
+    font-size: 1.35rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .ltf-uk {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .ltf-note,
+  .ltf-card {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 70ch;
+    margin: 0.6rem 0 0;
+  }
+  .ltf-note {
+    color: var(--text-muted);
+  }
+  .ltf a {
+    color: var(--accent);
+  }
+  .ltf-source {
+    color: var(--text-muted);
+  }
+</style>

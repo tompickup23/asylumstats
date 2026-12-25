@@ -9,6 +9,7 @@ import { getLeagueTables, tablePath } from "../lib/league-tables";
 import { placeLastmod, tableLastmod } from "../lib/page-lastmod";
 import { iwScopePages } from "../lib/league-tables/kit-illegal-working";
 import { PENALTY_TABLE_SLUG } from "../lib/illegal-working-data";
+import { getLeagueTableViews } from "../lib/league-tables/views";
 import { areaCostDateModified } from "../lib/area-cost-dataset";
 import { CITATIONS } from "../lib/citations";
 import { hubChangedOn } from "../lib/illegal-working-figures";
@@ -54,7 +55,7 @@ export const GET: APIRoute = async () => {
   // per-record date rather than a build stamp: it comes from the fetch manifest, so it
   // only moves when the underlying data does. Pages built on data with no published
   // release date, and the editorial pages, are deliberately left without one.
-  const tablePaths = ["/tables/", ...getLeagueTables().map((table) => tablePath(table.slug))];
+  const tablePaths = ["/tables/", "/charts/", ...getLeagueTables().map((table) => tablePath(table.slug)), ...getLeagueTableViews().map((view) => tablePath(view.slug))];
   for (const path of tablePaths) if (!paths.includes(path)) paths.push(path);
   const routesChanged = routesReleaseDateTime(ROUTES_RELEASE_DATE);
   if (routesChanged) {

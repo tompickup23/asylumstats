@@ -4,6 +4,7 @@ import { getCollection } from "astro:content";
 import { explainerPath, getExplainers } from "../lib/explainers";
 import { getLeagueTables, tablePath } from "../lib/league-tables";
 import { iwScopePages } from "../lib/league-tables/kit-illegal-working";
+import { getLeagueTableViews } from "../lib/league-tables/views";
 
 export const prerender = true;
 
@@ -45,6 +46,28 @@ export const GET: APIRoute = async () => {
     searchText: `${t.title} ${t.seoTitle} ${t.summary} league table ranking councils`.toLowerCase()
   }));
 
+  // Area views of the two asylum tables: "asylum seekers in Lancashire" finds the view. They
+  // rank below the place and region pages, like the region league pages below, so a search for
+  // Derby lands on Derby and not on the Derbyshire view (tests/league-scope-discovery.test.ts).
+  const viewEntries = getLeagueTableViews().map((v) => ({
+    href: tablePath(v.slug),
+    title: v.title,
+    kind: "page" as const,
+    kicker: "League table",
+    description: v.answer,
+    priority: 60,
+    searchText: `${v.title} ${v.seoTitle} ${v.view.area.name} league table councils`.toLowerCase()
+  }));
+  const chartsEntry = {
+    href: "/charts/",
+    title: "Charts to download",
+    kind: "page" as const,
+    kicker: "Charts",
+    description: "Charts of the asylum support and contingency accommodation tables as images to download and share, each with its source.",
+    priority: 60,
+    searchText: "charts download images share league table cards"
+  };
+
   // The illegal working table's 12 region and nation pages. Their words name the region, not
   // its councils, and they rank below the place and region pages, so a search for a place
   // lands on its place page. The 361 "either side" pages are left out for the same reason.
@@ -58,7 +81,7 @@ export const GET: APIRoute = async () => {
     searchText: `${p.title} ${p.name} illegal working penalties league table ranking councils region`.toLowerCase()
   }));
 
-  return new Response(JSON.stringify([...entries, ...explainerEntries, ...tableEntries, ...regionLeagueEntries, ...findingEntries]), {
+  return new Response(JSON.stringify([...entries, ...explainerEntries, ...tableEntries, ...viewEntries, ...regionLeagueEntries, chartsEntry, ...findingEntries]), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "public, max-age=3600"

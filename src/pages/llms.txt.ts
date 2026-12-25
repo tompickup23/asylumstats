@@ -14,6 +14,7 @@ import { SITE_NAME, SITE_URL, buildAbsoluteUrl } from "../lib/site";
 import { explainerPath, getExplainers } from "../lib/explainers";
 import { getLeagueTables, tableCsvPath, tablePath } from "../lib/league-tables";
 import { iwScopePages } from "../lib/league-tables/kit-illegal-working";
+import { getLeagueTableViews } from "../lib/league-tables/views";
 
 export const prerender = true;
 
@@ -51,6 +52,11 @@ function buildLlmsTxt(): string {
     "",
     link("League tables", "/tables/", "every UK council in the Home Office local authority table, one list per measure, and four council money tables from the grants register, council returns and Home Office payment files."),
     ...tables.map((t) => link(t.title, tablePath(t.slug), t.seoDescription)),
+    link("Charts", "/charts/", "the asylum support and contingency accommodation tables as 1080 by 1350 images, for the UK and each region, nation and county, each with its source."),
+    "",
+    "### Asylum support tables by region, nation and county",
+    "",
+    ...getLeagueTableViews().map((v) => link(v.title, tablePath(v.slug), v.summary)),
     "",
     "## Illegal working penalties by region and nation",
     "",

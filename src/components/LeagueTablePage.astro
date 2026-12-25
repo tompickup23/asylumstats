@@ -4,29 +4,54 @@
  * related tables. The table itself comes from the route. Since kit 0.9.1 the kit's league
  * classes are ek-lt-*, so they no longer clash with the site's .lt; the illegal working table
  * keeps its own route so the five site tables do not carry the kit's league CSS and script.
+ *
+ * An area view of a table (src/lib/league-tables/views.ts) uses the same page: its route
+ * passes its own breadcrumb, link preview and related links. Everything drawn here is read
+ * from the table object, so a view page cannot carry a figure its parent table does not.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "./Breadcrumbs.astro";
 import LeagueTableNotes from "./LeagueTableNotes.astro";
+import LeagueTableFigures from "./LeagueTableFigures.astro";
 import { getLeagueTable, tablePath, type LeagueTable as Table } from "../lib/league-tables";
 import { leagueStructuredData } from "../lib/league-tables/page";
+import { viewsOf } from "../lib/league-tables/views";
 import { buildAbsoluteUrl, breadcrumbListNode } from "../lib/site";
+
+export interface RelatedLink {
+  href: string;
+  label: string;
+  text?: string;
+}
 
 interface Props {
   table: Table;
+  /** An area view's own trail; a whole table gets "League tables" and its title. */
+  crumbs?: { label: string; href?: string }[];
+  /** The 1200 by 630 link preview; a whole table's own card by default. */
+  image?: string;
+  /** An area view's own related links; a whole table lists its hub and related tables. */
+  related?: RelatedLink[];
 }
 
 const { table } = Astro.props;
 const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
-const crumbs = [{ label: "League tables", href: "/tables/" }, { label: table.title }];
-const related = table.related.map((slug) => getLeagueTable(slug)).filter((t) => t !== undefined);
+const crumbs = Astro.props.crumbs ?? [{ label: "League tables", href: "/tables/" }, { label: table.title }];
+const image = Astro.props.image ?? `/og/tables/${table.slug}.png`;
+const related: RelatedLink[] = Astro.props.related ?? [
+  ...(table.hub ? [{ href: table.hub.href, label: table.hub.label, text: table.hub.text }] : []),
+  ...table.related.map((slug) => getLeagueTable(slug)).filter((t) => t !== undefined)
+    .map((other) => ({ href: tablePath(other.slug), label: other.title, text: other.summary }))
+];
+// The areas a whole table is cut into, linked down from it; none on a view or a table without views.
+const views = table.view ? [] : viewsOf(table.slug).map((view) => ({ href: tablePath(view.slug), label: view.view.area.name }));
 ---
 
 <BaseLayout
   title={table.seoTitle}
   brandTitle={false}
   description={table.seoDescription}
-  image={`/og/tables/${table.slug}.png`}
+  image={image}
   structuredData={[breadcrumbListNode(crumbs, pageUrl), ...leagueStructuredData(table)]}
 >
   <Breadcrumbs items={crumbs} />
@@ -47,15 +72,23 @@ const related = table.related.map((slug) => getLeagueTable(slug)).filter((t) => 
 
     <slot />
 
+    <LeagueTableFigures table={table} />
+
     <LeagueTableNotes table={table} canonicalUrl={pageUrl} />
+
+    {views.length > 0 && (
+      <nav class="league-related" aria-labelledby="league-views-title">
+        <h2 id="league-views-title">This table by region, nation and county</h2>
+        <ul class="league-views">
+          {views.map((view) => <li><a href={view.href}>{view.label}</a></li>)}
+        </ul>
+      </nav>
+    )}
 
     <nav class="league-related" aria-labelledby="league-related-title">
       <h2 id="league-related-title">Related tables</h2>
       <ul>
-        {table.hub && <li><a href={table.hub.href}>{table.hub.label}</a>: {table.hub.text}</li>}
-        {related.map((other) => (
-          <li><a href={tablePath(other.slug)}>{other.title}</a>: {other.summary}</li>
-        ))}
+        {related.map((link) => <li><a href={link.href}>{link.label}</a>{link.text && `: ${link.text}`}</li>)}
         <li><a href="/tables/">All league tables</a></li>
         <li><a href="/places/">Look up any council</a></li>
       </ul>
@@ -181,6 +214,13 @@ const related = table.related.map((slug) => getLeagueTable(slug)).filter((t) => 
   .league-related li {
     line-height: 1.6;
     margin: 0 0 0.4rem;
+  }
+  .league-views {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    padding: 0;
+    list-style: none;
   }
   .league :global(.place-cite) {
     width: auto;

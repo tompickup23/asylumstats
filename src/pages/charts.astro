@@ -1,0 +1,77 @@
+---
+/**
+ * /charts/: every share card (src/lib/league-tables/cards.ts), grouped by table, each with
+ * its source and the page it comes from. The cards are drawn at build from the same rows
+ * as the tables, so nothing here can show a figure the tables do not.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { getLeagueTable } from "../lib/league-tables";
+import { VIEW_TABLE_SLUGS } from "../lib/league-tables/views";
+import { CARD_HEIGHT, CARD_WIDTH, CHARTS_PAGE, getShareCards } from "../lib/league-tables/cards";
+import { buildAbsoluteUrl, breadcrumbListNode } from "../lib/site";
+
+const cards = getShareCards();
+const groups = VIEW_TABLE_SLUGS.map((slug) => ({ table: getLeagueTable(slug)!, cards: cards.filter((c) => c.slug.split("/")[0] === slug) }))
+  .filter((group) => group.cards.length > 0);
+const crumbs = [{ label: "League tables", href: "/tables/" }, { label: "Charts" }];
+---
+
+<BaseLayout title={CHARTS_PAGE.title} brandTitle={false} description={CHARTS_PAGE.description} image="/og/tables.png"
+  structuredData={[breadcrumbListNode(crumbs, buildAbsoluteUrl(Astro.url.pathname))]}>
+  <Breadcrumbs items={crumbs} />
+  <section class="shell charts-head">
+    <h1>Charts to download</h1>
+    <p>
+      {cards.length} charts of the two asylum support tables: one of the whole UK for each table, and one for each
+      region, nation and county with anyone to show. Each is 1080 by 1350 pixels, ready to post. They are drawn from the same rows as the tables, so they
+      change with every release. Please credit the source line and link to the table.
+    </p>
+  </section>
+
+  {groups.map(({ table, cards: list }, index) => {
+    const uk = list.find((card) => card.area === null);
+    const areas = list.filter((card) => card.area !== null);
+    return (
+      <section class="shell charts-group" aria-labelledby={`charts-${table.slug}`}>
+        <h2 id={`charts-${table.slug}`}>{table.title}</h2>
+        <div class="charts-lead">
+          {uk && (
+            <a class="charts-thumb" href={uk.imagePath} download>
+              <img src={uk.imagePath} width={CARD_WIDTH} height={CARD_HEIGHT} loading={index === 0 ? "eager" : "lazy"} decoding="async" alt={`${uk.title}: ${uk.subtitle}. Chart image.`} />
+            </a>
+          )}
+          <div>
+            <p class="charts-source">Source: {list[0].sourceLine}.</p>
+            {uk && <p><a href={uk.imagePath} download>UK chart (PNG)</a> from <a href={uk.pageHref}>the UK table</a>.</p>}
+          </div>
+        </div>
+        <ul class="charts-list">
+          {areas.map((card) => (
+            <li>
+              <a href={card.pageHref}>{card.area}</a>
+              <a href={card.imagePath} download>Chart (PNG)</a>
+              <span class="charts-source">{card.subtitle.replace(/^[^,]+, /, "")}. Source: {card.sourceLine}.</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  })}
+</BaseLayout>
+
+<style>
+  .charts-head { padding-top: 2.5rem; }
+  .charts-head h1 { font-family: var(--font-display); font-size: 2rem; margin: 0; }
+  .charts-head p { max-width: 68ch; line-height: 1.6; color: var(--text-muted); }
+  .charts-group { padding-top: 1.5rem; }
+  .charts-group h2 { font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 0.75rem; max-width: 40ch; }
+  .charts-lead { display: grid; grid-template-columns: minmax(0, 12rem) 1fr; gap: 1rem; align-items: start; }
+  .charts-thumb img { width: 100%; height: auto; display: block; border: 1px solid var(--border); }
+  .charts-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.75rem 1.5rem; }
+  .charts-list li { display: flex; flex-wrap: wrap; gap: 0.2rem 0.75rem; align-items: baseline; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+  .charts-list li > a:first-child { font-weight: 600; }
+  .charts-group a { color: var(--accent); }
+  .charts-source { font-size: 0.82rem; color: var(--text-muted); line-height: 1.45; }
+  @media (max-width: 520px) { .charts-lead { grid-template-columns: 1fr; } .charts-thumb { max-width: 12rem; } }
+</style>
