@@ -555,7 +555,7 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
         {religionRows.length > 0 && (
           <article class="feature-card">
             <h3>Religion</h3>
-            <div class="data-list">
+            <div class="data-list census-rows">
               {religionRows.map((row) => (
                 <div class="data-row">
                   <span style="font-size: 0.85rem;">{row.name}</span>
@@ -568,7 +568,7 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
         )}
         <article id="nativity-profile" class="feature-card">
           <h3>{censusBirthplace ? "Country of birth and language" : "Main language"}</h3>
-          <div class="data-list">
+          <div class="data-list census-rows">
             {censusBirthplace && (
               <>
                 <div class="data-row"><span style="font-size: 0.85rem;">Born in the UK</span><span class="data-row-value">{censusBirthplace.ukBornPct}%</span></div>
@@ -610,7 +610,7 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
         </article>
       </div>
       <p class="tiny" style="margin-top: 0.5rem; opacity: 0.6;">
-        Source: Office for National Statistics, Census 2021:
+        Source: Office for National Statistics, Census 2021:{" "}
         {religionRows.length > 0 && <><a href="https://www.ons.gov.uk/datasets/TS030/editions/2021" rel="noopener">TS030 Religion</a>, </>}
         {censusBirthplace && <><a href="https://www.ons.gov.uk/datasets/TS004/editions/2021" rel="noopener">TS004 Country of birth</a>, </>}
         <a href="https://www.ons.gov.uk/datasets/TS029/editions/2021" rel="noopener">TS029 Proficiency in English</a>.
@@ -1102,6 +1102,24 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
       grid-template-columns: minmax(0, 1fr);
       gap: 1.25rem;
       margin-bottom: 1.25rem;
+    }
+
+    /* A short label and a figure fit side by side on a phone, so these rows do not stack
+       there as the global rule has them do: twelve rows stacked is half a screen more. */
+    .census-rows .data-row {
+      flex-direction: row;
+    }
+
+    .census-rows .data-row:not(:first-child) {
+      padding-top: 0.55rem;
+    }
+
+    .census-rows .data-row:not(:last-child) {
+      padding-bottom: 0.55rem;
+    }
+
+    .census-rows .data-row-value {
+      text-align: right;
     }
 
     .page-head.place-head {
