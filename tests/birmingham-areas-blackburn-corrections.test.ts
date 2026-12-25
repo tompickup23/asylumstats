@@ -56,10 +56,6 @@ describe("a crossing is given as a decade, because the model projects every tent
     );
     expect(blackburn.md).toContain(`stat_value: "${first.replace("between ", "").replace("and", "to")}"`);
     expect(birmingham.text).toContain(`Blackburn with Darwen is projected to fall below half ${first}.`);
-    const muslim = areas[CODES.birmingham].religion;
-    expect(muslim["2041"].Muslim).toBeLessThan(50);
-    expect(muslim["2051"].Muslim).toBeGreaterThan(50);
-    expect(birmingham.text).toContain("the Muslim share passes half between 2041 and 2051");
   });
 
   it("names no later year that the model does not project", () => {
@@ -148,13 +144,11 @@ describe("a cause or a comparison with no source does not come back", () => {
     }
   });
 
-  it("says the religion figures are a trend carried forward, not the model's", () => {
-    const muslim = areas[CODES.birmingham].religion;
-    expect(birmingham.text).toContain("The Hamilton-Perry model does not project religion.");
-    const [, in2041, in2051] = /It puts Muslim at ([\d.]+)% in 2041 and ([\d.]+)% in 2051/.exec(birmingham.text)!;
-    // The file holds 53.55 for 2051 and the page prints 53.5, as UK Demographics does.
-    expect(Math.abs(Number(in2041) - muslim["2041"].Muslim)).toBeLessThan(0.051);
-    expect(Math.abs(Number(in2051) - muslim["2051"].Muslim)).toBeLessThan(0.051);
+  it("gives religion at Census 2021 only, with no projected share or crossing", () => {
+    const religion = /\*\*Religion\.\*\*.*/.exec(birmingham.md)![0];
+    expect(religion).toContain("The Hamilton-Perry model does not project religion, so this piece gives no later figure.");
+    expect(religion).not.toMatch(/\b20[3-6]1\b/);
+    expect(birmingham.text).not.toMatch(/47\.5%|53\.[56]%|Muslim (share|majority)|Barking and Dagenham/);
   });
 });
 
