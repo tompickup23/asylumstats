@@ -78,6 +78,9 @@ describe("every area resolves in every per-council dataset", () => {
     }
   });
 
+  /** Cumberland, Westmorland and Furness, and the two Northamptonshire councils. */
+  const SPLIT_FROM_A_COUNTY = ["E06000061", "E06000062", "E06000063", "E06000064"];
+
   it("an English area lacks a pressure index domain only where the publisher has no figure", () => {
     const rates = areas.map((a) => a.supportedAsylumRate ?? 0);
     for (const a of areas.filter((x) => x.countryName === "England")) {
@@ -88,6 +91,10 @@ describe("every area resolves in every per-council dataset", () => {
       expect(send, `${a.areaName} has no SEND record at all`).toBeTruthy();
       expect(asc, `${a.areaName} has no social care record at all`).toBeTruthy();
       expect(send!.fiveYearGrowthPct === null || asc!.grossSpendPerCapita === null, a.areaName).toBe(true);
+      // An empty SEND growth figure is only DfE's own gap for a council made by splitting a county,
+      // which has no earlier row for the same area. Until 25 December 2026 five more were empty
+      // because the two years were matched on the area code alone, and this test passed.
+      expect(SPLIT_FROM_A_COUNTY, `${a.areaName} has no SEND growth and was not split from a county`).toContain(a.areaCode);
     }
   });
 

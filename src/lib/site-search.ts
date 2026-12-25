@@ -1,6 +1,6 @@
 import { getPlaceDirectory } from "./place-directory";
 import { getPublicPlaceAreas } from "./site";
-import { getEthnicProjection } from "./ethnic-projections";
+import { census2021Shares, getEthnicProjection } from "./ethnic-projections";
 import { formatRatePer10k } from "./rate-format";
 import { tableNationalities } from "./convictions-figures";
 import { nationalityView } from "./convictions-section";
@@ -204,6 +204,10 @@ function buildPlaceDescription(
   return `${supportedAsylum.toLocaleString()} on supported asylum, ${rateLabel}, ${contingencyAccommodation.toLocaleString()} in contingency accommodation.`;
 }
 
+/** A share for the search index: one decimal place, or null where there is none. */
+const oneDecimal = (share: number | null | undefined): number | null =>
+  share == null ? null : Number(share.toFixed(1));
+
 export function getPublicSearchEntries(): SiteSearchEntry[] {
   const placeDirectory = getPlaceDirectory();
   const placeEntries = getPublicPlaceAreas().map((area) => {
@@ -224,8 +228,8 @@ export function getPublicSearchEntries(): SiteSearchEntry[] {
     regionName: area.regionName,
     supportedAsylum: area.supportedAsylum,
     supportedAsylumRate: area.supportedAsylumRate,
-    wbiNow: ep?.current?.groups?.white_british ?? null,
-    wbi2051: ep?.projections?.["2051"]?.white_british ?? null,
+    wbiNow: oneDecimal(census2021Shares(ep)?.white_british),
+    wbi2051: oneDecimal(ep?.projections?.["2051"]?.white_british),
     searchText: [
       area.areaName,
       area.areaCode,

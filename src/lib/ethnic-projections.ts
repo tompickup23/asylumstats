@@ -1,6 +1,7 @@
 import rawProjections from "../data/live/ethnic-projections.json";
 import validation from "../data/live/out-of-sample-validation.json";
 import censusManifest from "../../data/raw/manifests/census_ethnic_groups.json";
+import { crossingDecade, type CrossingDecade } from "./crossing";
 import { plausibleThrough } from "./projection-plausibility";
 import { AREA_CODE_ALIASES, publisherAreaCode } from "./area-codes";
 
@@ -17,7 +18,8 @@ export interface EthnicSnapshot {
   /**
    * Census 2021 TS021 shares as published. Model v8.1 writes `groups` from its own
    * base (the ONS custom dataset, with 16 bases fitted to other tables), which differs
-   * from TS021 by up to 0.09 points; a Census 2021 figure on a page reads this one.
+   * from TS021 by up to 0.09 points; a Census 2021 figure on a page reads TS021, through
+   * census2021Shares(), which rounds nothing.
    */
   census_groups?: EthnicGroup;
   year: number;
@@ -72,7 +74,7 @@ export interface AreaEthnicProjection {
   confidenceBand2051?: { median: number; ci80: [number, number]; ci95: [number, number] };
   shiftShare?: ShiftShareData;
   diversityIndex?: { entropy: number; diversityLevel: string; dissimilarity: number };
-  englishProficiency?: { mainLanguageEnglishPct: number; cannotSpeakEnglishPct: number };
+  englishProficiency?: { mainLanguageEnglishPct: number; notEnglishPct: number; cannotSpeakEnglishPct: number };
   migrationProfile?: { foreignBornPct: number; maturityLevel: string; implication: string };
   economicActivity?: EthGroupMetric;
   housingTenure?: EthGroupMetric;
@@ -121,12 +123,20 @@ export function getEthnicProjectionMethodology(): string {
   return data.methodology;
 }
 
-export function getReligionData(areaCode: string) {
-  return areaRecord(areaCode)?.religion ?? null;
+/**
+ * Religion (TS030) and country of birth (TS004) as Census 2021 counted them. The file also
+ * holds both for 2031 to 2051. Those are not from the ethnic group model: they carry each
+ * council's 2011 to 2021 change forward three times, with no ages, births or deaths, and in
+ * 226 of 307 councils the 2051 share born abroad plus the projected White British share is
+ * more than 100%. UK Demographics stopped showing them on 14 December 2026 and this site on
+ * 25 December 2026, so these two return the Census year alone and no page can read the rest.
+ */
+export function getCensusReligion(areaCode: string): Record<string, number> | null {
+  return (areaRecord(areaCode)?.religion?.["2021"] as Record<string, number> | undefined) ?? null;
 }
 
-export function getNativityData(areaCode: string) {
-  return areaRecord(areaCode)?.nativity ?? null;
+export function getCensusBirthplace(areaCode: string): NativityData | null {
+  return areaRecord(areaCode)?.nativity?.["2021"] ?? null;
 }
 
 export function getStochasticData(areaCode: string) {
@@ -145,10 +155,6 @@ export function getEnglishProficiency(areaCode: string) {
   return areaRecord(areaCode)?.englishProficiency ?? null;
 }
 
-export function getMigrationProfile(areaCode: string) {
-  return areaRecord(areaCode)?.migrationProfile ?? null;
-}
-
 export function getSocioeconomicData(areaCode: string) {
   const area = areaRecord(areaCode);
   if (!area) return null;
@@ -161,34 +167,49 @@ export function getSocioeconomicData(areaCode: string) {
 }
 
 /**
- * Returns areas sorted by the earliest "White British <50%" threshold year.
- * Only includes areas with medium+ confidence thresholds before the cutoff year.
+ * Areas with a White British majority at the 2021 Census whose published projection falls
+ * below half by the cutoff year: the earliest decade first, then the lowest 2021 share.
+ * Until 25 December 2026 this ordered them by the file's thresholds[], a single year read
+ * off a straight line between projection years.
  */
-export function getSignificantDemographicShifts(cutoffYear = 2070): Array<{
+export function getSignificantDemographicShifts(cutoffYear = 2061): Array<{
   areaCode: string;
   areaName: string;
-  thresholdYear: number;
-  currentWbPct: number;
-  baselineWbPct: number;
-  annualDeclinePp: number;
-  confidence: string;
+  crossing: CrossingDecade;
+  wb2021Pct: number;
+  annualChangePp: number;
 }> {
   return Object.entries(data.areas)
     .map(([areaCode, area]) => {
-      const wbThreshold = area.thresholds.find((t) => t.label === "White British <50%");
-      if (!wbThreshold || wbThreshold.year > cutoffYear) return null;
+      const crossing = crossingDecade(area as unknown as Parameters<typeof crossingDecade>[0]);
+      if (!crossing || crossing === "already" || crossing.to > cutoffYear) return null;
       return {
         areaCode,
         areaName: area.areaName,
-        thresholdYear: wbThreshold.year,
-        currentWbPct: (area.current.census_groups ?? area.current.groups).white_british,
-        baselineWbPct: area.baseline.groups.white_british,
-        annualDeclinePp: Math.abs(area.annualChangePp.white_british),
-        confidence: wbThreshold.confidence
+        crossing,
+        wb2021Pct: census2021Shares(area)!.white_british,
+        annualChangePp: area.annualChangePp.white_british
       };
     })
     .filter((x): x is NonNullable<typeof x> => x !== null)
-    .sort((a, b) => a.thresholdYear - b.thresholdYear);
+    .sort((a, b) => a.crossing.to - b.crossing.to || a.wb2021Pct - b.wb2021Pct);
+}
+
+const SIX_GROUPS = ["white_british", "white_other", "asian", "black", "mixed", "other"] as const;
+
+/**
+ * A council's six-group shares at Census 2021, in per cent and not rounded, worked from the
+ * TS021 counts. The file also holds shares, already rounded to two places: rounding those a
+ * second time prints 16 councils 0.1 points away from the published table, and rounding the
+ * model base's shares does it to 41. Until 25 December 2026 place pages printed the latter.
+ */
+export function census2021Shares(area: { current?: EthnicSnapshot } | null | undefined): EthnicGroup | null {
+  const now = area?.current;
+  if (!now) return null;
+  const counts = now.groups_absolute;
+  const total = counts ? SIX_GROUPS.reduce((sum, group) => sum + (counts[group] ?? 0), 0) : 0;
+  if (!counts || total <= 0) return now.census_groups ?? now.groups;
+  return Object.fromEntries(SIX_GROUPS.map((group) => [group, (100 * (counts[group] ?? 0)) / total])) as unknown as EthnicGroup;
 }
 
 /**
@@ -204,8 +225,8 @@ export function getEthnicCompositionTimeline(areaCode: string): Array<{
 
   const timeline = [
     { year: String(area.baseline.year), groups: area.baseline.groups, isProjection: false },
-    // The Census 2021 point is TS021 as published (census_groups), not the model base.
-    { year: String(area.current.year), groups: area.current.census_groups ?? area.current.groups, isProjection: false }
+    // The Census 2021 point is TS021 as published, not the model base.
+    { year: String(area.current.year), groups: census2021Shares(area)!, isProjection: false }
   ];
 
   for (const [year, groups] of Object.entries(area.projections)) {
@@ -541,32 +562,6 @@ export function meanWhiteBritishShare(
   return areasScored === 0
     ? { current: null, projected: null, areasScored: 0 }
     : { current: currentSum / areasScored, projected: projectedSum / areasScored, areasScored };
-}
-
-/**
- * Authorities projected above `threshold` on a named per-area percentage field at `year`.
- *
- * The homepage and the sister-site teaser each counted Muslim-majority and foreign-born-
- * majority authorities by reaching into the raw projection file. The counts were right,
- * because both already ran over `distinctAreaCodes()`, but reading the raw file from a
- * page is how the retired-code double count reached production in the first place. One
- * counter, one dedupe.
- *
- * No plausibility guard: these are the model's own projected fields, and the guard is
- * calibrated on the White British series alone. Say so wherever the count is published.
- */
-export function countAreasAbove(
-  field: "muslimPct2051" | "foreignBornPct2051",
-  threshold: number
-): number {
-  return distinctAreaCodes().filter((code) => {
-    const area = data.areas[code] as Record<string, any>;
-    const value =
-      field === "muslimPct2051"
-        ? area?.muslimPct2051
-        : area?.nativity?.["2051"]?.foreignBornPct;
-    return typeof value === "number" && value > threshold;
-  }).length;
 }
 
 export interface ShareRange {

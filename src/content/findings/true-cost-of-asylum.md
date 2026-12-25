@@ -273,7 +273,7 @@ These figures use the static fiscal model. The dynamic model (which accounts for
 
 Source: Migration Observatory, "The Fiscal Impact of Immigration in the UK" (2024). Oxford Economics, "The Fiscal Impact of Immigration on the UK" (2018). OBR, "Impact of Migration on the Fiscal Forecast."
 
-*Demographic projections for all 318 local authorities (including ethnic composition, religion, and nativity) are published on [UK Demographics](https://ukdemographics.co.uk).*
+*Projections by ethnic group for all 318 local authorities in England and Wales are published on [UK Demographics](https://ukdemographics.co.uk).*
 
 ## The aid budget
 

@@ -2,6 +2,7 @@
 headline: "Pupils with an EHC plan rose 65% in five years in England, with no link to demographic change"
 date: "2026-04-10"
 updated: "2026-10-12"
+corrected: "2026-12-25"
 category: send
 stat_value: "+65.4%"
 stat_label: "Pupils with an EHC plan, England, 2020/21 to 2025/26"
@@ -12,6 +13,15 @@ summary: "Corrected 12 October 2026. Pupils with an EHC plan in England rose by 
 seo_title: "Pupils with an EHC plan rose 65% in five years in England"
 seo_description: "Corrected: pupils with an EHC plan in England rose 65.4% in five years. Growth does not follow the pace of demographic change."
 ---
+
+> **Correction, 25 December 2026.** The rank correlation between growth in EHC plans
+> and demographic change is **-0.02** across 128 authorities, not -0.04 across 123.
+> Five councils that have both figures had been left out: Buckinghamshire, Gateshead,
+> North Yorkshire, Northumberland and Somerset. The Department for Education (DfE)
+> lists each under one area code in 2020/21 and another in 2025/26, and the two years
+> had been matched on the code alone. Bournemouth, Christchurch and Poole and Dorset
+> had also been counted as having no change in their White British share. The
+> conclusion does not change.
 
 > **Correction, 12 October 2026.** The figures in this piece came from a
 > 25-authority file typed into this site's source by hand in April 2026, with no
@@ -56,9 +66,9 @@ The areas this piece first named:
 - **North Northamptonshire**: no five-year figure, because the council was created in April 2021
 
 Growth is fast almost everywhere, and it does not track demographic change.
-Across the 123 unitary, metropolitan and London authorities with both figures,
+Across the 128 unitary, metropolitan and London authorities with both figures,
 the rank correlation between five-year growth and the 2011 to 2021 change in the
-White British share is -0.04, which is no relationship at all.
+White British share is -0.02, which is no relationship at all.
 
 Rising EHC plan numbers reflect multiple factors: improved identification practices, changing diagnostic thresholds, increased parental awareness, and genuine prevalence changes. Language barriers in areas with higher non-English-speaking populations may also affect identification timing.
 

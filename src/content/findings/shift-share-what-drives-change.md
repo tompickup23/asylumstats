@@ -1,17 +1,30 @@
 ---
-headline: "What is really driving ethnic change: national trend, not local migration"
+headline: "White British share: comparing local change with the national trend"
 date: "2026-04-11"
 updated: "2026-10-12"
+corrected: "2026-12-25"
 category: demographics
-stat_value: "81%"
-stat_label: "Change from national trend"
+stat_value: "80%"
+stat_label: "National component of Burnley's fall in White British share, 2011 to 2021"
 verdict: info
 source_url: "https://www.ons.gov.uk/datasets/TS021/editions/2021/versions/1"
 source_label: "ONS Census 2011 & 2021"
-summary: "Shift-share decomposition of 307 local authorities shows that 81% of Burnley's White British decline is explained by the national trend, not local immigration. Most areas are changing because the whole country is changing, not because of exceptional local migration."
-seo_title: "What drives ethnic change: national trend, not local migration"
-seo_description: "Shift-share decomposition of 307 local authorities finds 81% of Burnley's White British decline is the national trend, not local migration."
+summary: "The change in White British share in each of the 318 local authorities in England and Wales, compared with the national change between the 2011 and 2021 censuses. In Burnley the national component is 80% of the fall. The calculation uses no data on age or migration, so it does not show what caused the change."
+seo_title: "White British share: local change and the national trend"
+seo_description: "Burnley's White British share fell 7.6 points, 2011 to 2021. The national trend equals 80% of that. The calculation does not show causes."
 ---
+
+> **Correction, 25 December 2026.** This page said ethnic change was "national trend,
+> not local migration", and that Burnley "would have seen almost the same change even
+> with zero local migration". Both claims are withdrawn. The calculation compares White
+> British shares in the 2011 and 2021 censuses and uses no data on age or migration, so
+> it cannot show the effect of either. The two components it called "age structure" and
+> "local migration" are now called composition adjustment and local residual. The
+> figures now cover all **318** local authorities in England and Wales, not 307: for the
+> eleven councils formed after 2011, the 2011 figure is the sum of the districts they
+> replaced. The national component moves from -6.2 to **-6.1 points**, and Burnley's
+> split from 81%, 6% and 13% to **80%, 5% and 15%**. Gwynedd, listed here as an area
+> where the local component was the largest, is led by the national trend.
 
 > **Correction, 12 October 2026.** This piece originally gave the national effect
 > as **-6.4pp** and said the decomposition covered **305** local authorities. The
@@ -28,16 +41,18 @@ seo_description: "Shift-share decomposition of 307 local authorities finds 81% o
 > local migration dominates; in this decomposition both are led by the national
 > trend, before and after the correction.
 
-**Burnley's ethnic change is not mainly about Burnley.** It's about Britain.
+**Burnley's White British share fell from 85.5% to 77.9% between the 2011 and 2021 censuses, a fall of 7.6 percentage points.** Across the 318 local authorities in England and Wales together it fell from 80.5% to 74.4%. This calculation compares each area's change with that national one and splits it into three components. In Burnley they are:
 
-We decomposed the 2011-2021 White British decline in every local authority into three components: national trend, age structure, and local migration. In Burnley, the breakdown is:
+- **National trend: -6.1 percentage points** (80% of the total change)
+- **Composition adjustment: -0.4 percentage points** (5%)
+- **Local residual: -1.2 percentage points** (15%)
 
-- **National effect: -6.2pp** (81% of total change)
-- **Age structure: -0.5pp** (6%)
-- **Local migration: -1.0pp** (13%)
+Each is rounded separately, so they add to -7.7 and not -7.6.
 
-Burnley's total WBI decline: -7.6pp (from 85.5% to 77.9%). 81% of that is the national trend. Burnley would have seen almost the same change even with zero local migration, because the White British share fell from 79.7% to 73.5% across the 307 authorities compared (80.5% to 74.4% for England and Wales as a whole).
+The national trend is the change in the White British share across all 318 authorities added together. The composition adjustment allows for the starting point: Burnley's share in 2011 was above the national one, so a fall of the same proportion takes slightly more points off it. The local residual is what is left after the other two.
 
-The national trend is the largest of the three components in 266 of the 307 areas. The local component is the largest in the other 41. In 21 of those it pulls the White British share down faster than the national trend, among them Barking and Dagenham, Hillingdon, Luton, Slough, Watford and Cambridge. In the other 20, mostly rural areas such as the Isle of Anglesey, Gwynedd and Torridge, it works the other way: the White British share fell by less than the national trend.
+The components describe the change and do not explain it. The calculation uses no data on age or migration, so it cannot say how much of the change came from either, or what would have happened without migration.
 
-**Data**: ONS Census 2011 table KS201EW (ethnic group) and Census 2021 table TS021 (ethnic group), local authorities in England and Wales, via NOMIS. The national effect is calculated over the 307 authorities with a 2011 record on the same boundaries; the eleven authorities created after 2011 are left out. Percentage shares of Burnley's change are taken from the unrounded components. Shift-share methodology following Franklin (2014, *Population, Space and Place*).
+The national trend is the largest of the three components in 275 of the 318 areas, ignoring plus and minus signs. The local residual is the largest in 42. In Peterborough the two are equal to two decimal places, at -6.06 points each. In 27 of the 42 the White British share fell by more than the national trend, among them Barking and Dagenham, Hillingdon, Luton, Slough, Watford and Cambridge. In the other 15, among them the Isle of Anglesey and Torridge, it fell by less.
+
+**Data and method**: ONS Census 2011 table KS201EW (ethnic group) and Census 2021 table TS021 (ethnic group), local authorities in England and Wales, via NOMIS. For the eleven councils formed after 2011, the 2011 figure is the sum of the counts for the districts they replaced. The components, the percentages and the counts of areas here are worked out from the census counts before any rounding. The place pages show the components to one decimal place. Each names the largest one in the direction of the change, any tie, and any component at least as large that works the other way. This is the site's own calculation on shares. It is not the shift-share analysis in Franklin (2014, *Population, Space and Place*), which works on United States census data by age, race and ethnicity.

@@ -3,10 +3,10 @@
  *
  * Extracts from two tables:
  * - Table 5: births by area of residence and ethnicity (regional level)
- * - Table 8: quarterly births by ethnicity × IMD decile × age of mother
+ * - Table 8: quarterly births by ethnicity, by IMD decile and by age of mother, one at a time
  *
  * Produces:
- * 1. Census-derived CWRs (what the HP model uses)
+ * 1. Child-woman ratios from Census 2021, children aged 0 to 4 (not the model's: see below)
  * 2. Births by IMD deprivation decile
  * 3. Regional birth distribution from Table 5
  *
@@ -39,17 +39,6 @@ const BIRTH_ETH_MAP = {
   "White British": "white_british",
   "Any other White background": "white_other",
   "Not stated": null
-};
-
-// Age bands of the mother in Table 8
-const AGE_BAND_MAP = {
-  "Under 20": { label: "15-19", midpoint: 17.5, width: 5 },
-  "20 to 24": { label: "20-24", midpoint: 22.5, width: 5 },
-  "25 to 29": { label: "25-29", midpoint: 27.5, width: 5 },
-  "30 to 34": { label: "30-34", midpoint: 32.5, width: 5 },
-  "35 to 39": { label: "35-39", midpoint: 37.5, width: 5 },
-  "40 to 44": { label: "40-44", midpoint: 42.5, width: 5 },
-  "45 and over": { label: "45-49", midpoint: 47.5, width: 5 }
 };
 
 function safeInt(v) {
@@ -114,7 +103,6 @@ console.log(`\n  Table_8: ${table8.length} rows`);
 // Sum across all 4 quarters for annual totals
 const annualBirthsByEthnicity = {};  // ethnicity → annual births
 const annualBirthsByIMD = {};        // decile → annual births
-const annualBirthsByAge = {};        // age band → annual births
 
 for (let i = 6; i < table8.length; i++) {
   const row = table8[i];
@@ -135,12 +123,6 @@ for (let i = 6; i < table8.length; i++) {
   // IMD marginal: all ethnicities, specific decile, all ages
   if (eth === "All ethnic groups" && imd !== "All groups" && age === "All ages") {
     annualBirthsByIMD[imd] = (annualBirthsByIMD[imd] || 0) + births;
-  }
-
-  // Age marginal: all ethnicities, all IMD, specific age band
-  if (eth === "All ethnic groups" && imd === "All groups" &&
-      age !== "All ages" && age !== "Not stated" && AGE_BAND_MAP[age]) {
-    annualBirthsByAge[age] = (annualBirthsByAge[age] || 0) + births;
   }
 }
 
@@ -174,17 +156,18 @@ for (const [code, area] of Object.entries(basePop.areas)) {
   }
 }
 
-// ── Compute Census CWRs (what model uses) ──
-console.log("\nCensus 2021 CWRs (model basis):");
+// ── Compute Census child-woman ratios ──
+// Children aged 0 to 4 over women aged 15 to 44, added up over the English councils in the ONS
+// custom dataset. The projections do not read these: UK Demographics' model takes children aged
+// 0 to 9 over women aged 15 to 44, council by council. Neither is a fertility rate, because
+// children are counted by their own recorded group and women by theirs.
+console.log("\nCensus 2021 child-woman ratios (children 0 to 4 per woman 15 to 44):");
 const censusCWR = {};
 for (const eth of basePop.ethnicGroups) {
   const women = femalePop[eth] || 0;
   const children = childPop[eth] || 0;
   censusCWR[eth] = women > 0 ? Math.round(children / women * 10000) / 10000 : 0;
-  if (censusCWR[eth] > 0) {
-    const approxTFR = Math.round(censusCWR[eth] * 30 / 5 * 100) / 100;
-    console.log(`  ${eth}: CWR=${censusCWR[eth]} (approx TFR ≈ ${approxTFR})`);
-  }
+  if (censusCWR[eth] > 0) console.log(`  ${eth}: ${censusCWR[eth]}`);
 }
 
 // No fertility rate is computed from the 2024 births. ONS counts them by "the baby's ethnic
@@ -192,12 +175,16 @@ for (const eth of basePop.ethnicGroups) {
 // matches two different populations. The rates this script used to write (White British 1.31,
 // Pakistani 2.52 and others) were withdrawn on 25 December 2026. The rates by age divided 2024
 // births by women at Census 2021 and went with them: use the rates ONS publishes.
-const totalAnnualBirths = Object.values(annualBirthsByAge).reduce((s, v) => s + v, 0);
 
 // ── Births by IMD deprivation decile ──
 console.log("\nBirths by IMD deprivation decile (all ethnicities, 2024):");
 const fertilityByIMD = {};
+// Every live birth in England, so the deciles and Table 5 must agree. Until 25 December 2026 the
+// total written was the sum of the age rows, 567,412, which leaves out births with no age stated.
 const totalIMDBirths = Object.values(annualBirthsByIMD).reduce((s, v) => s + v, 0);
+if (totalIMDBirths !== totalBirths) {
+  throw new Error(`Table 8 deciles add up to ${totalIMDBirths} births and Table 5 to ${totalBirths}`);
+}
 for (const [decile, births] of Object.entries(annualBirthsByIMD)) {
   const decileNum = parseInt(decile.replace("Decile ", ""));
   const pctOfBirths = Math.round(births / totalIMDBirths * 1000) / 10;
@@ -229,9 +216,9 @@ for (const [region, eths] of Object.entries(regionalBirths)) {
 const output = {
   generatedAt: new Date().toISOString(),
   source: "ONS Births Linked 2024 (Tables 5 & 8) + Census 2021 custom dataset",
-  methodology: "Census-derived CWRs computed as Children(0-4) / Women(15-44) per ethnic group per LA. The HP model uses these directly. Births by IMD decile from Table 8 marginals. No fertility rate is computed from the 2024 births: ONS counts them by the baby's ethnic group, not the mother's, and this file holds no 2024 count of women.",
+  methodology: "censusCWR is children aged 0 to 4 over women aged 15 to 44, by recorded ethnic group at Census 2021, added up over the English councils in the ONS custom dataset. The projections do not use it: they take children aged 0 to 9 over women aged 15 to 44, council by council. Births by IMD decile from Table 8 marginals. No fertility rate is computed from the 2024 births: ONS counts them by the baby's ethnic group, not the mother's, and this file holds no 2024 count of women.",
   censusCWR,
-  totalBirths2024: totalAnnualBirths,
+  totalBirths2024: totalIMDBirths,
   fertilityByIMD,
   deprivationGradient: {
     mostDeprivedQuintileBirths: q1Births,
@@ -249,8 +236,8 @@ const output = {
   },
   regionalBirthShares: regionalShares,
   onsBirths2024ByEthnicity: birthsByEthnicity,
-  note: "The HP model uses Census-derived CWRs per LA per ethnic group, not these births. Table 8 provides ethnicity, IMD and age as separate marginals, not a full cross-tabulation."
+  note: "The projections use no figure in this file. Table 8 provides ethnicity, IMD and age as separate marginals, not a full cross-tabulation."
 };
 
-writeFileSync(OUTPUT, JSON.stringify(output, null, 2), "utf8");
+writeFileSync(OUTPUT, `${JSON.stringify(output, null, 2)}\n`, "utf8");
 console.log(`\nWritten ${OUTPUT}`);

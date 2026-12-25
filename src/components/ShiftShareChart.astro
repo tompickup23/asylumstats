@@ -1,7 +1,9 @@
 ---
 /**
- * Horizontal waterfall chart showing shift-share decomposition.
- * Three bars (national, structural, local) summing to total change.
+ * Bars for the three components of the change in White British share, 2011 to 2021
+ * (national trend, composition adjustment, local residual), which sum to the total.
+ * They come from White British shares alone. No age or migration data goes in, so no
+ * label here may name either one, or a cause (tests/shift-share.test.ts).
  */
 interface Props {
   total: number;
@@ -20,7 +22,7 @@ const barColor = (val: number) => val < 0 ? "#1a6ba8" : "#b45309";
 
 <figure class="viz-card shift-share-chart">
   <div class="viz-head">
-    <h3>Why {areaName} is changing</h3>
+    <h3>Components of change in {areaName}</h3>
     <span class="chip">{total > 0 ? "+" : ""}{total}pp</span>
   </div>
   <div class="ss-bars">
@@ -32,21 +34,21 @@ const barColor = (val: number) => val < 0 ? "#1a6ba8" : "#b45309";
       <span class="ss-value">{national > 0 ? "+" : ""}{national}pp</span>
     </div>
     <div class="ss-row">
-      <span class="ss-label">Age structure</span>
+      <span class="ss-label">Composition adjustment</span>
       <div class="ss-track">
         <div class="ss-bar" style={`width: ${barWidth(structural)}%; background: ${barColor(structural)}`}></div>
       </div>
       <span class="ss-value">{structural > 0 ? "+" : ""}{structural}pp</span>
     </div>
     <div class="ss-row">
-      <span class="ss-label">Local migration</span>
+      <span class="ss-label">Local residual</span>
       <div class="ss-track">
         <div class="ss-bar" style={`width: ${barWidth(local)}%; background: ${barColor(local)}`}></div>
       </div>
       <span class="ss-value">{local > 0 ? "+" : ""}{local}pp</span>
     </div>
   </div>
-  <p class="ss-caption">White British change 2011-2021. Cyan = decline. Amber = growth.</p>
+  <p class="ss-caption">Change in White British share, 2011 to 2021, in percentage points. Descriptive components, not measured causes. Blue = fall. Amber = rise.</p>
 </figure>
 
 <style>

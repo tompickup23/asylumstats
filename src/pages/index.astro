@@ -9,7 +9,7 @@ import { getPlaceDirectory } from "../lib/place-directory";
 import { loadLocalRouteLatest, loadRouteDashboard } from "../lib/route-data";
 import { formatRatePer10k } from "../lib/rate-format";
 import { loadMoneyLedger } from "../lib/money-data";
-import { getSignificantDemographicShifts, getEthnicProjection, areasBelowFiftyBy, nationalWhiteBritishShare, distinctAreaCodes, countAreasAbove, PROJECTION_MODEL_VERSION } from "../lib/ethnic-projections";
+import { getSignificantDemographicShifts, getEthnicProjection, areasBelowFiftyBy, nationalWhiteBritishShare, distinctAreaCodes, PROJECTION_MODEL_VERSION } from "../lib/ethnic-projections";
 import { getLikeForLikeQuarter, getYearEndingComparison } from "../lib/route-analytics";
 import { initialGrantRate, smallBoats } from "../lib/headline-figures";
 import { smallBoatsCardContext as smallBoatsCardContextLead } from "../lib/small-boats-copy";
@@ -178,23 +178,15 @@ const snapshotDate = latestQuarter.stockPeriodLabel ?? "Q4 2025";
 // Demographic modelling data
 const demographicShifts = getSignificantDemographicShifts(2051);
 // Counted off the decadal projections with the plausibility guard applied, which
-// is the basis the findings publish. getSignificantDemographicShifts reads the
-// interpolated thresholds array and returns a different number.
+// is the basis the findings publish. getSignificantDemographicShifts leaves out the
+// areas already below half at the 2021 Census, so it returns a different number.
 const below50at2051 = areasBelowFiftyBy(2051);
 const below50at2061 = areasBelowFiftyBy(2061);
 const areasBelow50 = below50at2051.total;
 const areasBelow50by2061 = below50at2061.total;
-const demographicShifts2061 = getSignificantDemographicShifts(2061);
 const wbi2011 = nationalWhiteBritishShare(2011);
 const wbi2021 = nationalWhiteBritishShare(2021);
 const wbi2051 = nationalWhiteBritishShare(2051);
-const areasBelow30by2051 = demographicShifts.filter(a => a.currentWbPct < 30 || (a.currentWbPct - a.annualDeclinePp * 30) < 30).length;
-
-// Dynamic demographic counts (not hardcoded)
-// Counted through the shared helper, which owns the retired-code dedupe. Reading the
-// raw projection file from a page is how the double count reached production before.
-const muslimMajority2051 = countAreasAbove("muslimPct2051", 50);
-const foreignBornMajority2051 = countAreasAbove("foreignBornPct2051", 50);
 
 // Verdict display labels (not "alert" etc)
 function findingLabel(verdict: string): string {
@@ -512,7 +504,7 @@ const heroStats = [
             </div>
           </div>
         </div>
-        <span class="demo-traj-note">Census figures observed, each weighted by its own population. 2011 is Census table KS201EW for England and Wales as a whole ({wbi2011!.areas} authorities on 2011 boundaries); 2021 is TS021 across the {wbi2021!.areas} areas. 2051 projected by the Hamilton-Perry model v{PROJECTION_MODEL_VERSION} across the {wbi2051!.areas} areas, whose ratio settings were tested one decade out of sample (MAE 1.56pp) and not beyond, so read 2051 as materially more uncertain than that error bar. The series stops at 2051 because the test covers one decade, and 2061 steps the same correction four times. <a href="/methodology/">Full methodology</a></span>
+        <span class="demo-traj-note">Census figures observed, each weighted by its own population. 2011 is Census table KS201EW for England and Wales as a whole ({wbi2011!.areas} authorities on 2011 boundaries); 2021 is TS021 across the {wbi2021!.areas} areas. 2051 projected by the Hamilton-Perry model v{PROJECTION_MODEL_VERSION} across the {wbi2051!.areas} areas, whose ratio settings were tested one decade out of sample on model v8.0 (MAE 1.56pp) and not beyond, so read 2051 as materially more uncertain than that error bar. The series stops at 2051 because the test covers one decade, and 2061 steps the same correction four times. <a href="/methodology/">Full methodology</a></span>
       </div>
 
       <!-- Key stats grid -->
@@ -537,27 +529,19 @@ const heroStats = [
             )}
           </span>
         </div>
-        <div class="demo-key-stat">
-          <span class="demo-key-number" style="color: var(--warning);">{muslimMajority2051}</span>
-          <span class="demo-key-label">areas projected Muslim majority by 2051</span>
-        </div>
-        <div class="demo-key-stat">
-          <span class="demo-key-number" style="color: var(--accent);">{foreignBornMajority2051}</span>
-          <span class="demo-key-label">areas projected foreign-born majority by 2051</span>
-        </div>
       </div>
 
       <!-- Top areas bar chart -->
       <div class="demo-bar-section">
-        <h3 class="demo-bar-title">Fastest transformation: White British % (2021 Census)</h3>
+        <h3 class="demo-bar-title">Nearest to falling below half: White British % (2021 Census)</h3>
         <div class="demo-bar-visual">
           {demographicShifts.slice(0, 10).map((area) => (
             <a href={`/places/${slugifyAreaName(area.areaName)}/`} class="demo-bar-row">
               <span class="demo-bar-name">{area.areaName}</span>
               <span class="demo-bar-track">
-                <span class="demo-bar-fill" style={`width: ${area.currentWbPct}%`}></span>
+                <span class="demo-bar-fill" style={`width: ${area.wb2021Pct}%`}></span>
               </span>
-              <span class="demo-bar-pct">{area.currentWbPct.toFixed(0)}%</span>
+              <span class="demo-bar-pct">{area.wb2021Pct.toFixed(0)}%</span>
             </a>
           ))}
         </div>
@@ -887,8 +871,8 @@ const heroStats = [
 
       if (nameEl) nameEl.textContent = area.areaName;
       if (asylumEl) asylumEl.textContent = (area.supportedAsylum ?? 0).toLocaleString();
-      if (wbNowEl) wbNowEl.textContent = area.wbiNow ? `${area.wbiNow}%` : "n/a";
-      if (wb2051El) wb2051El.textContent = area.wbi2051 ? `${area.wbi2051}%` : "n/a";
+      if (wbNowEl) wbNowEl.textContent = area.wbiNow ? `${area.wbiNow.toFixed(1)}%` : "n/a";
+      if (wb2051El) wb2051El.textContent = area.wbi2051 ? `${area.wbi2051.toFixed(1)}%` : "n/a";
       if (linkEl) linkEl.href = `/places/${area.areaName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}/`;
 
       futurePreview.hidden = false;
@@ -1881,7 +1865,7 @@ const heroStats = [
   /* Key stats grid */
   .demo-key-stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 0.75rem;
     margin-top: 1.5rem;
   }
