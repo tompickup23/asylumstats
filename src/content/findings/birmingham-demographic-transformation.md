@@ -26,12 +26,14 @@ seo_description: "Birmingham's White British share fell from 53% in 2011 to 43% 
 > ethnic group, not their mother's, so they measure no such gap. It gave White
 > British pupils as 24.7% of the school roll in 2024/25. That was their share of
 > pupils whose ethnicity is recorded; for 2025/26 it is 24.0% (Department for
-> Education). It said Birmingham's Muslim share passes half in the middle of the
-> 2040s, and that Blackburn with Darwen is projected minority White British by the
-> late 2020s. Both series give a figure only for every tenth year from 2031, so the
-> piece now gives the decade. It also gave the Muslim shares for 2041 and 2051 as if
-> they came from the model. They do not: they repeat each religion's rate of change
-> between the 2011 and 2021 Censuses every ten years, with no ages, births or deaths.
+> Education). It said Blackburn with Darwen is projected minority White British by the
+> late 2020s. The model gives a figure only for every tenth year from 2031, so the piece
+> now gives the decade. It gave projected Muslim shares for Birmingham of 47.5% in 2041
+> and 53.5% in 2051, and said the share passes half in the middle of the 2040s, after
+> Barking and Dagenham, Luton and Redbridge. All of this is withdrawn, including where
+> the older notices below repeat it. The figures did not come from the model. They
+> repeated each religion's change between the 2011 and 2021 Censuses every ten years,
+> with no ages, births or deaths. The piece now gives the Census 2021 shares only.
 > A paragraph headed "White flight" is now headed "White British residents", because a
 > change in numbers between two Censuses does not show why people left, and a line on
 > where new arrivals come from is removed because it had no source. The source note
@@ -111,7 +113,7 @@ Four things to read beside those figures.
 
 **The models agree on direction.** The Hamilton-Perry model projects 15.7% White British by 2051. It was revised up from 10.7% when the model was recalibrated on 13 August 2026, because the settings it used before were projecting change too fast, and to 15.7% from 14.9% when model v8.1 replaced model v8.0 in December 2026. The cohort-component model, which assumes ethnic fertility rates converge partway to the national mean, projects a higher share still. Agreement between two models narrows nothing: both can carry the same bias, and until the August recalibration both did. Both agree Birmingham passed majority non-White-British years ago; the question is how fast it continues.
 
-**Religion.** Birmingham's Muslim population: 31.8% in 2021. Christian: 36.2%. Both are Census 2021 TS030 shares of the residents who answered the religion question. The Hamilton-Perry model does not project religion. A simpler calculation repeats each religion's rate of change between the 2011 and 2021 Censuses (ONS, KS209EW and TS030) every ten years, with no ages, births or deaths. It puts Muslim at 47.5% in 2041 and 53.5% in 2051, so on that basis the Muslim share passes half between 2041 and 2051. On the same basis Barking and Dagenham, Luton and Redbridge pass half before it, by 2041.
+**Religion.** Birmingham's Muslim population: 31.8% in 2021. Christian: 36.2%. Both are Census 2021 TS030 shares of the residents who answered the religion question. The Hamilton-Perry model does not project religion, so this piece gives no later figure.
 
 Birmingham is not the exception. Leicester, Luton and Slough were already below half White British at Census 2011 (45.1%, 44.6% and 34.5%; ONS, KS201EW), when Birmingham was at 53.1%. Blackburn with Darwen is projected to fall below half between 2021 and 2031. The dynamics are national.
 

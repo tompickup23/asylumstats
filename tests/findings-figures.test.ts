@@ -143,13 +143,10 @@ describe("Birmingham finding", () => {
     expect(Number(badge![2])).toBe(Math.round(b.projections["2051"].white_british));
   });
 
-  it("quotes religion shares and the crossing from the religion series", () => {
+  it("quotes the Census 2021 religion shares from the religion series", () => {
     const [muslim, christian] = grab(text, /Muslim population: ([\d.]+)% in 2021\. Christian: ([\d.]+)%/, "religion 2021");
     expect(muslim).toBe(b.religion["2021"].Muslim.toFixed(1));
     expect(christian).toBe(b.religion["2021"].Christian.toFixed(1));
-    const [m41, m51] = grab(text, /Muslim at ([\d.]+)% in 2041 and ([\d.]+)% in 2051/, "religion projection");
-    expect(m41).toBe(b.religion["2041"].Muslim.toFixed(1));
-    expect(m51).toBe(b.religion["2051"].Muslim.toFixed(1));
   });
 
   it("quotes international arrivals and the White British count change from the data", () => {
