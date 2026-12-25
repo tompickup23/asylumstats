@@ -12,7 +12,7 @@ const { findings, verdictColor } = Astro.props;
 
 {findings.length > 0 && (
   <div class="finding-related">
-    <h3>Related findings</h3>
+    <h2>Related findings</h2>
     <div class="finding-related-grid">
       {findings.map((related) => (
         <a href={`/findings/${related.id.replace(/\.md$/, "")}/`} class="finding-related-card">
@@ -30,7 +30,7 @@ const { findings, verdictColor } = Astro.props;
     padding-top: 1.5rem;
     border-top: 1px solid var(--border);
   }
-  .finding-related h3 {
+  .finding-related h2 {
     font-family: var(--font-display);
     font-size: 0.92rem;
     font-weight: 600;

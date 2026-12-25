@@ -20,6 +20,11 @@ const pages = (dir: string) =>
     .filter((path) => !/http-equiv="refresh"/i.test(html(path)));
 const main = (path: string) => /<main[\s\S]*?<\/main>/.exec(html(path))?.[0] ?? "";
 const hrefs = (markup: string) => [...markup.matchAll(/<a\b[^>]*\bhref="(\/[^"#?]*)/g)].map((m) => m[1]);
+/** A withdrawn finding stays up to say what was wrong, and does not ask to be shared. */
+const isWithdrawn = (path: string) => {
+  const file = resolve(import.meta.dirname ?? __dirname, "../src/content/findings", `${path.split("/")[2]}.md`);
+  return path.startsWith("/findings/") && existsSync(file) && /^withdrawn: true$/m.test(readFileSync(file, "utf8"));
+};
 const strip = (path: string) => /<nav class="onward[\s\S]*?<\/nav>/.exec(html(path))?.[0] ?? "";
 
 /** Pages that lead to other sections: corrections, sources and the like do not count. */
@@ -91,7 +96,7 @@ describe.skipIf(!existsSync(join(DIST, "index.html")))("onward links in the buil
     }
   });
 
-  it("offers Facebook and WhatsApp as plain links wherever it offers X, and loads nothing from them", () => {
+  it("offers Facebook and WhatsApp as plain links wherever it offers X, loads nothing from them, and offers none on a withdrawn finding", () => {
     // The cost calculator's own share row on a council page keeps to X, so that page has one fewer of each.
     const place = html("/places/birmingham/");
     expect(place).toMatch(/aria-label="Share on Facebook"/);
@@ -100,7 +105,8 @@ describe.skipIf(!existsSync(join(DIST, "index.html")))("onward links in the buil
       const page = html(path);
       const count = (re: RegExp) => [...page.matchAll(re)].length;
       const x = count(/href="https:\/\/twitter\.com\/intent\/tweet\?/g);
-      expect(x, path).toBeGreaterThan(0);
+      if (isWithdrawn(path)) expect(x, path).toBe(0);
+      else expect(x, path).toBeGreaterThan(0);
       expect(count(/href="https:\/\/www\.facebook\.com\/sharer\/sharer\.php\?u=https%3A%2F%2F[^"&]*" target="_blank" rel="noopener"/g), path).toBe(x);
       expect(count(/href="https:\/\/wa\.me\/\?text=[^"&]*https%3A%2F%2F[^"&]*" target="_blank" rel="noopener"/g), path).toBe(x);
       expect(page, path).not.toMatch(/<(?:script|iframe|img)[^>]+src="[^"]*(?:facebook|whatsapp|wa\.me)/i);
