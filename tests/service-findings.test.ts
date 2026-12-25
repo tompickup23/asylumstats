@@ -4,6 +4,7 @@ import { join } from "node:path";
 import asc from "../src/data/live/asc-dashboard.json";
 import send from "../src/data/live/send-dashboard.json";
 import localRouteLatest from "../src/data/live/local-route-latest.json";
+import projections from "../src/data/live/ethnic-projections.json";
 import { computePressureScore } from "../src/lib/pressure-index";
 
 /**
@@ -77,5 +78,38 @@ describe("Blackpool finding", () => {
     expect(Number(m![1])).toBe(ranked[i].compositeScore);
     expect(Number(m![2])).toBe(i + 1);
     expect(Number(m![3])).toBe(ranked.length);
+  });
+});
+
+/**
+ * The SEND finding's comparison with demographic change, recomputed from both files. It said
+ * -0.04 across 123 authorities until 25 December 2026: five councils had no growth figure because
+ * their area codes changed between DfE's two years, and two were held at no change.
+ */
+describe("SEND finding", () => {
+  const text = readFileSync(join(process.cwd(), "src/content/findings/send-demand-demographic-areas.md"), "utf8")
+    .split("\n").filter((l) => !l.startsWith(">")).join(" ").replace(/\*\*/g, "").replace(/\s+/g, " ");
+
+  /** Ranks with ties sharing the mean rank. */
+  const ranks = (v: number[]) => v.map((x) => v.filter((y) => y < x).length + (v.filter((y) => y === x).length + 1) / 2);
+  const correlation = (a: number[], b: number[]) => {
+    const mean = (v: number[]) => v.reduce((s, x) => s + x, 0) / v.length;
+    const [ma, mb] = [mean(a), mean(b)];
+    const sum = (f: (i: number) => number) => a.reduce((s, _, i) => s + f(i), 0);
+    return sum((i) => (a[i] - ma) * (b[i] - mb)) / Math.sqrt(sum((i) => (a[i] - ma) ** 2) * sum((i) => (b[i] - mb) ** 2));
+  };
+
+  it("quotes the rank correlation and the number of authorities as the two files give them", () => {
+    const change: number[] = [], growth: number[] = [];
+    for (const [code, a] of Object.entries((send as any).areas as Record<string, any>)) {
+      const p = (projections as any).areas[code];
+      if (a.fiveYearGrowthPct == null || !p) continue;
+      change.push(p.current.groups.white_british - p.baseline.groups.white_british);
+      growth.push(a.fiveYearGrowthPct);
+    }
+    const m = /Across the (\d+) unitary, metropolitan and London authorities with both figures, the rank correlation between five-year growth and the 2011 to 2021 change in the White British share is (-?[\d.]+)/.exec(text);
+    expect(m).not.toBeNull();
+    expect(Number(m![1])).toBe(growth.length);
+    expect(Number(m![2])).toBe(Number(correlation(ranks(change), ranks(growth)).toFixed(2)));
   });
 });
