@@ -2,6 +2,30 @@
   "note": "Publications by other bodies that cite asylumstats.co.uk as a source. Each entry is read from the publication's own text, not a summary. nameUsed is the spelling the publication gives the site; linked says whether it links to the site. A copy of the same piece carried by another outlet goes under alsoIn, not as a separate citation. checked is the date the cited figures were compared with the site's data. No byline: the record names outlets, not individuals.",
   "citations": [
     {
+      "id": "daily-express-berkshire-beds-2026-12-21",
+      "title": "People in UK county asked to find beds for asylum seekers at Christmas",
+      "publisher": "Daily Express",
+      "datePublished": "2026-12-21",
+      "url": "https://www.express.co.uk/news/uk/2275935/Berkshire-bed-asylum-seekers-Christmas-church",
+      "location": "the paragraph after the quotations from the Diocese of Oxford, and again in a table at the end of the article",
+      "used": "the number of people on asylum support in Berkshire, the rate per 10,000 residents and the number in contingency accommodation, with a table of the same three measures for each of the county's six councils",
+      "nameUsed": "Asylum Stats",
+      "linked": true,
+      "asPath": "/places/counties/berkshire/",
+      "asLabel": "Berkshire page",
+      "checked": "2026-12-27",
+      "checkedNote": "Every figure matches the Home Office local authority data for 30 September 2026 shown on the site: 1,367 people on asylum support in Berkshire, 13.7 per 10,000 residents, 809 of them in contingency accommodation, and each figure in the table of six councils.",
+      "alsoIn": [
+        {
+          "publisher": "AOL",
+          "title": "People in UK county asked to find beds for asylum seekers at Christmas",
+          "url": "https://www.aol.co.uk/articles/people-uk-county-asked-bed-123700000.html",
+          "note": "carries the article in full, with the same link",
+          "linked": true
+        }
+      ]
+    },
+    {
       "id": "daily-express-sunderland-dispersal-2026-11-07",
       "title": "The UK city on the brink of refusing to accept any more asylum seekers",
       "publisher": "Daily Express",
