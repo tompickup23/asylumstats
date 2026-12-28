@@ -66,7 +66,8 @@ describe("asylum seeker crime explainer", () => {
     // Dates and reference numbers are the only digits allowed.
     const left = text
       .replace(/FOI-\d{4}-\d{4}/g, "")
-      .replace(/\b\d{1,2} (January|May|October|November|December) \d{4}/g, "")
+      .replace(/\bUIN \d{5}\b/g, "")
+      .replace(/\b\d{1,2} (January|May|October|November|December)( \d{4})?/g, "")
       .replace(/\b20\d\d\b/g, "")
       .replace(/https?:[^"]+/g, "");
     expect(left.match(/\d[\d,.]*%?/g)).toBeNull();

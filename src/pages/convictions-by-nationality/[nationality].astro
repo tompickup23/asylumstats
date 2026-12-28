@@ -66,9 +66,9 @@ const articleNode = {
     </div>
     <p class="tiny">
       Expected is a central estimate with a range of its own, in the table below, so a gap between two bars is not a result by itself.
-      {ranged && " Where small counts were withheld, the bar is drawn at the low end and the label gives the range."}
+      {ranged && " Where counts were withheld, the bar is drawn at the low end and the label gives the range: each withheld cell is taken as 0 to 9 unless the published totals show otherwise."}
       {once.length > 0 && ` Not drawn: ${once.join(" and ")}, because its range was calculated once.`}
-      {" "}An offence group with fewer than 50 occasions has no result.
+      {" "}An offence group whose count could be below 50 has no result.
     </p>
 
     <section aria-labelledby="cv-results">
@@ -76,7 +76,7 @@ const articleNode = {
       <ul class="cv-links">{page.results.map((r) => <li>{r}</li>)}</ul>
       <CvNationalityResults page={page} />
       <p>
-        {page.codesInFullTable > 0 && "Results for detailed sexual offence codes also exist for this nationality, and can differ from the result for the whole group. "}
+        {page.codesInFullTable > 0 && "Results for detailed sexual offence codes also exist for this nationality, and can differ from the result for the whole group, including in direction. "}
         The <a href={nationalityView(page.name)}>full table for {page.name}</a> has every offence, with notes on each result.
       </p>
       <p class="tiny">{censusText(page.records[0])} {BIRTH_MEASURE_NOTE} Census source: {CENSUS_SOURCE_LINE}.</p>

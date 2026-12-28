@@ -111,9 +111,20 @@ export const ICO = {
   date: "22 June 2026",
   url: "https://ico.org.uk/action-weve-taken/decision-notices/2026/06/ic-416928-d9j8/",
   tribunal: "FT/EA/2026/0269",
+  /**
+   * The Ministry's own statement that the appeal was dropped (fact sheet, read 28 December 2026). The
+   * Commissioner's page still listed the decision as under appeal that day, so the mart's tribunal fact stands.
+   */
+  withdrawal: {
+    date: "18 December 2026",
+    title: "Conviction data by nationality: fact sheet",
+    url: "https://www.gov.uk/government/news/conviction-data-by-nationality-fact-sheet"
+  },
   /** The facts the analysis confirmed on the Commissioner's own page, and those it did not. */
   facts: mart.provenance.facts
 };
+/** What became of the appeal, in the Ministry's account. */
+export const APPEAL_SENTENCE = `The Ministry appealed (${ICO.tribunal}), then said on ${ICO.withdrawal.date} that the Lord Chancellor had decided to withdraw the appeal.`;
 const icoSource: Source = {
   publisher: ICO.publisher,
   title: `Decision notice ${ICO.reference}: Ministry of Justice`,

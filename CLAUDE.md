@@ -380,8 +380,9 @@ is `RANGE_DESCRIPTION`. Every above carries "for usual residents; not tested aga
 resident". Counts by state are computed (`gridSummary()`), never typed.
 
 **The Commissioner's decision** of 22 June 2026 found section 40(2) applied only to numbers below five; the
-Commissioner's page lists it as under appeal (FT/EA/2026/0269). Never call the appeal settled or the decision an order, or
-say the release answers it.
+Ministry appealed (FT/EA/2026/0269), and its fact sheet of 18 December 2026 says the Lord Chancellor decided to withdraw the
+appeal (corrected 28 December 2026; the Commissioner's page still listed it as under appeal that day). Use `APPEAL_SENTENCE`. Never
+call the decision an order, or say the release answers it.
 
 **Nationality pages, the prison page and the asylum explainer** (Tom, 28 December 2026).
 - "Crime statistics" is allowed in page titles and their headings only. In all other copy a count is "conviction occasions".

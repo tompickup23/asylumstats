@@ -96,7 +96,7 @@ const columns = [...new Set(s.listed.map((r) => r.region))].map((region) => ({ r
         <li><strong>One day.</strong> It is everyone held on {s.date}, not everyone sent to prison in a year. People serving long sentences weigh more in it.</li>
         <li><strong>Nationality is self-reported.</strong> It comes from the prisoner and the prison does not check it.</li>
         <li><strong>The share moves slightly with the method.</strong> It is {s.share} of everyone held, or {s.shareKnown} if those with no recorded nationality are left out.</li>
-        <li><strong>No offences by nationality.</strong> The prison population tables give offence groups for foreign nationals together, not for one nationality.</li>
+        <li><strong>No offences by nationality.</strong> The prison population tables give offence groups for foreign nationals together (Table 1.A.27, 30 June 2026), not for one nationality.</li>
         <li><strong>England and Wales only.</strong> Scotland and Northern Ireland run their own prisons and publish their own figures.</li>
         <li><strong>Not the convictions data.</strong> <a href={CONVICTIONS_HUB_PATH}>Convictions by nationality</a> counts conviction occasions over six years. The two cannot be added, divided or compared.</li>
       </ul>

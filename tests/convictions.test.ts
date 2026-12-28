@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import * as XLSX from "xlsx";
 import { convictionsMart } from "../src/lib/convictions-data";
-import { allFigures, BIRTH_MEASURE_NOTE, censusText, excludedPairs, expectedText, faultFigure, fig, fmt, GRID_OFFENCES, gridSummary, headline, kitFigures, nationalityRecords, nearestOne, ratioRange, ratioText, TABLE_ORDERS, VERDICT_LABEL, VERDICT_ORDER } from "../src/lib/convictions-figures";
+import { allFigures, APPEAL_SENTENCE, BIRTH_MEASURE_NOTE, censusText, excludedPairs, expectedText, faultFigure, fig, fmt, GRID_OFFENCES, gridSummary, headline, kitFigures, nationalityRecords, nearestOne, ratioRange, ratioText, TABLE_ORDERS, VERDICT_LABEL, VERDICT_ORDER } from "../src/lib/convictions-figures";
 import { CONVICTIONS_FINDINGS, CONVICTIONS_SOURCE_FILES, NATIONALITY_PAGES, nationalityPagePath } from "../src/lib/convictions-section";
 import { getExplainers } from "../src/lib/explainers";
 
@@ -292,7 +292,7 @@ describe("convictions copy rules", () => {
     }
     // Structural numbers: years, offence codes and table names, the threshold of 50 occasions, the ratio of 1,
     // the age floor of 10, and identifiers of the decision notice and the tribunal appeal.
-    const structural = /\bsection 40\(2\)|\b(?:19|20)\d\d\b|\b20A\.2\b|\b19C\b|\b[1-6][A-G]\b|IC-[\w-]+|FT\/EA\/\d+\/\d+|\baged (?:10|16)\b|\b16 or over\b|\b10 and over\b|\bat least 50\b|\b(?:to|above|below|from|equal|straddles) 1\b(?![.,]\d)|\b22 June\b|\b18 December\b|\b29 June\b|\b30 April\b|\bCensus 2021\b/g;
+    const structural = /\bsection 40\(2\)|\b(?:19|20)\d\d\b|\b20A\.2\b|\b19C\b|\b[1-6][A-G]\b|IC-[\w-]+|FT\/EA\/\d+\/\d+|\baged (?:10|16)\b|\b16 or over\b|\b10 and over\b|\bat least 50\b|\b(?:to|above|below|from|equal|straddles) 1\b(?![.,]\d)|\b22 June\b|\b18 December\b|\b28 December\b|\b29 June\b|\b30 April\b|\bCensus 2021\b/g;
     const missing: string[] = [];
     for (const f of CONVICTIONS_FINDINGS) {
       const raw = read(`src/content/findings/${f.slug}.md`);
@@ -443,14 +443,15 @@ describe("convictions rulings", () => {
     if (existsSync(csv)) expect(g.rows).toEqual(readFileSync(csv, "utf8").trim().split("\n").slice(1).map((l) => l.split(",")[0]).sort((a, b) => a.localeCompare(b, "en-GB")));
   });
 
-  it("words the Commissioner's decision as the ruling has it: only below 5, listed as under appeal, not answered by the release", () => {
+  it("words the Commissioner's decision as the ruling has it: only below 5, the appeal withdrawn on the Ministry's word, not answered by the release", () => {
     const crime = read("src/lib/explainers/crime.ts");
     const faults = read("src/components/convictions/CvFaults.astro");
     for (const text of [crime, faults]) expect(text).toMatch(/only to numbers below/);
-    expect(crime).toMatch(/lists that decision as under appeal/);
-    const bad = /\bis under appeal\b(?! \()|\bhas been appealed\b|appeal (?:was|has been) (?:upheld|dismissed|decided)|in response to the (?:notice|decision)|following the (?:notice|decision)|answers? the (?:notice|decision)/i;
+    for (const text of [crime, faults]) expect(text).toMatch(/\{APPEAL_SENTENCE\}/);
+    expect(APPEAL_SENTENCE).toMatch(/said on 18 December 2026 that the Lord Chancellor had decided to withdraw the appeal/);
+    const bad = /\b(?:is|as) under appeal\b(?! \()|\bhas been appealed\b|appeal (?:was|has been) (?:upheld|dismissed|decided)|in response to the (?:notice|decision)|following the (?:notice|decision)|answers? the (?:notice|decision)/i;
     const problems: string[] = [];
-    for (const file of [...CONVICTIONS_SOURCE_FILES, CARDS]) for (const s of sentences(proseOf(file))) if (bad.test(s) && !/\bdoes not (?:say|mention)\b/.test(s)) problems.push(`${file}: ${s.slice(0, 140)}`);
+    for (const file of [...CONVICTIONS_SOURCE_FILES, CARDS]) for (const s of sentences(proseOf(file))) if (bad.test(s) && !/\bdoes not (?:say|mention)\b|\bThis piece said\b/.test(s)) problems.push(`${file}: ${s.slice(0, 140)}`);
     expect(problems).toEqual([]);
     expect(bad.test("The decision is under appeal.")).toBe(true);
     expect(bad.test("The release was made in response to the notice.")).toBe(true);
@@ -495,7 +496,7 @@ describe("convictions rulings", () => {
     const g = gridSummary();
     const inGrid = excludedPairs().filter((e) => g.rows.includes(e.nationality) && (GRID_OFFENCES as readonly string[]).includes(e.offenceKey));
     const grid = read("src/components/convictions/CvGrid.astro");
-    expect(grid).toMatch(/noMeasureInGrid\.length === 0 \? "A blank cell had fewer than 50 conviction occasions\."/);
+    expect(grid).toMatch(/noMeasureInGrid\.length === 0 \? "A blank cell had a count that could be below 50 conviction occasions\."/);
     const built = join(DIST, "convictions-by-nationality/index.html");
     if (existsSync(built)) {
       const html = readFileSync(built, "utf8");

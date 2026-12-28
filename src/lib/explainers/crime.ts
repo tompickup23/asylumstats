@@ -10,6 +10,7 @@
  * count or ratio to asylum or any immigration status; no rank number, no order by occasions.
  */
 import {
+  APPEAL_SENTENCE,
   BOTH_BASES,
   ICO,
   VERDICT_LABEL,
@@ -70,10 +71,10 @@ const RELEASE_DATE = PNC_PUBLISHED;
 /** Explainer 2's slug: conviction occasions, not people, are its subject. */
 export const BENCHMARK_SLUG = "conviction-occasions-under-a-foreign-nationality-against-age-and-sex";
 
-/** The Commissioner's decision, worded as ruled: what it found, that it is listed as under appeal, and the release's own threshold. */
+/** The Commissioner's decision, worded as ruled: what it found, that the Ministry withdrew its appeal, and the release's own threshold. */
 const ICO_SENTENCE =
   `The Information Commissioner's decision of ${ICO.date} (${ICO.reference}) found that section 40(2), the personal information exemption, applied only to numbers below ${show("ico.threshold")}. ` +
-  `The Commissioner's page lists that decision as under appeal (${ICO.tribunal}). The release suppresses every count below ${show("release.threshold")}.`;
+  `${APPEAL_SENTENCE} The release suppresses every count below ${show("release.threshold")}.`;
 
 /** The lowest and highest yearly share of sexual offence occasions with no recorded nationality. */
 const UNKNOWN_SEXUAL = (() => {
@@ -228,7 +229,7 @@ function leagueTables(): Explainer {
     asAt: "2025-12-31",
     asAtLabel: "2020 to 2025",
     published: RELEASE_DATE,
-    sources: [PNC_SOURCE, COURTS_SOURCE, ONS_SOURCE, { label: `${ICO.publisher}, decision notice ${ICO.reference}, ${ICO.date}`, url: ICO.url }],
+    sources: [PNC_SOURCE, COURTS_SOURCE, ONS_SOURCE, { label: `${ICO.publisher}, decision notice ${ICO.reference}, ${ICO.date}`, url: ICO.url }, { label: `Ministry of Justice, ${ICO.withdrawal.title}, ${ICO.withdrawal.date}`, url: ICO.withdrawal.url }],
     keyFigures: [
       { label: "Expected share, country of birth basis", value: h("expected.six.2020-2025.birth"), note: "six offence groups without violence, 2020 to 2025" },
       { label: "Expected share, passport basis", value: h("expected.six.2020-2025.passport"), note: "six offence groups without violence, 2020 to 2025" },
