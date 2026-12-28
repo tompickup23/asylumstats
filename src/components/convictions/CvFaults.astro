@@ -6,7 +6,7 @@
  */
 import "../../styles/convictions.css";
 import ZeroBar from "../../vendor/estate-kit/src/components/ZeroBar.astro";
-import { BOTH_BASES, ICO, MISPLACED_ROW, faultFigure, fig, kitFigures, range, show } from "../../lib/convictions-figures";
+import { APPEAL_SENTENCE, BOTH_BASES, ICO, MISPLACED_ROW, faultFigure, fig, kitFigures, range, show } from "../../lib/convictions-figures";
 
 ["bench.all7.2020-2025", "benchAll.all7.2020-2025"].forEach(faultFigure);
 
@@ -86,10 +86,10 @@ const yearsAsked = thirdParty.find((f) => f.item === "years requested")?.text;
   <h3 id="cv-fault-threshold">4. The Commissioner's decision and the release</h3>
   <p>
     The Information Commissioner's decision of {ICO.date} ({ICO.reference}) found that section 40(2), the personal information exemption,
-    applied only to numbers below {show("ico.threshold")}, and that the Ministry of Justice had not shown the cost limit was engaged. The
-    Commissioner's page lists that decision as under appeal ({ICO.tribunal}); whether the appeal is still live is not established. The
-    release suppresses every count below {show("release.threshold")}. The release and its information sheet do not mention the request, the
-    decision or the appeal.
+    applied only to numbers below {show("ico.threshold")}, and that the Ministry of Justice had not shown the cost limit was engaged. {APPEAL_SENTENCE} The
+    release suppresses every count below {show("release.threshold")}. The data tables and information sheet do not mention the request, the
+    decision or the appeal. The Ministry's <a href={ICO.withdrawal.url}>fact sheet</a>, published the same day, does. It says the reply to
+    the original request, for 2018 to 2024, suppresses numbers below {show("ico.threshold")}.
     {yearsAsked && <> A copy of the notice published by a third party, not checked against the Commissioner's own document, gives the years requested as {yearsAsked}; the release covers 2020 to 2025.</>}
   </p>
 

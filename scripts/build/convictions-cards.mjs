@@ -37,7 +37,7 @@ const jiti = createJiti(import.meta.url);
 const F = await jiti.import("../../src/lib/convictions-figures.ts");
 const D = await jiti.import("../../src/lib/convictions-data.ts");
 const S = await jiti.import("../../src/lib/convictions-section.ts");
-const { headline, show, range, withRange, fmt, fig, ICO, nationalityRecords, ratioRange, BOTH_BASES, gridSummary, GRID_OFFENCES, VERDICT_ORDER, VERDICT_LABEL, BIRTH_MEASURE_NOTE } = F;
+const { headline, show, range, withRange, fmt, fig, APPEAL_SENTENCE, ICO, nationalityRecords, ratioRange, BOTH_BASES, gridSummary, GRID_OFFENCES, VERDICT_ORDER, VERDICT_LABEL, BIRTH_MEASURE_NOTE } = F;
 const mart = D.convictionsMart();
 
 /* ---------------------------------------------------------------------------------------------- */
@@ -611,18 +611,18 @@ const cards = [];
           para(z, { fontSize: `${z.small}px`, color: C.muted, width: `${size === "portrait" ? 400 : 420}px`, lineHeight: 1.3  }, "Counts below this are suppressed in the release"))
       ),
       para(z, { fontSize: `${z.body}px`, color: C.text, lineHeight: 1.35  },
-        `The Information Commissioner's decision of ${ICO.date} (${ICO.reference}) found that section 40(2), the personal information exemption, applied only to numbers below ${show("ico.threshold")}. The Commissioner's page lists that decision as under appeal (${ICO.tribunal}).`),
+        `The Information Commissioner's decision of ${ICO.date} (${ICO.reference}) found that section 40(2), the personal information exemption, applied only to numbers below ${show("ico.threshold")}. ${APPEAL_SENTENCE}`),
       para(z, { fontSize: `${z.body}px`, color: C.text, lineHeight: 1.35  },
-        `In the workbook, ${h("fault.cells.suppressed")} of ${h("fault.cells.total")} cells are suppressed. The release does not mention the decision or the appeal.`)
+        `In the workbook, ${h("fault.cells.suppressed")} of ${h("fault.cells.total")} cells are suppressed. The data tables and information sheet do not mention the decision or the appeal.`)
     );
   cards.push({
     name: "10-five-against-ten",
     kicker: "What was withheld",
-    title: `The Commissioner found the personal information exemption covered only numbers below ${show("ico.threshold")}, in a decision listed as under appeal. The release suppresses below ${show("release.threshold")}.`,
+    title: `The Commissioner found the personal information exemption covered only numbers below ${show("ico.threshold")}. The release suppresses below ${show("release.threshold")}.`,
     body,
     source: `Source: Information Commissioner's Office, decision notice ${ICO.reference}, ${ICO.date}; Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025, information sheet and data tables, 18 December 2026.`,
     figures: ["ico.threshold", "release.threshold", "fault.cells.suppressed", "fault.cells.total", `Decision notice ${ICO.reference}, ${ICO.date}; tribunal reference ${ICO.tribunal} (from the Commissioner's own summary page)`],
-    post: `The Information Commissioner's decision of ${ICO.date} found the personal information exemption applied only to numbers below ${show("ico.threshold")}; it is listed as under appeal. The Ministry of Justice's convictions by nationality release suppresses below ${show("release.threshold")}.`,
+    post: `The Information Commissioner's decision of ${ICO.date} found the personal information exemption applied only to numbers below ${show("ico.threshold")}. The Ministry has since decided to withdraw its appeal. Its convictions by nationality release suppresses below ${show("release.threshold")}.`,
     caveat: "Worded as the decision's finding on one exemption, never as an order or as what may be withheld: the summary page confirms the finding, and the step and its deadline come only from a third-party copy of the notice. The card does not say the release answers the decision."
   });
 }

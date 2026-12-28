@@ -13,6 +13,8 @@ seo_title: "Convictions by nationality: Ministry of Justice figures, 2020 to 202
 seo_description: "In the seven published offence groups, 13.2% of 2025 conviction occasions with a recorded nationality were recorded under a foreign one."
 ---
 
+> **Correction, 28 December 2026.** This piece said the Information Commissioner's decision was listed as under appeal. The Commissioner's page still says so, but the Ministry's fact sheet of 18 December 2026 says the Lord Chancellor had decided to withdraw the appeal. The wording now says that. No figure has changed.
+
 The Ministry of Justice published conviction occasions on the Police National Computer by first recorded nationality on 18 December 2026, for England and Wales, 2020 to 2025. It covers seven offence groups, not every conviction. The counts are conviction occasions, not people: someone convicted twice is counted twice. The data hold no immigration status.
 
 ## The share in 2025
@@ -29,7 +31,7 @@ Sexual assault on a female (code 20A.2): above the age and sex benchmark on ever
 
 ## What the release does not settle
 
-Faults limit what the release can show. The police computer count of violence against the person breaks in 2023 against the courts data. Every count below 10 is suppressed. The Information Commissioner's decision of 22 June 2026 found that section 40(2), the personal information exemption, applied only to numbers below 5; the Commissioner's page lists that decision as under appeal (FT/EA/2026/0269). The release does not mention it. [What the Ministry withheld, and what is wrong in what it published](/findings/convictions-release-withheld-and-wrong/) sets out each fault. Full results by nationality, in alphabetical order and with ranges, are on the [convictions by nationality](/convictions-by-nationality/) page and the [nationality table](/tables/convictions-by-nationality/).
+Faults limit what the release can show. The police computer count of violence against the person breaks in 2023 against the courts data. Every count below 10 is suppressed. The Information Commissioner's decision of 22 June 2026 found that section 40(2), the personal information exemption, applied only to numbers below 5. The Ministry appealed (FT/EA/2026/0269), then said on 18 December 2026 that the Lord Chancellor had decided to withdraw the appeal. The data tables and information sheet do not mention the decision; the Ministry's [fact sheet](https://www.gov.uk/government/news/conviction-data-by-nationality-fact-sheet) does. [What the Ministry withheld, and what is wrong in what it published](/findings/convictions-release-withheld-and-wrong/) sets out each fault. Full results by nationality, in alphabetical order and with ranges, are on the [convictions by nationality](/convictions-by-nationality/) page and the [nationality table](/tables/convictions-by-nationality/).
 
 ## Sources
 
