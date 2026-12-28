@@ -3,7 +3,7 @@ import { getPublicPlaceAreas } from "./site";
 import { census2021Shares, getEthnicProjection } from "./ethnic-projections";
 import { formatRatePer10k } from "./rate-format";
 import { tableNationalities } from "./convictions-figures";
-import { nationalityView } from "./convictions-section";
+import { nationalityHref } from "./convictions-section";
 
 export interface SiteSearchEntry {
   href: string;
@@ -35,6 +35,9 @@ const STATIC_PAGE_ENTRIES: SiteSearchEntry[] = [
   { href: "/tables/convictions-by-nationality/", title: "Convictions by recorded nationality and offence, 2020 to 2025", kind: "page", kicker: "Convictions by nationality",
     description: "Conviction occasions 2020 to 2025 by recorded nationality and offence, the number expected from age and sex, and the ratio between them on usable population measures.",
     priority: 95, searchText: "convictions by nationality full table conviction occasions recorded nationality offence ratio age and sex benchmark country of birth passport" },
+  { href: "/foreign-prisoners-by-nationality/", title: "Foreign prisoners by nationality", kind: "page", kicker: "Ministry of Justice, prison population",
+    description: "People held in custody in England and Wales on one day, by recorded nationality and custody type.",
+    priority: 95, searchText: "foreign prisoners by nationality prison population foreign nationals custody remand sentenced england and wales ministry of justice" },
   { href: "/cost/", title: "Asylum costs by town", kind: "page", kicker: "Cost and burden share",
     description: "Priced subtotals, missing costs and relative burden across every local authority.",
     priority: 118, searchText: "asylum costs town burden share taxpayers priced subtotal hotel rates csv" },
@@ -268,11 +271,11 @@ export function getPublicSearchEntries(): SiteSearchEntry[] {
       .toLowerCase()
   }));
 
-  // One "page" entry per recorded nationality, opening its view of the convictions table. The name comes
+  // One "page" entry per recorded nationality, opening its own page or its view of the convictions table. The name comes
   // last in the title and the priority is low, so a search for a country still leads with the pages about
   // it, and no part of the UK is named, so a search for one does not match them.
   const nationalityEntries = tableNationalities().map((name) => ({
-    href: nationalityView(name),
+    href: nationalityHref(name),
     title: `Convictions by recorded nationality: ${name}`,
     kind: "page" as const,
     kicker: "Convictions by nationality",

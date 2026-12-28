@@ -9,6 +9,7 @@ import { returnsAndCouncilExplainers } from "./returns-and-councils";
 import { refugeeExplainers } from "./refugees";
 import { workExplainers } from "./work";
 import { crimeExplainers } from "./crime";
+import { asylumCrimeExplainers } from "./asylum-crime";
 import { boatNationalityExplainers } from "./boat-nationalities";
 import { TOPIC_ORDER, type Explainer, type ExplainerTopic } from "./types";
 
@@ -18,7 +19,7 @@ export { TOPIC_LABELS, TOPIC_ORDER } from "./types";
 let cache: Explainer[] | null = null;
 
 export function getExplainers(): Explainer[] {
-  cache ??= [...systemExplainers(), ...boatNationalityExplainers(), ...returnsAndCouncilExplainers(), ...costExplainers(), ...refugeeExplainers(), ...workExplainers(), ...crimeExplainers()];
+  cache ??= [...systemExplainers(), ...boatNationalityExplainers(), ...returnsAndCouncilExplainers(), ...costExplainers(), ...refugeeExplainers(), ...workExplainers(), ...asylumCrimeExplainers(), ...crimeExplainers()];
   return cache;
 }
 

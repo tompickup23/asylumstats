@@ -8,7 +8,7 @@ import { getPublicSearchEntries } from "../src/lib/site-search";
 import { tableNationalities } from "../src/lib/convictions-figures";
 import { scoreEntry } from "../src/scripts/site-search";
 import { descriptionWidth, titleWidth, BRAND_SUFFIX, DESCRIPTION_LIMIT_PX, TITLE_LIMIT_PX } from "../src/lib/serp";
-import { CONVICTIONS_FINDINGS, CONVICTIONS_HUB_PATH, CONVICTIONS_TABLE_PATH } from "../src/lib/convictions-section";
+import { CONVICTIONS_FINDINGS, CONVICTIONS_HUB_PATH, CONVICTIONS_TABLE_PATH, NATIONALITY_PAGES, nationalityPagePath } from "../src/lib/convictions-section";
 
 /**
  * How the convictions by nationality section is wired into the site, the way the illegal working
@@ -56,10 +56,12 @@ describe("convictions section: sitemap, search and sources", () => {
     for (const e of entries) expect(`${e.title} ${e.kicker} ${e.description} ${e.searchText}`, e.href).not.toMatch(BANNED);
   });
 
-  it("adds one search entry per recorded nationality, opening its view and never ahead of a place or region", () => {
+  it("adds one search entry per recorded nationality, opening its page or view and never ahead of a place or region", () => {
     const all = getPublicSearchEntries();
-    const entries = all.filter((e) => e.href.startsWith(`${CONVICTIONS_TABLE_PATH}?`));
-    expect(entries.map((e) => new URL(e.href, "https://asylumstats.co.uk").searchParams.get("nationality")).sort()).toEqual([...tableNationalities()].sort());
+    const entries = all.filter((e) => e.href.startsWith(`${CONVICTIONS_TABLE_PATH}?`) || NATIONALITY_PAGES.some((p) => nationalityPagePath(p.slug) === e.href));
+    const own = new Map<string, string>(NATIONALITY_PAGES.map((p) => [nationalityPagePath(p.slug), p.name]));
+    const nameOf = (href: string) => own.get(href) ?? new URL(href, "https://asylumstats.co.uk").searchParams.get("nationality");
+    expect(entries.map((e) => nameOf(e.href)).sort()).toEqual([...tableNationalities()].sort());
     for (const e of entries) {
       expect(e.kind, e.href).toBe("page");
       expect(`${e.title} ${e.kicker} ${e.description} ${e.searchText}`, e.href).not.toMatch(BANNED);
@@ -80,10 +82,11 @@ describe("convictions section: sitemap, search and sources", () => {
     expect(`${title} ${description}`).not.toMatch(BANNED);
   });
 
-  it("carries the section's source as one justice_context row in source-scope.json", () => {
+  it("carries the convictions release and the prison tables as the two justice_context rows in source-scope.json", () => {
     const rows = sourceScope.filter((s) => s.scope === "justice_context");
-    expect(rows).toHaveLength(1);
-    expect(rows[0].sourceUrl).toBe("https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025");
+    expect(rows).toHaveLength(2);
+    expect(rows.map((r) => r.sourceUrl)).toContain("https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025");
+    expect(rows.map((r) => r.sourceUrl)).toContain("https://www.gov.uk/government/collections/offender-management-statistics-quarterly");
   });
 });
 

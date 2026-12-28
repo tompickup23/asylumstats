@@ -1,0 +1,1354 @@
+{
+ "scope": "justice_context",
+ "basis": "published_statistic",
+ "unit": "people held in custody in England and Wales on one day",
+ "notToBeMixedWith": "conviction occasions on the Police National Computer",
+ "asAt": "2026-09-30",
+ "source": {
+  "publisher": "Ministry of Justice",
+  "page": "Offender management statistics quarterly: April to June 2026",
+  "pageUrl": "https://www.gov.uk/government/statistics/offender-management-statistics-quarterly-april-to-june-2026",
+  "title": "Prison population: 30 September 2026",
+  "url": "https://assets.publishing.service.gov.uk/media/6ae1403fee0b648ce360628c/prison-population-30-Sept-2026.ods",
+  "file": "prison-population-30-Sept-2026.ods",
+  "bytes": 115765,
+  "sha256": "4165c321e88619c7257892c8a814d0578a3384da6f62f0676ad2a3672147db2a",
+  "published": "2026-10-29",
+  "updated": "2026-10-29",
+  "fetchedAt": "2026-12-28",
+  "tables": [
+   "Table 1.Q.9",
+   "Table 1.Q.12"
+  ]
+ },
+ "quarters": [
+  {
+   "date": "2025-09-30",
+   "all": {
+    "all": 87465,
+    "remand": 17700,
+    "sentenced": 69398,
+    "nonCriminal": 367
+   },
+   "british": {
+    "all": 76334,
+    "remand": 13640,
+    "sentenced": 62657,
+    "nonCriminal": 37
+   },
+   "foreign": {
+    "all": 10737,
+    "remand": 3719,
+    "sentenced": 6691,
+    "nonCriminal": 327
+   },
+   "notRecorded": {
+    "all": 394,
+    "remand": 341,
+    "sentenced": 50,
+    "nonCriminal": 3
+   }
+  },
+  {
+   "date": "2025-12-31",
+   "all": {
+    "all": 85613,
+    "remand": 16628,
+    "sentenced": 68599,
+    "nonCriminal": 386
+   },
+   "british": {
+    "all": 74974,
+    "remand": 12843,
+    "sentenced": 62087,
+    "nonCriminal": 44
+   },
+   "foreign": {
+    "all": 10376,
+    "remand": 3576,
+    "sentenced": 6463,
+    "nonCriminal": 337
+   },
+   "notRecorded": {
+    "all": 263,
+    "remand": 209,
+    "sentenced": 49,
+    "nonCriminal": 5
+   }
+  },
+  {
+   "date": "2026-03-31",
+   "all": {
+    "all": 87342,
+    "remand": 16025,
+    "sentenced": 70829,
+    "nonCriminal": 488
+   },
+   "british": {
+    "all": 76589,
+    "remand": 12223,
+    "sentenced": 64328,
+    "nonCriminal": 38
+   },
+   "foreign": {
+    "all": 10487,
+    "remand": 3588,
+    "sentenced": 6458,
+    "nonCriminal": 441
+   },
+   "notRecorded": {
+    "all": 266,
+    "remand": 214,
+    "sentenced": 43,
+    "nonCriminal": 9
+   }
+  },
+  {
+   "date": "2026-06-30",
+   "all": {
+    "all": 85858,
+    "remand": 15386,
+    "sentenced": 70003,
+    "nonCriminal": 469
+   },
+   "british": {
+    "all": 75494,
+    "remand": 11909,
+    "sentenced": 63539,
+    "nonCriminal": 46
+   },
+   "foreign": {
+    "all": 10134,
+    "remand": 3283,
+    "sentenced": 6431,
+    "nonCriminal": 420
+   },
+   "notRecorded": {
+    "all": 230,
+    "remand": 194,
+    "sentenced": 33,
+    "nonCriminal": 3
+   }
+  },
+  {
+   "date": "2026-09-30",
+   "all": {
+    "all": 87712,
+    "remand": 15921,
+    "sentenced": 71341,
+    "nonCriminal": 450
+   },
+   "british": {
+    "all": 77307,
+    "remand": 12390,
+    "sentenced": 64865,
+    "nonCriminal": 52
+   },
+   "foreign": {
+    "all": 10217,
+    "remand": 3381,
+    "sentenced": 6439,
+    "nonCriminal": 397
+   },
+   "notRecorded": {
+    "all": 188,
+    "remand": 150,
+    "sentenced": 37,
+    "nonCriminal": 1
+   }
+  }
+ ],
+ "suppressedRows": 0,
+ "nationalities": [
+  {
+   "region": "Asia",
+   "nationality": "Afghan",
+   "all": 341,
+   "men": 340,
+   "women": 1
+  },
+  {
+   "region": "Europe",
+   "nationality": "Albanian",
+   "all": 878,
+   "men": 876,
+   "women": 2
+  },
+  {
+   "region": "Africa",
+   "nationality": "Algerian",
+   "all": 178,
+   "men": 178,
+   "women": 0
+  },
+  {
+   "region": "North America",
+   "nationality": "American",
+   "all": 47,
+   "men": 45,
+   "women": 2
+  },
+  {
+   "region": "Oceania",
+   "nationality": "American Samoan",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Andorran",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Angolan",
+   "all": 35,
+   "men": 34,
+   "women": 1
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Anguillan",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Antiguan, Barbudan",
+   "all": 2,
+   "men": 2,
+   "women": 0
+  },
+  {
+   "region": "Central and South America",
+   "nationality": "Argentine",
+   "all": 3,
+   "men": 3,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Armenian",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "Oceania",
+   "nationality": "Australian",
+   "all": 9,
+   "men": 8,
+   "women": 1
+  },
+  {
+   "region": "Europe",
+   "nationality": "Austrian",
+   "all": 4,
+   "men": 4,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Azerbaijani",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Bahamian",
+   "all": 4,
+   "men": 3,
+   "women": 1
+  },
+  {
+   "region": "Asia",
+   "nationality": "Bangladeshi",
+   "all": 144,
+   "men": 143,
+   "women": 1
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Barbadian or Bajuns",
+   "all": 18,
+   "men": 18,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Belarusian",
+   "all": 5,
+   "men": 5,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Belgian",
+   "all": 28,
+   "men": 28,
+   "women": 0
+  },
+  {
+   "region": "Central and South America",
+   "nationality": "Belizean",
+   "all": 2,
+   "men": 2,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Beninese",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Bermudian",
+   "all": 5,
+   "men": 5,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Bissau-Guinean",
+   "all": 3,
+   "men": 3,
+   "women": 0
+  },
+  {
+   "region": "Central and South America",
+   "nationality": "Bolivian",
+   "all": 12,
+   "men": 12,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Bosnian, Herzegovinian",
+   "all": 3,
+   "men": 3,
+   "women": 0
+  },
+  {
+   "region": "Central and South America",
+   "nationality": "Brazilian",
+   "all": 162,
+   "men": 154,
+   "women": 8
+  },
+  {
+   "region": "Europe",
+   "nationality": "Bulgarian",
+   "all": 124,
+   "men": 119,
+   "women": 5
+  },
+  {
+   "region": "Africa",
+   "nationality": "Burkinabe",
+   "all": 1,
+   "men": 0,
+   "women": 1
+  },
+  {
+   "region": "Asia",
+   "nationality": "Burmese",
+   "all": 2,
+   "men": 2,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Burundian",
+   "all": 6,
+   "men": 5,
+   "women": 1
+  },
+  {
+   "region": "Africa",
+   "nationality": "Cameroonian",
+   "all": 26,
+   "men": 25,
+   "women": 1
+  },
+  {
+   "region": "North America",
+   "nationality": "Canadian",
+   "all": 12,
+   "men": 11,
+   "women": 1
+  },
+  {
+   "region": "Africa",
+   "nationality": "Cape Verdian",
+   "all": 2,
+   "men": 2,
+   "women": 0
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Caymanian",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Central African",
+   "all": 12,
+   "men": 11,
+   "women": 1
+  },
+  {
+   "region": "Africa",
+   "nationality": "Chadian",
+   "all": 6,
+   "men": 6,
+   "women": 0
+  },
+  {
+   "region": "Central and South America",
+   "nationality": "Chilean",
+   "all": 6,
+   "men": 6,
+   "women": 0
+  },
+  {
+   "region": "Asia",
+   "nationality": "Chinese",
+   "all": 71,
+   "men": 65,
+   "women": 6
+  },
+  {
+   "region": "Central and South America",
+   "nationality": "Colombian",
+   "all": 20,
+   "men": 18,
+   "women": 2
+  },
+  {
+   "region": "Africa",
+   "nationality": "Congolese",
+   "all": 11,
+   "men": 11,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Congolese (Congo, Democratic Republic)",
+   "all": 60,
+   "men": 60,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Congolese (Congo, Republic of)",
+   "all": 24,
+   "men": 24,
+   "women": 0
+  },
+  {
+   "region": "Central and South America",
+   "nationality": "Costa Rican",
+   "all": 2,
+   "men": 2,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Croat",
+   "all": 8,
+   "men": 7,
+   "women": 1
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Cuban",
+   "all": 6,
+   "men": 6,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Cypriot",
+   "all": 8,
+   "men": 8,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Czech",
+   "all": 69,
+   "men": 61,
+   "women": 8
+  },
+  {
+   "region": "Europe",
+   "nationality": "Danish",
+   "all": 9,
+   "men": 9,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Djiboutian",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Dominican (Dominica)",
+   "all": 20,
+   "men": 20,
+   "women": 0
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Dominican (Dominican Republic)",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Dutch",
+   "all": 123,
+   "men": 120,
+   "women": 3
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Dutch Antillean",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "Asia",
+   "nationality": "East Timorese",
+   "all": 9,
+   "men": 9,
+   "women": 0
+  },
+  {
+   "region": "Central and South America",
+   "nationality": "Ecuadorian",
+   "all": 10,
+   "men": 10,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Egyptian",
+   "all": 92,
+   "men": 92,
+   "women": 0
+  },
+  {
+   "region": "Middle East",
+   "nationality": "Emirati",
+   "all": 3,
+   "men": 3,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Equatoguinean",
+   "all": 4,
+   "men": 4,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Eritrean",
+   "all": 169,
+   "men": 168,
+   "women": 1
+  },
+  {
+   "region": "Europe",
+   "nationality": "Estonian",
+   "all": 9,
+   "men": 8,
+   "women": 1
+  },
+  {
+   "region": "Africa",
+   "nationality": "Ethiopian",
+   "all": 46,
+   "men": 46,
+   "women": 0
+  },
+  {
+   "region": "Oceania",
+   "nationality": "Fijian",
+   "all": 8,
+   "men": 7,
+   "women": 1
+  },
+  {
+   "region": "Asia",
+   "nationality": "Filipino",
+   "all": 11,
+   "men": 10,
+   "women": 1
+  },
+  {
+   "region": "Europe",
+   "nationality": "Finnish",
+   "all": 2,
+   "men": 2,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "French",
+   "all": 116,
+   "men": 111,
+   "women": 5
+  },
+  {
+   "region": "Africa",
+   "nationality": "Gabonese",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Gambian",
+   "all": 57,
+   "men": 55,
+   "women": 2
+  },
+  {
+   "region": "Europe",
+   "nationality": "Georgian",
+   "all": 22,
+   "men": 22,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "German",
+   "all": 56,
+   "men": 54,
+   "women": 2
+  },
+  {
+   "region": "Africa",
+   "nationality": "Ghanaian",
+   "all": 78,
+   "men": 76,
+   "women": 2
+  },
+  {
+   "region": "Europe",
+   "nationality": "Greek",
+   "all": 37,
+   "men": 37,
+   "women": 0
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Grenadian",
+   "all": 17,
+   "men": 17,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Guinean",
+   "all": 21,
+   "men": 20,
+   "women": 1
+  },
+  {
+   "region": "Central and South America",
+   "nationality": "Guyanese",
+   "all": 7,
+   "men": 7,
+   "women": 0
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Haitian",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "Central and South America",
+   "nationality": "Honduran",
+   "all": 8,
+   "men": 7,
+   "women": 1
+  },
+  {
+   "region": "Asia",
+   "nationality": "Hongkonger",
+   "all": 2,
+   "men": 2,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Hungarian",
+   "all": 69,
+   "men": 61,
+   "women": 8
+  },
+  {
+   "region": "Asia",
+   "nationality": "Indian",
+   "all": 392,
+   "men": 382,
+   "women": 10
+  },
+  {
+   "region": "Asia",
+   "nationality": "Indonesian",
+   "all": 4,
+   "men": 4,
+   "women": 0
+  },
+  {
+   "region": "Middle East",
+   "nationality": "Iranian",
+   "all": 323,
+   "men": 321,
+   "women": 2
+  },
+  {
+   "region": "Middle East",
+   "nationality": "Iraqi",
+   "all": 288,
+   "men": 284,
+   "women": 4
+  },
+  {
+   "region": "Europe",
+   "nationality": "Irish",
+   "all": 707,
+   "men": 680,
+   "women": 27
+  },
+  {
+   "region": "Middle East",
+   "nationality": "Israeli",
+   "all": 2,
+   "men": 2,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Italian",
+   "all": 133,
+   "men": 130,
+   "women": 3
+  },
+  {
+   "region": "Africa",
+   "nationality": "Ivorian",
+   "all": 12,
+   "men": 12,
+   "women": 0
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Jamaican",
+   "all": 352,
+   "men": 345,
+   "women": 7
+  },
+  {
+   "region": "Middle East",
+   "nationality": "Jordanian",
+   "all": 11,
+   "men": 11,
+   "women": 0
+  },
+  {
+   "region": "Asia",
+   "nationality": "Kazakhstani",
+   "all": 4,
+   "men": 4,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Kenyan",
+   "all": 38,
+   "men": 36,
+   "women": 2
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Kittitian or Nevisian",
+   "all": 5,
+   "men": 5,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Kosovan",
+   "all": 24,
+   "men": 24,
+   "women": 0
+  },
+  {
+   "region": "Middle East",
+   "nationality": "Kuwaiti",
+   "all": 64,
+   "men": 64,
+   "women": 0
+  },
+  {
+   "region": "Asia",
+   "nationality": "Kyrgyzstani",
+   "all": 4,
+   "men": 4,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Latvian",
+   "all": 100,
+   "men": 89,
+   "women": 11
+  },
+  {
+   "region": "Middle East",
+   "nationality": "Lebanese",
+   "all": 11,
+   "men": 11,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Liberian",
+   "all": 8,
+   "men": 8,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Libyan",
+   "all": 54,
+   "men": 54,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Lithuanian",
+   "all": 236,
+   "men": 223,
+   "women": 13
+  },
+  {
+   "region": "Europe",
+   "nationality": "Macedonian",
+   "all": 4,
+   "men": 3,
+   "women": 1
+  },
+  {
+   "region": "Africa",
+   "nationality": "Malawian",
+   "all": 9,
+   "men": 9,
+   "women": 0
+  },
+  {
+   "region": "Asia",
+   "nationality": "Malaysian",
+   "all": 11,
+   "men": 8,
+   "women": 3
+  },
+  {
+   "region": "Africa",
+   "nationality": "Mauritanian",
+   "all": 4,
+   "men": 4,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Mauritian",
+   "all": 22,
+   "men": 21,
+   "women": 1
+  },
+  {
+   "region": "Central and South America",
+   "nationality": "Mexican",
+   "all": 21,
+   "men": 21,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Moldovan",
+   "all": 19,
+   "men": 19,
+   "women": 0
+  },
+  {
+   "region": "Asia",
+   "nationality": "Mongolian",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Montenegrin",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Montserratian",
+   "all": 2,
+   "men": 2,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Moroccan",
+   "all": 96,
+   "men": 94,
+   "women": 2
+  },
+  {
+   "region": "Africa",
+   "nationality": "Motswana",
+   "all": 2,
+   "men": 2,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Mozambican",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Namibian",
+   "all": 9,
+   "men": 7,
+   "women": 2
+  },
+  {
+   "region": "Asia",
+   "nationality": "Nepalese",
+   "all": 15,
+   "men": 15,
+   "women": 0
+  },
+  {
+   "region": "Oceania",
+   "nationality": "New Zealander",
+   "all": 4,
+   "men": 4,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Nigerian",
+   "all": 247,
+   "men": 241,
+   "women": 6
+  },
+  {
+   "region": "Africa",
+   "nationality": "Nigerien",
+   "all": 12,
+   "men": 12,
+   "women": 0
+  },
+  {
+   "region": "Asia",
+   "nationality": "North Korean",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Norwegian",
+   "all": 14,
+   "men": 12,
+   "women": 2
+  },
+  {
+   "region": "Asia",
+   "nationality": "Pakistani",
+   "all": 322,
+   "men": 319,
+   "women": 3
+  },
+  {
+   "region": "Middle East",
+   "nationality": "Palestinian",
+   "all": 29,
+   "men": 29,
+   "women": 0
+  },
+  {
+   "region": "Oceania",
+   "nationality": "Papua New Guinean",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "Central and South America",
+   "nationality": "Paraguayan",
+   "all": 2,
+   "men": 2,
+   "women": 0
+  },
+  {
+   "region": "Central and South America",
+   "nationality": "Peruvian",
+   "all": 9,
+   "men": 9,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Polish",
+   "all": 625,
+   "men": 596,
+   "women": 29
+  },
+  {
+   "region": "Europe",
+   "nationality": "Portuguese",
+   "all": 285,
+   "men": 277,
+   "women": 8
+  },
+  {
+   "region": "Middle East",
+   "nationality": "Qatari",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Romanian",
+   "all": 577,
+   "men": 546,
+   "women": 31
+  },
+  {
+   "region": "Europe",
+   "nationality": "Russian",
+   "all": 25,
+   "men": 23,
+   "women": 2
+  },
+  {
+   "region": "Africa",
+   "nationality": "Rwandan",
+   "all": 4,
+   "men": 4,
+   "women": 0
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Saint Lucian",
+   "all": 24,
+   "men": 24,
+   "women": 0
+  },
+  {
+   "region": "Central and South America",
+   "nationality": "Salvadoran",
+   "all": 3,
+   "men": 3,
+   "women": 0
+  },
+  {
+   "region": "Middle East",
+   "nationality": "Saudi Arabian",
+   "all": 13,
+   "men": 12,
+   "women": 1
+  },
+  {
+   "region": "Africa",
+   "nationality": "Senegalese",
+   "all": 10,
+   "men": 9,
+   "women": 1
+  },
+  {
+   "region": "Europe",
+   "nationality": "Serb",
+   "all": 8,
+   "men": 8,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Serb or Croat",
+   "all": 2,
+   "men": 1,
+   "women": 1
+  },
+  {
+   "region": "Africa",
+   "nationality": "Sierra Leonean",
+   "all": 50,
+   "men": 48,
+   "women": 2
+  },
+  {
+   "region": "Asia",
+   "nationality": "Singaporean",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Slovak",
+   "all": 92,
+   "men": 83,
+   "women": 9
+  },
+  {
+   "region": "Europe",
+   "nationality": "Slovene",
+   "all": 6,
+   "men": 6,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Somalian",
+   "all": 248,
+   "men": 247,
+   "women": 1
+  },
+  {
+   "region": "Africa",
+   "nationality": "South African",
+   "all": 65,
+   "men": 63,
+   "women": 2
+  },
+  {
+   "region": "Asia",
+   "nationality": "South Korean",
+   "all": 5,
+   "men": 4,
+   "women": 1
+  },
+  {
+   "region": "Africa",
+   "nationality": "South Sudanese",
+   "all": 8,
+   "men": 8,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Spanish",
+   "all": 94,
+   "men": 91,
+   "women": 3
+  },
+  {
+   "region": "Asia",
+   "nationality": "Sri Lankan",
+   "all": 64,
+   "men": 64,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Sudanese",
+   "all": 247,
+   "men": 247,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Swazi",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Swede",
+   "all": 33,
+   "men": 33,
+   "women": 0
+  },
+  {
+   "region": "Europe",
+   "nationality": "Swiss",
+   "all": 2,
+   "men": 2,
+   "women": 0
+  },
+  {
+   "region": "Middle East",
+   "nationality": "Syrian",
+   "all": 149,
+   "men": 149,
+   "women": 0
+  },
+  {
+   "region": "Asia",
+   "nationality": "Taiwanese",
+   "all": 5,
+   "men": 3,
+   "women": 2
+  },
+  {
+   "region": "Asia",
+   "nationality": "Tajikistani",
+   "all": 3,
+   "men": 3,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Tanzanian",
+   "all": 11,
+   "men": 11,
+   "women": 0
+  },
+  {
+   "region": "Asia",
+   "nationality": "Thai",
+   "all": 9,
+   "men": 6,
+   "women": 3
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Trinidadian, Tobagonian",
+   "all": 33,
+   "men": 33,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Tunisian",
+   "all": 25,
+   "men": 24,
+   "women": 1
+  },
+  {
+   "region": "Europe",
+   "nationality": "Turk",
+   "all": 100,
+   "men": 99,
+   "women": 1
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Turks and Caicos Islanders",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Ugandan",
+   "all": 30,
+   "men": 29,
+   "women": 1
+  },
+  {
+   "region": "Europe",
+   "nationality": "Ukrainian",
+   "all": 47,
+   "men": 46,
+   "women": 1
+  },
+  {
+   "region": "Central and South America",
+   "nationality": "Uruguayan",
+   "all": 1,
+   "men": 1,
+   "women": 0
+  },
+  {
+   "region": "Asia",
+   "nationality": "Uzbekistani",
+   "all": 7,
+   "men": 7,
+   "women": 0
+  },
+  {
+   "region": "Central and South America",
+   "nationality": "Venezuelan",
+   "all": 2,
+   "men": 2,
+   "women": 0
+  },
+  {
+   "region": "Asia",
+   "nationality": "Vietnamese",
+   "all": 96,
+   "men": 90,
+   "women": 6
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Vincentian",
+   "all": 13,
+   "men": 11,
+   "women": 2
+  },
+  {
+   "region": "West Indies",
+   "nationality": "Virgin Islander",
+   "all": 2,
+   "men": 2,
+   "women": 0
+  },
+  {
+   "region": "Middle East",
+   "nationality": "Yemenite",
+   "all": 23,
+   "men": 23,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Zambian",
+   "all": 10,
+   "men": 10,
+   "women": 0
+  },
+  {
+   "region": "Africa",
+   "nationality": "Zimbabwean",
+   "all": 151,
+   "men": 149,
+   "women": 2
+  }
+ ]
+}

@@ -383,6 +383,22 @@ resident". Counts by state are computed (`gridSummary()`), never typed.
 Commissioner's page lists it as under appeal (FT/EA/2026/0269). Never call the appeal settled or the decision an order, or
 say the release answers it.
 
+**Nationality pages, the prison page and the asylum explainer** (Tom, 28 December 2026).
+- "Crime statistics" is allowed in page titles and their headings only. In all other copy a count is "conviction occasions".
+  Name England and Wales, never the UK, for the convictions and prison data.
+- Six recorded nationalities have a page at `/convictions-by-nationality/<slug>/` (`NATIONALITY_PAGES` in
+  `convictions-section.ts`; copy in `convictions-nationality-pages.ts`). They were chosen so that results fall above, below and not
+  distinguishable; keep that mix when adding one, and add none until the first six have been measured in Search Console. One page per
+  search, never two on the same question. Single codes stay in the full table, and a page links to them.
+- `/foreign-prisoners-by-nationality/` reads `src/data/live/prison-nationality.json` (committed), built by hand four times a year with
+  `npm run ingest:prisons` (Ministry of Justice, prison population, Tables 1.Q.9 and 1.Q.12; the transform refuses unless they agree).
+  These counts are people on one day. On a nationality page they sit in their own `data-prison` section; never add them to, divide them
+  by or chart them with conviction occasions. The prison page may name and draw the nationalities with the most people held, as the
+  Ministry's bulletin does; the convictions pages may not.
+- `/explained/asylum-seeker-crime-statistics/` says no official national figure exists. It carries no conviction or prison figure and
+  links to neither section, and neither section links to it. Read its sources again before changing `CHECKED_ON`.
+  `tests/nationality-pages.test.ts` holds all of this.
+
 **Not published.** The ethnicity strand; nationality results for single offence codes, except 20A.2 and 19C
 in the full table only; any police computer violence figure after 2022, or total, benchmark or trend
 including it, outside the faults block. 20A.2 is always "above the age and sex benchmark on every basis

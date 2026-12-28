@@ -83,14 +83,17 @@ const UNKNOWN_SEXUAL = (() => {
   return `${show(lo.key)} to ${show(hi.key)}`;
 })();
 
+/** The explainer that answers "crime statistics by nationality"; its page also draws the chart and the picker. */
+export const SHARE_SLUG = "share-of-convictions-recorded-under-a-foreign-nationality";
+
 function shareOfConvictions(): Explainer {
   const share = hr("share.all7.2025");
   return {
-    slug: "share-of-convictions-recorded-under-a-foreign-nationality",
+    slug: SHARE_SLUG,
     topic: "crime",
     // The question is the label beside the figure on other pages' "Read next" cards, so it carries the seven-group wording too.
     question: "What share of convictions in the seven published offence groups are recorded under a foreign nationality?",
-    seoTitle: `Foreign nationality share, seven published offence groups: ${h("share.all7.2025")}`,
+    seoTitle: "Crime statistics by nationality: convictions, 2020 to 2025",
     seoDescription: `${h("share.all7.2025")} of 2025 conviction occasions in the seven published offence groups with a known nationality were recorded under a foreign one.`,
     figure: h("share.all7.2025"),
     figureLabel: "of 2025 conviction occasions in the seven published offence groups with a recorded nationality, recorded under a foreign nationality",

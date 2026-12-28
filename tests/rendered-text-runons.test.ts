@@ -43,9 +43,10 @@ const built = existsSync(DIST);
  *
  * A letter that itself follows a digit is skipped too (18 December 2026): Home Office
  * offence codes such as "20A.2", sexual assault on a female, are written that way in the
- * Ministry of Justice's tables, and no sentence ends in a digit and a letter.
+ * Ministry of Justice's tables, and no sentence ends in a digit and a letter. The same holds for its prison tables,
+ * numbered "1.Q.9" (28 December 2026).
  */
-const RUN_ON = /(?<!\d)[a-zA-Z)\]][.,][0-9£$€]|[a-z][.,][A-Z]/g;
+const RUN_ON = /(?<!\d\.?)[a-zA-Z)\]][.,][0-9£$€]|[a-z][.,][A-Z]/g;
 
 function htmlFiles(dir: string): string[] {
   const out: string[] = [];

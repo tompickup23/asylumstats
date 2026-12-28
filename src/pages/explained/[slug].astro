@@ -11,6 +11,9 @@ import AskedAndAnswered from "../../components/AskedAndAnswered.astro";
 import TrendChart from "../../components/TrendChart.astro";
 import ShareButton from "../../components/ShareButton.astro";
 import MoreFromSite from "../../components/MoreFromSite.astro";
+import CvPicker from "../../components/convictions/CvPicker.astro";
+import CvShareChart from "../../components/convictions/CvShareChart.astro";
+import { SHARE_SLUG } from "../../lib/explainers/crime";
 import { explainerKeptApart } from "../../lib/onward-links";
 import { getExplainers, TOPIC_LABELS, type Explainer } from "../../lib/explainers";
 import { SITE_URL, articleAttribution, buildAbsoluteUrl, breadcrumbListNode } from "../../lib/site";
@@ -63,6 +66,13 @@ const charts = [explainer.answerChart, explainer.chart, ...(explainer.moreCharts
       </div>
     )}
     {explainer.scope && <ExplainerScope scope={explainer.scope} />}
+
+    {explainer.slug === SHARE_SLUG && (
+      <Fragment>
+        <CvShareChart />
+        <CvPicker />
+      </Fragment>
+    )}
 
     {charts.map((chart) => (
       <TrendChart

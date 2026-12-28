@@ -10,6 +10,7 @@
  * page about asylum support.
  */
 import { CONVICTIONS_FINDINGS } from "./convictions-section";
+import { ASYLUM_CRIME_SLUG } from "./explainers/asylum-crime";
 import { explainerPath, getExplainer, type Explainer } from "./explainers";
 import { TABLES_HUB, getLeagueTable, tablePath } from "./league-tables";
 import { newestFirst, type ResearchItem } from "./research-sections";
@@ -30,9 +31,9 @@ const convictionSlugs = new Set<string>(CONVICTIONS_FINDINGS.map((f) => f.slug))
 export const findingKeptApart = (slug: string): boolean =>
   slug.startsWith("illegal-working-") || convictionSlugs.has(slug);
 
-/** True for an explainer in either of those sections. */
+/** True for an explainer in either of those sections, and for the one that says no asylum crime figure exists. */
 export const explainerKeptApart = (explainer: Pick<Explainer, "slug" | "topic">): boolean =>
-  explainer.topic === "crime" || explainer.slug.startsWith("illegal-working-");
+  explainer.topic === "crime" || explainer.slug === ASYLUM_CRIME_SLUG || explainer.slug.startsWith("illegal-working-");
 
 /** The newest published finding outside the two sections, leaving out the page it is shown on. */
 export function latestFindingLink(findings: Finding[], currentSlug?: string): OnwardLink {

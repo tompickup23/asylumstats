@@ -1,0 +1,47 @@
+---
+/**
+ * One recorded nationality's results by offence group, in workbook order: occasions, the number age and
+ * sex alone would give on each usable measure, the range shown and the state. Single codes are left to
+ * the full table. † marks a range calculated once.
+ */
+import "../../styles/convictions.css";
+import { RANGE_DESCRIPTION, VERDICT_LABEL, observedText, ratioRange } from "../../lib/convictions-figures";
+import { offenceName, type BasisEntry } from "../../lib/convictions-data";
+import type { NationalityPage } from "../../lib/convictions-nationality-pages";
+
+interface Props { page: NationalityPage }
+const { page } = Astro.props;
+const int = (n: number) => new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 }).format(n);
+const expected = (b: BasisEntry | null) => (b ? `${int(b.expected.central)} (${int(b.expected.low)} to ${int(b.expected.high)})` : "No usable measure");
+---
+<div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label={`Results by offence group for ${page.demonym} nationality`}>
+  <table>
+    <caption>
+      Conviction occasions 2020 to 2025 recorded under {page.demonym} nationality, and the number age and sex alone would give, central with
+      low to high in brackets. The ratio range is the {RANGE_DESCRIPTION}. Every above is for usual residents; not tested against people
+      not usually resident. † calculated once. Derived.
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Offence group</th>
+        <th scope="col" class="num">Recorded</th>
+        <th scope="col" class="num">Expected, country of birth measure</th>
+        <th scope="col" class="num">Expected, passport measure</th>
+        <th scope="col" class="num">Ratio range</th>
+        <th scope="col">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      {page.records.map((r) => (
+        <tr>
+          <th scope="row">{offenceName(r.offenceKey)}</th>
+          <td class="num">{observedText(r)}</td>
+          <td class="num">{expected(r.birth)}</td>
+          <td class="num">{expected(r.passport)}</td>
+          <td class="num">{ratioRange(r.range.min, r.range.max)}{r.checked === "single_run" ? " †" : ""}</td>
+          <td><span class="cv-verdict" data-v={r.verdict} data-checked={r.checked}>{VERDICT_LABEL[r.verdict]}</span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
