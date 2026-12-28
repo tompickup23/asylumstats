@@ -5,6 +5,7 @@ import { HOME_OFFICE_LOCAL_AUTHORITY_SOURCE, LOCAL_AUTHORITY_DATASET_ID, OGL_V3,
 import { ROUTES_RELEASE_DATE } from "./data-releases";
 import { SITE_NAME, SITE_URL, buildPlacePath, slugifyAreaName } from "./site-identity";
 import { citationSubjectOf } from "./citations";
+import { NATIONALITY_PAGES, nationalityPagePath } from "./convictions-section";
 import { PUBLISHER_ABOUT_PATH, PUBLISHER_ID, PUBLISHER_NAME } from "./publisher";
 
 export { SITE_NAME, SITE_URL, buildPlacePath, slugifyAreaName };
@@ -116,6 +117,8 @@ const INDEXABLE_STATIC_PATHS = [
   "/illegal-working/",
   "/convictions-by-nationality/",
   "/tables/convictions-by-nationality/",
+  ...NATIONALITY_PAGES.map((p) => nationalityPagePath(p.slug)),
+  "/foreign-prisoners-by-nationality/",
   "/entities/",
   "/compare/",
   "/routes/",

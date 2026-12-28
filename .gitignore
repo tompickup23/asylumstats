@@ -125,3 +125,7 @@ data/drafts/
 
 # Full set of league share images for social posts (npm run league:images:social)
 social/
+
+# Prison population tables (Ministry of Justice). The manifest is tracked: it is the provenance.
+data/raw/moj_omsq/*.ods
+data/raw/moj_omsq/*.part

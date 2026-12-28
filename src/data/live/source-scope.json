@@ -216,6 +216,15 @@
     "sourceUrl": "https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025"
   },
   {
+    "name": "Prison population by nationality (quarterly)",
+    "type": "official national",
+    "coverage": "People held in custody in England and Wales at each quarter end, by recorded nationality and custody type",
+    "scope": "justice_context",
+    "publiclyIncluded": "yes",
+    "use": "People held on one day, from Tables 1.Q.9 and 1.Q.12 of the Ministry of Justice's prison population workbook. Never joined with conviction occasions; the tables hold no asylum status, so no count is tied to asylum seekers.",
+    "sourceUrl": "https://www.gov.uk/government/collections/offender-management-statistics-quarterly"
+  },
+  {
     "name": "Government grants register (2021-22 to 2024-25)",
     "type": "official local",
     "coverage": "Council, financial year and scheme, for the Home Office asylum and refugee schemes and Homes for Ukraine",

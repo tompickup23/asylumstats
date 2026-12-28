@@ -1,0 +1,29 @@
+---
+/**
+ * People of one recorded nationality held in custody on one day, as a section apart from the conviction
+ * occasions above it on a nationality page. A different count of a different thing: people, not occasions.
+ */
+import { PRISONERS_PATH, prisonRow, prisonSource, prisonSummary } from "../../lib/prison-nationality";
+
+interface Props { demonym: string }
+const { demonym } = Astro.props;
+const row = prisonRow(demonym);
+const s = prisonSummary();
+---
+<section aria-labelledby="cv-prison" data-prison>
+  <h2 id="cv-prison">A separate count: people in prison on one day</h2>
+  <p>
+    On {s.date}, {row.all} people recorded as {demonym} were held in custody in England and Wales{row.men && row.women && `, ${row.men} men and ${row.women} women`}.
+    That includes people on remand, who have not been sentenced, and people held for reasons other than a criminal offence. All foreign
+    nationals held that day: {s.foreign}.
+  </p>
+  <p>
+    This cannot be set against the counts above. It is a count of people on one day, not of convictions over six years; prison records and the
+    police computer record nationality separately; and long sentences weigh more in it than short ones. Nationality is given by the
+    prisoner and is not checked. The prison tables give no offences for a single nationality.
+  </p>
+  <p class="tiny">
+    Source: {prisonSource.publisher}, <a href={prisonSource.pageUrl}>{prisonSource.page}</a>, {prisonSource.title}, Tables 1.Q.9 and 1.Q.12,
+    published {s.published}. <a href={PRISONERS_PATH}>Every nationality in the prison table</a>.
+  </p>
+</section>

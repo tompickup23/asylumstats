@@ -7,7 +7,7 @@ import { expect, test } from "@playwright/test";
  * notes column one word wide made a row about 650px tall. This spec measures the tables themselves. Kit tables
  * (.ek-table) are left to the kit's own tests.
  */
-const pages = ["/convictions-by-nationality/", "/tables/convictions-by-nationality/", "/tables/"];
+const pages = ["/convictions-by-nationality/", "/tables/convictions-by-nationality/", "/convictions-by-nationality/india/", "/foreign-prisoners-by-nationality/", "/tables/"];
 
 /** A matrix may scroll sideways on a phone, with its first column held in view; nothing else may. */
 const MAY_SCROLL_ON_PHONE = ".cv-grid, .cv-table";

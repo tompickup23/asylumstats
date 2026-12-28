@@ -1,0 +1,116 @@
+---
+/**
+ * People held in prison in England and Wales by recorded nationality, on one day (scope label
+ * justice_context). People, not conviction occasions: this page never sets the two together, and
+ * nothing here is tied to asylum support or to any count of asylum seekers.
+ */
+import "../styles/convictions.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import MoreFromSite from "../components/MoreFromSite.astro";
+import ShareButton from "../components/ShareButton.astro";
+import RankedBars from "../vendor/estate-kit/src/components/RankedBars.astro";
+import ZeroBar from "../vendor/estate-kit/src/components/ZeroBar.astro";
+import { CONVICTIONS_HUB_PATH } from "../lib/convictions-section";
+import { LISTED_FROM, largestKeys, largestNames, prisonFigures, prisonSource, prisonSummary } from "../lib/prison-nationality";
+import { breadcrumbListNode, buildAbsoluteUrl } from "../lib/site";
+
+const s = prisonSummary();
+const set = prisonFigures();
+const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
+const crumbs = [{ label: "Foreign prisoners by nationality" }];
+const title = "Foreign prisoners by nationality, England and Wales";
+const description = `${s.foreign} foreign nationals were in prison in England and Wales on ${s.date}, ${s.share} of everyone held. Every nationality in the official table.`;
+const columns = [...new Set(s.listed.map((r) => r.region))].map((region) => ({ region, rows: s.listed.filter((r) => r.region === region) }));
+---
+
+<BaseLayout title={title} brandTitle={false} description={description} structuredData={[breadcrumbListNode(crumbs, pageUrl)]}>
+  <Breadcrumbs items={crumbs} />
+  <article class="cv-hub shell">
+    <p class="cv-kicker">Prison population</p>
+    <h1>Foreign prisoners by nationality in England and Wales</h1>
+    <p class="lede">
+      {s.foreign} foreign nationals were held in custody in England and Wales on {s.date}, {s.share} of the {s.total} people held. That is
+      {" "}{s.direction} {s.yearAgoForeign} on {s.yearAgoDate}. The most common nationalities after British were
+      {" "}{largestNames.slice(0, 4).join(", ")} and {largestNames[4]}.
+    </p>
+    <div class="cv-kit" data-fact>
+      <RankedBars
+        set={set}
+        rows={largestKeys.map((figure) => ({ figure }))}
+        title={`Foreign nationals held in custody on ${s.date}, ten recorded nationalities`}
+        classLabel="Recorded nationalities, England and Wales"
+        basis="people held on one day, all custody types"
+        density="compact"
+        site="asylumstats" titlePlacement="html" sourcePlacement="html" csv={false}
+        id="prison-largest"
+      />
+    </div>
+    <p class="tiny">
+      These are the ten nationalities with the most people held. A count, not a rate: it partly reflects how many people of each nationality live here and how old they are, and it does not show that
+      one nationality is likelier than another to be in prison.
+    </p>
+
+    <section aria-labelledby="pr-custody">
+      <h2 id="pr-custody">On remand, sentenced or neither</h2>
+      <div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label="People held by custody type">
+        <table>
+          <caption>People held in custody on {s.date}. {s.notRecorded} more had no nationality recorded. Table 1.Q.9.</caption>
+          <thead><tr><th scope="col">Custody type</th><th scope="col" class="num">Foreign nationals</th><th scope="col" class="num">British nationals</th></tr></thead>
+          <tbody>
+            {s.custody.map((c) => <tr><th scope="row">{c.label}</th><td class="num">{c.foreign}</td><td class="num">{c.british}</td></tr>)}
+            <tr><th scope="row">All</th><td class="num">{s.foreign}</td><td class="num">{s.british}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        People on remand have not been sentenced, and some will not be convicted. The non-criminal group is people held for civil offences or
+        under immigration powers, including some who have finished a sentence.
+      </p>
+      <div class="cv-kit" data-fact>
+        <ZeroBar set={set} figure="series.prison.foreign" title="Foreign nationals held in custody, at each quarter end" site="asylumstats" titlePlacement="html" sourcePlacement="html" csv={false} id="prison-quarters" />
+      </div>
+    </section>
+
+    <section aria-labelledby="pr-all">
+      <h2 id="pr-all">Every nationality with {LISTED_FROM} or more people held</h2>
+      <p>
+        By the Ministry's region groups, alphabetical within each. {s.smallCount} more nationalities had fewer than {LISTED_FROM} people each,
+        {" "}{s.smallTotal} in all.
+      </p>
+      <div class="pr-regions">
+        {columns.map((c) => (
+          <div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label={`People held, ${c.region}`}>
+            <table>
+              <thead><tr><th scope="col">{c.region}</th><th scope="col" class="num">People held</th></tr></thead>
+              <tbody>{c.rows.map((r) => <tr><th scope="row">{r.name}</th><td class="num">{r.all}</td></tr>)}</tbody>
+            </table>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="pr-means">
+      <h2 id="pr-means">What the count means</h2>
+      <ul class="cv-links">
+        <li><strong>One day.</strong> It is everyone held on {s.date}, not everyone sent to prison in a year. People serving long sentences weigh more in it.</li>
+        <li><strong>Nationality is self-reported.</strong> It comes from the prisoner and the prison does not check it.</li>
+        <li><strong>The share moves slightly with the method.</strong> It is {s.share} of everyone held, or {s.shareKnown} if those with no recorded nationality are left out.</li>
+        <li><strong>No offences by nationality.</strong> The prison population tables give offence groups for foreign nationals together (Table 1.A.27, 30 June 2026), not for one nationality.</li>
+        <li><strong>England and Wales only.</strong> Scotland and Northern Ireland run their own prisons and publish their own figures.</li>
+        <li><strong>Not the convictions data.</strong> <a href={CONVICTIONS_HUB_PATH}>Convictions by nationality</a> counts conviction occasions over six years. The two cannot be added, divided or compared.</li>
+      </ul>
+    </section>
+    <p class="tiny">
+      Source: {prisonSource.publisher}, <a href={prisonSource.pageUrl}>{prisonSource.page}</a>, {prisonSource.title}, Tables 1.Q.9 and
+      1.Q.12, published {s.published}. Shares are derived. Published four times a year, in January, April, July and October.
+    </p>
+    <div class="cv-share"><ShareButton url={pageUrl} title={title} text={description} /></div>
+  </article>
+  <MoreFromSite keptApart maxWidth={960} />
+</BaseLayout>
+
+<style>
+  .pr-regions { display: grid; gap: 1rem; align-items: start; }
+  @media (min-width: 760px) { .pr-regions { grid-template-columns: 1fr 1fr; } }
+</style>

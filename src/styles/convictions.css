@@ -477,3 +477,48 @@
 .cv-share {
   margin: 1.5rem 0 0;
 }
+
+/* The hub, the nationality pages and the prison page. */
+.cv-hub {
+  max-width: 960px;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+.cv-hub .cv-kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.cv-hub h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  line-height: 1.15;
+  margin: 0 0 1rem;
+}
+.cv-hub h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem);
+  margin: 2.5rem 0 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.cv-hub h3 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 1.08rem;
+}
+.cv-hub .cv-links {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.cv-hub .cv-links li + li {
+  margin-top: 0.4rem;
+}
+.cv-hub .lede + .cv-kit,
+.cv-hub section > .cv-kit,
+.cv-hub .cv-links + .cv-table,
+.cv-hub .pr-regions {
+  margin-top: 1.25rem;
+}

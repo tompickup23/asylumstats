@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import * as XLSX from "xlsx";
 import { convictionsMart } from "../src/lib/convictions-data";
 import { allFigures, APPEAL_SENTENCE, BIRTH_MEASURE_NOTE, censusText, excludedPairs, expectedText, faultFigure, fig, fmt, GRID_OFFENCES, gridSummary, headline, kitFigures, nationalityRecords, nearestOne, ratioRange, ratioText, TABLE_ORDERS, VERDICT_LABEL, VERDICT_ORDER } from "../src/lib/convictions-figures";
-import { CONVICTIONS_FINDINGS, CONVICTIONS_SOURCE_FILES } from "../src/lib/convictions-section";
+import { CONVICTIONS_FINDINGS, CONVICTIONS_SOURCE_FILES, NATIONALITY_PAGES, nationalityPagePath } from "../src/lib/convictions-section";
 import { getExplainers } from "../src/lib/explainers";
 
 /**
@@ -307,6 +307,7 @@ describe("convictions copy rules", () => {
   const BUILT = [
     "convictions-by-nationality/index.html",
     "tables/convictions-by-nationality/index.html",
+    ...NATIONALITY_PAGES.map((p) => `${nationalityPagePath(p.slug).slice(1)}index.html`),
     ...CONVICTIONS_FINDINGS.map((f) => `findings/${f.slug}/index.html`),
     ...getExplainers()
       .filter((e) => e.topic === "crime")
@@ -318,7 +319,8 @@ describe("convictions copy rules", () => {
       const html = readFileSync(join(DIST, rel), "utf8");
       const main = /<main[\s\S]*?<\/main>/.exec(html)?.[0] ?? html;
       // The faults block is the one place the violence break by year may appear.
-      const withoutFaults = main.replace(/<h3 id="cv-fault-violence"[\s\S]*?<h3 id="cv-fault-unknown"/, "");
+      // The prison section on a nationality page counts people, in its own words: tests/nationality-pages.test.ts holds it.
+      const withoutFaults = main.replace(/<h3 id="cv-fault-violence"[\s\S]*?<h3 id="cv-fault-unknown"/, "").replace(/<section[^>]*data-prison[\s\S]*?<\/section>/, "");
       const text = withoutFaults
         .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, " ")
         .replace(/<(p|li|h[1-6]|tr|caption|figcaption|div)\b/g, "\n\n<$1")
@@ -473,7 +475,7 @@ describe("convictions rulings", () => {
     expect(read(CARDS)).toMatch(/hollow/);
   });
 
-  it.skipIf(!existsSync(join(DIST, "convictions-by-nationality/index.html")))("links every grid row and offence heading to a view the full table's selects offer", () => {
+  it.skipIf(!existsSync(join(DIST, "convictions-by-nationality/index.html")))("links every grid row to its own page or a view the full table offers, and every offence heading to a view", () => {
     const hub = readFileSync(join(DIST, "convictions-by-nationality/index.html"), "utf8");
     const table = readFileSync(join(DIST, "tables/convictions-by-nationality/index.html"), "utf8");
     const decode = (s: string) => s.replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, "&");
@@ -482,7 +484,9 @@ describe("convictions rulings", () => {
     const grid = hub.slice(hub.indexOf("cv-grid\""));
     const linked = (pick: string) =>
       [...grid.matchAll(new RegExp(`<th scope="(?:row|col)"[^>]*><a href="([^"]*\\?${pick}=[^"]*)"[^>]*>`, "g"))].map((m) => new URL(decode(m[1]), "https://asylumstats.co.uk").searchParams.get(pick)!);
-    expect(linked("nationality")).toEqual(gridSummary().rows);
+    const own = NATIONALITY_PAGES.filter((p) => gridSummary().rows.includes(p.name));
+    for (const p of own) expect(grid, p.name).toContain(`<a href="${nationalityPagePath(p.slug)}"`);
+    expect(linked("nationality")).toEqual(gridSummary().rows.filter((n) => !own.some((p) => p.name === n)));
     expect(linked("offence")).toEqual([...GRID_OFFENCES]);
     for (const name of linked("nationality")) expect(options("nationality").has(name), name).toBe(true);
     for (const key of linked("offence")) expect(options("offence").has(key), key).toBe(true);
@@ -492,7 +496,7 @@ describe("convictions rulings", () => {
     const g = gridSummary();
     const inGrid = excludedPairs().filter((e) => g.rows.includes(e.nationality) && (GRID_OFFENCES as readonly string[]).includes(e.offenceKey));
     const grid = read("src/components/convictions/CvGrid.astro");
-    expect(grid).toMatch(/noMeasureInGrid\.length === 0 \? "A blank cell had fewer than 50 conviction occasions\."/);
+    expect(grid).toMatch(/noMeasureInGrid\.length === 0 \? "A blank cell had a count that could be below 50 conviction occasions\."/);
     const built = join(DIST, "convictions-by-nationality/index.html");
     if (existsSync(built)) {
       const html = readFileSync(built, "utf8");

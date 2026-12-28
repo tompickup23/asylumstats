@@ -1,0 +1,101 @@
+---
+/**
+ * One recorded nationality's conviction occasions, 2020 to 2025, by offence group, against the number
+ * age and sex alone would give (scope label justice_context). Six pages, listed in NATIONALITY_PAGES.
+ * The data hold no immigration status: nothing here is tied to asylum seekers.
+ */
+import "../../styles/convictions.css";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import CvCannotTell from "../../components/convictions/CvCannotTell.astro";
+import CvNationalityResults from "../../components/convictions/CvNationalityResults.astro";
+import CvPicker from "../../components/convictions/CvPicker.astro";
+import MoreFromSite from "../../components/MoreFromSite.astro";
+import PrisonNationality from "../../components/prison/PrisonNationality.astro";
+import ShareButton from "../../components/ShareButton.astro";
+import RankedBars from "../../vendor/estate-kit/src/components/RankedBars.astro";
+import { BIRTH_MEASURE_NOTE, CENSUS_SOURCE_LINE, NATIONALITY_SOURCE_LINE, PNC_PAGE, PNC_PUBLISHED, PNC_TITLE, censusText } from "../../lib/convictions-figures";
+import { offenceShort } from "../../lib/convictions-data";
+import { chartKeys, charted, nationalityFigures, nationalityPages, type NationalityPage } from "../../lib/convictions-nationality-pages";
+import { CONVICTIONS_HUB_PATH, NATIONALITY_PAGES_ADDED, nationalityView } from "../../lib/convictions-section";
+import { articleAttribution, breadcrumbListNode, buildAbsoluteUrl } from "../../lib/site";
+
+export function getStaticPaths() {
+  return nationalityPages().map((page) => ({ params: { nationality: page.slug }, props: { page } }));
+}
+interface Props { page: NationalityPage }
+const { page } = Astro.props;
+const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
+const crumbs = [{ label: "Convictions by nationality", href: CONVICTIONS_HUB_PATH }, { label: page.name }];
+const once = page.records.filter((r) => !charted(page).includes(r)).map((r) => offenceShort(r.offenceKey).toLowerCase());
+const ranged = charted(page).some((r) => r.observed.lower !== r.observed.upper);
+const articleNode = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: page.title,
+  description: page.description,
+  url: pageUrl,
+  datePublished: NATIONALITY_PAGES_ADDED,
+  dateModified: NATIONALITY_PAGES_ADDED,
+  ...articleAttribution(),
+  isBasedOn: [PNC_PAGE]
+};
+---
+
+<BaseLayout title={page.title} brandTitle={false} description={page.description} structuredData={[breadcrumbListNode(crumbs, pageUrl), articleNode]}>
+  <Breadcrumbs items={crumbs} />
+  <article class="cv-hub shell">
+    <p class="cv-kicker">Convictions by nationality</p>
+    <h1>{page.title}</h1>
+    <p class="lede">{page.answer}</p>
+
+    <div class="cv-kit" data-fact>
+      <RankedBars
+        set={nationalityFigures(page)}
+        rows={chartKeys(page).map((figure) => ({ figure }))}
+        title={`Conviction occasions recorded under ${page.demonym} nationality, and the number age and sex alone would give`}
+        classLabel="Offence groups, England and Wales, 2020 to 2025; violence 2020 to 2022 only"
+        basis="conviction occasions; expected is modelled on the country of birth measure"
+        density="compact"
+        site="asylumstats"
+        titlePlacement="html"
+        sourcePlacement="html"
+        csv={false}
+        id="cv-recorded-expected"
+      />
+    </div>
+    <p class="tiny">
+      Expected is a central estimate with a range of its own, in the table below, so a gap between two bars is not a result by itself.
+      {ranged && " Where counts were withheld, the bar is drawn at the low end and the label gives the range: each withheld cell is taken as 0 to 9 unless the published totals show otherwise."}
+      {once.length > 0 && ` Not drawn: ${once.join(" and ")}, because its range was calculated once.`}
+      {" "}An offence group whose count could be below 50 has no result.
+    </p>
+
+    <section aria-labelledby="cv-results">
+      <h2 id="cv-results">What the figures show, offence by offence</h2>
+      <ul class="cv-links">{page.results.map((r) => <li>{r}</li>)}</ul>
+      <CvNationalityResults page={page} />
+      <p>
+        {page.codesInFullTable > 0 && "Results for detailed sexual offence codes also exist for this nationality, and can differ from the result for the whole group, including in direction. "}
+        The <a href={nationalityView(page.name)}>full table for {page.name}</a> has every offence, with notes on each result.
+      </p>
+      <p class="tiny">{censusText(page.records[0])} {BIRTH_MEASURE_NOTE} Census source: {CENSUS_SOURCE_LINE}.</p>
+    </section>
+
+    <PrisonNationality demonym={page.demonym} />
+
+    <section aria-labelledby="cv-cannot">
+      <h2 id="cv-cannot">What this cannot tell you</h2>
+      <CvCannotTell />
+    </section>
+
+    <CvPicker except={page.name} />
+
+    <p class="tiny">
+      Source: {NATIONALITY_SOURCE_LINE}. Counts: Ministry of Justice, <a href={PNC_PAGE}>{PNC_TITLE}</a>, Tables 1A to 6A, published
+      <time datetime={PNC_PUBLISHED}>18 December 2026</time>. How the figures are built is on the <a href={`${CONVICTIONS_HUB_PATH}#cv-method`}>section page</a>.
+    </p>
+    <div class="cv-share"><ShareButton url={pageUrl} title={page.title} text={`${page.description} Occasions, not people.`} /></div>
+  </article>
+  <MoreFromSite keptApart maxWidth={960} />
+</BaseLayout>

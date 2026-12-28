@@ -1,0 +1,50 @@
+---
+/**
+ * Pick a recorded nationality or an offence. A plain GET form to the full table, which reads the same
+ * two query names, so it works without a script. The six nationalities with their own page are links.
+ */
+import "../../styles/convictions.css";
+import { GRID_OFFENCES, tableNationalities } from "../../lib/convictions-figures";
+import { offenceName } from "../../lib/convictions-data";
+import { CONVICTIONS_TABLE_PATH, NATIONALITY_PAGES, nationalityPagePath } from "../../lib/convictions-section";
+
+interface Props { headingLevel?: 2 | 3; except?: string }
+const { headingLevel = 2, except } = Astro.props;
+const Heading = `h${headingLevel}` as "h2" | "h3";
+const pages = NATIONALITY_PAGES.filter((p) => p.name !== except);
+---
+<section class="cv-picker" aria-labelledby="cv-pick">
+  <Heading id="cv-pick">{except ? "Other recorded nationalities" : "Pick a nationality or an offence"}</Heading>
+  <ul>
+    {pages.map((p) => <li><a href={nationalityPagePath(p.slug)}>{p.name}</a></li>)}
+  </ul>
+  <div class="cv-picker-forms">
+    <form action={CONVICTIONS_TABLE_PATH} method="get">
+      <label for="cv-pick-nationality">Any recorded nationality</label>
+      <div><select id="cv-pick-nationality" name="nationality">{tableNationalities().map((n) => <option value={n}>{n}</option>)}</select><button type="submit">Show</button></div>
+    </form>
+    <form action={CONVICTIONS_TABLE_PATH} method="get">
+      <label for="cv-pick-offence">Any offence group</label>
+      <div><select id="cv-pick-offence" name="offence">{GRID_OFFENCES.map((k) => <option value={k}>{offenceName(k)}</option>)}</select><button type="submit">Show</button></div>
+    </form>
+  </div>
+  <p class="tiny">
+    Alphabetical, not a ranking. The nationalities with a page of their own were chosen to include results above, below and not
+    distinguishable from the age and sex benchmark.
+  </p>
+</section>
+
+<style>
+  .cv-picker { margin: 2rem 0; padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); }
+  .cv-picker h2, .cv-picker h3 { margin: 0 0 0.6rem; padding: 0; border: 0; font-family: var(--font-display); font-size: 1.2rem; }
+  .cv-picker ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+  .cv-picker li a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.9rem; border: 1px solid var(--border-strong); border-radius: 999px; text-decoration: none; }
+  .cv-picker li a:hover { text-decoration: underline; }
+  .cv-picker-forms { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+  .cv-picker label { display: block; margin-bottom: 0.25rem; font-size: 0.85rem; font-weight: 600; }
+  .cv-picker form > div { display: flex; gap: 0.5rem; }
+  .cv-picker select { flex: 1; min-width: 0; min-height: 44px; padding: 0 0.5rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-card); color: inherit; font: inherit; }
+  .cv-picker button { min-height: 44px; padding: 0 1rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-subtle); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+  .cv-picker .tiny { margin: 0.9rem 0 0; }
+  @media (min-width: 700px) { .cv-picker-forms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

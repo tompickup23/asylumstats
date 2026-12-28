@@ -13,6 +13,8 @@ import type { APIRoute } from "astro";
 import { SITE_NAME, SITE_URL, buildAbsoluteUrl } from "../lib/site";
 import { explainerPath, getExplainers } from "../lib/explainers";
 import { getLeagueTables, tableCsvPath, tablePath } from "../lib/league-tables";
+import { NATIONALITY_PAGES, nationalityPagePath } from "../lib/convictions-section";
+import { PRISONERS_PATH } from "../lib/prison-nationality";
 import { iwScopePages } from "../lib/league-tables/kit-illegal-working";
 
 export const prerender = true;
@@ -42,6 +44,8 @@ function buildLlmsTxt(): string {
     link("Illegal working penalties", "/illegal-working/", "illegal working penalties the Home Office named, by council, beside penalties issued and collected, each with its source."),
     link("Convictions by nationality", "/convictions-by-nationality/", "conviction occasions on the Police National Computer by recorded nationality, 2020 to 2025, from the Ministry of Justice release of 18 December 2026: shares with ranges, an age and sex benchmark and the faults in the release. Occasions, not people; the data hold no immigration status."),
     link("Convictions by recorded nationality and offence, 2020 to 2025", "/tables/convictions-by-nationality/", "every recorded nationality, listed alphabetically, with its conviction occasions, the number expected from age and sex, and its ratio to the age and sex benchmark on the usable population measures."),
+    ...NATIONALITY_PAGES.map((p) => link(`Convictions recorded under ${p.demonym} nationality`, nationalityPagePath(p.slug), "conviction occasions in England and Wales, 2020 to 2025, by offence group, against the number expected from age and sex.")),
+    link("Foreign prisoners by nationality", PRISONERS_PATH, "people held in custody in England and Wales on one day, by recorded nationality, from the Ministry of Justice quarterly tables."),
     "",
     "## Questions answered",
     "",

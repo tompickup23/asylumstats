@@ -14,6 +14,7 @@ import CvShareTiles from "../components/convictions/CvShareTiles.astro";
 import CvBenchmarks from "../components/convictions/CvBenchmarks.astro";
 import CvSexualAssault from "../components/convictions/CvSexualAssault.astro";
 import CvTrends from "../components/convictions/CvTrends.astro";
+import CvPicker from "../components/convictions/CvPicker.astro";
 import CvGrid from "../components/convictions/CvGrid.astro";
 import CvFaults from "../components/convictions/CvFaults.astro";
 import CvCannotTell from "../components/convictions/CvCannotTell.astro";
@@ -23,10 +24,11 @@ import { buildAbsoluteUrl, breadcrumbListNode } from "../lib/site";
 import { PNC_PAGE, PNC_TITLE } from "../lib/convictions-figures";
 import { getExplainers } from "../lib/explainers";
 import { CONVICTIONS_FINDINGS, CONVICTIONS_TABLE_PATH } from "../lib/convictions-section";
+import { PRISONERS_PATH } from "../lib/prison-nationality";
 
 const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
 const crumbs = [{ label: "Convictions by nationality" }];
-const title = "Convictions by nationality: the Ministry of Justice data";
+const title = "Conviction data by nationality: Ministry of Justice";
 const description =
   "Conviction occasions by recorded nationality, 2020 to 2025: shares with ranges, an age and sex benchmark, trends and faults in the release.";
 const explainers = getExplainers().filter((e) => e.topic === "crime");
@@ -56,6 +58,8 @@ const findings = CONVICTIONS_FINDINGS.filter((f) => published.has(f.slug));
       </p>
     </section>
 
+    <CvPicker />
+
     <section aria-labelledby="cv-shares">
       <h2 id="cv-shares">Shares recorded under a foreign nationality, 2025</h2>
       <CvShareTiles />
@@ -83,7 +87,7 @@ const findings = CONVICTIONS_FINDINGS.filter((f) => published.has(f.slug));
       <p>
         Each cell gives the result on the usable population measures and the range behind it. Alphabetical; not a
         ranking. Every figure, with occasions and the range on each measure, is in the <a href={CONVICTIONS_TABLE_PATH}>full table</a>,
-        where you can pick one offence or one recorded nationality (or follow a name or heading in the grid), group the rows by result, or order them by range.
+        where you can pick one offence or one recorded nationality (or follow a heading in the grid), group the rows by result, or order them by range.
       </p>
       <CvGrid />
     </section>
@@ -109,6 +113,7 @@ const findings = CONVICTIONS_FINDINGS.filter((f) => published.has(f.slug));
         <li><a href={CONVICTIONS_TABLE_PATH}>Convictions by recorded nationality and offence, 2020 to 2025</a></li>
         {findings.map((f) => <li><a href={`/findings/${f.slug}/`}>{f.title}</a></li>)}
         {explainers.map((e) => <li><a href={`/explained/${e.slug}/`}>{e.question}</a></li>)}
+        <li>A separate count: <a href={PRISONERS_PATH}>foreign prisoners by nationality</a></li>
         <li>The source: Ministry of Justice, <a href={PNC_PAGE}>{PNC_TITLE}</a>, data tables and information sheet, published 18 December 2026</li>
       </ul>
     </section>
@@ -118,43 +123,3 @@ const findings = CONVICTIONS_FINDINGS.filter((f) => published.has(f.slug));
   </article>
   <MoreFromSite keptApart maxWidth={960} />
 </BaseLayout>
-
-<style>
-  .cv-hub {
-    max-width: 960px;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-  }
-  .cv-kicker {
-    margin: 0 0 0.4rem;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .cv-hub h1 {
-    font-family: var(--font-display);
-    font-size: clamp(1.6rem, 4vw, 2.3rem);
-    line-height: 1.15;
-    margin: 0 0 1rem;
-  }
-  .cv-hub h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem);
-    margin: 2.5rem 0 0.6rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
-  }
-  .cv-hub :global(h3) {
-    margin: 1.5rem 0 0.4rem;
-    font-size: 1.08rem;
-  }
-  .cv-links {
-    padding-left: 1.25rem;
-    list-style: disc;
-  }
-  .cv-links li + li {
-    margin-top: 0.4rem;
-  }
-</style>

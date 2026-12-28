@@ -1,0 +1,39 @@
+---
+/**
+ * The 2025 share recorded under a foreign nationality, by offence group, in workbook order. Violence is
+ * left out: the police computer count breaks in 2023. A share is not a rate, and the note says so.
+ */
+import "../../styles/convictions.css";
+import RankedBars from "../../vendor/estate-kit/src/components/RankedBars.astro";
+import { defineFigures } from "../../vendor/estate-kit/dist/src/index.js";
+import { headline, range, show } from "../../lib/convictions-figures";
+import { offenceShort } from "../../lib/convictions-data";
+
+const GROUPS = ["sexual", "robbery", "theft", "cda", "drugs", "weapons"];
+const keys = GROUPS.map((k) => `share.${k}.2025`);
+const set = defineFigures(Object.fromEntries(keys.map((key, i) => {
+  const f = headline(key);
+  const text = show(key);
+  return [key, { kind: "value", unit: "percent", dp: 1, value: f.value, name: offenceShort(GROUPS[i]), label: f.label, display: { full: text, round: text, short: text }, source: f.source, note: f.note }];
+})));
+---
+<div class="cv-kit cv-share-chart" data-fact>
+  <RankedBars
+    set={set}
+    rows={keys.map((figure) => ({ figure }))}
+    title="Share of 2025 conviction occasions recorded under a foreign nationality, by offence group"
+    classLabel="Offence groups, England and Wales, in the order the Ministry lists them"
+    basis="conviction occasions with a recorded nationality"
+    density="compact"
+    site="asylumstats"
+    titlePlacement="html"
+    sourcePlacement="html"
+    csv={false}
+    id="cv-share-by-group"
+  />
+  <p class="tiny">
+    Lowest and highest readings, counting every Unknown as United Kingdom and then as foreign: {GROUPS.map((k, i) => `${offenceShort(k).toLowerCase()} (${range(keys[i])})`).join("; ")}.
+    A share is not a rate: it does not allow for how many people live here or how old they are. Violence is left out because the police
+    computer count breaks in 2023.
+  </p>
+</div>

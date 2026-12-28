@@ -21,11 +21,13 @@ const PAGES = [
   // The convictions by nationality section: the faults block's two ZeroBar charts, on the hub and
   // in the finding that places it (still a draft, built with noindex).
   "/convictions-by-nationality/",
-  "/findings/convictions-release-withheld-and-wrong/"
+  "/findings/convictions-release-withheld-and-wrong/",
+  "/convictions-by-nationality/romania/",
+  "/foreign-prisoners-by-nationality/"
 ];
 const MIN_PX = 13;
 // Pages whose kit charts are drawn with csv={false}: a table and a source line, no download.
-const NO_CSV = new Set(["/routes/"]);
+const NO_CSV = new Set(["/routes/", "/convictions-by-nationality/romania/", "/foreign-prisoners-by-nationality/"]);
 
 for (const width of [375, 1440]) {
   test.describe(`kit charts at ${width} px`, () => {
