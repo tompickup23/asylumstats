@@ -380,8 +380,9 @@ is `RANGE_DESCRIPTION`. Every above carries "for usual residents; not tested aga
 resident". Counts by state are computed (`gridSummary()`), never typed.
 
 **The Commissioner's decision** of 22 June 2026 found section 40(2) applied only to numbers below five; the
-Commissioner's page lists it as under appeal (FT/EA/2026/0269). Never call the appeal settled or the decision an order, or
-say the release answers it.
+Ministry appealed (FT/EA/2026/0269), and its fact sheet of 18 December 2026 says the Lord Chancellor decided to withdraw the
+appeal (corrected 28 December 2026; the Commissioner's page still listed it as under appeal that day). Use `APPEAL_SENTENCE`. Never
+call the decision an order, or say the release answers it.
 
 **Not published.** The ethnicity strand; nationality results for single offence codes, except 20A.2 and 19C
 in the full table only; any police computer violence figure after 2022, or total, benchmark or trend
