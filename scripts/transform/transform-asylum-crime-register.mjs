@@ -17,10 +17,11 @@ const AS_OF = "2026-12-29";
 const MIN_LISTED = 10;
 const NOT_STATED = "Not stated";
 const NOT_CLEAR = "Offence not clear";
-const input = process.env.ASYLUM_CRIME_CASES ?? join(homedir(), "observatory-data/raw/asylum_crime_register", `cases_${AS_OF}c.json`);
+const input = process.env.ASYLUM_CRIME_CASES ?? join(homedir(), "observatory-data/raw/asylum_crime_register", `cases_${AS_OF}d.json`);
 const rows = JSON.parse(readFileSync(input, "utf8"));
 
-const SOURCE = { tribunal: "tribunal", appeal: "courtOfAppeal", news: "reports", register: "reports" };
+/** siac: Special Immigration Appeals Commission. echr: European Court of Human Rights documents. review: official homicide reviews. remarks: judges' sentencing remarks. */
+const SOURCE = { tribunal: "tribunal", appeal: "courtOfAppeal", siac: "otherCourts", echr: "otherCourts", news: "reports", register: "reports", review: "reports", remarks: "reports" };
 const count = (list, key) => list.reduce((m, r) => m.set(key(r), (m.get(key(r)) ?? 0) + 1), new Map());
 const sorted = (m) => [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "en-GB"));
 
@@ -39,7 +40,7 @@ const listed = nats.filter(([, n]) => n >= MIN_LISTED).map(([name, cases]) => ({
 const small = nats.filter(([, n]) => n < MIN_LISTED);
 const stated = nats.reduce((n, [, c]) => n + c, 0);
 const years = rows.map((r) => Number(r.year)).filter((y) => y > 1900);
-const bands = [[1992, 1999], [2000, 2009], [2010, 2019], [2020, 2024], [2025, 2026]];
+const bands = [[1980, 1999], [2000, 2009], [2010, 2019], [2020, 2024], [2025, 2026]];
 const src = count(rows, (r) => SOURCE[r.src]);
 
 const mart = {
@@ -49,7 +50,7 @@ const mart = {
   cases: rows.length,
   years: { from: Math.min(...years), to: Math.max(...years), notKnown: rows.length - years.length,
     bands: bands.map(([from, to]) => ({ from, to, cases: years.filter((y) => y >= from && y <= to).length })) },
-  sources: { tribunal: src.get("tribunal"), courtOfAppeal: src.get("courtOfAppeal"), reports: src.get("reports") },
+  sources: { tribunal: src.get("tribunal"), courtOfAppeal: src.get("courtOfAppeal"), otherCourts: src.get("otherCourts"), reports: src.get("reports") },
   types,
   nationality: { stated, notStated: rows.length - stated, minListed: MIN_LISTED, listed, smallNationalities: small.length, smallCases: small.reduce((n, [, c]) => n + c, 0) }
 };
