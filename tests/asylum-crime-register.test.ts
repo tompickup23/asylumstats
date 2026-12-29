@@ -4,7 +4,7 @@ import { join } from "node:path";
 import mart from "../src/data/live/asylum-crime-register.json";
 import frame from "../src/data/site-frame.json";
 import sources from "../src/data/live/source-scope.json";
-import { ASYLUM_CRIME_FINDINGS, ASYLUM_CRIME_HUB_PATH, nationalityRows, registerSummary, typeRows } from "../src/lib/asylum-crime-register";
+import { ASYLUM_CRIME_FINDINGS, ASYLUM_CRIME_HUB_PATH, nationalityRows, registerSummary, typeKeys, typeRows } from "../src/lib/asylum-crime-register";
 import { findingKeptApart } from "../src/lib/onward-links";
 
 const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
@@ -20,7 +20,7 @@ const sum = (xs: Array<{ cases: number }>) => xs.reduce((n, x) => n + x.cases, 0
 const type = (start: string) => mart.types.find((t) => t.name.startsWith(start))!;
 const nat = (name: string) => mart.nationality.listed.find((n) => n.name === name)!.cases;
 const pct = (a: number, b: number) => `${Math.round((a / b) * 100)}%`;
-const decisions = mart.sources.tribunal + mart.sources.courtOfAppeal;
+const decisions = mart.sources.tribunal + mart.sources.courtOfAppeal + mart.sources.otherCourts;
 
 describe("asylum seeker crime register, data", () => {
   it("adds up by type, source and nationality", () => {
@@ -52,14 +52,15 @@ describe("asylum seeker crime register, prose", () => {
       `account for ${decisions} cases`, `with ${drugs.decisions} cases, or ${pct(drugs.decisions, decisions)}`,
       `Sexual offences make up ${pct(sexual.decisions, decisions)}.`, `the other ${s.reports} cases`,
       `Sexual offences make up ${pct(sexual.reports, mart.sources.reports)} of those, and drugs ${pct(drugs.reports, mart.sources.reports)}`,
-      `has ${s.recent} cases from 2025 and 2026`, `${s.tribunal} from Upper Tribunal`, `${s.appeal} from Court of Appeal`
+      `has ${s.recent} cases from 2025 and 2026`, `${s.tribunal} from decisions of the Upper Tribunal`, `${s.appeal} from Court of Appeal`, `${s.otherCourts} from the European Court`,
+      `${s.reports} from news`, `not known for ${mart.years.notKnown} cases`, `grew to ${s.cases}`
     ]) expect(byType).toContain(words);
     expect(byType).toContain(`false documents has ${type("Fraud").cases}`);
     for (const f of FILES) expect(read(f), f).not.toMatch(/(asylum|refugee|status)[^.]{0,40} before the offence/);
-    const four = ["Iran", "Iraq", "Somalia", "Afghanistan"];
+    const four = ["Somalia", "Iran", "Iraq", "Afghanistan"];
     for (const words of [
-      `holds ${s.cases} cases`, `nationality in ${s.stated} of them`, `with ${nat("Iran")} cases, or ${pct(nat("Iran"), mart.nationality.stated)}`,
-      `Iraq has ${nat("Iraq")}, Somalia ${nat("Somalia")} and Afghanistan ${nat("Afghanistan")}`,
+      `holds ${s.cases} cases`, `nationality in ${s.stated} of them`, `with ${nat("Somalia")} cases, or ${pct(nat("Somalia"), mart.nationality.stated)}`,
+      `Iran has ${nat("Iran")}, Iraq ${nat("Iraq")} and Afghanistan ${nat("Afghanistan")}`,
       `make up ${pct(four.reduce((n, x) => n + nat(x), 0), mart.nationality.stated)} of the cases`,
       `Albania has ${nat("Albania")} and Zimbabwe ${nat("Zimbabwe")}`,
       `Another ${s.smallNationalities} nationalities`, `${s.smallCases} in all`, `In ${s.notStated} cases`
@@ -68,6 +69,8 @@ describe("asylum seeker crime register, prose", () => {
     expect(byType).toContain(`stat_value: "${s.cases}"`);
     expect(byNat).toContain(`stat_value: "${s.stated}"`);
     expect(typeRows()).toHaveLength(mart.types.length);
+    const cut = mart.types[typeKeys.length - 1].cases;
+    expect(mart.types.slice(typeKeys.length).some((t) => t.cases >= cut), "a tie is never split").toBe(false);
     expect(nationalityRows()).toHaveLength(mart.nationality.listed.length);
   });
 

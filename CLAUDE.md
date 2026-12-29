@@ -438,7 +438,9 @@ section only. The explainer `asylum-seeker-crime-statistics` (no official figure
 carries no count.
 
 **Data.** `src/data/live/asylum-crime-register.json` (committed), totals only, from `npm run transform:asylumcrime`,
-which reads a private case list CI cannot see. Not in the refresh job. Helper `src/lib/asylum-crime-register.ts`,
+which reads a private case list CI cannot see. Not in the refresh job. Case kinds:
+tribunal, Court of Appeal, other courts (European Court of Human Rights, Special Immigration Appeals Commission) and reports
+(news, police, prosecution, sentencing remarks, official homicide reviews); the first three are "decisions" on the type page. Helper `src/lib/asylum-crime-register.ts`,
 test `tests/asylum-crime-register.test.ts` (holds the prose to the data).
 
 **What gets in.** A conviction; a source we have opened that states an asylum claim or refugee status; the claim or

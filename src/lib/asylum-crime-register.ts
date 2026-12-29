@@ -33,9 +33,10 @@ export const registerSummary = () => ({
   asOf: formatLongDate(mart.asOf),
   from: mart.years.from,
   to: mart.years.to,
-  decisions: int(mart.sources.tribunal + mart.sources.courtOfAppeal),
+  decisions: int(mart.cases - mart.sources.reports),
   tribunal: int(mart.sources.tribunal),
   appeal: int(mart.sources.courtOfAppeal),
+  otherCourts: int(mart.sources.otherCourts),
   reports: int(mart.sources.reports),
   recent: int(mart.years.bands.at(-1)!.cases),
   stated: int(mart.nationality.stated),
@@ -51,15 +52,16 @@ export const nationalityRows = () =>
   mart.nationality.listed.map((n) => ({ name: n.name, cases: int(n.cases), share: pct(n.cases, mart.nationality.stated) }));
 
 const CHART_ROWS = 10;
-export const typeKeys = mart.types.slice(0, CHART_ROWS).map((t) => `type.${t.name}`);
 /** Ten, or more where the tenth is a tie: a tie is never split. */
+const tenthType = mart.types[CHART_ROWS - 1].cases;
+export const typeKeys = mart.types.filter((t) => t.cases >= tenthType).map((t) => `type.${t.name}`);
 const tenth = mart.nationality.listed[CHART_ROWS - 1].cases;
 export const nationalityKeys = mart.nationality.listed.filter((n) => n.cases >= tenth).map((n) => `nat.${n.name}`);
 
 export function registerFigures(): FigureSet {
   const source = {
     publisher: "Asylum Stats",
-    title: "Asylum seeker crime register, compiled from tribunal decisions, court judgments, and news, police, prosecution and court reports",
+    title: "Asylum seeker crime register, compiled from tribunal decisions, court judgments, official homicide reviews, and news, police, prosecution and court reports",
     table: "totals",
     edition: `as at ${formatLongDate(mart.asOf)}`,
     url: `https://asylumstats.co.uk${ASYLUM_CRIME_HUB_PATH}`,
