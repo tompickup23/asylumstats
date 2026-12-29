@@ -92,6 +92,13 @@ for (const l of lines) {
   if (at < 0 || totals[at] !== l.returns) fail(`${l.name}: ${l.returns} in Ret_02d, ${totals[at]} in Ret_02c`);
 }
 
+// Ret_02a: all returns in the latest year and the year before, for the finding that sets them beside FNO_08a.
+const a = table("Ret_02a", "Date of return");
+if (a.header[1] !== "Foreign national offenders, total") fail(`Ret_02a header ${a.header}`);
+const annual = a.rows.map((r) => ({ period: /^(year ending \w+ \d{4})/.exec(text(r[0]))?.[1], provisional: text(r[0]).includes("[p]"), returns: r[1] })).filter((r) => r.period);
+const change = a.rows.find((r) => text(r[0]) === "Change in the latest year")?.[1];
+if (annual.length !== 2 || annual[1].returns - annual[0].returns !== change) fail("Ret_02a's two latest years do not match its own change row");
+
 const notes = rowsOf("Notes").filter((r) => NOTES.includes(r[0])).map((r) => ({ number: r[0], text: text(r[1]) }));
 if (notes.length !== NOTES.length) fail("a note is missing");
 writeFileSync(path.join(RAW, "_manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
@@ -99,6 +106,7 @@ writeFileSync(OUT, `${JSON.stringify({
   scope: "enforcement_context", basis: "published_statistic",
   unit: "returns of foreign national offenders from the UK, enforced, voluntary and at port",
   period, source: { ...manifest, table: "Ret_02d", tableTitle: d.title }, notes, sentenceBands: BANDS,
+  annual: { table: "Ret_02a", years: annual },
   total: { returns: total.returns, bySentence: total.bySentence },
   offences: offences.sort((a, b) => b.returns - a.returns).map((l) => ({ ...l, name: LABELS[l.name] ?? fail(`new offence group "${l.name}"`) }))
 }, null, 1)}\n`);

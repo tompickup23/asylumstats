@@ -207,9 +207,9 @@
     "sourceUrl": "https://www.gov.uk/government/statistical-data-sets/migration-transparency-data"
   },
   {
-    "name": "Returns summary tables, table Ret_02d (returns of foreign national offenders by offence and sentence length)",
+    "name": "Returns summary tables, tables Ret_02a and Ret_02d (returns of foreign national offenders by offence and sentence length)",
     "type": "official national",
-    "coverage": "Returns from the UK, one year (year ending June 2026)",
+    "coverage": "Returns from the UK: totals to the year ending September 2026, offences for the year ending June 2026",
     "scope": "enforcement_context",
     "publiclyIncluded": "yes",
     "use": "Returns by offence group and sentence length: enforced, voluntary and at port. Not a count of deportations. The table does not say whether anyone claimed asylum, so no count is tied to asylum seekers, and no nationality is shown.",

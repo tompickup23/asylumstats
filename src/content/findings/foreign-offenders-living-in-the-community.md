@@ -1,27 +1,36 @@
 ---
-headline: "22,571 foreign offenders the Home Office is trying to remove are living in the community"
+headline: "Foreign offenders: 5,995 returned in a year, but the number living in the community rose to 22,571"
 date: "2026-12-29"
 category: routes
 content_type: finding
 stat_value: "22,571"
-stat_label: "foreign national offenders subject to Home Office enforcement action and living in the community, UK, 30 September 2026"
+stat_label: "foreign national offenders the Home Office is trying to remove, living in the community, UK, 30 September 2026. It recorded 5,995 returns in the year before"
 verdict: alert
 source_url: "https://www.gov.uk/government/statistical-data-sets/migration-transparency-data"
 source_label: "Home Office, Immigration Enforcement data: July to September 2026, table FNO_08a, published 26 November 2026"
-summary: "At the end of September 2026, 22,571 foreign national offenders the Home Office is trying to remove from the UK were living in the community. At the end of 2022 it was 14,725. A change in the law explains part of the rise in 2026."
-seo_title: "Foreign offenders living in the community: 22,571"
-seo_description: "22,571 foreign offenders the Home Office is trying to remove from the UK were living in the community in September 2026."
+summary: "The Home Office recorded 5,995 returns of foreign offenders in the year to September 2026, more than the year before. Over the same year the number it is trying to remove who are living in the community rose by 3,249 to 22,571. A change in the law explains part of that rise."
+seo_title: "Foreign offenders: returned v living in the UK"
+seo_description: "5,995 returns of foreign offenders in a year. The number living in the community rose to 22,571. What each figure counts."
 ---
 
-The Home Office was trying to remove 22,571 foreign offenders who were living in the community in the UK at the end of September 2026. They have a criminal conviction, and they are not being held in prison or immigration detention.
+The Home Office recorded 5,995 returns of foreign offenders from the UK in the year to September 2026. That was up from 5,428 the year before.
 
-At the end of 2022 the number was 14,725. The table shows a rise in every quarter since.
+But the number it is still trying to remove, and who are living in the community, went up too. It was 19,322 at the end of September 2025 and 22,571 a year later: 3,249 more.
+
+They have a criminal conviction, and they are not being held in prison or immigration detention. A change in the law explains part of the rise.
+
+## Two counts, not one
+
+- **Returned: 5,995.** Departures over a year. Some people were forced to leave, some left voluntarily and some were refused entry at the border. Some went straight from prison to a plane.
+- **Living in the community: 22,571.** People on one day, 30 September 2026.
+
+The two cannot be added together or subtracted, and one is not a share of the other. Foreign offenders still in prison or detention are in neither count.
 
 <span id="fo-community"></span>
 
 ## The number at the end of each quarter
 
-This is a count of people on one day, four times a year. It is not a count of crimes, or of people released in that quarter.
+This is the community count only. At the end of 2022 it was 14,725, and the table shows a rise in every quarter since. It is not a count of crimes, or of people released in that quarter.
 
 ## Why some of the 2026 rise is a change in the rules
 
@@ -48,9 +57,12 @@ They were released after being held under immigration powers, in prison or in a 
 
 The Home Office said in August 2026 that more detail on this group needed further work before it could be published.
 
-A separate Home Office table does give the offences of foreign offenders who have left the country: [what returned foreign offenders were convicted of](/findings/foreign-offenders-returned-by-crime/).
+## What about the ones who left?
+
+The Home Office does publish the offences of those returned, for the year to June 2026. Drugs were the largest group, with 2,285 of 5,962 returns. Rape and other sexual offences accounted for 724, and murder or manslaughter for 94. [See every offence and sentence length](/findings/foreign-offenders-returned-by-crime/).
 
 ## Sources
 
 - Home Office, [Immigration Enforcement data: July to September 2026](https://www.gov.uk/government/statistical-data-sets/migration-transparency-data), table FNO_08a and notes 1, 6, 12 and 13, published 26 November 2026.
+- Home Office, [Returns summary tables, year ending September 2026](https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables), tables Ret_02a and Ret_02d and notes 4, 17 and 25, published 26 November 2026. The returns figures are provisional.
 - Home Office, [Statistics on foreign national offenders and the immigration system](https://www.gov.uk/government/statistics/statistics-on-foreign-national-offenders-and-the-immigration-system), updated 27 August 2026.

@@ -54,6 +54,21 @@
   "Life / Indeterminate",
   "Unknown"
  ],
+ "annual": {
+  "table": "Ret_02a",
+  "years": [
+   {
+    "period": "year ending September 2025",
+    "provisional": true,
+    "returns": 5428
+   },
+   {
+    "period": "year ending September 2026",
+    "provisional": true,
+    "returns": 5995
+   }
+  ]
+ },
  "total": {
   "returns": 5962,
   "bySentence": [

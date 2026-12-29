@@ -49,6 +49,21 @@ describe("foreign offender findings, copy", () => {
     if (!community.includes(source.title)) return;
     for (const q of [quarters[0], quarters.at(-1)!, quarters.find((x) => x.quarter === "2025 Q4")!]) expect(community).toContain(int(q.people));
   });
+  // Set side by side only over the same twelve months: two year-ends in FNO_08a and the year between them in Ret_02a.
+  it("the community finding compares one and the same year, in both tables", () => {
+    const [before, latest] = returns.annual.years;
+    for (const n of [before.returns, latest.returns]) expect(community).toContain(int(n));
+    expect(community).toContain(latest.period.replace("year ending", "year to"));
+    const { source, quarters } = loadFnoCommunity().enforcementAction;
+    if (!community.includes(source.title)) return;
+    const end = quarters.at(-1)!;
+    const start = quarters.at(-5)!;
+    expect(end.periodEnd).toBe("2026-09-30");
+    expect(start.periodEnd).toBe("2025-09-30");
+    expect(community).toContain(int(start.people));
+    expect(community).toContain(int(end.people - start.people));
+    expect(community).toContain("cannot be added together or subtracted");
+  });
   it("names no nationality, ties nothing to asylum seekers and keeps to the wording rules", () => {
     for (const text of [community, returned]) {
       expect(text).toMatch(/not a figure about asylum seekers/);

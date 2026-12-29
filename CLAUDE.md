@@ -328,8 +328,9 @@ CP_02, so it rides on the refresh job. Loader and figure record `src/lib/fno-com
   `foreign-offenders-returned-by-crime` reads `src/data/live/foreign-offender-returns.json` (committed; table Ret_02d,
   `npm run ingest:foreignoffenders`, by hand each August, refuses unless Ret_02c and Ret_02d agree). A return may be
   enforced, voluntary or at port: "returned", never "removed" or "deported". No nationality in copy, data or cards.
-  Each says it is not a figure about asylum seekers. The two counts may link to each other and are never subtracted,
-  divided or drawn together. They have no landing page; `drawnAlone()` in `kept-apart.ts` holds them to one place in Latest
+  Each says it is not a figure about asylum seekers. The community finding sets the two
+  counts side by side in words, over the same twelve months, each named (Tom, 29 Dec 2026); they are never
+  subtracted from each other, divided, or drawn as one series. They have no landing page; `drawnAlone()` in `kept-apart.ts` holds them to one place in Latest
   with the kept apart sections and off asylum pages' related links. `tests/foreign-offenders.test.ts` holds this.
 - **Two series, never joined, drawn as one line or subtracted.** `enforcementAction` is FNO_08a (from
   2022 Q4), the one drawn; `deportationAction` is FNO_08 (criteria cases only, 2012 Q1 to 2022 Q3, closed).
