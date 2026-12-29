@@ -8,7 +8,7 @@ import TrueCostAnswer from "../../components/TrueCostAnswer.astro";
 import FindingBody from "../../components/FindingBody.astro";
 import RelatedFindings from "../../components/RelatedFindings.astro";
 import MoreFromSite from "../../components/MoreFromSite.astro";
-import { keptApartSection } from "../../lib/kept-apart";
+import { drawnAlone, isForeignOffenderFinding, keptApartSection } from "../../lib/kept-apart";
 import { getCollection } from "astro:content";
 import { articleAttribution, buildAbsoluteUrl, breadcrumbListNode } from "../../lib/site";
 import { FINDING_VIDEOS, videoObjectNode } from "../../lib/finding-videos";
@@ -49,6 +49,7 @@ const relatedFindings = allFindings
     (f) =>
       f.data.category === finding.data.category &&
       keptApartSection(f.id) === section &&
+      isForeignOffenderFinding(f.id) === isForeignOffenderFinding(finding.id) &&
       f.id !== finding.id &&
       !f.data.superseded_by &&
       !f.data.draft
@@ -206,7 +207,7 @@ const verdictLabel: Record<string, string> = {
 
     <RelatedFindings findings={relatedFindings} verdictColor={verdictColor} />
   </article>
-  <MoreFromSite keptApart={section !== undefined} currentSlug={findingSlug} maxWidth={720} />
+  <MoreFromSite keptApart={drawnAlone(findingSlug)} currentSlug={findingSlug} maxWidth={720} />
 </BaseLayout>
 
 <style>

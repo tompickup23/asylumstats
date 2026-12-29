@@ -3,8 +3,9 @@
  * figure record for the mart built by scripts/transform/transform-enforcement.mjs from tables
  * FNO_08a and FNO_08.
  *
- * Scope `enforcement_context` (Tom, 24 December 2026): one UK series on /routes/, drawn by
- * src/components/routes/FnoCommunity.astro. No other page, card or search entry reads it.
+ * Scope `enforcement_context` (Tom, 24 December 2026): one UK series, drawn on /routes/ by
+ * src/components/routes/FnoCommunity.astro and, since 29 December 2026 (Tom), in one finding by
+ * src/components/foreign-offenders/FoCommunityChart.astro. Nothing else reads it.
  *
  *  - UK total only. No place, nationality or offence split exists.
  *  - People counted at each quarter end: not offences, not releases and not a flow.

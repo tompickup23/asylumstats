@@ -48,12 +48,12 @@ describe("foreign national offenders in the community: context mart", () => {
     expect(JSON.stringify(mart)).not.toMatch(/[\u2013\u2014]| - /);
   });
 
-  it("is read by one component on /routes/ and nothing else", () => {
+  it("is read by one component on /routes/, one in its own finding, and nothing else", () => {
     const readers = sourceFiles(join(process.cwd(), "src"))
       .filter((file) => !file.endsWith("src/lib/fno-community.ts") && !file.includes("/vendor/"))
       .filter((file) => /fno-community/.test(readFileSync(file, "utf8")))
       .map((file) => file.slice(process.cwd().length + 1));
-    expect(readers).toEqual(["src/components/routes/FnoCommunity.astro"]);
+    expect(readers.sort()).toEqual(["src/components/foreign-offenders/FoCommunityChart.astro", "src/components/routes/FnoCommunity.astro"]);
   });
 
   it("draws FNO_08a alone, and the copy keeps to the rules", () => {

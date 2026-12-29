@@ -114,7 +114,7 @@ Data refresh: `.github/workflows/refresh-data.yml` (Monday 08:00, Thursday 12:00
 ## Critical Rules
 
 1. **Scope discipline is law**: Only `route_specific` and `local_route_relevant` content on public pages. Generic council spending stays as `context_only` background infrastructure.
-   `enforcement_context` (labels in `src/lib/scope-labels.ts`) is allowed for the illegal working section (Home Office named penalty lists, by council) and for one UK series on `/routes/`: foreign national offenders the Home Office is trying to remove who are living in the community (Tom, 24 Dec 2026; see that section). That series holds no asylum, nationality or place information, so no sentence links it to any of them. **Worker status rule:** the lists do not publish the workers' immigration status, so no sentence may link those counts to asylum seekers, and every count is "penalties on the Home Office's named lists" (an employer penalised more than once is counted each time), never "penalties issued" and never a number of employers.
+   `enforcement_context` (labels in `src/lib/scope-labels.ts`) is allowed for the illegal working section (Home Office named penalty lists, by council) for one UK series on `/routes/` and in one finding: foreign national offenders the Home Office is trying to remove who are living in the community (Tom, 24 and 29 Dec 2026; see that section), and for returns of foreign national offenders by offence in one finding. That series holds no asylum, nationality or place information, so no sentence links it to any of them. **Worker status rule:** the lists do not publish the workers' immigration status, so no sentence may link those counts to asylum seekers, and every count is "penalties on the Home Office's named lists" (an employer penalised more than once is counted each time), never "penalties issued" and never a number of employers.
    `case_register` (same file) is allowed for the asylum seeker crime section only: this site's own totals of court cases found (see "Asylum seeker crime section").
    `justice_context` (same file) is allowed for the convictions by nationality section only: Ministry of Justice conviction occasions on the Police National Computer by recorded nationality. **Status rule:** the data hold no immigration status, so no sentence may link a count or ratio there to asylum seekers or any immigration status, and every count is "conviction occasions", never people (see "Convictions by nationality section").
 2. **Source provenance on every claim**: Every KPI, chart, and data point must have a `sourceUrl` linking to the original official publication.
@@ -317,13 +317,21 @@ Home Office table FNO_08a. Tom put it on the site on 24 December 2026 under `enf
 (Critical Rule 1). Mart `data/marts/home_office_enforcement/fno-community.json` (synced to
 `src/data/live/`, gitignored), written last by `transform-enforcement.mjs` from the same workbook as
 CP_02, so it rides on the refresh job. Loader and figure record `src/lib/fno-community.ts`.
-`tests/fno-community.test.ts` fails if any other file under `src/` reads it.
+`tests/fno-community.test.ts` fails if any file under `src/` reads it other than that component and the finding's own chart.
 
 - **What it counts.** People, at each quarter end, UK only: not offences, not releases. No place,
   nationality or offence split exists, and no asylum or immigration route, so no sentence links a count
   to asylum seekers or sets it beside a nationality. No map, no place row, no explainer on it yet.
 - **"Trying to remove", never "facing deportation".** Note 1: non-criteria cases are ones where
   deportation cannot be pursued, and the table does not split criteria from non-criteria.
+- **Foreign offender findings** (Tom, 29 Dec 2026). `foreign-offenders-living-in-the-community` draws FNO_08a;
+  `foreign-offenders-returned-by-crime` reads `src/data/live/foreign-offender-returns.json` (committed; table Ret_02d,
+  `npm run ingest:foreignoffenders`, by hand each August, refuses unless Ret_02c and Ret_02d agree). A return may be
+  enforced, voluntary or at port: "returned", never "removed" or "deported". No nationality in copy, data or cards.
+  Each says it is not a figure about asylum seekers. The community finding sets the two
+  counts side by side in words, over the same twelve months, each named (Tom, 29 Dec 2026); they are never
+  subtracted from each other, divided, or drawn as one series. They have no landing page; `drawnAlone()` in `kept-apart.ts` holds them to one place in Latest
+  with the kept apart sections and off asylum pages' related links. `tests/foreign-offenders.test.ts` holds this.
 - **Two series, never joined, drawn as one line or subtracted.** `enforcementAction` is FNO_08a (from
   2022 Q4), the one drawn; `deportationAction` is FNO_08 (criteria cases only, 2012 Q1 to 2022 Q3, closed).
 - **Notes 12 and 13 sit beside the chart, quoted from the mart.** The Sentencing Act 2026 widened the

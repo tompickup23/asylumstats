@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { KEPT_APART, keptApartSection } from "../src/lib/kept-apart";
+import { KEPT_APART, drawnAlone, keptApartSection } from "../src/lib/kept-apart";
 import { arrangeResearch, type ResearchItem } from "../src/lib/research-sections";
 
 // Read the frontmatter directly: the content collection is only available inside Astro.
@@ -28,11 +28,11 @@ describe("research page order", () => {
   const live = items.filter((item) => !item.data.superseded_by && !item.data.draft);
 
   // One piece at most from the sections kept apart: Latest draws each piece's figure side by side.
-  const firstApart = latest.find((item) => keptApartSection(item.id));
-  const eligible = live.filter((item) => !keptApartSection(item.id) || item === firstApart);
+  const firstApart = latest.find((item) => drawnAlone(item.id));
+  const eligible = live.filter((item) => !drawnAlone(item.id) || item === firstApart);
 
   it("leads with the three most recently published or revised pieces, one at most from a section kept apart", () => {
-    expect(latest.filter((item) => keptApartSection(item.id)).length).toBeLessThanOrEqual(1);
+    expect(latest.filter((item) => drawnAlone(item.id)).length).toBeLessThanOrEqual(1);
     const newest = [...eligible]
       .map((item) => item.data.updated ?? item.data.date)
       .sort()

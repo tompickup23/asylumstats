@@ -1,0 +1,29 @@
+---
+/** Returns by offence group: the ten largest groups drawn, every group in the table. */
+import "../../styles/convictions.css";
+import RankedBars from "../../vendor/estate-kit/src/components/RankedBars.astro";
+import { offenceKeys, returnFigures, returnRows, returnsSummary } from "../../lib/foreign-offender-returns";
+const s = returnsSummary();
+---
+<div class="cv-kit" data-fact>
+  <RankedBars
+    set={returnFigures()}
+    rows={offenceKeys.map((figure) => ({ figure }))}
+    title="Returns of foreign national offenders from the UK by offence, ten groups"
+    classLabel="Offence behind the deportation case, Home Office groups"
+    basis={`${s.returns} returns, ${s.period}, provisional`}
+    density="compact"
+    site="asylumstats"
+    titlePlacement="html"
+    sourcePlacement="html"
+    csv={false}
+    id="fo-returns-offence"
+  />
+</div>
+<div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label="Returns by offence">
+  <table>
+    <caption>All {s.returns} returns by offence, {s.period}. Shares are worked out by this site.</caption>
+    <thead><tr><th scope="col">Offence</th><th scope="col" class="num">Returns</th><th scope="col" class="num">Share</th></tr></thead>
+    <tbody>{returnRows().map((r) => <tr><th scope="row">{r.name}</th><td class="num">{r.returns}</td><td class="num">{r.share}</td></tr>)}</tbody>
+  </table>
+</div>

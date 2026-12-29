@@ -1,0 +1,13 @@
+---
+/** Returns by offence and sentence length, the Home Office's eight bands added into four. */
+import "../../styles/convictions.css";
+import { returnsSummary, sentenceRows } from "../../lib/foreign-offender-returns";
+const s = returnsSummary();
+---
+<div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label="Returns by offence and sentence length">
+  <table>
+    <caption>Returns by sentence length in years, {s.period}. A sentence of exactly 4 years is under "4 or more", with life and indeterminate sentences.</caption>
+    <thead><tr><th scope="col">Offence</th><th scope="col" class="num">Under 1</th><th scope="col" class="num">1 to 4</th><th scope="col" class="num">4 or more</th><th scope="col" class="num">Not known</th></tr></thead>
+    <tbody>{sentenceRows().map((r) => <tr><th scope="row">{r.name}</th><td class="num">{r.underOne}</td><td class="num">{r.oneToFour}</td><td class="num">{r.fourOrMore}</td><td class="num">{r.unknown}</td></tr>)}</tbody>
+  </table>
+</div>
