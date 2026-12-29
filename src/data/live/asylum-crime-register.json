@@ -1,0 +1,216 @@
+{
+  "$note": "Totals from a private list of court cases. Not an official statistic, not a rate, not every case. See /asylum-seeker-crime/.",
+  "asOf": "2026-12-29",
+  "inputSha256": "e14fde4bc8842e264b2a39a7a26108af0c0a4773d731d3199d0aa250a7f96170",
+  "cases": 783,
+  "years": {
+    "from": 1992,
+    "to": 2026,
+    "notKnown": 15,
+    "bands": [
+      {
+        "from": 1992,
+        "to": 1999,
+        "cases": 14
+      },
+      {
+        "from": 2000,
+        "to": 2009,
+        "cases": 157
+      },
+      {
+        "from": 2010,
+        "to": 2019,
+        "cases": 304
+      },
+      {
+        "from": 2020,
+        "to": 2024,
+        "cases": 101
+      },
+      {
+        "from": 2025,
+        "to": 2026,
+        "cases": 192
+      }
+    ]
+  },
+  "sources": {
+    "tribunal": 300,
+    "courtOfAppeal": 4,
+    "reports": 479
+  },
+  "types": [
+    {
+      "name": "Rape and other sexual offences",
+      "cases": 183,
+      "decisions": 29,
+      "reports": 154
+    },
+    {
+      "name": "Violence, weapons and threats",
+      "cases": 134,
+      "decisions": 56,
+      "reports": 78
+    },
+    {
+      "name": "Drugs",
+      "cases": 129,
+      "decisions": 86,
+      "reports": 43
+    },
+    {
+      "name": "Fraud, money laundering and false documents",
+      "cases": 125,
+      "decisions": 59,
+      "reports": 66
+    },
+    {
+      "name": "Murder, manslaughter and attempted murder",
+      "cases": 46,
+      "decisions": 6,
+      "reports": 40
+    },
+    {
+      "name": "Burglary, theft and handling",
+      "cases": 39,
+      "decisions": 19,
+      "reports": 20
+    },
+    {
+      "name": "Robbery",
+      "cases": 38,
+      "decisions": 21,
+      "reports": 17
+    },
+    {
+      "name": "Driving offences",
+      "cases": 17,
+      "decisions": 7,
+      "reports": 10
+    },
+    {
+      "name": "People smuggling, trafficking and slavery",
+      "cases": 14,
+      "decisions": 6,
+      "reports": 8
+    },
+    {
+      "name": "Perverting justice, public order and other",
+      "cases": 13,
+      "decisions": 3,
+      "reports": 10
+    },
+    {
+      "name": "Terrorism",
+      "cases": 13,
+      "decisions": 1,
+      "reports": 12
+    },
+    {
+      "name": "Arson and criminal damage",
+      "cases": 10,
+      "decisions": 2,
+      "reports": 8
+    },
+    {
+      "name": "Immigration offences",
+      "cases": 8,
+      "decisions": 1,
+      "reports": 7
+    },
+    {
+      "name": "Kidnap, false imprisonment and blackmail",
+      "cases": 8,
+      "decisions": 5,
+      "reports": 3
+    },
+    {
+      "name": "Offence not clear",
+      "cases": 6,
+      "decisions": 3,
+      "reports": 3
+    }
+  ],
+  "nationality": {
+    "stated": 678,
+    "notStated": 105,
+    "minListed": 10,
+    "listed": [
+      {
+        "name": "Iran",
+        "cases": 72
+      },
+      {
+        "name": "Iraq",
+        "cases": 68
+      },
+      {
+        "name": "Somalia",
+        "cases": 59
+      },
+      {
+        "name": "Afghanistan",
+        "cases": 55
+      },
+      {
+        "name": "Albania",
+        "cases": 36
+      },
+      {
+        "name": "Zimbabwe",
+        "cases": 30
+      },
+      {
+        "name": "Algeria",
+        "cases": 26
+      },
+      {
+        "name": "Democratic Republic of Congo",
+        "cases": 23
+      },
+      {
+        "name": "Sudan",
+        "cases": 23
+      },
+      {
+        "name": "Syria",
+        "cases": 23
+      },
+      {
+        "name": "Sri Lanka",
+        "cases": 22
+      },
+      {
+        "name": "Eritrea",
+        "cases": 21
+      },
+      {
+        "name": "Nigeria",
+        "cases": 20
+      },
+      {
+        "name": "Turkey",
+        "cases": 16
+      },
+      {
+        "name": "Egypt",
+        "cases": 13
+      },
+      {
+        "name": "Ethiopia",
+        "cases": 12
+      },
+      {
+        "name": "Pakistan",
+        "cases": 11
+      },
+      {
+        "name": "Libya",
+        "cases": 10
+      }
+    ],
+    "smallNationalities": 47,
+    "smallCases": 138
+  }
+}

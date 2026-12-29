@@ -8,6 +8,8 @@
  * status of the workers, so nothing labelled with it may be tied to asylum seekers.
  * justice_context is allowed for the convictions by nationality section only, and carries the
  * same kind of status rule: the Police National Computer counts hold no immigration status.
+ * case_register is allowed for the asylum seeker crime section only (Tom, 29 December 2026): totals of
+ * court cases this site has found, never a rate, a national count or a figure beside official ones.
  */
 export const SCOPE_LABELS = [
   {
@@ -31,6 +33,12 @@ export const SCOPE_LABELS = [
     label: "Justice context",
     description:
       "Ministry of Justice conviction counts by recorded nationality, published in the convictions by nationality section only. The data hold no immigration status, so no count or ratio here is tied to asylum seekers or to any immigration status."
+  },
+  {
+    id: "case_register",
+    label: "Case register",
+    description:
+      "This site's own list of UK court cases where a source says the offender had claimed asylum or was a refugee, used in the asylum seeker crime section only. Totals of cases found, not an official statistic, not a rate and not every case."
   },
   {
     id: "context_only",

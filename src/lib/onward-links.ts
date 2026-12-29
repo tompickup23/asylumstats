@@ -3,12 +3,14 @@
  * findings and explainers. Every address comes from the helper that owns it, so a renamed
  * table, explainer or finding fails the build instead of leaving a broken link.
  *
- * Two sections are kept apart from the asylum pages by their own rules in CLAUDE.md: illegal
+ * Three sections are kept apart from the asylum pages by their own rules in CLAUDE.md: illegal
  * working (the lists do not publish the workers' immigration status) and convictions by
- * nationality (the data hold no immigration status). Their pages get site navigation only, in
+ * nationality (the data hold no immigration status), and the asylum seeker crime register (one site's
+ * list of court cases, which may not sit beside support counts). Their pages get site navigation only, in
  * words that name no topic, and their findings are never offered as "the latest finding" on a
  * page about asylum support.
  */
+import { isAsylumCrimeFinding } from "./asylum-crime-register";
 import { CONVICTIONS_FINDINGS } from "./convictions-section";
 import { ASYLUM_CRIME_SLUG } from "./explainers/asylum-crime";
 import { explainerPath, getExplainer, type Explainer } from "./explainers";
@@ -27,9 +29,9 @@ type Finding = ResearchItem & { data: ResearchItem["data"] & { headline: string 
 const slugOf = (id: string) => id.replace(/\.md$/, "");
 const convictionSlugs = new Set<string>(CONVICTIONS_FINDINGS.map((f) => f.slug));
 
-/** True for a finding in the illegal working or convictions by nationality section. */
+/** True for a finding in the illegal working, convictions by nationality or asylum seeker crime section. */
 export const findingKeptApart = (slug: string): boolean =>
-  slug.startsWith("illegal-working-") || convictionSlugs.has(slug);
+  slug.startsWith("illegal-working-") || convictionSlugs.has(slug) || isAsylumCrimeFinding(slug);
 
 /** True for an explainer in either of those sections, and for the one that says no asylum crime figure exists. */
 export const explainerKeptApart = (explainer: Pick<Explainer, "slug" | "topic">): boolean =>

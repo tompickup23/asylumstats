@@ -9,6 +9,7 @@
  * every explainer, that every link resolves to a built page or file, and that it uses no
  * dashes as punctuation.
  */
+import { ASYLUM_CRIME_HUB_PATH } from "../lib/asylum-crime-register";
 import type { APIRoute } from "astro";
 import { SITE_NAME, SITE_URL, buildAbsoluteUrl } from "../lib/site";
 import { explainerPath, getExplainers } from "../lib/explainers";
@@ -45,6 +46,7 @@ function buildLlmsTxt(): string {
     link("Convictions by nationality", "/convictions-by-nationality/", "conviction occasions on the Police National Computer by recorded nationality, 2020 to 2025, from the Ministry of Justice release of 18 December 2026: shares with ranges, an age and sex benchmark and the faults in the release. Occasions, not people; the data hold no immigration status."),
     link("Convictions by recorded nationality and offence, 2020 to 2025", "/tables/convictions-by-nationality/", "every recorded nationality, listed alphabetically, with its conviction occasions, the number expected from age and sex, and its ratio to the age and sex benchmark on the usable population measures."),
     ...NATIONALITY_PAGES.map((p) => link(`Convictions recorded under ${p.demonym} nationality`, nationalityPagePath(p.slug), "conviction occasions in England and Wales, 2020 to 2025, by offence group, against the number expected from age and sex.")),
+    link("Asylum seeker crime", ASYLUM_CRIME_HUB_PATH, "this site's own record of UK court cases where a source says the offender had claimed asylum or was a refugee before they were convicted, by type of crime and by nationality. Cases found, not an official count and not a rate."),
     link("Foreign prisoners by nationality", PRISONERS_PATH, "people held in custody in England and Wales on one day, by recorded nationality, from the Ministry of Justice quarterly tables."),
     "",
     "## Questions answered",

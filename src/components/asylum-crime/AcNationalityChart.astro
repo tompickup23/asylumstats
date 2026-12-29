@@ -1,0 +1,28 @@
+---
+/** The most common nationalities in the register, and the table of every one with ten or more cases. */
+import "../../styles/convictions.css";
+import RankedBars from "../../vendor/estate-kit/src/components/RankedBars.astro";
+import { nationalityKeys, nationalityRows, registerFigures, registerSummary } from "../../lib/asylum-crime-register";
+const { table = true } = Astro.props as { table?: boolean };
+const s = registerSummary();
+---
+<div class="cv-kit" data-fact>
+  <RankedBars set={registerFigures()} rows={nationalityKeys.map((figure) => ({ figure }))}
+    title={`Court cases in the register by nationality, ${nationalityKeys.length} countries`} classLabel="Nationality given in the source"
+    basis={`${s.stated} court cases with a nationality, ${s.from} to ${s.to}`} density="compact" site="asylumstats"
+    titlePlacement="html" sourcePlacement="html" csv={false} id="ac-nationalities" />
+  <p class="tiny">A count of cases this site has found. It does not show that one nationality is likelier than another to commit crime.</p>
+</div>
+{table && (
+  <div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label="Court cases by nationality">
+    <table>
+      <caption>Nationalities with {s.minListed} or more cases. Shares are of the {s.stated} cases where the source gives a nationality.</caption>
+      <thead><tr><th scope="col">Nationality or country given</th><th scope="col" class="num">Cases</th><th scope="col" class="num">Share</th></tr></thead>
+      <tbody>
+        {nationalityRows().map((r) => <tr><th scope="row">{r.name}</th><td class="num">{r.cases}</td><td class="num">{r.share}</td></tr>)}
+        <tr><th scope="row">{s.smallNationalities} others, fewer than {s.minListed} each</th><td class="num">{s.smallCases}</td><td class="num"></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Nationality given</th><td class="num">{s.stated}</td><td class="num">100%</td></tr></tfoot>
+    </table>
+  </div>
+)}

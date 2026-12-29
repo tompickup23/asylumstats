@@ -84,6 +84,7 @@ export function asylumCrimeExplainers(): Explainer[] {
       relatedFindings: [],
       relatedExplainers: [],
       relatedPages: [
+        { href: "/asylum-seeker-crime/", label: "The court cases this site has found" },
         { href: "/methodology/", label: "How this site checks and labels its figures" },
         { href: "/sources/", label: "Every source this site uses" }
       ]

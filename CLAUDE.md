@@ -115,6 +115,7 @@ Data refresh: `.github/workflows/refresh-data.yml` (Monday 08:00, Thursday 12:00
 
 1. **Scope discipline is law**: Only `route_specific` and `local_route_relevant` content on public pages. Generic council spending stays as `context_only` background infrastructure.
    `enforcement_context` (labels in `src/lib/scope-labels.ts`) is allowed for the illegal working section (Home Office named penalty lists, by council) and for one UK series on `/routes/`: foreign national offenders the Home Office is trying to remove who are living in the community (Tom, 24 Dec 2026; see that section). That series holds no asylum, nationality or place information, so no sentence links it to any of them. **Worker status rule:** the lists do not publish the workers' immigration status, so no sentence may link those counts to asylum seekers, and every count is "penalties on the Home Office's named lists" (an employer penalised more than once is counted each time), never "penalties issued" and never a number of employers.
+   `case_register` (same file) is allowed for the asylum seeker crime section only: this site's own totals of court cases found (see "Asylum seeker crime section").
    `justice_context` (same file) is allowed for the convictions by nationality section only: Ministry of Justice conviction occasions on the Police National Computer by recorded nationality. **Status rule:** the data hold no immigration status, so no sentence may link a count or ratio there to asylum seekers or any immigration status, and every count is "conviction occasions", never people (see "Convictions by nationality section").
 2. **Source provenance on every claim**: Every KPI, chart, and data point must have a `sourceUrl` linking to the original official publication.
 3. **Do NOT reference AI DOGE or ECA CRM**: These are internal research tools. All published content must be self-standing. Tests enforce this.
@@ -285,8 +286,23 @@ to use unless it has exactly the store's distinct penalties with the same liable
   are not counted as people.
 - Council company counts do not add up to the total (a company penalised in two councils is in each).
 - Kind is who the penalty was served on, not who owns or runs the business.
-- No company number reaches the mart. **No name tables** (Tom, 24 Dec 2026): no count, rank or share of
-  forenames or surnames of anyone on the lists or of any director, in data, copy or cards.
+- No company number reaches the mart.
+
+**Names and directors' nationality** (Tom, 29 Dec 2026: "Allow on the site too"; this replaces the "no name
+tables" rule of 24 Dec 2026). Two findings only: `illegal-working-most-common-names` and
+`illegal-working-penalties-by-director-nationality`. Data `src/data/live/illegal-working-people.json`
+(committed), built by hand with `npm run transform:penaltypeople` from private totals CI cannot see.
+Test `tests/illegal-working-people.test.ts`.
+- Counts of names, never a person: no full name, business, company number or address, and no name with a place.
+- Lists stop at ten (more only for a tie) and carry no rank number. Mohammed in its full spellings and Md or Mohd are counted apart, and said to be.
+- Never a ratio of a name's share to a baseline ("three times as common"). The article says that Mohammed also
+  comes first among controllers of UK companies in the same trades.
+- A name shows nothing about nationality, religion or immigration status, and the article says so.
+- Nationality is the one a director declared to Companies House: unverified, British includes people who became
+  British, and a nationality shows nothing about right to work. Nationalities with fewer than ten directors are
+  added together. It covers lists from April 2024 to June 2026 only.
+- Both are about people who run businesses, never the workers. The Home Office does not publish the workers'
+  nationality with the lists. No sentence links either to asylum seekers, and a civil penalty is not a conviction.
 
 **Kit forms.** Every chart and tile in the section is an Estate Kit form reading
 `src/lib/illegal-working-figures.ts` (the figure record); add a figure there, never a typed number in
@@ -404,6 +420,30 @@ call the decision an order, or say the release answers it.
 in the full table only; any police computer violence figure after 2022, or total, benchmark or trend
 including it, outside the faults block. 20A.2 is always "above the age and sex benchmark on every basis
 tested for usual residents; not tested against people not usually resident", beside the break-even shares.
+
+## Asylum seeker crime section (added 29 Dec 2026)
+
+Hub `/asylum-seeker-crime/`, findings `asylum-seeker-crime-by-type` and `asylum-seeker-crime-by-nationality`
+(category `asylum-crime`, its own group on `/findings/`). Scope label `case_register`. Tom allowed it on 29
+December 2026 ("Allow on the site"), which sets the house rule against nationality and crime aside for this
+section only. The explainer `asylum-seeker-crime-statistics` (no official figure exists) links to it and still
+carries no count.
+
+**Data.** `src/data/live/asylum-crime-register.json` (committed), totals only, from `npm run transform:asylumcrime`,
+which reads a private case list CI cannot see. Not in the refresh job. Helper `src/lib/asylum-crime-register.ts`,
+test `tests/asylum-crime-register.test.ts` (holds the prose to the data).
+
+**What gets in.** A conviction; a source we have opened that states an asylum claim or refugee status; the claim or
+status before the conviction, and not shown to be after the offence (many tribunal decisions give no offence date, and the
+type page says so: never write "before the offence"). Out: live, charged or unsentenced cases; "illegal immigrant" alone; claimed only after
+conviction; order not clear; joined a refugee parent with no claim naming them (a dependant on a family's claim is in); disputed status. One case is counted once, under its main offence.
+
+**Copy rules.** The unit is a court case in the register, never a national count, a rate, a share of asylum seekers
+or a trend (2025 and 2026 were searched hardest). No name, place, case number or link to a single case. No crime
+type by nationality table. Nationalities with fewer than ten cases are added together. Never set beside the
+Ministry of Justice convictions, prison counts, illegal working lists or support counts; the nationality page may
+say which nationalities have most asylum claims, in words. No CSV download. An error found in a case means
+rebuilding the list and the data, never editing a figure in prose alone.
 
 ## Grants register (added 23 Dec 2026)
 

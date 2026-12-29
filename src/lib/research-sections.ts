@@ -20,7 +20,8 @@ type Category =
   | "crime"
   | "send"
   | "social-care"
-  | "pressure-index";
+  | "pressure-index"
+  | "asylum-crime";
 
 export interface ResearchItem {
   id: string;
@@ -42,6 +43,7 @@ export const RESEARCH_GROUPS: Array<{ id: string; label: string; categories: Cat
   { id: "money", label: "Money and contracts", categories: ["spending", "accountability"] },
   { id: "arrivals", label: "Arrivals, decisions and returns", categories: ["routes", "backlog"] },
   { id: "local", label: "Local pressure", categories: ["pressure-index", "crime", "send", "social-care"] },
+  { id: "asylum-crime", label: "Asylum seeker crime", categories: ["asylum-crime"] },
   { id: "demographics", label: "Demographic change", categories: ["demographics"] }
 ];
 

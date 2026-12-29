@@ -1,0 +1,25 @@
+---
+/**
+ * Declared nationality of the directors of penalised companies: the ten largest non-British
+ * nationalities, and every one with ten or more directors. Self-declared, not checked, and about the
+ * people who run the companies, never the workers (CLAUDE.md, "Names and directors' nationality").
+ */
+import "../../styles/illegal-working.css";
+import "../../styles/convictions.css";
+import RankedBars from "../../vendor/estate-kit/src/components/RankedBars.astro";
+import { directorFigures, directorKeys, directorSummary } from "../../lib/illegal-working-people";
+const s = directorSummary();
+---
+<div class="cv-kit" data-fact>
+  <RankedBars set={directorFigures()} rows={directorKeys.map((figure) => ({ figure }))}
+    title="Directors of penalised companies who declared only a non-British nationality" classLabel="Nationality declared to Companies House, ten nationalities"
+    basis={`directors in post, ${s.companies} companies, lists from April 2024 to June 2026`} density="compact" site="asylumstats"
+    titlePlacement="html" sourcePlacement="html" csv={false} id="iw-director-nationality" />
+</div>
+<div class="article-table-scroll iw-table" role="region" tabindex="0" aria-label="Directors by declared nationality">
+  <table>
+    <caption>Declared nationality of {s.people} directors. Nationalities with fewer than {s.minListed} directors are added together.</caption>
+    <thead><tr><th scope="col">Nationality declared</th><th scope="col" class="num">Directors</th><th scope="col" class="num">Share</th></tr></thead>
+    <tbody>{s.rows.map((r) => <tr><th scope="row">{r.name}</th><td class="num">{r.people}</td><td class="num">{r.share}</td></tr>)}</tbody>
+  </table>
+</div>

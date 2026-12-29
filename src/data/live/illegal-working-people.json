@@ -1,0 +1,356 @@
+{
+  "$note": "Names and declared nationality of people behind penalties on the Home Office's named lists. Totals only. See CLAUDE.md, Who is named.",
+  "names": {
+    "lists": {
+      "from": "2008-07",
+      "to": "2026-06"
+    },
+    "officersRead": "2026-12-14",
+    "soleTraders": {
+      "first": {
+        "people": 3090,
+        "list": [
+          {
+            "name": "Mohammed",
+            "people": 277
+          },
+          {
+            "name": "Abdul",
+            "people": 58
+          },
+          {
+            "name": "Ali",
+            "people": 33
+          },
+          {
+            "name": "Ahmed",
+            "people": 20
+          },
+          {
+            "name": "Khalid",
+            "people": 16
+          },
+          {
+            "name": "Md or Mohd",
+            "people": 16
+          },
+          {
+            "name": "Imran",
+            "people": 15
+          },
+          {
+            "name": "Amir",
+            "people": 14
+          },
+          {
+            "name": "Hassan",
+            "people": 14
+          },
+          {
+            "name": "Syed",
+            "people": 13
+          }
+        ],
+        "inputSha256": "cef20676e06d304223ada4c815e4f274d4b2e729bbdb380cd38351f5681e4a05"
+      },
+      "last": {
+        "people": 3094,
+        "list": [
+          {
+            "name": "Ahmed",
+            "people": 123
+          },
+          {
+            "name": "Ali",
+            "people": 115
+          },
+          {
+            "name": "Hussain",
+            "people": 106
+          },
+          {
+            "name": "Khan",
+            "people": 87
+          },
+          {
+            "name": "Miah",
+            "people": 77
+          },
+          {
+            "name": "Singh",
+            "people": 67
+          },
+          {
+            "name": "Mohammed",
+            "people": 47
+          },
+          {
+            "name": "Chen",
+            "people": 46
+          },
+          {
+            "name": "Rahman",
+            "people": 43
+          },
+          {
+            "name": "Uddin",
+            "people": 37
+          }
+        ],
+        "inputSha256": "d19bd309edc45db1550d849166317c7fe8120dcbaae6e318631d03c3967932b9"
+      }
+    },
+    "directors": {
+      "first": {
+        "people": 8119,
+        "list": [
+          {
+            "name": "Mohammed",
+            "people": 531
+          },
+          {
+            "name": "Abdul",
+            "people": 105
+          },
+          {
+            "name": "Ali",
+            "people": 68
+          },
+          {
+            "name": "Md or Mohd",
+            "people": 58
+          },
+          {
+            "name": "Syed",
+            "people": 53
+          },
+          {
+            "name": "Ahmed",
+            "people": 40
+          },
+          {
+            "name": "John",
+            "people": 33
+          },
+          {
+            "name": "Andrew",
+            "people": 32
+          },
+          {
+            "name": "Mustafa",
+            "people": 30
+          },
+          {
+            "name": "David",
+            "people": 28
+          },
+          {
+            "name": "Hassan",
+            "people": 28
+          }
+        ],
+        "inputSha256": "4a912b9d8b6b6488ff3245de6866c8f58c6d0c123bed25af05e12177fba7f1d7"
+      },
+      "last": {
+        "people": 8118,
+        "list": [
+          {
+            "name": "Ahmed",
+            "people": 265
+          },
+          {
+            "name": "Ali",
+            "people": 205
+          },
+          {
+            "name": "Miah",
+            "people": 176
+          },
+          {
+            "name": "Hussain",
+            "people": 165
+          },
+          {
+            "name": "Khan",
+            "people": 165
+          },
+          {
+            "name": "Singh",
+            "people": 159
+          },
+          {
+            "name": "Rahman",
+            "people": 126
+          },
+          {
+            "name": "Choudhury",
+            "people": 102
+          },
+          {
+            "name": "Patel",
+            "people": 82
+          },
+          {
+            "name": "Chen",
+            "people": 81
+          }
+        ],
+        "inputSha256": "da0928d68692d37dcba6bdd631fe65d0c671491a8ad38d0fc8037106cd300151"
+      }
+    }
+  },
+  "directorNationality": {
+    "lists": {
+      "from": "2024-04",
+      "to": "2026-06"
+    },
+    "read": "2026-12-29",
+    "minListed": 10,
+    "penalised": {
+      "companies": 2192,
+      "posts": 2438,
+      "people": 2411,
+      "british": 1435,
+      "dual": 5,
+      "nonBritish": 960,
+      "unstated": 11,
+      "several": 1,
+      "listed": [
+        {
+          "name": "Indian",
+          "people": 129
+        },
+        {
+          "name": "Chinese",
+          "people": 85
+        },
+        {
+          "name": "Romanian",
+          "people": 75
+        },
+        {
+          "name": "Iraqi",
+          "people": 67
+        },
+        {
+          "name": "Turkish",
+          "people": 59
+        },
+        {
+          "name": "Albanian",
+          "people": 57
+        },
+        {
+          "name": "Iranian",
+          "people": 53
+        },
+        {
+          "name": "Pakistani",
+          "people": 51
+        },
+        {
+          "name": "Italian",
+          "people": 32
+        },
+        {
+          "name": "Bangladeshi",
+          "people": 28
+        },
+        {
+          "name": "Bulgarian",
+          "people": 26
+        },
+        {
+          "name": "Irish",
+          "people": 22
+        },
+        {
+          "name": "Sri Lankan",
+          "people": 22
+        },
+        {
+          "name": "Polish",
+          "people": 21
+        },
+        {
+          "name": "Portuguese",
+          "people": 16
+        },
+        {
+          "name": "French",
+          "people": 15
+        },
+        {
+          "name": "Vietnamese",
+          "people": 13
+        },
+        {
+          "name": "Greek",
+          "people": 11
+        },
+        {
+          "name": "Afghan",
+          "people": 10
+        },
+        {
+          "name": "Dutch",
+          "people": 10
+        },
+        {
+          "name": "Filipino",
+          "people": 10
+        }
+      ],
+      "smallNationalities": 57,
+      "smallPeople": 149
+    },
+    "baseline": {
+      "read": "2026-12-14",
+      "companies": 1000,
+      "people": 1309,
+      "british": 966,
+      "nonBritish": 339
+    },
+    "owners": {
+      "snapshot": "2026-12-28",
+      "companies": 2051,
+      "british": 1314,
+      "nonBritish": 903,
+      "dual": 3,
+      "top": [
+        {
+          "name": "Indian",
+          "people": 124
+        },
+        {
+          "name": "Chinese",
+          "people": 89
+        },
+        {
+          "name": "Iraqi",
+          "people": 62
+        },
+        {
+          "name": "Turkish",
+          "people": 59
+        },
+        {
+          "name": "Romanian",
+          "people": 59
+        },
+        {
+          "name": "Albanian",
+          "people": 58
+        },
+        {
+          "name": "Iranian",
+          "people": 51
+        },
+        {
+          "name": "Pakistani",
+          "people": 49
+        }
+      ]
+    }
+  }
+}

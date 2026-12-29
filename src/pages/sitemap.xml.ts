@@ -15,6 +15,7 @@ import { hubChangedOn } from "../lib/illegal-working-figures";
 import { SECTION_CHANGED_ON as CONVICTIONS_CHANGED_ON } from "../lib/convictions-figures";
 import { CONVICTIONS_HUB_PATH, CONVICTIONS_TABLE_PATH, NATIONALITY_PAGES, NATIONALITY_PAGES_ADDED, nationalityPagePath } from "../lib/convictions-section";
 import { PRISONERS_PATH, prisonSource } from "../lib/prison-nationality";
+import { ASYLUM_CRIME_ADDED, ASYLUM_CRIME_HUB_PATH } from "../lib/asylum-crime-register";
 import { arrangeNews } from "../lib/research-sections";
 import { findingModifiedDate } from "../lib/finding-dates";
 import {
@@ -99,6 +100,7 @@ export const GET: APIRoute = async () => {
   lastmod.set(CONVICTIONS_HUB_PATH, ukDateTime(CONVICTIONS_CHANGED_ON, "00:00"));
   lastmod.set(CONVICTIONS_TABLE_PATH, ukDateTime(CONVICTIONS_CHANGED_ON, "00:00"));
   for (const p of NATIONALITY_PAGES) lastmod.set(nationalityPagePath(p.slug), ukDateTime(NATIONALITY_PAGES_ADDED, "00:00"));
+  lastmod.set(ASYLUM_CRIME_HUB_PATH, ukDateTime(ASYLUM_CRIME_ADDED, "00:00"));
   lastmod.set(PRISONERS_PATH, ukDateTime(prisonSource.published, "00:00"));
 
   // /cost/ prices the Home Office count at published rates, so it changes when any of its
