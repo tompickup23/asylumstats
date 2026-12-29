@@ -26,17 +26,17 @@ const DRAFTS = CONVICTIONS_FINDINGS.filter((f) => isDraft(f.slug)).map((f) => `/
 const BANNED = /\b(offenders?|criminals?|migrants?|foreigners?|crime rates?|propensity|worst|highest|lowest|ranked|ranking|league)\b|\basylum\b/i;
 
 describe("convictions section: header menu", () => {
-  const research = frame.header.sections.find((s) => s.id === "research")!;
+  const menu = frame.header.sections.find((s) => s.id === "crime")!;
 
-  it("lists the hub in the Research menu, after illegal working", () => {
-    const hrefs = research.links.map((l) => l.href);
+  it("lists the hub in the Crime and enforcement menu, after illegal working", () => {
+    const hrefs = menu.links.map((l) => l.href);
     expect(hrefs).toContain(CONVICTIONS_HUB_PATH);
     expect(hrefs.indexOf(CONVICTIONS_HUB_PATH)).toBe(hrefs.indexOf("/illegal-working/") + 1);
   });
 
   it("records the link in the frame's link map, and its words keep the copy rules", () => {
-    expect(frame.linkMap.some((l) => l.href === CONVICTIONS_HUB_PATH && l.goes === "sections.research")).toBe(true);
-    const link = research.links.find((l) => l.href === CONVICTIONS_HUB_PATH)!;
+    expect(frame.linkMap.some((l) => l.href === CONVICTIONS_HUB_PATH && l.goes === "sections.crime")).toBe(true);
+    const link = menu.links.find((l) => l.href === CONVICTIONS_HUB_PATH)!;
     expect(`${link.label} ${link.description}`).not.toMatch(BANNED);
     expect(link.description).not.toMatch(/\d/);
   });

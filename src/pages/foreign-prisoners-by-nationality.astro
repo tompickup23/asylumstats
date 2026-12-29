@@ -24,7 +24,7 @@ const description = `${s.foreign} foreign nationals were in prison in England an
 const columns = [...new Set(s.listed.map((r) => r.region))].map((region) => ({ region, rows: s.listed.filter((r) => r.region === region) }));
 ---
 
-<BaseLayout title={title} brandTitle={false} description={description} structuredData={[breadcrumbListNode(crumbs, pageUrl)]}>
+<BaseLayout title={title} brandTitle={false} description={description} image="/og/foreign-prisoners-by-nationality.png" structuredData={[breadcrumbListNode(crumbs, pageUrl)]}>
   <Breadcrumbs items={crumbs} />
   <article class="cv-hub shell">
     <p class="cv-kicker">Prison population</p>

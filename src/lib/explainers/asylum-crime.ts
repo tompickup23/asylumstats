@@ -16,7 +16,7 @@ export function asylumCrimeExplainers(): Explainer[] {
   return [
     {
       slug: ASYLUM_CRIME_SLUG,
-      topic: "numbers",
+      topic: "asylumCrime",
       question: "Are there crime statistics for asylum seekers in the UK?",
       seoTitle: "Asylum seeker crime statistics: what is and is not published",
       seoDescription: "No official national figure counts crimes by asylum seekers in the UK. What is published, why it cannot say, and which claims are wrong.",

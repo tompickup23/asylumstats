@@ -10,10 +10,9 @@
  * words that name no topic, and their findings are never offered as "the latest finding" on a
  * page about asylum support.
  */
-import { isAsylumCrimeFinding } from "./asylum-crime-register";
-import { CONVICTIONS_FINDINGS } from "./convictions-section";
 import { ASYLUM_CRIME_SLUG } from "./explainers/asylum-crime";
 import { explainerPath, getExplainer, type Explainer } from "./explainers";
+import { keptApartSection } from "./kept-apart";
 import { TABLES_HUB, getLeagueTable, tablePath } from "./league-tables";
 import { newestFirst, type ResearchItem } from "./research-sections";
 
@@ -27,11 +26,9 @@ export interface OnwardLink {
 type Finding = ResearchItem & { data: ResearchItem["data"] & { headline: string } };
 
 const slugOf = (id: string) => id.replace(/\.md$/, "");
-const convictionSlugs = new Set<string>(CONVICTIONS_FINDINGS.map((f) => f.slug));
 
 /** True for a finding in the illegal working, convictions by nationality or asylum seeker crime section. */
-export const findingKeptApart = (slug: string): boolean =>
-  slug.startsWith("illegal-working-") || convictionSlugs.has(slug) || isAsylumCrimeFinding(slug);
+export const findingKeptApart = (slug: string): boolean => keptApartSection(slug) !== undefined;
 
 /** True for an explainer in either of those sections, and for the one that says no asylum crime figure exists. */
 export const explainerKeptApart = (explainer: Pick<Explainer, "slug" | "topic">): boolean =>

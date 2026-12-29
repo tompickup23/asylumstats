@@ -35,11 +35,15 @@
         "links": [
           { "href": "/explained/", "label": "Explained", "description": "Asylum questions, answered" },
           { "href": "/findings/", "label": "Findings", "description": "Investigations and latest" },
+          { "href": "/news/", "label": "News", "description": "Dated pieces on this week's releases" },
+          { "href": "/releases/", "label": "Releases", "description": "Version history" }
+        ] },
+      { "id": "crime", "label": "Crime and enforcement", "description": "Four separate records, never added together",
+        "links": [
           { "href": "/illegal-working/", "label": "Illegal working", "description": "Named penalties, by council" },
           { "href": "/convictions-by-nationality/", "label": "Convictions by nationality", "description": "Conviction occasions, by recorded nationality" },
           { "href": "/asylum-seeker-crime/", "label": "Asylum seeker crime", "description": "Court cases, by type and nationality" },
-          { "href": "/news/", "label": "News", "description": "Dated pieces on this week's releases" },
-          { "href": "/releases/", "label": "Releases", "description": "Version history" }
+          { "href": "/foreign-prisoners-by-nationality/", "label": "Foreign prisoners", "description": "People held in prison, by nationality" }
         ] },
       { "id": "about", "label": "About", "description": "How the figures are made and who publishes them",
         "links": [
@@ -56,6 +60,7 @@
     "header.sections[explore].description: \"Places, regions and the national picture\"",
     "header.sections[money].description: \"Where asylum money goes, and how much of it is itemised\"",
     "header.sections[research].description: \"Investigations, explainers and dated news\"",
+    "header.sections[crime].label and description: \"Crime and enforcement\", \"Four separate records, never added together\" (new, 29 December 2026)",
     "header.sections[about].description: \"How the figures are made and who publishes them\"",
     "header.sections[money].links[/what-the-home-office-publishes/].description: \"What is spent, and what is itemised\" (was \"£4.9bn spent, £540m itemised\": a menu line carries no figure)",
     "header.sections[explore].links[/regional/].description: \"English regions and the nations\" (was \"9 English regions + nations\": no figure)",
@@ -84,9 +89,10 @@
     { "where": "header", "label": "Compare", "href": "/compare/", "goes": "sections.money" },
     { "where": "header", "label": "Explained", "href": "/explained/", "goes": "sections.research" },
     { "where": "header", "label": "Findings", "href": "/findings/", "goes": "sections.research" },
-    { "where": "header", "label": "Illegal working", "href": "/illegal-working/", "goes": "sections.research" },
-    { "where": "header", "label": "Convictions by nationality", "href": "/convictions-by-nationality/", "goes": "sections.research", "note": "added 18 December 2026 with the convictions by nationality section (PR 239)" },
-    { "where": "header", "label": "Asylum seeker crime", "href": "/asylum-seeker-crime/", "goes": "sections.research", "note": "added 29 December 2026 with the asylum seeker crime section" },
+    { "where": "header", "label": "Illegal working", "href": "/illegal-working/", "goes": "sections.crime" },
+    { "where": "header", "label": "Convictions by nationality", "href": "/convictions-by-nationality/", "goes": "sections.crime", "note": "added 18 December 2026 with the convictions by nationality section (PR 239)" },
+    { "where": "header", "label": "Asylum seeker crime", "href": "/asylum-seeker-crime/", "goes": "sections.crime", "note": "added 29 December 2026 with the asylum seeker crime section" },
+    { "where": "header", "label": "Foreign prisoners", "href": "/foreign-prisoners-by-nationality/", "goes": "sections.crime", "note": "added 29 December 2026 with the Crime and enforcement menu, which took the three links above out of Research" },
     { "where": "header", "label": "News", "href": "/news/", "goes": "sections.research" },
     { "where": "header", "label": "Releases", "href": "/releases/", "goes": "sections.research" },
     { "where": "header", "label": "Methodology", "href": "/methodology/", "goes": "sections.about" },

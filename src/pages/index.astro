@@ -16,6 +16,7 @@ import { smallBoatsCardContext as smallBoatsCardContextLead } from "../lib/small
 import { getPublicPlaceAreas, slugifyAreaName, SITE_URL } from "../lib/site";
 import { getCollection } from "astro:content";
 import { findingDisplayDate, findingIsRevised, formatFindingDate } from "../lib/finding-dates";
+import BrowseTopics from "../components/BrowseTopics.astro";
 import { arrangeResearch } from "../lib/research-sections";
 import { PER_TAXPAYER_GBP, TOTAL_GBP_M, UK_TAXPAYERS, UK_TAXPAYERS_SOURCE } from "../lib/true-cost";
 import { loadAsylumCostReconciliation, formatGbpShort } from "../lib/ho-spend";
@@ -394,6 +395,8 @@ const heroStats = [
     </div>
     <a href="/findings/" class="cta-link">All research and findings &rarr;</a>
   </section>
+
+  <BrowseTopics />
 
   <!-- ═══ COST STRIP ═══ -->
   <section class="cost-strip shell">

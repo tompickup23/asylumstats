@@ -59,7 +59,10 @@ const questions = getExplainers();
 
   {groups.map((group) => (
     <section class="research-section shell" id={group.id} aria-labelledby={`${group.id}-title`}>
-      <h2 id={`${group.id}-title`} class="research-label">{group.label}</h2>
+      <div class="research-label-row">
+        <h2 id={`${group.id}-title`} class="research-label">{group.label}</h2>
+        {group.hub && <a href={group.hub} class="research-more">{group.linkText} &rarr;</a>}
+      </div>
       <div class="research-grid">
         {group.items.map((item) => <FindingCard finding={item} />)}
       </div>
