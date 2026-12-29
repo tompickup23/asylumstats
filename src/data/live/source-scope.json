@@ -268,5 +268,14 @@
     "publiclyIncluded": "yes",
     "use": "Grant payment lines the Home Office published for unaccompanied children, leaving care, Afghan, resettlement and regional partnership schemes (the children's and leaving care lines are drawn on the tables and place pages), matched to a scheme by the reference in each transaction number and to a council by name. Published transactions, never added to amounts awarded, council returns or audited accounts. Payments under £25,000 are not published.",
     "sourceUrl": "https://www.gov.uk/government/collections/home-office-spending"
+  },
+  {
+    "name": "Asylum seeker crime register (court cases, 1992 to 2026)",
+    "type": "compiled by this site",
+    "coverage": "United Kingdom, court cases ending in a conviction found in published sources",
+    "scope": "case_register",
+    "publiclyIncluded": "yes",
+    "use": "Totals of court cases where a source says the offender had claimed asylum or was a refugee before they were convicted, by type of offence and by nationality. Cases found, not every case; not an official statistic, a rate or a trend.",
+    "sourceUrl": "https://asylumstats.co.uk/asylum-seeker-crime/"
   }
 ]

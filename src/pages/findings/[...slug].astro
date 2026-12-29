@@ -15,6 +15,7 @@ import { FINDING_VIDEOS, videoObjectNode } from "../../lib/finding-videos";
 import { SITE_URL } from "../../lib/site-identity";
 import { newsHeadline } from "../../lib/news";
 import { isDraft } from "../../lib/research-sections";
+import { isAsylumCrimeFinding } from "../../lib/asylum-crime-register";
 import { CONVICTIONS_FINDINGS } from "../../lib/convictions-section";
 
 export async function getStaticPaths() {
@@ -51,6 +52,7 @@ const relatedFindings = allFindings
       f.data.category === finding.data.category &&
       isIllegalWorking(f.id) === isIllegalWorking(finding.id) &&
       isConvictions(f.id) === isConvictions(finding.id) &&
+      isAsylumCrimeFinding(f.id) === isAsylumCrimeFinding(finding.id) &&
       f.id !== finding.id &&
       !f.data.superseded_by &&
       !f.data.draft

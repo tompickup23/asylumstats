@@ -31,6 +31,8 @@
     "transform:penalties": "node scripts/transform/transform-illegal-working-penalties.mjs",
     "ingest:penalties": "npm run transform:penalties",
     "fetch:convictions": "node scripts/fetch/fetch-pnc-nationality.mjs",
+    "transform:penaltypeople": "node scripts/transform/transform-penalty-list-people.mjs",
+    "transform:asylumcrime": "node scripts/transform/transform-asylum-crime-register.mjs",
     "transform:convictions": "node scripts/transform/transform-convictions-nationality.mjs",
     "ingest:convictions": "npm run fetch:convictions && npm run transform:convictions",
     "fetch:prisons": "node scripts/fetch/fetch-prison-nationality.mjs",

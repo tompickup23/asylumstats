@@ -17,6 +17,9 @@ import IwIssuedCollected from "./illegal-working/IwIssuedCollected.astro";
 import IwAuditedAccounts from "./illegal-working/IwAuditedAccounts.astro";
 import CvTrends from "./convictions/CvTrends.astro";
 import CvFaults from "./convictions/CvFaults.astro";
+import AcTypeChart from "./asylum-crime/AcTypeChart.astro";
+import IwDirectorNationality from "./illegal-working/IwDirectorNationality.astro";
+import AcNationalityChart from "./asylum-crime/AcNationalityChart.astro";
 
 export interface FindingInsert {
   anchor: string;
@@ -44,5 +47,8 @@ export const FINDING_INSERTS: Record<string, FindingInsert[]> = {
     { anchor: "iw-audited", component: IwAuditedAccounts }
   ],
   "convictions-raw-rises-and-per-head": [{ anchor: "cv-trends", component: CvTrends }],
-  "convictions-release-withheld-and-wrong": [{ anchor: "cv-faults", component: CvFaults }]
+  "convictions-release-withheld-and-wrong": [{ anchor: "cv-faults", component: CvFaults }],
+  "illegal-working-penalties-by-director-nationality": [{ anchor: "iw-directors-chart", component: IwDirectorNationality }],
+  "asylum-seeker-crime-by-type": [{ anchor: "ac-types", component: AcTypeChart }],
+  "asylum-seeker-crime-by-nationality": [{ anchor: "ac-nationalities", component: AcNationalityChart }]
 };

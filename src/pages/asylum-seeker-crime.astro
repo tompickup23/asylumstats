@@ -1,0 +1,92 @@
+---
+/**
+ * Asylum seeker crime: the register's hub (scope label case_register). Totals only, no names or places.
+ * The register is this site's own list of court cases, so every figure says what it is a count of.
+ */
+import "../styles/convictions.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import MoreFromSite from "../components/MoreFromSite.astro";
+import ShareButton from "../components/ShareButton.astro";
+import AcTypeChart from "../components/asylum-crime/AcTypeChart.astro";
+import AcNationalityChart from "../components/asylum-crime/AcNationalityChart.astro";
+import { ASYLUM_CRIME_SLUG } from "../lib/explainers/asylum-crime";
+import { asylumCrimeFindingPath, registerSummary } from "../lib/asylum-crime-register";
+import { breadcrumbListNode, buildAbsoluteUrl } from "../lib/site";
+
+const s = registerSummary();
+const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
+const crumbs = [{ label: "Asylum seeker crime" }];
+const title = `Asylum seeker crime UK: ${s.cases} court cases`;
+const description = `${s.cases} UK court cases involving asylum seekers and refugees, by type of crime and by nationality. No official count is published.`;
+---
+
+<BaseLayout title={title} description={description} structuredData={[breadcrumbListNode(crumbs, pageUrl)]}>
+  <Breadcrumbs items={crumbs} />
+  <article class="cv-hub shell">
+    <p class="cv-kicker">Asylum seeker crime</p>
+    <h1>Asylum seeker crime in the UK: what {s.cases} court cases show</h1>
+    <p class="lede">
+      The government does not publish how many asylum seekers are convicted of crimes. So this site has started its own record. It holds
+      {" "}{s.cases} UK court cases that ended in a conviction and where a source says the offender had claimed asylum, was part of a
+      family's claim, or had come as a refugee, before they were convicted.
+    </p>
+    <p>
+      The record is not complete and never will be. It cannot show how many crimes asylum seekers commit, or whether they commit more or
+      fewer than anyone else. It shows what is in the cases that tribunals, courts, police and reporters have published.
+    </p>
+
+    <section aria-labelledby="ac-type">
+      <h2 id="ac-type">By type of crime</h2>
+      <AcTypeChart table={false} />
+      <p><a href={asylumCrimeFindingPath("asylum-seeker-crime-by-type")}>Asylum seeker crime by type</a>: every group, and why the source of a case changes the mix.</p>
+    </section>
+
+    <section aria-labelledby="ac-nat">
+      <h2 id="ac-nat">By nationality</h2>
+      <AcNationalityChart table={false} />
+      <p><a href={asylumCrimeFindingPath("asylum-seeker-crime-by-nationality")}>Asylum seeker crime by nationality</a>: every nationality with {s.minListed} or more cases.</p>
+    </section>
+
+    <section aria-labelledby="ac-in">
+      <h2 id="ac-in">What gets into the register</h2>
+      <ul class="cv-links">
+        <li><strong>A conviction.</strong> Charges, live cases and people waiting to be sentenced are left out.</li>
+        <li><strong>A source that states the asylum link.</strong> The words "illegal immigrant" or "migrant" are not enough. Nor is a foreign name or nationality.</li>
+        <li><strong>The right order.</strong> The claim or refugee status has to come before the conviction. People who claimed asylum only later are left out, as are cases where the source shows the claim came after the offence or does not make the order clear.</li>
+        <li><strong>One case, counted once.</strong> A case can have more than one offence or defendant. It is counted once, under its main offence.</li>
+        <li><strong>Refused claims count.</strong> The register covers people waiting for a decision, people refused asylum, people granted it and people who were part of a family's claim. Some had since been given leave to stay on other grounds, or had become British.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="ac-src">
+      <h2 id="ac-src">Where the cases come from</h2>
+      <p>
+        {s.tribunal} come from published Upper Tribunal immigration decisions, {s.appeal} from Court of Appeal judgments, and {s.reports} from
+        news, police, prosecution and court reports. The earliest is from {s.from}. {s.recent} are from 2025 and 2026, because those years were
+        searched hardest. That is not evidence of a rise.
+      </p>
+      <p>
+        No person is named here. Many tribunal decisions are anonymised by order, and the point of the record is the pattern, not the
+        individual.
+      </p>
+    </section>
+
+    <section aria-labelledby="ac-more">
+      <h2 id="ac-more">What the government says</h2>
+      <p>
+        <a href={`/explained/${ASYLUM_CRIME_SLUG}/`}>Asylum seeker crime statistics</a> sets out what ministers have told Parliament, why
+        no official figure exists, and which popular percentages failed checking.
+      </p>
+    </section>
+    <p class="tiny">Source: Asylum Stats register of court cases, as at {s.asOf}. Compiled by this site. Not an official statistic.</p>
+    <div class="cv-share"><ShareButton url={pageUrl} title={title} text={description} /></div>
+  </article>
+  <MoreFromSite keptApart maxWidth={960} />
+</BaseLayout>
+
+<style>
+  .cv-hub p { margin: 0 0 1rem; }
+  .cv-hub p a,
+  .cv-hub li a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.15em; }
+</style>

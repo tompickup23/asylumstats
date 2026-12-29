@@ -117,6 +117,7 @@ const INDEXABLE_STATIC_PATHS = [
   "/illegal-working/",
   "/convictions-by-nationality/",
   "/tables/convictions-by-nationality/",
+  "/asylum-seeker-crime/",
   ...NATIONALITY_PAGES.map((p) => nationalityPagePath(p.slug)),
   "/foreign-prisoners-by-nationality/",
   "/entities/",

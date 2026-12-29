@@ -1,0 +1,25 @@
+---
+/** The ten most common offence types in the register, and the full table with the source split. */
+import "../../styles/convictions.css";
+import RankedBars from "../../vendor/estate-kit/src/components/RankedBars.astro";
+import { registerFigures, registerSummary, typeKeys, typeRows } from "../../lib/asylum-crime-register";
+const { table = true } = Astro.props as { table?: boolean };
+const s = registerSummary();
+---
+<div class="cv-kit" data-fact>
+  <RankedBars set={registerFigures()} rows={typeKeys.map((figure) => ({ figure }))}
+    title="Court cases in the register by type of offence, ten groups" classLabel="Main offence in each case, United Kingdom"
+    basis={`${s.cases} court cases, ${s.from} to ${s.to}`} density="compact" site="asylumstats"
+    titlePlacement="html" sourcePlacement="html" csv={false} id="ac-types" />
+  <p class="tiny">Cases this site has found, not all cases. Not a rate, and not an official figure.</p>
+</div>
+{table && (
+  <div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label="Court cases by type of offence and kind of source">
+    <table>
+      <caption>All {s.cases} cases by main offence. Decisions are tribunal decisions and Court of Appeal judgments. Reports are news, police, prosecution and court reports.</caption>
+      <thead><tr><th scope="col">Main offence</th><th scope="col" class="num">Cases</th><th scope="col" class="num">Share</th><th scope="col" class="num">Decisions</th><th scope="col" class="num">Reports</th></tr></thead>
+      <tbody>{typeRows().map((r) => <tr><th scope="row">{r.name}</th><td class="num">{r.cases}</td><td class="num">{r.share}</td><td class="num">{r.decisions}</td><td class="num">{r.reports}</td></tr>)}</tbody>
+      <tfoot><tr><th scope="row">All cases</th><td class="num">{s.cases}</td><td class="num">100%</td><td class="num">{s.decisions}</td><td class="num">{s.reports}</td></tr></tfoot>
+    </table>
+  </div>
+)}
