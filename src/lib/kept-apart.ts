@@ -28,6 +28,17 @@ export const KEPT_APART: Record<KeptApartSection["id"], KeptApartSection> = {
 
 const convictionSlugs = new Set<string>(CONVICTIONS_FINDINGS.map((f) => f.slug));
 
+/**
+ * Findings on foreign national offenders (Home Office counts with no asylum information). They have no
+ * landing page, so they sit under Findings, but like the sections above their figures are not drawn beside
+ * others in Latest and they are not offered or related to on pages about asylum.
+ */
+export const FOREIGN_OFFENDER_PREFIX = "foreign-offenders-";
+export const isForeignOffenderFinding = (id: string): boolean => id.startsWith(FOREIGN_OFFENDER_PREFIX);
+
+/** True for a finding whose figure may not sit beside another's: any section above, or foreign offenders. */
+export const drawnAlone = (id: string): boolean => keptApartSection(id) !== undefined || isForeignOffenderFinding(id);
+
 /** The section a finding belongs to, by slug or file name, or undefined for every other finding. */
 export function keptApartSection(id: string): KeptApartSection | undefined {
   const slug = id.replace(/\.md$/, "");

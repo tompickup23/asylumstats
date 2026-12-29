@@ -12,7 +12,7 @@
  */
 import { ASYLUM_CRIME_SLUG } from "./explainers/asylum-crime";
 import { explainerPath, getExplainer, type Explainer } from "./explainers";
-import { keptApartSection } from "./kept-apart";
+import { drawnAlone } from "./kept-apart";
 import { TABLES_HUB, getLeagueTable, tablePath } from "./league-tables";
 import { newestFirst, type ResearchItem } from "./research-sections";
 
@@ -27,8 +27,8 @@ type Finding = ResearchItem & { data: ResearchItem["data"] & { headline: string 
 
 const slugOf = (id: string) => id.replace(/\.md$/, "");
 
-/** True for a finding in the illegal working, convictions by nationality or asylum seeker crime section. */
-export const findingKeptApart = (slug: string): boolean => keptApartSection(slug) !== undefined;
+/** True for a finding in the illegal working, convictions by nationality or asylum seeker crime section, or on foreign offenders. */
+export const findingKeptApart = (slug: string): boolean => drawnAlone(slug);
 
 /** True for an explainer in either of those sections, and for the one that says no asylum crime figure exists. */
 export const explainerKeptApart = (explainer: Pick<Explainer, "slug" | "topic">): boolean =>

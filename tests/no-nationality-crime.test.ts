@@ -46,6 +46,13 @@ const CONVICTIONS_FILES = new Set<string>(CONVICTIONS_FINDINGS.map((f) => `${f.s
  */
 const isRegisterFile = (file: string) => file.startsWith("asylum-seeker-crime-");
 
+/**
+ * Findings on foreign national offenders (Tom, 29 December 2026: "Do the 2 crime suggestions"): Home Office
+ * counts of people it is trying to remove, and of returns by offence. tests/foreign-offenders.test.ts holds
+ * them to naming no nationality and tying no figure to asylum.
+ */
+const isForeignOffenderFile = (file: string) => file.startsWith("foreign-offenders-");
+
 const paragraphs = (text: string) =>
   text
     .replace(/^---[\s\S]*?\n---\n/, "")
@@ -59,7 +66,7 @@ describe("no nationality-to-crime prose in findings", () => {
       for (const p of paragraphs(readFileSync(join(FINDINGS, file), "utf8"))) {
         if (!CRIME.test(p) || !NATIONALITY.test(p)) continue;
         if (CONVICTIONS_FILES.has(file) && !/\basylum\b(?! stats)/i.test(p)) continue;
-        if (isRegisterFile(file)) continue;
+        if (isRegisterFile(file) || isForeignOffenderFile(file)) continue;
         if (ALLOWED.some((a) => a.file === file && p.includes(a.contains))) continue;
         hits.push(`${file}: ${p.slice(0, 120).replace(/\s+/g, " ")}`);
       }

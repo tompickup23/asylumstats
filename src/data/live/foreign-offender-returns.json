@@ -1,0 +1,296 @@
+{
+ "scope": "enforcement_context",
+ "basis": "published_statistic",
+ "unit": "returns of foreign national offenders from the UK, enforced, voluntary and at port",
+ "period": "year ending June 2026",
+ "source": {
+  "publisher": "Home Office",
+  "title": "Returns summary tables, year ending September 2026",
+  "landing": "https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables",
+  "sourceUrl": "https://assets.publishing.service.gov.uk/media/6b0473d3992d28898996bcb3/returns-summary-sep-2026-tables.ods",
+  "file": "returns-summary-sep-2026-tables.ods",
+  "sha256": "8226a7bea262dbd2d806cc94f6d52aff076f51d901592f154f6fc089f7fe8eb8",
+  "published": "2026-11-26",
+  "table": "Ret_02d",
+  "tableTitle": "Ret_02d: Returns of foreign national offenders from the UK by offence group and sentence length group, year ending June 2026 [Notes 1 to 4, 17, 20 to 27]"
+ },
+ "notes": [
+  {
+   "number": 4,
+   "text": "Data for the most recent 7 quarters is provisional."
+  },
+  {
+   "number": 17,
+   "text": "A foreign national offender (FNO) (previously referred to as a ‘foreign national prisoner’) is someone who: is not a British citizen; and is/was convicted in the UK of any criminal offence, or abroad for a serious criminal offence. FNOs can be convicted and have served their sentence while on remand, or may be given a suspended sentence, so would not necessarily have been sent to prison. Differences in the numbers of FNO returns across nationalities should not be interpreted as differences in offending rates. These figures relate only to FNOs who left the UK. Caution should be taken on direct comparisons with wider population counts taking account of demographic factors, differences in what is being counted, and changes over time."
+  },
+  {
+   "number": 20,
+   "text": "Offence group is based on the conviction that triggered the deportation order, the \"primary offence\", and may not represent the individual's full offending history. In most cases the primary offence is the most serious offence. However, if an individual committed an offence after the deportation order was issued, or if there are unknown convictions from foreign countries, these offences may not be reflected in the data. Where information on the “primary offence” is incomplete, the offence associated with the conviction with the longest sentence length is used instead."
+  },
+  {
+   "number": 21,
+   "text": "“Other” includes offences that do not clearly map to one of the main offence categories, including ambiguous, mixed, or low-volume offence descriptions in the administrative data. It also includes cases where offence data is not explicitly recorded."
+  },
+  {
+   "number": 22,
+   "text": "Offence group and sentence length group details are derived from data caseworkers enter on to Home Office administrative systems, following an interpretation of information held on Police National Computer records. Data directly from the Police National Computer or the National Offender Management Information System is not included in these tables."
+  },
+  {
+   "number": 23,
+   "text": "FNO data comes from Home Office caseworking systems that have recently undergone significant redevelopment. Some offence and sentence information have historically been inconsistently recorded or incomplete, which may affect the quality and completeness of the breakdowns presented here. As the underlying systems are upgraded and data recording and methodology improves, future releases may include more detailed and higher‑quality information, and some breakdowns may be revised."
+  },
+  {
+   "number": 27,
+   "text": "Published sentence length information may underestimate the total custodial time associated with an individual, as only the sentence linked to the offence relevant to the deportation case is used. Additional convictions or sentence lengths recorded elsewhere in the case history are not included. Sentence length data may also relate to non-custodial sentences."
+  }
+ ],
+ "sentenceBands": [
+  "<6 months",
+  "6 to <12 months",
+  "1 to <2 years",
+  "2 to <4 years",
+  "4 to <8 years",
+  "8 years to <Life",
+  "Life / Indeterminate",
+  "Unknown"
+ ],
+ "total": {
+  "returns": 5962,
+  "bySentence": [
+   642,
+   805,
+   1311,
+   1555,
+   857,
+   674,
+   49,
+   69
+  ]
+ },
+ "offences": [
+  {
+   "name": "Drugs",
+   "bySentence": [
+    59,
+    333,
+    607,
+    828,
+    282,
+    171,
+    1,
+    4
+   ],
+   "returns": 2285
+  },
+  {
+   "name": "Theft",
+   "bySentence": [
+    183,
+    118,
+    198,
+    186,
+    73,
+    24,
+    0,
+    3
+   ],
+   "returns": 785
+  },
+  {
+   "name": "Violence, not including homicide",
+   "bySentence": [
+    111,
+    82,
+    104,
+    126,
+    119,
+    119,
+    1,
+    7
+   ],
+   "returns": 669
+  },
+  {
+   "name": "Sexual offences other than rape",
+   "bySentence": [
+    36,
+    57,
+    92,
+    108,
+    108,
+    88,
+    2,
+    7
+   ],
+   "returns": 498
+  },
+  {
+   "name": "Rape",
+   "bySentence": [
+    0,
+    0,
+    0,
+    6,
+    71,
+    143,
+    4,
+    2
+   ],
+   "returns": 226
+  },
+  {
+   "name": "Fraud",
+   "bySentence": [
+    26,
+    39,
+    64,
+    55,
+    28,
+    8,
+    0,
+    2
+   ],
+   "returns": 222
+  },
+  {
+   "name": "Robbery",
+   "bySentence": [
+    2,
+    5,
+    19,
+    63,
+    72,
+    32,
+    2,
+    2
+   ],
+   "returns": 197
+  },
+  {
+   "name": "Motor offences not involving death",
+   "bySentence": [
+    75,
+    34,
+    35,
+    27,
+    15,
+    4,
+    0,
+    0
+   ],
+   "returns": 190
+  },
+  {
+   "name": "Possession of weapons",
+   "bySentence": [
+    34,
+    39,
+    42,
+    22,
+    27,
+    21,
+    1,
+    1
+   ],
+   "returns": 187
+  },
+  {
+   "name": "Immigration offences",
+   "bySentence": [
+    17,
+    32,
+    54,
+    47,
+    13,
+    5,
+    0,
+    0
+   ],
+   "returns": 168
+  },
+  {
+   "name": "Public order",
+   "bySentence": [
+    34,
+    22,
+    46,
+    40,
+    12,
+    10,
+    0,
+    2
+   ],
+   "returns": 166
+  },
+  {
+   "name": "Court offences",
+   "bySentence": [
+    49,
+    34,
+    35,
+    13,
+    4,
+    4,
+    0,
+    0
+   ],
+   "returns": 139
+  },
+  {
+   "name": "Murder or manslaughter",
+   "bySentence": [
+    0,
+    0,
+    0,
+    8,
+    16,
+    32,
+    38,
+    0
+   ],
+   "returns": 94
+  },
+  {
+   "name": "Other, or not recorded",
+   "bySentence": [
+    0,
+    1,
+    5,
+    11,
+    5,
+    7,
+    0,
+    39
+   ],
+   "returns": 68
+  },
+  {
+   "name": "Criminal damage and arson",
+   "bySentence": [
+    15,
+    9,
+    8,
+    11,
+    10,
+    3,
+    0,
+    0
+   ],
+   "returns": 56
+  },
+  {
+   "name": "Assisting criminal activity",
+   "bySentence": [
+    1,
+    0,
+    2,
+    4,
+    2,
+    3,
+    0,
+    0
+   ],
+   "returns": 12
+  }
+ ]
+}

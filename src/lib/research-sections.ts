@@ -3,7 +3,7 @@
  * reverse-chronological list:
  *
  *   Latest       the newest three by the date shown, whatever their type, with at most one from
- *                the sections kept apart (src/lib/kept-apart.ts): the strip draws each piece's
+ *                the sections kept apart and foreign offenders (src/lib/kept-apart.ts): the strip draws each piece's
  *                figure, and those sections' figures may not sit side by side
  *   Featured     the flagship investigations, in the order set by `featured`
  *   By topic     everything else, grouped, money first and demographics last
@@ -12,7 +12,7 @@
  * newer landed.
  */
 import { findingDisplayDate } from "./finding-dates";
-import { KEPT_APART, keptApartSection } from "./kept-apart";
+import { KEPT_APART, drawnAlone, keptApartSection } from "./kept-apart";
 
 type Category =
   | "spending"
@@ -69,8 +69,8 @@ export function arrangeResearch<T extends ResearchItem>(items: T[]) {
   // Drafts are built at their URL for checking but are not promoted anywhere until published.
   const live = items.filter((item) => !item.data.superseded_by && !item.data.draft);
   const newest = [...live].sort(byDisplayDate);
-  const firstApart = newest.find((item) => keptApartSection(item.id));
-  const latest = newest.filter((item) => item === firstApart || !keptApartSection(item.id)).slice(0, 3);
+  const firstApart = newest.find((item) => drawnAlone(item.id));
+  const latest = newest.filter((item) => item === firstApart || !drawnAlone(item.id)).slice(0, 3);
   const featured = live
     .filter((item) => item.data.featured !== undefined)
     .sort((a, b) => (a.data.featured ?? 0) - (b.data.featured ?? 0));
