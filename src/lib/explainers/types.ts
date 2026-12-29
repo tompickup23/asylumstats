@@ -7,9 +7,10 @@
  * areas behind the national number. Every string is built from the data at build time, so
  * a refresh moves the answer without anyone editing prose.
  */
+import type { KEPT_APART } from "../kept-apart";
 import type { QuotedItem } from "../official-figures";
 
-export type ExplainerTopic = "numbers" | "accommodation" | "arrivals" | "decisions" | "afterGrant" | "work" | "crime";
+export type ExplainerTopic = "numbers" | "accommodation" | "arrivals" | "decisions" | "afterGrant" | "asylumCrime" | "work" | "crime";
 
 export const TOPIC_LABELS: Record<ExplainerTopic, string> = {
   numbers: "How many",
@@ -17,12 +18,20 @@ export const TOPIC_LABELS: Record<ExplainerTopic, string> = {
   arrivals: "Arrivals",
   decisions: "Decisions and appeals",
   afterGrant: "After a grant",
+  asylumCrime: "Asylum seeker crime",
   work: "Work and illegal working",
   crime: "Convictions and nationality"
 };
 
 /** Topic order on the hubs: the questions with the most search interest first. */
-export const TOPIC_ORDER: ExplainerTopic[] = ["numbers", "accommodation", "arrivals", "decisions", "afterGrant", "work", "crime"];
+export const TOPIC_ORDER: ExplainerTopic[] = ["numbers", "accommodation", "arrivals", "decisions", "afterGrant", "asylumCrime", "work", "crime"];
+
+/** The landing page of a topic that has one, linked beside the topic's heading on /explained/. */
+export const TOPIC_SECTION: Partial<Record<ExplainerTopic, keyof typeof KEPT_APART>> = {
+  asylumCrime: "asylum-crime",
+  work: "illegal-working",
+  crime: "convictions"
+};
 
 export interface ExplainerSource {
   label: string;

@@ -445,6 +445,19 @@ Ministry of Justice convictions, prison counts, illegal working lists or support
 say which nationalities have most asylum claims, in words. No CSV download. An error found in a case means
 rebuilding the list and the data, never editing a figure in prose alone.
 
+## Reaching the crime and enforcement pages (added 29 Dec 2026)
+
+Four landing pages share the "Crime and enforcement" menu: `/asylum-seeker-crime/`, `/illegal-working/`,
+`/convictions-by-nationality/` and `/foreign-prisoners-by-nationality/`. `src/lib/kept-apart.ts` is the one place that says which
+section a finding belongs to; the breadcrumb, `/findings/`, `/explained/`, Latest and the onward links read it.
+
+- The site may list the four by name (menu, the homepage's "Browse by topic"), with no figure. The asylum seeker crime page never
+  links to the other three, nor they to it.
+- A finding in a section sits under its landing page in the breadcrumb and has its section's own group on `/findings/`.
+- Latest, on the homepage and `/findings/`, shows at most one finding from the three sections, because it draws figures side by side.
+- Each landing page has its own preview card in `src/lib/og/endpoint.ts`. The convictions card carries the years, never a count.
+- `tests/section-navigation.test.ts` and `tests/research-sections.test.ts` hold this.
+
 ## Grants register (added 23 Dec 2026)
 
 What central government awarded each council under asylum, refugee and Homes for Ukraine schemes,

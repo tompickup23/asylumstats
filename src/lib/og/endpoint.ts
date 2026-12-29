@@ -22,6 +22,9 @@ import { getPublicPlaceAreas, slugifyAreaName } from "../site";
 import { loadAsylumCostReconciliation } from "../ho-spend";
 import { getExplainers } from "../explainers";
 import { getLeagueTables } from "../league-tables";
+import { penaltyMart, penaltyPeriod } from "../illegal-working-data";
+import { registerSummary } from "../asylum-crime-register";
+import { prisonSummary } from "../prison-nationality";
 
 import { getAllAreaCosts, areaCostCard, AREA_COST_DATES, formatCostDate } from "../area-cost";
 
@@ -143,7 +146,41 @@ export const getStaticPaths: GetStaticPaths = async () => {
   const recon = loadAsylumCostReconciliation();
   const capture = recon.headline.capture;
 
+  const penalties = penaltyPeriod();
+  const register = registerSummary();
+  const prison = prisonSummary();
+
   const sectionPaths = [
+    // The four landing pages under "Crime and enforcement". Each card says what its number counts;
+    // the convictions card carries the years and no count (CLAUDE.md, the section's copy rules).
+    {
+      slug: "asylum-seeker-crime",
+      title: "Asylum seeker crime in the UK: by type and by nationality",
+      stat: register.cases,
+      statLabel: "Court cases this site has found. Not a crime rate",
+      verdict: "info"
+    },
+    {
+      slug: "illegal-working",
+      title: "Illegal working penalties: what is published, and what is not",
+      stat: penaltyMart().totals.named.toLocaleString("en-GB"),
+      statLabel: `Penalties on the Home Office's named lists to ${penalties.to}`,
+      verdict: "info"
+    },
+    {
+      slug: "convictions-by-nationality",
+      title: "Convictions by recorded nationality: what the figures show, and what they cannot",
+      stat: "2020 to 2025",
+      statLabel: "Conviction occasions, Ministry of Justice",
+      verdict: "info"
+    },
+    {
+      slug: "foreign-prisoners-by-nationality",
+      title: "Foreign prisoners by nationality",
+      stat: prison.foreign,
+      statLabel: `Foreign nationals held, England and Wales, ${prison.date}`,
+      verdict: "info"
+    },
     {
       slug: "what-the-home-office-publishes",
       title: "The Home Office publishes a fraction of what it spends on asylum",

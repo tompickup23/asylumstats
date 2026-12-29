@@ -84,7 +84,7 @@ describe("asylum seeker crime register, prose", () => {
 
 describe("asylum seeker crime register, wiring", () => {
   it("is in the menu after convictions by nationality, with one source row and its own scope label", () => {
-    const links = frame.header.sections.find((s) => s.id === "research")!.links.map((l) => l.href);
+    const links = frame.header.sections.find((s) => s.id === "crime")!.links.map((l) => l.href);
     expect(links.indexOf(ASYLUM_CRIME_HUB_PATH)).toBe(links.indexOf("/convictions-by-nationality/") + 1);
     expect(sources.filter((s) => s.scope === "case_register")).toHaveLength(1);
     for (const f of ASYLUM_CRIME_FINDINGS) {

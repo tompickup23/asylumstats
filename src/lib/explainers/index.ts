@@ -14,7 +14,7 @@ import { boatNationalityExplainers } from "./boat-nationalities";
 import { TOPIC_ORDER, type Explainer, type ExplainerTopic } from "./types";
 
 export type { Explainer, ExplainerTopic } from "./types";
-export { TOPIC_LABELS, TOPIC_ORDER } from "./types";
+export { TOPIC_LABELS, TOPIC_ORDER, TOPIC_SECTION } from "./types";
 
 let cache: Explainer[] | null = null;
 

@@ -2,7 +2,9 @@
  * How /findings/ is ordered. Three kinds of piece do three jobs, so they are not one
  * reverse-chronological list:
  *
- *   Latest       the newest three by the date shown, whatever their type
+ *   Latest       the newest three by the date shown, whatever their type, with at most one from
+ *                the sections kept apart (src/lib/kept-apart.ts): the strip draws each piece's
+ *                figure, and those sections' figures may not sit side by side
  *   Featured     the flagship investigations, in the order set by `featured`
  *   By topic     everything else, grouped, money first and demographics last
  *
@@ -10,6 +12,7 @@
  * newer landed.
  */
 import { findingDisplayDate } from "./finding-dates";
+import { KEPT_APART, keptApartSection } from "./kept-apart";
 
 type Category =
   | "spending"
@@ -39,11 +42,16 @@ export interface ResearchItem {
   };
 }
 
-export const RESEARCH_GROUPS: Array<{ id: string; label: string; categories: Category[] }> = [
+/** A section kept apart has a group of its own, whatever its findings' category, headed by a link to its landing page. */
+const sectionGroup = ({ id, label, hub, linkText }: (typeof KEPT_APART)[keyof typeof KEPT_APART]) => ({ id, label, categories: [] as Category[], hub, linkText });
+
+export const RESEARCH_GROUPS: Array<{ id: string; label: string; categories: Category[]; hub?: string; linkText?: string }> = [
   { id: "money", label: "Money and contracts", categories: ["spending", "accountability"] },
   { id: "arrivals", label: "Arrivals, decisions and returns", categories: ["routes", "backlog"] },
   { id: "local", label: "Local pressure", categories: ["pressure-index", "crime", "send", "social-care"] },
-  { id: "asylum-crime", label: "Asylum seeker crime", categories: ["asylum-crime"] },
+  sectionGroup(KEPT_APART["asylum-crime"]),
+  sectionGroup(KEPT_APART["illegal-working"]),
+  sectionGroup(KEPT_APART.convictions),
   { id: "demographics", label: "Demographic change", categories: ["demographics"] }
 ];
 
@@ -54,10 +62,15 @@ const byDisplayDate = <T extends ResearchItem>(a: T, b: T) =>
   Number(b.data.content_type === "news") - Number(a.data.content_type === "news") ||
   b.data.date.localeCompare(a.data.date);
 
+const groupIdOf = (item: ResearchItem): string | undefined =>
+  keptApartSection(item.id)?.id ?? RESEARCH_GROUPS.find((group) => group.categories.includes(item.data.category))?.id;
+
 export function arrangeResearch<T extends ResearchItem>(items: T[]) {
   // Drafts are built at their URL for checking but are not promoted anywhere until published.
   const live = items.filter((item) => !item.data.superseded_by && !item.data.draft);
-  const latest = [...live].sort(byDisplayDate).slice(0, 3);
+  const newest = [...live].sort(byDisplayDate);
+  const firstApart = newest.find((item) => keptApartSection(item.id));
+  const latest = newest.filter((item) => item === firstApart || !keptApartSection(item.id)).slice(0, 3);
   const featured = live
     .filter((item) => item.data.featured !== undefined)
     .sort((a, b) => (a.data.featured ?? 0) - (b.data.featured ?? 0));
@@ -65,9 +78,12 @@ export function arrangeResearch<T extends ResearchItem>(items: T[]) {
   const groups = RESEARCH_GROUPS.map((group) => ({
     ...group,
     items: live
-      .filter((item) => group.categories.includes(item.data.category) && !placed.has(item.id))
+      .filter((item) => groupIdOf(item) === group.id && !placed.has(item.id))
       .sort(byDisplayDate)
-  })).filter((group) => group.items.length > 0);
+  })).filter(
+    // A section's group stays while the section has any live piece, so its landing page is always linked.
+    (group) => group.items.length > 0 || (group.hub && live.some((item) => groupIdOf(item) === group.id))
+  );
 
   const grouped = new Set(groups.flatMap((group) => group.items.map((item) => item.id)));
   const orphans = live.filter((item) => !placed.has(item.id) && !grouped.has(item.id));

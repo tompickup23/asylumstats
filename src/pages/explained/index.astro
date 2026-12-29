@@ -2,10 +2,14 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import QuestionCard from "../../components/QuestionCard.astro";
-import { explainersByTopic, explainerPath, getExplainers, TOPIC_LABELS } from "../../lib/explainers";
+import { explainersByTopic, explainerPath, getExplainers, TOPIC_LABELS, TOPIC_SECTION } from "../../lib/explainers";
+import { KEPT_APART } from "../../lib/kept-apart";
 import { SITE_URL, buildAbsoluteUrl, breadcrumbListNode } from "../../lib/site";
 
-const groups = explainersByTopic();
+const groups = explainersByTopic().map((group) => {
+  const id = TOPIC_SECTION[group.topic];
+  return { ...group, section: id && KEPT_APART[id] };
+});
 const all = getExplainers();
 const crumbs = [{ label: "Explained" }];
 ---
@@ -42,7 +46,10 @@ const crumbs = [{ label: "Explained" }];
 
   {groups.map((group) => (
     <section class="shell explained-group" aria-labelledby={`topic-${group.topic}`}>
-      <h2 id={`topic-${group.topic}`} class="explained-topic">{TOPIC_LABELS[group.topic]}</h2>
+      <div class="explained-topic-row">
+        <h2 id={`topic-${group.topic}`} class="explained-topic">{TOPIC_LABELS[group.topic]}</h2>
+        {group.section && <a href={group.section.hub} class="explained-more">{group.section.linkText} &rarr;</a>}
+      </div>
       <div class="explained-grid">
         {group.items.map((explainer) => <QuestionCard explainer={explainer} />)}
       </div>
@@ -73,6 +80,19 @@ const crumbs = [{ label: "Explained" }];
   }
   .explained-group {
     margin-top: 2rem;
+  }
+  .explained-topic-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 1rem;
+  }
+  .explained-more {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 1rem;
   }
   .explained-topic {
     font-family: var(--font-display);
