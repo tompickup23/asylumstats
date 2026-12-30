@@ -26,7 +26,7 @@ export const SCOPE_LABELS = [
     id: "enforcement_context",
     label: "Enforcement context",
     description:
-      "Home Office immigration enforcement records: the illegal working section, the UK count of foreign national offenders it is trying to remove who are living in the community, and returns of foreign national offenders by offence. None of these sources publishes asylum or immigration route information, so no figure here is tied to asylum seekers."
+      "Home Office immigration enforcement records: the illegal working section, the UK count of foreign national offenders it is trying to remove who are living in the community, returns of foreign national offenders by offence, and the offender tables no longer updated. None of these sources publishes asylum or immigration route information, so no figure here is tied to asylum seekers."
   },
   {
     id: "justice_context",

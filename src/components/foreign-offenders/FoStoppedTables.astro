@@ -1,0 +1,12 @@
+---
+/** The five offender tables no longer updated, and the last month each covers. */
+import "../../styles/convictions.css";
+import { stoppedRows, stoppedSummary } from "../../lib/foreign-offender-stopped-tables";
+---
+<div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label="Tables no longer updated">
+  <table>
+    <caption>Offender tables with no new figures, as of the edition published {stoppedSummary().published}.</caption>
+    <thead><tr><th scope="col">What it showed</th><th scope="col">Figures end</th></tr></thead>
+    <tbody>{stoppedRows().map((r) => <tr><th scope="row">{r.shows} ({r.table})</th><td>{r.last}</td></tr>)}</tbody>
+  </table>
+</div>

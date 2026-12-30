@@ -51,7 +51,7 @@ They were released after being held under immigration powers, in prison or in a 
 
 - **What they were convicted of.** The table gives no offences and no sentence lengths.
 - **Where they live.** There is one figure for the whole UK, with no councils or regions.
-- **How long they have been waiting,** or why each person has not left. A second Home Office table gives the time since sentence, but for a narrower group counted in a different way.
+- **How long they have been waiting,** or why each person has not left. A second Home Office table gave the time since sentence, for a narrower group counted in a different way, but [it has no figures after September 2022](/findings/foreign-offenders-figures-stopped/).
 - **Whether they have committed another crime.**
 - **Whether they ever claimed asylum.** This is not a figure about asylum seekers.
 

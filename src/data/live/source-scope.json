@@ -207,6 +207,15 @@
     "sourceUrl": "https://www.gov.uk/government/statistical-data-sets/migration-transparency-data"
   },
   {
+    "name": "Immigration Enforcement data, tables FNO_01, FNO_02, FNO_08, FNO_09 and FNO_11 (foreign national offender tables no longer updated)",
+    "type": "official national",
+    "coverage": "UK totals by quarter; the last figures are for December 2021 to September 2022",
+    "scope": "enforcement_context",
+    "publiclyIncluded": "yes",
+    "use": "Five tables still in the Home Office workbook with no new figures. Two are shown at their last period only: time since sentence at 30 September 2022, and reasons for release in 2021. Never compared with the newer count of offenders living in the community, which covers a wider group. No nationality, offence or asylum information is published, so no count is tied to asylum seekers.",
+    "sourceUrl": "https://www.gov.uk/government/statistical-data-sets/migration-transparency-data"
+  },
+  {
     "name": "Returns summary tables, tables Ret_02a and Ret_02d (returns of foreign national offenders by offence and sentence length)",
     "type": "official national",
     "coverage": "Returns from the UK: totals to the year ending September 2026, offences for the year ending June 2026",
