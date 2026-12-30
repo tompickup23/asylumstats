@@ -4,25 +4,25 @@ date: "2026-12-29"
 updated: "2026-12-30"
 category: asylum-crime
 content_type: finding
-stat_value: "987"
+stat_value: "1,002"
 stat_label: "UK court cases in this site's asylum seeker crime register where the source gives the offender's nationality, 1983 to 2026"
 verdict: info
 source_url: "https://asylumstats.co.uk/asylum-seeker-crime/"
 source_label: "Asylum Stats register of court cases, as at 30 December 2026, compiled from tribunal decisions, court judgments, official homicide reviews, and news, police, prosecution and court reports"
 summary: "Somalia, Iran, Iraq and Afghanistan are the nationalities given most often in this site's record of UK court cases involving asylum seekers and refugees. All of the ten most common are also among the largest sources of asylum claims. The count is not a rate."
 seo_title: "Asylum seeker crime by nationality: UK court cases"
-seo_description: "Somalia, Iran, Iraq and Afghanistan appear most often in 987 UK court cases. The counts, and why they are not rates."
+seo_description: "Somalia, Iran, Iraq and Afghanistan appear most often in 1,002 UK court cases. The counts, and why they are not rates."
 ---
 
-No official figure shows the nationality of asylum seekers convicted of crimes in the UK. This site keeps its own record of court cases where a source says the offender had claimed asylum, was part of a family's claim, or had come as a refugee, before they were convicted. It holds 1,079 cases, and the source gives a nationality in 987 of them.
+No official figure shows the nationality of asylum seekers convicted of crimes in the UK. This site keeps its own record of court cases where a source says the offender had claimed asylum, was part of a family's claim, or had come as a refugee, before they were convicted. It holds 1,079 cases, and the source gives a nationality in 1,002 of them.
 
-Somalia appears most often, with 103 cases, or 10%. Iran has 96, Iraq 89 and Afghanistan 70. Together those four make up 36% of the cases with a nationality. Albania has 52 and Zimbabwe 45.
+Somalia appears most often, with 104 cases, or 10%. Iran has 97, Iraq 92 and Afghanistan 70. Together those four make up 36% of the cases with a nationality. Albania has 52 and Zimbabwe 45, the same as the Democratic Republic of Congo.
 
 <span id="ac-nationalities"></span>
 
 ## Every nationality with ten or more cases
 
-Another 48 nationalities have fewer than ten cases each, 128 in all. They are added together because numbers that small say little. In 92 cases the source gives no nationality.
+Another 50 nationalities have fewer than ten cases each, 134 in all. They are added together because numbers that small say little. In 77 cases the source gives no nationality.
 
 ## Why this is not a league table of crime
 

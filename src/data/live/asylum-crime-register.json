@@ -1,7 +1,7 @@
 {
   "$note": "Totals from a private list of court cases. Not an official statistic, not a rate, not every case. See /asylum-seeker-crime/.",
   "asOf": "2026-12-30",
-  "inputSha256": "9908535fc2fe2dc012244c11712a7f5b988d104e6dafee5802f1d73703f5cd6a",
+  "inputSha256": "cb5947d1e31f26354f2bfe4dc84756509aabb44480999e8849ae7f8e5b1aba4e",
   "cases": 1079,
   "years": {
     "from": 1983,
@@ -134,21 +134,21 @@
     }
   ],
   "nationality": {
-    "stated": 987,
-    "notStated": 92,
+    "stated": 1002,
+    "notStated": 77,
     "minListed": 10,
     "listed": [
       {
         "name": "Somalia",
-        "cases": 103
+        "cases": 104
       },
       {
         "name": "Iran",
-        "cases": 96
+        "cases": 97
       },
       {
         "name": "Iraq",
-        "cases": 89
+        "cases": 92
       },
       {
         "name": "Afghanistan",
@@ -159,12 +159,12 @@
         "cases": 52
       },
       {
-        "name": "Zimbabwe",
+        "name": "Democratic Republic of Congo",
         "cases": 45
       },
       {
-        "name": "Democratic Republic of Congo",
-        "cases": 44
+        "name": "Zimbabwe",
+        "cases": 45
       },
       {
         "name": "Sri Lanka",
@@ -188,7 +188,7 @@
       },
       {
         "name": "Syria",
-        "cases": 27
+        "cases": 28
       },
       {
         "name": "Eritrea",
@@ -203,16 +203,16 @@
         "cases": 17
       },
       {
+        "name": "Egypt",
+        "cases": 15
+      },
+      {
         "name": "Pakistan",
         "cases": 15
       },
       {
         "name": "Vietnam",
         "cases": 15
-      },
-      {
-        "name": "Egypt",
-        "cases": 14
       },
       {
         "name": "Kosovo",
@@ -228,14 +228,14 @@
       },
       {
         "name": "Libya",
-        "cases": 11
+        "cases": 12
       },
       {
         "name": "India",
         "cases": 10
       }
     ],
-    "smallNationalities": 48,
-    "smallCases": 128
+    "smallNationalities": 50,
+    "smallCases": 134
   }
 }
