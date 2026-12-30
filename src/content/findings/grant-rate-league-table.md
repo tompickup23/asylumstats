@@ -1,29 +1,38 @@
 ---
-headline: "Yemen 95%, India 3%. the grant rate gap the Home Office won't publish as a league table"
+headline: "Asylum grant rates by nationality, 2020 to 2025: from Yemen at 95% to India at 3%"
 date: "2026-04-14"
+updated: "2026-12-30"
 category: routes
 stat_value: "107"
-stat_label: "Nationalities assessed"
-verdict: alert
+stat_label: "Nationalities with 50 or more initial asylum decisions, 2020 to 2025"
+verdict: info
 source_url: "https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables"
-source_label: "Home Office Immigration Statistics (Asy_D02)"
-summary: "First full grant rate league table from Home Office decision data. 107 nationalities. 11 have 75%+ initial grant rates (genuine refugees). 41 have under 25% (overwhelmingly refused). The gap between the two groups is the clearest evidence that the system processes genuine refugees and economic migrants alike, then treats them identically until decision."
-seo_title: "Asylum grant rate by nationality: Yemen 95%, India 3%"
-seo_description: "The first full asylum grant rate league table built from Home Office decision data. Of 107 nationalities, 11 grant above 75% and 41 below 25%."
+source_label: "Home Office, Immigration system statistics, Asylum initial decisions (Asy_D02), year ending December 2025 edition"
+summary: "Of 107 nationalities with 50 or more initial asylum decisions from 2020 to 2025, 11 had a grant rate of 75% or more and 41 had one below 25%. The rates cover six years together and count dependants as well as main applicants, so they differ from the Home Office's own headline rate."
+seo_title: "Asylum grant rate by nationality, 2020 to 2025"
+seo_description: "Initial asylum grant rates for 107 nationalities, 2020 to 2025: 11 at 75% or more, 41 below 25%. What the rates count."
 ---
 
-**The Home Office publishes 139,000 rows of asylum decision data. It does not publish a league table by nationality.**
+> **Correction, 30 December 2026.** This piece was headed "Yemen 95%, India 3%. the grant rate gap the Home Office won't publish as a league table". That was wrong: the Home Office publishes the initial grant rate for the twenty largest nationalities in its quarterly summary tables (Asy_00b). The piece also called high-rate groups "genuine refugees" and low-rate groups "likely economic migration", said refused claims were a waste of public money, and gave an unsourced cost. A grant rate records what was decided, not why someone came, so those lines are gone. The number of refusals for India was given as 9,093 and is 9,097. The rates themselves have not changed.
 
-We built one. Using every initial asylum decision recorded in Asy_D02 from 2020 to 2025, we computed the grant rate for each nationality: the proportion of substantive decisions (grants + refusals, excluding withdrawals and administrative outcomes) that resulted in protection being granted.
+This table covers initial asylum decisions from 2020 to 2025. For each nationality, the grant rate is the share of decisions to grant or refuse that were grants.
 
-**The result splits asylum claimants into two clear groups.**
+**75% or more granted, 11 nationalities:** Yemen (95%), Syria (93.6%), Sudan (92.9%), Eritrea (91.1%), South Sudan (88.7%), Myanmar (85.7%), Libya (83.8%), Palestine (81.3%), Saudi Arabia (80.6%), El Salvador (79.6%), Uganda (76.3%).
 
-**Genuine refugees (75%+ grant rate, 11 nationalities):** Yemen (95%), Syria (93.6%), Sudan (92.9%), Eritrea (91.1%), South Sudan (88.7%), Myanmar (85.7%), Libya (83.8%), Palestine (81.3%), Saudi Arabia (80.6%), El Salvador (79.6%), Uganda (76.3%). These are people fleeing war, persecution, and state violence. The system confirms it. their claims are overwhelmingly granted.
+**Under 25% granted, 41 nationalities, including:** Hungary (0%), Lithuania (0%), Poland (0.8%), Brazil (2%), India (2.9%), Nepal (2.9%), Romania (3%), Georgia (5.7%).
 
-**Likely economic migration (under 25%, 41 nationalities):** Hungary (0%), Lithuania (0%), Poland (0.8%), Brazil (2%), India (2.9%), Nepal (2.9%), Romania (3%), Georgia (5.7%). These claims are overwhelmingly refused. The claimants come from safe countries with no war or systematic persecution.
+India had 9,365 decisions to grant or refuse: 268 grants and 9,097 refusals.
 
-**The biggest single finding:** India. 2.9% grant rate on 9,365 substantive decisions since 2020. That is 9,093 claims that consumed caseworker time, legal aid, and accommodation before being refused. At an estimated processing cost of several thousand pounds per claim, YOUR money, wasted on claims the system itself considers unfounded.
+## What these rates count
 
-**Important caveat:** these are initial decision rates only. Many refusals are overturned on appeal. Iran's initial grant rate is 72.4% but rises to approximately 85% after successful appeals. The true grant rate, after all appeals are exhausted, is higher for many nationalities.
+- **Six years together.** A nationality's rate can change a great deal in that time, so these are not current rates.
+- **Everyone on the claim.** Main applicants and their dependants are both counted. The Home Office's headline rate counts main applicants only, and so does the rate in [What is the UK asylum grant rate?](/explained/uk-asylum-grant-rate/)
+- **First decisions only.** Some refusals are overturned on appeal, so the final share granted is higher for many nationalities.
 
-**Methodology:** Grant rate = (grants of protection + grants of other leave) / (grants + refusals) × 100. Excludes withdrawn cases and administrative outcomes. "Refugee" and "Stateless" status entries excluded (not nationalities). Post-2009 data is fully disaggregated by age, sex, applicant type, and UASC status; all rows summed, no double-counting. Minimum 50 substantive decisions for league table inclusion.
+## Method
+
+Grant rate = (grants of protection + grants of other leave) / (grants + refusals). Withdrawn claims and administrative outcomes are left out. "Refugee" and "Stateless" are left out because they are not nationalities. Only nationalities with 50 or more such decisions are included.
+
+## Sources
+
+- Home Office, [Immigration system statistics](https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables), Asylum initial decisions (Asy_D02), year ending December 2025 edition, all applicants.

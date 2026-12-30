@@ -45,7 +45,7 @@ Before those changes to the law, the number had already reached 19,599 at the en
 - **People the Home Office can deport.** That includes those covered by its legal duty to deport.
 - **People it cannot deport but is trying to remove** under a different immigration power. The table does not say how many are in each group.
 
-They were released after being held under immigration powers, in prison or in a detention centre, while the Home Office was still taking action against them.
+The table counts people released after being held under immigration powers, in prison or in a detention centre, while the Home Office was still taking action against them. The count now also includes people given suspended sentences, who may never have been held.
 
 ## What the figures do not show
 

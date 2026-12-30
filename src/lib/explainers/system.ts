@@ -477,7 +477,7 @@ function grantRate(): Explainer {
         answer: "It ranges from almost every claim granted for some nationalities to almost none for others, which is why a single national rate says little about any one claim. The Home Office publishes the rate for every nationality, and our league table ranks them."
       }
     ],
-    relatedFindings: ["grant-rate-league-table", "home-office-appeal-uplift-may2026", "pakistan-asylum-17x-surge"],
+    relatedFindings: ["home-office-appeal-uplift-may2026", "pakistan-asylum-17x-surge"],
     relatedExplainers: ["how-long-does-an-asylum-appeal-take", "how-many-asylum-seekers-are-waiting-for-a-decision"],
     relatedPages: [{ href: "/routes/", label: "Claims, decisions and returns" }]
   };

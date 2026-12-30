@@ -451,7 +451,7 @@ test `tests/asylum-crime-register.test.ts` (holds the prose to the data).
 **What gets in.** A conviction; a source we have opened that states an asylum claim or refugee status; the claim or
 status before the conviction, and not shown to be after the offence (many tribunal decisions give no offence date, and the
 type page says so: never write "before the offence"). Out: live, charged or unsentenced cases; "illegal immigrant" alone; claimed only after
-conviction; order not clear; joined a refugee parent with no claim naming them (a dependant on a family's claim is in); disputed status. One case is counted once, under its main offence.
+conviction; order not clear; joined a refugee parent with no claim naming them (a dependant on a family's claim is in); disputed status; a claim made with the offence (a false document shown on arrival); a claim only in another country. One case is counted once, under its main offence.
 
 **Copy rules.** The unit is a court case in the register, never a national count, a rate, a share of asylum seekers
 or a trend (2025 and 2026 were searched hardest). No name, place, case number or link to a single case. No crime

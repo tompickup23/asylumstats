@@ -50,7 +50,7 @@ First names and surnames are counted in [the most common names on the lists](/fi
 
 ## Sources
 
-- Home Office, [Illegal working civil penalties for UK employers](https://www.gov.uk/government/publications/illegal-working-penalties-uk-report), lists for 1 April 2024 to 30 June 2026.
+- Home Office, [Illegal working civil penalties for UK employers](https://www.gov.uk/government/publications/illegal-working-penalties-uk-report), lists for 1 April 2024 to 30 June 2026. The page now holds only the latest list; the earlier ones were read when they were on it, and the Home Office sometimes removes entries later.
 - Companies House, [company officer records](https://find-and-update.company-information.service.gov.uk/), read 29 December 2026.
 - Companies House, officer records for the comparison sample, read 13 and 14 December 2026.
 - Companies House, people with significant control, 28 December 2026.

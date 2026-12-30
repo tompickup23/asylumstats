@@ -57,8 +57,8 @@ const COURTS_SOURCE: ExplainerSource = {
   url: "https://www.gov.uk/government/statistics/criminal-justice-statistics-quarterly-december-2025"
 };
 const ONS_SOURCE: ExplainerSource = {
-  label: "ONS, population of the UK by country of birth and nationality, and Census 2021",
-  url: "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/internationalmigration"
+  label: "ONS, mid-year population estimates, and Census 2021 custom tables by age, sex, country of birth and passports held",
+  url: "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates"
 };
 
 const SECTION_LINKS = [

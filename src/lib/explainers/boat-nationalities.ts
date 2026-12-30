@@ -82,7 +82,7 @@ function boatNationalities(): Explainer {
         answer: `The Home Office's quarterly immigration statistics, table ${source.table}, which gives small boat arrivals by nationality for every quarter from ${quarters[0]} to ${quarters.at(-1)}.`
       }
     ],
-    relatedFindings: ["small-boats-arrivals", "grant-rate-league-table"],
+    relatedFindings: ["small-boats-arrivals"],
     relatedExplainers: ["how-many-small-boats-have-crossed-this-year", "uk-asylum-grant-rate"],
     relatedPages: [{ href: "/routes/#small-boat-nationalities", label: "The nationalities as charts" }]
   };
