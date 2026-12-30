@@ -1,7 +1,7 @@
 ---
 // The search band at the top of /places/: heading, one line, the lookup and two links.
 // The lookup reads /search-index.json, which holds four kinds of entry; only places carry
-// areaName, so the script narrows on kind first.
+// areaName, so src/scripts/place-lookup.ts narrows on kind first.
 interface Props {
   placeCount: number;
 }
@@ -39,6 +39,8 @@ const { placeCount } = Astro.props;
 </section>
 
 <script>
+  import { bindPlaceLookup } from "../scripts/place-lookup";
+
   const searchInput = document.getElementById("place-search-input") as HTMLInputElement | null;
   const resultsContainer = document.getElementById("place-search-results");
 
@@ -47,14 +49,7 @@ const { placeCount } = Astro.props;
   const announce = (message: string) => { if (statusLine) statusLine.textContent = message; };
 
   if (searchInput && resultsContainer) {
-    let areas: Array<{ areaCode: string; areaName: string; regionName: string; supportedAsylum: number }> = [];
-
-    fetch("/search-index.json")
-      .then((r) => r.json())
-      .then((list) => { areas = list.filter((e: { kind?: string; areaName?: unknown }) => e.kind === "place" && typeof e.areaName === "string"); })
-      .catch(() => {});
-
-    searchInput.addEventListener("input", () => {
+    bindPlaceLookup(searchInput, (areas) => {
       const query = searchInput.value.trim().toLowerCase();
       resultsContainer.innerHTML = "";
       if (query.length < 2) { resultsContainer.hidden = true; announce(""); return; }
