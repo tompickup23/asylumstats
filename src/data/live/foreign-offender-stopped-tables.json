@@ -1,0 +1,115 @@
+{
+  "scope": "enforcement_context",
+  "scopeNote": "UK totals. The tables hold no nationality, offence, place, asylum or immigration route.",
+  "source": {
+    "publisher": "Home Office",
+    "title": "Immigration Enforcement data: July to September 2026",
+    "landing": "https://www.gov.uk/government/statistical-data-sets/migration-transparency-data",
+    "sourceUrl": "https://assets.publishing.service.gov.uk/media/6b073454dd1c746a6c9dbf2f/immigration-enforcement-data-jul-to-sep-2026.ods",
+    "file": "immigration-enforcement-data-jul-to-sep-2026.ods",
+    "sha256": "f747aa20269708fb36b9ba4433de8acc55168f6e6d9469b21628d7c214f76fdd",
+    "published": "2026-11-26",
+    "licence": "Open Government Licence v3.0"
+  },
+  "offenderTables": 6,
+  "tables": [
+    {
+      "table": "FNO_02",
+      "title": "FNOs released into the community by reason for release",
+      "shows": "Why offenders held under immigration powers were released, for example on bail from a judge",
+      "first": "2012 Q1",
+      "last": "2021 Q4"
+    },
+    {
+      "table": "FNO_09",
+      "title": "Percentage of [Criteria and Non-Criteria] FNOs returned under the Early Removal and Facilitated Returns Schemes",
+      "shows": "How many left under the early removal and facilitated return schemes",
+      "first": "2010 Q1",
+      "last": "2022 Q2"
+    },
+    {
+      "table": "FNO_01",
+      "title": "FNOs released from prison or transferred from prison to immigration detention",
+      "shows": "How many were released from prison, or moved from prison to immigration detention",
+      "first": "2013 Q1",
+      "last": "2022 Q3"
+    },
+    {
+      "table": "FNO_08",
+      "title": "FNOs subject to deportation action living in the community and the length of time since the end of their custodial sentence",
+      "shows": "How long since the sentence ended, for those living in the community",
+      "first": "2012 Q1",
+      "last": "2022 Q3"
+    },
+    {
+      "table": "FNO_11",
+      "title": "Time Served Foreign National Offenders",
+      "shows": "How many finished a sentence in the quarter, and how many past the end of a sentence were in immigration detention",
+      "first": "2010 Q2",
+      "last": "2022 Q3"
+    }
+  ],
+  "timeSinceSentence": {
+    "table": "FNO_08",
+    "periodEnd": "2022-09-30",
+    "people": 11769,
+    "bands": [
+      {
+        "label": "0 - 6 months",
+        "people": 816
+      },
+      {
+        "label": "6 - 12 months",
+        "people": 1057
+      },
+      {
+        "label": "12 - 24 months",
+        "people": 1758
+      },
+      {
+        "label": "24-60 months",
+        "people": 3320
+      },
+      {
+        "label": "More than 60 months",
+        "people": 3708
+      },
+      {
+        "label": "ACRO",
+        "people": 806
+      },
+      {
+        "label": "Data Quality Issues",
+        "people": 304
+      }
+    ]
+  },
+  "releaseReasons": {
+    "table": "FNO_02",
+    "period": "2021",
+    "note": "This site's sum of the four quarters.",
+    "releases": 2831,
+    "reasons": [
+      {
+        "label": "Immigration Judge grants bail",
+        "releases": 2173
+      },
+      {
+        "label": "Home Office grants bail",
+        "releases": 561
+      },
+      {
+        "label": "Immigration Judge allows FNO’s appeal against deportation",
+        "releases": 4
+      },
+      {
+        "label": "Released at the end of the prison sentence",
+        "releases": 41
+      },
+      {
+        "label": "Mental Health Discharge",
+        "releases": 52
+      }
+    ]
+  }
+}

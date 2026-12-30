@@ -1,0 +1,21 @@
+---
+/** Table FNO_08 at its last quarter: time since the sentence ended. One date, never a trend: untimed cases were being reclassified. */
+import "../../styles/convictions.css";
+import RankedBars from "../../vendor/estate-kit/src/components/RankedBars.astro";
+import { bandKeys, sinceSentenceFigures, stoppedSummary } from "../../lib/foreign-offender-stopped-tables";
+---
+<div class="cv-kit" data-fact>
+  <RankedBars
+    set={sinceSentenceFigures()}
+    rows={bandKeys.map((figure) => ({ figure }))}
+    title="Foreign national offenders living in the community, UK, 30 September 2022, by time since their sentence ended"
+    classLabel="Time since the end of the prison sentence"
+    basis={`${stoppedSummary().people} people subject to deportation action`}
+    density="compact"
+    site="asylumstats"
+    titlePlacement="html"
+    sourcePlacement="html"
+    csv={false}
+    id="fo-since-sentence"
+  />
+</div>

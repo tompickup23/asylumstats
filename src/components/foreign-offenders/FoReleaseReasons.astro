@@ -1,0 +1,12 @@
+---
+/** Table FNO_02, the last full year: reasons for release into the community. */
+import "../../styles/convictions.css";
+import { releaseRows, stoppedSummary } from "../../lib/foreign-offender-stopped-tables";
+---
+<div class="article-table-scroll cv-table" role="region" tabindex="0" aria-label="Reasons for release, 2021">
+  <table>
+    <caption>All {stoppedSummary().releases} releases in 2021 after being held under immigration powers, by reason. Four quarters added up by this site.</caption>
+    <thead><tr><th scope="col">Reason</th><th scope="col" class="num">Releases</th></tr></thead>
+    <tbody>{releaseRows().map((r) => <tr><th scope="row">{r.name}</th><td class="num">{r.releases}</td></tr>)}</tbody>
+  </table>
+</div>
