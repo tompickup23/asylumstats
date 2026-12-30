@@ -1,75 +1,75 @@
 {
   "$note": "Totals from a private list of court cases. Not an official statistic, not a rate, not every case. See /asylum-seeker-crime/.",
-  "asOf": "2026-12-29",
-  "inputSha256": "8d8b8306e6bc5730b45e4d0ba3947f66111b974e7b5e0effa4f412fca00acc65",
-  "cases": 1049,
+  "asOf": "2026-12-30",
+  "inputSha256": "cb5947d1e31f26354f2bfe4dc84756509aabb44480999e8849ae7f8e5b1aba4e",
+  "cases": 1079,
   "years": {
     "from": 1983,
     "to": 2026,
-    "notKnown": 36,
+    "notKnown": 43,
     "bands": [
       {
         "from": 1980,
         "to": 1999,
-        "cases": 26
+        "cases": 27
       },
       {
         "from": 2000,
         "to": 2009,
-        "cases": 231
+        "cases": 234
       },
       {
         "from": 2010,
         "to": 2019,
-        "cases": 448
+        "cases": 460
       },
       {
         "from": 2020,
         "to": 2024,
-        "cases": 113
+        "cases": 119
       },
       {
         "from": 2025,
         "to": 2026,
-        "cases": 195
+        "cases": 196
       }
     ]
   },
   "sources": {
-    "tribunal": 523,
-    "courtOfAppeal": 4,
+    "tribunal": 542,
+    "courtOfAppeal": 3,
     "otherCourts": 22,
-    "reports": 500
+    "reports": 512
   },
   "types": [
     {
       "name": "Rape and other sexual offences",
-      "cases": 213,
-      "decisions": 59,
-      "reports": 154
+      "cases": 225,
+      "decisions": 65,
+      "reports": 160
     },
     {
       "name": "Drugs",
-      "cases": 184,
-      "decisions": 139,
+      "cases": 186,
+      "decisions": 141,
       "reports": 45
     },
     {
       "name": "Fraud, money laundering and false documents",
-      "cases": 182,
-      "decisions": 115,
+      "cases": 185,
+      "decisions": 118,
       "reports": 67
     },
     {
       "name": "Violence, weapons and threats",
-      "cases": 166,
-      "decisions": 87,
-      "reports": 79
+      "cases": 174,
+      "decisions": 93,
+      "reports": 81
     },
     {
       "name": "Robbery",
-      "cases": 75,
-      "decisions": 58,
+      "cases": 78,
+      "decisions": 61,
       "reports": 17
     },
     {
@@ -80,15 +80,21 @@
     },
     {
       "name": "Burglary, theft and handling",
-      "cases": 50,
-      "decisions": 30,
-      "reports": 20
+      "cases": 53,
+      "decisions": 32,
+      "reports": 21
     },
     {
       "name": "Driving offences",
-      "cases": 23,
+      "cases": 24,
       "decisions": 12,
-      "reports": 11
+      "reports": 12
+    },
+    {
+      "name": "People smuggling, trafficking and slavery",
+      "cases": 18,
+      "decisions": 8,
+      "reports": 10
     },
     {
       "name": "Arson and criminal damage",
@@ -97,78 +103,72 @@
       "reports": 8
     },
     {
-      "name": "People smuggling, trafficking and slavery",
-      "cases": 16,
-      "decisions": 8,
-      "reports": 8
-    },
-    {
       "name": "Perverting justice, public order and other",
-      "cases": 16,
-      "decisions": 6,
+      "cases": 14,
+      "decisions": 4,
       "reports": 10
     },
     {
       "name": "Terrorism",
-      "cases": 13,
+      "cases": 14,
       "decisions": 1,
-      "reports": 12
+      "reports": 13
     },
     {
       "name": "Kidnap, false imprisonment and blackmail",
       "cases": 12,
-      "decisions": 9,
-      "reports": 3
+      "decisions": 8,
+      "reports": 4
     },
     {
       "name": "Immigration offences",
-      "cases": 8,
-      "decisions": 1,
-      "reports": 7
+      "cases": 6,
+      "decisions": 0,
+      "reports": 6
     },
     {
       "name": "Offence not clear",
-      "cases": 9,
+      "cases": 8,
       "decisions": 5,
-      "reports": 4
+      "reports": 3
     }
   ],
   "nationality": {
-    "stated": 936,
-    "notStated": 113,
+    "stated": 1002,
+    "notStated": 77,
     "minListed": 10,
     "listed": [
       {
         "name": "Somalia",
-        "cases": 98
+        "cases": 104
       },
       {
         "name": "Iran",
-        "cases": 91
+        "cases": 97
       },
       {
         "name": "Iraq",
-        "cases": 86
+        "cases": 92
       },
       {
         "name": "Afghanistan",
-        "cases": 68
+        "cases": 70
       },
       {
         "name": "Albania",
-        "cases": 49
-      },
-      {
-        "name": "Zimbabwe",
-        "cases": 44
+        "cases": 52
       },
       {
         "name": "Democratic Republic of Congo",
-        "cases": 41
+        "cases": 45
+      },
+      {
+        "name": "Zimbabwe",
+        "cases": 45
       },
       {
         "name": "Sri Lanka",
-        "cases": 38
+        "cases": 37
       },
       {
         "name": "Algeria",
@@ -176,62 +176,66 @@
       },
       {
         "name": "Nigeria",
-        "cases": 33
-      },
-      {
-        "name": "Sudan",
-        "cases": 27
+        "cases": 34
       },
       {
         "name": "Turkey",
-        "cases": 26
+        "cases": 30
+      },
+      {
+        "name": "Sudan",
+        "cases": 29
       },
       {
         "name": "Syria",
-        "cases": 25
+        "cases": 28
       },
       {
         "name": "Eritrea",
-        "cases": 24
+        "cases": 26
       },
       {
         "name": "Jamaica",
-        "cases": 16
-      },
-      {
-        "name": "Pakistan",
-        "cases": 16
+        "cases": 21
       },
       {
         "name": "Angola",
-        "cases": 15
+        "cases": 17
       },
       {
         "name": "Egypt",
+        "cases": 15
+      },
+      {
+        "name": "Pakistan",
+        "cases": 15
+      },
+      {
+        "name": "Vietnam",
+        "cases": 15
+      },
+      {
+        "name": "Kosovo",
         "cases": 14
+      },
+      {
+        "name": "Ethiopia",
+        "cases": 13
       },
       {
         "name": "Sierra Leone",
         "cases": 13
       },
       {
-        "name": "Ethiopia",
-        "cases": 12
-      },
-      {
-        "name": "Kosovo",
-        "cases": 12
-      },
-      {
-        "name": "Vietnam",
-        "cases": 11
-      },
-      {
         "name": "Libya",
+        "cases": 12
+      },
+      {
+        "name": "India",
         "cases": 10
       }
     ],
-    "smallNationalities": 48,
-    "smallCases": 133
+    "smallNationalities": 50,
+    "smallCases": 134
   }
 }

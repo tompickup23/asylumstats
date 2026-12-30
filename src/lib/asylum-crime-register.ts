@@ -19,7 +19,7 @@ export const ASYLUM_CRIME_FINDINGS = [
   { slug: "asylum-seeker-crime-by-nationality", title: "Asylum seeker crime by nationality" }
 ] as const;
 /** The day the section was written: its sitemap lastmod. Set it to the release day at merge. */
-export const ASYLUM_CRIME_ADDED = "2026-12-29";
+export const ASYLUM_CRIME_ADDED = "2026-12-30";
 export const asylumCrimeFindingPath = (slug: string) => `/findings/${slug}/`;
 export const isAsylumCrimeFinding = (id: string) => id.startsWith(ASYLUM_CRIME_FINDING_PREFIX);
 

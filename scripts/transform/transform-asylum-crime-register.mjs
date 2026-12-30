@@ -13,11 +13,11 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileSha256 } from "../lib/csv-parser.mjs";
 
-const AS_OF = "2026-12-29";
+const AS_OF = "2026-12-30";
 const MIN_LISTED = 10;
 const NOT_STATED = "Not stated";
 const NOT_CLEAR = "Offence not clear";
-const input = process.env.ASYLUM_CRIME_CASES ?? join(homedir(), "observatory-data/raw/asylum_crime_register", `cases_${AS_OF}d.json`);
+const input = process.env.ASYLUM_CRIME_CASES ?? join(homedir(), "observatory-data/raw/asylum_crime_register", `cases_${AS_OF}.json`);
 const rows = JSON.parse(readFileSync(input, "utf8"));
 
 /** siac: Special Immigration Appeals Commission. echr: European Court of Human Rights documents. review: official homicide reviews. remarks: judges' sentencing remarks. */

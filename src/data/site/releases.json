@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-30",
+    "title": "Asylum seeker crime register checked again: 1,079 cases",
+    "summary": "The register now holds 1,079 UK court cases, from 1,049. A check of every case took out 21, of which ten were repeats and eleven did not meet the rules, and 51 were added. It was first published on 29 December 2026 with 783 cases and grew to 1,049 that day. It is a count of cases found, not a crime rate or an official figure.",
+    "sourceUrl": "https://asylumstats.co.uk/asylum-seeker-crime/"
+  },
+  {
+    "date": "2026-12-30",
+    "title": "Corrections to the crime and grant rate pages",
+    "summary": "The grant rate by nationality finding said the Home Office would not publish such rates. It does, for the twenty largest nationalities, and the finding has been rewritten. The withdrawn crime correlation piece now quotes the rates ONS publishes for Blackpool and Ribble Valley. The convictions explainers now name the population sources behind their benchmark, and the convictions findings say that zeros are shown although every other count below 10 is suppressed.",
+    "sourceUrl": "https://asylumstats.co.uk/findings/grant-rate-league-table/"
+  },
+  {
+    "date": "2026-12-30",
     "title": "Finding: the foreign offender figures the Home Office stopped updating",
     "summary": "Five of the six foreign national offender tables in the Home Office's quarterly enforcement data have no figures after September 2022. The last ones showed 3,708 people living in the community more than five years after their sentence ended, and 2,173 of 2,831 releases in 2021 on bail granted by a judge. The finding sets out what each table showed, the change of casework system that may explain some of the gap, what the Home Office said when asked for newer figures, and what it has published since. The tables do not say whether anyone claimed asylum.",
     "sourceUrl": "https://asylumstats.co.uk/findings/foreign-offenders-figures-stopped/"
