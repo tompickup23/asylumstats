@@ -22,7 +22,7 @@ export function homelessnessChart() {
     publisher: table.source.publisher,
     title: hclic.title,
     table: table.source.table,
-    edition: `${hclic.periodLabel}, ${hclic.status}`,
+    edition: hclic.status,
     url: hclic.landing,
     publicationDate: hclic.released
   };

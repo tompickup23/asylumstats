@@ -216,21 +216,21 @@ export function homelessnessAfterAsylumSupportByCouncil(): LeagueTable {
     ...(earlier
       ? ([
           {
-            key: "previousLeaving", label: `Households owed a prevention or relief duty after asylum support ended, ${earlier}`, short: "Households, both duties", sub: quarterOf(before!.stockDate!).short,
+            key: "previousLeaving", label: `Households owed a prevention or relief duty after asylum support ended, ${earlier}`, short: `Both duties, ${quarterOf(before!.stockDate!).short}`, sub: "households",
             counts: `The same count for ${earlier}, from MHCLG's ${before!.status.includes("revised") ? "revised" : "published"} tables for that quarter.`,
             kind: "count", basis: { basis: "derived", from: `the prevention and relief counts for ${earlier}` }
           },
           {
-            key: "previousShare", label: `Share of all households owed either duty, ${earlier}`, short: "Share of all duties", sub: `%, ${quarterOf(before!.stockDate!).short}`,
+            key: "previousShare", label: `Share of all households owed either duty, ${earlier}`, short: `Share, ${quarterOf(before!.stockDate!).short}`, sub: "%",
             counts: `The same share for ${earlier}, worked the same way from that quarter's tables.`,
             kind: "share", secondary: true, basis: { basis: "derived", from: `the same columns in the ${earlier} tables` }
           },
           {
-            key: "previousPrevention", label: `Owed a prevention duty after asylum support ended, ${earlier}`, short: "Prevention duty", sub: quarterOf(before!.stockDate!).short,
+            key: "previousPrevention", label: `Owed a prevention duty after asylum support ended, ${earlier}`, short: `Prevention, ${quarterOf(before!.stockDate!).short}`, sub: "households",
             counts: `Households owed a prevention duty with this main reason in ${earlier}.`, kind: "count", secondary: true, basis: { basis: "published" }
           },
           {
-            key: "previousRelief", label: `Owed a relief duty after asylum support ended, ${earlier}`, short: "Relief duty", sub: quarterOf(before!.stockDate!).short,
+            key: "previousRelief", label: `Owed a relief duty after asylum support ended, ${earlier}`, short: `Relief, ${quarterOf(before!.stockDate!).short}`, sub: "households",
             counts: `Households owed a relief duty with this main reason in ${earlier}.`, kind: "count", secondary: true, basis: { basis: "published" }
           }
         ] satisfies LeagueColumn[])

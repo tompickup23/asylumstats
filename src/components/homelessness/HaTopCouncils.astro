@@ -14,7 +14,7 @@ const chart = homelessnessChart();
   <div class="cv-kit" data-fact>
     <RankedBars set={chart.set} rows={chart.keys.map((figure) => ({ figure }))}
       title={`Households owed a homelessness duty after asylum support ended, ${chart.keys.length} councils, ${chart.period}`} classLabel="Main reason: required to leave accommodation following end of Home Office asylum support. England"
-      basis={`Households owed a prevention or relief duty in ${chart.period}`} density="compact" site="asylumstats"
+      basis={`households owed a prevention or relief duty in ${chart.period}`} density="compact" site="asylumstats"
       titlePlacement="html" sourcePlacement="html" csv={false} id="ha-councils" />
     <p class="tiny">Households, not people, and duties owed, not homes let. Council figures are not rounded. <a href={HOMELESSNESS_TABLE_PATH}>All {chart.councils} English councils, with each council's share of all duties</a>.</p>
   </div>

@@ -136,6 +136,11 @@ describe("homelessness duties after asylum support ended, by council", () => {
     expect(t.columnSources!.find((s) => s.columns.includes("supported"))!.publisher).toBe("Home Office");
   });
 
+  it("gives every column its own heading on a phone card, so two quarters cannot be confused", () => {
+    const shorts = t.columns.map((c) => c.short ?? c.label);
+    expect(new Set(shorts).size).toBe(shorts.length);
+  });
+
   it("works out no change between the two quarters and offers no download", () => {
     expect(t.columns.some((c) => /change/i.test(c.key) || /change/i.test(c.label))).toBe(false);
     expect(t.csvPath).toBeNull();
