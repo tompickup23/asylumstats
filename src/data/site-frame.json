@@ -20,7 +20,8 @@
           { "href": "/places/", "label": "Places", "description": "Every UK local authority" },
           { "href": "/tables/", "label": "League tables", "description": "Every council ranked, by measure" },
           { "href": "/national/", "label": "National", "description": "UK wide totals" },
-          { "href": "/regional/", "label": "Regional", "description": "English regions and the nations" }
+          { "href": "/regional/", "label": "Regional", "description": "English regions and the nations" },
+          { "href": "/nationalities/", "label": "Nationalities", "description": "Claims, decisions and returns, by nationality" }
         ] },
       { "id": "money", "label": "Money Trail", "description": "Where asylum money goes, and how much of it is itemised",
         "links": [
@@ -81,6 +82,7 @@
     { "where": "header", "label": "League tables", "href": "/tables/", "goes": "sections.explore" },
     { "where": "header", "label": "National", "href": "/national/", "goes": "sections.explore" },
     { "where": "header", "label": "Regional", "href": "/regional/", "goes": "sections.explore" },
+    { "where": "header", "label": "Nationalities", "href": "/nationalities/", "goes": "sections.explore", "note": "new, 31 December 2026: the asylum system by nationality" },
     { "where": "header", "label": "What gets published", "href": "/what-the-home-office-publishes/", "goes": "sections.money" },
     { "where": "header", "label": "Costs by town", "href": "/cost/", "goes": "sections.money" },
     { "where": "header", "label": "Spending", "href": "/spending/", "goes": "sections.money" },

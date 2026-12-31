@@ -15,6 +15,7 @@ import { hubChangedOn } from "../lib/illegal-working-figures";
 import { SECTION_CHANGED_ON as CONVICTIONS_CHANGED_ON } from "../lib/convictions-figures";
 import { CONVICTIONS_HUB_PATH, CONVICTIONS_TABLE_PATH, NATIONALITY_PAGES, NATIONALITY_PAGES_ADDED, nationalityPagePath } from "../lib/convictions-section";
 import { PRISONERS_PATH, prisonSource } from "../lib/prison-nationality";
+import { NATIONALITIES_ADDED, NATIONALITIES_PATH, nationalityProfiles, nationalityRelease } from "../lib/nationality-pages";
 import { ASYLUM_CRIME_ADDED, ASYLUM_CRIME_HUB_PATH } from "../lib/asylum-crime-register";
 import { arrangeNews } from "../lib/research-sections";
 import { findingModifiedDate } from "../lib/finding-dates";
@@ -100,6 +101,13 @@ export const GET: APIRoute = async () => {
   lastmod.set(CONVICTIONS_HUB_PATH, ukDateTime(CONVICTIONS_CHANGED_ON, "00:00"));
   lastmod.set(CONVICTIONS_TABLE_PATH, ukDateTime(CONVICTIONS_CHANGED_ON, "00:00"));
   for (const p of NATIONALITY_PAGES) lastmod.set(nationalityPagePath(p.slug), ukDateTime(NATIONALITY_PAGES_ADDED, "00:00"));
+  // The asylum system by nationality: the hub and a page for each nationality at or above the
+  // floor. They change when the Home Office release does, and not before the day they were added.
+  const nationalitiesChanged = [NATIONALITIES_ADDED, nationalityRelease().published].sort().at(-1)!;
+  for (const path of [NATIONALITIES_PATH, ...nationalityProfiles().map((p) => p.path)]) {
+    if (!paths.includes(path)) paths.push(path);
+    lastmod.set(path, ukDateTime(nationalitiesChanged, nationalitiesChanged === NATIONALITIES_ADDED ? "00:00" : OFFICIAL_RELEASE_TIME));
+  }
   lastmod.set(ASYLUM_CRIME_HUB_PATH, ukDateTime(ASYLUM_CRIME_ADDED, "00:00"));
   lastmod.set(PRISONERS_PATH, ukDateTime(prisonSource.published, "00:00"));
 

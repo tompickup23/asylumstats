@@ -1,0 +1,17 @@
+---
+/**
+ * The linked source for one section: the kit prints a chart's source as plain words, so each
+ * section links the Home Office release itself (Critical Rule 2). Each link is also the anchor the
+ * kit's short source lines under the tiles point to, so a series is named in one NatSource only.
+ */
+import { nationalitySeries, seriesSourceLine, type SeriesId } from "../../lib/nationalities";
+import { sourceAnchor } from "../../lib/nationality-figures";
+
+interface Props { ids: SeriesId[] }
+const { ids } = Astro.props;
+---
+<p class="nat-note">
+  Source: {ids.map((id, i) => (
+    <Fragment>{i > 0 && "; "}<a id={sourceAnchor(id)} href={nationalitySeries(id).source.sourceUrl} target="_blank" rel="noopener">{seriesSourceLine(id)}</a></Fragment>
+  ))}.
+</p>

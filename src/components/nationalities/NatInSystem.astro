@@ -1,0 +1,46 @@
+---
+/** People waiting for an initial decision (Asy_D03) and people on asylum support (Asy_D09), each on one day. */
+import StatTile from "../../vendor/estate-kit/src/components/StatTile.astro";
+import NatBars from "./NatBars.astro";
+import NatFacts from "./NatFacts.astro";
+import NatSource from "./NatSource.astro";
+import { has, profileFigures } from "../../lib/nationality-figures";
+import { longDate, type NationalityProfile } from "../../lib/nationality-pages";
+
+interface Props { p: NationalityProfile }
+const { p } = Astro.props;
+---
+<section id="waiting">
+  <h2>How many are waiting for a decision</h2>
+  <NatFacts p={p} facts={[
+    { figure: "waiting.people", label: `People awaiting an initial decision, ${longDate(p.waiting.date)}` },
+    { figure: "waiting.main", label: "Main applicants" },
+    { figure: "waiting.dependants", label: "Dependants" },
+    { figure: "waiting.long", label: "Main applicants waiting 12 months or more" }
+  ]} />
+  <p class="nat-note">
+    People, not claims, whose claim had no initial decision on that day. It is not the number who waited at some point in the quarter,
+    and people waiting on an appeal are not in it.
+  </p>
+  <NatSource ids={["awaitingInitialDecision"]} />
+</section>
+<section id="support">
+  <h2>How many are on asylum support</h2>
+  {has(p, "support.total") ? (
+    <div class="nat-tile">
+      <StatTile set={profileFigures(p)} figure="support.total" label={`People receiving asylum support, ${longDate(p.support.date)}`} site="asylumstats" />
+    </div>
+  ) : (
+    <p>The Home Office does not publish the number on asylum support by nationality for {longDate(p.support.date)}.</p>
+  )}
+  <NatBars p={p} prefix="support" rows={p.support.accommodation} id="support"
+    title={`People recorded with ${p.displayName} nationality on asylum support, by accommodation, ${longDate(p.support.date)}`}
+    classLabel="Accommodation types as the Home Office names them"
+    basis="people receiving asylum support on one day, main applicants and dependants"
+    none={`The Home Office table records nobody of this nationality on asylum support on ${longDate(p.support.date)}.`} />
+  <p class="nat-note">
+    People on support on one day, not everyone supported in the year. Unaccompanied children looked after by councils are not in it.
+    The Home Office says nationality for people on section 98 support is given by the person and may not have been verified.
+  </p>
+  <NatSource ids={["onSupport"]} />
+</section>

@@ -1,0 +1,41 @@
+---
+/** How people claiming under one nationality arrived: small boat arrivals (IER_D01) and prior route (Asy_D01a). */
+import StatTile from "../../vendor/estate-kit/src/components/StatTile.astro";
+import NatBars from "./NatBars.astro";
+import NatSource from "./NatSource.astro";
+import { loadBoatNationalities } from "../../lib/small-boat-nationalities";
+import { formatLongDate } from "../../lib/headline-figures";
+import { nationalitySeries } from "../../lib/nationalities";
+import { has, profileFigures } from "../../lib/nationality-figures";
+import type { NationalityProfile } from "../../lib/nationality-pages";
+
+interface Props { p: NationalityProfile }
+const { p } = Astro.props;
+const boats = loadBoatNationalities().source;
+const routes = nationalitySeries("entryRoutes");
+---
+<section id="arrival">
+  <h2>How they arrived</h2>
+  <p>Two Home Office tables cover this. One counts arrivals by small boat, the other counts people who claimed asylum. They cannot be added together.</p>
+  {has(p, "boats.arrivals") && (
+    <div class="nat-tile">
+      <StatTile set={profileFigures(p)} figure="boats.arrivals" label={`Small boat arrivals detected, ${p.boats!.label}`} site="asylumstats" />
+    </div>
+  )}
+  <p class="nat-note">
+    People detected arriving in small boats with this nationality recorded. These are arrivals, not claims: not everyone who arrives
+    claims asylum, and a claim can be made in a later quarter. Source:{" "}
+    <a href={boats.sourceUrl} target="_blank" rel="noopener">{boats.publisher}, {boats.title}, table {boats.table}, {boats.edition.replace(/^Year/, "year")}, published {formatLongDate(boats.releaseDate)}</a>.
+  </p>
+  <NatBars p={p} prefix="route" rows={p.routes.rows} id="routes"
+    title={`People claiming asylum recorded with ${p.displayName} nationality, by the route recorded before the claim, ${p.yearLabel}`}
+    classLabel="Routes as the Home Office names them"
+    basis="people claiming asylum, main applicants and dependants"
+    none={`The Home Office table records no claim by route for this nationality in the ${p.yearLabel}.`} />
+  <p class="nat-note">
+    The Home Office labels this table "{routes.status}". For a visa or other leave it is the most recent leave the person held before
+    claiming, which may not be the one they first entered on. The small boat row counts claims by people who had arrived that way,
+    so it is not the arrivals figure above.
+  </p>
+  <NatSource ids={["entryRoutes"]} />
+</section>

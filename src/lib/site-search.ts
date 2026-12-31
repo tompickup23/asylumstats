@@ -4,6 +4,7 @@ import { census2021Shares, getEthnicProjection } from "./ethnic-projections";
 import { formatRatePer10k } from "./rate-format";
 import { tableNationalities } from "./convictions-figures";
 import { nationalityHref } from "./convictions-section";
+import { HUB_HEADING, NATIONALITIES_PATH, nationalityProfiles } from "./nationality-pages";
 
 export interface SiteSearchEntry {
   href: string;
@@ -287,9 +288,32 @@ export function getPublicSearchEntries(): SiteSearchEntry[] {
     searchText: `${name} convictions by recorded nationality conviction occasions offence`.toLowerCase()
   }));
 
+  // The asylum system by nationality (scope label route_specific): the hub, and one entry per nationality
+  // with a page. Above the convictions entry for the same country, below every static page.
+  const asylumNationalityEntries = [
+    {
+      href: NATIONALITIES_PATH,
+      title: HUB_HEADING,
+      kind: "page" as const,
+      kicker: "Home Office, Immigration system statistics",
+      description: "Asylum claims, grant rates, people waiting, people on support and returns, for every nationality the Home Office names.",
+      priority: 90,
+      searchText: "asylum by nationality asylum claims by nationality grant rate by nationality asylum seekers by country of origin returns by nationality"
+    },
+    ...nationalityProfiles().map((p) => ({
+      href: p.path,
+      title: `${p.displayName}: asylum claims, decisions and returns`,
+      kind: "page" as const,
+      kicker: "Asylum by nationality",
+      description: `Asylum claims, how people arrived, decisions, support, returns and detention for people recorded with ${p.displayName} nationality.`,
+      priority: 20,
+      searchText: `${p.displayName} ${p.name} asylum claims grant rate decisions returns detention nationality`.toLowerCase()
+    }))
+  ];
+
   const kindOrder: Record<SiteSearchEntry["kind"], number> = { page: 0, region: 1, place: 2 };
 
-  return [...STATIC_PAGE_ENTRIES, ...nationalityEntries, ...regionEntries, ...placeEntries].sort((left, right) => {
+  return [...STATIC_PAGE_ENTRIES, ...asylumNationalityEntries, ...nationalityEntries, ...regionEntries, ...placeEntries].sort((left, right) => {
     if (left.kind !== right.kind) {
       return kindOrder[left.kind] - kindOrder[right.kind];
     }

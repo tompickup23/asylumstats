@@ -1,0 +1,60 @@
+---
+/** Initial decisions on main applicants under one nationality, and the grant rate: table Asy_D02. */
+import PositionStrip from "../../vendor/estate-kit/src/components/PositionStrip.astro";
+import StatTile from "../../vendor/estate-kit/src/components/StatTile.astro";
+import NatBars from "./NatBars.astro";
+import NatSource from "./NatSource.astro";
+import { fmtInt } from "../../lib/headline-figures";
+import { RATE_CLASS_KEY, has, profileFigures } from "../../lib/nationality-figures";
+import { RATE_FLOOR, ratePlacedClass, type NationalityProfile } from "../../lib/nationality-pages";
+
+interface Props { p: NationalityProfile }
+const { p } = Astro.props;
+const { rate } = p.decisions;
+const placed = has(p, RATE_CLASS_KEY) && has(p, "rate.own");
+---
+<section id="decisions">
+  <h2>What was decided</h2>
+  {rate.pct === null ? (
+    <p>No grant or refusal to a main applicant is recorded for this nationality in the {p.yearLabel}, so there is no grant rate.</p>
+  ) : (
+    <p>
+      In the {p.yearLabel} the Home Office granted {fmtInt(rate.grants)} main applicants protection or other leave at the initial
+      decision and refused {fmtInt(rate.refusals)}. The grant rate is grants as a share of grants and refusals, the basis the Home
+      Office uses. Withdrawn claims and administrative outcomes are in neither number.
+    </p>
+  )}
+  {has(p, "rate.own") && (
+    <div class="nat-tile">
+      <StatTile set={profileFigures(p)} figure="rate.own" label={`Grant rate at initial decision, ${p.yearLabel}`} site="asylumstats" />
+    </div>
+  )}
+  <NatBars p={p} prefix="decision" rows={p.decisions.rows} id="decisions"
+    title={`Initial decisions on main applicants recorded with ${p.displayName} nationality, ${p.yearLabel}`}
+    classLabel="Outcomes of initial decisions"
+    basis="initial decisions on main applicants"
+    none={`The Home Office table records no initial decision for this nationality in the ${p.yearLabel}.`} />
+  {placed ? (
+    <div class="nat-chart" data-fact>
+      <PositionStrip set={profileFigures(p)} figure="rate.own" distribution={RATE_CLASS_KEY} place={p.name}
+        title={`Where the grant rate for ${p.displayName} sits among nationalities, ${p.yearLabel}`}
+        classLabel={`nationalities with ${RATE_FLOOR} or more grants and refusals`}
+        basis="main applicants; grants as a share of grants and refusals at the initial decision"
+        site="asylumstats" titlePlacement="html" sourcePlacement="html" csv={false} id={`rate-strip-${p.slug}`} />
+      <p class="nat-note">
+        The strip places this rate among the {ratePlacedClass().length} nationalities with at least {RATE_FLOOR} grants and refusals
+        in the year. It shows where a rate sits, not why: the claims made differ from one nationality to the next.
+      </p>
+    </div>
+  ) : rate.pct !== null && (
+    <p class="nat-note">
+      This rate rests on {fmtInt(rate.decisions)} grants and refusals, fewer than {RATE_FLOOR}, so it is not placed among other
+      nationalities: a handful of decisions can move it a long way.
+    </p>
+  )}
+  <p class="nat-note">
+    A decision is counted in the quarter it was made, which can be years after the claim, so these are not the outcomes of the claims
+    counted above. An initial decision can change on appeal.
+  </p>
+  <NatSource ids={["initialDecisions"]} />
+</section>

@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageContents from "../components/PageContents.astro";
 import CvMethod from "../components/convictions/CvMethod.astro";
 import MoneyMethod from "../components/MoneyMethod.astro";
+import NatMethod from "../components/nationalities/NatMethod.astro";
 import { CONVICTIONS_HUB_PATH } from "../lib/convictions-section";
 import { PROJECTION_MODEL_VERSION } from "../lib/ethnic-projections";
 import { grantRates, outcomeRows, ratePct } from "../lib/grant-rates";
@@ -465,6 +466,16 @@ const methodSections = [
       </div>
     </div>
     <MoneyMethod />
+  </section>
+
+  <section id="method-nationalities" class="section section-anchor">
+    <div class="section-head">
+      <div>
+        <h2>The asylum system by nationality</h2>
+        <p class="lede">How the nationality pages read the Home Office's detailed tables, and what they do not show.</p>
+      </div>
+    </div>
+    <NatMethod />
   </section>
 
   <section id="method-convictions" class="section section-anchor">
