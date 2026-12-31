@@ -71,6 +71,21 @@ export function fnoCommunitySummary() {
   return { first, last, source, quarters: quarters.length, sentencingNote: note(12), calculationNote: note(13) };
 }
 
+/** SI 2026/217, regulations 2 and 3: the date section 45 of the Sentencing Act 2026 came into force, and its limit. */
+export const SUSPENDED_SENTENCE_START = "The wider duty to deport has applied since 22 March 2026, for people convicted from that date.";
+
+/** The edition the figures typed into the finding foreign-offenders-living-in-the-community come from. */
+export const FNO_FINDING = { edition: "Immigration Enforcement data: July to September 2026", published: "2026-11-26" };
+
+/**
+ * What the finding's chart says once the refresh holds a later edition than its text. The text is dated,
+ * so it stays true; a failing test instead would park the whole quarterly data refresh (refresh-data.yml).
+ */
+export function findingEditionNotice(source: { title: string; published: string } = loadFnoCommunity().enforcementAction.source): string | null {
+  if (source.title === FNO_FINDING.edition) return null;
+  return `The figures in this article's text are as published on ${formatFindingDate(FNO_FINDING.published)}. The chart shows the Home Office's later edition, published ${formatFindingDate(source.published)}, which may revise earlier quarters.`;
+}
+
 export const FNO_SERIES_KEY = "fnoCommunity";
 
 let figures: FigureSet | undefined;

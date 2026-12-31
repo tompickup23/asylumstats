@@ -28,6 +28,16 @@ describe("the offender tables no longer updated", () => {
     expect(copy).toContain("Five of the six");
     expect(m.tables.filter((t) => t.last === "2022 Q3")).toHaveLength(3);
   });
+  it("holds the earlier years' judge bail shares and the detention count to their tables", () => {
+    for (const y of m.releaseReasons.earlier) expect(copy).toContain(`${Math.round((y.judgeBail / y.releases) * 100)}% in ${y.period}`);
+    expect(m.releaseReasons.earlier.map((y) => y.period)).toEqual(["2019", "2020"]);
+    expect(m.detentionEntries.table).toBe("Det_06a");
+    expect(m.detentionEntries.sha256).toMatch(/^[0-9a-f]{64}$/);
+    // Det_06a counts entries, not people (note 6), and the copy says so.
+    expect(m.detentionEntries.note).toContain("occurrences, rather than the number of individuals");
+    expect(copy).toContain(`${int(m.detentionEntries.entries)} times in the ${m.detentionEntries.period.replace("year ending", "year to")}`);
+    expect(copy).toContain("That counts entries, not people");
+  });
   it("keeps to the wording rules", () => {
     expect(copy).toContain("None of this is a figure about asylum seekers");
     expect(copy).toContain("cannot be compared with today's total");
