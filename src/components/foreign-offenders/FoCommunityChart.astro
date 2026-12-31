@@ -2,10 +2,12 @@
 /** Table FNO_08a by quarter, inside the finding. Same series and rules as routes/FnoCommunity.astro. */
 import "../../styles/convictions.css";
 import Line from "../../vendor/estate-kit/src/components/Line.astro";
-import { FNO_SERIES_KEY, fnoCommunityFigures, fnoCommunitySummary } from "../../lib/fno-community";
+import { FNO_SERIES_KEY, SUSPENDED_SENTENCE_START, findingEditionNotice, fnoCommunityFigures, fnoCommunitySummary } from "../../lib/fno-community";
 const s = fnoCommunitySummary();
+const notice = findingEditionNotice();
 ---
 <div class="cv-kit" data-fact>
+  {notice && <p class="tiny"><strong>{notice}</strong></p>}
   <Line
     set={fnoCommunityFigures()}
     series={[FNO_SERIES_KEY]}
@@ -17,6 +19,6 @@ const s = fnoCommunitySummary();
     id="fo-community-quarters"
   />
   <p class="tiny">
-    The Home Office adds two notes on 2026. "{s.sentencingNote}" And: "{s.calculationNote}"
+    The Home Office adds two notes on 2026. "{s.sentencingNote}" And: "{s.calculationNote}" {SUSPENDED_SENTENCE_START}
   </p>
 </div>

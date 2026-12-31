@@ -69,5 +69,7 @@ describe("foreign national offenders in the community: context mart", () => {
     expect(body.match(/\basylum\b/gi)?.length).toBe(2);
     expect(body).toMatch(/nothing here is a figure about asylum seekers/);
     expect(body).toMatch(/not of offences/);
+    expect(body).toMatch(/is trying to remove under another power/);
+    expect(body).toMatch(/SUSPENDED_SENTENCE_START/);
   });
 });

@@ -3,7 +3,10 @@
  * Build src/data/live/foreign-offender-stopped-tables.json (scope label enforcement_context): the five
  * foreign national offender tables in the Home Office's "Immigration Enforcement data" that are still in
  * the workbook but no longer updated, with the last quarter each covers, and two of them in full for that
- * last period: FNO_08 (time since the end of the sentence) and FNO_02 (reason for release, by calendar year).
+ * last period: FNO_08 (time since the end of the sentence) and FNO_02 (reason for release, by calendar year),
+ * with FNO_02's two earlier years the finding quotes. It also holds one figure from a table still published:
+ * entries of foreign national offenders into immigration detention, Det_06a of the "Immigration detention
+ * summary tables", so the finding's figure has a source. Det_06a counts occurrences, not people.
  *
  *   node scripts/transform/transform-stopped-offender-tables.mjs
  *
@@ -20,6 +23,9 @@ import XLSX from "../lib/xlsx.mjs";
 
 const PAGE = "/government/statistical-data-sets/migration-transparency-data";
 const RAW = path.resolve("data/raw/home_office_enforcement");
+const DETENTION_PAGE = "/government/statistical-data-sets/immigration-system-statistics-data-tables";
+/** The ODS files here are gitignored; the mart carries the address and sha256. */
+const DETENTION_RAW = path.resolve("data/raw/ho_fno_returns");
 const OUT = path.resolve("src/data/live/foreign-offender-stopped-tables.json");
 /** Table, last quarter covered, and what it told readers. */
 const STOPPED = [
@@ -79,12 +85,38 @@ const people = count(last8[total8], "FNO_08 total");
 if (sum(bands.map((b) => b.people)) !== people) fail("FNO_08 bands do not add up to the total");
 
 const f2 = rowsOf("FNO_02");
-const year = quarters(f2).filter((r) => text(r[0]).startsWith("2021 "));
-if (year.length !== 4) fail("FNO_02 does not hold four quarters of 2021");
 const [total2] = columns("FNO_02", f2, ["Total"]);
-const reasons = columns("FNO_02", f2, REASONS).map((at, i) => ({ label: REASONS[i].replace(/ \d$/, ""), releases: sum(year.map((r) => count(r[at], `FNO_02 ${REASONS[i]}`))) }));
-const releases = sum(year.map((r) => count(r[total2], "FNO_02 total")));
-if (sum(reasons.map((r) => r.releases)) !== releases) fail("FNO_02 reasons do not add up to the total");
+const reasonColumns = columns("FNO_02", f2, REASONS);
+const releaseYear = (period) => {
+  const year = quarters(f2).filter((r) => text(r[0]).startsWith(`${period} `));
+  if (year.length !== 4) fail(`FNO_02 does not hold four quarters of ${period}`);
+  const reasons = reasonColumns.map((at, i) => ({ label: REASONS[i].replace(/ \d$/, ""), releases: sum(year.map((r) => count(r[at], `FNO_02 ${REASONS[i]}`))) }));
+  const releases = sum(year.map((r) => count(r[total2], "FNO_02 total")));
+  if (sum(reasons.map((r) => r.releases)) !== releases) fail(`FNO_02 reasons do not add up to the total in ${period}`);
+  return { period, releases, reasons };
+};
+const latest = releaseYear("2021");
+const earlier = ["2019", "2020"].map((period) => {
+  const y = releaseYear(period);
+  return { period, releases: y.releases, judgeBail: y.reasons[0].releases };
+});
+
+const detentionPage = JSON.parse(curl(`https://www.gov.uk/api/content${DETENTION_PAGE}`));
+const detention = (detentionPage.details?.attachments ?? []).find((a) => /^Immigration detention summary tables, year ending/.test(a.title ?? "")) ?? fail("no detention summary tables on the page");
+mkdirSync(DETENTION_RAW, { recursive: true });
+const detentionFile = safeFileName(path.basename(new URL(detention.url).pathname), DETENTION_RAW);
+curl(detention.url, path.join(DETENTION_RAW, detentionFile));
+const detentionBytes = readFileSync(path.join(DETENTION_RAW, detentionFile));
+if (!detentionBytes.subarray(0, 200).toString("latin1").includes("application/vnd.oasis.opendocument.spreadsheet")) fail("the detention download is not an ODS");
+const detentionBook = XLSX.read(detentionBytes);
+const sheet = (name) => XLSX.utils.sheet_to_json(detentionBook.Sheets[name] ?? fail(`no sheet ${name}`), { header: 1, raw: true, defval: null });
+const det = sheet("Det_06a");
+const period = /^Det_06a: FNOs entering and leaving immigration detention .*, (year ending \w+ \d{4})/.exec(text(det[0][0]))?.[1] ?? fail(`Det_06a title "${text(det[0][0])}"`);
+const headAt = det.findIndex((r) => text(r[1]) === "Entering Immigration Detention");
+const totalRow = headAt < 0 ? undefined : det.slice(headAt + 1).find((r) => text(r[0]) === "Total");
+const entries = count(totalRow?.[1], "Det_06a entering total");
+const unitNote = text(sheet("Notes_and_definitions").find((r) => r[0] === 6)?.[1]);
+if (!unitNote.includes("counts the number of occurrences, rather than the number of individuals")) fail("note 6 no longer says Det_06a counts occurrences");
 
 const mart = {
   scope: "enforcement_context",
@@ -96,7 +128,11 @@ const mart = {
   offenderTables: all.length,
   tables,
   timeSinceSentence: { table: "FNO_08", periodEnd: "2022-09-30", people, bands },
-  releaseReasons: { table: "FNO_02", period: "2021", note: "This site's sum of the four quarters.", releases, reasons }
+  releaseReasons: { table: "FNO_02", note: "This site's sum of the four quarters.", ...latest, earlier },
+  detentionEntries: {
+    table: "Det_06a", period, entries, unit: "entries into immigration detention, not people", note: unitNote,
+    title: detention.title, sourceUrl: detention.url, sha256: createHash("sha256").update(detentionBytes).digest("hex")
+  }
 };
 writeFileSync(OUT, `${JSON.stringify(mart, null, 2)}\n`);
-console.log(`Wrote ${path.relative(process.cwd(), OUT)}: ${tables.length} of ${all.length} offender tables stopped; ${people} people; ${releases} releases`);
+console.log(`Wrote ${path.relative(process.cwd(), OUT)}: ${tables.length} of ${all.length} offender tables stopped; ${people} people; ${latest.releases} releases; ${entries} detention entries`);

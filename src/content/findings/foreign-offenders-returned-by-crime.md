@@ -44,11 +44,12 @@ The count includes people who were forced to leave, people who left voluntarily,
 - **How many foreign offenders are still here.** That is a different table, counted in a different way: [foreign offenders living in the community](/findings/foreign-offenders-living-in-the-community/).
 - **Which foreign nationals commit more crime.** These are only the people who left. The Home Office warns against reading returns as rates of offending.
 - **Whether anyone had claimed asylum.** Some may have, but the table does not say, so this is not a figure about asylum seekers.
-- **A trend.** The breakdown covers one year only.
+- **A trend.** The Home Office has also published this breakdown for the year to December 2025. That period shares six months with this one, so the two do not show a change from one year to the next.
 
 The figures are provisional. The Home Office says some offence and sentence records were incomplete in the past, and that it may revise them.
 
 ## Sources
 
 - Home Office, [Returns summary tables, year ending September 2026](https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables), table Ret_02d and notes 4, 17, 20 to 23 and 27, published 26 November 2026. Offence totals checked against table Ret_02c.
+- Home Office, [Returns summary tables, year ending March 2026](https://www.gov.uk/government/statistical-data-sets/returns-summary-previous-data-tables), table Ret_02d, year ending December 2025, published 21 May 2026.
 - Home Office, [Statistics on foreign national offenders and the immigration system](https://www.gov.uk/government/statistics/statistics-on-foreign-national-offenders-and-the-immigration-system), updated 27 August 2026, for when the breakdowns were first published.
