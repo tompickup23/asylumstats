@@ -1,0 +1,50 @@
+---
+/**
+ * A card around one Estate Kit Line: the site's heading and words, then the kit form. It
+ * draws nothing itself. The kit carries the source line, the direct label on the last value
+ * and the table twin, so the old TrendChart's chip, legend and "Exact values" table are not
+ * repeated here. The kit's source line is plain words, so the card adds the link to the
+ * publication from the same figure record. No CSV download (csv={false}): none of these charts had one.
+ */
+import "../../styles/kit-forms.css";
+import Line from "../../vendor/estate-kit/src/components/Line.astro";
+import type { FigureSet } from "../../vendor/estate-kit/dist/src/index.js";
+
+interface Props {
+  heading: string;
+  /** 2 where the card sits straight under the page h1, so no heading level is skipped. */
+  headingLevel?: 2 | 3;
+  description?: string;
+  set: FigureSet;
+  /** One to four series keys of one measure. Never two measures on one chart. */
+  series: string[];
+  /** Names the table twin; needed when a page draws more than one chart. */
+  id: string;
+  /** Words beside the chart on a wide screen, for a card that spans the page. */
+  wide?: boolean;
+}
+
+const { heading, headingLevel = 3, description, set, series, id, wide = false } = Astro.props;
+const Heading = `h${headingLevel}` as "h2" | "h3";
+// The kit prints its source line as plain words, so the card links each publication itself
+// (Critical Rule 2), from the figure record: never a typed address.
+// A date axis, where kit-forms.css may thin the phone drawing's tick labels; never a category axis.
+const dates = series.every((key) => (set.get(key) as { axis?: string }).axis === "time");
+const links = [...new Map(series.map((key) => set.get(key).source).filter((source) => source.url).map((source) => [source.url, source])).values()];
+---
+<div class:list={["viz-card", "kit-card", "kit-form", wide && "kit-card--wide", dates && "kit-card--dates"]} data-fact>
+  <div class="kit-card-words">
+    <Heading class="viz-title">{heading}</Heading>
+    {description && <p class="tiny">{description}</p>}
+  </div>
+  {Astro.slots.has("metrics") && <div class="trend-metrics"><slot name="metrics" /></div>}
+  <div class="kit-card-chart">
+    <Line set={set} series={series} site="asylumstats" sourcePlacement="html" csv={false} id={id} />
+  </div>
+  {links.map((source) => (
+    <p class="kit-note">
+      Source link: <a href={source.url} target="_blank" rel="noopener">{source.publisher}, {source.title}</a>.
+    </p>
+  ))}
+  <slot />
+</div>

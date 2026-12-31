@@ -1,0 +1,9 @@
+{
+  "dataset": "grant_rates_nationality",
+  "publisher": "Home Office",
+  "release": "Asylum grant rates by nationality, built from the quarterly Immigration system statistics",
+  "cadence": "quarterly, built by hand",
+  "follows": "uk_routes",
+  "heldFile": "src/data/live/grant-rates-nationality.json",
+  "blockedOn": "built by hand because the finding's prose is written by a person: npm run ingest:grantrates, then tests/grant-rates.test.ts names each sentence to change"
+}

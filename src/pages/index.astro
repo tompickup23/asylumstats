@@ -693,37 +693,24 @@ const heroStats = [
 </BaseLayout>
 
 <script>
+  import { bindPlaceLookup, type PlaceEntry } from "../scripts/place-lookup";
+
   const searchInput = document.getElementById("area-search") as HTMLInputElement | null;
   const resultsContainer = document.getElementById("area-results");
 
   if (searchInput && resultsContainer) {
-    let areas: Array<{ areaCode: string; areaName: string; regionName: string; supportedAsylum: number; supportedAsylumRate: number | null }> = [];
-
-    // Places only. /search-index.json carries four kinds — place, region, finding and
-    // page — and only the 361 place entries have an areaName. This took the whole array,
-    // so the name filter below hit the "Home" page entry first and threw
-    // "Cannot read properties of undefined (reading 'toLowerCase')" on every keystroke.
-    // Both homepage lookups link to /places/<slug>/, so a place is the only kind either
-    // can use, and narrowing here is also what stops a fifth kind breaking them again.
-    fetch("/search-index.json")
-      .then((r) => r.json())
-      .then((data) => {
-        const entries = Array.isArray(data) ? data : data.areas ?? [];
-        areas = entries.filter((entry: { kind?: string; areaName?: string }) =>
-          entry.kind === "place" && typeof entry.areaName === "string");
-      })
-      .catch(() => {});
-
     // UK postcode regex (full or partial)
     const postcodeRegex = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
     const partialPostcodeRegex = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d/i;
     let postcodeTimeout: ReturnType<typeof setTimeout> | null = null;
+    // Counts lookups, so a postcode reply that comes back late cannot replace a newer search.
+    let latestLookup = 0;
 
     function slugify(name: string) {
       return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
     }
 
-    function showPostcodeResult(areaName: string, laCode: string, postcode: string) {
+    function showPostcodeResult(areas: PlaceEntry[], areaName: string, laCode: string, postcode: string) {
       resultsContainer!.innerHTML = "";
       resultsContainer!.hidden = false;
       const matchedArea = areas.find((a) => a.areaCode === laCode);
@@ -741,7 +728,9 @@ const heroStats = [
       resultsContainer!.appendChild(link);
     }
 
-    searchInput.addEventListener("input", () => {
+    bindPlaceLookup(searchInput, (areas) => {
+      const lookup = ++latestLookup;
+      if (postcodeTimeout) clearTimeout(postcodeTimeout);
       const query = searchInput.value.trim();
       const queryLower = query.toLowerCase();
       resultsContainer.innerHTML = "";
@@ -756,23 +745,24 @@ const heroStats = [
         resultsContainer.hidden = false;
         resultsContainer.innerHTML = '<div class="lookup-result" style="opacity:0.5">Looking up postcode...</div>';
 
-        if (postcodeTimeout) clearTimeout(postcodeTimeout);
         postcodeTimeout = setTimeout(() => {
           const clean = query.replace(/\s+/g, "").toUpperCase();
           fetch(`https://api.postcodes.io/postcodes/${clean}`)
             .then((r) => r.json())
             .then((data) => {
+              if (lookup !== latestLookup) return;
               if (data.status === 200 && data.result) {
                 const adminDistrict = data.result.admin_district;
                 const laCode = data.result.codes?.admin_district;
                 if (adminDistrict) {
-                  showPostcodeResult(adminDistrict, laCode, query);
+                  showPostcodeResult(areas, adminDistrict, laCode, query);
                 }
               } else {
                 resultsContainer.innerHTML = '<div class="lookup-result" style="opacity:0.5">Postcode not found. Try an area name.</div>';
               }
             })
             .catch(() => {
+              if (lookup !== latestLookup) return;
               resultsContainer.innerHTML = '<div class="lookup-result" style="opacity:0.5">Could not look up postcode</div>';
             });
         }, 300);
@@ -806,8 +796,9 @@ const heroStats = [
 
     searchInput.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        resultsContainer.hidden = true;
+        // Clearing goes through the lookup, which closes the panel and drops any postcode reply.
         searchInput.value = "";
+        searchInput.dispatchEvent(new Event("input"));
       }
     });
   }
@@ -818,19 +809,7 @@ const heroStats = [
   const futurePreview = document.getElementById("future-preview");
 
   if (futureInput && futureResults && futurePreview) {
-    let futureAreas: any[] = [];
-
-    // Places only, for the same reason as the area lookup above.
-    fetch("/search-index.json")
-      .then((r) => r.json())
-      .then((data) => {
-        const entries = Array.isArray(data) ? data : data.areas ?? [];
-        futureAreas = entries.filter((entry: any) =>
-          entry.kind === "place" && typeof entry.areaName === "string");
-      })
-      .catch(() => {});
-
-    futureInput.addEventListener("input", () => {
+    bindPlaceLookup(futureInput, (futureAreas) => {
       const query = futureInput.value.trim().toLowerCase();
       futureResults.textContent = "";
       futurePreview.hidden = true;
@@ -841,7 +820,7 @@ const heroStats = [
       }
 
       const matches = futureAreas
-        .filter((a: any) => a.areaName.toLowerCase().includes(query))
+        .filter((a) => a.areaName.toLowerCase().includes(query))
         .slice(0, 6);
 
       if (matches.length === 0) {
@@ -864,7 +843,7 @@ const heroStats = [
       }
     });
 
-    function showFuturePreview(area: any): void {
+    function showFuturePreview(area: PlaceEntry): void {
       if (!futurePreview) return;
       const nameEl = document.getElementById("future-area-name");
       const asylumEl = document.getElementById("future-asylum");

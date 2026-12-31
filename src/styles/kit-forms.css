@@ -1,0 +1,139 @@
+/*
+ * Estate Kit forms on the main pages (places, compare, counties, regions, cost, national,
+ * routes, explainers). A page that uses a kit form must load kit.css itself
+ * (src/vendor/README.md); this sheet does that and sets the two type names kit.css reads that
+ * the site's token block does not define. The card keeps the site's own .viz-card surface.
+ */
+@import "../vendor/estate-kit/src/components/kit.css";
+
+.kit-form {
+  --text-base: 1rem;
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+  min-width: 0;
+}
+.kit-form .ek-figure {
+  margin: 0;
+}
+.kit-form .ek-caption {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.kit-form .ek-source {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.kit-form .ek-source a,
+.kit-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.kit-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.kit-card .viz-title {
+  margin: 0 0 0.4rem;
+}
+.kit-card .trend-metrics {
+  margin: 0.6rem 0 0.8rem;
+}
+/* A full width card: the kit's desk drawing is 40rem at most, so the words sit beside it. */
+@media (min-width: 900px) {
+  .kit-card--wide {
+    display: grid;
+    grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
+    gap: 0 2rem;
+    align-items: start;
+    /* The chart spans four rows; its spare height goes to the last, so the words stay together
+       at the top when the table under the chart is open. */
+    grid-template-rows: auto auto auto 1fr;
+  }
+  .kit-card--wide > .kit-card-chart {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+  }
+  .kit-card--wide > :not(.kit-card-chart) {
+    grid-column: 2;
+  }
+}
+/*
+ * A grid of kit cards. The kit's phone drawing is 343px wide and its smallest text is 13px, so
+ * it must not be squeezed: a column is at least 24rem, which leaves 343px inside the card.
+ */
+.viz-grid.kit-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+/*
+ * A wide screen. The page's column is 1180px and a third of it, less the gaps, is 382px: just
+ * under the 24rem above, so three charts fell into two rows and /routes/ grew by a screen.
+ * With 1rem of padding a card that wide still leaves the 343px drawing its full size, so three
+ * sit in a row. Four stay two and two, which is shorter than three and one.
+ */
+@media (min-width: 900px) {
+  .viz-grid.kit-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(343px + 2rem)), 1fr));
+  }
+  .viz-grid.kit-grid > .kit-card {
+    padding-inline: 1rem;
+  }
+  .viz-grid.kit-grid:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.benchmark-grid.kit-form {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+}
+.benchmark-grid.kit-form > .kit-card {
+  padding: 0.6rem;
+}
+/*
+ * A phone, as src/styles/boat-nationalities.css does it. Inside a drawer the column is about
+ * 319px at 375px, so the card runs from one side of the drawer to the other, inside the
+ * drawer's border, with 12px of padding for its words, and the drawing alone runs into that
+ * padding for the few pixels it is short of 343px. Nothing crosses the drawer's border.
+ */
+@media (max-width: 640px) {
+  .kit-card,
+  .benchmark-grid.kit-form > .kit-card {
+    --kit-pad: 0.75rem;
+    padding: var(--kit-pad);
+  }
+  .data-drawer-body .kit-card {
+    /* Out to the drawer's border: the drawer body's own inline padding (.data-drawer-body in global.css). */
+    margin-inline: -1.2rem;
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .kit-card .ek-drawings {
+    margin-inline: calc(-1 * clamp(0px, (343px - 100%) / 2, var(--kit-pad, 0.75rem)));
+  }
+  /* A strip drawn once (the phone drawing alone) runs into the padding the same way. */
+  .kit-card .ek-figure > svg.ek-chart {
+    max-width: calc(100% + 2 * var(--kit-pad, 0.75rem));
+    margin-inline: calc(-1 * clamp(0px, (343px - 100%) / 2, var(--kit-pad, 0.75rem)));
+  }
+}
+
+/*
+ * Kit fault, on the kit's issue list (v0.10.1): on the phone drawing of a line with a date axis
+ * the chart library may draw more month and year labels than the kit asked for, and at 13px they
+ * touch or run into each other (four, five or six labels, depending on the length of the series).
+ * Until the kit is fixed, every other label of a set of four to six is hidden on the phone
+ * drawing; the tick marks and the table under the chart stay.
+ *
+ * Date axes only (LineCard sets .kit-card--dates). There the labels are evenly spaced gridline
+ * dates ("Jan 2016", "Jan 2018"), not the data's own points, so the ones left still give the
+ * scale and the hidden ones can be read off the tick marks. On a category axis each label names
+ * a point (a year of claim), so none may be hidden: the rule must never reach one.
+ */
+.kit-card--dates .ek-chart-phone .ek-line g[transform="translate(0,9)"] > text:first-child:nth-last-child(n + 4):nth-last-child(-n + 6) ~ text:nth-child(even) {
+  display: none;
+}

@@ -16,6 +16,9 @@ export const SYNCED = {
   "uk_routes/national-route-dashboard.json": "route-dashboard.json",
   // Small boat arrivals by recorded nationality and quarter (IER_D01), from the same transform.
   "uk_routes/small-boat-nationalities.json": "small-boat-nationalities.json",
+  // The asylum system by nationality, built by transform-nationalities.mjs after routes. Its own
+  // directory, because transform-routes empties data/marts/uk_routes/ on every run.
+  "nationalities/asylum-nationalities.json": "asylum-nationalities.json",
   "moj_tribunals/tribunal-appeals.json": "tribunal-appeals.json",
   "money_ledger/money-ledger.json": "money-ledger.json",
   "hotel_entities/hotel-entity-ledger.json": "hotel-entity-ledger.json",

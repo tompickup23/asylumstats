@@ -76,8 +76,25 @@ jobs:
           git checkout -- data/raw/manifests/moj_tribunals.json
           cp data/marts/moj_tribunals/tribunal-appeals.json src/data/live/tribunal-appeals.json
           echo "Tribunals parked: the site keeps $(node -p "require('./data/marts/moj_tribunals/tribunal-appeals.json').release.title")."
+      # The core route marts only. The nationality mart is built from the same workbooks in
+      # the next step, so that a refusal there cannot cost these.
       - name: Fetch and transform routes
-        run: npm run ingest:routes
+        run: npm run ingest:routes:core
+      # The asylum system by nationality, from the workbooks the step above fetched. The
+      # transform refuses to write if the nationality rows of any table do not add up exactly
+      # to that table's own totals, if a sheet or column has been renamed, or if a label
+      # appears in a second spelling. That refusal is right, and on a quarterly release day
+      # it is likely enough: the Home Office reshapes a sheet most years. It must not stop
+      # routes, small boats and money, so it is continue-on-error. The transform writes
+      # nothing until every check has passed, so the mart already committed stays, the
+      # nationality pages keep the edition they name, and the gate at the bottom ends the
+      # run red. tests/nationalities.test.ts and the coverage audit accept a mart on an
+      # older edition than the routes manifest, and say so; they still fail on any other
+      # disagreement. No GitHub event data is interpolated here.
+      - name: Build the nationality mart
+        id: nationalities
+        continue-on-error: true
+        run: npm run transform:nationalities
       # Area comparisons set each council's routes counts beside HMRC median income, so
       # this must run after routes. It lives in data/marts/area_comparisons/ because the
       # routes transform empties data/marts/uk_routes/. It stops, naming the councils, if a
@@ -393,6 +410,7 @@ jobs:
           ENFORCEMENT_OUTCOME: ${{ steps.enforcement.outcome }}
           ASYLUMFINANCE_OUTCOME: ${{ steps.asylumfinance.outcome }}
           TRIBUNALS_OUTCOME: ${{ steps.tribunals.outcome }}
+          NATIONALITIES_OUTCOME: ${{ steps.nationalities.outcome }}
           DATATESTS_OUTCOME: ${{ steps.datatests.outcome }}
         run: |
           if [ "$DATATESTS_OUTCOME" = "failure" ]; then
@@ -421,6 +439,11 @@ jobs:
           if [ "$TRIBUNALS_OUTCOME" = "failure" ]; then
             skipped="$skipped tribunals"
             echo "Tribunals did NOT refresh. The site keeps the edition already held; see the tribunals-parked issue."
+          fi
+          if [ "$NATIONALITIES_OUTCOME" = "failure" ]; then
+            skipped="$skipped nationality-mart"
+            echo "The nationality mart was NOT rebuilt. /nationalities/ keeps the edition it names; the log of"
+            echo "the 'Build the nationality mart' step says which table, sheet or label stopped it."
           fi
           if [ -n "$skipped" ]; then
             echo "Ingest failed:$skipped"

@@ -71,6 +71,7 @@ src/data/site/      → editorial content  → releases.json (diary), citations.
 | `KpiCard.astro` | Reusable KPI card with label, value, context, source link |
 | `SiteHeader.astro` | Navigation header: four groups built from `NAV_GROUPS`, which feeds both the desktop menu and the phone drawer |
 | `BaseLayout.astro` | Base HTML layout with fonts, prototype banner |
+| `kit/LineCard.astro` | A card around one Estate Kit `Line` (place, compare and routes trend charts), with the linked source; styles in `src/styles/kit-forms.css`, figure records in `src/lib/place-kit.ts` and `src/lib/routes-kit.ts` |
 
 ### Styles
 - `src/styles/global.css` — Warm cream/earth tones, glassmorphism panels, responsive at 820px
@@ -184,8 +185,8 @@ NAO tables or substantial text; cite the figures and link the report.
 
 ### Home Office grant lines (added 23 Dec 2026)
 
-Grant payment lines (expense type GRANT or GRANTS) from the same files, by scheme. Data only so
-far: no page reads it yet. Built by `transform-ho-spend.mjs` through `scripts/lib/ho-grant-lines.mjs`,
+Grant payment lines (expense type GRANT or GRANTS) from the same files, by scheme. It feeds a table and the
+place page block (see "Council money section"). Built by `transform-ho-spend.mjs` through `scripts/lib/ho-grant-lines.mjs`,
 so it rides on `npm run ingest:hospend` and the refresh job. Mart
 `data/marts/ho_spend/ho-grant-lines.json` (synced to `src/data/live/ho-grant-lines.json`, gitignored),
 line extract `data/canonical/ho_spend_grants/grant-lines.csv`, loader `src/lib/home-office-grants.ts`
@@ -505,7 +506,7 @@ section a finding belongs to; the breadcrumb, `/findings/`, `/explained/`, Lates
 
 What central government awarded each council under asylum, refugee and Homes for Ukraine schemes,
 from the Cabinet Office "Government grants register" (one ODS a year on GOV.UK, sheet `#Awards`).
-Data only so far: no page reads it yet.
+It feeds tables and the place page block (see "Council money section").
 
 - **Run by hand, once a year; not in `refresh-data.yml`.** `npm run ingest:grantsregister` =
   `fetch:grantsregister` (attachment URL from the GOV.UK content API, magic-byte sniff, refuses a
@@ -542,7 +543,7 @@ Data only so far: no page reads it yet.
 ## Council returns (added 23 Dec 2026)
 
 What councils in England told central government about asylum money, and the unaccompanied children
-they look after. Data only so far: no page reads it yet. Loader `src/lib/council-returns.ts`
+they look after. It feeds a table and the place page block (see "Council money section"). Loader `src/lib/council-returns.ts`
 (`returnsForArea()` adds the county's rows to a district with `viaCounty`; either Barnsley or Sheffield
 code works). Mart `data/marts/council_returns/council-returns.json`, synced to
 `src/data/live/council-returns.json` (gitignored). Extract and `SOURCE.md` in
@@ -658,6 +659,66 @@ pick them up from `getLeagueTables()`), a block on every place page, a `/methodo
   from one side of the page's drawer to the other, inside the drawer's border, with 12px of padding, and
   only the drawing runs into that padding, so the kit's 343px phone drawing is not squeezed at 375px.
   Never break a panel out to the screen edge: it cuts the drawer's border.
+
+## The asylum system by nationality (added 31 Dec 2026)
+
+Hub `/nationalities/` (one table) and a page at `/nationalities/<slug>/` for each nationality at or above the
+floor. Scope `route_specific`. A menu link under Explore; no finding and no explainer yet.
+
+**Data.** `data/marts/nationalities/asylum-nationalities.json` (committed; the live copy is synced and
+gitignored), built by `npm run transform:nationalities` from the workbooks in `data/raw/uk_routes/`. It is the
+last step of `ingest:routes` by hand, and its own step in the refresh job (after `ingest:routes:core`), so a
+refusal there costs no other mart. Thirteen series: Asy_D01, Asy_D01a, Asy_D02,
+Asy_D03, Asy_D09, Ret_D01, Ret_D02, Ret_D05, Det_D01 to Det_D03, Age_D01 and Res_D02; specs in
+`scripts/lib/nationality-series-specs.mjs`. The same run writes `src/data/live/detention.json`
+(`transform-detention.mjs` is a stub that says so). Loader `src/lib/nationalities.ts`;
+`npm run audit:nationalities:check` runs in the deploy and site checks.
+
+- **A refusal in the refresh job.** The transform writes nothing until every check has passed. If it refuses a
+  new edition, the mart already committed stays, the pages keep the edition they name, small boat arrivals
+  drop off the pages (the two marts end in different quarters), and the run ends red at "Fail if a secondary
+  source was skipped". `tests/nationalities.test.ts` and `audit:nationalities:check` accept a mart older than
+  the routes manifest, with a warning, and fail on any other disagreement. Fix the spec in
+  `scripts/lib/nationality-series-specs.mjs` or add the alias, then run the transform.
+- **Reconciliation.** Nationality rows must equal each sheet's own totals for its latest eight periods,
+  tolerance nought (whole counts from one workbook), or nothing is written. A new measure needs a check.
+- **Names.** The Home Office's, through `scripts/lib/nationality-names.mjs` (one slug map, shared with the grant
+  rate file). A second spelling of one country stops the run until it is in
+  `data/manual/nationality-name-aliases.csv`. Never add a third list of names.
+- **Null against zero.** Nought where a nationality has no row in a period the sheet covers; null, with the
+  publisher's marker in `notByNationality`, where the sheet does not split by nationality. Never fill a null.
+- **Flows by calendar year, snapshots by quarter end.** The unfinished year is in `partYears` and is never
+  drawn on a line or compared with a whole year. "Year ending" figures are the latest four quarters.
+
+**Pages.** `src/lib/nationality-pages.ts` (the floor, the profile, titles and answers),
+`src/lib/nationality-figures.ts` (the kit figure record, one set per nationality), `src/lib/nationality-table.ts`
+(the hub table), components in `src/components/nationalities/`. Nothing is typed in a page.
+
+- **The floor.** `PAGE_FLOOR`: 100 people (main applicants and dependants) claiming in the latest four quarters.
+  Labels that name no country have no page. Every named nationality with a figure is in the hub table; those
+  under the floor are unlinked. Pages come and go with the data, so link through `nationalityProfileHref()`.
+- **Order of a page.** Claims, how they arrived, decisions and grant rate, waiting, support, returns, detention,
+  age disputes, resettlement. A group at nought is one sentence; a count the Home Office does not split is said
+  to be unpublished and shows no number.
+- **Grant rate** only through `nationalityGrantRate()` (main applicants, grants over grants plus refusals). It is
+  placed among others, and shown in the hub table, only on `RATE_FLOOR` (50) or more grants and refusals.
+- **Different counts, never joined.** Claims, decisions, people on a day, returns and entries sit side by side,
+  each naming its table. Never added, subtracted or divided. Small boat arrivals (IER_D01, from the small boats
+  mart) are not the small boat row of Asy_D01a (claims by people who arrived that way). Ret_D02 is returns to a
+  country of people of any nationality.
+- **Copy rules.** "Recorded with X nationality", never a count of people living in the UK and never a rate per
+  head. No rank number, no "top" or "worst", nothing that reads as blame; the hub's default order is by people
+  claiming and says so. Route and accommodation labels are the Home Office's (a dash in one is made a colon).
+- **Kit forms only**, each with `csv={false}` and a source line; `NatSource` links the release and is the anchor
+  the tiles' short source lines point to, so a series is named in one `NatSource` on a page. `LeagueTable.astro`
+  takes `nouns` for a table that is not of councils; `csvName={null}`. The kit prints every year label on a
+  Line, so the claims line holds eight years.
+- **Kept apart from convictions and prisons.** No conviction, prison or case register figure on these pages and
+  no asylum figure on a convictions page. No link runs either way between the asylum page and the convictions
+  page for the same nationality (Tom, 31 Dec 2026). The menu link is under
+  Explore, never under Crime and enforcement.
+- `tests/nationalities.test.ts` (the mart), `tests/nationality-profiles.test.ts` (the pages) and
+  `tests/convictions-wiring.test.ts` hold this. `/national/` and `/routes/` carry one link line each.
 
 ## Cross-repo integration
 

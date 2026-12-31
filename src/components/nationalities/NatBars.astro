@@ -1,0 +1,39 @@
+---
+/**
+ * One Estate Kit RankedBars for a group of counts on a nationality page, in the sheet's own
+ * order. Rows at zero are named in words under the chart, rows the Home Office does not split
+ * by nationality are said to be unpublished, and a group with nothing above zero is one
+ * sentence. No CSV download (csv={false}): a file of counts by nationality travels without
+ * the notes beside the chart.
+ */
+import RankedBars from "../../vendor/estate-kit/src/components/RankedBars.astro";
+import { listOf } from "../../lib/small-boat-nationalities";
+import { barRows, profileFigures, unpublishedRows, zeroRows } from "../../lib/nationality-figures";
+import type { NationalityProfile, Row } from "../../lib/nationality-pages";
+
+interface Props {
+  p: NationalityProfile;
+  prefix: string;
+  rows: Row[];
+  title: string;
+  classLabel: string;
+  basis: string;
+  id: string;
+  /** The sentence when no row is above zero. */
+  none: string;
+}
+const { p, prefix, rows, title, classLabel, basis, id, none } = Astro.props;
+const drawn = barRows(p, prefix, rows);
+const zero = zeroRows(rows);
+const unpublished = unpublishedRows(rows);
+---
+{drawn.length > 0 ? (
+  <div class="nat-chart" data-fact>
+    <RankedBars set={profileFigures(p)} rows={drawn} title={title} classLabel={classLabel} basis={basis} density="compact"
+      site="asylumstats" titlePlacement="html" sourcePlacement="html" csv={false} id={`${id}-${p.slug}`} />
+    {zero.length > 0 && <p class="nat-note">None recorded under: {listOf(zero)}.</p>}
+  </div>
+) : (
+  <p>{none}</p>
+)}
+{unpublished.length > 0 && <p class="nat-note">The Home Office does not publish these by nationality for this period: {listOf(unpublished)}.</p>}

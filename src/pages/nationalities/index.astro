@@ -1,0 +1,71 @@
+---
+/**
+ * The asylum system by nationality (scope label route_specific): one table of every nationality
+ * the Home Office names, with a link to each nationality's own page. Every number is read from
+ * src/lib/nationality-table.ts. No rank column, no download and no conviction or prison figure.
+ */
+import "../../styles/nationalities.css";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import LeagueTable from "../../components/LeagueTable.astro";
+import { fmtInt } from "../../lib/headline-figures";
+import { seriesSourceLine, nationalitySeries } from "../../lib/nationalities";
+import { HUB_HEADING, HUB_TITLE, PAGE_FLOOR, RATE_FLOOR, coverage, hubDescription, longDate, nationalityRelease } from "../../lib/nationality-pages";
+import { NATIONALITY_NOUNS, NATIONALITY_TABLE_SORT, nationalityTableColumns, nationalityTableRows, nationalityTableSource } from "../../lib/nationality-table";
+import { breadcrumbListNode, buildAbsoluteUrl } from "../../lib/site";
+
+const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
+const crumbs = [{ label: HUB_HEADING }];
+const release = nationalityRelease();
+const c = coverage();
+const columns = nationalityTableColumns();
+const rows = nationalityTableRows();
+const description = hubDescription(rows.length);
+const sources = ["claims", "initialDecisions", "awaitingInitialDecision", "onSupport", "returns"] as const;
+const pageNode = { "@context": "https://schema.org", "@type": "CollectionPage", name: HUB_HEADING, description, url: pageUrl, isBasedOn: [release.releasePage] };
+---
+
+<BaseLayout title={HUB_TITLE} brandTitle={false} description={description} image="/og/nationalities.png" structuredData={[breadcrumbListNode(crumbs, pageUrl), pageNode]}>
+  <Breadcrumbs items={crumbs} />
+  <article class="nat nat-wide shell">
+    <p class="nat-kicker">Asylum by nationality</p>
+    <h1>{HUB_HEADING}</h1>
+    <p class="lede">
+      {fmtInt(c.allClaims)} people claimed asylum in the UK in the {release.edition.replace(/^year/, "year")}. The table shows how many
+      claimed under each recorded nationality, the grant rate at the initial decision, how many were waiting, how many were on support
+      and how many returns there were.
+    </p>
+    <p>
+      {c.pages} nationalities have a page of their own, which adds how people arrived, detention, age disputes and resettlement. A
+      nationality has a page when at least {PAGE_FLOOR} people claimed under it in the year; those pages cover {c.sharePct}% of everyone
+      who claimed. The rest are in the table without a link.
+    </p>
+    <LeagueTable id="nationalities-table" title="The asylum system by nationality" columns={columns} rows={rows}
+      source={nationalityTableSource()} defaultSort={NATIONALITY_TABLE_SORT} csvName={null} nouns={NATIONALITY_NOUNS} />
+
+    <section>
+      <h2>What the table counts</h2>
+      <ul class="nat-list">
+        {columns.map((column) => <li><strong>{column.label}.</strong> {column.counts}</li>)}
+      </ul>
+      <h2>What it does not show</h2>
+      <ul class="nat-list">
+        <li>Each column is a different count from a different table: claims, a rate on decisions, people on one day and returns. They are side by side and are never added together.</li>
+        <li>The order is by people claiming, largest first, and a reader can sort by any column. No row carries a rank number: the order says how many claimed, and nothing else about a nationality.</li>
+        <li>A grant rate is shown only where there were at least {RATE_FLOOR} grants and refusals in the year, because a handful of decisions can move a rate a long way. Decisions in a year can be on claims made years earlier.</li>
+        <li>None of these is a count of people of a nationality living in the UK, and nothing here is a rate per head.</li>
+        <li>Labels that name no country, such as "Stateless" and "Other and unknown", are in the Home Office totals and not in the table.</li>
+        <li>Names are the Home Office's. "Not published" means the Home Office did not split that count by nationality on that date, which is not the same as zero.</li>
+      </ul>
+      <h2>Sources</h2>
+      <ul class="nat-list">
+        {sources.map((id) => <li><a href={nationalitySeries(id).source.sourceUrl} target="_blank" rel="noopener">{seriesSourceLine(id)}</a></li>)}
+      </ul>
+      <p class="nat-note">
+        Published {longDate(release.published)}. How the figures are built, and the checks they pass, are on the{" "}
+        <a href="/methodology/#method-nationalities">methodology page</a>. Small boat arrivals by recorded nationality are on the{" "}
+        <a href="/routes/#small-boat-nationalities">routes page</a>.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

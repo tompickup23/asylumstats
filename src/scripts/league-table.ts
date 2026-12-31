@@ -140,7 +140,7 @@ function setUp(root: HTMLElement) {
     }
     fold();
     if (empty) empty.hidden = shown > 0;
-    if (count) count.textContent = `Showing ${shown.toLocaleString("en-GB")} of ${rows.length.toLocaleString("en-GB")} councils`;
+    if (count) count.textContent = `Showing ${shown.toLocaleString("en-GB")} of ${rows.length.toLocaleString("en-GB")} ${root.dataset.nounMany ?? "councils"}`;
     showReset();
   }
   search?.addEventListener("input", filter);

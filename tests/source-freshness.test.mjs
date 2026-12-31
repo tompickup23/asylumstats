@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { maxAgeDaysFor } from "../scripts/lib/small-boats-max-age.mjs";
 
 const MANIFEST_DIR = join(process.cwd(), "data/raw/manifests");
 
@@ -132,6 +133,42 @@ describe("housing release calendar", () => {
       const fallback = audit(checkedAt);
       expect(fallback.stdout).toMatch(/mhclg_homelessness\s+OVERDUE/);
       expect(fallback.status).toBe(1);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("small boats holiday limit", () => {
+  it("allows the skipped Christmas upload and nothing else", () => {
+    expect(maxAgeDaysFor("2026-12-16")).toBe(15);
+    expect(maxAgeDaysFor("2027-12-15")).toBe(15);
+    expect(maxAgeDaysFor("2026-12-28")).toBe(10);
+    expect(maxAgeDaysFor("2027-01-06")).toBe(10);
+    expect(maxAgeDaysFor("2026-06-17")).toBe(10);
+  });
+});
+
+describe("files built by hand from another source", () => {
+  it("reports an older edition without failing the strict gate", () => {
+    const root = mkdtempSync(join(tmpdir(), "asylumstats-follows-"));
+    try {
+      mkdirSync(join(root, "scripts/audit"), { recursive: true });
+      mkdirSync(join(root, "data/raw/manifests"), { recursive: true });
+      const script = join(root, "scripts/audit/source-freshness.mjs");
+      copyFileSync("scripts/audit/source-freshness.mjs", script);
+      copyFileSync(join(MANIFEST_DIR, "grant_rates_nationality.json"), join(root, "data/raw/manifests/grant_rates_nationality.json"));
+      writeFileSync(join(root, "data/raw/manifests/uk_routes.json"), JSON.stringify({ dataset: "uk_routes", periodSlug: "december-2026", nextEdition: "2027-05-31" }));
+      mkdirSync(join(root, "src/data/live"), { recursive: true });
+      const held = join(root, manifests.grant_rates_nationality.heldFile);
+      const audit = () => spawnSync(process.execPath, [script, "2027-03-01", "--strict"], { encoding: "utf8" });
+
+      writeFileSync(held, JSON.stringify({ source: { edition: "year ending September 2026" } }));
+      const stale = audit();
+      expect(stale.stdout).toMatch(/grant_rates_nationality\s+OVERDUE/);
+      expect(stale.status).toBe(0);
+      writeFileSync(held, JSON.stringify({ source: { edition: "year ending December 2026" } }));
+      expect(audit().stdout).toMatch(/grant_rates_nationality\s+current/);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

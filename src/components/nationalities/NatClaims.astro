@@ -1,0 +1,40 @@
+---
+/** How many people claimed asylum under one nationality: table Asy_D01. */
+import Line from "../../vendor/estate-kit/src/components/Line.astro";
+import NatFacts from "./NatFacts.astro";
+import NatSource from "./NatSource.astro";
+import { nationalitySeries } from "../../lib/nationalities";
+import { has, profileFigures } from "../../lib/nationality-figures";
+import type { NationalityProfile } from "../../lib/nationality-pages";
+
+interface Props { p: NationalityProfile }
+const { p } = Astro.props;
+const years = p.claims.years;
+const part = nationalitySeries("claims").partYears?.[0];
+---
+<section id="claims">
+  <h2>How many people claimed asylum</h2>
+  <NatFacts p={p} facts={[
+    { figure: "claims.people", label: `People claiming asylum, ${p.yearLabel}` },
+    { figure: "claims.main", label: "Main applicants" },
+    { figure: "claims.dependants", label: "Dependants" },
+    { figure: "claims.children", label: "Unaccompanied children" }
+  ]} />
+  <p>
+    A main applicant is one claim. Dependants are the family members named on it, so the first figure is people and the second is
+    claims. Unaccompanied children are main applicants under 18 who claimed on their own, and are counted in the main applicants too.
+    These are first claims only.
+  </p>
+  {has(p, "claims.years") && (
+    <div class="nat-chart" data-fact>
+      <Line set={profileFigures(p)} series={["claims.years"]}
+        title={`People claiming asylum recorded with ${p.displayName} nationality, ${years[0].year} to ${years.at(-1)!.year}`}
+        site="asylumstats" titlePlacement="html" sourcePlacement="html" csv={false} id={`claims-years-${p.slug}`} />
+      <p class="nat-note">
+        Main applicants and dependants together, by calendar year.
+        {part && ` ${part.year} is left off because it is not finished: this edition holds ${part.quarters.length} of its quarters.`}
+      </p>
+    </div>
+  )}
+  <NatSource ids={["claims"]} />
+</section>

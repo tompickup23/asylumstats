@@ -23,10 +23,8 @@ export function ratePct(n: number): string {
   return n === 0 ? "0%" : `${n.toFixed(1)}%`;
 }
 
-/** "Gambia, The" -> "The Gambia"; every other name is as the Home Office prints it. */
-export function nationalityName(name: string): string {
-  return name.replace(/^(.+), The$/, "The $1");
-}
+/** "Gambia, The" -> "The Gambia"; every other name is as the Home Office prints it. One rule, shared. */
+export { nationalityDisplayName as nationalityName } from "./nationality-names";
 
 const { source, latestYear, pooledPeriod } = mart;
 const release = `${source.publisher}, ${source.title}, ${source.edition}`;

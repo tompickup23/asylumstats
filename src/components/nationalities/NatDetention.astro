@@ -1,0 +1,57 @@
+---
+/** Immigration detention (Det_D01 to D03), age disputes (Age_D01) and resettlement (Res_D02) for one nationality. */
+import NatBars from "./NatBars.astro";
+import NatFacts from "./NatFacts.astro";
+import NatSource from "./NatSource.astro";
+import { longDate, type NationalityProfile } from "../../lib/nationality-pages";
+
+interface Props { p: NationalityProfile }
+const { p } = Astro.props;
+const disputes = (p.age.raised ?? 0) + (p.age.under18 ?? 0) + (p.age.adult ?? 0);
+---
+<section id="detention">
+  <h2>Immigration detention</h2>
+  <NatFacts p={p} facts={[
+    { figure: "detention.entering", label: `Entries into detention, ${p.yearLabel}` },
+    { figure: "detention.held", label: `People held on ${longDate(p.detention.date)}` },
+    { figure: "detention.leaving", label: `Occasions of leaving, ${p.yearLabel}` }
+  ]} />
+  <NatBars p={p} prefix="leaving" rows={p.detention.leaving} id="leaving"
+    title={`Leaving immigration detention, by reason, people recorded with ${p.displayName} nationality, ${p.yearLabel}`}
+    classLabel="Reasons for leaving as the Home Office names them"
+    basis="occasions of leaving detention"
+    none={`The Home Office table records nobody of this nationality leaving detention in the ${p.yearLabel}.`} />
+  <p class="nat-note">
+    Detention under immigration powers. An entry is counted each time, so a person who enters twice is counted twice. "Returned"
+    means returned from the UK straight from detention. Not everyone detained has claimed asylum.
+  </p>
+  <NatSource ids={["enteringDetention", "inDetention", "leavingDetention"]} />
+</section>
+<section id="age-disputes">
+  <h2>Age disputes</h2>
+  {disputes > 0 ? (
+    <NatFacts p={p} facts={[
+      { figure: "age.raised", label: `Age disputes raised, ${p.yearLabel}` },
+      { figure: "age.under18", label: "Closed: found to be 17 or under" },
+      { figure: "age.adult", label: "Closed: found to be 18 or over" }
+    ]} />
+  ) : (
+    <p>The Home Office table records no age dispute raised or closed for this nationality in the {p.yearLabel}.</p>
+  )}
+  <p class="nat-note">
+    People who claimed asylum as a child and whose age the Home Office questioned. A dispute is not a finding that the person was an adult. A dispute closed in this year may have been raised
+    in an earlier one, so the closed figures are not a share of those raised. The Home Office does not publish the type of age
+    assessment by nationality.
+  </p>
+  <NatSource ids={["ageDisputes"]} />
+</section>
+<section id="resettlement">
+  <h2>Resettlement</h2>
+  <NatBars p={p} prefix="scheme" rows={p.resettlement.rows.filter((row) => row.value !== 0)} id="resettlement"
+    title={`People recorded with ${p.displayName} nationality arriving under a resettlement scheme, ${p.yearLabel}`}
+    classLabel="Schemes as the Home Office names them"
+    basis="people arriving under a resettlement or relocation scheme"
+    none={`The Home Office table records nobody of this nationality arriving under a resettlement scheme in the ${p.yearLabel}.`} />
+  <p class="nat-note">People resettled were brought to the UK under a scheme. They did not claim asylum here and are not in the claims above.</p>
+  <NatSource ids={["resettlement"]} />
+</section>

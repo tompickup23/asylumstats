@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-31",
+    "title": "The asylum system by nationality: one table and 55 pages",
+    "summary": "A new section shows, for each nationality the Home Office names, how many people claimed asylum, the grant rate at the initial decision, how many were waiting for a decision, how many were on asylum support and how many returns there were. The table lists 194 nationalities. The 55 with at least 100 people claiming in the year ending September 2026 have a page each, which adds how people arrived, detention, age disputes and resettlement. Every figure is from the Home Office's Immigration system statistics, year ending September 2026, published 26 November 2026, and each table is named beside its figures. None is a count of people of a nationality living in the UK.",
+    "sourceUrl": "https://asylumstats.co.uk/nationalities/"
+  },
+  {
+    "date": "2026-12-31",
+    "title": "Trend charts on place, compare and routes pages redrawn",
+    "summary": "The quarterly charts on every place page, on the compare page and on the routes page are now drawn in one standard form, each with its source, a link to the publication and its figures as a table. The three national benchmark strips on place pages now print the lowest, median, 90th percentile and highest values among UK councils. No figure changed. The trend chart on place pages names its source for the first time, and initial decisions on the routes page now cite Home Office table Asy_D02.",
+    "sourceUrl": "https://asylumstats.co.uk/routes/"
+  },
+  {
+    "date": "2026-12-31",
     "title": "Asylum seeker crime register corrected: 1,074 cases, not 1,079",
     "summary": "Two cases had been counted twice. Three more were taken out when their sources were read again: one gave no sentence, and two did not show that the asylum claim came first. Cases with a nationality fall from 1,002 to 996. The pages now say that sexual offences come first only because 2025 and 2026 were searched hardest, and that the order of nationalities depends on the kind of source. The check that builds the totals now refuses a list with two cases alike in source, nationality, year and offence.",
     "sourceUrl": "https://asylumstats.co.uk/asylum-seeker-crime/"
