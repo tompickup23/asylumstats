@@ -2,7 +2,7 @@
 /** The most common nationalities in the register, and the table of every one with ten or more cases. */
 import "../../styles/convictions.css";
 import RankedBars from "../../vendor/estate-kit/src/components/RankedBars.astro";
-import { nationalityKeys, nationalityRows, registerFigures, registerSummary } from "../../lib/asylum-crime-register";
+import { nationalityKeys, nationalityOrderNote, nationalityRows, registerFigures, registerSummary } from "../../lib/asylum-crime-register";
 const { table = true } = Astro.props as { table?: boolean };
 const s = registerSummary();
 ---
@@ -11,6 +11,7 @@ const s = registerSummary();
     title={`Court cases in the register by nationality, ${nationalityKeys.length} countries`} classLabel="Nationality given in the source"
     basis={`${s.stated} court cases with a nationality, ${s.from} to ${s.to}`} density="compact" site="asylumstats"
     titlePlacement="html" sourcePlacement="html" csv={false} id="ac-nationalities" />
+  <p class="tiny">{nationalityOrderNote()}</p>
   <p class="tiny">A count of cases this site has found. It does not show that one nationality is likelier than another to commit crime.</p>
 </div>
 {table && (

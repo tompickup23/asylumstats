@@ -1,5 +1,35 @@
 [
   {
+    "date": "2026-12-31",
+    "title": "Asylum seeker crime register corrected: 1,074 cases, not 1,079",
+    "summary": "Two cases had been counted twice. Three more were taken out when their sources were read again: one gave no sentence, and two did not show that the asylum claim came first. Cases with a nationality fall from 1,002 to 996. The pages now say that sexual offences come first only because 2025 and 2026 were searched hardest, and that the order of nationalities depends on the kind of source. The check that builds the totals now refuses a list with two cases alike in source, nationality, year and offence.",
+    "sourceUrl": "https://asylumstats.co.uk/asylum-seeker-crime/"
+  },
+  {
+    "date": "2026-12-31",
+    "title": "Grant rates by nationality rebuilt on the latest year",
+    "summary": "The finding and the national page now both use main applicants in the year ending September 2026. Of 72 nationalities with 50 or more initial decisions, 6 had 75% or more granted and 47 had under 25%. The finding had listed Syria, Libya and El Salvador among the highest on rates for 2020 to 2025 together. In the latest year Syria was at 10.2% and Libya at 17.0%, and El Salvador had too few decisions to list.",
+    "sourceUrl": "https://asylumstats.co.uk/findings/grant-rate-league-table/"
+  },
+  {
+    "date": "2026-12-31",
+    "title": "Corrections to the illegal working pages",
+    "summary": "The Home Office took one company off its April to June 2026 list on 23 December 2026, after we read it. It is no longer counted, so the total falls from 14,513 to 14,512 named penalties. The finding on directors' nationality now compares like with like: 41% of director posts at penalised companies in eight trades were held by someone who declared only a non-British nationality, against 26% in a sample of other companies in those trades. It previously described the 26% as a share of directors. Both findings now say when the lists were read.",
+    "sourceUrl": "https://asylumstats.co.uk/illegal-working/"
+  },
+  {
+    "date": "2026-12-31",
+    "title": "Foreign offender pages: the date of the law change, and what the rise counts",
+    "summary": "The pages now date the suspended sentence change to 22 March 2026, for people convicted from that day, and say that part of the rise in the number living in the community is a change in who is counted. A note that the offence breakdown covered one year only was wrong: an earlier edition covers the year to December 2025, which shares six months with the current one.",
+    "sourceUrl": "https://asylumstats.co.uk/findings/foreign-offenders-living-in-the-community/"
+  },
+  {
+    "date": "2026-12-31",
+    "title": "Convictions by nationality: sources and passport wording",
+    "summary": "The pages said the passport measure counted people holding no UK passport. It counts people holding a non-UK passport and no UK one, so people with no passport are not in it. The source lines now say the benchmark uses other inputs too, and the method lists them. No figure changed.",
+    "sourceUrl": "https://asylumstats.co.uk/convictions-by-nationality/"
+  },
+  {
     "date": "2026-12-30",
     "title": "Asylum seeker crime register checked again: 1,079 cases",
     "summary": "The register now holds 1,079 UK court cases, from 1,049. A check of every case took out 21, of which ten were repeats and eleven did not meet the rules, and 51 were added. It was first published on 29 December 2026 with 783 cases and grew to 1,049 that day. It is a count of cases found, not a crime rate or an official figure.",

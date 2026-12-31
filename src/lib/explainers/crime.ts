@@ -25,6 +25,7 @@ import {
   withRange
 } from "../convictions-figures";
 import { CONVICTIONS_FINDINGS, CONVICTIONS_HUB_PATH, CONVICTIONS_TABLE_PATH, offenceView } from "../convictions-section";
+import { buildAbsoluteUrl } from "../site";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Explainer, ExplainerSource } from "./types";
@@ -57,8 +58,12 @@ const COURTS_SOURCE: ExplainerSource = {
   url: "https://www.gov.uk/government/statistics/criminal-justice-statistics-quarterly-december-2025"
 };
 const ONS_SOURCE: ExplainerSource = {
-  label: "ONS, mid-year population estimates, and Census 2021 custom tables by age, sex, country of birth and passports held",
+  label: "ONS, mid-year population estimates, and Census 2021 custom tables by age, sex, country of birth and passports held, among other inputs listed in the method",
   url: "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates"
+};
+const METHOD_SOURCE: ExplainerSource = {
+  label: "Asylum Stats, How the figures are built: every input to the age and sex benchmark",
+  url: buildAbsoluteUrl(`${CONVICTIONS_HUB_PATH}#cv-method`)
 };
 
 const SECTION_LINKS = [
@@ -95,7 +100,7 @@ function shareOfConvictions(): Explainer {
     // The question is the label beside the figure on other pages' "Read next" cards, so it carries the seven-group wording too.
     question: "What share of convictions in the seven published offence groups are recorded under a foreign nationality?",
     seoTitle: "Crime statistics by nationality: convictions, 2020 to 2025",
-    seoDescription: `${h("share.all7.2025")} of 2025 conviction occasions in the seven published offence groups with a known nationality were recorded under a foreign one.`,
+    seoDescription: `${h("share.all7.2025")} of 2025 conviction occasions in the seven published offence groups with a recorded nationality were recorded under a foreign one.`,
     figure: h("share.all7.2025"),
     figureLabel: "of 2025 conviction occasions in the seven published offence groups with a recorded nationality, recorded under a foreign nationality",
     answer:
@@ -167,7 +172,7 @@ function againstBenchmark(): Explainer {
     asAt: "2025-12-31",
     asAtLabel: "2020 to 2025",
     published: RELEASE_DATE,
-    sources: [PNC_SOURCE, COURTS_SOURCE, ONS_SOURCE],
+    sources: [PNC_SOURCE, COURTS_SOURCE, ONS_SOURCE, METHOD_SOURCE],
     keyFigures: [
       { label: "Six groups without violence, main model", value: hrange("bench.six.2020-2025"), note: BOTH_BASES },
       { label: "Six groups without violence, every sensitivity", value: hrange("benchAll.six.2020-2025"), note: "straddles 1" },
@@ -190,12 +195,12 @@ function againstBenchmark(): Explainer {
         ["Rape of a female aged 16 or over (19C)", hrange("bench.19C.2020-2025"), hrange("benchAll.19C.2020-2025")],
         ["Sexual assault on a female (20A.2)", hrange("bench.20A.2.2020-2025"), hrange("benchAll.20A.2.2020-2025")]
       ],
-      source: "Asylum Stats analysis of Ministry of Justice and ONS data, 18 December 2026",
+      source: "Asylum Stats analysis of Ministry of Justice, ONS and other official data, 18 December 2026",
       sourceUrl: PNC_PAGE
     },
     basis: [
       "The benchmark asks what share of conviction occasions the non-UK population would have if every age and sex band, ages 10 and over, had the whole population's conviction rate for that offence in the courts data. The ratio of the recorded share to that expected share is a ratio to the age and sex benchmark, not a rate of offending.",
-      `It is given on two population measures, the ${BOTH_BASES}: people born outside the UK, and people holding no UK passport. Naturalised British citizens pull the two in opposite directions and which is nearer the truth is not known, so both are always shown.`,
+      `It is given on two population measures, the ${BOTH_BASES}: people born outside the UK, and people holding a non-UK passport and no UK one. Naturalised British citizens pull the two in opposite directions and which is nearer the truth is not known, so both are always shown.`,
       `The figure for sexual assault on a female assumes the people convicted are usually resident. The data cannot test that. The ratio would reach 1 if about ${h("breakeven.lowestMain")} of those occasions, from the lowest main-model ratio, involved people not usually resident; no source measures the real share.`
     ],
     questions: [
@@ -225,11 +230,11 @@ function leagueTables(): Explainer {
     figureLabel: "expected foreign share of conviction occasions, six offence groups without violence, 2020 to 2025, on the country of birth and passport bases",
     answer:
       `Because the answer depends on which population is counted. On age and sex alone, ${h("expected.six.2020-2025.birth")} of conviction occasions in six offence groups without violence, 2020 to 2025, would be expected under a foreign nationality counting people born abroad, ` +
-      `or ${h("expected.six.2020-2025.passport")} counting people without a UK passport. A single-number ranking picks one and hides the other, along with unknown nationality and suppressed counts.`,
+      `or ${h("expected.six.2020-2025.passport")} counting people holding a non-UK passport and no UK one. A single-number ranking picks one and hides the other, along with unknown nationality and suppressed counts.`,
     asAt: "2025-12-31",
     asAtLabel: "2020 to 2025",
     published: RELEASE_DATE,
-    sources: [PNC_SOURCE, COURTS_SOURCE, ONS_SOURCE, { label: `${ICO.publisher}, decision notice ${ICO.reference}, ${ICO.date}`, url: ICO.url }, { label: `Ministry of Justice, ${ICO.withdrawal.title}, ${ICO.withdrawal.date}`, url: ICO.withdrawal.url }],
+    sources: [PNC_SOURCE, COURTS_SOURCE, ONS_SOURCE, METHOD_SOURCE, { label: `${ICO.publisher}, decision notice ${ICO.reference}, ${ICO.date}`, url: ICO.url }, { label: `Ministry of Justice, ${ICO.withdrawal.title}, ${ICO.withdrawal.date}`, url: ICO.withdrawal.url }],
     keyFigures: [
       { label: "Expected share, country of birth basis", value: h("expected.six.2020-2025.birth"), note: "six offence groups without violence, 2020 to 2025" },
       { label: "Expected share, passport basis", value: h("expected.six.2020-2025.passport"), note: "six offence groups without violence, 2020 to 2025" },

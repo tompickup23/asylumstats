@@ -67,7 +67,7 @@ People have asked for these figures. The answers changed.
 
 ## What the Home Office has added since
 
-It has not simply gone quiet. In 2026 it began publishing the offences and sentence lengths of foreign offenders who are returned from the UK or leave detention. It also began publishing how often foreign offenders enter immigration detention: 8,530 times in the year to September 2026. [See the offences of those returned](/findings/foreign-offenders-returned-by-crime/).
+It has not simply gone quiet. In 2026 it began publishing the offences and sentence lengths of foreign offenders who are returned from the UK or leave detention. It also began publishing how often foreign offenders enter immigration detention: 8,530 times in the year to September 2026. That counts entries, not people: one person can be counted more than once. [See the offences of those returned](/findings/foreign-offenders-returned-by-crime/).
 
 In August 2026 it said the upgrade of its offender data was complete, but that more detail on those living in the community needed further work. It plans to add breakdowns such as nationality and offence, but gave no date. It did not mention time since sentence or reasons for release.
 
@@ -88,5 +88,5 @@ None of this is a figure about asylum seekers. The tables do not say whether any
 - Home Office, [Immigration bail guidance](https://assets.publishing.service.gov.uk/media/6ab0f21f2f29b38884818759/Immigration_bail__1_.pdf), 18 September 2026.
 - Independent Chief Inspector of Borders and Immigration, [An inspection of the Home Office's operations to effect the removal of Foreign National Offenders](https://assets.publishing.service.gov.uk/media/649d34bf45b6a2000c3d450a/An_inspection_of_the_Home_Office_s_operations_to_effect_the_removal_of_Foreign_National_Offenders_Oct_2022_to_Feb_2023.pdf), paragraphs 1.2, 6.7 and 6.8, June 2023.
 - Home Office, [Statistics on foreign national offenders and the immigration system](https://www.gov.uk/government/statistics/statistics-on-foreign-national-offenders-and-the-immigration-system), updated 27 August 2026.
-- Home Office, [Immigration detention summary tables, year ending September 2026](https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables), tables Det_04a and Det_06a. The detention figures for 2026 are provisional.
+- Home Office, [Immigration detention summary tables, year ending September 2026](https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables), tables Det_04a and Det_06a and note 6, published 26 November 2026. The detention figures for 2026 are provisional.
 - Ministry of Justice, [Prison releases: April to June 2026](https://www.gov.uk/government/statistics/offender-management-statistics-quarterly-april-to-june-2026), tables 3.Q.1 to 3.Q.21, published 29 October 2026.

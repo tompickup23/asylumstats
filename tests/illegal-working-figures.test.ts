@@ -153,9 +153,10 @@ describe("the penalty map film", () => {
   const film = FINDING_VIDEOS["illegal-working-penalty-map"];
   it("shows figures that agree with the council mart for the lists it covers", () => {
     if (mart.source.latestList.periodEnd === film.periodEnd) {
-      expect(film.figures.placed).toBe(mart.totals.placed);
-      expect(film.figures.namedFromSep2009).toBe(mart.totals.namedFromSep2009);
-      expect(film.figures.valuePlacedGbp).toBeCloseTo(mart.totals.placedValue, 2);
+      const gone = film.removedSince;
+      expect(film.figures.placed - gone.count).toBe(mart.totals.placed);
+      expect(film.figures.namedFromSep2009 - gone.count).toBe(mart.totals.namedFromSep2009);
+      expect(film.figures.valuePlacedGbp - gone.valueGbp).toBeCloseTo(mart.totals.placedValue, 2);
     } else {
       expect(film.figures.placed).toBeLessThanOrEqual(mart.totals.placed);
     }

@@ -6,6 +6,7 @@
  * Anchors must appear in the article in the order listed; a missing one stops the build.
  */
 import TrueCostCategoryChart from "./TrueCostCategoryChart.astro";
+import GrantRateTable from "./GrantRateTable.astro";
 import HotelPopulationLatest from "./hotels/HotelPopulationLatest.astro";
 import HotelPopulationTable from "./hotels/HotelPopulationTable.astro";
 import IwFilm from "./illegal-working/IwFilm.astro";
@@ -38,6 +39,7 @@ export const FINDING_INSERTS: Record<string, FindingInsert[]> = {
     { anchor: "hotels-latest", component: HotelPopulationLatest },
     { anchor: "the-total", component: TrueCostCategoryChart }
   ],
+  "grant-rate-league-table": [{ anchor: "grant-rate-table", component: GrantRateTable }],
   "hotel-budget-share": [{ anchor: "hotels-latest", component: HotelPopulationLatest }],
   "three-providers-monopoly": [{ anchor: "hotels-latest", component: HotelPopulationLatest }],
   "daily-hotel-cost": [{ anchor: "hotels-by-quarter", component: HotelPopulationTable }],

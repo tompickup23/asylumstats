@@ -38,6 +38,8 @@ export interface FindingVideo {
   /** The last list period the film's figures cover, to check them against the mart. */
   periodEnd: string;
   figures: { placed: number; namedFromSep2009: number; valuePlacedGbp: number; valueShown: string };
+  /** Penalties the film shows that the Home Office has since taken off its lists, so the mart no longer counts them. */
+  removedSince: { count: number; valueGbp: number };
   transcript: TranscriptPart[];
 }
 
@@ -47,7 +49,7 @@ const PENALTY_MAP: FindingVideo = {
   youtubeTitle: "Map of companies fined for illegal working penalties in the UK over time",
   youtubeTitleRead: "2026-12-14",
   titleCard: "Employers named by the Home Office, 2009 to 2026",
-  note: "each dot is one penalty, and an employer penalised more than once appears each time.",
+  note: "each dot is one penalty, and an employer penalised more than once appears each time. The film was made before the Home Office took one penalty off its list on 23 December 2026, so its totals are one higher than this page's.",
   description:
     "Every illegal working civil penalty the Home Office named from September 2009 to June 2026, placed at the employer's published postcode, list period by list period.",
   uploadDate: "2026-12-14T08:49:39-08:00",
@@ -59,6 +61,7 @@ const PENALTY_MAP: FindingVideo = {
   },
   periodEnd: "2026-06-30",
   figures: { placed: 13197, namedFromSep2009: 13302, valuePlacedGbp: 305818775.6, valueShown: "£305.8m" },
+  removedSince: { count: 1, valueGbp: 45000 },
   transcript: [
     {
       at: "Throughout",

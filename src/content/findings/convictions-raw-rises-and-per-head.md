@@ -17,7 +17,7 @@ A raw count rises when more people live here as well as when conviction rates ch
 
 ## Sexual offences
 
-Conviction occasions for sexual offences recorded under a foreign nationality rose from 2,028 in 2020 to 2022 to 3,454 in 2023 to 2025, a raw rise of 70%. Per head of the population born abroad or holding no UK passport, the rise is 22% to 57%. Occasions recorded as United Kingdom rose from 12,056 to 18,065, a raw rise of 50%, or 44% to 54% per head.
+Conviction occasions for sexual offences recorded under a foreign nationality rose from 2,028 in 2020 to 2022 to 3,454 in 2023 to 2025, a raw rise of 70%. Per head of the population born abroad or holding a non-UK passport and no UK one, the rise is 22% to 57%. Occasions recorded as United Kingdom rose from 12,056 to 18,065, a raw rise of 50%, or 44% to 54% per head.
 
 The two per head ranges overlap. The data do not show sexual offence conviction occasions recorded under a foreign nationality rising faster per head than those recorded as United Kingdom.
 
@@ -37,9 +37,9 @@ Across the six groups other than violence, the raw rise under a foreign national
 
 ## What per head means here
 
-Per head means conviction occasions per person aged 10 and over in the matching population. For foreign recorded occasions, that is people born outside the UK or holding no UK passport. For United Kingdom, it is everyone else. Each range covers both population bases and the low, central and high population estimates. It also allows for chance, using an exact Poisson interval. There is no official population by nationality after Census Day 2021, so the later populations are modelled. The method is on the [convictions by nationality](/convictions-by-nationality/) page, and [what share of convictions are recorded under a foreign nationality?](/explained/share-of-convictions-recorded-under-a-foreign-nationality/) gives the shares.
+Per head means conviction occasions per person aged 10 and over in the matching population. For foreign recorded occasions, that is people born outside the UK or holding a non-UK passport and no UK one. For United Kingdom, it is everyone else. Each range covers both population bases and the low, central and high population estimates. It also allows for chance, using an exact Poisson interval. There is no official population by nationality after Census Day 2021, so the later populations are modelled. The method is on the [convictions by nationality](/convictions-by-nationality/) page, and [what share of convictions are recorded under a foreign nationality?](/explained/share-of-convictions-recorded-under-a-foreign-nationality/) gives the shares.
 
 ## Sources
 
 - Ministry of Justice, [PNC conviction data by Nationality Adhoc 2020-2025](https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025), Tables 1A to 6A and 1C to 6C, 18 December 2026.
-- Office for National Statistics, mid-year population estimates and Census 2021. The per head changes are Asylum Stats calculations from these sources.
+- Office for National Statistics, mid-year population estimates and Census 2021. The per head changes are Asylum Stats calculations from these sources and [other inputs listed in the method](/convictions-by-nationality/#cv-method).

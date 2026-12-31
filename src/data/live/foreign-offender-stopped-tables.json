@@ -86,8 +86,8 @@
   },
   "releaseReasons": {
     "table": "FNO_02",
-    "period": "2021",
     "note": "This site's sum of the four quarters.",
+    "period": "2021",
     "releases": 2831,
     "reasons": [
       {
@@ -110,6 +110,28 @@
         "label": "Mental Health Discharge",
         "releases": 52
       }
+    ],
+    "earlier": [
+      {
+        "period": "2019",
+        "releases": 2152,
+        "judgeBail": 1030
+      },
+      {
+        "period": "2020",
+        "releases": 2574,
+        "judgeBail": 1754
+      }
     ]
+  },
+  "detentionEntries": {
+    "table": "Det_06a",
+    "period": "year ending September 2026",
+    "entries": 8530,
+    "unit": "entries into immigration detention, not people",
+    "note": "Data on entering and leaving counts the number of occurrences, rather than the number of individuals. One individual may enter or leave detention multiple times in a given period. Such an individual will be counted multiple times in the data. Counts include only movements into and out of immigration detention - not movements between detention centres.",
+    "title": "Immigration detention summary tables, year ending September 2026",
+    "sourceUrl": "https://assets.publishing.service.gov.uk/media/6afd7e852a4ad73f14aa7f7e/immigration-detention-summary-sep-2026-tables.ods",
+    "sha256": "c3bdf8660a2cb775f903c3a4c9e88c2a364409abb0743617269d2dbe7a496cd6"
   }
 }

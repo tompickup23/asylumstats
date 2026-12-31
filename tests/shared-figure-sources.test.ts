@@ -43,6 +43,14 @@ const GUARDED_SOURCES = [
       "social card all print. Use smallBoats()."
   },
   {
+    file: "grant-rates-nationality.json",
+    helper: "src/lib/grant-rates.ts",
+    why:
+      "owns the one basis (main applicants, latest year, pooled period beside it) that the grant " +
+      "rate finding, /national/ and the methodology note share. Until 31 December 2026 the finding " +
+      "and /national/ covered different years. Use grantRates, grantRateRows or outcomeRows."
+  },
+  {
     file: "area-comparisons.json",
     helper: "src/lib/area-comparisons.ts",
     why:

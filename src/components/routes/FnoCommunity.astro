@@ -10,7 +10,7 @@
 import "../../styles/boat-nationalities.css";
 import Line from "../../vendor/estate-kit/src/components/Line.astro";
 import { fmtInt } from "../../lib/headline-figures";
-import { FNO_SERIES_KEY, fnoCommunityFigures, fnoCommunitySummary, quarterEndWords } from "../../lib/fno-community";
+import { FNO_SERIES_KEY, SUSPENDED_SENTENCE_START, fnoCommunityFigures, fnoCommunitySummary, quarterEndWords } from "../../lib/fno-community";
 
 const s = fnoCommunitySummary();
 const set = fnoCommunityFigures();
@@ -42,11 +42,11 @@ const set = fnoCommunityFigures();
       <div>
         <p class="bn-note">
           A count of people on the last day of each quarter, not of offences and not of releases. It covers people the Home
-          Office can deport and people it cannot deport but is removing under another power; the table does not split the two.
+          Office can deport and people it cannot deport but is trying to remove under another power; the table does not split the two.
         </p>
         <p class="bn-note">
-          Two things changed in 2026, in the Home Office's words. "{s.sentencingNote}" And: "{s.calculationNote}" So part of
-          the rise from 2026 follows a change in the law, and these figures may not match earlier editions of the table.
+          Two things changed in 2026, in the Home Office's words. "{s.sentencingNote}" And: "{s.calculationNote}" {SUSPENDED_SENTENCE_START}{" "}
+          So part of the rise from 2026 follows a change in the law, and these figures may not match earlier editions of the table.
         </p>
         <p class="bn-note">
           The table, <a href={s.source.landing} target="_blank" rel="noopener">{s.source.table} in the Home Office's {s.source.title}</a>,

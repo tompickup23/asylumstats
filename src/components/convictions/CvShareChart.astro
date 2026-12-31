@@ -14,7 +14,7 @@ const keys = GROUPS.map((k) => `share.${k}.2025`);
 const set = defineFigures(Object.fromEntries(keys.map((key, i) => {
   const f = headline(key);
   const text = show(key);
-  return [key, { kind: "value", unit: "percent", dp: 1, value: f.value, name: offenceShort(GROUPS[i]), label: f.label, display: { full: text, round: text, short: text }, source: f.source, note: f.note }];
+  return [key, { kind: "value", unit: "percent", dp: 1, value: f.value, name: offenceShort(GROUPS[i]), label: "Share of 2025 conviction occasions recorded under a foreign nationality", display: { full: text, round: text, short: text }, source: f.source, note: f.note }];
 })));
 ---
 <div class="cv-kit cv-share-chart" data-fact>

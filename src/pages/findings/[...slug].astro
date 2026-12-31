@@ -199,7 +199,7 @@ const verdictLabel: Record<string, string> = {
 
     <footer class="finding-detail-footer">
       <a href={finding.data.source_url} target="_blank" rel="noopener" class="finding-detail-source">
-        {finding.data.source_label}. Verify this yourself &rarr;
+        {finding.data.source_label}. {finding.data.category === "asylum-crime" ? "What gets into the register" : "Verify this yourself"} &rarr;
       </a>
       {section && <a href={section.hub} class="finding-back">&larr; {section.linkText}</a>}
       <a href="/findings/" class="finding-back">&larr; All findings</a>

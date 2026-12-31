@@ -93,6 +93,26 @@ describe.skipIf(!existsSync(join(DIST, PRISONERS_PATH, "index.html")))("national
     }
   });
 
+  const built = () => [...pages.map((p) => [p.name, mainOf(nationalityPagePath(p.slug))]), ["prison page", mainOf(PRISONERS_PATH)]];
+  /** The ONS passport and birth place wording, and moving to the country: the only places "UK" belongs on these pages. */
+  const UK_ALLOWED = /\bnon-UK\b|\bUK passport\b|\bborn outside the UK\b|\ba UK (passport )?first\b|\bcame to the UK\b/g;
+
+  it("never calls the convictions or prison data UK data", () => {
+    for (const [name, main] of built()) expect(words(main).replace(UK_ALLOWED, ""), name).not.toMatch(/\bUK\b/);
+  });
+
+  it("says crime in headings only", () => {
+    for (const [name, main] of built()) expect(words(main.replace(/<(h[1-6])\b[\s\S]*?<\/\1>/g, " ")), name).not.toMatch(/\bcrimes?\b/i);
+  });
+
+  it("has no dash in any prison section", () => {
+    for (const p of pages) {
+      const section = /<section[^>]*data-prison[\s\S]*?<\/section>/.exec(mainOf(nationalityPagePath(p.slug)))?.[0];
+      expect(section, p.name).toBeDefined();
+      expect(words(section!), p.name).not.toMatch(/—|–|&mdash;|&ndash;| - /);
+    }
+  });
+
   it("sets no asylum figure, rate or dash on the prison page", () => {
     const text = words(mainOf(PRISONERS_PATH));
     expect(text).not.toMatch(/\basylum\b|\bcrime rate|per 10,000|—|–| - /i);

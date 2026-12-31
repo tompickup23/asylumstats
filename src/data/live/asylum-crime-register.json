@@ -1,8 +1,8 @@
 {
   "$note": "Totals from a private list of court cases. Not an official statistic, not a rate, not every case. See /asylum-seeker-crime/.",
-  "asOf": "2026-12-30",
-  "inputSha256": "cb5947d1e31f26354f2bfe4dc84756509aabb44480999e8849ae7f8e5b1aba4e",
-  "cases": 1079,
+  "asOf": "2026-12-31",
+  "inputSha256": "6bb9bc4797d34d894496f8e45868227a925c8fd2d1b119d65b5043167cdbbd1e",
+  "cases": 1074,
   "years": {
     "from": 1983,
     "to": 2026,
@@ -16,131 +16,152 @@
       {
         "from": 2000,
         "to": 2009,
-        "cases": 234
+        "cases": 232
       },
       {
         "from": 2010,
         "to": 2019,
-        "cases": 460
+        "cases": 459
       },
       {
         "from": 2020,
         "to": 2024,
-        "cases": 119
+        "cases": 118
       },
       {
         "from": 2025,
         "to": 2026,
-        "cases": 196
+        "cases": 195
       }
     ]
   },
   "sources": {
-    "tribunal": 542,
-    "courtOfAppeal": 3,
+    "tribunal": 539,
+    "courtOfAppeal": 1,
     "otherCourts": 22,
     "reports": 512
+  },
+  "hardestYears": {
+    "from": 2025,
+    "to": 2026,
+    "cases": 195,
+    "reports": 194
   },
   "types": [
     {
       "name": "Rape and other sexual offences",
-      "cases": 225,
-      "decisions": 65,
-      "reports": 160
+      "cases": 224,
+      "decisions": 64,
+      "reports": 160,
+      "hardestYears": 82
     },
     {
       "name": "Drugs",
       "cases": 186,
       "decisions": 141,
-      "reports": 45
+      "reports": 45,
+      "hardestYears": 23
     },
     {
       "name": "Fraud, money laundering and false documents",
-      "cases": 185,
-      "decisions": 118,
-      "reports": 67
+      "cases": 182,
+      "decisions": 116,
+      "reports": 66,
+      "hardestYears": 3
     },
     {
       "name": "Violence, weapons and threats",
       "cases": 174,
       "decisions": 93,
-      "reports": 81
+      "reports": 81,
+      "hardestYears": 33
     },
     {
       "name": "Robbery",
       "cases": 78,
       "decisions": 61,
-      "reports": 17
+      "reports": 17,
+      "hardestYears": 8
     },
     {
       "name": "Murder, manslaughter and attempted murder",
       "cases": 66,
-      "decisions": 11,
-      "reports": 55
+      "decisions": 9,
+      "reports": 57,
+      "hardestYears": 7
     },
     {
       "name": "Burglary, theft and handling",
-      "cases": 53,
+      "cases": 52,
       "decisions": 32,
-      "reports": 21
+      "reports": 20,
+      "hardestYears": 14
     },
     {
       "name": "Driving offences",
       "cases": 24,
       "decisions": 12,
-      "reports": 12
+      "reports": 12,
+      "hardestYears": 3
     },
     {
       "name": "People smuggling, trafficking and slavery",
       "cases": 18,
       "decisions": 8,
-      "reports": 10
+      "reports": 10,
+      "hardestYears": 5
     },
     {
       "name": "Arson and criminal damage",
       "cases": 16,
       "decisions": 8,
-      "reports": 8
+      "reports": 8,
+      "hardestYears": 7
     },
     {
       "name": "Perverting justice, public order and other",
       "cases": 14,
       "decisions": 4,
-      "reports": 10
+      "reports": 10,
+      "hardestYears": 3
     },
     {
       "name": "Terrorism",
       "cases": 14,
       "decisions": 1,
-      "reports": 13
+      "reports": 13,
+      "hardestYears": 4
     },
     {
       "name": "Kidnap, false imprisonment and blackmail",
       "cases": 12,
       "decisions": 8,
-      "reports": 4
+      "reports": 4,
+      "hardestYears": 0
     },
     {
       "name": "Immigration offences",
       "cases": 6,
       "decisions": 0,
-      "reports": 6
+      "reports": 6,
+      "hardestYears": 3
     },
     {
       "name": "Offence not clear",
       "cases": 8,
       "decisions": 5,
-      "reports": 3
+      "reports": 3,
+      "hardestYears": 0
     }
   ],
   "nationality": {
-    "stated": 1002,
-    "notStated": 77,
+    "stated": 996,
+    "notStated": 78,
     "minListed": 10,
     "listed": [
       {
         "name": "Somalia",
-        "cases": 104
+        "cases": 103
       },
       {
         "name": "Iran",
@@ -148,7 +169,7 @@
       },
       {
         "name": "Iraq",
-        "cases": 92
+        "cases": 91
       },
       {
         "name": "Afghanistan",
@@ -215,11 +236,11 @@
         "cases": 15
       },
       {
-        "name": "Kosovo",
-        "cases": 14
+        "name": "Ethiopia",
+        "cases": 13
       },
       {
-        "name": "Ethiopia",
+        "name": "Kosovo",
         "cases": 13
       },
       {
@@ -235,7 +256,45 @@
         "cases": 10
       }
     ],
-    "smallNationalities": 50,
-    "smallCases": 134
+    "smallNationalities": 49,
+    "smallCases": 131,
+    "bySource": {
+      "decisions": [
+        {
+          "name": "Somalia",
+          "cases": 75
+        },
+        {
+          "name": "Iran",
+          "cases": 47
+        },
+        {
+          "name": "Iraq",
+          "cases": 43
+        },
+        {
+          "name": "Democratic Republic of Congo",
+          "cases": 38
+        }
+      ],
+      "reports": [
+        {
+          "name": "Iran",
+          "cases": 50
+        },
+        {
+          "name": "Afghanistan",
+          "cases": 48
+        },
+        {
+          "name": "Iraq",
+          "cases": 48
+        },
+        {
+          "name": "Somalia",
+          "cases": 28
+        }
+      ]
+    }
   }
 }

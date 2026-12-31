@@ -5,11 +5,11 @@
  * Directory. Writes one committed mart the build reads; the inputs stay outside the repo.
  *
  *   inputs (private store, not in the repo, not seen by CI):
- *     ~/observatory-data/raw/illegal_working_penalties/penalties_all.csv   (one row per printed row)
+ *     ~/observatory-data/raw/illegal_working_penalties/penalties_all_2026-12-31.csv   (one row per printed row)
  *     ~/observatory-data/raw/illegal_working_penalties/README.md           (build date)
  *     ~/observatory-data/raw/onspd_2026-11/ONSPD_NOV_2026.zip              (ONS Postcode Directory)
  *     ~/tompickup.co.uk/docs/research/sponsor-licences/national/verification/amount_corrections_2026-12-14.csv
- *     ~/tompickup.co.uk/docs/research/sponsor-licences/national/penalty_identity_full_2026-12-13.csv
+ *     ~/tompickup.co.uk/docs/research/sponsor-licences/national/penalty_identity_full_2026-12-31.csv
  *       (one row per distinct named penalty: kind of liable party, and for a company the
  *       Companies House number with the grade of the match)
  *   output:
@@ -61,7 +61,7 @@ import { fileSha256, parseCsvGrid, readCsv } from "../lib/csv-parser.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const STORE = resolve(homedir(), "observatory-data/raw/illegal_working_penalties");
-const PENALTIES = resolve(STORE, "penalties_all.csv");
+const PENALTIES = resolve(STORE, "penalties_all_2026-12-31.csv");
 const README = resolve(STORE, "README.md");
 const ONSPD_ZIP = resolve(homedir(), "observatory-data/raw/onspd_2026-11/ONSPD_NOV_2026.zip");
 const ONSPD_MEMBER = "Data/ONSPD_NOV_2026_UK.csv";
@@ -71,7 +71,7 @@ const CORRECTIONS = resolve(
 );
 const IDENTITY = resolve(
   homedir(),
-  "tompickup.co.uk/docs/research/sponsor-licences/national/penalty_identity_full_2026-12-13.csv"
+  "tompickup.co.uk/docs/research/sponsor-licences/national/penalty_identity_full_2026-12-31.csv"
 );
 const IDENTITY_READ = "2026-12-13";
 const ROUTES = resolve(ROOT, "src/data/live/local-route-latest.json");

@@ -31,6 +31,17 @@ https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-ad
   offence codes other than 20A.2 and 19C (codes 39, 46, 92A.10, 28.2 and 30A.2 are dropped by the
   transform). See CLAUDE.md, "Convictions by nationality section".
 
+## workbook-extract.csv (the cells the nationality pages use)
+
+- **What it holds:** from Tables 1A to 6A (2020 to 2025) of `PNC-Convictions-by-Nationality-Data-2020-2025.ods`, the
+  rows for Albania, Algeria, India, Nigeria, Poland, Romania, United Kingdom, Unknown and the total, every offence
+  group, as published. `[c]` is a suppressed cell. Workbook sha256
+  `6ee6a41a0d9c2e43cb5a30b1b90187422e6a81dae63d224014d70f8c6f6bab41`.
+- **Built by** `node scripts/build/convictions-workbook-extract.mjs`, which refuses any other workbook. CI does not
+  hold the workbook, so `tests/convictions.test.ts` holds the pages' recorded counts and ranges to this file.
+- **This file's sha256:** `6d8950f7b2b39d170643be092244e03bc5d83d244cb2fac4ea75e9d5778838bb`.
+- **Licence:** © Crown copyright, Open Government Licence v3.0 (GOV.UK publication page).
+
 ## nationality_public.json (the nationality results)
 
 - **Built:** 18 December 2026, outside this repository, by a second, independent computation written
