@@ -1,0 +1,94 @@
+---
+// Every council page as a plain link on /places/, in the HTML itself, so a crawler or a reader
+// without scripts can reach each one from the directory. The finder above needs JavaScript.
+import type { LocalRouteAreaSummary } from "../lib/route-data";
+import { buildPlacePath } from "../lib/site";
+
+interface Props {
+  areas: LocalRouteAreaSummary[];
+}
+const { areas } = Astro.props;
+
+const groups = new Map<string, LocalRouteAreaSummary[]>();
+for (const area of [...areas].sort((left, right) => left.areaName.localeCompare(right.areaName, "en-GB"))) {
+  const letter = area.areaName.charAt(0).toUpperCase();
+  groups.set(letter, [...(groups.get(letter) ?? []), area]);
+}
+---
+
+<section id="all-councils" class="section section-anchor places-az">
+  <div class="section-head">
+    <div>
+      <h2>All {areas.length} councils, A to Z</h2>
+    </div>
+  </div>
+  {[...groups].map(([letter, members]) => (
+    <div class="places-az-group">
+      <h3>{letter}</h3>
+      <ul>
+        {members.map((area) => (
+          <li><a href={buildPlacePath(area)}>{area.areaName}</a></li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>
+
+<style>
+  .places-az-group {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0 0.75rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .places-az-group h3 {
+    margin: 0;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 40px;
+  }
+
+  .places-az-group ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+    gap: 0 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .places-az-group a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0.2rem 0;
+    color: var(--accent);
+    font-size: 0.92rem;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  .places-az-group a:hover,
+  .places-az-group a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (min-width: 821px) {
+    .places-az-group ul {
+      grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    }
+
+    .places-az-group h3 {
+      line-height: 32px;
+    }
+
+    .places-az-group a {
+      min-height: 32px;
+    }
+  }
+</style>

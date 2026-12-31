@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageContents from "../../components/PageContents.astro";
+import PlacesAToZ from "../../components/PlacesAToZ.astro";
 import PlacesDownload from "../../components/PlacesDownload.astro";
 import PlacesFinder from "../../components/PlacesFinder.astro";
 import PlacesTopAreas from "../../components/PlacesTopAreas.astro";
@@ -59,6 +60,8 @@ const datasetStructuredData = [
       <a class="source-pill" href="/tables/">League tables</a>
     </div>
   </section>
+
+  <PlacesAToZ areas={getPublicPlaceAreas()} />
 </BaseLayout>
 
 <style>
