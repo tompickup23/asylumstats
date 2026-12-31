@@ -1,25 +1,25 @@
 {
   "source": "Home Office, migrants detected crossing the English Channel in small boats",
-  "sourceFile": "18_December_2026_Small_boats_-_time_series.ods",
+  "sourceFile": "29_December_2026_Small_boats_-_time_series.ods",
   "landing": "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats",
   "cadence": "weekly (Fridays)",
   "coverageStart": "2018-01-01",
-  "coverageEnd": "2026-12-16",
-  "latestWeekEnding": "2026-12-13",
+  "coverageEnd": "2026-12-28",
+  "latestWeekEnding": "2026-12-20",
   "yearToDate": {
-    "asAt": "2026-12-16",
+    "asAt": "2026-12-28",
     "year": 2026,
     "arrivals": 25636,
     "priorYear": 2025,
-    "priorYearArrivals": 40155,
-    "changePct": -36.2
+    "priorYearArrivals": 41472,
+    "changePct": -38.2
   },
   "latestWeek": {
-    "weekEnding": "2026-12-13",
-    "arrivals": 405,
-    "boats": 7,
-    "migrantsPrevented": 463,
-    "eventsPrevented": 19
+    "weekEnding": "2026-12-20",
+    "arrivals": 0,
+    "boats": 0,
+    "migrantsPrevented": 5,
+    "eventsPrevented": 2
   },
   "completeCalendarYears": {
     "2018": 299,
@@ -3300,6 +3300,13 @@
       "boats": 7,
       "migrantsPrevented": 463,
       "eventsPrevented": 19
+    },
+    {
+      "weekEnding": "2026-12-20",
+      "arrivals": 0,
+      "boats": 0,
+      "migrantsPrevented": 5,
+      "eventsPrevented": 2
     }
   ],
   "daily": [
@@ -19660,6 +19667,66 @@
     },
     {
       "date": "2026-12-16",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-17",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-18",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-19",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-20",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-21",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-22",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-23",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-24",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-25",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-26",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-27",
+      "arrivals": 0,
+      "boats": 0
+    },
+    {
+      "date": "2026-12-28",
       "arrivals": 0,
       "boats": 0
     }

@@ -23,6 +23,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import xlsx from "../lib/xlsx.mjs";
 import { buildSmallBoatsMart } from "../lib/small-boats-mart.mjs";
+import { maxAgeDaysFor } from "../lib/small-boats-max-age.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const RAW_DIR = resolve(ROOT, "data/raw/small_boats");
@@ -127,9 +128,7 @@ const manifestPath = resolve(ROOT, "data/raw/manifests/small_boats.json");
 try {
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   manifest.coverageEnd = mart.coverageEnd;
-  // Published Fridays; 10 days allows for a bank holiday or a late release without
-  // crying wolf, while still catching a series that has genuinely stopped updating.
-  manifest.maxAgeDays = 10;
+  manifest.maxAgeDays = maxAgeDaysFor(mart.coverageEnd);
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
   console.log(`Stamped manifest with coverageEnd ${mart.coverageEnd}`);
 } catch (cause) {

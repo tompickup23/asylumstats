@@ -1,0 +1,16 @@
+---
+/**
+ * One Estate Kit SummaryRow on a nationality page. A fact the Home Office does not split by
+ * nationality has no figure and is left out by the kit; each tile prints its own source line.
+ */
+import SummaryRow from "../../vendor/estate-kit/src/components/SummaryRow.astro";
+import { has, profileFigures } from "../../lib/nationality-figures";
+import type { NationalityProfile } from "../../lib/nationality-pages";
+
+interface Props {
+  p: NationalityProfile;
+  facts: { figure: string; label: string }[];
+}
+const { p, facts } = Astro.props;
+---
+<SummaryRow set={profileFigures(p)} site="asylumstats" facts={facts.map((f) => ({ figure: has(p, f.figure), label: f.label }))} />

@@ -1,0 +1,73 @@
+---
+/**
+ * One nationality in the asylum system (scope label route_specific): claims, how people arrived,
+ * decisions, people waiting, support, returns, detention, age disputes and resettlement, in that
+ * order. Every number is read from src/lib/nationality-pages.ts. No conviction or prison figure
+ * is on this page, and no link to the convictions page for the same nationality (Tom, 31 Dec 2026).
+ */
+import "../../styles/nationalities.css";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import ShareButton from "../../components/ShareButton.astro";
+import NatAbout from "../../components/nationalities/NatAbout.astro";
+import NatArrival from "../../components/nationalities/NatArrival.astro";
+import NatClaims from "../../components/nationalities/NatClaims.astro";
+import NatDecisions from "../../components/nationalities/NatDecisions.astro";
+import NatDetention from "../../components/nationalities/NatDetention.astro";
+import NatInSystem from "../../components/nationalities/NatInSystem.astro";
+import NatReturns from "../../components/nationalities/NatReturns.astro";
+import {
+  HUB_HEADING, NATIONALITIES_ADDED, NATIONALITIES_PATH, nationalityProfiles, nationalityRelease,
+  profileAnswer, profileDescription, profileHeading, profileTitle, type NationalityProfile
+} from "../../lib/nationality-pages";
+import { articleAttribution, breadcrumbListNode, buildAbsoluteUrl } from "../../lib/site";
+
+export function getStaticPaths() {
+  return nationalityProfiles().map((p) => ({ params: { nationality: p.slug }, props: { p } }));
+}
+interface Props { p: NationalityProfile }
+const { p } = Astro.props;
+const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
+const release = nationalityRelease();
+const crumbs = [{ label: HUB_HEADING, href: NATIONALITIES_PATH }, { label: p.displayName }];
+const title = profileTitle(p);
+const description = profileDescription(p);
+const contents = [
+  ["claims", "Claims"], ["arrival", "How they arrived"], ["decisions", "Decisions"], ["waiting", "Waiting"], ["support", "Support"],
+  ["returns", "Returns"], ["detention", "Detention"], ["age-disputes", "Age disputes"], ["resettlement", "Resettlement"]
+];
+const articleNode = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: profileHeading(p),
+  description,
+  url: pageUrl,
+  datePublished: NATIONALITIES_ADDED,
+  dateModified: release.published > NATIONALITIES_ADDED ? release.published : NATIONALITIES_ADDED,
+  ...articleAttribution(),
+  isBasedOn: [release.releasePage]
+};
+---
+
+<BaseLayout title={title} brandTitle={false} description={description} image={`/og/nationalities/${p.slug}.png`} structuredData={[breadcrumbListNode(crumbs, pageUrl), articleNode]}>
+  <Breadcrumbs items={crumbs} />
+  <article class="nat shell" data-nationality={p.slug}>
+    <p class="nat-kicker">Asylum by nationality</p>
+    <h1>{profileHeading(p)}</h1>
+    <p class="lede">{profileAnswer(p)}</p>
+    <p class="nat-note">
+      Home Office figures, {release.edition}. Some count people, some count decisions, returns or entries to detention. None is the number of people of this nationality living in the UK.
+    </p>
+    <nav aria-label="On this page">
+      <ul class="nat-contents">{contents.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+    </nav>
+    <NatClaims p={p} />
+    <NatArrival p={p} />
+    <NatDecisions p={p} />
+    <NatInSystem p={p} />
+    <NatReturns p={p} />
+    <NatDetention p={p} />
+    <NatAbout p={p} />
+    <ShareButton url={pageUrl} title={title} text={profileAnswer(p)} compact />
+  </article>
+</BaseLayout>

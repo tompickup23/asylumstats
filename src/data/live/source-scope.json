@@ -304,5 +304,14 @@
     "publiclyIncluded": "yes",
     "use": "Totals of court cases where a source says the offender had claimed asylum or was a refugee before they were convicted, by type of offence and by nationality. Cases found, not every case; not an official statistic, a rate or a trend.",
     "sourceUrl": "https://asylumstats.co.uk/asylum-seeker-crime/"
+  },
+  {
+    "name": "Immigration system statistics detailed datasets, by nationality",
+    "type": "official national",
+    "coverage": "UK",
+    "scope": "route_specific",
+    "publiclyIncluded": "yes",
+    "use": "The asylum system by nationality: claims (Asy_D01), route before the claim (Asy_D01a), initial decisions (Asy_D02), people awaiting a decision (Asy_D03), people on support (Asy_D09), returns (Ret_D01, Ret_D02, Ret_D05), detention (Det_D01 to Det_D03), age disputes (Age_D01) and resettlement (Res_D02). Counts of events in the asylum system, never of people living in the UK.",
+    "sourceUrl": "https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables"
   }
 ]

@@ -7,14 +7,17 @@ import { measureKitFigures } from "./kit-charts-measure";
  * docs/CHARTS-TWO-DRAWINGS.md). These checks run on every page with a kit chart, at the
  * phone width and the desk width: exactly one drawing of each chart is shown, every
  * printed figure in it is at least 13 px on the screen, nothing in it runs past its edge,
- * and a CSV link follows every chart that has a table, except on /routes/, whose three charts
- * offer none (owner's decision, 24 December 2026; see tests/routes-kit-charts.test.ts).
+ * and a CSV link follows every chart that has a table, except on the pages in NO_CSV: /routes/
+ * (owner's decision, 24 December 2026; see tests/routes-kit-charts.test.ts) and the charts that
+ * replaced the site's own TrendChart, which never had a download.
  * Only the shown drawing's rendered text is measured (tests/kit-charts-measure.ts);
  * tests/kit-charts-fixture.spec.ts proves the measure ignores hidden drawings and pattern text
  * and still fails a 3 px overflow.
  */
 const PAGES = [
   "/routes/",
+  // The compare places' quarterly series, one kit Line of up to four places.
+  "/compare/",
   "/illegal-working/",
   "/findings/illegal-working-penalties-2008-2026/",
   "/findings/illegal-working-penalties-issued-and-collected/",
@@ -27,7 +30,7 @@ const PAGES = [
 ];
 const MIN_PX = 13;
 // Pages whose kit charts are drawn with csv={false}: a table and a source line, no download.
-const NO_CSV = new Set(["/routes/", "/convictions-by-nationality/romania/", "/foreign-prisoners-by-nationality/"]);
+const NO_CSV = new Set(["/routes/", "/compare/", "/convictions-by-nationality/romania/", "/foreign-prisoners-by-nationality/"]);
 
 for (const width of [375, 1440]) {
   test.describe(`kit charts at ${width} px`, () => {

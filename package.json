@@ -43,7 +43,9 @@
     "ingest:foreignoffenders": "node scripts/transform/transform-foreign-offender-returns.mjs",
     "transform:prisons": "node scripts/transform/transform-prison-nationality.mjs",
     "ingest:prisons": "npm run fetch:prisons && npm run transform:prisons",
-    "ingest:routes": "npm run fetch:routes && npm run transform:routes && npm run transform:regionalhistory",
+    "transform:nationalities": "node scripts/transform/transform-nationalities.mjs",
+    "ingest:routes:core": "npm run fetch:routes && npm run transform:routes && npm run transform:regionalhistory",
+    "ingest:routes": "npm run ingest:routes:core && npm run transform:nationalities",
     "fetch:tribunals": "node scripts/fetch/fetch-tribunals.mjs",
     "transform:tribunals": "node scripts/transform/transform-tribunals.mjs",
     "ingest:tribunals": "npm run fetch:tribunals && npm run transform:tribunals",
@@ -88,6 +90,8 @@
     "audit:serp:check": "node scripts/audit/serp-widths.mjs --check",
     "audit:coverage": "node scripts/audit/area-coverage.mjs",
     "audit:coverage:check": "node scripts/audit/area-coverage.mjs --check",
+    "audit:nationalities": "node scripts/audit/nationality-coverage.mjs",
+    "audit:nationalities:check": "node scripts/audit/nationality-coverage.mjs --check",
     "audit:freshness": "node scripts/audit/source-freshness.mjs",
     "audit:links": "node scripts/audit/source-links.mjs",
     "audit:links:strict": "node scripts/audit/source-links.mjs --strict",
@@ -100,7 +104,7 @@
     "test": "vitest run",
     "test:mobile": "playwright test tests/mobile-layout.spec.ts --project=mobile-chromium",
     "test:desktop": "playwright test tests/desktop-layout.spec.ts --project=desktop-chromium",
-    "test:search": "playwright test tests/homepage-search.spec.ts tests/places-search.spec.ts --project=mobile-chromium --project=desktop-chromium",
+    "test:search": "playwright test tests/homepage-search.spec.ts tests/places-search.spec.ts tests/lookup-before-index.spec.ts --project=mobile-chromium --project=desktop-chromium",
     "test:tables": "playwright test tests/table-fit.spec.ts --project=mobile-chromium --project=desktop-chromium",
     "test:kit": "playwright test tests/kit-charts-fixture.spec.ts tests/kit-charts.spec.ts tests/site-header.spec.ts tests/kit-league.spec.ts --project=desktop-chromium",
     "test:watch": "vitest",
@@ -136,6 +140,7 @@
     "fast-uri": "^3.1.6",
     "fflate": "^0.7.5",
     "devalue": "^5.9.2",
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "css-select": "^7.0.0"
   }
 }

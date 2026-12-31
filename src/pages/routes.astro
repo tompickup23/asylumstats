@@ -7,6 +7,8 @@ import PageContents from "../components/PageContents.astro";
 import PageGuide from "../components/PageGuide.astro";
 import RegionTileMap from "../components/RegionTileMap.astro";
 import TrendChart from "../components/TrendChart.astro";
+import LineCard from "../components/kit/LineCard.astro";
+import { hasRouteLine, routeLineFigures } from "../lib/routes-kit";
 import {
   asylumSystemReadingRules,
   buildSupportedAsylumStockDescription,
@@ -31,56 +33,9 @@ const maxMethodValue = Math.max(...illegalMethods.map((row) => row.value), 1);
 const maxOutcomeValue = Math.max(...decisionGroups.map((row) => row.value), 1);
 const stockFlowReadingRules = [...supportedAsylumReadingRules, ...asylumSystemReadingRules];
 
-// Per-chart source lines. Every public chart carries one, and it is resolved from the
-// payload's own source registry rather than written in by hand, so a chart cannot end up
-// crediting the current release for a dataset that has actually stopped being published.
-// The appeals series is the live example: it ends at 2023 Q1 and must not be labelled
-// with the March 2026 release.
-const sourceRegistry = new Map((routeDashboard.sources as any[]).map((entry) => [entry.source_id, entry]));
-const SOURCE_DATASET_NAMES: Record<string, string> = {
-  asylum_claims: "asylum claims",
-  asylum_awaiting_decision: "asylum work in progress",
-  asylum_outcome_analysis: "asylum outcome analysis",
-  asylum_support: "asylum support",
-  moj_tribunals: "tribunal statistics quarterly",
-  returns: "returns",
-  illegal_entry_routes: "irregular entry detections",
-  local_immigration_groups: "local authority immigration groups"
-};
-
-const SOURCE_PUBLISHERS: Record<string, string> = {
-  moj_tribunals: "Ministry of Justice"
-};
-
-/**
- * Every chart on this page carries a source line, and this is the only thing that makes that
- * true. It returns {} on a miss, so a chart pointed at an id that is not in the payload loses
- * its attribution silently rather than failing the build: the two tribunal charts were pointed
- * at asylum_appeals_mar_2023, a discontinued Home Office series the transform deliberately
- * drops from the registry, and rendered with no source at all. The test suite now asserts that
- * every id used here resolves.
- */
-function chartSource(sourceId: string): { source?: string; sourceUrl?: string } {
-  const entry = sourceRegistry.get(sourceId);
-  if (!entry) {
-    return {};
-  }
-
-  const datasetName = SOURCE_DATASET_NAMES[sourceId] ?? sourceId;
-  const released = entry.release_date
-    ? new Date(entry.release_date).toLocaleDateString("en-GB", { month: "long", year: "numeric" })
-    : null;
-
-  // Publisher per dataset. Everything on this page is Home Office except the tribunal
-  // series, which is MOJ, and attributing an MOJ release to the Home Office is wrong in the
-  // one place a reader would go to check it.
-  const publisher = SOURCE_PUBLISHERS[sourceId] ?? "Home Office";
-
-  return {
-    source: released ? `${publisher}, ${datasetName}, released ${released}` : `${publisher}, ${datasetName}`,
-    sourceUrl: entry.source_url
-  };
-}
+// Per-chart source lines for the kit Line charts are built in src/lib/routes-kit.ts, from the
+// payload's own source registry and the sheet each series is read from. A chart whose source
+// does not resolve is not drawn; tests/chart-sources.test.ts fails if any does not.
 const nationalSystemDynamics = routeDashboard.nationalSystemDynamics;
 
 // Asylum return rate, from the outcome analysis cohorts.
@@ -380,44 +335,43 @@ function formatCardValue(value: number, suffix?: string): string {
         </p>
       </div>
     </div>
-    <div class="viz-grid">
-      <TrendChart
-        points={nationalSystemDynamics.flowSeries.claims.map((point) => ({ label: point.periodLabel, value: point.value }))}
-        title="Asylum claims"
-        description="Quarterly inflow into the asylum system."
-        tone="accent"
-        {...chartSource("asylum_claims")}
-      />
-      <TrendChart
-        points={nationalSystemDynamics.flowSeries.initialDecisions.map((point) => ({
-          label: point.periodLabel,
-          value: point.value
-        }))}
-        title="Initial decisions"
-        description="Quarterly operational output. This is not the same thing as latest cohort outcomes."
-        tone="warm"
-        {...chartSource("asylum_outcome_analysis")}
-      />
-      <TrendChart
-        points={nationalSystemDynamics.stockSeries.awaitingInitialDecision.map((point) => ({
-          label: point.periodLabel,
-          value: point.value
-        }))}
-        title="Awaiting initial decision"
-        description="Quarter-end stock of people waiting for an initial decision."
-        tone="teal"
-        {...chartSource("asylum_awaiting_decision")}
-      />
-      <TrendChart
-        points={nationalSystemDynamics.stockSeries.supportedAsylum.map((point) => ({
-          label: point.periodLabel,
-          value: point.value
-        }))}
-        title="Supported asylum stock"
-        description={buildSupportedAsylumStockDescription(latestQuarter.stockPeriodLabel ?? routeDashboard.localSnapshotDate)}
-        tone="accent"
-        {...chartSource("asylum_support")}
-      />
+    <div class="viz-grid kit-grid">
+      {hasRouteLine("claims") && (
+        <LineCard
+          heading="Asylum claims"
+          description="Quarterly inflow into the asylum system."
+          set={routeLineFigures()}
+          series={["claims"]}
+          id="routes-claims"
+        />
+      )}
+      {hasRouteLine("initialDecisions") && (
+        <LineCard
+          heading="Initial decisions"
+          description="Quarterly operational output. This is not the same thing as latest cohort outcomes."
+          set={routeLineFigures()}
+          series={["initialDecisions"]}
+          id="routes-initial-decisions"
+        />
+      )}
+      {hasRouteLine("awaitingInitialDecision") && (
+        <LineCard
+          heading="Awaiting initial decision"
+          description="Quarter-end stock of people waiting for an initial decision."
+          set={routeLineFigures()}
+          series={["awaitingInitialDecision"]}
+          id="routes-awaiting"
+        />
+      )}
+      {hasRouteLine("supportedAsylum") && (
+        <LineCard
+          heading="Supported asylum stock"
+          description={buildSupportedAsylumStockDescription(latestQuarter.stockPeriodLabel ?? routeDashboard.localSnapshotDate)}
+          set={routeLineFigures()}
+          series={["supportedAsylum"]}
+          id="routes-supported"
+        />
+      )}
     </div>
   </section>
 
@@ -473,29 +427,25 @@ function formatCardValue(value: number, suffix?: string): string {
       </div>
       <span class="chip accent">Claim-year cohorts</span>
     </div>
-    <div class="viz-grid">
-      <TrendChart
-        points={nationalSystemDynamics.outcomeRateSeries.initialGrantRate.map((point) => ({
-          label: point.periodLabel,
-          value: point.value
-        }))}
-        title="Initial grant rate"
-        description="Estimated grant rate at initial decision for the most recent claim-year cohorts."
-        tone="warm"
-        valueSuffix="%"
-      {...chartSource("asylum_outcome_analysis")}
+    <div class="viz-grid kit-grid">
+      {hasRouteLine("initialGrantRate") && (
+        <LineCard
+          heading="Initial grant rate"
+          description="Estimated grant rate at initial decision for the most recent claim-year cohorts."
+          set={routeLineFigures()}
+          series={["initialGrantRate"]}
+          id="routes-initial-grant-rate"
         />
-      <TrendChart
-        points={nationalSystemDynamics.outcomeRateSeries.latestGrantRate.map((point) => ({
-          label: point.periodLabel,
-          value: point.value
-        }))}
-        title="Latest grant rate"
-        description="Estimated latest grant rate for the same claim-year cohorts after later case progression."
-        tone="teal"
-        valueSuffix="%"
-      {...chartSource("asylum_outcome_analysis")}
+      )}
+      {hasRouteLine("latestGrantRate") && (
+        <LineCard
+          heading="Latest grant rate"
+          description="Estimated latest grant rate for the same claim-year cohorts after later case progression."
+          set={routeLineFigures()}
+          series={["latestGrantRate"]}
+          id="routes-latest-grant-rate"
         />
+      )}
     </div>
     <div class="feature-grid" style="margin-top: 1rem;">
       {recentOutcomeCohorts.map((cohort) => (
@@ -544,37 +494,34 @@ function formatCardValue(value: number, suffix?: string): string {
         <span class="chip">{postDecisionPath.returns.latestQuarterLabel ?? "Latest quarter"} all-returns series</span>
       </div>
     </div>
-    <div class="viz-grid">
-      <TrendChart
-        points={(postDecisionPath.appeals.series.receipts ?? []).map((point) => ({
-          label: point.periodLabel,
-          value: point.value
-        }))}
-        title="Tribunal appeals received"
-        description={postDecisionPath.appeals.scopeNote}
-        tone="warm"
-      {...chartSource("moj_tribunals")}
+    <div class="viz-grid kit-grid">
+      {hasRouteLine("tribunalReceipts") && (
+        <LineCard
+          heading="Tribunal appeals received"
+          description={postDecisionPath.appeals.scopeNote}
+          set={routeLineFigures()}
+          series={["tribunalReceipts"]}
+          id="routes-tribunal-received"
         />
-      <TrendChart
-        points={(postDecisionPath.appeals.series.openCaseload ?? []).map((point) => ({
-          label: point.periodLabel,
-          value: point.value
-        }))}
-        title="Tribunal open caseload"
-        description="Cases still open at the end of each financial-year quarter. Receipts have outrun disposals for several years, so the backlog compounds."
-        tone="teal"
-      {...chartSource("moj_tribunals")}
+      )}
+      {hasRouteLine("tribunalOpenCaseload") && (
+        <LineCard
+          heading="Tribunal open caseload"
+          description="Cases still open at the end of each financial-year quarter. Receipts have outrun disposals for several years, so the backlog compounds."
+          set={routeLineFigures()}
+          series={["tribunalOpenCaseload"]}
+          id="routes-tribunal-open"
         />
-      <TrendChart
-        points={(postDecisionPath.returns.series.total ?? []).map((point) => ({
-          label: point.periodLabel,
-          value: point.value
-        }))}
-        title={postDecisionPath.returns.scopeLabel}
-        description={postDecisionPath.returns.scopeNote}
-        tone="accent"
-      {...chartSource("returns")}
+      )}
+      {hasRouteLine("returnsTotal") && (
+        <LineCard
+          heading={postDecisionPath.returns.scopeLabel}
+          description={postDecisionPath.returns.scopeNote}
+          set={routeLineFigures()}
+          series={["returnsTotal"]}
+          id="routes-returns"
         />
+      )}
     </div>
     <div class="split section" style="margin-top: 1rem;">
       <div class="panel panel-pad">
@@ -953,10 +900,32 @@ function formatCardValue(value: number, suffix?: string): string {
         </p>
       </div>
     </div>
-    <div class="viz-grid">
+    <div class="viz-grid kit-grid">
       {featuredRoutes.map((route, index) => {
         const delta = getSeriesDelta(route.series);
         const tone = index === 0 ? "accent" : index === 1 ? "warm" : "teal";
+        // A series with one point is not drawn as a chart. Asylum support has its quarterly
+        // history in the same payload (Asy_D09), so that is drawn; any other is stated as a figure.
+        if (route.series.length < 2 && route.id === "asylum_support" && hasRouteLine("supportedAsylum")) {
+          return (
+            <LineCard
+              heading={route.label}
+              description={buildSupportedAsylumStockDescription(route.latestPeriod)}
+              set={routeLineFigures()}
+              series={["supportedAsylum"]}
+              id="routes-featured-supported"
+            />
+          );
+        }
+        if (route.series.length < 2) {
+          return (
+            <article class="viz-card">
+              <h3 class="viz-title">{route.label}</h3>
+              <p class="tiny">Latest observed value in {route.latestPeriod}.</p>
+              <span class="chip">{route.latestValue.toLocaleString()}</span>
+            </article>
+          );
+        }
         return (
           <TrendChart
             points={route.series.map((point) => ({ label: point.periodLabel, value: point.value }))}
@@ -1013,6 +982,7 @@ function formatCardValue(value: number, suffix?: string): string {
   </section>
 
   <BoatNationalities />
+  <p class="shell">Claims, decisions, support and returns for each nationality are on the <a href="/nationalities/" style="text-decoration: underline; text-underline-offset: 3px;">nationality pages</a>.</p>
 
   <section id="regional-pressure" class="section section-anchor">
     <div class="section-head">
