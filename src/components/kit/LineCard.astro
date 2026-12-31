@@ -28,9 +28,11 @@ const { heading, headingLevel = 3, description, set, series, id, wide = false } 
 const Heading = `h${headingLevel}` as "h2" | "h3";
 // The kit prints its source line as plain words, so the card links each publication itself
 // (Critical Rule 2), from the figure record: never a typed address.
+// A date axis, where kit-forms.css may thin the phone drawing's tick labels; never a category axis.
+const dates = series.every((key) => (set.get(key) as { axis?: string }).axis === "time");
 const links = [...new Map(series.map((key) => set.get(key).source).filter((source) => source.url).map((source) => [source.url, source])).values()];
 ---
-<div class:list={["viz-card", "kit-card", "kit-form", wide && "kit-card--wide"]} data-fact>
+<div class:list={["viz-card", "kit-card", "kit-form", wide && "kit-card--wide", dates && "kit-card--dates"]} data-fact>
   <div class="kit-card-words">
     <Heading class="viz-title">{heading}</Heading>
     {description && <p class="tiny">{description}</p>}

@@ -71,6 +71,23 @@
 .viz-grid.kit-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
 }
+/*
+ * A wide screen. The page's column is 1180px and a third of it, less the gaps, is 382px: just
+ * under the 24rem above, so three charts fell into two rows and /routes/ grew by a screen.
+ * With 1rem of padding a card that wide still leaves the 343px drawing its full size, so three
+ * sit in a row. Four stay two and two, which is shorter than three and one.
+ */
+@media (min-width: 900px) {
+  .viz-grid.kit-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(343px + 2rem)), 1fr));
+  }
+  .viz-grid.kit-grid > .kit-card {
+    padding-inline: 1rem;
+  }
+  .viz-grid.kit-grid:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .benchmark-grid.kit-form {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
 }
@@ -111,7 +128,12 @@
  * touch or run into each other (four, five or six labels, depending on the length of the series).
  * Until the kit is fixed, every other label of a set of four to six is hidden on the phone
  * drawing; the tick marks and the table under the chart stay.
+ *
+ * Date axes only (LineCard sets .kit-card--dates). There the labels are evenly spaced gridline
+ * dates ("Jan 2016", "Jan 2018"), not the data's own points, so the ones left still give the
+ * scale and the hidden ones can be read off the tick marks. On a category axis each label names
+ * a point (a year of claim), so none may be hidden: the rule must never reach one.
  */
-.kit-card .ek-chart-phone .ek-line g[transform="translate(0,9)"] > text:first-child:nth-last-child(n + 4):nth-last-child(-n + 6) ~ text:nth-child(even) {
+.kit-card--dates .ek-chart-phone .ek-line g[transform="translate(0,9)"] > text:first-child:nth-last-child(n + 4):nth-last-child(-n + 6) ~ text:nth-child(even) {
   display: none;
 }
