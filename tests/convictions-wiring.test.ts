@@ -122,21 +122,18 @@ describe.skipIf(!existsSync(join(DIST, "sitemap.xml")))("convictions section: bu
 
 /**
  * The asylum system by nationality (/nationalities/, scope label route_specific) is a separate
- * section from another publisher. One plain link runs each way between the pages for the same
- * nationality, and nothing else crosses: no asylum figure here, no conviction figure there.
+ * section from another publisher. Nothing crosses between the pages for the same nationality:
+ * no link either way (Tom, 31 Dec 2026), no asylum figure here, no conviction figure there.
  */
 describe("kept apart from the asylum nationality pages", () => {
   const read = (rel: string) => readFileSync(join(ROOT, rel), "utf8");
-  const PAGE = "src/pages/convictions-by-nationality/[nationality].astro";
-
-  it("lets one convictions file know the asylum pages exist, and only as a link", () => {
+  it("lets no convictions file know the asylum pages exist", () => {
     for (const rel of CONVICTIONS_SOURCE_FILES.filter((f) => existsSync(join(ROOT, f)))) {
       const text = read(rel);
       const mentions = /lib\/nationality-(pages|figures|table)"|lib\/nationalities"|asylum-nationalities/.test(text);
-      expect(mentions, rel).toBe(rel === PAGE);
+      expect(mentions, rel).toBe(false);
+      expect(text, rel).not.toContain(NATIONALITIES_PATH);
     }
-    const imports = read(PAGE).match(/^import .*nationalit.*$/gm) ?? [];
-    expect(imports.filter((line) => /lib\/nationality-pages"/.test(line))).toEqual(['import { nationalityProfileHref } from "../../lib/nationality-pages";']);
   });
 
   it("keeps the asylum pages out of the convictions menu group, hub and table", () => {

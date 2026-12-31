@@ -1,12 +1,10 @@
 ---
-/** What a nationality page counts and does not, and the one plain link to the separate convictions page. */
-import { NATIONALITY_PAGES, nationalityPagePath } from "../../lib/convictions-section";
+/** What a nationality page counts and does not. */
 import { NATIONALITIES_PATH, nationalityRelease, longDate, type NationalityProfile } from "../../lib/nationality-pages";
 
 interface Props { p: NationalityProfile }
 const { p } = Astro.props;
 const release = nationalityRelease();
-const separate = NATIONALITY_PAGES.find((page) => page.name === p.name);
 ---
 <section id="about-these-figures">
   <h2>What these figures are</h2>
@@ -20,5 +18,4 @@ const separate = NATIONALITY_PAGES.find((page) => page.name === p.name);
   <p>
     <a href={NATIONALITIES_PATH}>Every nationality in one table</a>. How the figures are built is on the <a href="/methodology/#method-nationalities">methodology page</a>.
   </p>
-  {separate && <p data-separate-link>Conviction occasions recorded under this nationality are on a <a href={nationalityPagePath(separate.slug)}>separate page</a>.</p>}
 </section>

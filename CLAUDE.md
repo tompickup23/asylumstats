@@ -706,8 +706,8 @@ Asy_D03, Asy_D09, Ret_D01, Ret_D02, Ret_D05, Det_D01 to Det_D03, Age_D01 and Res
   takes `nouns` for a table that is not of councils; `csvName={null}`. The kit prints every year label on a
   Line, so the claims line holds eight years.
 - **Kept apart from convictions and prisons.** No conviction, prison or case register figure on these pages and
-  no asylum figure on a convictions page. One plain sentence links each way between the pages for the same
-  nationality (`NatAbout.astro`; the convictions `[nationality].astro`), and nothing more. The menu link is under
+  no asylum figure on a convictions page. No link runs either way between the asylum page and the convictions
+  page for the same nationality (Tom, 31 Dec 2026). The menu link is under
   Explore, never under Crime and enforcement.
 - `tests/nationalities.test.ts` (the mart), `tests/nationality-profiles.test.ts` (the pages) and
   `tests/convictions-wiring.test.ts` hold this. `/national/` and `/routes/` carry one link line each.

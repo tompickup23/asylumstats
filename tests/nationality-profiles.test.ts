@@ -212,34 +212,25 @@ describe("kept apart from the convictions and prison pages", () => {
       const text = read(rel);
       expect(text, rel).not.toMatch(/convictions-nationality|convictions-figures|convictions-data|prison-nationality|asylum-crime-register|illegal-working|fno-community|foreign-offender/);
       const imports = (text.match(/^import .*$/gm) ?? []).filter((line) => /convictions|prison|crime/.test(line));
-      // One import is allowed, in one file: the list of convictions pages, for the link.
-      expect(imports.every((line) => rel.endsWith("NatAbout.astro") && /NATIONALITY_PAGES, nationalityPagePath/.test(line)), `${rel}: ${imports.join()}`).toBe(true);
+      expect(imports, rel).toEqual([]);
     }
   });
 
-  it("says nothing about crime in the nationality files beyond the one link sentence", () => {
+  it("says nothing about crime in the nationality files", () => {
     for (const rel of OWN_FILES) {
       const words = read(rel)
         .replace(/\/\*[\s\S]*?\*\//g, " ")
         .replace(/^\s*(\/\/|\*|import ).*$/gm, " ")
-        .replace(/Conviction occasions recorded under this nationality are on a <a href=\{nationalityPagePath\(separate\.slug\)\}>separate page<\/a>\./, " ")
         // The methodology block says the two sections are kept apart, and says no more than that.
         .replace("The convictions and prison pages are a separate section from a different publisher. No figure from one appears on the other.", " ");
       expect(words, rel).not.toMatch(/\b(convict\w*|prison\w*|offen[cd]\w*|crim\w*|sentenc\w*|custody)\b/i);
     }
   });
 
-  it("links each way once, in plain words, and only between pages for the same nationality", () => {
-    const about = read("src/components/nationalities/NatAbout.astro");
-    expect(about.match(/nationalityPagePath\(/g)?.length).toBe(1);
+  it("links neither way between the asylum page and the convictions page for a nationality", () => {
+    for (const rel of OWN_FILES) expect(read(rel), rel).not.toMatch(/convictions-by-nationality|nationalityPagePath/);
     const convictions = read("src/pages/convictions-by-nationality/[nationality].astro");
-    expect(convictions.match(/asylumPage/g)?.length).toBe(3);
-    expect(convictions).toContain("Asylum claims and decisions recorded under this nationality are on a <a href={asylumPage}>separate page</a>.");
-    expect(convictions).not.toMatch(/nationality-figures|nationality-table|nationalities"/);
-    for (const page of NATIONALITY_PAGES) {
-      const href = nationalityProfileHref(page.name);
-      if (href) expect(pages.find((p) => p.path === href)!.name).toBe(page.name);
-    }
+    expect(convictions).not.toMatch(/lib\/nationality-(pages|figures|table)"|lib\/nationalities"|\/nationalities\//);
   });
 });
 
@@ -276,19 +267,16 @@ describe.skipIf(!built)("the built pages", () => {
       expect(main, p.name).not.toMatch(/…|\.csv|download/i);
       expect(text(main), p.name).not.toMatch(/\b(prison\w*|offen[cd]\w*|crim\w*|sentenc\w*)\b/i);
       const convictionWords = text(main).match(/convict\w*/gi) ?? [];
-      expect(convictionWords.length, p.name).toBe(NATIONALITY_PAGES.some((c) => c.name === p.name) ? 1 : 0);
+      expect(convictionWords.length, p.name).toBe(0);
+      expect(main, p.name).not.toContain("/convictions-by-nationality/");
       for (const id of main.match(/href="#[^"]+"/g) ?? []) expect(main, `${p.name} ${id}`).toContain(`id="${id.slice(7, -1)}"`);
     }
   });
 
-  it("puts no asylum figure on a convictions page: the link sentence carries no number", () => {
+  it("puts no link to an asylum page on a convictions page", () => {
     for (const c of NATIONALITY_PAGES) {
       const html = readFileSync(join(DIST, nationalityPagePath(c.slug), "index.html"), "utf8");
-      const main = text(html.slice(html.indexOf("<article"), html.indexOf("</article>")));
-      const expected = nationalityProfileHref(c.name) ? 1 : 0;
-      // The whole link sentence, which holds no numeral, once; and no other way across.
-      expect(main.split("Asylum claims and decisions recorded under this nationality are on a separate page .").length - 1, c.name).toBe(expected);
-      expect(html.slice(html.indexOf("<article"), html.indexOf("</article>")).match(/href="\/nationalities\//g)?.length ?? 0, c.name).toBe(expected);
+      expect(html.slice(html.indexOf("<article"), html.indexOf("</article>")).match(/href="\/nationalities\//g)?.length ?? 0, c.name).toBe(0);
     }
   });
 });
