@@ -1,8 +1,8 @@
 {
   "$note": "Totals from a private list of court cases. Not an official statistic, not a rate, not every case. See /asylum-seeker-crime/.",
-  "asOf": "2026-12-30",
-  "inputSha256": "cb5947d1e31f26354f2bfe4dc84756509aabb44480999e8849ae7f8e5b1aba4e",
-  "cases": 1079,
+  "asOf": "2026-12-31",
+  "inputSha256": "55ec5ae6dc76330be7d54c6755c095b73559fa690dad2e61f501aea1cc64abd0",
+  "cases": 1077,
   "years": {
     "from": 1983,
     "to": 2026,
@@ -16,12 +16,12 @@
       {
         "from": 2000,
         "to": 2009,
-        "cases": 234
+        "cases": 233
       },
       {
         "from": 2010,
         "to": 2019,
-        "cases": 460
+        "cases": 459
       },
       {
         "from": 2020,
@@ -36,7 +36,7 @@
     ]
   },
   "sources": {
-    "tribunal": 542,
+    "tribunal": 540,
     "courtOfAppeal": 3,
     "otherCourts": 22,
     "reports": 512
@@ -44,8 +44,8 @@
   "types": [
     {
       "name": "Rape and other sexual offences",
-      "cases": 225,
-      "decisions": 65,
+      "cases": 224,
+      "decisions": 64,
       "reports": 160
     },
     {
@@ -56,8 +56,8 @@
     },
     {
       "name": "Fraud, money laundering and false documents",
-      "cases": 185,
-      "decisions": 118,
+      "cases": 184,
+      "decisions": 117,
       "reports": 67
     },
     {
@@ -134,13 +134,13 @@
     }
   ],
   "nationality": {
-    "stated": 1002,
+    "stated": 1000,
     "notStated": 77,
     "minListed": 10,
     "listed": [
       {
         "name": "Somalia",
-        "cases": 104
+        "cases": 103
       },
       {
         "name": "Iran",
@@ -215,11 +215,11 @@
         "cases": 15
       },
       {
-        "name": "Kosovo",
-        "cases": 14
+        "name": "Ethiopia",
+        "cases": 13
       },
       {
-        "name": "Ethiopia",
+        "name": "Kosovo",
         "cases": 13
       },
       {

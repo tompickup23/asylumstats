@@ -19,7 +19,7 @@ export const ASYLUM_CRIME_FINDINGS = [
   { slug: "asylum-seeker-crime-by-nationality", title: "Asylum seeker crime by nationality" }
 ] as const;
 /** The day the section was written: its sitemap lastmod. Set it to the release day at merge. */
-export const ASYLUM_CRIME_ADDED = "2026-12-30";
+export const ASYLUM_CRIME_ADDED = "2026-12-31";
 export const asylumCrimeFindingPath = (slug: string) => `/findings/${slug}/`;
 export const isAsylumCrimeFinding = (id: string) => id.startsWith(ASYLUM_CRIME_FINDING_PREFIX);
 
@@ -72,7 +72,7 @@ export function registerFigures(): FigureSet {
     display: { full: int(cases), round: int(cases), short: int(cases) }, source
   });
   return defineFigures(Object.fromEntries([
-    ...mart.types.map((t) => [`type.${t.name}`, value(t.name, t.cases, `Court cases in the register, ${t.name.toLowerCase()}`)]),
-    ...mart.nationality.listed.map((n) => [`nat.${n.name}`, value(n.name, n.cases, `Court cases in the register where the source gives the nationality as ${n.name}`)])
+    ...mart.types.map((t) => [`type.${t.name}`, value(t.name, t.cases, "Court cases in the register")]),
+    ...mart.nationality.listed.map((n) => [`nat.${n.name}`, value(n.name, n.cases, "Court cases in the register")])
   ]));
 }

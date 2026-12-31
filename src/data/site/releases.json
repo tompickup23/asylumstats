@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-31",
+    "title": "Asylum seeker crime register corrected: 1,077 cases, not 1,079",
+    "summary": "Two cases in the register were counted twice: one tribunal decision had been entered twice, and two decisions in one appeal had been entered as two cases. The total falls from 1,079 to 1,077, and cases with a nationality from 1,002 to 1,000. Sexual offences, fraud, Somalia and Kosovo each fall by one. No percentage on the pages changes. The check that builds the totals now refuses a list with two cases alike in source, nationality, year and offence.",
+    "sourceUrl": "https://asylumstats.co.uk/asylum-seeker-crime/"
+  },
+  {
     "date": "2026-12-30",
     "title": "Asylum seeker crime register checked again: 1,079 cases",
     "summary": "The register now holds 1,079 UK court cases, from 1,049. A check of every case took out 21, of which ten were repeats and eleven did not meet the rules, and 51 were added. It was first published on 29 December 2026 with 783 cases and grew to 1,049 that day. It is a count of cases found, not a crime rate or an official figure.",

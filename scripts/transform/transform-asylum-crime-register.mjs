@@ -5,20 +5,26 @@
  * nationality and by kind of source. No name, case id, place or link leaves the private file.
  * Run by hand after the list is revised: `npm run transform:asylumcrime`. CI cannot see the list.
  *
- * Refuses to write if a row lacks a type, nationality or source, if an id repeats, or if a nationality
- * below MIN_LISTED would be named beside its count.
+ * Refuses to write if a row lacks a type, nationality or source, if an id repeats, if a nationality
+ * below MIN_LISTED would be named beside its count, or if two rows look like one case: the same kind of
+ * source, nationality, year, type and offence wording. A pair that has been opened and found to be two
+ * cases goes in `checked_different.json` beside the list, as two ids. Two rows for one case under
+ * different wording pass this check (one did on 30 December 2026: an Upper Tribunal number and the
+ * First-tier number it replaced), so the list's own build must compare appeal numbers and texts too.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileSha256 } from "../lib/csv-parser.mjs";
 
-const AS_OF = "2026-12-30";
+const AS_OF = "2026-12-31";
 const MIN_LISTED = 10;
 const NOT_STATED = "Not stated";
 const NOT_CLEAR = "Offence not clear";
 const input = process.env.ASYLUM_CRIME_CASES ?? join(homedir(), "observatory-data/raw/asylum_crime_register", `cases_${AS_OF}.json`);
 const rows = JSON.parse(readFileSync(input, "utf8"));
+const checkedPath = process.env.ASYLUM_CRIME_CHECKED ?? join(homedir(), "observatory-data/raw/asylum_crime_register/checked_different.json");
+const checked = new Set((existsSync(checkedPath) ? JSON.parse(readFileSync(checkedPath, "utf8")) : []).map((pair) => [...pair].sort().join("|")));
 
 /** siac: Special Immigration Appeals Commission. echr: European Court of Human Rights documents. review: official homicide reviews. remarks: judges' sentencing remarks. */
 const SOURCE = { tribunal: "tribunal", appeal: "courtOfAppeal", siac: "otherCourts", echr: "otherCourts", news: "reports", register: "reports", review: "reports", remarks: "reports" };
@@ -27,6 +33,16 @@ const sorted = (m) => [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[
 
 if (new Set(rows.map((r) => r.id)).size !== rows.length) throw new Error("A case id repeats.");
 for (const r of rows) if (!r.type || !r.nat || !SOURCE[r.src]) throw new Error(`Incomplete row ${r.id}`);
+
+const words = (text) => String(text ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const alike = new Map();
+for (const r of rows) {
+  const key = [SOURCE[r.src], r.nat, r.year, r.type, words(r.off)].join("|");
+  alike.set(key, [...(alike.get(key) ?? []), r.id]);
+}
+const repeats = [...alike.values()].flatMap((ids) => ids.flatMap((a, i) => ids.slice(i + 1).map((b) => [a, b]))).filter((pair) => !checked.has([...pair].sort().join("|")));
+// Ids go to the terminal of the person running this by hand, never to the mart.
+if (repeats.length) throw new Error(`Rows that look like one case: ${repeats.map((p) => p.join(" and ")).join("; ")}. Remove the repeat, or add the pair to checked_different.json once both sources have been opened.`);
 
 const decisions = (r) => SOURCE[r.src] !== "reports";
 const types = sorted(count(rows, (r) => r.type))

@@ -43,7 +43,7 @@ export function returnFigures(): FigureSet {
   };
   return defineFigures(Object.fromEntries(mart.offences.map((o) => [`returns.${o.name}`, {
     kind: "value", unit: "count", dp: 0, value: o.returns, name: o.name,
-    label: `Returns of foreign national offenders from the UK, ${mart.period}, ${o.name.toLowerCase()}`,
+    label: `Returns of foreign national offenders from the UK, ${mart.period}`,
     display: { full: int(o.returns), round: int(o.returns), short: int(o.returns) }, source
   }])));
 }

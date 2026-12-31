@@ -75,7 +75,7 @@ export function nationalityFigures(page: NationalityPage): FigureSet {
     const value = (kind: string, v: number, text: string) => ({
       kind: "value", unit: "count", dp: 0, value: v,
       name: `${offenceShort(r.offenceKey)}: ${kind}`,
-      label: `${offenceShort(r.offenceKey)}, ${page.demonym} nationality: conviction occasions ${kind === "recorded" ? "recorded" : "expected from age and sex"}`,
+      label: `Conviction occasions, ${page.demonym} nationality`,
       display: { full: text, round: text, short: text },
       source: NATIONALITY_SOURCE
     });

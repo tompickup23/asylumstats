@@ -51,7 +51,7 @@ export function sinceSentenceFigures(): FigureSet {
   };
   return defineFigures(Object.fromEntries(bands.map((b) => [`since.${b.label}`, {
     kind: "value", unit: "count", dp: 0, value: b.people, name: BAND_WORDS[b.label],
-    label: `Foreign national offenders subject to deportation action living in the community, UK, 30 September 2022, time since sentence ended: ${BAND_WORDS[b.label].toLowerCase()}`,
+    label: "Foreign national offenders subject to deportation action living in the community, UK, 30 September 2022",
     display: { full: int(b.people), round: int(b.people), short: int(b.people) }, source
   }])));
 }

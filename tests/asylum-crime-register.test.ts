@@ -53,7 +53,7 @@ describe("asylum seeker crime register, prose", () => {
       `Sexual offences make up ${pct(sexual.decisions, decisions)}.`, `the other ${s.reports} cases`,
       `Sexual offences make up ${pct(sexual.reports, mart.sources.reports)} of those, and drugs ${pct(drugs.reports, mart.sources.reports)}`,
       `has ${s.recent} cases from 2025 and 2026`, `${s.tribunal} from decisions of the Upper Tribunal`, `${s.appeal} from Court of Appeal`, `${s.otherCourts} from the European Court`,
-      `${s.reports} from news`, `not known for ${mart.years.notKnown} cases`, `grew to ${s.cases}`
+      `${s.reports} from news`, `not known for ${mart.years.notKnown} cases`, `leaves ${s.cases}`
     ]) expect(byType).toContain(words);
     expect(byType).toContain(`false documents has ${type("Fraud").cases}`);
     for (const f of FILES) expect(read(f), f).not.toMatch(/(asylum|refugee|status)[^.]{0,40} before the offence/);

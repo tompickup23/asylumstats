@@ -94,7 +94,7 @@ export function prisonFigures(): FigureSet {
   for (const r of largest) {
     data[`prison.${r.nationality}`] = {
       kind: "value", unit: "count", dp: 0, value: r.all, name: r.nationality,
-      label: `People recorded as ${r.nationality} held in custody, ${formatLongDate(mart.asAt)}`,
+      label: `People held in custody, ${formatLongDate(mart.asAt)}`,
       display: { full: int(r.all!), round: int(r.all!), short: int(r.all!) },
       source: kitSource("Table 1.Q.12")
     };

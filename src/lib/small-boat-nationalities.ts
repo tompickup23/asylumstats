@@ -253,7 +253,7 @@ function buildFigures(unitWord: string): FigureSet {
   for (const row of [...s.window.named, ...(s.window.other > 0 ? [{ name: OTHER, value: s.window.other }] : [])]) {
     records[barKey(row.name)] = {
       kind: "value",
-      label: `Small boat arrivals detected, ${row.name}, ${s.window.label}`,
+      label: `Small boat arrivals detected, ${s.window.label}`,
       name: row.name,
       unit: "count",
       value: row.value,

@@ -2,21 +2,24 @@
 headline: "Asylum seeker crime by nationality: what the court cases show"
 date: "2026-12-29"
 updated: "2026-12-30"
+corrected: "2026-12-31"
 category: asylum-crime
 content_type: finding
-stat_value: "1,002"
+stat_value: "1,000"
 stat_label: "UK court cases in this site's asylum seeker crime register where the source gives the offender's nationality, 1983 to 2026"
 verdict: info
 source_url: "https://asylumstats.co.uk/asylum-seeker-crime/"
-source_label: "Asylum Stats register of court cases, as at 30 December 2026, compiled from tribunal decisions, court judgments, official homicide reviews, and news, police, prosecution and court reports"
+source_label: "Asylum Stats register of court cases, as at 31 December 2026, compiled from tribunal decisions, court judgments, official homicide reviews, and news, police, prosecution and court reports"
 summary: "Somalia, Iran, Iraq and Afghanistan are the nationalities given most often in this site's record of UK court cases involving asylum seekers and refugees. All of the ten most common are also among the largest sources of asylum claims. The count is not a rate."
 seo_title: "Asylum seeker crime by nationality: UK court cases"
-seo_description: "Somalia, Iran, Iraq and Afghanistan appear most often in 1,002 UK court cases. The counts, and why they are not rates."
+seo_description: "Somalia, Iran, Iraq and Afghanistan appear most often in 1,000 UK court cases. The counts, and why they are not rates."
 ---
 
-No official figure shows the nationality of asylum seekers convicted of crimes in the UK. This site keeps its own record of court cases where a source says the offender had claimed asylum, was part of a family's claim, or had come as a refugee, before they were convicted. It holds 1,079 cases, and the source gives a nationality in 1,002 of them.
+No official figure shows the nationality of asylum seekers convicted of crimes in the UK. This site keeps its own record of court cases where a source says the offender had claimed asylum, was part of a family's claim, or had come as a refugee, before they were convicted. It holds 1,077 cases, and the source gives a nationality in 1,000 of them.
 
-Somalia appears most often, with 104 cases, or 10%. Iran has 97, Iraq 92 and Afghanistan 70. Together those four make up 36% of the cases with a nationality. Albania has 52 and Zimbabwe 45, the same as the Democratic Republic of Congo.
+Somalia appears most often, with 103 cases, or 10%. Iran has 97, Iraq 92 and Afghanistan 70. Together those four make up 36% of the cases with a nationality. Albania has 52 and Zimbabwe 45, the same as the Democratic Republic of Congo.
+
+> **Correction, 31 December 2026.** This piece said the register held 1,079 cases, 1,002 of them with a nationality. Two cases were counted twice: one tribunal decision had been entered twice, and two decisions in one appeal had been entered as two cases. The totals are 1,077 and 1,000. Somalia falls from 104 to 103 and Kosovo from 14 to 13. No percentage on this page changes.
 
 <span id="ac-nationalities"></span>
 
@@ -46,5 +49,5 @@ The same cases are set out [by type of crime](/findings/asylum-seeker-crime-by-t
 
 ## Sources
 
-- Asylum Stats, register of court cases, as at 30 December 2026.
+- Asylum Stats, register of court cases, as at 31 December 2026.
 - Home Office, [Asylum claims datasets](https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables), table Asy_D01, main applicants, 2001 to June 2026, for the order of nationalities by claims.

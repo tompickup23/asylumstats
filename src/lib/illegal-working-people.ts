@@ -28,7 +28,7 @@ export const directorKeys = shown.map((n) => `director.${n.name}`);
 export const directorFigures = (): FigureSet =>
   defineFigures(Object.fromEntries(shown.map((n) => [`director.${n.name}`, {
     kind: "value", unit: "count", dp: 0, value: n.people, name: n.name,
-    label: `Directors of penalised companies who declared ${n.name} nationality`,
+    label: "Directors of penalised companies",
     display: { full: int(n.people), round: int(n.people), short: int(n.people) },
     source: {
       publisher: "Companies House", title: "Company officer records", table: "nationality declared by directors",

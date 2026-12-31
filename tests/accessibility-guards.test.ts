@@ -69,4 +69,25 @@ describe.skipIf(!built)("accessibility in the built site", () => {
     expect(seen).toBeGreaterThan(100);
     expect(offenders).toEqual([]);
   });
+
+  // The kit heads a bar chart's table with the label of its first row's figure, so a label that names
+  // one row ("... who declared Indian nationality") sat above every row on fifteen pages in December 2026.
+  // Each chart's figures share one label for the measure; the row's own name is in the first column.
+  it("heads no chart table's value column with the name of one of its rows", () => {
+    let seen = 0;
+    const offenders: string[] = [];
+    for (const file of htmlFiles(DIST)) {
+      for (const [table] of readFileSync(file, "utf8").matchAll(/<table\b(?:(?!<\/table>)[\s\S])*?<\/table>/g)) {
+        const head = table.match(/<thead>[\s\S]*?<th[^>]*>[^<]*<\/th>\s*<th[^>]*class="ek-num"[^>]*>([^<]*)<\/th>/);
+        if (!head) continue;
+        seen += 1;
+        const column = head[1].toLowerCase();
+        const rows = [...table.matchAll(/<th scope="row"[^>]*>([^<]+)<\/th>/g)].map((m) => m[1].trim().toLowerCase());
+        const named = rows.filter((row) => row.length > 3 && column.includes(row.split(":")[0]));
+        if (rows.length > 1 && named.length) offenders.push(`${file.slice(DIST.length)}: "${head[1]}"`);
+      }
+    }
+    expect(seen).toBeGreaterThan(10);
+    expect(offenders).toEqual([]);
+  });
 });

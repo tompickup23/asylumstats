@@ -460,6 +460,16 @@ Ministry of Justice convictions, prison counts, illegal working lists or support
 say which nationalities have most asylum claims, in words. No CSV download. An error found in a case means
 rebuilding the list and the data, never editing a figure in prose alone.
 
+**Repeats.** The transform refuses a list in which two rows have the same kind of source, nationality, year, type
+and offence wording, unless the pair is in the private `checked_different.json` beside the list (two ids, both
+sources opened). It cannot see one case entered under two wordings: on 31 December 2026 two repeats were taken out
+(1,079 to 1,077), one of them an Upper Tribunal number and the First-tier number it replaced. The list's own build
+must compare appeal numbers and decision texts. Each rebuild writes a new dated case file and keeps the old ones.
+
+**Chart tables.** The kit heads the value column of a bar chart's table with the label of the first row's
+figure, so every figure in one RankedBars shares one label for the measure and carries its own row name in `name`.
+`tests/accessibility-guards.test.ts` holds this on the built site, for every section.
+
 ## Reaching the crime and enforcement pages (added 29 Dec 2026)
 
 Four landing pages share the "Crime and enforcement" menu: `/asylum-seeker-crime/`, `/illegal-working/`,
