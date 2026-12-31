@@ -11,6 +11,7 @@ import type { LocalRouteAreaSummary } from "../lib/route-data";
 import { POPULATION_FLOOR } from "../lib/league-tables";
 import { placeDeprivation, placeShareComparison, ratioWords } from "../lib/league-tables/place-comparison";
 import { ordinal } from "../lib/ordinal";
+import { viewsForCouncil } from "../lib/league-tables/views";
 
 interface Props {
   area: LocalRouteAreaSummary;
@@ -22,6 +23,12 @@ const share = placeShareComparison(area.areaCode, area.population);
 const imd = placeDeprivation(area.areaCode, area.countryName);
 const words = share.ratioValue !== null ? ratioWords(share.ratioValue) : null;
 const floor = POPULATION_FLOOR.toLocaleString("en-GB");
+// The council's region and county cuts of the two asylum tables, where one exists.
+const areaViews = viewsForCouncil(area.areaCode, "asylum-seekers-by-council").map((view) => ({
+  area: view.view.area,
+  support: view.slug,
+  hotels: `asylum-hotels-by-council/${view.view.area.slug}`
+}));
 ---
 
 <section id="place-comparison" class="section section-anchor place-comparison">
@@ -92,9 +99,26 @@ const floor = POPULATION_FLOOR.toLocaleString("en-GB");
     <p><strong>Shares and ratio:</strong> {share.sources.join(" ")} The shares and ratio are worked out from the published counts and populations; the table shows the working.</p>
     <p><strong>Deprivation rank:</strong> {imd.source}</p>
   </div>
+  {areaViews.length > 0 && (
+    <p class="pc-areas">
+      {place} beside the other councils of{" "}
+      {areaViews.map((v, i) => (
+        <>
+          {i > 0 && (i === areaViews.length - 1 ? " and of " : ", ")}{v.area.inName} (<a href={`/tables/${v.support}/`}>people on asylum support</a>, <a href={`/tables/${v.hotels}/`}>contingency accommodation</a>)
+        </>
+      ))}.
+    </p>
+  )}
 </section>
 
 <style>
+  .pc-areas {
+    margin: 1rem 0 0;
+    line-height: 1.6;
+  }
+  .pc-areas a {
+    color: var(--accent);
+  }
   .pc-grid {
     display: grid;
     gap: 1rem;

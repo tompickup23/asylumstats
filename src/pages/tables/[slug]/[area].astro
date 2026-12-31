@@ -1,0 +1,55 @@
+---
+/**
+ * An area view of a league table: the UK table's own rows for one region, nation or
+ * county (src/lib/league-tables/views.ts). Links up to the UK table, across to the same
+ * area on the other table, and to the site's page for the area.
+ */
+import LeagueTablePage from "../../../components/LeagueTablePage.astro";
+import LeagueTable from "../../../components/LeagueTable.astro";
+import { tablePath } from "../../../lib/league-tables";
+import { getLeagueTableViews, siblingViews, type LeagueTableView } from "../../../lib/league-tables/views";
+
+export function getStaticPaths() {
+  return getLeagueTableViews().map((view) => ({
+    params: { slug: view.view.parentSlug, area: view.view.area.slug },
+    props: { view }
+  }));
+}
+
+interface Props {
+  view: LeagueTableView;
+}
+
+const { view } = Astro.props;
+const { area, parentSlug, parentTitle, ukCouncils } = view.view;
+const crumbs = [
+  { label: "League tables", href: "/tables/" },
+  { label: parentTitle, href: tablePath(parentSlug) },
+  { label: area.name }
+];
+const related = [
+  { href: tablePath(parentSlug), label: parentTitle, text: `the whole UK table, all ${ukCouncils} councils` },
+  ...siblingViews(view).map((other) => ({ href: tablePath(other.slug), label: other.title, text: other.summary })),
+  ...(view.hub ? [{ href: view.hub.href, label: view.hub.label, text: view.hub.text }] : []),
+  ...(area.placePath ? [{ href: area.placePath, label: `${area.name}: the area page`, text: `every figure the site holds for ${area.inName}` }] : [])
+];
+---
+
+<LeagueTablePage table={view} crumbs={crumbs} image={`/og/tables/${parentSlug}.png`} related={related}>
+  <LeagueTable
+    id={`table-${view.slug.replace("/", "-")}`}
+    title={view.title}
+    columns={view.columns}
+    rows={view.rows}
+    source={view.source}
+    defaultSort={view.defaultSort}
+    csvName={view.csvPath ? view.slug.replace("/", "-") : null}
+    columnSources={view.columnSources}
+  />
+  {view.csvPath && (
+    <p class="league-hint">
+      Each council links to its own page. On a phone some columns are left out of each card; the{" "}
+      <a href={view.csvPath} download>full CSV</a> has them all.
+    </p>
+  )}
+</LeagueTablePage>
