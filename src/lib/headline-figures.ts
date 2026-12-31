@@ -85,6 +85,15 @@ function sumWindow(series: RouteSeriesPoint[], end: number): number | null {
 }
 
 /**
+ * The one sum behind every grant rate on the site: grants over grants plus refusals, as a
+ * percentage to one decimal place. Null when nothing was granted or refused. The counts passed
+ * in must be main applicants only, with withdrawals and administrative outcomes left out.
+ */
+export function grantRatePct(grants: number, refusals: number): number | null {
+  return grants + refusals === 0 ? null : Number(((grants / (grants + refusals)) * 100).toFixed(1));
+}
+
+/**
  * The grant rate at initial decision on the Home Office's own basis: main applicants only,
  * grants over grants plus refusals, withdrawals and administrative outcomes excluded,
  * across the latest four published quarters.
@@ -99,9 +108,8 @@ export function initialGrantRate(): GrantRate | null {
   const rateAt = (at: number) => {
     const grants = sumWindow(grantsSeries, at);
     const refusals = sumWindow(refusalsSeries, at);
-    return grants === null || refusals === null || grants + refusals === 0
-      ? null
-      : { grants, refusals, pct: Number(((grants / (grants + refusals)) * 100).toFixed(1)) };
+    const pct = grants === null || refusals === null ? null : grantRatePct(grants, refusals);
+    return grants === null || refusals === null || pct === null ? null : { grants, refusals, pct };
   };
 
   const latest = rateAt(end);
