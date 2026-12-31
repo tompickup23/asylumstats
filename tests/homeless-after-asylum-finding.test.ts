@@ -96,8 +96,8 @@ describe.skipIf(!(current && previous))(`${SLUG}: the highest shares match the t
     const share = (r: (typeof top)[number]) => `${(r.cells.share as number).toFixed(1)}%`;
     expect(top[2].cells.share).toBe(top[3].cells.share);
     expect(flat).toContain(
-      `at least ${SHARE_FLOOR} households in the quarter, the share was highest in ${top[0].displayName} (${of(top[0])} households, ${share(top[0])}), ` +
-        `then ${top[1].displayName} (${of(top[1])}, ${share(top[1])}), then ${top[2].displayName} (${of(top[2])}) and ${top[3].displayName} (${of(top[3])}), both ${share(top[2])}.`
+      `at least ${SHARE_FLOOR} households, so that a handful of cases cannot top the list, ${top[0].displayName} had the highest share: ${of(top[0])} households, or ${share(top[0])}. ` +
+        `${top[1].displayName} followed with ${of(top[1])} (${share(top[1])}), then ${top[2].displayName} with ${of(top[2])} and ${top[3].displayName} with ${of(top[3])} (both ${share(top[2])}).`
     );
     expect(body).toContain(`](/tables/${t.slug}/)`);
   });
@@ -108,18 +108,21 @@ describe(`${SLUG}: the move on period is the one in official-figures.ts`, () => 
   const m = MOVE_ON_PERIOD;
 
   it("gives the statutory period and each change with its date, days and source", () => {
-    expect(flat).toContain(`The law gives ${m.statutory.days} days.`);
-    expect(flat).toContain(`and ${m.statutory.otherCasesDays} days in any other case (regulation 2(2) and (2A))`);
+    const short = (iso: string) => long(iso).replace(/ \d{4}$/, "");
+    expect(flat).toContain(`Since ${long(m.current.date)}, a person granted leave has had ${m.current.days} days from the day they are told of the decision, and at least ${m.current.minimumFromDiscontinuationLetterDays} days from the letter ending their support.`);
+    expect(flat).toContain(`support ends ${m.statutory.days} days after the Home Office tells a person that their claim is accepted or their appeal is allowed, and ${m.statutory.otherCasesDays} days in any other case (regulation 2(2) and (2A))`);
     expect(flat).toContain(`${long(m.pilotStart.date)}. A pilot began giving ${m.pilotStart.days} days`);
     expect(flat).toContain(`${long(m.pilotPausedForSingleAdults.date)}. The pilot was paused for single adults`);
-    expect(flat).toContain(`${long(m.current.date)}. The pilot ended on ${long(m.current.pilotEnded).replace(/ \d{4}$/, "")}.`);
-    expect(flat).toContain(`gets ${m.current.days} days from the day they are told of the decision, and at least ${m.current.minimumFromDiscontinuationLetterDays} days from the letter ending their support`);
+    expect(flat).toContain(`${long(m.current.date)}. The ${m.current.days} day period replaced the pilot, which ended on ${short(m.current.pilotEnded)}`);
     for (const entry of [m.pilotStart, m.pilotPausedForSingleAdults, m.current, m.mhclgOnTheCategory]) expect(body).toContain(`(${entry.url})`);
     expect(flat).toContain(`"${m.mhclgOnTheCategory.quote}"`);
   });
 
-  it("does not say what the changes did to the numbers", () => {
-    expect(flat).toMatch(/cannot show what any of these changes did to the numbers/);
+  it("does not say what the changes did to the numbers, and places the last change in the right quarter", () => {
+    // 9 March 2026 is inside January to March, the earlier of the two quarters the finding names.
+    expect(m.current.date >= "2026-01-01" && m.current.date <= "2026-03-31").toBe(true);
+    expect(flat).toMatch(/The last change took effect inside the first of the two quarters here/);
+    expect(flat).toMatch(/cannot show whether any of these changes affected the numbers/);
   });
 });
 
