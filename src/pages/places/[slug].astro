@@ -11,7 +11,6 @@ import MpCard from "../../components/MpCard.astro";
 import EthnicityTimeline from "../../components/EthnicityTimeline.astro";
 import PageContents from "../../components/PageContents.astro";
 import TopQuestions from "../../components/TopQuestions.astro";
-import BenchmarkStrip from "../../components/BenchmarkStrip.astro";
 import PlaceComparison from "../../components/PlaceComparison.astro";
 import ProjectionChart from "../../components/ProjectionChart.astro";
 import ScenarioSelector from "../../components/ScenarioSelector.astro";
@@ -19,7 +18,10 @@ import { SHOW_SCENARIO_EXPLORER } from "../../lib/scenario-explorer";
 import HousingPressure from "../../components/HousingPressure.astro";
 import CostCalculator from "../../components/CostCalculator.astro";
 import ShiftShareChart from "../../components/ShiftShareChart.astro";
-import TrendChart from "../../components/TrendChart.astro";
+import "../../styles/kit-forms.css";
+import LineCard from "../../components/kit/LineCard.astro";
+import PositionStrip from "../../vendor/estate-kit/src/components/PositionStrip.astro";
+import { BENCHMARKS, BENCHMARK_CLASS, benchmarkClassKey, benchmarkFigures, benchmarkValueKey, hasBenchmark, reg02Source, supportTrendFigures, supportTrendKey } from "../../lib/place-kit";
 import TrendFigures from "../../components/TrendFigures.astro";
 import { buildSupportedAsylumStockDescription } from "../../lib/asylum-support-logic";
 import { getAreaTrendSummary } from "../../lib/area-series";
@@ -52,7 +54,6 @@ import schoolFertilityProxy from "../../data/live/school-fertility-proxy.json";
 import { getAreaCost, areaCostSummary } from "../../lib/area-cost";
 import {
   formatOrdinal,
-  getDistributionStats,
   getPercentileRank,
   describeSupportRate
 } from "../../lib/route-analytics";
@@ -131,9 +132,6 @@ const regionalPrimeProviderCoverage = getAreaRegionalPrimeProviderCoverage(
   area, getEntityProfiles(), localRouteLatest.areas, hotelLedger.areas
 );
 
-const supportedStats = getDistributionStats(localRouteLatest.areas.map((c) => c.supportedAsylum));
-const supportedRateStats = getDistributionStats(localRouteLatest.areas.map((c) => c.supportedAsylumRate ?? 0));
-const contingencyStats = getDistributionStats(localRouteLatest.areas.map((c) => c.contingencyAccommodation));
 const supportedPercentile = getPercentileRank(localRouteLatest.areas.map((c) => c.supportedAsylum), area.supportedAsylum);
 const supportedRates = localRouteLatest.areas.map((c) => c.supportedAsylumRate ?? 0);
 const ratePercentile = getPercentileRank(supportedRates, area.supportedAsylumRate ?? 0);
@@ -406,18 +404,14 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
   <!-- TREND -->
   {areaTrend && (
     <section id="recent-trend" class="section section-anchor">
-      <TrendChart
-        points={areaTrend.points.map((point) => ({ label: point.label, value: point.value }))}
-        title={areaTrend.deltaFromPrevious !== null && areaTrend.deltaFromPrevious > 0 ? `${area.areaName}: asylum numbers still rising` : areaTrend.deltaFromPrevious !== null && areaTrend.deltaFromPrevious < 0 ? `${area.areaName}: asylum numbers falling` : `${area.areaName}: asylum numbers holding steady`}
+      <LineCard
+        heading={areaTrend.deltaFromPrevious !== null && areaTrend.deltaFromPrevious > 0 ? `${area.areaName}: asylum numbers still rising` : areaTrend.deltaFromPrevious !== null && areaTrend.deltaFromPrevious < 0 ? `${area.areaName}: asylum numbers falling` : `${area.areaName}: asylum numbers holding steady`}
+        headingLevel={2}
         description={buildSupportedAsylumStockDescription(areaTrend.latestPeriodLabel, areaTrend.hasIllustrativeData)}
-        tone="series"
+        set={supportTrendFigures([area.areaCode])}
+        series={[supportTrendKey(area.areaCode)]}
+        id="place-support-trend"
         wide
-        annotations={[
-          { label: "Rwanda scheme", pointLabel: "Jun 2022" },
-          { label: "Albania deal", pointLabel: "Dec 2022" },
-          { label: "Bibby Stockholm", pointLabel: "Sept 2023", color: "color-mix(in srgb, var(--critical) 40%, transparent)" },
-          { label: "Rwanda scrapped", pointLabel: "Sept 2024", color: "color-mix(in srgb, var(--critical) 50%, transparent)" },
-        ]}
       >
         <TrendFigures
           slot="metrics"
@@ -425,7 +419,13 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
           deltaFromFirst={areaTrend.deltaFromFirst}
           officialAnchorCount={areaTrend.officialAnchorCount}
         />
-      </TrendChart>
+        {/* The old chart drew these four national events on the line. The kit's Line has no
+            event markers, so the same four are named here with their quarters. */}
+        <p class="kit-note">
+          National events, by the quarter end they fall in: Rwanda scheme (June 2022), Albania deal (December 2022),
+          Bibby Stockholm (September 2023), Rwanda scrapped (September 2024).
+        </p>
+      </LineCard>
     </section>
   )}
 
@@ -960,40 +960,32 @@ function getSiteEntityProfiles(site: (typeof hotelSites)[number]) {
         <h2>National benchmarks</h2>
       </div>
     </div>
-    <div class="benchmark-grid">
-      <BenchmarkStrip
-        label="Supported asylum count"
-        description="National distribution."
-        value={area.supportedAsylum}
-        min={supportedStats.min}
-        median={supportedStats.median}
-        p90={supportedStats.p90}
-        max={supportedStats.max}
-        valueLabel={area.supportedAsylum.toLocaleString()}
-      />
-      <BenchmarkStrip
-        label="Supported asylum rate"
-        description="Per 10,000 residents."
-        value={area.supportedAsylumRate ?? 0}
-        min={supportedRateStats.min}
-        median={supportedRateStats.median}
-        p90={supportedRateStats.p90}
-        max={supportedRateStats.max}
-        valueLabel={formatRatePer10k(area.supportedAsylumRate)}
-        tone="teal"
-      />
-      <BenchmarkStrip
-        label="Contingency accommodation"
-        description="Hotel and contingency placements."
-        value={area.contingencyAccommodation}
-        min={contingencyStats.min}
-        median={contingencyStats.median}
-        p90={contingencyStats.p90}
-        max={contingencyStats.max}
-        valueLabel={area.contingencyAccommodation.toLocaleString()}
-        tone="warm"
-      />
+    {/* One drawing each, the kit's phone drawing: a strip's card is never wide enough for the
+        desk drawing, and the pair would add about 14 KB to every place page. */}
+    <div class="benchmark-grid kit-form">
+      {BENCHMARKS.filter((benchmark) => hasBenchmark(benchmark.id, area.areaCode)).map((benchmark) => (
+        <div class="benchmark-card kit-card" data-fact>
+          <PositionStrip
+            set={benchmarkFigures()}
+            figure={benchmarkValueKey(benchmark.id, area.areaCode)}
+            distribution={benchmarkClassKey(benchmark.id)}
+            place={area.areaCode}
+            classLabel={BENCHMARK_CLASS}
+            basis={benchmark.basis}
+            title={benchmark.title}
+            titlePlacement="html"
+            sourcePlacement="html"
+            site="asylumstats"
+            drawing="phone"
+            csv={false}
+            id={`place-benchmark-${benchmark.id}`}
+          />
+        </div>
+      ))}
     </div>
+    <p class="kit-note">
+      Source link: <a href={reg02Source().url} target="_blank" rel="noopener">{reg02Source().publisher}, {reg02Source().title}</a>.
+    </p>
   </section>
 
   <!-- REGIONAL PEERS -->

@@ -3,10 +3,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import DataDrawer from "../components/DataDrawer.astro";
 import PageContents from "../components/PageContents.astro";
 import PageGuide from "../components/PageGuide.astro";
+import "../styles/kit-forms.css";
 import BenchmarkStrip from "../components/BenchmarkStrip.astro";
+import { supportTrendFigures, supportTrendKey } from "../lib/place-kit";
 import PathwayMixCard from "../components/PathwayMixCard.astro";
 import RegionTileMap from "../components/RegionTileMap.astro";
-import TrendChart from "../components/TrendChart.astro";
+import LineCard from "../components/kit/LineCard.astro";
 import {
   buildSupportedAsylumStockDescription,
   supportedAsylumReadingRules
@@ -148,6 +150,8 @@ const compareTrendProfiles = comparePlaces
       tone: "teal" | "warm";
     } => profile !== null
   );
+// One kit Line of the compare places, at most four series: the same measure for each place.
+const compareTrendSet = supportTrendFigures(compareTrendProfiles.map((profile) => profile.place.areaCode));
 const latestTrendLeader = [...compareTrendProfiles]
   .filter((profile) => profile.trend.deltaFromPrevious !== null)
   .sort((left, right) => (right.trend.deltaFromPrevious ?? 0) - (left.trend.deltaFromPrevious ?? 0))[0];
@@ -707,19 +711,17 @@ const compareSections = [
         </div>
         <span class="chip">{compareTrendProfiles.length} places with series coverage</span>
       </div>
-      <div class="viz-grid">
-        {compareTrendProfiles.map((profile) => (
-          <TrendChart
-            points={profile.trend.points.map((point) => ({ label: point.label, value: point.value }))}
-            title={`Quarter-end supported asylum stock in ${profile.place.areaName}`}
-            description={buildSupportedAsylumStockDescription(
-              profile.trend.latestPeriodLabel,
-              profile.trend.hasIllustrativeData
-            )}
-            tone={profile.tone}
-          />
-        ))}
-      </div>
+      <LineCard
+        heading="Quarter-end supported asylum stock in the compare places"
+        description={buildSupportedAsylumStockDescription(
+          compareTrendProfiles[0].trend.latestPeriodLabel,
+          compareTrendProfiles.some((profile) => profile.trend.hasIllustrativeData)
+        )}
+        set={compareTrendSet}
+        series={compareTrendProfiles.map((profile) => supportTrendKey(profile.place.areaCode))}
+        id="compare-support-trend"
+        wide
+      />
       <div class="feature-grid">
         {compareTrendProfiles.map((profile) => (
           <article class={`feature-card${(profile.trend.deltaFromPrevious ?? 0) > 0 ? " accent" : ""}`}>
