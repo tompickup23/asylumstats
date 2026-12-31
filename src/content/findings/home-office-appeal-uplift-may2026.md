@@ -63,7 +63,7 @@ Both framings can be defended. Both have the same Asy_D04 data underneath. The d
 
 ### How to read the figures
 
-Every rate in this article is for main applicants only, without dependants, who claimed asylum from 2015 to 2023, and leaves out withdrawn claims and administrative outcomes (Asy_D04, notes 1 and 10). The [grant rates by nationality](/national/#national-grant-rates) on the national page start from a different Home Office table, Asy_D02: initial decisions made from January 2020 to March 2026, main applicants and dependants together. That is why Iran's initial rate is 66.7 percent here and 72.0 percent there. Both are right for what they count.
+Every rate in this article is for main applicants only, without dependants, who claimed asylum from 2015 to 2023, and leaves out withdrawn claims and administrative outcomes (Asy_D04, notes 1 and 10). The [grant rates by nationality](/findings/grant-rate-league-table/) in our other finding and on the [national page](/national/#national-grant-rates) come from a different Home Office table, Asy_D02: main applicants by the date of their initial decision, for the latest year published. The two tables cover different people, so a nationality's initial rate here will not match its rate there.
 
 Asy_D04 tracks every cohort of asylum claims by year of claim, then tracks each cohort through initial decision, appeal, and any subsequent decision. The "true grant rate" used here is calculated as latest grants of protection plus latest grants of other leave, divided by latest grants plus latest refusals, multiplied by 100. The cohort years used here are 2015 to 2023, the period where most cases have reached final outcomes.
 

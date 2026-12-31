@@ -1,0 +1,25 @@
+---
+/** Every nationality with enough initial decisions in the latest year, highest rate first, with the pooled rate beside it. */
+import "../styles/convictions.css";
+import { grantRateRows, grantRates, grantRateSource, latestYearRange, nationalityName, pooledRange, ratePct } from "../lib/grant-rates";
+import { fmtInt } from "../lib/headline-figures";
+const { minDecisions, latestYear, pooledPeriod } = grantRates;
+---
+<div class="article-table-scroll cv-table" id="every-nationality" role="region" tabindex="0" aria-label="Asylum grant rate by nationality, scrolls sideways on narrow screens">
+  <table>
+    <caption>
+      Main applicants, {latestYearRange}: nationalities with {minDecisions} or more grants and refusals, highest grant rate first.
+      The last column covers {pooledRange}, which includes the latest year. The first row counts everyone, including people whose nationality is recorded as stateless, refugee or unknown.
+      Source: <a href={grantRateSource.url}>{grantRateSource.line}</a>.
+    </caption>
+    <thead>
+      <tr><th scope="col">Nationality</th><th scope="col" class="num">Grant rate</th><th scope="col" class="num">Grants</th><th scope="col" class="num">Refusals</th><th scope="col" class="num">Rate since 2020</th></tr>
+    </thead>
+    <tbody>
+      <tr class="group"><th scope="row">All applicants</th><td class="num">{ratePct(latestYear.grantRatePct)}</td><td class="num">{fmtInt(latestYear.grants)}</td><td class="num">{fmtInt(latestYear.refusals)}</td><td class="num">{ratePct(pooledPeriod.grantRatePct)}</td></tr>
+      {grantRateRows.map((row) => (
+        <tr><th scope="row">{nationalityName(row.nationality)}</th><td class="num">{ratePct(row.grantRatePct)}</td><td class="num">{fmtInt(row.grants)}</td><td class="num">{fmtInt(row.refusals)}</td><td class="num">{ratePct(row.pooled.grantRatePct)}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>

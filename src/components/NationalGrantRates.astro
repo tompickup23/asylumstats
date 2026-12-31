@@ -1,0 +1,148 @@
+---
+/** The /national/ grant rate block. Same mart, basis and period as the finding it links to. */
+import { grantRateRows, grantRates, grantRateSource, latestYearRange, nationalityName, outcomeRows, pooledRange, ratePct } from "../lib/grant-rates";
+import { fmtInt } from "../lib/headline-figures";
+
+const SHOWN = 8;
+const RISE_MIN_DECISIONS = 200;
+const { summary, thresholds, minDecisions, latestYear, outcomeAnalysis } = grantRates;
+const highest = grantRateRows.slice(0, SHOWN);
+const lowest = [...grantRateRows].sort((a, b) => a.grantRatePct - b.grantRatePct || a.nationality.localeCompare(b.nationality)).slice(0, SHOWN);
+const mostDecided = [...grantRateRows].sort((a, b) => b.decisions - a.decisions).slice(0, SHOWN);
+const highestOutcome = outcomeRows.slice(0, SHOWN);
+const biggestRises = outcomeRows
+  .filter((row) => row.latest.decisions >= RISE_MIN_DECISIONS)
+  .sort((a, b) => b.changePoints - a.changePoints)
+  .slice(0, SHOWN);
+const cohort = `Main applicants who claimed asylum from ${outcomeAnalysis.claimYears}: grant rate at initial decision, then at latest outcome as at ${outcomeAnalysis.asAt}`;
+const sides = [
+  { title: "Highest grant rates", rows: highest },
+  { title: "Lowest grant rates", rows: lowest }
+];
+---
+<section id="national-grant-rates" class="section section-anchor">
+  <div class="section-head">
+    <div>
+      <h2>Grant rates by nationality</h2>
+      <p class="lede">
+        In the {latestYear.label}, {ratePct(latestYear.grantRatePct)} of main applicants granted or refused at initial decision were granted.
+        Of {summary.nationalities} nationalities with {minDecisions} or more such decisions, {summary.highGrantRateNationalities} had {thresholds.highPct}% or more granted
+        and {summary.lowGrantRateNationalities} had under {thresholds.lowPct}% granted.
+      </p>
+    </div>
+    <a class="source-pill" href="/findings/grant-rate-league-table/">Every nationality &rarr;</a>
+  </div>
+
+  <div class="grant-rate-toggle" style="margin-bottom: 0.75rem;">
+    <button class="tab-btn grant-tab active" data-grant-view="initial" aria-pressed="true">Initial decisions</button>
+    <button class="tab-btn grant-tab" data-grant-view="latest" aria-pressed="false">Latest outcome</button>
+  </div>
+
+  <div class="grid-2" id="grant-initial-view">
+    {sides.map((side) => (
+      <article class="feature-card">
+        <h3>{side.title}</h3>
+        <p class="tiny" style="opacity: 0.6;">Main applicants, initial decisions, {latestYearRange}. In brackets: {pooledRange}.</p>
+        <div class="data-list">
+          {side.rows.map((row) => (
+            <div class="data-row">
+              <span style="font-size: 0.85rem;">{nationalityName(row.nationality)}</span>
+              <span class="data-row-meta"><strong>{ratePct(row.grantRatePct)}</strong> ({ratePct(row.pooled.grantRatePct)})</span>
+            </div>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="grid-2" id="grant-latest-view" style="display: none;">
+    <article class="feature-card">
+      <h3>Highest at latest outcome</h3>
+      <p class="tiny" style="opacity: 0.6;">{cohort} (Asy_D04).</p>
+      <div class="data-list">
+        {highestOutcome.map((row) => (
+          <div class="data-row">
+            <span style="font-size: 0.85rem;">{nationalityName(row.nationality)}</span>
+            <span class="data-row-meta">{ratePct(row.initial.grantRatePct)}, then <strong>{ratePct(row.latest.grantRatePct)}</strong></span>
+          </div>
+        ))}
+      </div>
+    </article>
+    <article class="feature-card">
+      <h3>Biggest rises to latest outcome</h3>
+      <p class="tiny" style="opacity: 0.6;">{cohort} (Asy_D04). Nationalities with {RISE_MIN_DECISIONS} or more grants and refusals at latest outcome.</p>
+      <div class="data-list">
+        {biggestRises.map((row) => (
+          <div class="data-row">
+            <span style="font-size: 0.85rem;">{nationalityName(row.nationality)}</span>
+            <span class="data-row-meta">{ratePct(row.initial.grantRatePct)}, then <strong>{ratePct(row.latest.grantRatePct)}</strong></span>
+          </div>
+        ))}
+      </div>
+    </article>
+  </div>
+
+  <script>
+    document.querySelectorAll('.grant-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.grant-tab').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        const view = btn.getAttribute('data-grant-view');
+        document.getElementById('grant-initial-view')!.style.display = view === 'initial' ? '' : 'none';
+        document.getElementById('grant-latest-view')!.style.display = view === 'latest' ? '' : 'none';
+      });
+    });
+  </script>
+
+  <article class="feature-card" style="margin-top: 1rem;">
+    <h3>Most initial decisions</h3>
+    <p class="tiny" style="opacity: 0.6;">Main applicants granted or refused, {latestYearRange}, with the grant rate in brackets.</p>
+    <div class="stacked-bars">
+      {mostDecided.map((row) => (
+        <div class="stacked-bar-row">
+          <div class="stacked-bar-label" style="min-width: 8rem;"><span style="font-size: 0.78rem;">{nationalityName(row.nationality)}</span></div>
+          <div class="stacked-bar" style="background: var(--bg-subtle);"><div class="bar-seg asian" style={`width: ${(row.decisions / mostDecided[0].decisions) * 100}%`}></div></div>
+          <div class="stacked-bar-pct" style="min-width: 5rem; text-align: right;">{fmtInt(row.decisions)} <span class="tiny">({ratePct(row.grantRatePct)})</span></div>
+        </div>
+      ))}
+    </div>
+    <p class="tiny" style="margin-top: 0.6rem;">
+      Source: <a href={grantRateSource.url}>{grantRateSource.line}</a>. Latest outcomes: table Asy_D04 of the same edition.
+    </p>
+    <details class="method-note" style="margin-top: 0.5rem;">
+      <summary class="tiny" style="cursor: pointer;">What these rates count</summary>
+      <p class="tiny" style="margin-top: 0.4rem;">{grantRates.basis} Stateless, refugee and unknown entries are in the overall rate but are not listed as nationalities.</p>
+      <p class="tiny" style="margin-top: 0.2rem;">
+        Latest outcomes follow people by the year they claimed, and include any change after the initial decision. They cover different people from the rates for decisions made in the latest year, so each is set beside the same table's own initial rate.
+        Nationalities with fewer than {outcomeAnalysis.minDecisions} grants and refusals at either stage are left out.
+      </p>
+    </details>
+  </article>
+</section>
+
+<style>
+  /* The grant rate toggle once had no styles, so its two labels ran together. */
+  .grant-rate-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .grant-rate-toggle .tab-btn {
+    min-height: 40px;
+    padding: 0.4rem 0.95rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .grant-rate-toggle .tab-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-wash);
+    color: var(--accent);
+  }
+</style>
