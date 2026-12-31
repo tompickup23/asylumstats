@@ -1,5 +1,16 @@
 {
-  "$note": "Names and declared nationality of people behind penalties on the Home Office's named lists. Totals only. See CLAUDE.md, Who is named.",
+  "$note": "Names and declared nationality of people behind penalties on the Home Office's named lists. Totals only. See CLAUDE.md, Names and directors' nationality.",
+  "listsRead": "2026-12-13",
+  "removedSinceRead": [
+    {
+      "date": "2026-12-23",
+      "list": {
+        "from": "2026-04-01",
+        "to": "2026-06-30"
+      },
+      "companies": 1
+    }
+  ],
   "names": {
     "lists": {
       "from": "2008-07",
@@ -9,6 +20,7 @@
     "soleTraders": {
       "first": {
         "people": 3090,
+        "initialOnly": 45,
         "list": [
           {
             "name": "Mohammed",
@@ -102,11 +114,11 @@
     },
     "directors": {
       "first": {
-        "people": 8119,
+        "people": 8118,
         "list": [
           {
             "name": "Mohammed",
-            "people": 531
+            "people": 530
           },
           {
             "name": "Abdul",
@@ -149,10 +161,10 @@
             "people": 28
           }
         ],
-        "inputSha256": "4a912b9d8b6b6488ff3245de6866c8f58c6d0c123bed25af05e12177fba7f1d7"
+        "inputSha256": "16cc5c7193f212022238031e42b34013c21701eb8cd992c752810e738c52d5d1"
       },
       "last": {
-        "people": 8118,
+        "people": 8117,
         "list": [
           {
             "name": "Ahmed",
@@ -195,7 +207,7 @@
             "people": 81
           }
         ],
-        "inputSha256": "da0928d68692d37dcba6bdd631fe65d0c671491a8ad38d0fc8037106cd300151"
+        "inputSha256": "9792ce47d2f048cc2ff27c2fdaeb3023602f9c11e349c61470282f06a7e79e6d"
       }
     }
   },
@@ -207,10 +219,10 @@
     "read": "2026-12-29",
     "minListed": 10,
     "penalised": {
-      "companies": 2192,
-      "posts": 2438,
-      "people": 2411,
-      "british": 1435,
+      "companies": 2191,
+      "posts": 2437,
+      "people": 2410,
+      "british": 1434,
       "dual": 5,
       "nonBritish": 960,
       "unstated": 11,
@@ -304,17 +316,34 @@
       "smallNationalities": 57,
       "smallPeople": 149
     },
-    "baseline": {
-      "read": "2026-12-14",
-      "companies": 1000,
-      "people": 1309,
-      "british": 966,
-      "nonBritish": 339
+    "comparison": {
+      "read": {
+        "from": "2026-12-13",
+        "to": "2026-12-14"
+      },
+      "trades": 8,
+      "unit": "director posts",
+      "sample": {
+        "companies": 1000,
+        "posts": 1309,
+        "british": 966,
+        "dual": 2,
+        "nonBritish": 339,
+        "unstated": 2
+      },
+      "penalised": {
+        "companies": 1561,
+        "posts": 1650,
+        "british": 972,
+        "dual": 1,
+        "nonBritish": 674,
+        "unstated": 3
+      }
     },
     "owners": {
       "snapshot": "2026-12-28",
-      "companies": 2051,
-      "british": 1314,
+      "companies": 2050,
+      "british": 1313,
       "nonBritish": 903,
       "dual": 3,
       "top": [

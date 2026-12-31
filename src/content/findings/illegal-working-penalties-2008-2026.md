@@ -3,7 +3,7 @@ headline: "Every illegal working penalty the Home Office named, 2008 to 2026, in
 date: "2026-12-14"
 category: accountability
 content_type: finding
-stat_value: "14,513"
+stat_value: "14,512"
 stat_label: "Penalties on the Home Office's named lists for illegal working, every list from July 2008 to June 2026"
 verdict: info
 source_url: "https://www.gov.uk/government/publications/illegal-working-penalties-uk-report"
