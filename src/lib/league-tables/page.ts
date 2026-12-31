@@ -46,7 +46,7 @@ export function leagueStructuredData(table: LeagueTable) {
       // The newest of the sources the table prints, the same day as its sitemap entry.
       ...(tableLastmod(table) ? { dateModified: tableLastmod(table)!.slice(0, 10) } : {}),
       temporalCoverage: table.source.temporalCoverage ?? table.source.asAt,
-      spatialCoverage: { "@type": "Country", name: "United Kingdom" },
+      spatialCoverage: { "@type": "Country", name: table.spatialCoverage ?? "United Kingdom" },
       variableMeasured: table.columns.filter((c) => c.kind !== "rank").map((c) => c.label),
       ...(table.csvPath ? { distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE_URL}${table.csvPath}` }] } : {})
     },

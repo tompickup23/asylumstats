@@ -1,6 +1,7 @@
 ---
 headline: "3,470 households were homeless or threatened with homelessness because they had to leave Home Office asylum accommodation, April to June 2026"
 date: "2026-12-10"
+updated: "2026-12-31"
 category: pressure-index
 content_type: finding
 stat_value: "3,470"
@@ -9,7 +10,7 @@ verdict: alert
 source_url: "https://www.gov.uk/government/statistics/statutory-homelessness-in-england-april-to-june-2026"
 source_label: "MHCLG, Statutory homelessness: detailed local authority-level tables, April to June 2026, and January to March 2026 (revised), tables A2P_TOTAL and A2R_TOTAL"
 summary: "In April to June 2026, 3,470 households in England came to their council homeless or threatened with homelessness because they had to leave Home Office asylum accommodation. That is 4.3% of all households owed a prevention or relief duty. January to March recorded 4,660 (5.5%), but the two quarters are not counted on quite the same rules. Liverpool, Leeds and Manchester recorded the most. Every English council's figure is on its place page."
-seo_title: "3,470 homeless after asylum accommodation, April to June 2026"
+seo_title: "3,470 households homeless or at risk after asylum housing"
 seo_description: "3,470 households in England were homeless or at risk in April to June 2026 after leaving Home Office asylum accommodation. Every council."
 ---
 
@@ -29,6 +30,8 @@ So the figure is homelessness demand passed from one system to another. It is no
 | April to June 2026 | 1,460 | 2,010 | 3,470 | 4.3% |
 
 More than half were already homeless by the time they reached the council: 2,010 of 3,470 in April to June (58%), and 2,780 of 4,660 in January to March (60%). England totals are rounded by MHCLG to the nearest 10, and the shares are worked out from those rounded totals.
+
+<span id="ha-councils"></span>
 
 ## Where
 
@@ -59,7 +62,19 @@ More than half were already homeless by the time they reached the council: 2,010
 
 The share is the council's own: households owed a duty after leaving asylum accommodation, out of all households it owed a prevention or relief duty in the quarter. Councils with few households owed a duty can show a high share from a handful of cases. Council figures are not rounded.
 
-Every English council's figures for both quarters are in the "Homelessness and asylum housing" section of its [place page](/places/), beside the number of people on Home Office asylum support there.
+Counting only councils that owed either duty to at least 100 households, so that a handful of cases cannot top the list, Mid Sussex had the highest share: 30 of 157 households, or 19.1%. Camden followed with 56 of 338 (16.6%), then Hounslow with 85 of 596 and Liverpool with 148 of 1,033 (both 14.3%).
+
+Every English council's figures for both quarters are in [the table of homelessness duties after asylum support ended](/tables/homelessness-after-asylum-support-by-council/), with each council's share for each duty, and in the "Homelessness and asylum housing" section of its [place page](/places/).
+
+## How long a household has to leave
+
+Since 9 March 2026, a person granted leave has had 42 days from the day they are told of the decision, and at least 28 days from the letter ending their support. That is Home Office policy. The period in law is shorter: under the Asylum Support Regulations 2000, support ends 28 days after the Home Office tells a person that their claim is accepted or their appeal is allowed, and 21 days in any other case (regulation 2(2) and (2A)). The policy has changed three times since late 2024:
+
+- **9 December 2024.** A pilot began giving 56 days ([written answer 88530](https://questions-statements.parliament.uk/written-questions/detail/2025-11-05/88530), 17 November 2025).
+- **1 September 2025.** The pilot was paused for single adults given a positive decision from that date, except those who are pregnant, over 65 or disabled. Families kept 56 days ([written answer HL10007](https://questions-statements.parliament.uk/written-questions/detail/2025-09-01/HL10007), 15 September 2025).
+- **9 March 2026.** The 42 day period replaced the pilot, which ended on 8 March ([written answer 116100](https://questions-statements.parliament.uk/written-questions/detail/2026-02-25/116100), 11 March 2026).
+
+The last change took effect inside the first of the two quarters here. MHCLG's tables do not record how much notice a household had, so they cannot show whether any of these changes affected the numbers.
 
 ## Why the two quarters are not strictly comparable
 
@@ -70,6 +85,6 @@ Every English council's figures for both quarters are in the "Homelessness and a
 
 ## What it does not show
 
-The tables do not say why the household's asylum accommodation ended, or what the council then did. They cover England only: Scotland, Wales and Northern Ireland publish homelessness statistics separately.
+The tables do not say why the household's asylum accommodation ended, how much notice it had, or what the council then did. Nor do they record what the Home Office decided in each case. MHCLG has described this group as "households becoming eligible for homelessness assistance if they are granted refugee status" ([financial year 2023-24 release](https://www.gov.uk/government/statistics/statutory-homelessness-in-england-financial-year-2023-24/statutory-homelessness-in-england-financial-year-2023-24), 3 October 2024). They cover England only: Scotland, Wales and Northern Ireland publish homelessness statistics separately.
 
-Sources: Ministry of Housing, Communities and Local Government, *Statutory homelessness in England: April to June 2026* (26 November 2026), detailed local authority-level tables, sheets A2P_TOTAL and A2R_TOTAL, columns C and V; and *Detailed local authority level tables: January to March 2026 (revised)*, same sheets and columns, on the [live tables on homelessness](https://www.gov.uk/government/statistical-data-sets/live-tables-on-homelessness) page. Every figure on this page is read from a cell in those files, and an independent reader checks each one against the files themselves.
+Sources: Ministry of Housing, Communities and Local Government, *Statutory homelessness in England: April to June 2026* (26 November 2026), detailed local authority-level tables, sheets A2P_TOTAL and A2R_TOTAL, columns C and V; and *Detailed local authority level tables: January to March 2026 (revised)*, same sheets and columns, on the [live tables on homelessness](https://www.gov.uk/government/statistical-data-sets/live-tables-on-homelessness) page. Household counts are read from cells in those files, and an independent reader checks each one against the files themselves; sums and shares are worked out from them. The notice periods come from the Asylum Support Regulations 2000 and the written answers linked above.

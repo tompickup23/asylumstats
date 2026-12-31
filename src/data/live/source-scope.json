@@ -279,6 +279,15 @@
     "sourceUrl": "https://explore-education-statistics.service.gov.uk/find-statistics/children-looked-after-in-england-including-adoptions"
   },
   {
+    "name": "Statutory homelessness in England: detailed local authority tables A2P_TOTAL and A2R_TOTAL (quarterly)",
+    "type": "official local",
+    "coverage": "Council and quarter, England",
+    "scope": "local_route_relevant",
+    "publiclyIncluded": "yes",
+    "use": "Households each council owed a homelessness prevention or relief duty where the main reason for losing the last settled home was \"Required to leave accommodation following end of Home Office asylum support\", from MHCLG, with its missing and suppressed cells kept as published. Duties owed to households in a quarter, England only: never lettings, the housing register or people housed, and never divided by the Home Office count of people on support.",
+    "sourceUrl": "https://www.gov.uk/government/statistical-data-sets/live-tables-on-homelessness"
+  },
+  {
     "name": "Home Office spending over £25,000: grant lines by scheme reference",
     "type": "official local",
     "coverage": "Council and regional body, UK, payment files from August 2026",

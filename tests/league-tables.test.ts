@@ -23,13 +23,17 @@ const MONEY_SLUGS = [
   "asylum-dispersal-grant-by-council", "council-asylum-spending-and-grants", "refugee-scheme-grants-by-council",
   "unaccompanied-asylum-seeking-children-grants-by-council"
 ];
+const HOMELESSNESS_SLUG = "homelessness-after-asylum-support-by-council";
+const CHANGE_SLUG = "asylum-support-change-by-council";
+/** Tables that offer no download: the money tables, and the two added on 31 December 2026 until Tom says otherwise. */
+const NO_DOWNLOAD = [...MONEY_SLUGS, HOMELESSNESS_SLUG, CHANGE_SLUG];
 
 describe("league tables registry", () => {
-  it("has the ten tables, with unique slugs", () => {
+  it("has the twelve tables, with unique slugs", () => {
     expect(tables.map((t) => t.slug).sort()).toEqual([
-      "asylum-dispersal-grant-by-council", "asylum-hotels-by-council", "asylum-seekers-by-council", "asylum-support-share-by-council",
-      "asylum-ukraine-afghan-by-council", "council-asylum-spending-and-grants", "councils-with-no-asylum-seekers",
-      "illegal-working-penalties-by-council", "refugee-scheme-grants-by-council", "unaccompanied-asylum-seeking-children-grants-by-council"
+      "asylum-dispersal-grant-by-council", "asylum-hotels-by-council", "asylum-seekers-by-council", "asylum-support-change-by-council",
+      "asylum-support-share-by-council", "asylum-ukraine-afghan-by-council", "council-asylum-spending-and-grants",
+      "councils-with-no-asylum-seekers", "homelessness-after-asylum-support-by-council", "illegal-working-penalties-by-council", "refugee-scheme-grants-by-council", "unaccompanied-asylum-seeking-children-grants-by-council"
     ]);
   });
 
@@ -78,6 +82,12 @@ describe("league tables registry", () => {
           expect(t.source.line).toBeTruthy();
           expect(t.source.datasetNode).toBeTruthy();
           expect(t.source.asAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        } else if (t.slug === HOMELESSNESS_SLUG) {
+          // MHCLG's statutory homelessness tables, dated by the quarter's last day.
+          expect(t.source.publisher).toBe("Ministry of Housing, Communities and Local Government");
+          expect(t.source.line).toMatch(/Statutory homelessness: detailed local authority-level tables/);
+          expect(t.source.datasetNode).toBeTruthy();
+          expect(t.source.asAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
         } else if (t.slug === "illegal-working-penalties-by-council") {
           expect(t.source.publisher).toBe("Home Office");
           // The named employer lists, not Reg_02: dated by the latest list's period.
@@ -89,8 +99,8 @@ describe("league tables registry", () => {
           expect(t.source.asAt).toBe(loadLocalRouteLatest().snapshotDate);
         }
         expect(t.answer).toMatch(/\d/);
-        // The council money tables offer no download; every other table has its file.
-        expect(t.csvPath).toBe(MONEY_SLUGS.includes(t.slug) ? null : tableCsvPath(t.slug));
+        // The council money tables and the two newest tables offer no download; every other table has its file.
+        expect(t.csvPath).toBe(NO_DOWNLOAD.includes(t.slug) ? null : tableCsvPath(t.slug));
       });
 
       it("is in its default order, nulls last", () => {

@@ -119,10 +119,11 @@ export function formatCell(column: LeagueColumn, value: CellValue, reason?: stri
   if (column.kind === "proportion") return `${(value * 100).toFixed(2)}%`;
   if (column.kind === "share") {
     const places = column.decimals ?? 1;
-    return `${value.toLocaleString("en-GB", { minimumFractionDigits: places, maximumFractionDigits: places })}%`;
+    const text = `${value.toLocaleString("en-GB", { minimumFractionDigits: places, maximumFractionDigits: places })}%`;
+    return column.signed && value > 0 ? `+${text}` : text;
   }
   if (column.kind === "ratio") return value.toFixed(2);
-  return n(value);
+  return column.signed && value > 0 ? `+${n(value)}` : n(value);
 }
 
 function csvCell(value: string | number | null | undefined): string {

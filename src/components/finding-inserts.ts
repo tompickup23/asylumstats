@@ -27,6 +27,7 @@ import FoStoppedTables from "./foreign-offenders/FoStoppedTables.astro";
 import FoSinceSentence from "./foreign-offenders/FoSinceSentence.astro";
 import FoReleaseReasons from "./foreign-offenders/FoReleaseReasons.astro";
 import AcNationalityChart from "./asylum-crime/AcNationalityChart.astro";
+import HaTopCouncils from "./homelessness/HaTopCouncils.astro";
 
 export interface FindingInsert {
   anchor: string;
@@ -59,6 +60,7 @@ export const FINDING_INSERTS: Record<string, FindingInsert[]> = {
   "illegal-working-penalties-by-director-nationality": [{ anchor: "iw-directors-chart", component: IwDirectorNationality }],
   "asylum-seeker-crime-by-type": [{ anchor: "ac-types", component: AcTypeChart }],
   "asylum-seeker-crime-by-nationality": [{ anchor: "ac-nationalities", component: AcNationalityChart }],
+  "homeless-after-asylum-accommodation-apr-jun-2026": [{ anchor: "ha-councils", component: HaTopCouncils }],
   "foreign-offenders-living-in-the-community": [{ anchor: "fo-community", component: FoCommunityChart }],
   "foreign-offenders-figures-stopped": [
     { anchor: "fo-stopped", component: FoStoppedTables },
