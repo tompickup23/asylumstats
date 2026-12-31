@@ -10,7 +10,7 @@ verdict: alert
 source_url: "https://www.gov.uk/government/statistics/statutory-homelessness-in-england-april-to-june-2026"
 source_label: "MHCLG, Statutory homelessness: detailed local authority-level tables, April to June 2026, and January to March 2026 (revised), tables A2P_TOTAL and A2R_TOTAL"
 summary: "In April to June 2026, 3,470 households in England came to their council homeless or threatened with homelessness because they had to leave Home Office asylum accommodation. That is 4.3% of all households owed a prevention or relief duty. January to March recorded 4,660 (5.5%), but the two quarters are not counted on quite the same rules. Liverpool, Leeds and Manchester recorded the most. Every English council's figure is on its place page."
-seo_title: "3,470 homeless after asylum accommodation, April to June 2026"
+seo_title: "3,470 households homeless or at risk after asylum housing"
 seo_description: "3,470 households in England were homeless or at risk in April to June 2026 after leaving Home Office asylum accommodation. Every council."
 ---
 
