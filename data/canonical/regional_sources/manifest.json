@@ -1,6 +1,6 @@
 {
   "datasetId": "regional_sources",
-  "generatedAt": "2026-12-28T18:56:11.323Z",
+  "generatedAt": "2026-12-31T21:49:18.152Z",
   "inputs": [
     {
       "path": "/home/runner/work/asylumstats/asylumstats/data/manual/regional-source-watch.csv",
@@ -16,27 +16,27 @@
     },
     {
       "path": "/home/runner/work/asylumstats/asylumstats/src/data/live/local-route-latest.json",
-      "fileSha256": "9ca10060238c0b7a5b754a6eea7cac2442debaf3957053413cf8cd19ba0b56a1"
+      "fileSha256": "3c185c2b8187774710b554f518318c80c61bff0056f4fe67265cca70e5268165"
     },
     {
       "path": "/home/runner/work/asylumstats/asylumstats/data/raw/regional_sources/migration-yorkshire-statistics.html",
-      "fileSha256": "77c55f381e73d070ab77aeb7e3fea0da4d2a738ca4215d58978c4871bae790e7"
+      "fileSha256": "46b66a1f3a42d81983e6797376380cd552e9c7307be13ead98226a6111088dd9"
     },
     {
       "path": "/home/runner/work/asylumstats/asylumstats/data/raw/regional_sources/migration-yorkshire-refugee-dashboard.html",
-      "fileSha256": "634dbb791a6e1bb298ecf0c99f30a52d29f152f74c92b28e03b23f8867c12dfb"
+      "fileSha256": "9783928f8d4592fe805d68f7c2180277707f1429b927d0362e22fe8773fd99d0"
     },
     {
       "path": "/home/runner/work/asylumstats/asylumstats/data/raw/regional_sources/migration-yorkshire-ukraine-dashboard.html",
-      "fileSha256": "b6a35ccb5fb36824dba8e2309580bffdcb3a55589051109c45c37d956d9497b6"
+      "fileSha256": "4feb470af95f838ec77c38360133a11fa87756e9cb3f24ef70811705c1d69847"
     },
     {
       "path": "/home/runner/work/asylumstats/asylumstats/data/raw/regional_sources/migration-yorkshire-euss-dashboard.html",
-      "fileSha256": "f585a329081f9f21fb16e33c45992fd6375486c389ae80ebc7a69cc5ea54a958"
+      "fileSha256": "9e8a1393a9bd19c94f49ebc3396065bedbed847c72532e0e8f8925201d823feb"
     },
     {
       "path": "/home/runner/work/asylumstats/asylumstats/data/raw/regional_sources/nemp-data-page.html",
-      "fileSha256": "08fd2c4fb07c8078489fdeb6995446f619e15ad10a7c76f9632445c3bb2bd96b"
+      "fileSha256": "21370cb5eb6b880400a7a5c2c58114ccc1bb6c3e5d0804e48ee63fe5f34c2d76"
     },
     {
       "path": "/home/runner/work/asylumstats/asylumstats/data/raw/regional_sources/migration-observatory-local-data-guide.html",
