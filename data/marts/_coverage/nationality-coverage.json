@@ -1,0 +1,111 @@
+{
+  "note": "Labels per series in data/marts/nationalities/asylum-nationalities.json. Regenerate with: node scripts/audit/nationality-coverage.mjs",
+  "labels": 247,
+  "labelsNamingACountry": 231,
+  "series": [
+    {
+      "id": "claims",
+      "table": "Asy_D01",
+      "keyedBy": "nationality",
+      "labels": 211,
+      "firstPeriod": "2001",
+      "measures": 3
+    },
+    {
+      "id": "entryRoutes",
+      "table": "Asy_D01a",
+      "keyedBy": "nationality",
+      "labels": 198,
+      "firstPeriod": "2018",
+      "measures": 14
+    },
+    {
+      "id": "initialDecisions",
+      "table": "Asy_D02",
+      "keyedBy": "nationality",
+      "labels": 213,
+      "firstPeriod": "2001",
+      "measures": 10
+    },
+    {
+      "id": "awaitingInitialDecision",
+      "table": "Asy_D03",
+      "keyedBy": "nationality",
+      "labels": 208,
+      "firstPeriod": "2010-06-30",
+      "measures": 3
+    },
+    {
+      "id": "onSupport",
+      "table": "Asy_D09",
+      "keyedBy": "nationality",
+      "labels": 216,
+      "firstPeriod": "2014-03-31",
+      "measures": 10
+    },
+    {
+      "id": "returns",
+      "table": "Ret_D01",
+      "keyedBy": "nationality",
+      "labels": 222,
+      "firstPeriod": "2004",
+      "measures": 6
+    },
+    {
+      "id": "returnsToCountry",
+      "table": "Ret_D02",
+      "keyedBy": "return destination",
+      "labels": 227,
+      "firstPeriod": "2004",
+      "measures": 3
+    },
+    {
+      "id": "asylumRelatedReturns",
+      "table": "Ret_D05",
+      "keyedBy": "nationality",
+      "labels": 188,
+      "firstPeriod": "2010",
+      "measures": 3
+    },
+    {
+      "id": "enteringDetention",
+      "table": "Det_D01",
+      "keyedBy": "nationality",
+      "labels": 208,
+      "firstPeriod": "2010",
+      "measures": 1
+    },
+    {
+      "id": "inDetention",
+      "table": "Det_D02",
+      "keyedBy": "nationality",
+      "labels": 203,
+      "firstPeriod": "2010-03-31",
+      "measures": 1
+    },
+    {
+      "id": "leavingDetention",
+      "table": "Det_D03",
+      "keyedBy": "nationality",
+      "labels": 208,
+      "firstPeriod": "2010",
+      "measures": 5
+    },
+    {
+      "id": "ageDisputes",
+      "table": "Age_D01",
+      "keyedBy": "nationality",
+      "labels": 89,
+      "firstPeriod": "2010",
+      "measures": 3
+    },
+    {
+      "id": "resettlement",
+      "table": "Res_D02",
+      "keyedBy": "nationality",
+      "labels": 50,
+      "firstPeriod": "2010",
+      "measures": 6
+    }
+  ]
+}

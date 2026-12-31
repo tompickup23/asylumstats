@@ -66,6 +66,7 @@ jobs:
       - name: Coverage and accessibility guards
         run: |
           npm run audit:coverage:check
+          npm run audit:nationalities:check
           npx vitest run tests/accessibility-guards.test.ts
       - run: npx playwright install --with-deps chromium
       - run: npm run test:mobile

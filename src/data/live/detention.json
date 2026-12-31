@@ -1,341 +1,363 @@
 {
-  "source": "Home Office Immigration Statistics: Immigration detention detailed datasets, year ending March 2026 release (21 May 2026). Sheets Det_D01 (entering), Det_D02 (in detention at date), Det_D03 (leaving).",
-  "lastUpdated": "2026-05-27",
-  "release_date": "2026-05-21",
-  "caveat": "Detention figures count separate events: a single person can enter detention more than once in a year. 'Length of detention' is the cumulative duration of the current spell only. 'Reason for leaving' is the most direct indicator of enforcement outcomes - 'Removed from the UK' is the only reason that maps to an actual departure.",
+  "$note": "Built by scripts/transform/transform-nationalities.mjs (scripts/lib/detention-summary.mjs). Never edit by hand.",
+  "source": "Home Office, Immigration system statistics, year ending September 2026: Immigration Detention detailed datasets, sheets Data_Det_D01 (entering), Data_Det_D02 (in detention at a date) and Data_Det_D03 (leaving). Published 2026-11-26.",
+  "sourceUrl": "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026/how-many-people-are-detained-under-immigration-powers-in-the-uk",
+  "attachmentUrl": "https://assets.publishing.service.gov.uk/media/6afd7e70de9fa70eb8b5700b/immigration-detention-datasets-sep-2026.xlsx",
+  "fileName": "immigration-detention-datasets-sep-2026.xlsx",
+  "sha256": "51077c32db17e8f447d2a3d12d762793c83bc10c9cee433d6508e310fd68e44e",
+  "edition": "Year ending September 2026",
+  "release_date": "2026-11-26",
+  "caveat": "Entering and leaving count occasions: a person who enters detention twice in a year is counted twice. 'Returned' is the only reason for leaving that means the person was removed from the UK directly from detention. Length of detention is not available for snapshots from 31 December 2022.",
   "headline": {
-    "entering_latest_year": 4707,
-    "entering_latest_year_period": "Calendar 2026",
-    "leaving_latest_year": 4756,
-    "in_detention_latest_date": 1955,
-    "in_detention_snapshot_date": "31 Mar 2026"
+    "entering_latest_year": 14487,
+    "entering_latest_year_period": "2026, Q1 to Q3 only",
+    "leaving_latest_year": 14519,
+    "in_detention_latest_date": 1999,
+    "in_detention_snapshot_date": "2026-09-30"
   },
   "annual_series": [
     {
       "year": 2010,
+      "quarters": 4,
       "entering": 25904,
       "leaving": 25959,
       "leaving_by_reason": {
+        "Returned": 16577,
         "Bailed (SoS)": 7345,
         "Bailed (IJ)": 1596,
         "Other": 300,
-        "Granted LTE/LTR": 141,
-        "Returned": 16577
+        "Granted LTE/LTR": 141
       }
     },
     {
       "year": 2011,
+      "quarters": 4,
       "entering": 27089,
       "leaving": 27181,
       "leaving_by_reason": {
+        "Returned": 16836,
         "Bailed (SoS)": 8088,
-        "Granted LTE/LTR": 175,
-        "Other": 262,
         "Bailed (IJ)": 1820,
-        "Returned": 16836
+        "Other": 262,
+        "Granted LTE/LTR": 175
       }
     },
     {
       "year": 2012,
+      "quarters": 4,
       "entering": 28905,
       "leaving": 28575,
       "leaving_by_reason": {
+        "Returned": 17246,
         "Bailed (SoS)": 8991,
         "Bailed (IJ)": 1944,
         "Other": 242,
-        "Returned": 17246,
         "Granted LTE/LTR": 152
       }
     },
     {
       "year": 2013,
+      "quarters": 4,
       "entering": 30418,
       "leaving": 30030,
       "leaving_by_reason": {
+        "Returned": 16933,
         "Bailed (SoS)": 10931,
         "Bailed (IJ)": 1707,
         "Other": 245,
-        "Returned": 16933,
         "Granted LTE/LTR": 214
       }
     },
     {
       "year": 2014,
+      "quarters": 4,
       "entering": 30364,
       "leaving": 29674,
       "leaving_by_reason": {
+        "Returned": 15673,
         "Bailed (SoS)": 11275,
-        "Other": 261,
         "Bailed (IJ)": 2111,
         "Granted LTE/LTR": 354,
-        "Returned": 15673
+        "Other": 261
       }
     },
     {
       "year": 2015,
+      "quarters": 4,
       "entering": 32447,
       "leaving": 33226,
       "leaving_by_reason": {
+        "Returned": 15106,
         "Bailed (SoS)": 14330,
         "Bailed (IJ)": 3210,
-        "Granted LTE/LTR": 180,
         "Other": 400,
-        "Returned": 15106
+        "Granted LTE/LTR": 180
       }
     },
     {
       "year": 2016,
+      "quarters": 4,
       "entering": 28903,
       "leaving": 28677,
       "leaving_by_reason": {
+        "Returned": 13473,
         "Bailed (SoS)": 11934,
         "Bailed (IJ)": 2837,
         "Other": 374,
-        "Returned": 13473,
         "Granted LTE/LTR": 59
       }
     },
     {
       "year": 2017,
+      "quarters": 4,
       "entering": 27348,
       "leaving": 28255,
       "leaving_by_reason": {
+        "Returned": 13178,
         "Bailed (SoS)": 10565,
         "Bailed (IJ)": 3982,
-        "Granted LTE/LTR": 168,
         "Other": 362,
-        "Returned": 13178
+        "Granted LTE/LTR": 168
       }
     },
     {
       "year": 2018,
+      "quarters": 4,
       "entering": 24773,
       "leaving": 25499,
       "leaving_by_reason": {
+        "Returned": 11152,
         "Bailed (SoS)": 10198,
         "Bailed (IJ)": 3755,
-        "Returned": 11152,
         "Other": 348,
         "Granted LTE/LTR": 46
       }
     },
     {
       "year": 2019,
+      "quarters": 4,
       "entering": 24480,
       "leaving": 24544,
       "leaving_by_reason": {
         "Bailed (SoS)": 12544,
-        "Bailed (IJ)": 2531,
         "Returned": 9081,
+        "Bailed (IJ)": 2531,
         "Other": 315,
         "Granted LTE/LTR": 73
       }
     },
     {
       "year": 2020,
+      "quarters": 4,
       "entering": 14867,
       "leaving": 15510,
       "leaving_by_reason": {
         "Bailed (SoS)": 9222,
+        "Returned": 4066,
         "Bailed (IJ)": 1952,
         "Other": 224,
-        "Returned": 4066,
         "Granted LTE/LTR": 46
       }
     },
     {
       "year": 2021,
+      "quarters": 4,
       "entering": 24638,
       "leaving": 24362,
       "leaving_by_reason": {
         "Bailed (SoS)": 18635,
-        "Bailed (IJ)": 2356,
         "Returned": 3098,
+        "Bailed (IJ)": 2356,
         "Other": 242,
         "Granted LTE/LTR": 31
       }
     },
     {
       "year": 2022,
+      "quarters": 4,
       "entering": 20873,
       "leaving": 20919,
       "leaving_by_reason": {
         "Bailed (SoS)": 11794,
         "Bailed (IJ)": 4385,
-        "Other": 487,
         "Returned": 4206,
+        "Other": 487,
         "Granted LTE/LTR": 47
       }
     },
     {
       "year": 2023,
+      "quarters": 4,
       "entering": 18398,
       "leaving": 17838,
       "leaving_by_reason": {
-        "Bailed (IJ)": 4612,
-        "Bailed (SoS)": 5280,
-        "Other": 860,
         "Returned": 6982,
+        "Bailed (SoS)": 5280,
+        "Bailed (IJ)": 4612,
+        "Other": 860,
         "Granted LTE/LTR": 104
       }
     },
     {
       "year": 2024,
+      "quarters": 4,
       "entering": 20774,
       "leaving": 20582,
       "leaving_by_reason": {
-        "Bailed (IJ)": 4910,
-        "Bailed (SoS)": 5633,
-        "Other": 974,
         "Returned": 8951,
+        "Bailed (SoS)": 5633,
+        "Bailed (IJ)": 4910,
+        "Other": 974,
         "Granted LTE/LTR": 114
       }
     },
     {
       "year": 2025,
-      "entering": 22996,
-      "leaving": 22794,
+      "quarters": 4,
+      "entering": 23072,
+      "leaving": 22904,
       "leaving_by_reason": {
-        "Bailed (IJ)": 3942,
-        "Bailed (SoS)": 7686,
-        "Returned": 10099,
-        "Other": 933,
-        "Granted LTE/LTR": 134
+        "Returned": 10183,
+        "Bailed (SoS)": 7923,
+        "Bailed (IJ)": 4039,
+        "Other": 619,
+        "Granted LTE/LTR": 140
       }
     },
     {
       "year": 2026,
-      "entering": 4707,
-      "leaving": 4756,
+      "quarters": 3,
+      "entering": 14487,
+      "leaving": 14519,
       "leaving_by_reason": {
-        "Returned": 2177,
-        "Bailed (IJ)": 934,
-        "Bailed (SoS)": 1434,
-        "Granted LTE/LTR": 40,
-        "Other": 171
+        "Returned": 6648,
+        "Bailed (SoS)": 4503,
+        "Bailed (IJ)": 2847,
+        "Other": 440,
+        "Granted LTE/LTR": 81
       }
     }
   ],
   "top_nationalities_entering_latest": [
     {
       "nationality": "Albania",
-      "count": 898
+      "count": 2523
     },
     {
       "nationality": "India",
-      "count": 460
+      "count": 1274
     },
     {
       "nationality": "Romania",
-      "count": 391
-    },
-    {
-      "nationality": "Brazil",
-      "count": 257
+      "count": 1145
     },
     {
       "nationality": "Eritrea",
-      "count": 221
+      "count": 679
     },
     {
-      "nationality": "Poland",
-      "count": 184
+      "nationality": "Brazil",
+      "count": 669
     },
     {
       "nationality": "Sudan",
-      "count": 152
+      "count": 666
     },
     {
       "nationality": "Afghanistan",
-      "count": 151
+      "count": 663
+    },
+    {
+      "nationality": "Poland",
+      "count": 532
     },
     {
       "nationality": "Iran",
-      "count": 151
-    },
-    {
-      "nationality": "China",
-      "count": 121
+      "count": 499
     },
     {
       "nationality": "Vietnam",
-      "count": 114
+      "count": 368
+    },
+    {
+      "nationality": "Somalia",
+      "count": 353
+    },
+    {
+      "nationality": "China",
+      "count": 314
     },
     {
       "nationality": "Lithuania",
-      "count": 101
+      "count": 288
     },
     {
       "nationality": "Nigeria",
-      "count": 92
+      "count": 270
     },
     {
-      "nationality": "Pakistan",
-      "count": 76
-    },
-    {
-      "nationality": "Portugal",
-      "count": 73
+      "nationality": "Iraq",
+      "count": 249
     }
   ],
   "in_detention_by_length": {
-    "Not available": 1955
+    "Not available": 1999
   },
   "entering_by_location_latest": [
     {
-      "location": "HM Prisons",
-      "count": 925
+      "location": "Harmondsworth IRC",
+      "count": 2952
     },
     {
-      "location": "Harmondsworth IRC",
-      "count": 910
+      "location": "HM Prisons",
+      "count": 2734
     },
     {
       "location": "Yarl's Wood IRC",
-      "count": 759
+      "count": 2482
     },
     {
       "location": "Brook House IRC",
-      "count": 638
+      "count": 1725
     },
     {
       "location": "Tinsley House IRC",
-      "count": 372
-    },
-    {
-      "location": "Manchester STHF",
-      "count": 291
-    },
-    {
-      "location": "Swinderby STHF",
-      "count": 262
-    },
-    {
-      "location": "Campsfield House IRC",
-      "count": 216
-    },
-    {
-      "location": "Dungavel IRC",
-      "count": 152
+      "count": 1026
     },
     {
       "location": "Colnbrook IRC",
-      "count": 76
+      "count": 975
+    },
+    {
+      "location": "Manchester STHF",
+      "count": 895
+    },
+    {
+      "location": "Swinderby STHF",
+      "count": 563
+    },
+    {
+      "location": "Campsfield House IRC",
+      "count": 560
+    },
+    {
+      "location": "Dungavel IRC",
+      "count": 248
     },
     {
       "location": "Larne House STHF",
-      "count": 69
+      "count": 187
     },
     {
       "location": "Derwentside IRC",
-      "count": 37
+      "count": 140
     }
   ],
   "leaving_by_reason_latest_year": {
-    "Returned": 2177,
-    "Bailed (IJ)": 934,
-    "Bailed (SoS)": 1434,
-    "Granted LTE/LTR": 40,
-    "Other": 171
+    "Returned": 6648,
+    "Bailed (SoS)": 4503,
+    "Bailed (IJ)": 2847,
+    "Other": 440,
+    "Granted LTE/LTR": 81
   }
 }
