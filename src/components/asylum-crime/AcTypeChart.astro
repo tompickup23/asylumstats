@@ -2,7 +2,7 @@
 /** The ten most common offence types (more where the tenth is tied) in the register, and the full table with the source split. */
 import "../../styles/convictions.css";
 import RankedBars from "../../vendor/estate-kit/src/components/RankedBars.astro";
-import { registerFigures, registerSummary, typeKeys, typeRows } from "../../lib/asylum-crime-register";
+import { registerFigures, registerSummary, typeKeys, typeOrderNote, typeRows } from "../../lib/asylum-crime-register";
 const { table = true } = Astro.props as { table?: boolean };
 const s = registerSummary();
 ---
@@ -11,6 +11,7 @@ const s = registerSummary();
     title={`Court cases in the register by type of offence, ${typeKeys.length} groups`} classLabel="Main offence in each case, United Kingdom"
     basis={`${s.cases} court cases, ${s.from} to ${s.to}`} density="compact" site="asylumstats"
     titlePlacement="html" sourcePlacement="html" csv={false} id="ac-types" />
+  <p class="tiny">{typeOrderNote()}</p>
   <p class="tiny">Cases this site has found, not all cases. Not a rate, and not an official figure.</p>
 </div>
 {table && (
