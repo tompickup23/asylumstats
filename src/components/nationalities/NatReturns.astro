@@ -3,11 +3,14 @@
 import NatBars from "./NatBars.astro";
 import NatSource from "./NatSource.astro";
 import { fmtInt } from "../../lib/headline-figures";
+import { nationalitySeries } from "../../lib/nationalities";
 import type { NationalityProfile } from "../../lib/nationality-pages";
 
 interface Props { p: NationalityProfile }
 const { p } = Astro.props;
 const r = p.returns;
+// How many quarters are provisional is the Home Office's to say, so its own note is quoted, not retyped.
+const provisional = nationalitySeries("returns").notes.find((note) => /provisional/i.test(note.text));
 const split = r.home !== null && r.eu !== null && r.elsewhere !== null && r.home + r.eu + r.elsewhere > 0;
 ---
 <section id="returns">
@@ -29,6 +32,6 @@ const split = r.home !== null && r.eu !== null && r.elsewhere !== null && r.home
     {r.asylumRelated !== null && ` A separate table counts ${fmtInt(r.asylumRelated)} returns in the same year where the person had made an asylum claim at some stage, whatever became of it.`}
     {r.toCountry !== null && ` A third table counts returns by destination: ${fmtInt(r.toCountry)} returns, of people of any nationality, went first to ${p.displayName}.`}
   </p>
-  <p class="nat-note">The Home Office marks the latest seven quarters of returns as provisional, so these figures can be revised.</p>
+  {provisional && <p class="nat-note">These figures can be revised. The Home Office's note on the table reads: "{provisional.text}"</p>}
   <NatSource ids={r.toCountry === null ? ["returns", "asylumRelatedReturns"] : ["returns", "asylumRelatedReturns", "returnsToCountry"]} />
 </section>
