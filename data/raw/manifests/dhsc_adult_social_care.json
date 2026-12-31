@@ -1,23 +1,23 @@
 {
   "dataset": "dhsc_adult_social_care",
-  "publisher": "NHS England, now Department of Health and Social Care",
-  "release": "Adult Social Care Activity and Finance Report, England",
+  "publisher": "Department of Health and Social Care",
+  "release": "Adult social care finance report, England: 2025 to 2026, and activity report 2024 to 2025",
   "cadence": "annual, financial year",
-  "landing": "https://digital.nhs.uk/data-and-information/publications/statistical/adult-social-care-activity-and-finance-report",
-  "bank": "none, this dataset has no fetch or transform script",
-  "areaTier": "local authority, 25 areas only",
-  "provenance": "Hand-authored and committed in a7bbed2. The 25 rows were transcribed from the 2023/24 edition. The 2024/25 edition is published, and the series has moved publisher from NHS England to DHSC, so a rebuild has to follow the move as well as the year.",
-  "manualFields": [
-    "every row: no generator exists, so nothing regenerates when the report publishes"
-  ],
-  "coverageEnd": "2024-03-31",
-  "maxAgeDays": 550,
-  "nextEdition": "2025-10-01",
+  "landing": "https://www.gov.uk/government/statistics/adult-social-care-finance-report-england-2025-to-2026",
+  "bank": "none, copied from UK Demographics",
+  "areaTier": "upper-tier councils in England; districts read their county",
+  "provenance": "src/data/live/asc-dashboard.json is a byte-for-byte copy of the UK Demographics file, recorded in data/sync/ukd-asc-dashboard.json.",
+  "coverageEnd": "2026-03-31",
+  "nextEdition": "2027-01-28",
   "fileCount": 1,
   "files": [
     {
       "file": "src/data/live/asc-dashboard.json"
     }
   ],
-  "blockedOn": "no fetch or transform script exists for this dataset, so there is nothing to run. Building one widens coverage past the 25 hand-picked areas, which changes the comparison set behind every pressure-index percentile the site publishes."
+  "blockedOn": "a new edition is ingested in UK Demographics and copied here with npm run sync:ukd; no script in this repository builds it",
+  "releaseDate": "2026-10-22",
+  "nextEditionStatus": "Confirmed: the 2025 to 2026 activity report, with corrected 2024 to 2025 figures, at 9:30am on 28 January 2027.",
+  "nextEditionSource": "https://www.gov.uk/government/statistics/announcements/adult-social-care-activity-report-england-2025-to-2026",
+  "nextEditionCheckedAt": "2026-12-31"
 }

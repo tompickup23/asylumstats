@@ -184,8 +184,8 @@ NAO tables or substantial text; cite the figures and link the report.
 
 ### Home Office grant lines (added 23 Dec 2026)
 
-Grant payment lines (expense type GRANT or GRANTS) from the same files, by scheme. Data only so
-far: no page reads it yet. Built by `transform-ho-spend.mjs` through `scripts/lib/ho-grant-lines.mjs`,
+Grant payment lines (expense type GRANT or GRANTS) from the same files, by scheme. It feeds a table and the
+place page block (see "Council money section"). Built by `transform-ho-spend.mjs` through `scripts/lib/ho-grant-lines.mjs`,
 so it rides on `npm run ingest:hospend` and the refresh job. Mart
 `data/marts/ho_spend/ho-grant-lines.json` (synced to `src/data/live/ho-grant-lines.json`, gitignored),
 line extract `data/canonical/ho_spend_grants/grant-lines.csv`, loader `src/lib/home-office-grants.ts`
@@ -505,7 +505,7 @@ section a finding belongs to; the breadcrumb, `/findings/`, `/explained/`, Lates
 
 What central government awarded each council under asylum, refugee and Homes for Ukraine schemes,
 from the Cabinet Office "Government grants register" (one ODS a year on GOV.UK, sheet `#Awards`).
-Data only so far: no page reads it yet.
+It feeds tables and the place page block (see "Council money section").
 
 - **Run by hand, once a year; not in `refresh-data.yml`.** `npm run ingest:grantsregister` =
   `fetch:grantsregister` (attachment URL from the GOV.UK content API, magic-byte sniff, refuses a
@@ -542,7 +542,7 @@ Data only so far: no page reads it yet.
 ## Council returns (added 23 Dec 2026)
 
 What councils in England told central government about asylum money, and the unaccompanied children
-they look after. Data only so far: no page reads it yet. Loader `src/lib/council-returns.ts`
+they look after. It feeds a table and the place page block (see "Council money section"). Loader `src/lib/council-returns.ts`
 (`returnsForArea()` adds the county's rows to a district with `viaCounty`; either Barnsley or Sheffield
 code works). Mart `data/marts/council_returns/council-returns.json`, synced to
 `src/data/live/council-returns.json` (gitignored). Extract and `SOURCE.md` in
