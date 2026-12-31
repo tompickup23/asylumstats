@@ -1,389 +1,258 @@
 /**
- * Extract asylum grant rates by nationality from Home Office Asy_D02.
+ * Asylum grant rates by nationality, from Home Office Asy_D02 (and Asy_D04 for latest outcomes).
  *
- * The transform pipeline currently sums across all nationalities.
- * This script extracts the nationality dimension to build:
- * 1. Grant rate league table by nationality
- * 2. Top claiming nationalities with volumes
- * 3. Time series for major nationalities
+ *   npm run ingest:grantrates     (fetch, then this; by hand after each quarterly release)
  *
- * Source: asylum-claims-datasets-mar-2026.xlsx, sheet Data_Asy_D02
- * Columns: Year, Quarter, Nationality, Region, Case outcome group,
- *          Case outcome, Age, Sex, Applicant type, UASC, Decisions
+ * One basis for every reader: main applicants, grants / (grants + refusals), withdrawals and
+ * administrative outcomes left out. That is the Home Office's own grant rate and the one
+ * initialGrantRate() in src/lib/headline-figures.ts computes. Two windows: the latest four
+ * quarters (the rate that leads) and January 2020 to the same quarter (shown beside it).
  *
- * Output: src/data/live/grant-rates-nationality.json
+ * Refuses to write unless the latest year reproduces summary table Asy_00b of the same edition:
+ * the total and every nationality it names, on people granted and refused and on the grant rate.
+ *
+ * Output: src/data/live/grant-rates-nationality.json (committed). After running it, bring the
+ * finding's prose into line: tests/grant-rates.test.ts names each sentence that no longer agrees.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import xlsx from "../lib/xlsx.mjs";
 
-const SOURCE = path.resolve("data/raw/uk_routes/asylum-claims-datasets-mar-2026.xlsx");
+const RAW = path.resolve("data/raw/uk_routes");
 const OUTPUT = path.resolve("src/data/live/grant-rates-nationality.json");
+const POOLED_FROM = 2020;
+const MIN_DECISIONS = 50;
+const HIGH_PCT = 75;
+const LOW_PCT = 25;
+/** Percentage points between the two windows before a nationality is named as sharply different. */
+const SHARP_POINTS = 20;
+const COHORT = { from: 2015, to: 2023 };
+/** Rows of the nationality column that are not a nationality. They stay in every total. */
+const NOT_A_NATIONALITY = new Set(["Refugee", "Stateless", "Stateless person", "Other and unknown", "Other"]);
 
-console.log("Reading Asy_D02 (asylum initial decisions by nationality)...");
-const wb = xlsx.readFile(SOURCE, { raw: false });
-const ws = wb.Sheets["Data_Asy_D02"];
-const rows = xlsx.utils.sheet_to_json(ws, { range: 1, raw: false, defval: "" });
-console.log(`  ${rows.length} rows`);
+const manifest = JSON.parse(readFileSync("data/raw/manifests/uk_routes.json", "utf8"));
+const source = (sourceId) => {
+  const file = manifest.files.find((entry) => entry.sourceId === sourceId);
+  if (!file) throw new Error(`uk_routes manifest has no ${sourceId}`);
+  return file;
+};
+const claims = source("asylum_claims");
+const outcome = source("asylum_outcome_analysis");
+const summaryFile = claims.fileName.replace("asylum-claims-datasets", "asylum-summary").replace(/\.xlsx$/, "-tables.ods");
 
-function safeInt(v) {
-  const n = parseInt(String(v).replace(/,/g, "").trim());
-  return isNaN(n) ? 0 : n;
+function open(fileName, expectedSha) {
+  const file = path.join(RAW, fileName);
+  if (!existsSync(file)) throw new Error(`${file} is missing: npm run fetch:grantrates`);
+  const bytes = readFileSync(file);
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  if (expectedSha && sha256 !== expectedSha) throw new Error(`${fileName}: sha256 is not the manifest's`);
+  return { book: xlsx.read(bytes), sha256 };
 }
-
-// Aggregate by nationality: grants, refusals, total decisions
-// Use recent data only (2020 to the last quarter in the file) for current grant rates
-// Use full history for volume rankings
-const byNationality = {};  // nationality → { grants, refusals, withdrawn, admin, total, region }
-const byNationalityRecent = {};  // Same but 2020 onwards
-const byNationalityYear = {};  // nationality → year → { grants, refusals, total }
-// "2026 Q1" and so on: the last quarter in the file, which sets the end of the recent period.
-const lastQuarter = rows.map((row) => String(row.Quarter || "").trim()).filter((q) => /^\d{4} Q[1-4]$/.test(q)).sort().at(-1);
-if (!lastQuarter) throw new Error("Asy_D02: no readable quarter");
-const RECENT_PERIOD = `January 2020 to ${["March", "June", "September", "December"][Number(lastQuarter.at(-1)) - 1]} ${lastQuarter.slice(0, 4)}`;
-const byYearAll = {};  // year → { grants, refusals, total }
-
-for (const row of rows) {
-  const year = parseInt(row.Year);
-  const nationality = String(row.Nationality || "").trim();
-  const region = String(row.Region || "").trim();
-  const outcomeGroup = String(row["Case outcome group"] || "").trim();
-  const applicantType = String(row["Applicant type"] || "").trim();
-  const age = String(row.Age || "").trim();
-  const sex = String(row.Sex || "").trim();
-  const decisions = safeInt(row.Decisions);
-
-  if (!nationality || !year || decisions === 0) continue;
-  // Pre-2009 data has "Total" rows; post-2009 is fully disaggregated.
-  // For pre-2009: use Total rows only (to avoid double-counting).
-  // For post-2009: sum all disaggregated rows.
-  if (year < 2009) {
-    if (age !== "Total (pre-2009)") continue;
-    if (sex !== "Total (pre-2009)") continue;
-  }
-  // Skip aggregate nationality rows
-  if (nationality === "Total" || nationality.startsWith("Total ") || nationality === "Other") continue;
-  if (nationality.includes("(excluding")) continue;
-  // "Refugee" is a status, not a nationality — these are re-decisions for already-recognized refugees
-  if (nationality === "Refugee" || nationality === "Stateless" || nationality === "Stateless person") continue;
-
-  const isGrant = outcomeGroup === "Grant of Protection" || outcomeGroup === "Grant of Other Leave";
-  const isRefusal = outcomeGroup === "Refused";
-  const isWithdrawn = outcomeGroup === "Withdrawn";
-  const isAdmin = outcomeGroup === "Administrative Outcome";
-
-  // All-time
-  if (!byNationality[nationality]) {
-    byNationality[nationality] = { grants: 0, refusals: 0, withdrawn: 0, admin: 0, total: 0, region };
-  }
-  const nat = byNationality[nationality];
-  nat.total += decisions;
-  if (isGrant) nat.grants += decisions;
-  if (isRefusal) nat.refusals += decisions;
-  if (isWithdrawn) nat.withdrawn += decisions;
-  if (isAdmin) nat.admin += decisions;
-
-  // Recent: 2020 to the last quarter in the file
-  if (year >= 2020) {
-    if (!byNationalityRecent[nationality]) {
-      byNationalityRecent[nationality] = { grants: 0, refusals: 0, withdrawn: 0, admin: 0, total: 0, region };
-    }
-    const r = byNationalityRecent[nationality];
-    r.total += decisions;
-    if (isGrant) r.grants += decisions;
-    if (isRefusal) r.refusals += decisions;
-    if (isWithdrawn) r.withdrawn += decisions;
-    if (isAdmin) r.admin += decisions;
-  }
-
-  // By year (for time series)
-  if (year >= 2015) {
-    const yk = `${nationality}|${year}`;
-    if (!byNationalityYear[yk]) byNationalityYear[yk] = { grants: 0, refusals: 0, total: 0 };
-    const ny = byNationalityYear[yk];
-    ny.total += decisions;
-    if (isGrant) ny.grants += decisions;
-    if (isRefusal) ny.refusals += decisions;
-
-    if (!byYearAll[year]) byYearAll[year] = { grants: 0, refusals: 0, total: 0 };
-    byYearAll[year].total += decisions;
-    if (isGrant) byYearAll[year].grants += decisions;
-    if (isRefusal) byYearAll[year].refusals += decisions;
-  }
+const grid = (book, sheet) => {
+  if (!book.Sheets[sheet]) throw new Error(`No sheet ${sheet}`);
+  return xlsx.utils.sheet_to_json(book.Sheets[sheet], { header: 1, raw: true, defval: "" });
+};
+function count(value, where) {
+  const n = typeof value === "number" ? value : Number(String(value).replace(/,/g, "").trim() || NaN);
+  if (!Number.isInteger(n) || n < 0) throw new Error(`${where}: "${value}" is not a count`);
+  return n;
 }
+const round1 = (n) => Math.round(n * 10) / 10;
+const exactPct = (d) => (d.grants / (d.grants + d.refusals)) * 100;
+const withRate = (d) => ({ grants: d.grants, refusals: d.refusals, decisions: d.grants + d.refusals, grantRatePct: round1(exactPct(d)) });
 
-// Build league table: grant rate = grants / (grants + refusals) × 100
-// Only include nationalities with 50+ substantive decisions (recent period)
-const leagueTable = [];
-for (const [nat, data] of Object.entries(byNationalityRecent)) {
-  const substantive = data.grants + data.refusals;
-  if (substantive < 50) continue;
+// ── Asy_D02 ──
+const d02 = open(claims.fileName, claims.fileSha256);
+const d02Rows = grid(d02.book, "Data_Asy_D02");
+const HEAD = ["Year", "Quarter", "Nationality", "Region", "Case outcome group", "Case outcome", "Age", "Sex", "Applicant type", "UASC", "Decisions"];
+if (JSON.stringify(d02Rows[1].slice(0, HEAD.length)) !== JSON.stringify(HEAD)) throw new Error(`Asy_D02 header changed: ${d02Rows[1]}`);
 
-  const grantRate = Math.round(data.grants / substantive * 1000) / 10;
-  leagueTable.push({
-    nationality: nat,
-    region: data.region,
-    grantRatePct: grantRate,
-    grants: data.grants,
-    refusals: data.refusals,
-    substantiveDecisions: substantive,
-    totalDecisions: data.total,
-    withdrawn: data.withdrawn,
-    administrativeOutcomes: data.admin
-  });
-}
+const rows = d02Rows.slice(2).flatMap((r, i) => {
+  if (!/^\d{4} Q[1-4]$/.test(String(r[1]))) return [];
+  return [{
+    year: Number(r[0]), quarter: String(r[1]), nationality: String(r[2]).trim(), region: String(r[3]).trim(),
+    group: r[4], age: r[6], sex: r[7], main: r[8] === "Main Applicant", decisions: count(r[10], `Asy_D02 row ${i + 3}`)
+  }];
+});
+const GROUPS = new Set(["Grant of Protection", "Grant of Other Leave", "Refused", "Withdrawn", "Administrative Outcome"]);
+const quarters = [...new Set(rows.map((r) => r.quarter))].sort();
+const window = quarters.slice(-4);
+const lastQuarter = window.at(-1);
+const MONTH_END = { 1: "March", 2: "June", 3: "September", 4: "December" };
+const MONTH_START = { 1: "January", 2: "April", 3: "July", 4: "October" };
+const monthOf = (quarter, names) => `${names[quarter.at(-1)]} ${quarter.slice(0, 4)}`;
 
-leagueTable.sort((a, b) => b.grantRatePct - a.grantRatePct);
-
-// Top claimants by volume (all-time)
-const volumeRanking = Object.entries(byNationality)
-  .map(([nat, d]) => ({
-    nationality: nat,
-    region: d.region,
-    totalDecisions: d.total,
-    grants: d.grants,
-    refusals: d.refusals,
-    grantRatePct: (d.grants + d.refusals) > 0
-      ? Math.round(d.grants / (d.grants + d.refusals) * 1000) / 10
-      : null
-  }))
-  .filter(d => d.totalDecisions >= 100)
-  .sort((a, b) => b.totalDecisions - a.totalDecisions);
-
-// Time series for top 15 nationalities by recent volume
-const topNationalities = volumeRanking
-  .filter(d => byNationalityRecent[d.nationality]?.total >= 200)
-  .slice(0, 15)
-  .map(d => d.nationality);
-
-const timeSeries = {};
-for (const nat of topNationalities) {
-  timeSeries[nat] = {};
-  for (let y = 2015; y <= 2025; y++) {
-    const yk = `${nat}|${y}`;
-    const d = byNationalityYear[yk];
-    if (d && d.total > 0) {
-      const sub = d.grants + d.refusals;
-      timeSeries[nat][y] = {
-        total: d.total,
-        grants: d.grants,
-        refusals: d.refusals,
-        grantRatePct: sub > 0 ? Math.round(d.grants / sub * 1000) / 10 : null
-      };
-    }
+function tally(keep) {
+  const out = new Map();
+  const total = { grants: 0, refusals: 0 };
+  for (const r of rows) {
+    if (!keep(r)) continue;
+    if (!GROUPS.has(r.group)) throw new Error(`Asy_D02: unknown case outcome group "${r.group}"`);
+    const side = r.group.startsWith("Grant") ? "grants" : r.group === "Refused" ? "refusals" : null;
+    if (!side) continue;
+    if (!out.has(r.nationality)) out.set(r.nationality, { region: r.region, grants: 0, refusals: 0 });
+    out.get(r.nationality)[side] += r.decisions;
+    total[side] += r.decisions;
   }
+  return { byNationality: out, total };
 }
+const inWindow = (r) => window.includes(r.quarter);
+const latest = tally((r) => r.main && inWindow(r));
+const pooled = tally((r) => r.main && r.year >= POOLED_FROM);
+const latestPeople = tally(inWindow);
 
-// Overall annual grant rates
-const annualOverall = {};
-for (const [y, d] of Object.entries(byYearAll)) {
-  const sub = d.grants + d.refusals;
-  annualOverall[y] = {
-    total: d.total,
-    grants: d.grants,
-    refusals: d.refusals,
-    grantRatePct: sub > 0 ? Math.round(d.grants / sub * 1000) / 10 : null
+// ── Reconcile to Asy_00b ──
+const summary = open(summaryFile);
+const s00b = grid(summary.book, "Asy_00b");
+const headAt = s00b.findIndex((r) => r[0] === "Nationality");
+const want = ["Grants of protection or other leave", "Refusals", "Grant rate at initial decision (cases)"];
+const cols = want.map((label) => s00b[headAt]?.indexOf(label) ?? -1);
+if (headAt < 0 || cols.includes(-1)) throw new Error("Asy_00b: header changed");
+const edition = `year ending ${monthOf(lastQuarter, MONTH_END)}`;
+if (!String(s00b[0][0]).includes(`the ${edition}`)) throw new Error(`Asy_00b is not for the ${edition}: ${s00b[0][0]}`);
+let named = 0;
+let published = null;
+for (const r of s00b.slice(headAt + 1)) {
+  const name = String(r[0]).trim();
+  if (!name || name === "Other") continue;
+  const people = name === "Total" ? latestPeople.total : latestPeople.byNationality.get(name);
+  const cases = name === "Total" ? latest.total : latest.byNationality.get(name);
+  if (!people || !cases) throw new Error(`Asy_00b: ${name} is not in Asy_D02`);
+  const [grants, refusals, rate] = cols.map((c) => r[c]);
+  if (people.grants !== grants || people.refusals !== refusals || Math.abs(exactPct(cases) - rate * 100) > 1e-6) {
+    throw new Error(`Asy_00b ${name}: ${grants}, ${refusals}, ${rate} against ${people.grants}, ${people.refusals}, ${exactPct(cases) / 100}`);
+  }
+  if (name === "Total") published = { grants, refusals, grantRatePct: round1(rate * 100) };
+  else named += 1;
+}
+if (!published || named < 10) throw new Error("Asy_00b: too few rows to reconcile");
+
+// ── The table: every nationality with enough decisions in the latest year ──
+const isNationality = ([name]) => !NOT_A_NATIONALITY.has(name);
+const enough = ([, d]) => d.grants + d.refusals >= MIN_DECISIONS;
+const byRate = (a, b) => b.exact - a.exact || a.nationality.localeCompare(b.nationality);
+const strip = ({ exact, ...row }) => row;
+const table = [...latest.byNationality].filter(isNationality).filter(enough).map(([nationality, d]) => {
+  const p = pooled.byNationality.get(nationality);
+  return {
+    exact: exactPct(d), nationality, region: d.region, ...withRate(d), pooled: withRate(p),
+    sharplyDifferent: Math.abs(exactPct(d) - exactPct(p)) >= SHARP_POINTS
   };
-}
+}).sort(byRate);
+const tooFew = [...pooled.byNationality].filter(isNationality).filter(enough)
+  .filter(([name]) => !table.some((row) => row.nationality === name))
+  .map(([nationality, p]) => {
+    const d = latest.byNationality.get(nationality) ?? { grants: 0, refusals: 0 };
+    return { nationality, grants: d.grants, refusals: d.refusals, decisions: d.grants + d.refusals, pooled: withRate(p) };
+  }).sort((a, b) => a.nationality.localeCompare(b.nationality));
+const notNationalities = [...latest.byNationality].filter((entry) => !isNationality(entry))
+  .map(([label, d]) => ({ label, grants: d.grants, refusals: d.refusals }));
 
-// Summary stats
-const highest = leagueTable[0];
-const lowest = leagueTable[leagueTable.length - 1];
-const genuineRefugees = leagueTable.filter(d => d.grantRatePct >= 75);
-const likelyEconomic = leagueTable.filter(d => d.grantRatePct < 25);
+// ── Asy_D04: the same claims at initial decision and at latest outcome ──
+const d04 = open(outcome.fileName, outcome.fileSha256);
+const d04Rows = grid(d04.book, "Data_Asy_D04");
+const at = (label) => {
+  const i = d04Rows[1].indexOf(label);
+  if (i < 0) throw new Error(`Asy_D04: no column "${label}"`);
+  return i;
+};
+const C = {
+  year: at("Year of Claim"), nationality: at("Nationality"),
+  initial: [at("Initial: Grants of Protection"), at("Initial: Grants of Other Leave"), at("Initial: Refusals")],
+  latest: [at("Latest: Grants of Protection"), at("Latest: Grants of Other Leave"), at("Latest: Refusals")]
+};
+const notes = grid(d04.book, "Notes").map((r) => r.join(" ").trim());
+const asAt = notes.map((n) => /latest case outcomes on asylum claims as at (\w+ \d{4})/.exec(n)?.[1]).find(Boolean);
+if (!asAt) throw new Error("Asy_D04: no 'as at' note");
+const emptyCohort = () => ({ initial: { grants: 0, refusals: 0 }, latest: { grants: 0, refusals: 0 } });
+const cohort = new Map();
+const cohortTotal = emptyCohort();
+d04Rows.slice(2).forEach((r, i) => {
+  const year = Number(r[C.year]);
+  if (!(year >= COHORT.from && year <= COHORT.to)) return;
+  const name = String(r[C.nationality]).trim();
+  if (/^Total/.test(name)) throw new Error("Asy_D04: a total row would be counted twice");
+  if (!cohort.has(name)) cohort.set(name, emptyCohort());
+  for (const target of [cohort.get(name), cohortTotal]) {
+    for (const stage of ["initial", "latest"]) {
+      const [prot, other, refused] = C[stage].map((c) => count(r[c], `Asy_D04 row ${i + 3}`));
+      target[stage].grants += prot + other;
+      target[stage].refusals += refused;
+    }
+  }
+});
+const outcomeRow = (d) => {
+  const initial = withRate(d.initial);
+  const end = withRate(d.latest);
+  return { initial, latest: end, changePoints: round1(exactPct(d.latest) - exactPct(d.initial)) };
+};
+const outcomeRows = [...cohort].filter(isNationality)
+  .filter(([, d]) => [d.initial, d.latest].every((s) => s.grants + s.refusals >= MIN_DECISIONS))
+  .map(([nationality, d]) => ({ nationality, ...outcomeRow(d) }))
+  .sort((a, b) => b.latest.grantRatePct - a.latest.grantRatePct || a.nationality.localeCompare(b.nationality));
+const rises = [...cohort].filter(([name]) => outcomeRows.some((row) => row.nationality === name))
+  .map(([, d]) => exactPct(d.latest) - exactPct(d.initial)).filter((change) => change > 0);
+
+// ── Every initial decision since 2001, dependants and withdrawals included. No page reads this:
+// it is the weighting scripts/model/integrate_asylum_ethnicity.mjs expects. ──
+const all = new Map();
+for (const r of rows) {
+  if (!isNationality([r.nationality]) || /^Total/.test(r.nationality)) continue;
+  // Rows before 2009 carry age and sex totals only; later rows are fully split.
+  if (r.year < 2009 && (r.age !== "Total (pre-2009)" || r.sex !== "Total (pre-2009)")) continue;
+  if (!all.has(r.nationality)) all.set(r.nationality, { region: r.region, total: 0, grants: 0, refusals: 0 });
+  const d = all.get(r.nationality);
+  d.total += r.decisions;
+  if (r.group.startsWith("Grant")) d.grants += r.decisions;
+  if (r.group === "Refused") d.refusals += r.decisions;
+}
+const volumeRanking = [...all].map(([nationality, d]) => ({
+  nationality, region: d.region, totalDecisions: d.total, grants: d.grants, refusals: d.refusals,
+  grantRatePct: d.grants + d.refusals > 0 ? round1(exactPct(d)) : null
+})).sort((a, b) => b.totalDecisions - a.totalDecisions).slice(0, 50);
 
 const output = {
-  generatedAt: new Date().toISOString(),
-  source: "Home Office Immigration Statistics: Asylum initial decisions (Asy_D02), year ending March 2026 release (21 May 2026)",
-  recentPeriod: RECENT_PERIOD,
-  methodology: `Grant rate = (grants of protection + grants of other leave) / (grants + refusals) × 100. Excludes withdrawn cases and administrative outcomes from denominator (substantive decisions only). Recent period = decisions made from ${RECENT_PERIOD}. Minimum 50 substantive decisions for league table inclusion. 'Refugee' and 'Stateless person' status entries excluded as they are not nationalities.`,
-  caveats: [
-    "These are INITIAL decision grant rates only. Many refusals are overturned on appeal, the true grant rate (after appeals) is significantly higher for some nationalities.",
-    "Grant rate measures what proportion of substantive decisions are positive. It does not account for withdrawn cases or administrative outcomes, which can represent a large share of total decisions for some nationalities.",
-    "Post-2009 data is fully disaggregated by age, sex, applicant type, and UASC status. All rows are summed to produce totals, there are no subtotal rows in the source data.",
-    "Dependant applicants are included alongside main applicants. Dependants generally receive the same outcome as the main applicant."
-  ],
-  summary: {
-    nationalitiesInLeagueTable: leagueTable.length,
-    highestGrantRate: { nationality: highest?.nationality, rate: highest?.grantRatePct, decisions: highest?.substantiveDecisions },
-    lowestGrantRate: { nationality: lowest?.nationality, rate: lowest?.grantRatePct, decisions: lowest?.substantiveDecisions },
-    genuineRefugeeNationalities: genuineRefugees.length,
-    likelyEconomicMigrationNationalities: likelyEconomic.length,
-    topClaimantAllTime: volumeRanking[0]?.nationality,
-    topClaimantRecentVolume: leagueTable.sort((a, b) => b.substantiveDecisions - a.substantiveDecisions)[0]?.nationality
+  $note: "Built by scripts/model/extract_grant_rates.mjs. Never edit by hand.",
+  source: {
+    publisher: "Home Office", title: "Immigration system statistics", edition, published: manifest.releaseDate,
+    releasePage: manifest.releasePage, dataTables: manifest.landing,
+    table: "Asy_D02", tableTitle: "Asylum initial decisions", url: claims.sourceUrl, sha256: d02.sha256
   },
-  leagueTable: leagueTable.sort((a, b) => b.grantRatePct - a.grantRatePct),
-  volumeRanking: volumeRanking.slice(0, 50),
-  timeSeries,
-  annualOverall
+  basis: "Main applicants. Grants of protection or other leave, divided by those grants plus refusals. Withdrawn claims and administrative outcomes are left out.",
+  minDecisions: MIN_DECISIONS,
+  thresholds: { highPct: HIGH_PCT, lowPct: LOW_PCT, sharpPoints: SHARP_POINTS },
+  latestYear: { label: edition, from: monthOf(window[0], MONTH_START), to: monthOf(lastQuarter, MONTH_END), quarters: window, ...withRate(latest.total) },
+  pooledPeriod: { label: `January ${POOLED_FROM} to ${monthOf(lastQuarter, MONTH_END)}`, ...withRate(pooled.total) },
+  reconciliation: { table: "Asy_00b", file: summaryFile, sha256: summary.sha256, nationalitiesChecked: named, peopleGranted: published.grants, peopleRefused: published.refusals, grantRatePct: published.grantRatePct },
+  summary: {
+    nationalities: table.length,
+    highGrantRateNationalities: table.filter((row) => row.exact >= HIGH_PCT).length,
+    lowGrantRateNationalities: table.filter((row) => row.exact < LOW_PCT).length,
+    noGrantNationalities: table.filter((row) => row.grants === 0).length
+  },
+  table: table.map(strip),
+  tooFewInLatestYear: tooFew,
+  notNationalities,
+  outcomeAnalysis: {
+    table: "Asy_D04", tableTitle: "Outcome analysis of asylum claims", edition, url: outcome.sourceUrl, sha256: d04.sha256,
+    claimYears: `${COHORT.from} to ${COHORT.to}`, asAt, minDecisions: MIN_DECISIONS,
+    total: outcomeRow(cohortTotal), nationalitiesThatRise: rises.length,
+    averageRisePoints: round1(rises.reduce((sum, change) => sum + change, 0) / rises.length),
+    rows: outcomeRows
+  },
+  volumeRanking
 };
+writeFileSync(OUTPUT, `${JSON.stringify(output, null, 2)}\n`, "utf8");
 
-// ── ASY_D04: Outcome Analysis — Initial + Appeal (True Grant Rate) ──
-const OUTCOME_SOURCE = path.resolve("data/raw/uk_routes/outcome-analysis-asylum-claims-datasets-mar-2026.xlsx");
-console.log("\n\n=== OUTCOME ANALYSIS (Asy_D04): True Grant Rates ===");
-console.log(`Reading ${OUTCOME_SOURCE}...`);
-
-try {
-  const wbOutcome = xlsx.readFile(OUTCOME_SOURCE, { raw: false });
-  const wsOutcome = wbOutcome.Sheets["Data_Asy_D04"];
-  const outcomeRows = xlsx.utils.sheet_to_json(wsOutcome, { header: 1, raw: false, defval: "" });
-  console.log(`  ${outcomeRows.length} rows`);
-
-  // Row 0 is title, row 1 is headers
-  // Columns (YE Mar 2026 release): Year of Claim, Nationality, Region, Claims,
-  //   Initial Decisions, Initial: Grants of Protection, Initial: Grants of Other Leave,
-  //   Initial: Refusals, Initial: Withdrawals, Initial: Administrative Outcomes, Initial: Not yet known,
-  //   Enforced Returns, Voluntary Returns, (3x Voluntary subsets at 13,14,15),
-  //   Latest: Grants of Protection, Latest: Grants of Other Leave,
-  //   Latest: Refusals, Latest: Withdrawals, Latest: Administrative Outcomes, Latest: Not yet known
-  // Note: cols 1 and 2 (Nationality, Region) were swapped vs the Dec 2025 release.
-
-  // Aggregate by nationality (recent claim years 2020-2024 for stable latest outcomes)
-  const outcomeByNat = {};
-  for (let i = 2; i < outcomeRows.length; i++) {
-    const row = outcomeRows[i];
-    const year = parseInt(row[0]);
-    const nationality = String(row[1] || "").trim();
-    if (!year || !nationality) continue;
-    if (nationality === "Total" || nationality.startsWith("Total ") || nationality === "Other" || nationality === "Refugee" || nationality === "Stateless person") continue;
-    if (nationality.includes("(excluding")) continue;
-
-    // Use claims from 2015-2023 (older claims have more settled outcomes)
-    if (year < 2015 || year > 2023) continue;
-
-    const claims = safeInt(row[3]);
-    const initialDecisions = safeInt(row[4]);
-    const initialGrantsProt = safeInt(row[5]);
-    const initialGrantsOther = safeInt(row[6]);
-    const initialRefusals = safeInt(row[7]);
-    const initialWithdrawn = safeInt(row[8]);
-    const latestGrantsProt = safeInt(row[16]);
-    const latestGrantsOther = safeInt(row[17]);
-    const latestRefusals = safeInt(row[18]);
-    const latestWithdrawn = safeInt(row[19]);
-    const latestAdmin = safeInt(row[20]);
-    const latestNotYetKnown = safeInt(row[21]);
-
-    if (!outcomeByNat[nationality]) {
-      outcomeByNat[nationality] = {
-        claims: 0, initialDecisions: 0,
-        initialGrants: 0, initialRefusals: 0, initialWithdrawn: 0,
-        latestGrants: 0, latestRefusals: 0, latestWithdrawn: 0,
-        latestNotYetKnown: 0
-      };
-    }
-    const d = outcomeByNat[nationality];
-    d.claims += claims;
-    d.initialDecisions += initialDecisions;
-    d.initialGrants += initialGrantsProt + initialGrantsOther;
-    d.initialRefusals += initialRefusals;
-    d.initialWithdrawn += initialWithdrawn;
-    d.latestGrants += latestGrantsProt + latestGrantsOther;
-    d.latestRefusals += latestRefusals;
-    d.latestWithdrawn += latestWithdrawn;
-    d.latestNotYetKnown += latestNotYetKnown;
-  }
-
-  // Compute true grant rates and merge into league table
-  const trueGrantRates = {};
-  for (const [nat, d] of Object.entries(outcomeByNat)) {
-    const initialSub = d.initialGrants + d.initialRefusals;
-    const latestSub = d.latestGrants + d.latestRefusals;
-    if (latestSub < 50) continue;
-
-    const initialRate = initialSub > 0 ? Math.round(d.initialGrants / initialSub * 1000) / 10 : null;
-    const latestRate = Math.round(d.latestGrants / latestSub * 1000) / 10;
-    const appealUplift = (initialRate !== null) ? Math.round((latestRate - initialRate) * 10) / 10 : null;
-
-    trueGrantRates[nat] = {
-      claims: d.claims,
-      initialGrantRatePct: initialRate,
-      trueGrantRatePct: latestRate,
-      appealUpliftPp: appealUplift,
-      latestGrants: d.latestGrants,
-      latestRefusals: d.latestRefusals,
-      latestSubstantive: latestSub,
-      latestNotYetKnown: d.latestNotYetKnown,
-      pctResolved: Math.round((1 - d.latestNotYetKnown / Math.max(d.claims, 1)) * 1000) / 10
-    };
-  }
-
-  // Merge true grant rates into league table entries
-  for (const entry of output.leagueTable) {
-    const tgr = trueGrantRates[entry.nationality];
-    if (tgr) {
-      entry.trueGrantRatePct = tgr.trueGrantRatePct;
-      entry.appealUpliftPp = tgr.appealUpliftPp;
-      entry.latestGrants = tgr.latestGrants;
-      entry.latestRefusals = tgr.latestRefusals;
-      entry.latestSubstantive = tgr.latestSubstantive;
-      entry.pctResolved = tgr.pctResolved;
-    }
-  }
-
-  // Add outcome analysis metadata to output
-  output.outcomeAnalysis = {
-    source: "Home Office Immigration Statistics: Outcome analysis (Asy_D04), year ending March 2026 release (21 May 2026)",
-    claimYears: "2015-2023",
-    methodology: "True grant rate = (latest grants of protection + other leave) / (latest grants + latest refusals) × 100. 'Latest' outcome includes appeal results and all subsequent decisions. Main applicants only. Claim years 2015-2023 used so most cases have settled outcomes.",
-    nationalitiesWithTrueRate: Object.keys(trueGrantRates).length,
-    trueGrantRates
-  };
-
-  // The two tables give different initial rates for one nationality. Say why, with Iran as the
-  // example, from the figures just computed, so the note cannot drift from the data.
-  const iranD02 = output.leagueTable.find((entry) => entry.nationality === "Iran");
-  const iranD04 = trueGrantRates["Iran"];
-  if (iranD02 && iranD04) {
-    output.caveats.splice(1, 0,
-      `Rates after appeals come from a different Home Office table, Asy_D04, which follows main applicants who claimed asylum from 2015 to 2023, so they are compared with that table's own initial rate. For Iran, the initial grant rate was ${iranD02.grantRatePct.toFixed(1)}% on decisions made from ${RECENT_PERIOD}, main applicants and dependants together (Asy_D02). Among main applicants who claimed from 2015 to 2023 it was ${iranD04.initialGrantRatePct.toFixed(1)}% at initial decision and ${iranD04.trueGrantRatePct.toFixed(1)}% at latest outcome (Asy_D04).`
-    );
-  }
-
-  // Print biggest appeal uplifts
-  const bigUplift = Object.entries(trueGrantRates)
-    .filter(([, d]) => d.appealUpliftPp !== null && d.latestSubstantive >= 200)
-    .sort(([, a], [, b]) => b.appealUpliftPp - a.appealUpliftPp);
-
-  console.log(`\nTrue grant rates computed for ${Object.keys(trueGrantRates).length} nationalities`);
-  console.log(`\nBiggest appeal uplifts (≥200 decisions):`);
-  for (const [nat, d] of bigUplift.slice(0, 15)) {
-    console.log(`  ${nat}: ${d.initialGrantRatePct}% → ${d.trueGrantRatePct}% (+${d.appealUpliftPp}pp)`);
-  }
-
-  // Summary stats
-  const withUplift = bigUplift.filter(([, d]) => d.appealUpliftPp > 0);
-  const avgUplift = withUplift.length > 0
-    ? Math.round(withUplift.reduce((s, [, d]) => s + d.appealUpliftPp, 0) / withUplift.length * 10) / 10
-    : 0;
-  console.log(`\n${withUplift.length} nationalities see appeal uplift (avg +${avgUplift}pp)`);
-
-  output.summary.avgAppealUpliftPp = avgUplift;
-  output.summary.nationalitiesWithAppealData = Object.keys(trueGrantRates).length;
-
-} catch (err) {
-  console.log(`  Warning: Could not read outcome analysis file: ${err.message}`);
-  console.log("  Continuing without true grant rates.");
-}
-
-writeFileSync(OUTPUT, JSON.stringify(output, null, 2), "utf8");
-
-// Print summary
-console.log(`\nGrant Rate League Table (${RECENT_PERIOD})`);
-console.log(`====================================`);
-console.log(`Nationalities with 50+ decisions: ${leagueTable.length}`);
-console.log(`\nHighest grant rates (genuine refugees):`);
-for (const d of leagueTable.sort((a, b) => b.grantRatePct - a.grantRatePct).slice(0, 15)) {
-  console.log(`  ${d.nationality}: ${d.grantRatePct}% (${d.grants}/${d.substantiveDecisions})`);
-}
-console.log(`\nLowest grant rates (likely economic migration):`);
-for (const d of leagueTable.sort((a, b) => a.grantRatePct - b.grantRatePct).slice(0, 15)) {
-  console.log(`  ${d.nationality}: ${d.grantRatePct}% (${d.grants}/${d.substantiveDecisions})`);
-}
-console.log(`\nTop claimants by volume (all-time):`);
-for (const d of volumeRanking.slice(0, 10)) {
-  console.log(`  ${d.nationality}: ${d.totalDecisions.toLocaleString()} decisions (${d.grantRatePct}% granted)`);
-}
-console.log(`\n${genuineRefugees.length} nationalities with 75%+ grant rate (genuine refugees)`);
-console.log(`${likelyEconomic.length} nationalities with <25% grant rate (likely economic migration)`);
+const line = (row) => `  ${row.nationality}: ${row.grantRatePct}% (${row.grants} of ${row.decisions}); pooled ${row.pooled.grantRatePct}%`;
+console.log(`Asy_00b reproduced: total ${published.grantRatePct}% and ${named} nationalities.`);
+console.log(`${edition}: ${latest.total.grants} grants, ${latest.total.refusals} refusals of main applicants.`);
+console.log(`${table.length} nationalities with ${MIN_DECISIONS} or more decisions.`);
+console.log(`\n${HIGH_PCT}% or more granted: ${output.summary.highGrantRateNationalities}`);
+table.filter((row) => row.exact >= HIGH_PCT).forEach((row) => console.log(line(row)));
+console.log(`\nUnder ${LOW_PCT}% granted: ${output.summary.lowGrantRateNationalities}`);
+table.filter((row) => row.exact < LOW_PCT).forEach((row) => console.log(line(row)));
+console.log(`\n${SHARP_POINTS} points or more from the pooled rate:`);
+table.filter((row) => row.sharplyDifferent).forEach((row) => console.log(line(row)));
 console.log(`\nOutput: ${OUTPUT}`);

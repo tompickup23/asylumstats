@@ -11,7 +11,7 @@ import { getSeriesDelta } from "../lib/route-analytics";
 import { getCollection } from "astro:content";
 import { getSignificantDemographicShifts, areasBelowFiftyBy, nationalGroupShare } from "../lib/ethnic-projections";
 import { decadePhrase } from "../lib/crossing";
-import grantRateData from "../data/live/grant-rates-nationality.json";
+import NationalGrantRates from "../components/NationalGrantRates.astro";
 import schoolValidationData from "../data/live/school-validation.json";
 import { figureAttrs } from "../lib/figure-manifest";
 import { buildNationalDataset } from "../lib/datasets";
@@ -84,26 +84,6 @@ const wbBelow50Count = areasBelowFiftyBy(2051).total;
 
 const significantShifts = getSignificantDemographicShifts(2051);
 
-const grantRates = grantRateData as any;
-const topGrantRates = (grantRates.leagueTable || []).slice(0, 8);
-const bottomGrantRates = [...(grantRates.leagueTable || [])].sort((a: any, b: any) => a.grantRatePct - b.grantRatePct).slice(0, 8);
-const topClaimants = (grantRates.volumeRanking || []).slice(0, 8);
-const hasAppealData = grantRates.summary?.nationalitiesWithAppealData > 0;
-// The after-appeals rates come from Asy_D04 (main applicants, by year of claim), so the initial
-// rate shown beside them is that table's own. The league table's grantRatePct is Asy_D02 (all
-// decisions since 2020, dependants included): set beside an Asy_D04 rate it is not an uplift.
-const appealInitialRate = (row: any) => {
-  const rate = grantRates.outcomeAnalysis?.trueGrantRates?.[row.nationality]?.initialGrantRatePct;
-  if (typeof rate !== "number") throw new Error(`national: no Asy_D04 initial grant rate for ${row.nationality}`);
-  return rate;
-};
-const appealBasis = `Main applicants who claimed asylum in ${grantRates.outcomeAnalysis?.claimYears?.replace("-", " to ")}: rate at initial decision, then at latest outcome (Asy_D04).`;
-const biggestUplifts = hasAppealData
-  ? (grantRates.leagueTable || [])
-      .filter((r: any) => r.appealUpliftPp > 10 && r.substantiveDecisions >= 200)
-      .sort((a: any, b: any) => b.appealUpliftPp - a.appealUpliftPp)
-      .slice(0, 8)
-  : [];
 const schoolStats = (schoolValidationData as any).validationStats;
 
 const sections = [
@@ -279,136 +259,7 @@ const sections = [
     </div>
   </section>
 
-  <!-- GRANT RATES BY NATIONALITY -->
-  <section id="national-grant-rates" class="section section-anchor">
-    <div class="section-head">
-      <div>
-        <h2>Grant rates by nationality</h2>
-        <p class="lede">
-          {grantRates.summary?.nationalitiesInLeagueTable} nationalities assessed on initial decisions made from {grantRates.recentPeriod}, main applicants and dependants together.{" "}
-          {grantRates.summary?.genuineRefugeeNationalities} with 75%+ grant rate,{" "}
-          {grantRates.summary?.likelyEconomicMigrationNationalities} with under 25%.
-          Initial decisions only. The real protection rate is higher after appeals are counted.
-        </p>
-      </div>
-    </div>
-
-    {/* Grant rate toggle: initial vs after appeals */}
-    <div class="grant-rate-toggle" style="margin-bottom: 0.75rem;">
-      <button class="tab-btn grant-tab active" data-grant-view="initial" aria-pressed="true">Initial decisions</button>
-      <button class="tab-btn grant-tab" data-grant-view="true" aria-pressed="false">After appeals</button>
-    </div>
-
-    <div class="grid-2" id="grant-initial-view">
-      <article class="feature-card">
-        <h3>Highest grant rates</h3>
-        <p class="tiny" style="opacity: 0.6;">Nationalities most likely granted protection (initial decision)</p>
-        <div class="data-list">
-          {topGrantRates.map((row: any) => (
-            <div class="data-row">
-              <span style="font-size: 0.85rem;">{row.nationality}</span>
-              <span class="data-row-value" style="color: var(--accent-success, #a51d5c);">{row.grantRatePct}%</span>
-            </div>
-          ))}
-        </div>
-      </article>
-      <article class="feature-card">
-        <h3>Lowest grant rates</h3>
-        <p class="tiny" style="opacity: 0.6;">Nationalities most likely refused (initial decision)</p>
-        <div class="data-list">
-          {bottomGrantRates.map((row: any) => (
-            <div class="data-row">
-              <span style="font-size: 0.85rem;">{row.nationality}</span>
-              <span class="data-row-value" style="color: var(--critical);">{row.grantRatePct}%</span>
-            </div>
-          ))}
-        </div>
-      </article>
-    </div>
-
-    <div class="grid-2" id="grant-true-view" style="display: none;">
-      <article class="feature-card">
-        <h3>Highest true grant rates</h3>
-        <p class="tiny" style="opacity: 0.6;">After appeals: the real protection rate. {appealBasis}</p>
-        <div class="data-list">
-          {(grantRates.leagueTable || [])
-            .filter((r: any) => r.trueGrantRatePct != null)
-            .sort((a: any, b: any) => b.trueGrantRatePct - a.trueGrantRatePct)
-            .slice(0, 8)
-            .map((row: any) => (
-              <div class="data-row">
-                <span style="font-size: 0.85rem;">{row.nationality}</span>
-                <span class="data-row-meta">
-                  <span style="color: var(--text-muted); font-size: 0.72rem; text-decoration: line-through;">{appealInitialRate(row)}%</span>
-                  <span style="color: var(--accent-success, #a51d5c); font-weight: 600; margin-left: 0.3rem;">{row.trueGrantRatePct}%</span>
-                </span>
-              </div>
-            ))}
-        </div>
-      </article>
-      <article class="feature-card">
-        <h3>Biggest appeal uplifts</h3>
-        <p class="tiny" style="opacity: 0.6;">Where appeals change the story most. {appealBasis}</p>
-        <div class="data-list">
-          {biggestUplifts.map((row: any) => (
-            <div class="data-row">
-              <span style="font-size: 0.85rem;">{row.nationality}</span>
-              <span class="data-row-meta">
-                <span style="color: var(--text-muted); font-size: 0.78rem;">{appealInitialRate(row)}%</span>
-                <span style="color: var(--text-muted); font-size: 0.78rem;"> → </span>
-                <span style="color: var(--accent-success, #a51d5c); font-weight: 600;">{row.trueGrantRatePct}%</span>
-                <span style="color: var(--warning); font-size: 0.72rem; margin-left: 0.3rem;">+{row.appealUpliftPp}pp</span>
-              </span>
-            </div>
-          ))}
-        </div>
-      </article>
-    </div>
-
-    <script>
-      document.querySelectorAll('.grant-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.grant-tab').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
-          btn.classList.add('active');
-          btn.setAttribute('aria-pressed', 'true');
-          const view = btn.getAttribute('data-grant-view');
-          document.getElementById('grant-initial-view')!.style.display = view === 'initial' ? '' : 'none';
-          document.getElementById('grant-true-view')!.style.display = view === 'true' ? '' : 'none';
-        });
-      });
-    </script>
-
-    {/* Appeal uplift data now shown in the toggle above */}
-
-    <article class="feature-card" style="margin-top: 1rem;">
-      <h3>Top claimant nationalities (all time)</h3>
-      <div class="stacked-bars">
-        {topClaimants.map((row: any) => {
-          const maxVol = topClaimants[0]?.totalDecisions || 1;
-          return (
-            <div class="stacked-bar-row">
-              <div class="stacked-bar-label" style="min-width: 8rem;">
-                <span style="font-size: 0.78rem;">{row.nationality}</span>
-              </div>
-              <div class="stacked-bar" style="background: var(--bg-subtle);">
-                <div class="bar-seg asian" style={`width: ${(row.totalDecisions / maxVol) * 100}%`}></div>
-              </div>
-              <div class="stacked-bar-pct" style="min-width: 5rem; text-align: right;">
-                {row.totalDecisions.toLocaleString()} <span class="tiny" style="opacity:0.5">({row.grantRatePct}%)</span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      <details class="method-note" style="margin-top: 0.5rem;">
-        <summary class="tiny" style="cursor: pointer; opacity: 0.6;">Methodology</summary>
-        <p class="tiny" style="margin-top: 0.4rem; opacity: 0.5;">{grantRates.methodology}</p>
-        {(grantRates.caveats || []).map((c: string) => (
-          <p class="tiny" style="margin-top: 0.2rem; opacity: 0.5;">{c}</p>
-        ))}
-      </details>
-    </article>
-  </section>
+  <NationalGrantRates />
 
   <!-- SPENDING -->
   <section id="national-spending" class="section section-anchor">
@@ -602,29 +453,5 @@ const sections = [
     .stat-card {
       padding: 0.9rem 1rem;
     }
-  }
-
-  /* The grant rate toggle had no styles here, so its two labels ran together. */
-  .grant-rate-toggle {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .grant-rate-toggle .tab-btn {
-    min-height: 40px;
-    padding: 0.4rem 0.95rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--bg);
-    color: var(--text-muted);
-    font: inherit;
-    font-size: 0.875rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .grant-rate-toggle .tab-btn.active {
-    border-color: var(--accent);
-    background: var(--accent-wash);
-    color: var(--accent);
   }
 </style>

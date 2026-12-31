@@ -4,7 +4,6 @@ import { join } from "node:path";
 import { fmtInt, formatLongDate, hotelPopulationSeries } from "../src/lib/headline-figures";
 import { loadRouteDashboard } from "../src/lib/route-data";
 import { UK_FRANCE } from "../src/lib/official-figures";
-import grantRates from "../src/data/live/grant-rates-nationality.json";
 
 /**
  * Figures that once read as contradictions because a date or a basis was missing (site audit,
@@ -37,29 +36,6 @@ describe("hotel population", () => {
       expect(text(`findings/${slug}`)).toContain(fmtInt(last.hotel));
     });
   }
-});
-
-describe("grant rates by nationality name their basis", () => {
-  const iran = grantRates.leagueTable.find((row) => row.nationality === "Iran")!;
-  const cohort = grantRates.outcomeAnalysis.trueGrantRates.Iran;
-
-  it("explains the two initial rates with the figures the mart holds", () => {
-    const note = grantRates.caveats.find((caveat) => caveat.includes("Iran"))!;
-    for (const rate of [iran.grantRatePct, cohort.initialGrantRatePct, cohort.trueGrantRatePct]) {
-      expect(note).toContain(`${rate.toFixed(1)}%`);
-    }
-    expect(note).toContain("Asy_D02");
-    expect(note).toContain("Asy_D04");
-    expect(note).toContain(grantRates.recentPeriod);
-  });
-
-  it("sets each after-appeals rate beside the same table's initial rate", () => {
-    for (const row of Object.values(grantRates.outcomeAnalysis.trueGrantRates)) {
-      if (row.initialGrantRatePct === null || row.appealUpliftPp === null) continue;
-      expect(row.trueGrantRatePct - row.initialGrantRatePct).toBeCloseTo(row.appealUpliftPp, 1);
-    }
-    expect(read("src/pages/national.astro").match(/\{appealInitialRate\(row\)\}/g)).toHaveLength(2);
-  });
 });
 
 describe("/routes/ and the UK-France agreement", () => {

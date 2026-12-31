@@ -5,9 +5,11 @@ import CvMethod from "../components/convictions/CvMethod.astro";
 import MoneyMethod from "../components/MoneyMethod.astro";
 import { CONVICTIONS_HUB_PATH } from "../lib/convictions-section";
 import { PROJECTION_MODEL_VERSION } from "../lib/ethnic-projections";
+import { grantRates, outcomeRows, ratePct } from "../lib/grant-rates";
 import asylumFinance from "../data/live/asylum-finance.json";
 import { asylumSystemReadingRules, supportedAsylumReadingRules } from "../lib/asylum-support-logic";
 
+const { outcomeAnalysis } = grantRates;
 const evidenceLayers = [
   {
     title: "Official",
@@ -410,9 +412,9 @@ const methodSections = [
         </p>
       </article>
       <article class="signal-card">
-        <span class="tiny">Grant rates: initial vs after appeals</span>
+        <span class="tiny">Grant rates: initial decision and latest outcome</span>
         <p class="tiny">
-          Home Office Asy_D04 outcome analysis (year ending March 2026) shows initial decision grant rates understate true protection rates. It follows main applicants who claimed from 2015 to 2023, so its initial rates differ from the Asy_D02 rates on the national page, which count decisions made from January 2020 to March 2026 and include dependants. Of the 105 nationalities tracked, 101 see rates rise after appeals, and the average uplift across those 101 is +14.6pp. Largest uplifts: Sri Lanka 26.9%→60.1% (+33pp), DR Congo 33%→60% (+27pp), Iraq 30.9%→57.0% (+26pp), Iran 66.7%→85.8% (+19pp). The site displays both initial and appeal-adjusted rates. An earlier version of this paragraph said 70 nationalities: that count was never right, being neither the 105 tracked nor the 101 that rise.
+          Home Office Asy_D04 outcome analysis ({outcomeAnalysis.edition}) follows main applicants who claimed from {outcomeAnalysis.claimYears}. Across all of them the grant rate was {ratePct(outcomeAnalysis.total.initial.grantRatePct)} at initial decision and {ratePct(outcomeAnalysis.total.latest.grantRatePct)} at latest outcome, as at {outcomeAnalysis.asAt}. Of the {outcomeRows.length} nationalities with {outcomeAnalysis.minDecisions} or more grants and refusals at both stages, {outcomeAnalysis.nationalitiesThatRise} have a higher rate at latest outcome, by an average of {outcomeAnalysis.averageRisePoints} percentage points. The <a href="/national/#national-grant-rates">national page</a> shows these beside the Asy_D02 rates, which count initial decisions made in the {grantRates.latestYear.label}, so the two tables' initial rates differ. An earlier version of this paragraph said 70 nationalities, which was never right.
         </p>
       </article>
     </div>
