@@ -12,7 +12,7 @@ source_url: "https://asylumstats.co.uk/asylum-seeker-crime/"
 source_label: "Asylum Stats register of court cases, as at 31 December 2026, compiled from tribunal decisions, court judgments, official homicide reviews, and news, police, prosecution and court reports"
 summary: "Somalia, Iran, Iraq and Afghanistan are the nationalities given most often in this site's record of UK court cases involving asylum seekers and refugees. The order depends on the source: Somalia comes first in tribunal and court decisions, and Iran, Afghanistan and Iraq come ahead of it in news and other reports. The count is not a rate."
 seo_title: "Asylum seeker crime by nationality: UK court cases"
-seo_description: "The nationalities given in 996 UK court cases involving asylum seekers and refugees, why the source changes the order, and why they are not rates."
+seo_description: "The nationalities given in 996 UK court cases involving asylum seekers and refugees, why the source changes the order and why they are not rates."
 ---
 
 No official figure shows the nationality of asylum seekers convicted of crimes in the UK. This site keeps its own record of court cases where a source says the offender had claimed asylum, was part of a family's claim, or had come as a refugee, before they were convicted. It holds 1,074 cases, and the source gives a nationality in 996 of them.
