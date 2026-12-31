@@ -1,6 +1,7 @@
 ---
 headline: "The most common names on the Home Office's illegal working penalty lists"
 date: "2026-12-29"
+corrected: "2026-12-31"
 category: accountability
 content_type: finding
 stat_value: "Mohammed"
@@ -18,6 +19,8 @@ Each quarter the Home Office publishes a list of some of the civil penalties it 
 Mohammed is the most common first name and Ahmed the most common surname. That is true both for people penalised in their own name and for the directors of companies penalised.
 
 These are the people who run the businesses. They are not the workers. Directors were in post in the period the penalty was listed, and may not have been when the workers were found.
+
+> **Correction, 31 December 2026.** The Home Office removed one company from its April to June 2026 list on 23 December 2026, after we read the lists on 13 December. It is no longer counted: directors fall from 8,119 to 8,118, and those called Mohammed from 531 to 530. No percentage on this page changes. This piece also said that 3,090 sole traders and partners were listed with a first name. That figure includes 45 who have an initial and no first name, so 3,045 have a first name in full. A count of entries on the company register that stood beside one comparison has been taken out, because it counted register entries and not people.
 
 ## Sole traders and partners
 

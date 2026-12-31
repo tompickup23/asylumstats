@@ -1,6 +1,7 @@
 ---
 headline: "Directors of companies fined for illegal working, by nationality"
 date: "2026-12-29"
+corrected: "2026-12-31"
 category: accountability
 content_type: finding
 stat_value: "40%"
@@ -18,6 +19,8 @@ The Home Office lists some of the companies it fines for employing people withou
 We looked at 2,191 companies and found 2,410 directors. 1,434 of them, or 60%, declared British nationality only. 960, or 40%, declared only another nationality. The largest of those groups are Indian (129), Chinese (85), Romanian (75), Iraqi (67) and Turkish (59).
 
 These are the people who run the companies. They are not the workers.
+
+> **Correction, 31 December 2026.** The Home Office removed one company from its April to June 2026 list on 23 December 2026, after we read the lists on 13 December. It is no longer counted: companies fall from 2,192 to 2,191, directors from 2,411 to 2,410, and those who gave British as their only nationality from 1,435 to 1,434. The shares of 60% and 40% do not change. This piece also set the 40% beside a sample figure of 26% and called that a share of directors. It is a share of director posts, in a sample that left out penalised companies and holders of a sponsor licence. The comparison is now made like for like, in the same eight trades: 41% against 26%.
 
 <span id="iw-directors-chart"></span>
 

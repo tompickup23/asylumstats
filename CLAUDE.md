@@ -234,6 +234,10 @@ description inside Google's pixel budget and every link to a page that exists.
   match the Home Office's published figure. `initialGrantRate()` in
   `src/lib/headline-figures.ts` is the one implementation, and a test pins it to the
   published 38% (YE Jun 2026) and 48% (YE Jun 2025).
+- **Grant rates by nationality.** `npm run ingest:grantrates`, by hand after each quarterly release and after
+  `ingest:routes`; not in the refresh job, because the finding's prose is written by a person. Refuses to write
+  unless it reproduces Asy_00b. Read it through `src/lib/grant-rates.ts`. After a rebuild,
+  `tests/grant-rates.test.ts` names each sentence to bring into line.
 - **`/findings/` order** is set by `src/lib/research-sections.ts`: Latest (newest three
   by shown date, news first on a tie), Questions answered, Investigations (`featured:`
   rank in frontmatter), then topic groups with demographics last. The homepage "Latest"
@@ -287,6 +291,10 @@ to use unless it has exactly the store's distinct penalties with the same liable
 - Council company counts do not add up to the total (a company penalised in two councils is in each).
 - Kind is who the penalty was served on, not who owns or runs the business.
 - No company number reaches the mart.
+- **A removal after the store was read.** The penalty mart reads `penalties_all_2026-12-31.csv` and the identity
+  file of the same date. When the Home Office removes an entry after the store was read, write new dated copies of
+  both with that row marked or left out, record it in `removedSinceRead` in `transform-penalty-list-people.mjs`,
+  recount the names, and rebuild both data files. `comparison` in the people file counts director posts, not people.
 
 **Names and directors' nationality** (Tom, 29 Dec 2026: "Allow on the site too"; this replaces the "no name
 tables" rule of 24 Dec 2026). Two findings only: `illegal-working-most-common-names` and
@@ -324,6 +332,10 @@ CP_02, so it rides on the refresh job. Loader and figure record `src/lib/fno-com
   to asylum seekers or sets it beside a nationality. No map, no place row, no explainer on it yet.
 - **"Trying to remove", never "facing deportation".** Note 1: non-criteria cases are ones where
   deportation cannot be pursued, and the table does not split criteria from non-criteria.
+- **A new edition of FNO_08a.** The community finding's typed figures belong to the edition in `FNO_FINDING`
+  (`src/lib/fno-community.ts`). A later edition does not fail the tests, because that would park the whole data
+  refresh: the chart prints a notice and the test run prints a warning. Rewrite or date the finding, then update
+  `FNO_FINDING`.
 - **Foreign offender findings** (Tom, 29 Dec 2026). `foreign-offenders-living-in-the-community` draws FNO_08a;
   `foreign-offenders-returned-by-crime` reads `src/data/live/foreign-offender-returns.json` (committed; table Ret_02d,
   `npm run ingest:foreignoffenders`, by hand each August, refuses unless Ret_02c and Ret_02d agree). A return may be
@@ -393,7 +405,7 @@ hub or any listing only once its draft flag is off. `tests/convictions-wiring.te
 **Copy rules** (`tests/convictions.test.ts`, over the section's files, the card script and the built pages).
 Counts are "conviction occasions", never people, offenders or crimes; "recorded under a foreign nationality",
 never migrants or foreigners; a "ratio to the age and sex benchmark", never a crime rate. Nothing sets asylum
-or any immigration status beside a count or ratio. Nationalities are built alphabetical and carry no rank number. On the full table only, a reader may pick one offence or one recorded nationality, group rows by result, or order them by the end of each range nearest 1 (`TABLE_ORDERS` and `nearestOne()` in `convictions-figures.ts`; Tom, 24 Dec 2026): every state other than above or below sorts as 1, so those rows stay alphabetical. Never an order by conviction occasions, never a "top" list, and the grid, cards and findings stay alphabetical. The full table also shows expected occasions (the number age and sex alone would give, central with low to high) and, in the one nationality view, the Census 2021 count behind each usable measure; an unusable passport measure contributes neither. Never occasions over population ("per 10,000" or any rate), and never the 2020 to 2022 and 2023 to 2025 counts by nationality (`blocks`), which have no change per head beside them. No CSV download of the nationality results (Tom, 24 Dec 2026). The census line's passport wording follows the ONS "Passports held variable: Census 2021" definition: counted once, UK first, then Irish, then other.
+or any immigration status beside a count or ratio. Nationalities are built alphabetical and carry no rank number. On the full table only, a reader may pick one offence or one recorded nationality, group rows by result, or order them by the end of each range nearest 1 (`TABLE_ORDERS` and `nearestOne()` in `convictions-figures.ts`; Tom, 24 Dec 2026): every state other than above or below sorts as 1, so those rows stay alphabetical. Never an order by conviction occasions, never a "top" list, and the grid, cards and findings stay alphabetical. The full table also shows expected occasions (the number age and sex alone would give, central with low to high) and, in the one nationality view, the Census 2021 count behind each usable measure; an unusable passport measure contributes neither. Never occasions over population ("per 10,000" or any rate), and never the 2020 to 2022 and 2023 to 2025 counts by nationality (`blocks`), which have no change per head beside them. No CSV download of the nationality results (Tom, 24 Dec 2026). The census line's passport wording follows the ONS "Passports held variable: Census 2021" definition: counted once, UK first, then Irish, then other. The passport measure is people holding a non-UK passport and no UK one; people with no passport are not in it.
 Benchmarks and trends lead with the six groups without violence; trends pool 2020 to 2022 against 2023 to
 2025, each raw change beside the change per head. The 2025 seven-group share is always "in the seven
 published offence groups" (Table 6A), in titles, questions and cards too.
@@ -463,8 +475,14 @@ rebuilding the list and the data, never editing a figure in prose alone.
 **Repeats.** The transform refuses a list in which two rows have the same kind of source, nationality, year, type
 and offence wording, unless the pair is in the private `checked_different.json` beside the list (two ids, both
 sources opened). It cannot see one case entered under two wordings: on 31 December 2026 two repeats were taken out
-(1,079 to 1,077), one of them an Upper Tribunal number and the First-tier number it replaced. The list's own build
+(1,079 to 1,077), one of them an Upper Tribunal number and the First-tier number it replaced; three more came out on
+a second reading of doubtful cases (`left_out_doubtful_2026-12-31.json`), which left 1,074. The list's own build
 must compare appeal numbers and decision texts. Each rebuild writes a new dated case file and keeps the old ones.
+`LIST` in the transform names the dated case file; a second list made on one day takes a letter.
+
+**Order rule.** Wherever the order of offence types is given, say it comes from the years searched hardest
+(`typeOrderNote()`); wherever the order of nationalities is given, say it depends on the kind of source
+(`nationalityOrderNote()`).
 
 **Chart tables.** The kit heads the value column of a bar chart's table with the label of the first row's
 figure, so every figure in one RankedBars shares one label for the measure and carries its own row name in `name`.
