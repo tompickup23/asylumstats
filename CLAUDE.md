@@ -71,6 +71,7 @@ src/data/site/      → editorial content  → releases.json (diary), citations.
 | `KpiCard.astro` | Reusable KPI card with label, value, context, source link |
 | `SiteHeader.astro` | Navigation header: four groups built from `NAV_GROUPS`, which feeds both the desktop menu and the phone drawer |
 | `BaseLayout.astro` | Base HTML layout with fonts, prototype banner |
+| `kit/LineCard.astro` | A card around one Estate Kit `Line` (place, compare and routes trend charts), with the linked source; styles in `src/styles/kit-forms.css`, figure records in `src/lib/place-kit.ts` and `src/lib/routes-kit.ts` |
 
 ### Styles
 - `src/styles/global.css` — Warm cream/earth tones, glassmorphism panels, responsive at 820px
@@ -666,12 +667,19 @@ floor. Scope `route_specific`. A menu link under Explore; no finding and no expl
 
 **Data.** `data/marts/nationalities/asylum-nationalities.json` (committed; the live copy is synced and
 gitignored), built by `npm run transform:nationalities` from the workbooks in `data/raw/uk_routes/`. It is the
-last step of `ingest:routes`, so it rides on the refresh job. Thirteen series: Asy_D01, Asy_D01a, Asy_D02,
+last step of `ingest:routes` by hand, and its own step in the refresh job (after `ingest:routes:core`), so a
+refusal there costs no other mart. Thirteen series: Asy_D01, Asy_D01a, Asy_D02,
 Asy_D03, Asy_D09, Ret_D01, Ret_D02, Ret_D05, Det_D01 to Det_D03, Age_D01 and Res_D02; specs in
 `scripts/lib/nationality-series-specs.mjs`. The same run writes `src/data/live/detention.json`
 (`transform-detention.mjs` is a stub that says so). Loader `src/lib/nationalities.ts`;
 `npm run audit:nationalities:check` runs in the deploy and site checks.
 
+- **A refusal in the refresh job.** The transform writes nothing until every check has passed. If it refuses a
+  new edition, the mart already committed stays, the pages keep the edition they name, small boat arrivals
+  drop off the pages (the two marts end in different quarters), and the run ends red at "Fail if a secondary
+  source was skipped". `tests/nationalities.test.ts` and `audit:nationalities:check` accept a mart older than
+  the routes manifest, with a warning, and fail on any other disagreement. Fix the spec in
+  `scripts/lib/nationality-series-specs.mjs` or add the alias, then run the transform.
 - **Reconciliation.** Nationality rows must equal each sheet's own totals for its latest eight periods,
   tolerance nought (whole counts from one workbook), or nothing is written. A new measure needs a check.
 - **Names.** The Home Office's, through `scripts/lib/nationality-names.mjs` (one slug map, shared with the grant

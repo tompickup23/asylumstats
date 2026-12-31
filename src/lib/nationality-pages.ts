@@ -41,7 +41,7 @@ export const PAGE_FLOOR = 100;
 export const RATE_FLOOR = 50;
 /** Complete calendar years on the claims line: the kit prints every year label, and more than eight touch on a phone. */
 export const CLAIMS_LINE_YEARS = 8;
-/** The day the pages were written: their dates and sitemap lastmod. Set it to the release day at merge. */
+/** The day the pages went live: their dates and sitemap lastmod. It must be the day the pull request that adds them is merged; change it if that day is not this one. */
 export const NATIONALITIES_ADDED = "2026-12-31";
 
 /** The exact route categories of table Asy_D01a, in the sheet's order. */
