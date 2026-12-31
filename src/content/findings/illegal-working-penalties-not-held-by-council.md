@@ -3,7 +3,7 @@ headline: "The Home Office says it cannot give illegal working penalties by coun
 date: "2026-12-14"
 category: accountability
 content_type: news
-stat_value: "13,197"
+stat_value: "13,196"
 stat_label: "Penalties on the Home Office's named lists for illegal working since September 2009, placed in a council by their published postcode"
 verdict: info
 source_url: "https://questions-statements.parliament.uk/written-questions/detail/2026-12-04/49892"

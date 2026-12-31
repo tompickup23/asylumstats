@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24",
+  "generatedAt": "2026-12-31",
   "scope": "enforcement_context",
   "measure": "Penalties on the Home Office's illegal working civil penalty lists: distinct named penalties, not all penalties issued and not distinct employers (an employer named for two penalties counts twice). GOV.UK names an employer that has not paid, or is not making regular payments, 28 days after it has exhausted its objection and appeal rights, and any employer served with a second or later penalty once those rights are exhausted, whether or not it has paid.",
   "workerStatus": "The lists do not publish the immigration status of the workers. No count here says anything about asylum seekers.",
@@ -23,11 +23,11 @@
     "store": {
       "built": "2026-12-13",
       "description": "Every named list the Home Office (and before it the Border and Immigration Agency and the UK Border Agency) published, as held by GOV.UK and the UK Government Web Archive and Internet Archive, collected and checked row by row. Private research store; not in this repository.",
-      "sha256": "3bbfe909f59972d38d0c0b469604f475133a8c052db340357dfbd9a6bbdca06c",
+      "sha256": "bda8c81f8b01f351f5d58dd04d00e9cdabc93ad34074ffa31f19555d474209cf",
       "lists": 305,
       "rowsPrinted": 15292,
       "repeatRows": 773,
-      "removedOrChangedRows": 6,
+      "removedOrChangedRows": 7,
       "amountCorrectionsApplied": 3
     },
     "identity": {
@@ -35,8 +35,8 @@
       "register": "Companies House, company names and registered offices",
       "registerUrl": "https://find-and-update.company-information.service.gov.uk/",
       "registerRead": "2026-12-13",
-      "sha256": "5dd115cf4eadbb946a289b738d91caa6a9f7655ec913ecb94d508a1fdc7a5bfd",
-      "penalties": 14513
+      "sha256": "0c4c778c32ff2b03030ca481d58e54fad658858f4c7b7ae4f11e8720001bf76d",
+      "penalties": 14512
     },
     "postcodeDirectory": {
       "publisher": "Office for National Statistics",
@@ -45,24 +45,24 @@
       "column": "lad26cd",
       "url": "https://geoportal.statistics.gov.uk/",
       "licence": "Open Government Licence v3.0. Contains OS data © Crown copyright and database right; contains Royal Mail data © Royal Mail copyright and database right; source: Office for National Statistics licensed under the Open Government Licence v3.0.",
-      "postcodesLookedUp": 10447,
-      "postcodesFound": 10372
+      "postcodesLookedUp": 10446,
+      "postcodesFound": 10371
     }
   },
   "totals": {
-    "named": 14513,
-    "value": 317738504.88,
+    "named": 14512,
+    "value": 317693504.88,
     "valueBlank": 4,
-    "namedFromSep2009": 13302,
-    "valueFromSep2009": 307194525.6,
-    "placed": 13197,
-    "placedValue": 305818775.6,
+    "namedFromSep2009": 13301,
+    "valueFromSep2009": 307149525.6,
+    "placed": 13196,
+    "placedValue": 305773775.6,
     "punctuationIgnored": 1,
     "councilsWithAny": 359,
     "byKind": {
       "company": {
-        "named": 8122,
-        "value": 235542950
+        "named": 8121,
+        "value": 235497950
       },
       "individual": {
         "named": 3276,
@@ -78,9 +78,9 @@
       }
     },
     "companies": {
-      "penalties": 8122,
-      "matchedPenalties": 7338,
-      "distinctCompanies": 6776,
+      "penalties": 8121,
+      "matchedPenalties": 7337,
+      "distinctCompanies": 6775,
       "companiesNamedMoreThanOnce": 482,
       "penaltiesOnThoseCompanies": 1044,
       "penaltiesNotMatched": {
@@ -111,13 +111,13 @@
         "periodEnd": "2026-06-30"
       }
     ],
-    "named": 1243,
-    "value": 70662000,
-    "placed": 1239,
+    "named": 1242,
+    "value": 70617000,
+    "placed": 1238,
     "byKind": {
       "company": {
-        "named": 1091,
-        "value": 62482000
+        "named": 1090,
+        "value": 62437000
       },
       "individual": {
         "named": 150,
@@ -133,9 +133,9 @@
       }
     },
     "companies": {
-      "penalties": 1091,
-      "matchedPenalties": 1041,
-      "distinctCompanies": 1011,
+      "penalties": 1090,
+      "matchedPenalties": 1040,
+      "distinctCompanies": 1010,
       "companiesNamedMoreThanOnce": 27,
       "penaltiesOnThoseCompanies": 57,
       "penaltiesNotMatched": {
@@ -797,13 +797,13 @@
     {
       "year": 2026,
       "lists": 2,
-      "named": 588,
-      "value": 33695000,
+      "named": 587,
+      "value": 33650000,
       "valueBlank": 0,
       "byKind": {
         "company": {
-          "named": 513,
-          "value": 29565000
+          "named": 512,
+          "value": 29520000
         },
         "individual": {
           "named": 75,
@@ -818,8 +818,8 @@
           "value": 0
         }
       },
-      "placed": 586,
-      "placedValue": 33615000,
+      "placed": 585,
+      "placedValue": 33570000,
       "unplaced": {
         "before_postcodes": 0,
         "no_usable_postcode": 1,
@@ -31508,17 +31508,17 @@
     },
     {
       "areaCode": "S12000029",
-      "named": 56,
-      "value": 1492500,
+      "named": 55,
+      "value": 1447500,
       "valueBlank": 0,
       "latestFourQuarters": {
-        "named": 3,
-        "value": 195000
+        "named": 2,
+        "value": 150000
       },
       "byKind": {
         "company": {
-          "named": 41,
-          "value": 1315000
+          "named": 40,
+          "value": 1270000
         },
         "individual": {
           "named": 9,
@@ -31534,9 +31534,9 @@
         }
       },
       "companies": {
-        "penalties": 41,
-        "matchedPenalties": 35,
-        "distinctCompanies": 33,
+        "penalties": 40,
+        "matchedPenalties": 34,
+        "distinctCompanies": 32,
         "companiesNamedMoreThanOnce": 2,
         "penaltiesOnThoseCompanies": 4,
         "penaltiesNotMatched": {
@@ -31615,11 +31615,6 @@
           "year": 2025,
           "named": 5,
           "value": 350000
-        },
-        {
-          "year": 2026,
-          "named": 1,
-          "value": 45000
         }
       ]
     },
