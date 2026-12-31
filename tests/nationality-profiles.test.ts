@@ -20,8 +20,8 @@ import { getPublicSearchEntries } from "../src/lib/site-search";
  * The asylum system by nationality: /nationalities/ and /nationalities/<slug>/ (scope label
  * route_specific). Shape and agreement between sources only: no figure from one release is
  * pinned, so a refresh cannot park here. The rule this file exists for: no conviction or
- * prison figure on these pages and no asylum figure on the convictions pages, with one plain
- * link each way and nothing more.
+ * prison figure on these pages, no asylum figure on the convictions pages, and no link either
+ * way between the two pages for one nationality (Tom, 31 Dec 2026).
  */
 const ROOT = resolve(import.meta.dirname ?? __dirname, "..");
 const read = (rel: string) => readFileSync(join(ROOT, rel), "utf8");
@@ -80,15 +80,25 @@ describe("the figures on a page agree with the tables they come from", () => {
     }
   });
 
-  it("reads small boat arrivals from the small boats mart, over the same four quarters as the claims", () => {
-    expect(boats.quarters.slice(-4)).toEqual(nationalitySeries("claims").recentPeriods.slice(4));
+  // When a refresh has left the nationality mart on an older edition (tests/nationalities.test.ts
+  // says when), the small boats mart ends in a later quarter: the pages then show no arrivals
+  // figure, and there is nothing to compare.
+  const sameQuarters = boats.quarters.slice(-4).join() === nationalitySeries("claims").recentPeriods.slice(4).join();
+  const boatsAhead = boats.source.releaseDate > nationalitySeries("claims").source.releaseDate;
+
+  it("shows no small boat arrivals when the two marts end in different quarters", () => {
+    expect(sameQuarters || boatsAhead).toBe(true);
+    if (!sameQuarters) for (const p of pages) expect(p.boats, p.name).toBeNull();
+  });
+
+  it.skipIf(!sameQuarters)("reads small boat arrivals from the small boats mart, over the same four quarters as the claims", () => {
     for (const p of pages) {
       const row = boats.nationalities.find((n) => n.name === p.name);
       expect(p.boats?.value, p.name).toBe(row ? row.values.slice(-4).reduce((a, v) => a + v, 0) : 0);
     }
   });
 
-  it("names every country in the small boats table the way the asylum tables do", () => {
+  it.skipIf(!sameQuarters)("names every country in the small boats table the way the asylum tables do", () => {
     const known = new Set(all.map((p) => p.name));
     const unmatched = boats.nationalities.filter((n) => n.namesCountry && !known.has(n.name)).map((n) => n.name);
     expect(unmatched).toEqual([]);

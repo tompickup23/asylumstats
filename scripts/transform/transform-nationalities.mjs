@@ -147,11 +147,6 @@ const mart = {
   national
 };
 
-mkdirSync(path.dirname(martPath), { recursive: true });
-const body = stringifyMart(mart);
-writeFileSync(martPath, body);
-writeFileSync(livePath, body);
-
 // The national detention summary no page reads yet, moved from a typed March 2026 filename to
 // whichever workbook was fetched.
 const detention = buildDetentionSummary({
@@ -166,6 +161,12 @@ const lastDate = series.inDetention.periods.at(-1);
 if (detention.headline.in_detention_latest_date !== totalOf("inDetention", "people").all.at(-1) || detention.headline.in_detention_snapshot_date !== lastDate) {
   throw new Error("The detention summary and the nationality series disagree on people in detention at the latest date.");
 }
+// Nothing is written until every check above has passed: a refusal leaves the held mart, its
+// live copy and the detention summary as they were.
+mkdirSync(path.dirname(martPath), { recursive: true });
+const body = stringifyMart(mart);
+writeFileSync(martPath, body);
+writeFileSync(livePath, body);
 writeFileSync(detentionPath, `${JSON.stringify(detention, null, 2)}\n`);
 
 console.log(`Aliases applied: ${mart.aliasesApplied.map((a) => `"${a.asPublished}" as "${a.use}" (${a.sheet})`).join("; ") || "none"}.`);

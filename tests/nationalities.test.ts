@@ -20,6 +20,15 @@ const mart = loadNationalityMart();
 const ids = Object.keys(mart.series) as SeriesId[];
 const MARKER = /^(N\/A\b|Total \(|Not available$)/;
 const add = (values: Count[]) => values.reduce<number>((a, v) => a + (v ?? 0), 0);
+/**
+ * The refresh job builds this mart in its own step. When the transform refuses a new workbook,
+ * the mart already committed stays while the other route marts move on, and the job ends red.
+ * A mart on an older edition than the routes manifest is therefore allowed here, and the checks
+ * that set it beside a file of the newer edition are skipped: there is nothing to compare. A
+ * mart that is newer than the manifest, or that disagrees on one edition, still fails.
+ */
+const manifest = JSON.parse(readFileSync("data/raw/manifests/uk_routes.json", "utf8")) as { release: string; releaseDate: string };
+const heldBack = mart.release.releaseDate < manifest.releaseDate;
 
 describe("nationality mart: shape", () => {
   it("has the thirteen series the specs describe, each with its table, sheet, unit and what it counts", () => {
@@ -37,9 +46,12 @@ describe("nationality mart: shape", () => {
     expect(mart.scope).toBe("route_specific");
   });
 
-  it("is one edition throughout, the one the routes manifest fetched", () => {
-    const manifest = JSON.parse(readFileSync("data/raw/manifests/uk_routes.json", "utf8"));
+  it("is one edition throughout: the one the routes manifest fetched, or an older one that was held", () => {
     expect(new Set(ids.map((id) => mart.series[id].source.edition))).toEqual(new Set([mart.release.edition]));
+    if (heldBack) {
+      console.warn(`The nationality mart is ${mart.release.edition}; the routes manifest is "${manifest.release}". Run "npm run transform:nationalities" and read what it refuses.`);
+      return;
+    }
     expect(`Immigration system statistics, ${mart.release.edition.replace(/^Year/, "year")}`).toBe(manifest.release);
     expect(mart.release.releaseDate).toBe(manifest.releaseDate);
   });
@@ -163,7 +175,7 @@ describe("nationality mart: gaps are null with the publisher's marker, never zer
   });
 });
 
-describe("nationality mart: agreement with what the site already publishes", () => {
+describe.skipIf(heldBack)("nationality mart: agreement with what the site already publishes", () => {
   const flow = dashboard.nationalSystemDynamics.flowSeries;
   const stock = dashboard.nationalSystemDynamics.stockSeries;
   const sameEdition = dashboard.sources.find((s) => s.source_id === "asylum_claims")!.release_date === mart.release.releaseDate;
@@ -254,7 +266,7 @@ describe("nationality names: one list", () => {
     expect(nationalityByName("Afghanistan")?.namesCountry).toBe(true);
   });
 
-  it("uses the names the small boats chart uses", () => {
+  it.skipIf(heldBack)("uses the names the small boats chart uses", () => {
     const missing = boats.nationalities.filter((n) => n.namesCountry && !names.has(n.name)).map((n) => n.name);
     expect(missing).toEqual([]);
   });

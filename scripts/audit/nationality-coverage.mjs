@@ -6,9 +6,10 @@
  * The area coverage audit measures datasets against the 361 council spine. Nationalities have
  * no spine: each Home Office sheet lists only the nationalities with a row. So this records the
  * number of labels per series and fails when one falls by more than a tenth, which is what a
- * dropped sheet, a renamed column or a half-read workbook looks like. It also fails when the
- * mart's edition is not the one in data/raw/manifests/uk_routes.json, which is how a mart left
- * behind by a refresh would show: the freshness audit reads that manifest, not the marts.
+ * dropped sheet, a renamed column or a half-read workbook looks like. It also compares the
+ * mart's edition with the one in data/raw/manifests/uk_routes.json: a mart left behind by a
+ * refresh (older than the manifest) is a warning, because the refresh job has already ended red
+ * for it and the deploy of everything else must go on; any other difference fails.
  *
  *   node scripts/audit/nationality-coverage.mjs           # report and write the manifest
  *   node scripts/audit/nationality-coverage.mjs --check   # fail on a regression, write nothing
@@ -28,7 +29,13 @@ const problems = [];
 
 const fetched = String(routes.release ?? "").replace(/^Immigration system statistics, /, "").toLowerCase();
 if (mart.release.edition.toLowerCase() !== fetched) {
-  problems.push(`The mart is "${mart.release.edition}" and the routes manifest is "${routes.release}". Run "npm run transform:nationalities".`);
+  const message = `The mart is "${mart.release.edition}" and the routes manifest is "${routes.release}". Run "npm run transform:nationalities".`;
+  // A mart on an OLDER edition is what a refresh leaves when the transform refused a new
+  // workbook: the refresh job ends red for it, and the pages name the edition they hold. It
+  // must not also fail the deploy of everything else, so here it is a warning. Any other
+  // disagreement (a mart newer than the manifest, or one release date under two names) fails.
+  if (String(mart.release.releaseDate) < String(routes.releaseDate)) console.log(`::warning::${message}`);
+  else problems.push(message);
 }
 
 const series = Object.entries(mart.series).map(([id, s]) => ({
