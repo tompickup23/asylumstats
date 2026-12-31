@@ -25,6 +25,7 @@ import { getLeagueTables } from "../league-tables";
 import { penaltyMart, penaltyPeriod } from "../illegal-working-data";
 import { registerSummary } from "../asylum-crime-register";
 import { prisonSummary } from "../prison-nationality";
+import { HUB_HEADING, coverage, nationalityProfiles, profileHeading } from "../nationality-pages";
 
 import { getAllAreaCosts, areaCostCard, AREA_COST_DATES, formatCostDate } from "../area-cost";
 
@@ -271,8 +272,23 @@ export const getStaticPaths: GetStaticPaths = async () => {
     props: { title: table.title, stat: table.figure, statLabel: table.figureLabel, verdict: "info", size: "og" }
   }));
 
+  // The asylum system by nationality: the hub, and one card per nationality page. Each carries
+  // people claiming asylum in the latest four quarters, and says so.
+  const profiles = nationalityProfiles();
+  const nationalityPaths = [
+    {
+      params: { slug: "nationalities" },
+      props: { title: HUB_HEADING, stat: coverage().allClaims.toLocaleString("en-GB"), statLabel: `People claiming asylum, ${profiles[0].yearLabel}`, verdict: "info" }
+    },
+    ...profiles.map((p) => ({
+      params: { slug: `nationalities/${p.slug}` },
+      props: { title: profileHeading(p), stat: p.claims.people.toLocaleString("en-GB"), statLabel: `People claiming asylum, ${p.yearLabel}`, verdict: "info" }
+    }))
+  ];
+
   return [
     ...sectionPaths,
+    ...nationalityPaths,
     ...explainerPaths,
     ...tablePaths,
     {

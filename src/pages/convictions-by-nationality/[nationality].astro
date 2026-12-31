@@ -18,6 +18,7 @@ import { BIRTH_MEASURE_NOTE, CENSUS_SOURCE_LINE, NATIONALITY_SOURCE_LINE, PNC_PA
 import { offenceShort } from "../../lib/convictions-data";
 import { chartKeys, charted, nationalityFigures, nationalityPages, type NationalityPage } from "../../lib/convictions-nationality-pages";
 import { CONVICTIONS_HUB_PATH, NATIONALITY_PAGES_ADDED, nationalityView } from "../../lib/convictions-section";
+import { nationalityProfileHref } from "../../lib/nationality-pages";
 import { articleAttribution, breadcrumbListNode, buildAbsoluteUrl } from "../../lib/site";
 
 export function getStaticPaths() {
@@ -29,6 +30,8 @@ const pageUrl = buildAbsoluteUrl(Astro.url.pathname);
 const crumbs = [{ label: "Convictions by nationality", href: CONVICTIONS_HUB_PATH }, { label: page.name }];
 const once = page.records.filter((r) => !charted(page).includes(r)).map((r) => offenceShort(r.offenceKey).toLowerCase());
 const ranged = charted(page).some((r) => r.observed.lower !== r.observed.upper);
+// The one plain link to the separate asylum page for the same nationality: a link, never a figure.
+const asylumPage = nationalityProfileHref(page.name);
 const articleNode = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -90,6 +93,8 @@ const articleNode = {
     </section>
 
     <CvPicker except={page.name} />
+
+    {asylumPage && <p class="tiny" data-separate-link>Asylum claims and decisions recorded under this nationality are on a <a href={asylumPage}>separate page</a>.</p>}
 
     <p class="tiny">
       Source: {NATIONALITY_SOURCE_LINE}. Counts: Ministry of Justice, <a href={PNC_PAGE}>{PNC_TITLE}</a>, Tables 1A to 6A, published{" "}

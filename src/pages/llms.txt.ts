@@ -16,6 +16,7 @@ import { explainerPath, getExplainers } from "../lib/explainers";
 import { getLeagueTables, tableCsvPath, tablePath } from "../lib/league-tables";
 import { NATIONALITY_PAGES, nationalityPagePath } from "../lib/convictions-section";
 import { PRISONERS_PATH } from "../lib/prison-nationality";
+import { HUB_HEADING, NATIONALITIES_PATH, nationalityProfiles } from "../lib/nationality-pages";
 import { iwScopePages } from "../lib/league-tables/kit-illegal-working";
 
 export const prerender = true;
@@ -42,6 +43,8 @@ function buildLlmsTxt(): string {
     link("What asylum costs", "/findings/true-cost-of-asylum/", "the annual cost of the asylum system, built from audited accounts and published estimates."),
     link("Cost by area", "/cost/", "each area's asylum support priced at published Home Office rates."),
     link("What the Home Office publishes", "/what-the-home-office-publishes/", "Home Office spending over £25,000 on asylum, set against the audited total."),
+    link(HUB_HEADING, NATIONALITIES_PATH, "asylum claims, initial grant rates, people awaiting a decision, people on asylum support and returns for every nationality the Home Office names, from Immigration system statistics. Counts of events in the asylum system, not of people living in the UK."),
+    ...nationalityProfiles().map((p) => link(`${p.displayName}: asylum claims, decisions and returns`, p.path, "claims, route recorded before the claim, initial decisions and grant rate, people waiting, support, returns, detention, age disputes and resettlement for this recorded nationality.")),
     link("Illegal working penalties", "/illegal-working/", "illegal working penalties the Home Office named, by council, beside penalties issued and collected, each with its source."),
     link("Convictions by nationality", "/convictions-by-nationality/", "conviction occasions on the Police National Computer by recorded nationality, 2020 to 2025, from the Ministry of Justice release of 18 December 2026: shares with ranges, an age and sex benchmark and the faults in the release. Occasions, not people; the data hold no immigration status."),
     link("Convictions by recorded nationality and offence, 2020 to 2025", "/tables/convictions-by-nationality/", "every recorded nationality, listed alphabetically, with its conviction occasions, the number expected from age and sex, and its ratio to the age and sex benchmark on the usable population measures."),

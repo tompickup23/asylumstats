@@ -1,0 +1,61 @@
+---
+/**
+ * The nationality method on /methodology/: the tables read, the floor for a page, the grant rate
+ * basis, zero against not published, the reconciliation, and what is kept apart. The tables,
+ * counts and floors are read from the mart and src/lib/nationality-pages.ts.
+ */
+import { loadNationalityMart } from "../../lib/nationalities";
+import { NATIONALITIES_PATH, PAGE_FLOOR, RATE_FLOOR, coverage, longDate, nationalityRelease } from "../../lib/nationality-pages";
+
+const mart = loadNationalityMart();
+const release = nationalityRelease();
+const c = coverage();
+const series = Object.values(mart.series);
+const checks = series.reduce((total, s) => total + s.reconciliation.length, 0);
+---
+<div class="nm">
+  <p>
+    The <a href={NATIONALITIES_PATH}>nationality pages</a> read {series.length} tables from the Home Office's{" "}
+    <a href={release.releasePage} target="_blank" rel="noopener">Immigration system statistics, {release.edition}</a>, published{" "}
+    {longDate(release.published)}.
+  </p>
+  <h3>The tables</h3>
+  <ul>
+    {series.map((s) => <li><strong>{s.table}.</strong> {s.counts}</li>)}
+  </ul>
+  <h3>Rules</h3>
+  <ul>
+    <li>Names are the Home Office's. Where one country is printed two ways in different sheets, the spellings are joined and the join is recorded; none is guessed.</li>
+    <li>A nationality has a page when at least {PAGE_FLOOR} people claimed asylum under it in the latest four quarters. That gives {c.pages} pages covering {c.sharePct}% of people who claimed. Every nationality with a figure above nought in at least one column is in the table on the hub.</li>
+    <li>The grant rate is main applicants only: grants of protection or other leave over grants plus refusals, the Home Office's basis. Withdrawals and administrative outcomes are in neither number. A rate is placed among others only where it rests on {RATE_FLOOR} or more grants and refusals.</li>
+    <li>A zero means a sheet has no row for that nationality in a period it covers. Where a sheet does not split a count by nationality, the figure is left blank and the page says the Home Office does not publish it.</li>
+    <li>Before anything is written, the rows for every nationality are added up and set against each sheet's own totals for its latest eight periods. They must agree exactly, in all {checks} checks, or nothing is published.</li>
+    <li>Each table counts something different. Figures from two tables sit side by side, each named, and are never added together or divided by one another.</li>
+    <li>Nothing on these pages is a count of people of a nationality living in the UK, and none is a rate per head.</li>
+    <li>The convictions and prison pages are a separate section from a different publisher. No figure from one appears on the other.</li>
+  </ul>
+</div>
+
+<style>
+  .nm p,
+  .nm li {
+    max-width: 75ch;
+    line-height: 1.6;
+  }
+  .nm ul {
+    padding-left: 1.2rem;
+    list-style: disc;
+  }
+  .nm li + li {
+    margin-top: 0.4rem;
+  }
+  .nm h3 {
+    margin: 1.4rem 0 0.4rem;
+    font-size: 1.05rem;
+  }
+  .nm a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+</style>

@@ -8,7 +8,8 @@ import { getPublicSearchEntries } from "../src/lib/site-search";
 import { tableNationalities } from "../src/lib/convictions-figures";
 import { scoreEntry } from "../src/scripts/site-search";
 import { descriptionWidth, titleWidth, BRAND_SUFFIX, DESCRIPTION_LIMIT_PX, TITLE_LIMIT_PX } from "../src/lib/serp";
-import { CONVICTIONS_FINDINGS, CONVICTIONS_HUB_PATH, CONVICTIONS_TABLE_PATH, NATIONALITY_PAGES, nationalityPagePath } from "../src/lib/convictions-section";
+import { CONVICTIONS_FINDINGS, CONVICTIONS_HUB_PATH, CONVICTIONS_SOURCE_FILES, CONVICTIONS_TABLE_PATH, NATIONALITY_PAGES, nationalityPagePath } from "../src/lib/convictions-section";
+import { NATIONALITIES_PATH, nationalityProfiles } from "../src/lib/nationality-pages";
 
 /**
  * How the convictions by nationality section is wired into the site, the way the illegal working
@@ -115,6 +116,47 @@ describe.skipIf(!existsSync(join(DIST, "sitemap.xml")))("convictions section: bu
       const html = built(rel);
       for (const d of DRAFTS) expect(html.includes(`href="${d}"`), `${d} linked from ${rel}`).toBe(false);
       expect(html, `${rel}: header menu link`).toContain(`href="${CONVICTIONS_HUB_PATH}"`);
+    }
+  });
+});
+
+/**
+ * The asylum system by nationality (/nationalities/, scope label route_specific) is a separate
+ * section from another publisher. One plain link runs each way between the pages for the same
+ * nationality, and nothing else crosses: no asylum figure here, no conviction figure there.
+ */
+describe("kept apart from the asylum nationality pages", () => {
+  const read = (rel: string) => readFileSync(join(ROOT, rel), "utf8");
+  const PAGE = "src/pages/convictions-by-nationality/[nationality].astro";
+
+  it("lets one convictions file know the asylum pages exist, and only as a link", () => {
+    for (const rel of CONVICTIONS_SOURCE_FILES.filter((f) => existsSync(join(ROOT, f)))) {
+      const text = read(rel);
+      const mentions = /lib\/nationality-(pages|figures|table)"|lib\/nationalities"|asylum-nationalities/.test(text);
+      expect(mentions, rel).toBe(rel === PAGE);
+    }
+    const imports = read(PAGE).match(/^import .*nationalit.*$/gm) ?? [];
+    expect(imports.filter((line) => /lib\/nationality-pages"/.test(line))).toEqual(['import { nationalityProfileHref } from "../../lib/nationality-pages";']);
+  });
+
+  it("keeps the asylum pages out of the convictions menu group, hub and table", () => {
+    const crime = frame.header.sections.find((s) => s.id === "crime")!;
+    expect(crime.links.map((l) => l.href)).not.toContain(NATIONALITIES_PATH);
+    for (const rel of ["src/pages/convictions-by-nationality.astro", "src/pages/tables/convictions-by-nationality.astro"]) expect(read(rel)).not.toContain(NATIONALITIES_PATH);
+  });
+
+  it("gives a search for a country its asylum page ahead of its convictions entry, each named for what it counts", () => {
+    const entries = getPublicSearchEntries();
+    for (const p of NATIONALITY_PAGES) {
+      const asylum = nationalityProfiles().find((n) => n.name === p.name);
+      if (!asylum) continue;
+      const a = entries.find((e) => e.href === asylum.path)!;
+      const c = entries.find((e) => e.href === nationalityPagePath(p.slug))!;
+      expect(a.title).toMatch(/asylum/i);
+      expect(a.title).not.toMatch(/convict/i);
+      expect(c.title).toMatch(/convictions/i);
+      expect(c.title).not.toMatch(/asylum/i);
+      expect(a.priority).toBeGreaterThan(c.priority);
     }
   });
 });

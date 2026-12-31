@@ -659,6 +659,59 @@ pick them up from `getLeagueTables()`), a block on every place page, a `/methodo
   only the drawing runs into that padding, so the kit's 343px phone drawing is not squeezed at 375px.
   Never break a panel out to the screen edge: it cuts the drawer's border.
 
+## The asylum system by nationality (added 31 Dec 2026)
+
+Hub `/nationalities/` (one table) and a page at `/nationalities/<slug>/` for each nationality at or above the
+floor. Scope `route_specific`. A menu link under Explore; no finding and no explainer yet.
+
+**Data.** `data/marts/nationalities/asylum-nationalities.json` (committed; the live copy is synced and
+gitignored), built by `npm run transform:nationalities` from the workbooks in `data/raw/uk_routes/`. It is the
+last step of `ingest:routes`, so it rides on the refresh job. Thirteen series: Asy_D01, Asy_D01a, Asy_D02,
+Asy_D03, Asy_D09, Ret_D01, Ret_D02, Ret_D05, Det_D01 to Det_D03, Age_D01 and Res_D02; specs in
+`scripts/lib/nationality-series-specs.mjs`. The same run writes `src/data/live/detention.json`
+(`transform-detention.mjs` is a stub that says so). Loader `src/lib/nationalities.ts`;
+`npm run audit:nationalities:check` runs in the deploy and site checks.
+
+- **Reconciliation.** Nationality rows must equal each sheet's own totals for its latest eight periods,
+  tolerance nought (whole counts from one workbook), or nothing is written. A new measure needs a check.
+- **Names.** The Home Office's, through `scripts/lib/nationality-names.mjs` (one slug map, shared with the grant
+  rate file). A second spelling of one country stops the run until it is in
+  `data/manual/nationality-name-aliases.csv`. Never add a third list of names.
+- **Null against zero.** Nought where a nationality has no row in a period the sheet covers; null, with the
+  publisher's marker in `notByNationality`, where the sheet does not split by nationality. Never fill a null.
+- **Flows by calendar year, snapshots by quarter end.** The unfinished year is in `partYears` and is never
+  drawn on a line or compared with a whole year. "Year ending" figures are the latest four quarters.
+
+**Pages.** `src/lib/nationality-pages.ts` (the floor, the profile, titles and answers),
+`src/lib/nationality-figures.ts` (the kit figure record, one set per nationality), `src/lib/nationality-table.ts`
+(the hub table), components in `src/components/nationalities/`. Nothing is typed in a page.
+
+- **The floor.** `PAGE_FLOOR`: 100 people (main applicants and dependants) claiming in the latest four quarters.
+  Labels that name no country have no page. Every named nationality with a figure is in the hub table; those
+  under the floor are unlinked. Pages come and go with the data, so link through `nationalityProfileHref()`.
+- **Order of a page.** Claims, how they arrived, decisions and grant rate, waiting, support, returns, detention,
+  age disputes, resettlement. A group at nought is one sentence; a count the Home Office does not split is said
+  to be unpublished and shows no number.
+- **Grant rate** only through `nationalityGrantRate()` (main applicants, grants over grants plus refusals). It is
+  placed among others, and shown in the hub table, only on `RATE_FLOOR` (50) or more grants and refusals.
+- **Different counts, never joined.** Claims, decisions, people on a day, returns and entries sit side by side,
+  each naming its table. Never added, subtracted or divided. Small boat arrivals (IER_D01, from the small boats
+  mart) are not the small boat row of Asy_D01a (claims by people who arrived that way). Ret_D02 is returns to a
+  country of people of any nationality.
+- **Copy rules.** "Recorded with X nationality", never a count of people living in the UK and never a rate per
+  head. No rank number, no "top" or "worst", nothing that reads as blame; the hub's default order is by people
+  claiming and says so. Route and accommodation labels are the Home Office's (a dash in one is made a colon).
+- **Kit forms only**, each with `csv={false}` and a source line; `NatSource` links the release and is the anchor
+  the tiles' short source lines point to, so a series is named in one `NatSource` on a page. `LeagueTable.astro`
+  takes `nouns` for a table that is not of councils; `csvName={null}`. The kit prints every year label on a
+  Line, so the claims line holds eight years.
+- **Kept apart from convictions and prisons.** No conviction, prison or case register figure on these pages and
+  no asylum figure on a convictions page. One plain sentence links each way between the pages for the same
+  nationality (`NatAbout.astro`; the convictions `[nationality].astro`), and nothing more. The menu link is under
+  Explore, never under Crime and enforcement.
+- `tests/nationalities.test.ts` (the mart), `tests/nationality-profiles.test.ts` (the pages) and
+  `tests/convictions-wiring.test.ts` hold this. `/national/` and `/routes/` carry one link line each.
+
 ## Cross-repo integration
 
 **Consumed by another repo (10 Aug 2026):**

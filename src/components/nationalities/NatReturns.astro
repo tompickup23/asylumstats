@@ -1,0 +1,34 @@
+---
+/** Returns of people of one nationality (Ret_D01), asylum-related returns (Ret_D05) and returns to the country (Ret_D02). */
+import NatBars from "./NatBars.astro";
+import NatSource from "./NatSource.astro";
+import { fmtInt } from "../../lib/headline-figures";
+import type { NationalityProfile } from "../../lib/nationality-pages";
+
+interface Props { p: NationalityProfile }
+const { p } = Astro.props;
+const r = p.returns;
+const split = r.home !== null && r.eu !== null && r.elsewhere !== null && r.home + r.eu + r.elsewhere > 0;
+---
+<section id="returns">
+  <h2>Returns from the UK, and where to</h2>
+  <NatBars p={p} prefix="returns" rows={r.rows} id="returns"
+    title={`Returns from the UK of people recorded with ${p.displayName} nationality, ${p.yearLabel}`}
+    classLabel="Kinds of return"
+    basis="returns, main applicants and dependants"
+    none={`The Home Office table records no return of a person of this nationality in the ${p.yearLabel}.`} />
+  {split && (
+    <p>
+      Of the enforced and voluntary returns, {fmtInt(r.home)} were to the home country, {fmtInt(r.eu)} to an EU member state and{" "}
+      {fmtInt(r.elsewhere)} to another country or an unknown destination. The destination is the first country of the journey. The
+      table gives no destination for people refused entry at a port.
+    </p>
+  )}
+  <p>
+    The Home Office counts a return when someone without a legal right to stay leaves or is refused entry. Not all of them claimed asylum.
+    {r.asylumRelated !== null && ` A separate table counts ${fmtInt(r.asylumRelated)} returns in the same year where the person had made an asylum claim at some stage, whatever became of it.`}
+    {r.toCountry !== null && ` A third table counts returns by destination: ${fmtInt(r.toCountry)} returns, of people of any nationality, went first to ${p.displayName}.`}
+  </p>
+  <p class="nat-note">The Home Office marks the latest seven quarters of returns as provisional, so these figures can be revised.</p>
+  <NatSource ids={r.toCountry === null ? ["returns", "asylumRelatedReturns"] : ["returns", "asylumRelatedReturns", "returnsToCountry"]} />
+</section>

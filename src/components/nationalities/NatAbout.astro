@@ -1,0 +1,24 @@
+---
+/** What a nationality page counts and does not, and the one plain link to the separate convictions page. */
+import { NATIONALITY_PAGES, nationalityPagePath } from "../../lib/convictions-section";
+import { NATIONALITIES_PATH, nationalityRelease, longDate, type NationalityProfile } from "../../lib/nationality-pages";
+
+interface Props { p: NationalityProfile }
+const { p } = Astro.props;
+const release = nationalityRelease();
+const separate = NATIONALITY_PAGES.find((page) => page.name === p.name);
+---
+<section id="about-these-figures">
+  <h2>What these figures are</h2>
+  <ul class="nat-list">
+    <li>Every figure is from the Home Office's <a href={release.releasePage} target="_blank" rel="noopener">Immigration system statistics, {release.edition}</a>, published {longDate(release.published)}. Each chart and tile names its table.</li>
+    <li>The nationality is the one the Home Office recorded, under the name the Home Office uses. It can be the nationality a person gave.</li>
+    <li>Each table counts something different: claims, decisions, people on a day, returns, entries. They are shown side by side and never added together.</li>
+    <li>None of these is a count of people of this nationality living in the UK, and no figure here is a rate per head.</li>
+    <li>A zero means the table has no row for this nationality in the period. Where the Home Office does not split a count by nationality, the page says so and shows no number.</li>
+  </ul>
+  <p>
+    <a href={NATIONALITIES_PATH}>Every nationality in one table</a>. How the figures are built is on the <a href="/methodology/#method-nationalities">methodology page</a>.
+  </p>
+  {separate && <p data-separate-link>Conviction occasions recorded under this nationality are on a <a href={nationalityPagePath(separate.slug)}>separate page</a>.</p>}
+</section>
