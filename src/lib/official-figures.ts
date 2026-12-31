@@ -705,5 +705,60 @@ export const TRUST_STATEMENT_CIVIL_PENALTIES_2025_26 = {
   read: "2026-12-14"
 };
 
+/**
+ * The "move on" period: how long a person keeps Home Office asylum support and
+ * accommodation after a decision in their favour. Every entry was read from the original
+ * document on 31 December 2026 (legislation.gov.uk, the Parliament written questions API
+ * and GOV.UK), not from a report of it.
+ *
+ * The statutory period has not changed: the 56 and 42 day periods are Home Office policy
+ * and are not in the Regulations. From 9 March 2026 the 42 days run from the day the
+ * person is told of the decision, with at least 28 days from the letter ending support.
+ * Not found in a primary source, so not stated anywhere: the Home Office's own
+ * announcement of 27 August 2025, and how the pilot ran for families between the end of
+ * December 2025 and 8 March 2026 (UIN 76589 says only "until the end of December").
+ * Check this when a written answer or a new "Ceasing section 95 support" instruction lands.
+ */
+export const MOVE_ON_PERIOD = {
+  read: "2026-12-31",
+  statutory: {
+    days: 28,
+    otherCasesDays: 21,
+    source: "Asylum Support Regulations 2000 (SI 2000/704), regulation 2(2) and (2A), as substituted on 8 April 2002 by the Asylum Support (Amendment) Regulations 2002 (SI 2002/472)",
+    quote: "is 28 days where paragraph (2A) applies, and 21 days in any other case",
+    url: "https://www.legislation.gov.uk/uksi/2000/704/regulation/2"
+  },
+  pilotStart: {
+    date: "2024-12-09",
+    days: 56,
+    source: "Mike Tapp MP, written answer UIN 88530, answered 17 November 2025",
+    quote: "On 9 December 2024, the Home Office operationalised a pilot to extend the grace period to 56 days",
+    url: "https://questions-statements.parliament.uk/written-questions/detail/2025-11-05/88530"
+  },
+  pilotPausedForSingleAdults: {
+    date: "2025-09-01",
+    days: 28,
+    exceptions: "pregnant, over the age of 65 or have a known/evidenced disability",
+    source: "Lord Hanson of Flint, written answer HL10007, answered 15 September 2025",
+    quote: "On 1 September, the 56 day move on pilot implemented in December 2024 was paused for all single adults in receipt of a positive asylum decision",
+    url: "https://questions-statements.parliament.uk/written-questions/detail/2025-09-01/HL10007"
+  },
+  current: {
+    date: "2026-03-09",
+    days: 42,
+    minimumFromDiscontinuationLetterDays: 28,
+    pilotEnded: "2026-03-08",
+    source: "Alex Norris MP, written answer UIN 116100, answered 11 March 2026",
+    quote: "set the notice period for all individuals granted leave exiting the asylum accommodation estate at 42 days, from the point they are notified of a positive asylum decision",
+    url: "https://questions-statements.parliament.uk/written-questions/detail/2026-02-25/116100"
+  },
+  /** The only sentence found in which MHCLG says who is in the homelessness category. */
+  mhclgOnTheCategory: {
+    source: "MHCLG, Statutory homelessness in England: financial year 2023-24, section 1, published 3 October 2024",
+    quote: "households becoming eligible for homelessness assistance if they are granted refugee status",
+    url: "https://www.gov.uk/government/statistics/statutory-homelessness-in-england-financial-year-2023-24/statutory-homelessness-in-england-financial-year-2023-24"
+  }
+} as const;
+
 export const gbp = (value: number) =>
   `£${value.toLocaleString("en-GB", { minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 })}`;

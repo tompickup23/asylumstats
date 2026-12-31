@@ -53,6 +53,8 @@ export interface LeagueColumn {
   published?: string;
   /** In the CSV only, not drawn in the table (earlier editions of the same measure). */
   csvOnly?: boolean;
+  /** A change, not a level: a rise is drawn with a plus sign, so it cannot be read as a count. */
+  signed?: boolean;
 }
 
 export type CellValue = number | string | null;
@@ -184,6 +186,8 @@ export interface LeagueTable {
   nullMeaning?: string;
   /** What a blank CSV cell means, for the download line. */
   csvBlank?: string;
+  /** The country the table covers in its structured data, when it is not the whole UK. */
+  spatialCoverage?: string;
   /** A section this table belongs to, linked from the table's related list. */
   hub?: { href: string; label: string; text: string };
   /** The number of rows the ItemList in structured data names. */

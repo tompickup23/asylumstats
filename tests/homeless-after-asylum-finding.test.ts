@@ -8,6 +8,8 @@ import {
   leavingAsylumSupport,
   leavingAsylumSupportPrevious
 } from "../src/lib/housing-pressure";
+import { SHARE_FLOOR, homelessnessAfterAsylumSupportByCouncil } from "../src/lib/league-tables/homelessness";
+import { MOVE_ON_PERIOD } from "../src/lib/official-figures";
 
 /**
  * R744: the finding on households owed a homelessness duty after leaving Home Office
@@ -80,6 +82,44 @@ describe.skipIf(!(current && previous))(`${SLUG}: figures match the mart for the
       `${published.filter((x) => x.leaving > 0).length} of the ${all.length} English councils covered here recorded at least one`
     );
     expect(flat).toContain(`${published.filter((x) => x.leaving === 0).length} recorded none, and ${all.length - published.length} have no figures`);
+  });
+});
+
+describe.skipIf(!(current && previous))(`${SLUG}: the highest shares match the table`, () => {
+  it("names the councils with the highest share among those that owed at least the floor, in order", () => {
+    const t = homelessnessAfterAsylumSupportByCouncil();
+    const top = t.rows
+      .filter((r) => typeof r.cells.share === "number" && (r.cells.owed as number) >= SHARE_FLOOR)
+      .sort((a, b) => (b.cells.share as number) - (a.cells.share as number) || a.areaName.localeCompare(b.areaName))
+      .slice(0, 4);
+    const of = (r: (typeof top)[number]) => `${fmt(r.cells.leaving as number)} of ${fmt(r.cells.owed as number)}`;
+    const share = (r: (typeof top)[number]) => `${(r.cells.share as number).toFixed(1)}%`;
+    expect(top[2].cells.share).toBe(top[3].cells.share);
+    expect(flat).toContain(
+      `at least ${SHARE_FLOOR} households in the quarter, the share was highest in ${top[0].displayName} (${of(top[0])} households, ${share(top[0])}), ` +
+        `then ${top[1].displayName} (${of(top[1])}, ${share(top[1])}), then ${top[2].displayName} (${of(top[2])}) and ${top[3].displayName} (${of(top[3])}), both ${share(top[2])}.`
+    );
+    expect(body).toContain(`](/tables/${t.slug}/)`);
+  });
+});
+
+describe(`${SLUG}: the move on period is the one in official-figures.ts`, () => {
+  const long = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const m = MOVE_ON_PERIOD;
+
+  it("gives the statutory period and each change with its date, days and source", () => {
+    expect(flat).toContain(`The law gives ${m.statutory.days} days.`);
+    expect(flat).toContain(`and ${m.statutory.otherCasesDays} days in any other case (regulation 2(2) and (2A))`);
+    expect(flat).toContain(`${long(m.pilotStart.date)}. A pilot began giving ${m.pilotStart.days} days`);
+    expect(flat).toContain(`${long(m.pilotPausedForSingleAdults.date)}. The pilot was paused for single adults`);
+    expect(flat).toContain(`${long(m.current.date)}. The pilot ended on ${long(m.current.pilotEnded).replace(/ \d{4}$/, "")}.`);
+    expect(flat).toContain(`gets ${m.current.days} days from the day they are told of the decision, and at least ${m.current.minimumFromDiscontinuationLetterDays} days from the letter ending their support`);
+    for (const entry of [m.pilotStart, m.pilotPausedForSingleAdults, m.current, m.mhclgOnTheCategory]) expect(body).toContain(`(${entry.url})`);
+    expect(flat).toContain(`"${m.mhclgOnTheCategory.quote}"`);
+  });
+
+  it("does not say what the changes did to the numbers", () => {
+    expect(flat).toMatch(/cannot show what any of these changes did to the numbers/);
   });
 });
 

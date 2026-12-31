@@ -12,6 +12,8 @@ import { asylumDispersalGrantByCouncil } from "./dispersal-grant";
 import { councilAsylumSpendingAndGrants } from "./council-returns-table";
 import { refugeeSchemeGrantsByCouncil } from "./refugee-schemes-grants";
 import { unaccompaniedChildrenGrantsByCouncil } from "./children-grants";
+import { homelessnessAfterAsylumSupportByCouncil } from "./homelessness";
+import { asylumSupportChangeByCouncil } from "./release-change-table";
 import type { LeagueTable } from "./types";
 
 export type { LeagueColumn, LeagueRow, LeagueSource, LeagueTable, CellValue, RateRank, ColumnSource, ColumnBasis } from "./types";
@@ -22,7 +24,8 @@ let cache: LeagueTable[] | null = null;
 
 export function getLeagueTables(): LeagueTable[] {
   cache ??= [
-    asylumSeekersByCouncil(), asylumHotelsByCouncil(), asylumSupportShareByCouncil(), schemesByCouncil(), councilsWithNoAsylumSeekers(),
+    asylumSeekersByCouncil(), asylumSupportChangeByCouncil(), asylumHotelsByCouncil(), asylumSupportShareByCouncil(), schemesByCouncil(), councilsWithNoAsylumSeekers(),
+    homelessnessAfterAsylumSupportByCouncil(),
     illegalWorkingPenaltiesByCouncil(),
     asylumDispersalGrantByCouncil(), councilAsylumSpendingAndGrants(), refugeeSchemeGrantsByCouncil(), unaccompaniedChildrenGrantsByCouncil()
   ];
