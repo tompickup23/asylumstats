@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { liftSkippedHeadings } from "../src/lib/finding-body-html";
+import { buildPlacePath, getPublicPlaceAreas } from "../src/lib/site";
 
 /**
  * Heading order on findings and explainers, a name for the /places/ search box, and a
@@ -54,6 +55,15 @@ describe.skipIf(!built)("accessibility in the built site", () => {
     const html = readFileSync(join(DIST, "places/index.html"), "utf8");
     expect(html).toMatch(/<label[^>]*for="place-search-input"/);
     expect(html).toMatch(/id="place-search-status"[^>]*aria-live="polite"/);
+  });
+
+  // The directory once reached councils only through its search box, which needs JavaScript, and in
+  // December 2026 Google listed 119 council pages as found but never crawled.
+  it("links every council page once in the /places/ A to Z", () => {
+    const html = readFileSync(join(DIST, "places/index.html"), "utf8");
+    const section = html.match(/<section id="all-councils"[\s\S]*?<\/section>/)?.[0] ?? "";
+    const hrefs = [...section.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((match) => match[1]);
+    expect(hrefs.sort()).toEqual(getPublicPlaceAreas().map((area) => buildPlacePath(area)).sort());
   });
 
   it("captions every place money table and every chart value table", () => {
