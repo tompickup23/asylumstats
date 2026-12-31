@@ -25,7 +25,8 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const MANIFESTS = resolve(HERE, "../../data/raw/manifests");
+const ROOT = resolve(HERE, "../..");
+const MANIFESTS = resolve(ROOT, "data/raw/manifests");
 
 const strict = process.argv.includes("--strict");
 const dateArg = process.argv.slice(2).find((arg) => /^\d{4}-\d{2}-\d{2}$/.test(arg));
@@ -57,6 +58,25 @@ for (const file of readdirSync(MANIFESTS).filter((name) => name.endsWith(".json"
 
   if (manifest.undeclared) {
     rows.push({ dataset, state: "undeclared", detail: "no provenance in SOURCES" });
+    continue;
+  }
+  if (manifest.follows) {
+    // A file built by hand from another source's workbooks. It has no calendar of its own:
+    // it is stale when it is on an older edition than the source it follows.
+    try {
+      const held = JSON.parse(readFileSync(resolve(ROOT, manifest.heldFile), "utf8")).source.edition;
+      const latest = JSON.parse(readFileSync(resolve(MANIFESTS, `${manifest.follows}.json`), "utf8")).periodSlug;
+      const heldSlug = held.replace(/^year ending /i, "").trim().toLowerCase().replace(/\s+/g, "-");
+      rows.push({
+        dataset,
+        state: heldSlug === latest ? "current" : "OVERDUE",
+        follows: manifest.follows,
+        detail: `${held}; ${manifest.follows} is on ${latest}`,
+        blockedOn: manifest.blockedOn
+      });
+    } catch (cause) {
+      rows.push({ dataset, state: "unreadable", detail: cause.message });
+    }
     continue;
   }
   if (!manifest.nextEdition) {
@@ -100,7 +120,9 @@ rows.sort((a, b) => (order[a.state] - order[b.state]) || a.dataset.localeCompare
 console.log(`\nSource freshness as at ${today}\n`);
 for (const row of rows) {
   const label = row.dataset.padEnd(26);
-  if (row.state === "OVERDUE") {
+  if (row.follows) {
+    console.log(`${label} ${row.state.padEnd(12)} (${row.detail})`);
+  } else if (row.state === "OVERDUE") {
     console.log(
       row.ageDays === undefined
         ? `${label} OVERDUE by ${row.overdueDays}d  (next edition was ${row.nextEdition})`
