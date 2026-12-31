@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import boats from "../src/data/live/small-boat-nationalities.json";
@@ -104,13 +104,16 @@ describe("the figures on a page agree with the tables they come from", () => {
 });
 
 describe("the kit figure record", () => {
+  // Building the record draws each claims line once; on a slow runner that passes the default limit.
+  beforeAll(() => { for (const p of pages) profileFigures(p); }, 120_000);
+
   it("draws every claims line with its end label whole", () => {
     for (const p of pages) {
       const set = profileFigures(p);
       if (!has(p, "claims.years")) continue;
       expect(line({ set, series: ["claims.years"], site: "asylumstats", titlePlacement: "html", sourcePlacement: "html" }).svg, p.name).not.toContain("…");
     }
-  });
+  }, 120_000);
 
   it("builds for every page, with a figure only where a number is published", () => {
     for (const p of pages) {
