@@ -7,6 +7,8 @@ import { nextEditionFrom, releaseSectionUrl, resolveSource } from "../scripts/li
 const read = (file) => JSON.parse(readFileSync(join(process.cwd(), file), "utf8"));
 const dashboard = read("src/data/live/route-dashboard.json");
 const routesAstro = readFileSync(join(process.cwd(), "src/pages/routes.astro"), "utf8");
+// The route charts' sources are built here since they moved to the Estate Kit Line.
+const routesKit = readFileSync(join(process.cwd(), "src/lib/routes-kit.ts"), "utf8");
 
 // The Home Office publishes the asylum corpus quarterly and every part of a citation moves
 // at once. These tests exist because the last release moved the filenames while the
@@ -121,7 +123,7 @@ describe("the published source registry", () => {
     // source line. Listed rather than filtered out, so it stays a known gap.
     const discontinued = new Set(["asylum_appeals_mar_2023"]);
     const known = new Set(dashboard.sources.map((source) => source.source_id));
-    const asked = [...routesAstro.matchAll(/chartSource\("([^"]+)"\)/g)].map((match) => match[1]);
+    const asked = [...routesKit.matchAll(/sourceFor\("[^"]+", "([^"]+)", "[^"]+"\)/g)].map((match) => match[1]);
 
     expect(asked.length).toBeGreaterThan(0);
     const missing = [...new Set(asked)].filter((id) => !known.has(id) && !discontinued.has(id));
@@ -129,8 +131,9 @@ describe("the published source registry", () => {
   });
 
   it("names every chart dataset it labels", () => {
-    const labelled = [...routesAstro.matchAll(/^\s{2}([a-z0-9_]+):\s"/gm)].map((match) => match[1]);
-    const asked = new Set([...routesAstro.matchAll(/chartSource\("([^"]+)"\)/g)].map((m) => m[1]));
+    const labelled = [...routesKit.matchAll(/^\s{2}([a-z0-9_]+):\s\{ publisher/gm)].map((match) => match[1]);
+    const asked = new Set([...routesKit.matchAll(/sourceFor\("([^"]+)", "[^"]+", "[^"]+"\)/g)].map((m) => m[1]));
+    expect(asked.size).toBeGreaterThan(0);
     for (const id of asked) {
       expect(labelled).toContain(id);
     }
