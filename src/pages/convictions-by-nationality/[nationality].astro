@@ -66,7 +66,7 @@ const articleNode = {
     </div>
     <p class="tiny">
       Expected is a central estimate with a range of its own, in the table below, so a gap between two bars is not a result by itself.
-      {ranged && " Where counts were withheld, the bar is drawn at the low end and the label gives the range: each withheld cell is taken as 0 to 9 unless the published totals show otherwise."}
+      {ranged && " Where counts were withheld, the bar is drawn at the low end and the label gives a range. The range rests on an assumption made by this site: that each withheld cell is 0 to 9 unless the published totals show otherwise. The Ministry also withheld further cells so that small ones could not be worked out, so a withheld cell can be larger than 9."}
       {once.length > 0 && ` Not drawn: ${once.join(" and ")}, because its range was calculated once.`}
       {" "}An offence group whose count could be below 50 has no result.
     </p>

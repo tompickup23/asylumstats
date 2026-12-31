@@ -37,4 +37,4 @@ Faults limit what the release can show. The police computer count of violence ag
 
 - Ministry of Justice, [PNC conviction data by Nationality Adhoc 2020-2025](https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025), data tables 1A to 6A and 1C to 6C, and information sheet, 18 December 2026.
 - Ministry of Justice, [Criminal Justice Statistics Quarterly: December 2025](https://www.gov.uk/government/statistics/criminal-justice-statistics-quarterly-december-2025), Outcomes by Offence data (csv), updated 29 June 2026.
-- Office for National Statistics, mid-year population estimates and Census 2021, for the age and sex benchmark.
+- Office for National Statistics, mid-year population estimates and Census 2021, for the age and sex benchmark, among [other inputs listed in the method](/convictions-by-nationality/#cv-method).

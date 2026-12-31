@@ -4,8 +4,9 @@ import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import * as XLSX from "xlsx";
 import { convictionsMart } from "../src/lib/convictions-data";
-import { allFigures, APPEAL_SENTENCE, BIRTH_MEASURE_NOTE, censusText, excludedPairs, expectedText, faultFigure, fig, fmt, GRID_OFFENCES, gridSummary, headline, kitFigures, nationalityRecords, nearestOne, ratioRange, ratioText, TABLE_ORDERS, VERDICT_LABEL, VERDICT_ORDER } from "../src/lib/convictions-figures";
+import { allFigures, APPEAL_SENTENCE, BIRTH_MEASURE_NOTE, censusText, excludedPairs, expectedText, faultFigure, fig, fmt, GRID_OFFENCES, gridSummary, headline, kitFigures, nationalityRecord, nationalityRecords, nearestOne, ratioRange, ratioText, TABLE_ORDERS, VERDICT_LABEL, VERDICT_ORDER } from "../src/lib/convictions-figures";
 import { CONVICTIONS_FINDINGS, CONVICTIONS_SOURCE_FILES, NATIONALITY_PAGES, nationalityPagePath } from "../src/lib/convictions-section";
+import { nationalityPages } from "../src/lib/convictions-nationality-pages";
 import { getExplainers } from "../src/lib/explainers";
 
 /**
@@ -779,4 +780,61 @@ describe("convictions: the population born abroad is not described as more male"
       expect(flat, rel).not.toMatch(/more male than the rest/i);
     }
   });
+});
+
+/* ------------------------------------------------------------------------------------------ */
+/* The nationality pages against the workbook cells themselves, which CI does hold              */
+/* ------------------------------------------------------------------------------------------ */
+
+const EXTRACT = "data/canonical/moj_pnc_nationality/workbook-extract.csv";
+const EXTRACT_COLUMNS: Record<string, string> = {
+  violence_2020_2022: "Violence against the person",
+  sexual: "Sexual offences",
+  robbery: "Robbery",
+  theft: "Theft Offences",
+  cda: "Criminal damage and arson",
+  drugs: "Drug offences",
+  weapons: "Possession of weapons"
+};
+
+describe("nationality pages against the workbook extract", () => {
+  const [header, ...rows] = read(EXTRACT).trim().split("\n").map((l) => l.split(","));
+  /** Low counts a suppressed cell as 0, high as 9: the site's stated assumption. */
+  const pooled = (nationality: string, offence: string) => {
+    const columns = offence === "six" ? Object.keys(EXTRACT_COLUMNS).filter((k) => k !== "violence_2020_2022") : [offence];
+    const years = offence === "violence_2020_2022" ? [2020, 2021, 2022] : [2020, 2021, 2022, 2023, 2024, 2025];
+    let lower = 0;
+    let upper = 0;
+    for (const year of years) {
+      const row = rows.filter((r) => r[1] === String(year) && r[2] === nationality);
+      expect(row, `${nationality} ${year}`).toHaveLength(1);
+      for (const column of columns) {
+        const cell = row[0][header.indexOf(EXTRACT_COLUMNS[column])];
+        expect(cell, `${nationality} ${year} ${column}`).toMatch(/^(\d+|\[c\])$/);
+        lower += cell === "[c]" ? 0 : Number(cell);
+        upper += cell === "[c]" ? 9 : Number(cell);
+      }
+    }
+    return { lower, upper };
+  };
+
+  it("records the extract's checksum in SOURCE.md, so a changed file is noticed", () => {
+    const sha = createHash("sha256").update(read(EXTRACT)).digest("hex");
+    expect(read("data/canonical/moj_pnc_nationality/SOURCE.md")).toContain(sha);
+  });
+
+  for (const page of nationalityPages()) {
+    it(`${page.name}: recorded counts and ranges are the workbook's`, () => {
+      const six = nationalityRecord(page.name, "six")!;
+      for (const record of [six, ...page.records]) {
+        const want = pooled(page.name, record.offenceKey);
+        expect({ lower: record.observed.lower, upper: record.observed.upper }, record.offenceKey).toEqual(want);
+      }
+      const n = new Intl.NumberFormat("en-GB");
+      const { lower, upper } = pooled(page.name, "six");
+      const text = lower === upper ? n.format(lower) : `${n.format(lower)} to ${n.format(upper)}`;
+      expect(page.answer).toContain(`${text} conviction occasions`);
+      expect(page.description).toContain(`${text} conviction occasions`);
+    });
+  }
 });

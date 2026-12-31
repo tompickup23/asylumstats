@@ -88,8 +88,8 @@ const pncAndCourts: Source = {
   publicationDate: PUBLISHED
 };
 const benchmarkSource = (table: string): Source => ({
-  publisher: "Asylum Stats analysis of Ministry of Justice and ONS data",
-  title: `${mart.source.title}; Criminal Justice Statistics Quarterly: December 2025; ONS mid-year population estimates and Census 2021`,
+  publisher: "Asylum Stats analysis of Ministry of Justice, ONS and other official data",
+  title: `${mart.source.title}; Criminal Justice Statistics Quarterly: December 2025; ONS mid-year population estimates and Census 2021, among other inputs listed in the method`,
   table,
   edition: `analysis of ${longDate(mart.export.built)}`,
   url: mart.source.page,
@@ -248,7 +248,7 @@ for (const b of mart.benchmarks) {
   for (const basis of ["birth", "passport"] as const) {
     add({
       key: `expected.${b.offence_key}.${b.period}.${basis}`,
-      label: `Share of conviction occasions for ${name} that age and sex alone would give the population ${basis === "birth" ? "born outside the UK" : "holding no UK passport"}, ${when}`,
+      label: `Share of conviction occasions for ${name} that age and sex alone would give the population ${basis === "birth" ? "born outside the UK" : "holding a non-UK passport and no UK one"}, ${when}`,
       unit: "percent",
       value: b.expected_share[basis].central.value * 100,
       dp: 1,
@@ -658,7 +658,7 @@ export function censusText(n: NationalityRecord): string {
     n.birth ? `${nf(0).format(n.birth.census2021Count)} usual residents born in ${country}` : "",
     n.passport ? `${nf(0).format(n.passport.census2021Count)} usual residents counted as holding a passport of ${country} (a person with more than one passport is counted once: a UK passport first, then an Irish one, then any other)` : ""
   ].filter(Boolean);
-  return `Census 2021, England and Wales: ${parts.join("; ")}.`;
+  return `Census 2021, England and Wales: ${parts.join("; ")}. Census counts here are summed from a Census 2021 custom table by age and sex, and can differ slightly from the totals the ONS publishes.`;
 }
 export const CENSUS_SOURCE_LINE = `${mart.source.census.publisher}, ${mart.source.census.title}`;
 

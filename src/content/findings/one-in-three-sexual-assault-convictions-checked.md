@@ -37,4 +37,4 @@ Sexual offences as a group are not distinguishable from the benchmark. The ratio
 
 - Ministry of Justice, [PNC conviction data by Nationality Adhoc 2020-2025](https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025), Tables 1C to 6C, 18 December 2026.
 - Ministry of Justice, [Criminal Justice Statistics Quarterly: December 2025](https://www.gov.uk/government/statistics/criminal-justice-statistics-quarterly-december-2025), Outcomes by Offence data (csv), updated 29 June 2026.
-- Office for National Statistics, mid-year population estimates and Census 2021. The benchmark and the break-even shares are Asylum Stats calculations from these sources.
+- Office for National Statistics, mid-year population estimates and Census 2021. The benchmark and the break-even shares are Asylum Stats calculations from these sources and [other inputs listed in the method](/convictions-by-nationality/#cv-method).

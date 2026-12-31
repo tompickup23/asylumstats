@@ -114,7 +114,7 @@ const para = (z, style, t) => el("div", { width: `${z.inner}px`, lineHeight: 1.3
 const SITE = "asylumstats.co.uk";
 const PNC_LINE = (table) => `Source: Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025, ${table}, 18 December 2026.`;
 const ANALYSIS_LINE = (table) =>
-  `Source: Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025, ${table}, 18 December 2026; Criminal Justice Statistics Quarterly, December 2025; ONS population estimates and Census 2021. Analysis: ${SITE}.`;
+  `Source: Ministry of Justice, PNC conviction data by Nationality Adhoc 2020-2025, ${table}, 18 December 2026; Criminal Justice Statistics Quarterly, December 2025; ONS and other official data. Analysis: ${SITE}.`;
 
 function frame(size, { kicker, title, body, source, extraNote }) {
   const z = SIZES[size];

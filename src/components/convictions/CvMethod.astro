@@ -19,9 +19,58 @@ import { BIRTH_MEASURE_NOTE, BOTH_BASES, RANGE_DESCRIPTION } from "../../lib/con
     <strong>The age and sex benchmark.</strong> Conviction rates differ sharply by age and sex, and the population born abroad is younger than the rest, with a larger share of young men. So each result compares the foreign recorded share with the share the non-UK population would have if every age and sex
     band, ages 10 and over, had the whole population's conviction rate for that offence in the courts data. The ratio of the two is a ratio to
     the age and sex benchmark, not a rate of offending. It is given on two population measures, the {BOTH_BASES}: people born outside the UK,
-    and people holding no UK passport. Naturalised British citizens pull the two in opposite directions, and which is nearer the truth is not
+    and people holding a non-UK passport and no UK one. Naturalised British citizens pull the two in opposite directions, and which is nearer the truth is not
     known, so both are always shown.
   </p>
+  <p>
+    <strong>Inputs.</strong> The counts, benchmark and population measures use these, besides the Ministry's release.
+  </p>
+  <ul>
+    <li>
+      Ministry of Justice, <a href="https://www.gov.uk/government/statistics/criminal-justice-statistics-quarterly-december-2025">Criminal
+      Justice Statistics Quarterly: December 2025 (annual edition, calendar years to 2025)</a>, Outcomes by Offence data.
+    </li>
+    <li>
+      Office for National Statistics, <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/estimatesofthepopulationforenglandandwales">Estimates
+      of the population for England and Wales, mid-2011 to mid-2025 detailed time series</a>, table MYEB1.
+    </li>
+    <li>
+      Office for National Statistics, Census 2021, create a custom dataset, usual residents, England and Wales: country of birth and passports
+      held, each by sex and age.
+    </li>
+    <li>
+      Home Office, Immigration system statistics, year ending June 2026: asylum claims detailed datasets.
+    </li>
+    <li>
+      Modelled non-UK passport and non-UK born populations, England and Wales, 30 June 2020 to 2025. These are Asylum Stats estimates, not
+      observed counts, and are built from the inputs below.
+    </li>
+    <li>
+      Office for National Statistics, Long-term international migration, provisional: year ending June 2026.
+    </li>
+    <li>
+      Office for National Statistics, Long-term international migration, provisional: year ending December 2025, Table 9.
+    </li>
+    <li>
+      Office for National Statistics, National life tables: England and Wales.
+    </li>
+    <li>
+      Home Office, Immigration system statistics, year ending September 2026: citizenship detailed datasets.
+    </li>
+    <li>
+      Home Office, Immigration system statistics, year ending June 2026: asylum claims and resettlement detailed datasets, and safe and legal
+      routes summary tables.
+    </li>
+    <li>
+      HM Revenue and Customs, UK payrolled employments by nationality, region, industry, age and sex, from July 2014 to December 2025.
+    </li>
+    <li>
+      Department for Work and Pensions, Stat-Xplore, National Insurance number registrations to adult overseas nationals.
+    </li>
+    <li>
+      A table made for this analysis that matches each recorded nationality to a Census 2021 passport and country of birth category.
+    </li>
+  </ul>
   <p>
     <strong>Ranges, not single figures.</strong> Every ratio covers both bases, the low, recorded and high shares, the low and high population
     estimates and an exact Poisson interval. The wider range adds sensitivities: same-year conviction rates, Census 2021 populations held fixed,
