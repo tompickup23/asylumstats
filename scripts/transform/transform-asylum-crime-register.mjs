@@ -18,10 +18,16 @@ import { join } from "node:path";
 import { fileSha256 } from "../lib/csv-parser.mjs";
 
 const AS_OF = "2026-12-31";
+/** The dated list this build reads. A second list made on one day takes a letter; older lists are kept. */
+const LIST = "2026-12-31b";
+/** The years searched hardest. They change the order of the offence types, so they are counted apart. */
+const HARDEST = { from: 2025, to: 2026 };
+/** How many nationalities to give for each kind of source: enough to show that the order differs. */
+const LEADING = 4;
 const MIN_LISTED = 10;
 const NOT_STATED = "Not stated";
 const NOT_CLEAR = "Offence not clear";
-const input = process.env.ASYLUM_CRIME_CASES ?? join(homedir(), "observatory-data/raw/asylum_crime_register", `cases_${AS_OF}.json`);
+const input = process.env.ASYLUM_CRIME_CASES ?? join(homedir(), "observatory-data/raw/asylum_crime_register", `cases_${LIST}.json`);
 const rows = JSON.parse(readFileSync(input, "utf8"));
 const checkedPath = process.env.ASYLUM_CRIME_CHECKED ?? join(homedir(), "observatory-data/raw/asylum_crime_register/checked_different.json");
 const checked = new Set((existsSync(checkedPath) ? JSON.parse(readFileSync(checkedPath, "utf8")) : []).map((pair) => [...pair].sort().join("|")));
@@ -45,14 +51,18 @@ const repeats = [...alike.values()].flatMap((ids) => ids.flatMap((a, i) => ids.s
 if (repeats.length) throw new Error(`Rows that look like one case: ${repeats.map((p) => p.join(" and ")).join("; ")}. Remove the repeat, or add the pair to checked_different.json once both sources have been opened.`);
 
 const decisions = (r) => SOURCE[r.src] !== "reports";
+const hardest = (r) => Number(r.year) >= HARDEST.from && Number(r.year) <= HARDEST.to;
 const types = sorted(count(rows, (r) => r.type))
   .sort((a, b) => Number(a[0] === NOT_CLEAR) - Number(b[0] === NOT_CLEAR))
   .map(([name, cases]) => {
     const own = rows.filter((r) => r.type === name);
-    return { name, cases, decisions: own.filter(decisions).length, reports: own.filter((r) => !decisions(r)).length };
+    return { name, cases, decisions: own.filter(decisions).length, reports: own.filter((r) => !decisions(r)).length, hardestYears: own.filter(hardest).length };
   });
 const nats = sorted(count(rows, (r) => r.nat)).filter(([n]) => n !== NOT_STATED);
 const listed = nats.filter(([, n]) => n >= MIN_LISTED).map(([name, cases]) => ({ name, cases }));
+const leading = (list) => sorted(count(list.filter((r) => r.nat !== NOT_STATED), (r) => r.nat)).slice(0, LEADING).map(([name, cases]) => ({ name, cases }));
+const bySource = { decisions: leading(rows.filter(decisions)), reports: leading(rows.filter((r) => !decisions(r))) };
+if ([...bySource.decisions, ...bySource.reports].some((n) => n.cases < MIN_LISTED)) throw new Error("A leading nationality has too few cases to name.");
 const small = nats.filter(([, n]) => n < MIN_LISTED);
 const stated = nats.reduce((n, [, c]) => n + c, 0);
 const years = rows.map((r) => Number(r.year)).filter((y) => y > 1900);
@@ -67,10 +77,11 @@ const mart = {
   years: { from: Math.min(...years), to: Math.max(...years), notKnown: rows.length - years.length,
     bands: bands.map(([from, to]) => ({ from, to, cases: years.filter((y) => y >= from && y <= to).length })) },
   sources: { tribunal: src.get("tribunal"), courtOfAppeal: src.get("courtOfAppeal"), otherCourts: src.get("otherCourts"), reports: src.get("reports") },
+  hardestYears: { ...HARDEST, cases: rows.filter(hardest).length, reports: rows.filter((r) => hardest(r) && !decisions(r)).length },
   types,
-  nationality: { stated, notStated: rows.length - stated, minListed: MIN_LISTED, listed, smallNationalities: small.length, smallCases: small.reduce((n, [, c]) => n + c, 0) }
+  nationality: { stated, notStated: rows.length - stated, minListed: MIN_LISTED, listed, smallNationalities: small.length, smallCases: small.reduce((n, [, c]) => n + c, 0), bySource }
 };
 const sum = (list, k = "cases") => list.reduce((n, x) => n + x[k], 0);
-if (sum(types) !== rows.length || sum(listed) + mart.nationality.smallCases !== stated || sum(mart.years.bands) !== years.length) throw new Error("Totals do not add up.");
+if (sum(types) !== rows.length || sum(listed) + mart.nationality.smallCases !== stated || sum(mart.years.bands) !== years.length || sum(types, "hardestYears") !== mart.hardestYears.cases) throw new Error("Totals do not add up.");
 writeFileSync(new URL("../../src/data/live/asylum-crime-register.json", import.meta.url), `${JSON.stringify(mart, null, 2)}\n`);
 console.log(`${mart.cases} cases, ${types.length} types, nationality stated in ${stated}.`);
