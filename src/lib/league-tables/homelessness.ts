@@ -7,7 +7,7 @@
  * tables, read by the housing transform and checked cell by cell by
  * scripts/audit/verify-housing-pressure.py. The sums and shares are derived here, inside
  * one table edition and one quarter: a household appears once in the assessment tables,
- * under the duty it was owed on initial assessment (the workbook's note 4), so the two
+ * under the duty it was owed on initial assessment (the workbook's note on relief duties), so the two
  * duties can be added, and each share divides a count by the total of the same sheet.
  *
  * England's figures are MHCLG's own England row, which is rounded to the nearest 10 and
@@ -305,7 +305,7 @@ export function homelessnessAfterAsylumSupportByCouncil(): LeagueTable {
     columnSources,
     counts: [
       `When a household asks an English council for help and is homeless or threatened with homelessness, the council assesses which duty it owes: the prevention duty to a household threatened with homelessness within 56 days, the relief duty to one already homeless. For each it records the main reason for the loss, or threat of loss, of the last settled home. One of the reasons MHCLG publishes is "${reasonWords}" (tables ${sheets}, column ${reason.column}).`,
-      `The counts are households assessed as owed a duty during ${period}, not a number at one date. The relief table counts only households owed that duty on initial assessment, so a household first owed a prevention duty that later became homeless is not counted twice (the workbook's note 4). That is why the two duties can be added.`,
+      `The counts are households assessed as owed a duty during ${period}, not a number at one date. The relief table counts only households owed that duty on initial assessment, so a household first owed a prevention duty that later became homeless is not counted twice (the workbook's note to the relief tables, which says this is "to avoid double counting"). That is why the two duties can be added.`,
       `The working, for every row: prevention plus relief gives the households in the first column; the same two tables' totals (column ${total.column}) added give all households owed either duty; the first divided by the second gives the share. ` +
         (first && num(first, "leaving")! > 0 && num(first, "share") !== null
           ? `For ${first.displayName}: ${n(num(first, "prevention")!)} + ${n(num(first, "relief")!)} = ${n(num(first, "leaving")!)}; ${n(num(first, "leaving")!)} ÷ ${n(num(first, "owed")!)} = ${num(first, "share")!.toFixed(1)}%.`
